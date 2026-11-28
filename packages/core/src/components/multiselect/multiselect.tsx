@@ -322,6 +322,10 @@ export class AnyMultiselect {
     if (!event.detail.value || _.isEmpty(event.detail.originalEvent)) return;
     this.value = event.detail.value;
     this.updateLabel();
+    this.valueChange.emit({
+      originalEvent: event.detail.originalEvent,
+      value: this.value,
+    });
   }
 
   updateLabel() {
@@ -466,6 +470,7 @@ export class AnyMultiselect {
   onClearClick(_e: MouseEvent) {
     this.value = [];
     this.focus = false;
+    this.valueChange.emit({ originalEvent: _e, value: [] });
   }
 
   private getContent(slot: string, itemData?: any) {

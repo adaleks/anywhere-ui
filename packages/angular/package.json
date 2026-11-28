@@ -51,5 +51,15 @@
     "ng-packagr": "^22.3.0",
     "typescript": "~6.0.3"
   },
-  "buildnum": "26"
+  "buildnum": "26",
+  "main": "dist/anywhere-ui/fesm2022/anywhere-ui-angular.mjs",
+  "module": "dist/anywhere-ui/fesm2022/anywhere-ui-angular.mjs",
+  "typings": "dist/anywhere-ui/types/anywhere-ui-angular.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/anywhere-ui/types/anywhere-ui-angular.d.ts",
+      "default": "./dist/anywhere-ui/fesm2022/anywhere-ui-angular.mjs"
+    },
+    "./package.json": "./package.json"
+  }
 }

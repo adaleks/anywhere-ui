@@ -20,7 +20,12 @@
     "deploy-site-to-master": "npm -w @anywhere-ui/core run deploy-site-to-master",
     "generate-changelog": "node scripts/changelog-unreleased.mjs --release",
     "changelog:unreleased": "node scripts/changelog-unreleased.mjs",
-    "test:e2e": "npm -w @anywhere-ui/core run test.e2e"
+    "test:e2e": "npm -w @anywhere-ui/core run test.e2e",
+    "example:vanilla": "npm -w @anywhere-ui/example-vanilla run dev",
+    "example:react": "npm -w @anywhere-ui/example-react run dev",
+    "example:vue": "npm -w @anywhere-ui/example-vue run dev",
+    "example:angular": "npm -w @anywhere-ui/example-angular run start",
+    "build.examples": "npm -w @anywhere-ui/example-vanilla run build && npm -w @anywhere-ui/example-react run build && npm -w @anywhere-ui/example-vue run build && npm -w @anywhere-ui/example-angular run build"
   },
   "devDependencies": {
     "grunt": "^1.6.3",
@@ -35,7 +40,8 @@
   },
   "workspaces": {
     "packages": [
-      "packages/*"
+      "packages/*",
+      "packages/examples/*"
     ]
   }
 }

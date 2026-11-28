@@ -136,7 +136,7 @@ export class InputSwitch {
     // this.onModelChange(this.modelValue);
     this.valueChange.emit({
       originalEvent: event,
-      checked: this.value,
+      checked: this.checked,
     });
   }
 
