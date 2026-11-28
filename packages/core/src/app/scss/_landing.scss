@@ -7,7 +7,6 @@ body.landing-page {
     display: none;
   }
 
-  .buyMeACoffee,
   .app-theme {
     display: none;
   }
@@ -305,6 +304,14 @@ body.landing-page {
 
 .landing-feature {
   padding: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--primaryColor);
+    box-shadow: 0 18px 32px -26px rgba(var(--primaryColorRGBValue), 0.65);
+  }
+
   background: var(--surface-card);
   border: 1px solid var(--surface-border);
   border-radius: 16px;

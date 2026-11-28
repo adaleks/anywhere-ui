@@ -1,4 +1,4 @@
-import { Component, h, Element, Prop, State, Listen } from "@stencil/core";
+import { Component, Host, h, Element, Prop, State, Listen } from "@stencil/core";
 // import { Doc } from "src/app/showcase/domain/doc";
 import { DomHandler } from "../../../../utils/dom";
 import { ObjectUtils } from "../../../../utils/objectutils";
@@ -171,11 +171,14 @@ export class AppDocSectionNav {
 
   render() {
     return (
-      <ul class="doc-section-nav">
-        {this.docs &&
-          this.docs.length > 0 &&
-          this.docs.map((doc) => this.renderNavItems(doc))}
-      </ul>
+      <Host>
+        <p class="doc-section-nav-label">On this page</p>
+        <ul class="doc-section-nav">
+          {this.docs &&
+            this.docs.length > 0 &&
+            this.docs.map((doc) => this.renderNavItems(doc))}
+        </ul>
+      </Host>
     );
   }
 

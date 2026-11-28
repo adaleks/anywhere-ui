@@ -123,7 +123,7 @@
   }
 
   .buyMeACoffee {
-    margin-left: auto;
+    margin: 0 0.75rem 0 auto;
   }
 
   .app-theme img {
@@ -140,5 +140,30 @@
     .buyMeACoffee {
       display: none;
     }
+  }
+}
+
+.layout-topbar .buyMeACoffee {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0.75rem 0 auto;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface-card);
+  color: var(--text-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+
+  .iconify {
+    color: var(--primaryColor);
+  }
+
+  &:hover {
+    border-color: var(--primaryColor);
+    color: var(--primaryColor);
   }
 }

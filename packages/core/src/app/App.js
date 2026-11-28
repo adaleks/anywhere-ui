@@ -244,9 +244,12 @@ const router = async () => {
     "/components": "Components",
     "/theming": "Theming",
   };
-  const activeSection = sectionByPath[viewPath] ?? "Components";
+  const activeSection = sectionByPath[viewPath] ?? "";
   document.querySelectorAll(".landing-nav a").forEach((link) => {
-    link.classList.toggle("active", link.textContent.trim() === activeSection);
+    link.classList.toggle(
+      "active",
+      !!activeSection && link.textContent.trim() === activeSection
+    );
   });
 
   const activeSidebarLink = document.querySelector(".nav__link.active");
@@ -336,27 +339,24 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTopbar();
   }
 
-  // Long API tables get a scroll container with a sticky header
-  window.markLongTables = () => {
-    document.querySelectorAll(".doc-tablewrapper").forEach((wrapper) => {
-      wrapper.classList.toggle(
-        "doc-tablewrapper--scroll",
-        wrapper.scrollHeight > 420
-      );
-    });
-  };
-  window.addEventListener("load", () => setTimeout(window.markLongTables, 400));
-
-  document.body.addEventListener("click", (event) => {
-    if (event.target.closest(".doc-tabmenu button")) {
-      setTimeout(() => window.markLongTables?.(), 350);
-    }
-  });
-
   // Component search in the header
   const searchInput = document.querySelector("#component-search");
   const searchResults = document.querySelector("#component-search-results");
   if (searchInput && searchResults) {
+    let activeIndex = 0;
+    const resultItems = () =>
+      Array.from(searchResults.querySelectorAll(".search-result"));
+
+    const setActive = (index) => {
+      const items = resultItems();
+      if (!items.length) return;
+      activeIndex = (index + items.length) % items.length;
+      items.forEach((item, i) =>
+        item.classList.toggle("search-result--active", i === activeIndex)
+      );
+      items[activeIndex].scrollIntoView({ block: "nearest" });
+    };
+
     const renderResults = (value) => {
       const query = (value || "").trim().toLowerCase();
       const matches = COMPONENTS.filter(
@@ -379,10 +379,33 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("")
         : '<div class="search-empty">No components found</div>';
       searchResults.classList.add("open");
+      setActive(0);
     };
 
     searchInput.addEventListener("focus", () => renderResults(searchInput.value));
     searchInput.addEventListener("input", () => renderResults(searchInput.value));
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setActive(activeIndex + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setActive(activeIndex - 1);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const item = resultItems()[activeIndex];
+        if (item) {
+          const href = item.getAttribute("href") || "";
+          searchResults.classList.remove("open");
+          searchInput.blur();
+          window.location.hash = href.substring(href.indexOf("#"));
+        }
+      } else if (event.key === "Escape") {
+        searchResults.classList.remove("open");
+        searchInput.blur();
+      }
+    });
+
     document.addEventListener("click", (event) => {
       if (!event.target.closest(".topbar-search")) {
         searchResults.classList.remove("open");
@@ -396,7 +419,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (event.key === "Escape") {
         searchResults.classList.remove("open");
-        searchInput.blur();
       }
     });
   }

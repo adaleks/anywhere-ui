@@ -165,6 +165,7 @@ export class AppConfig {
 
   updateAppThemeImage(theme: string) {
     const appThemeImage = document.querySelector(".app-theme img");
+    if (!appThemeImage) return;
     (
       appThemeImage as HTMLImageElement
     ).src = `assets/images/themes/${this.logoMap[theme]}`;
@@ -172,6 +173,9 @@ export class AppConfig {
   }
 
   buyMeACoffeeStyleChange() {
+    // The coffee button is now a themed link; nothing to recolor.
+    if (!document.querySelector(".bmc-btn")) return;
+
     // Get the primary color from the CSS variable
     var primaryColor = getComputedStyle(document.documentElement)
       .getPropertyValue("--primary-color")
