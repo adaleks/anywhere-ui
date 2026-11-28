@@ -18,12 +18,15 @@
 - Generate the changelog Unreleased section from the open milestone [#98](https://github.com/adaleks/anywhere-ui/issues/98)
 - Migrate the remaining showcase pages to the app-doc structure [#101](https://github.com/adaleks/anywhere-ui/issues/101)
 - Add the Listbox grouping demo and document the overlay component [#102](https://github.com/adaleks/anywhere-ui/issues/102)
+- Modernize the showcase landing page and docs shell [#115](https://github.com/adaleks/anywhere-ui/issues/115)
+- Add showcase theme settings: primary colors, surfaces, design themes and typography [#116](https://github.com/adaleks/anywhere-ui/issues/116)
 
  **Fixed Bugs:**
 
 - Fix component crashes, leaks and missing guards [#89](https://github.com/adaleks/anywhere-ui/issues/89)
 - Fix showcase app blank page and Sass deprecation noise [#90](https://github.com/adaleks/anywhere-ui/issues/90)
 - Fix deploy workflow: expired PAT and npm 6 shadowing the workflow npm [#97](https://github.com/adaleks/anywhere-ui/issues/97)
+- MultiSelect showcase page returns 404 on GitHub Pages (case-sensitive path) [#113](https://github.com/adaleks/anywhere-ui/issues/113)
 
  **Documentations:**
 
