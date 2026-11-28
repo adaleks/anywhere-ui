@@ -27,6 +27,19 @@ export default class extends AbstractView {
     browse?.addEventListener("aOnClick", () => goTo("#/components"));
     cta?.addEventListener("aOnClick", () => goTo("#/setup"));
 
+    document
+      .querySelector("#landing-quick-explore")
+      ?.addEventListener("aOnClick", () => goTo("#/components"));
+    document
+      .querySelector("#landing-quick-docs")
+      ?.addEventListener("aOnClick", () => goTo("#/setup"));
+    document
+      .querySelector("#landing-final-explore")
+      ?.addEventListener("aOnClick", () => goTo("#/components"));
+    document
+      .querySelector("#landing-final-start")
+      ?.addEventListener("aOnClick", () => goTo("#/setup"));
+
     const tabs = document.querySelector("#landing-tabs");
     if (tabs) {
       tabs.activeIndex = 0;
@@ -58,7 +71,7 @@ export default class extends AbstractView {
     // Reveal the sections as they scroll into view.
     const reveals = Array.from(
       document.querySelectorAll(
-        ".landing-section, .landing-feature, .landing-gallery__card, .landing-footer"
+        ".landing-section, .landing-feature, .landing-gallery__card, .landing-stats, .landing-footer"
       )
     );
     reveals.forEach((element) => element.classList.add("reveal"));

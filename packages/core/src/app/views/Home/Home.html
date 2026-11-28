@@ -84,6 +84,25 @@
     </div>
   </section>
 
+  <section class="landing-stats">
+    <div class="landing-stat">
+      <strong>14</strong>
+      <span>Components</span>
+    </div>
+    <div class="landing-stat">
+      <strong>8</strong>
+      <span>Color themes</span>
+    </div>
+    <div class="landing-stat">
+      <strong>4</strong>
+      <span>Framework bindings</span>
+    </div>
+    <div class="landing-stat">
+      <strong>100%</strong>
+      <span>Open source</span>
+    </div>
+  </section>
+
   <section class="landing-section landing-why">
     <span class="landing-section__eyebrow">Why AnywhereUI?</span>
     <h2 class="landing-section__title">A modern UI library for modern developers</h2>
@@ -153,6 +172,98 @@
         </div>
         <h3>UI Elements</h3>
         <p>Button, Badge, Ripple</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="landing-section landing-start">
+    <div class="landing-start__intro">
+      <span class="landing-section__eyebrow">Quick start</span>
+      <h2 class="landing-section__title">From zero to components in three steps.</h2>
+      <p class="landing-description">
+        Install the core package, register the custom elements and use the tags. Framework
+        bindings are optional and thin.
+      </p>
+      <div class="landing-actions">
+        <any-button id="landing-quick-explore" label="Browse components" icon="fa-solid:arrow-right"
+          icon-pos="right"></any-button>
+        <any-button id="landing-quick-docs" label="Read the docs" icon="fa-solid:book"
+          style-class="any-button-outlined"></any-button>
+      </div>
+    </div>
+    <ol class="landing-steps">
+      <li>
+        <span class="landing-steps__num">01</span>
+        <div>
+          <h3>Install</h3>
+          <pre class="landing-snippet"><code>npm i @anywhere-ui/core</code></pre>
+        </div>
+      </li>
+      <li>
+        <span class="landing-steps__num">02</span>
+        <div>
+          <h3>Register</h3>
+          <pre class="landing-snippet"><code>import { defineCustomElements } from
+  "@anywhere-ui/core/loader";
+
+defineCustomElements();</code></pre>
+        </div>
+      </li>
+      <li>
+        <span class="landing-steps__num">03</span>
+        <div>
+          <h3>Use</h3>
+          <pre class="landing-snippet"><code>&lt;any-button label="Hello"&gt;&lt;/any-button&gt;</code></pre>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="landing-section landing-theming">
+    <div class="landing-theming__copy">
+      <span class="landing-section__eyebrow">Theming</span>
+      <h2 class="landing-section__title">Make it yours.</h2>
+      <p class="landing-description">
+        8 color themes, light and dark modes, tinted surfaces and three typography styles —
+        all driven by CSS variables and shadow parts.
+      </p>
+      <a class="landing-theming__link" href="/#/theming" data-link>
+        Explore theming
+        <i class="iconify" data-icon="fa-solid:arrow-right"></i>
+      </a>
+    </div>
+    <div class="landing-theming__panel">
+      <div class="landing-theming__swatches">
+        <span class="landing-theming__swatch" style="--swatch: #8f00ff" title="Violet"></span>
+        <span class="landing-theming__swatch" style="--swatch: #9932cc" title="Light purple"></span>
+        <span class="landing-theming__swatch" style="--swatch: #c75aae" title="Dark violet"></span>
+        <span class="landing-theming__swatch" style="--swatch: #966fd6" title="Dark purple"></span>
+        <span class="landing-theming__swatch" style="--swatch: #007bff" title="Bootstrap blue"></span>
+        <span class="landing-theming__swatch" style="--swatch: #883cae" title="Bootstrap purple"></span>
+        <span class="landing-theming__swatch" style="--swatch: #8dd0ff" title="Bootstrap dark blue"></span>
+        <span class="landing-theming__swatch" style="--swatch: #c298d8" title="Bootstrap dark purple"></span>
+      </div>
+      <div class="landing-theming__styles">
+        <span>Design</span>
+        <div class="landing-theming__chips">
+          <span class="landing-theming__chip">Material</span>
+          <span class="landing-theming__chip">Sharp</span>
+          <span class="landing-theming__chip">Soft</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section landing-final">
+    <div class="landing-final__card">
+      <h2>Ready to build something great?</h2>
+      <p>Start with the docs, explore the components and ship with the frameworks you already use.</p>
+      <div class="landing-actions">
+        <any-button id="landing-final-explore" label="Explore components" icon="fa-solid:arrow-right"
+          icon-pos="right"></any-button>
+        <any-button id="landing-final-start" label="Get started" icon="fa-solid:book"
+          style-class="any-button-outlined"></any-button>
       </div>
     </div>
   </section>
