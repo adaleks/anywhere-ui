@@ -20,6 +20,7 @@
 - Add the Listbox grouping demo and document the overlay component [#102](https://github.com/adaleks/anywhere-ui/issues/102)
 - Modernize the showcase landing page and docs shell [#115](https://github.com/adaleks/anywhere-ui/issues/115)
 - Add showcase theme settings: primary colors, surfaces, design themes and typography [#116](https://github.com/adaleks/anywhere-ui/issues/116)
+- Add framework example projects under packages/examples [#128](https://github.com/adaleks/anywhere-ui/issues/128)
 
  **Fixed Bugs:**
 
