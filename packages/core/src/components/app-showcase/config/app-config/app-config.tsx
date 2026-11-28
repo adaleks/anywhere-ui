@@ -346,10 +346,16 @@ export class AppConfig {
     set("--primary-color-h", hsl.h.toFixed(1));
     set("--primary-color-s", `${hsl.s.toFixed(1)}%`);
     set("--primary-color-l", `${hsl.l.toFixed(1)}%`);
+    // Pick the text color with the higher contrast against the primary color.
+    const luminance = relativeLuminance(rgb);
+    const contrastWithWhite = 1.05 / (luminance + 0.05);
+    const contrastWithBlack = (luminance + 0.05) / 0.05;
     const textColor =
-      relativeLuminance(rgb) > 0.55 ? "#212529" : "#ffffff";
+      contrastWithBlack >= contrastWithWhite ? "#212529" : "#ffffff";
     set("--primaryTextColor", textColor);
     set("--primary-color-text", textColor);
+    set("--highlight-text-color", textColor);
+    set("--highlightColorText", textColor);
 
     localStorage.setItem("anywherePrimaryColor", hex);
     this.updatePanelState();
@@ -361,6 +367,8 @@ export class AppConfig {
       "--primaryColor",
       "--primary-color",
       "--primary-color-text",
+      "--highlight-text-color",
+      "--highlightColorText",
       "--primaryColorRGBValue",
       "--primaryDarkColor",
       "--primaryDarkColorRGBValue",
