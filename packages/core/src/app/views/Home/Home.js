@@ -22,9 +22,9 @@ export default class extends AbstractView {
     const browse = document.querySelector("#landing-browse");
     const cta = document.querySelector("#landing-cta");
 
-    explore?.addEventListener("aOnClick", () => goTo("#/checkbox"));
+    explore?.addEventListener("aOnClick", () => goTo("#/components"));
     start?.addEventListener("aOnClick", () => goTo("#/setup"));
-    browse?.addEventListener("aOnClick", () => goTo("#/checkbox"));
+    browse?.addEventListener("aOnClick", () => goTo("#/components"));
     cta?.addEventListener("aOnClick", () => goTo("#/setup"));
 
     const tabs = document.querySelector("#landing-tabs");

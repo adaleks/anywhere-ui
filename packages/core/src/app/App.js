@@ -1,6 +1,9 @@
 // Import statements for various views
 import GetStarted from "./views/GetStarted/GetStarted.js";
 import Home from "./views/Home/Home.js";
+import Components from "./views/Components/Components.js";
+import Documentation from "./views/Documentation/Documentation.js";
+import Theming from "./views/Theming/Theming.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -116,6 +119,18 @@ const router = async () => {
     {
       path: "/setup",
       view: GetStarted,
+    },
+    {
+      path: "/components",
+      view: Components,
+    },
+    {
+      path: "/documentation",
+      view: Documentation,
+    },
+    {
+      path: "/theming",
+      view: Theming,
     },
     {
       path: "/listbox",

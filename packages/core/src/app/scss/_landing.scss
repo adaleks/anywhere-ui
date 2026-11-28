@@ -621,3 +621,17 @@ body.landing-page {
     align-items: stretch;
   }
 }
+
+.topbar-logo {
+  display: none;
+  align-items: center;
+  margin-right: 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text-color);
+
+  span {
+    color: var(--primaryColor);
+  }
+}
