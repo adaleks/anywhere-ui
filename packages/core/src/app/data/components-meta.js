@@ -52,7 +52,7 @@ export const COMPONENTS = [
     name: "MultiSelect",
     path: "/multiselect",
     category: "Form",
-    icon: "fa-solid:list-check",
+    icon: "fa-solid:tasks",
     description: "Pick multiple items with chips, filtering and virtual scrolling.",
   },
   {
@@ -80,7 +80,7 @@ export const COMPONENTS = [
     name: "TabView",
     path: "/tab-view",
     category: "Panel",
-    icon: "fa-solid:table-columns",
+    icon: "fa-solid:columns",
     description: "Group content into tabs, with programmatic and disabled panels.",
   },
   {
