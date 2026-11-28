@@ -10,3 +10,34 @@
     width: calc(100% - 250px);
     left: 250px;
 }
+
+/* modern footer: in flow at the bottom of the content column */
+.layout-content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 70px);
+  padding-bottom: 0;
+}
+
+.layout-content-inner {
+  flex: 1 1 auto;
+}
+
+.layout-footer {
+  position: static;
+  width: auto;
+  left: auto;
+  bottom: auto;
+  margin-top: auto;
+  padding: 1.25rem 3rem;
+  border-top: 1px solid var(--surface-border);
+  background-color: var(--surface-a);
+  color: var(--text-color-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .layout-footer {
+    padding: 1rem 1.25rem;
+  }
+}

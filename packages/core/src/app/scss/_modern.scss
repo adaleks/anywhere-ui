@@ -1,0 +1,461 @@
+// Global modernisation for the documentation pages (app-doc shell, demo cards,
+// API tables). Imported last so it wins over the legacy partials, and it only
+// uses theme tokens.
+
+.doc-component {
+  h1 {
+    font-size: clamp(1.9rem, 2.6vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.5rem;
+  }
+
+  > p {
+    max-width: 52rem;
+    color: var(--text-color-secondary);
+    line-height: 1.65;
+  }
+}
+
+.full-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.doc-tablewrapper {
+  margin: 1rem 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  overflow: auto;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface-a);
+
+  th {
+    padding: 0.85rem 1rem;
+    background: var(--surface-c);
+    border-bottom: 1px solid var(--surface-border);
+    text-align: left;
+  }
+
+  td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--surface-border);
+    vertical-align: top;
+  }
+}
+
+@media (max-width: 700px) {
+  .doc-component h1 {
+    font-size: 1.9rem;
+  }
+
+  .full-card {
+    padding: 1rem;
+  }
+}
+
+/* --- modern shell: full width header, sidebar under it, search --- */
+.layout-topbar {
+  margin-left: 0;
+}
+
+.layout-sidebar {
+  top: 70px;
+  height: calc(100vh - 70px);
+  border-right: 1px solid var(--surface-border);
+}
+
+.layout-content {
+  margin-left: 250px;
+}
+
+.topbar-logo {
+  display: inline-flex;
+}
+
+.landing-nav {
+  display: flex;
+}
+
+.landing-topbar-actions {
+  margin-left: 0.75rem;
+}
+
+.topbar-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  min-width: 17rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface-a);
+  color: var(--text-color-secondary);
+
+  .iconify {
+    font-size: 0.9rem;
+  }
+
+  input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text-color);
+    outline: none;
+    font-size: 0.9rem;
+  }
+}
+
+.topbar-search__kbd {
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 6px;
+  background: var(--surface-c);
+  color: var(--text-color-secondary);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.topbar-search__results {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  display: none;
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.4rem;
+  background: var(--surface-a);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.5);
+
+  &.open {
+    display: block;
+  }
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  color: var(--text-color);
+
+  .iconify {
+    color: var(--primaryColor);
+  }
+
+  small {
+    margin-left: auto;
+    color: var(--text-color-secondary);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &:hover,
+  &.active {
+    background: var(--surface-c);
+  }
+}
+
+.search-empty {
+  padding: 0.75rem;
+  color: var(--text-color-secondary);
+  font-size: 0.85rem;
+}
+
+.sidebar-tools {
+  padding: 0.75rem 0.75rem 0;
+}
+
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: var(--surface-b);
+  color: var(--text-color-secondary);
+
+  input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text-color);
+    outline: none;
+    font-size: 0.85rem;
+  }
+}
+
+.sidebar-star {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(var(--primaryColorRGBValue), 0.14), transparent);
+  color: var(--text-color);
+
+  b {
+    display: block;
+    font-size: 0.85rem;
+  }
+
+  small {
+    color: var(--text-color-secondary);
+    font-size: 0.72rem;
+  }
+
+  > .iconify:last-child {
+    margin-left: auto;
+    color: var(--text-color-secondary);
+  }
+
+  &:hover {
+    border-color: var(--primaryColor);
+  }
+}
+
+.layout-sidebar .menu-category {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.menu-count {
+  margin-left: auto;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--surface-c);
+  color: var(--text-color-secondary);
+  font-size: 0.72rem;
+}
+
+.layout-sidebar .menu-items a.active::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--primaryColor);
+}
+
+.doc-intro {
+  padding-bottom: 1.5rem;
+}
+
+.doc-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.85rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-color-secondary);
+
+    &:hover {
+      color: var(--primaryColor);
+    }
+  }
+
+  &__current {
+    color: var(--text-color);
+    font-weight: 600;
+  }
+}
+
+.doc-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: 0 0 auto;
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    background: linear-gradient(
+      135deg,
+      rgba(var(--primaryColorRGBValue), 0.26),
+      rgba(var(--primaryColorRGBValue), 0.06)
+    );
+    color: var(--primaryColor);
+    font-size: 1.5rem;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  h1 {
+    margin: 0 0 0.4rem;
+  }
+
+  p {
+    max-width: 46rem;
+    margin: 0;
+    color: var(--text-color-secondary);
+    line-height: 1.6;
+  }
+}
+
+.doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface-card);
+  color: var(--text-color-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+
+  &--success {
+    color: var(--primaryColor);
+    border-color: rgba(var(--primaryColorRGBValue), 0.35);
+    background: rgba(var(--primaryColorRGBValue), 0.12);
+  }
+}
+
+/* modern shell - responsive */
+@media (max-width: 1200px) {
+  .topbar-search {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .landing-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .layout-topbar {
+    height: 70px;
+    flex-wrap: nowrap;
+    padding: 0 1rem;
+  }
+
+  .layout-topbar .menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .layout-content {
+    margin-left: 0;
+  }
+
+  .layout-sidebar {
+    top: 70px;
+    height: calc(100vh - 70px);
+  }
+
+  .layout-footer {
+    padding: 1rem 1.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .buyMeACoffee {
+    display: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.layout-sidebar .layout-menu button.menu-category {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding-right: 0.6rem;
+}
+
+.layout-sidebar .layout-menu button.menu-category .menu-category__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.layout-sidebar .layout-menu button.menu-category .menu-count {
+  margin-left: auto;
+}
+
+.layout-sidebar .layout-menu button.menu-category .menu-category__chevron {
+  flex: 0 0 auto;
+}
+
+.layout-sidebar .menu-category {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-color-secondary);
+  font-family: inherit;
+  text-align: left;
+
+  &__icon {
+    font-size: 0.85rem;
+  }
+
+  &__label {
+    flex: 1;
+    text-align: left;
+  }
+
+  &__chevron {
+    transition: transform 0.2s;
+  }
+
+  &.collapsed &__chevron {
+    transform: rotate(-90deg);
+  }
+
+  &:hover {
+    color: var(--text-color);
+  }
+}
+
+.layout-sidebar .layout-menu .menu-items a {
+  padding-left: 2.1rem;
+}

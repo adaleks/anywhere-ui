@@ -3,6 +3,7 @@ import GetStarted from "./views/GetStarted/GetStarted.js";
 import Home from "./views/Home/Home.js";
 import Components from "./views/Components/Components.js";
 import Documentation from "./views/Documentation/Documentation.js";
+import { COMPONENTS } from "./data/components-meta.js";
 import Theming from "./views/Theming/Theming.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
@@ -236,24 +237,50 @@ const router = async () => {
   view.executeScript();
   document.body.classList.toggle("landing-page", viewPath === "/");
 
-  const currentHash = location.hash || "#/";
+  const sectionByPath = {
+    "/": "Home",
+    "/documentation": "Documentation",
+    "/setup": "Documentation",
+    "/components": "Components",
+    "/theming": "Theming",
+  };
+  const activeSection = sectionByPath[viewPath] ?? "Components";
   document.querySelectorAll(".landing-nav a").forEach((link) => {
-    const target = link.getAttribute("href").replace("/#", "#");
-    link.classList.toggle(
-      "active",
-      target === currentHash || (target === "#/" && currentHash === "#/")
-    );
+    link.classList.toggle("active", link.textContent.trim() === activeSection);
   });
+
+  const activeSidebarLink = document.querySelector(".nav__link.active");
+  if (activeSidebarLink) {
+    const items = activeSidebarLink.closest(".menu-items");
+    const category = items?.previousElementSibling;
+    if (category?.classList.contains("menu-category")) {
+      category.classList.remove("collapsed");
+      items.hidden = false;
+      const label = category
+        .querySelector(".menu-category__label")
+        ?.textContent.trim();
+      if (label) {
+        const collapsedGroups = JSON.parse(
+          localStorage.getItem("sidebarCollapsedGroups") || "{}"
+        );
+        collapsedGroups[label] = false;
+        localStorage.setItem(
+          "sidebarCollapsedGroups",
+          JSON.stringify(collapsedGroups)
+        );
+      }
+    }
+  }
   hideMenu();
 };
 
 // Event listener when the DOM content is loaded
 document.addEventListener("DOMContentLoaded", () => {
   document.body.addEventListener("click", (e) => {
-    if (e.target.matches("[data-link]")) {
+    const link = e.target.closest("[data-link]");
+    if (link) {
       e.preventDefault();
-      // const currentPath = e.target.getAttribute("href");
-      const currentPath = e.target.href.substring(e.target.href.indexOf("#"));
+      const currentPath = link.href.substring(link.href.indexOf("#"));
       previousPathname = removeSecondPartOfUrl(currentPath);
       const path = location.hash;
       if (currentPath === path) return;
@@ -297,6 +324,114 @@ document.addEventListener("DOMContentLoaded", () => {
       const isDark = next.includes("dark");
       wrapper?.classList.toggle("layout-wrapper-dark", isDark);
       wrapper?.classList.toggle("layout-wrapper-light", !isDark);
+    });
+  }
+
+  // Component search in the header
+  const searchInput = document.querySelector("#component-search");
+  const searchResults = document.querySelector("#component-search-results");
+  if (searchInput && searchResults) {
+    const renderResults = (value) => {
+      const query = (value || "").trim().toLowerCase();
+      const matches = COMPONENTS.filter(
+        (component) =>
+          !query ||
+          (component.name + " " + component.category + " " + component.description)
+            .toLowerCase()
+            .includes(query)
+      );
+      searchResults.innerHTML = matches.length
+        ? matches
+            .map(
+              (component) =>
+                `<a class="search-result" href="/#${component.path}" data-link>
+                  <i class="iconify" data-icon="${component.icon}"></i>
+                  <span>${component.name}</span>
+                  <small>${component.category}</small>
+                </a>`
+            )
+            .join("")
+        : '<div class="search-empty">No components found</div>';
+      searchResults.classList.add("open");
+    };
+
+    searchInput.addEventListener("focus", () => renderResults(searchInput.value));
+    searchInput.addEventListener("input", () => renderResults(searchInput.value));
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".topbar-search")) {
+        searchResults.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchInput.focus();
+        searchInput.select?.();
+      }
+      if (event.key === "Escape") {
+        searchResults.classList.remove("open");
+        searchInput.blur();
+      }
+    });
+  }
+
+  // Sidebar: per-group counters, collapsible groups and the local filter
+  const sidebar = document.querySelector(".layout-sidebar");
+  if (sidebar) {
+    const collapsedGroups = JSON.parse(
+      localStorage.getItem("sidebarCollapsedGroups") || "{}"
+    );
+
+    sidebar.querySelectorAll(".menu-category").forEach((category) => {
+      const items = category.nextElementSibling;
+      if (!items || !items.classList.contains("menu-items")) return;
+
+      const count = items.querySelectorAll(".nav__link").length;
+      const badge = document.createElement("span");
+      badge.className = "menu-count";
+      badge.textContent = count;
+      const chevron = category.querySelector(".menu-category__chevron");
+      if (chevron) chevron.before(badge);
+      else category.appendChild(badge);
+
+      const label =
+        category.querySelector(".menu-category__label")?.textContent.trim() ||
+        "";
+      if (collapsedGroups[label]) {
+        category.classList.add("collapsed");
+        items.hidden = true;
+      }
+
+      category.addEventListener("click", () => {
+        const collapsed = category.classList.toggle("collapsed");
+        items.hidden = collapsed;
+        collapsedGroups[label] = collapsed;
+        localStorage.setItem(
+          "sidebarCollapsedGroups",
+          JSON.stringify(collapsedGroups)
+        );
+      });
+    });
+
+    const sidebarFilter = sidebar.querySelector("#sidebar-search");
+    sidebarFilter?.addEventListener("input", () => {
+      const query = sidebarFilter.value.trim().toLowerCase();
+      sidebar.querySelectorAll(".menu-items").forEach((items) => {
+        let visible = 0;
+        items.querySelectorAll(".nav__link").forEach((link) => {
+          const match = !query || link.textContent.toLowerCase().includes(query);
+          link.hidden = !match;
+          if (match) visible++;
+        });
+        items.hidden = visible === 0;
+        const category = items.previousElementSibling;
+        if (category && category.classList.contains("menu-category")) {
+          category.hidden = visible === 0;
+          if (query) {
+            category.classList.remove("collapsed");
+          }
+        }
+      });
     });
   }
 
