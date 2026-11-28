@@ -30,6 +30,7 @@
 - MultiSelect showcase page returns 404 on GitHub Pages (case-sensitive path) [#113](https://github.com/adaleks/anywhere-ui/issues/113)
 - Fix showcase boot flash (shell, theme and primary color) [#119](https://github.com/adaleks/anywhere-ui/issues/119)
 - Fix landing dropdown clipped by the hero section [#122](https://github.com/adaleks/anywhere-ui/issues/122)
+- InputNumber spinner buttons do not emit valueChange [#131](https://github.com/adaleks/anywhere-ui/issues/131)
 
  **Documentations:**
 
