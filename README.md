@@ -1,55 +1,163 @@
 # AnywhereUI
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![npm version](https://img.shields.io/npm/v/@anywhere-ui/core/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/core)
 [![npm downloads](https://img.shields.io/npm/dm/@anywhere-ui/core.svg)](https://www.npmjs.com/package/@anywhere-ui/core)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Tests](https://github.com/adaleks/anywhere-ui/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/adaleks/anywhere-ui/actions/workflows/test.yml)
 
-<img width="1000" src="https://i.imgur.com/TCD5UXW.png">
+**Rich Web Components. Any Framework.**
 
-Rich web components, includes framework bindings.
+AnywhereUI is a set of customizable [Web Components](https://www.webcomponents.org/introduction)
+built with [Stencil](https://stenciljs.com/), with thin bindings for Angular, React and Vue.
+Style it once with CSS variables and use it everywhere — no framework lock-in.
 
-AnywhereUI is based on [Web Components](https://www.webcomponents.org/introduction) and comes with many significant performance, usability, and feature improvements over the past versions.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/showcase-dark.png">
+  <img src="assets/readme/showcase-light.png" alt="AnywhereUI showcase: landing page with live components, themes and framework bindings">
+</picture>
 
-Visit the [AnywhereUI Website](https://adaleks.github.io/anywhere-ui-showcase-production) for general information, demos and documentation.
+- **Live demo:** [production](https://adaleks.github.io/anywhere-ui-showcase-production/) ·
+  [preview](https://adaleks.github.io/anywhere-ui-showcase-preview/)
+- **Documentation:** [Get Started](https://adaleks.github.io/anywhere-ui-showcase-production/#/setup),
+  [Components](https://adaleks.github.io/anywhere-ui-showcase-production/#/components),
+  [Theming](https://adaleks.github.io/anywhere-ui-showcase-production/#/theming)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
-### Packages
+## Features
 
-| Project     | Package                                                                      | Version                                                                                                                        |                   Links                   |
-| ----------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------: |
-| **Core**    | [`@anywhere-ui/core`](https://www.npmjs.com/package/@anywhere-ui/core)       | [![version](https://img.shields.io/npm/v/@anywhere-ui/core/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/core)       |  [`README.md`](packages/core/README.md)   |
+- Framework agnostic Web Components — use them in Angular, React, Vue or plain HTML
+- Rich components: dropdowns, listbox, multiselect, virtual scroller, tab view and more
+- Theming through CSS variables and shadow parts: 8 color themes, light and dark modes
+- Accessible, keyboard friendly and written in TypeScript
+- Small bindings for Angular, React and Vue on top of the same core
+
+## Packages
+
+| Project     | Package                                                                      | Version                                                                                                                        | Links                                     |
+| ----------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| **Core**    | [`@anywhere-ui/core`](https://www.npmjs.com/package/@anywhere-ui/core)       | [![version](https://img.shields.io/npm/v/@anywhere-ui/core/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/core)       | [`README.md`](packages/core/README.md)    |
 | **Angular** | [`@anywhere-ui/angular`](https://www.npmjs.com/package/@anywhere-ui/angular) | [![version](https://img.shields.io/npm/v/@anywhere-ui/angular/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/angular) | [`README.md`](packages/angular/README.md) |
-| **Vue**     | [`@anywhere-ui/vue`](https://www.npmjs.com/package/@anywhere-ui/vue)         | [![version](https://img.shields.io/npm/v/@anywhere-ui/vue/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/vue)         |   [`README.md`](packages/vue/README.md)   |
-| **React**   | [`@anywhere-ui/react`](https://www.npmjs.com/package/@anywhere-ui/react)     | [![version](https://img.shields.io/npm/v/@anywhere-ui/react/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/react)     |  [`README.md`](packages/react/README.md)  |
+| **React**   | [`@anywhere-ui/react`](https://www.npmjs.com/package/@anywhere-ui/react)     | [![version](https://img.shields.io/npm/v/@anywhere-ui/react/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/react)     | [`README.md`](packages/react/README.md)   |
+| **Vue**     | [`@anywhere-ui/vue`](https://www.npmjs.com/package/@anywhere-ui/vue)         | [![version](https://img.shields.io/npm/v/@anywhere-ui/vue/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/vue)         | [`README.md`](packages/vue/README.md)     |
 
-## Getting Started
+## Quick start
 
-To start building a new AnywhereUI web component using Stencil, fork this repo and clone to a new directory.
-
-Navigate into the project directory:
+### Vanilla / any bundler
 
 ```bash
-cd anywhere-ui
+npm i @anywhere-ui/core
 ```
 
-Install dependencies:
+```js
+import { defineCustomElements } from "@anywhere-ui/core/loader";
+
+defineCustomElements();
+```
+
+```html
+<any-button label="Hello" icon="fa-solid:hand"></any-button>
+```
+
+### Angular
 
 ```bash
-npm install
+npm i @anywhere-ui/core @anywhere-ui/angular
 ```
 
-Start project:
+```ts
+import { NgModule } from "@angular/core";
+import { AnywhereUiModule } from "@anywhere-ui/angular";
+
+@NgModule({
+  imports: [AnywhereUiModule.forRoot()],
+})
+export class AppModule {}
+```
+
+```html
+<any-input-text [(ngModel)]="value" placeholder="Type here"></any-input-text>
+```
+
+### React
 
 ```bash
-npm start
+npm i @anywhere-ui/core @anywhere-ui/react
 ```
 
-To build the component for production, run:
+```tsx
+import { setupAnywhereUIReact, AnyButton } from "@anywhere-ui/react";
+
+setupAnywhereUIReact();
+
+export const App = () => <AnyButton label="Hello" />;
+```
+
+### Vue
 
 ```bash
-npm run build
+npm i @anywhere-ui/core @anywhere-ui/vue
 ```
 
-To run the unit tests for the components, run:
+```ts
+import { createApp } from "vue";
+import { AnywhereUIVue } from "@anywhere-ui/vue";
+
+createApp(App).use(AnywhereUIVue).mount("#app");
+```
+
+```html
+<any-button label="Hello"></any-button>
+```
+
+## Theming
+
+Components consume the theme through CSS variables, so you can override just what you need:
+
+```css
+:root {
+  --primaryColor: #16a34a;
+  --primaryDarkColor: #12823b;
+  --primaryDarkerColor: #0f6b31;
+  --primaryColorRGBValue: 22, 163, 74;
+}
+```
+
+The showcase ships with 8 color themes (violet, purple and Bootstrap palettes, light and dark),
+surface presets, design themes (Material / Sharp / Soft) and typography styles. See the
+[Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/#/theming) for the full token list,
+or the theme sources in [`packages/core/src/themes`](packages/core/src/themes).
+
+## Components
+
+`Checkbox` · `Dropdown` · `InputSwitch` · `InputText` · `InputTextarea` · `InputNumber` · `Listbox` ·
+`MultiSelect` · `RadioButton` · `Button` · `VirtualScroller` · `TabView` · `Badge` · `RippleEffect`
+
+Every component is documented with live examples, an API table, events, CSS custom properties and
+shadow parts:
+
+![Component documentation](assets/readme/docs-dark.png)
+
+## Development
+
+Requirements: **Node.js >= 22.22.3** (the repository uses Node 26 via `.nvmrc`) and npm 11 workspaces.
 
 ```bash
-npm test
+npm install        # install all workspaces
+npm start          # Stencil dev server + Sass watch on http://127.0.0.1:3333
+npm run build      # production build of the core and the framework bindings
+npm test           # unit tests (Vitest via @stencil/vitest)
+npm run test:e2e   # browser tests (Playwright via @stencil/playwright)
 ```
+
+The showcase app lives in `packages/core` (`src/app`, `src/components/app-showcase`), while the
+component sources and themes live in `packages/core/src/components` and `packages/core/src/themes`.
+
+## Contributing
+
+Issues and pull requests are welcome. `main` is protected: create a branch, push it and open a PR.
+Please add tests for component changes and run `npm test` before opening the PR. For repository
+conventions and the release workflow, see [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT](LICENSE)
