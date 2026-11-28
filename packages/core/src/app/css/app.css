@@ -3026,6 +3026,7 @@ html {
 body {
   line-height: 1.6;
   letter-spacing: -0.005em;
+  font-weight: 450;
 }
 
 h1,
@@ -3080,6 +3081,29 @@ html.style-editorial .doc-hero h1 {
 }
 html.style-editorial h2 {
   font-size: 1.6rem;
+}
+
+/* primary color as text: keep AA contrast on the current surface */
+:root {
+  --primaryTextOnSurface: var(--primaryColor);
+  --primaryTextOnSurface: color-mix(in srgb, var(--primaryColor) 72%, #000);
+}
+
+:root[data-theme*=dark] {
+  --primaryTextOnSurface: var(--primaryColor);
+  --primaryTextOnSurface: color-mix(in srgb, var(--primaryColor) 68%, #fff);
+}
+
+.layout-sidebar .layout-menu .menu-items a.nav__link.active {
+  color: var(--primaryTextOnSurface) !important;
+}
+
+.layout-config .segmented__item.active {
+  color: var(--primaryTextOnSurface) !important;
+}
+
+.topbar-logo span {
+  color: var(--primaryTextOnSurface);
 }
 
 :root[data-design=material] {
