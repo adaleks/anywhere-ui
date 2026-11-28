@@ -275,6 +275,16 @@ const router = async () => {
     }
   }
   hideMenu();
+
+  // Hide the boot loader and reveal the shell only after the view is rendered.
+  const bootLoader = document.querySelector(".loader");
+  if (bootLoader) bootLoader.style.display = "none";
+
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      document.documentElement.style.visibility = "visible";
+    })
+  );
 };
 
 // Event listener when the DOM content is loaded
@@ -541,8 +551,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // The stylesheet keeps <html> hidden to avoid a flash of unstyled content;
   // reveal the app as soon as the router is ready.
-  document.documentElement.style.visibility = "visible";
-
-  // Initial router call
+    // Initial router call (reveals the page once the view is rendered)
   router();
 });
