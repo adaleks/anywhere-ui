@@ -52,7 +52,8 @@ export const addEventListener = (
     const win = window as any;
     const config = win && win.AnywhereUI && win.AnywhereUI.config;
     if (config) {
-      const ael = config.get("_ael");
+      const ael =
+        typeof config.get === "function" ? config.get("_ael") : config._ael;
       if (ael) {
         return ael(el, eventName, callback, opts);
       } else if (config._ael) {
@@ -74,7 +75,8 @@ export const removeEventListener = (
     const win = window as any;
     const config = win && win.AnywhereUI && win.AnywhereUI.config;
     if (config) {
-      const rel = config.get("_rel");
+      const rel =
+        typeof config.get === "function" ? config.get("_rel") : config._rel;
       if (rel) {
         return rel(el, eventName, callback, opts);
       } else if (config._rel) {

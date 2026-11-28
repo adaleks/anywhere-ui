@@ -360,6 +360,7 @@ export class AnyDropdown {
 
   onClearClick(_e: MouseEvent) {
     this.value = null;
+    this.valueChange.emit({ originalEvent: _e, value: null });
     // this.focus = false;
   }
 
@@ -371,6 +372,10 @@ export class AnyDropdown {
     ) as HTMLElement;
     this.selectedOptionLabel = label;
     this.value = event.detail.value;
+    this.valueChange.emit({
+      originalEvent: event.detail.originalEvent,
+      value: this.value,
+    });
     if (this.selectedOptionLabel) {
       labelEl.classList.remove("any-placeholder");
     } else {

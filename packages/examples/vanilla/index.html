@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnywhereUI · Vanilla example</title>
+    <script src="https://code.iconify.design/2/2.1.0/iconify.min.js"></script>
+      <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand"><span>ANY</span>WHEREUI · Vanilla</div>
+        <label class="theme-select">
+          Theme
+          <select id="theme">
+            <option value="">Violet (default)</option>
+            <option value="anywhere-default-dark-violet">Violet dark</option>
+            <option value="anywhere-default-light-purple">Purple light</option>
+            <option value="anywhere-default-dark-purple">Purple dark</option>
+            <option value="bootstrap4-light-blue">Bootstrap light blue</option>
+            <option value="bootstrap4-light-purple">Bootstrap light purple</option>
+            <option value="bootstrap4-dark-blue">Bootstrap dark blue</option>
+            <option value="bootstrap4-dark-purple">Bootstrap dark purple</option>
+          </select>
+        </label>
+      </header>
+
+      <h1>All components in plain HTML</h1>
+      <p class="lead">
+        The same <code>@anywhere-ui/core</code> custom elements, registered with
+        <code>defineCustomElements()</code>. Every value change is written to the output next to the
+        component.
+      </p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Button</h2>
+          <div class="row">
+            <any-button id="btn-primary" label="Primary" icon="fa-solid:arrow-right" icon-pos="right"></any-button>
+            <any-button label="Outlined" style-class="any-button-outlined"></any-button>
+            <any-button label="Disabled" disabled="true"></any-button>
+          </div>
+          <output id="btn-count" class="output">clicks: 0</output>
+        </section>
+
+        <section class="card">
+          <h2>InputText</h2>
+          <div class="stack">
+            <any-input-text id="input-text" label="Name" float-label="true"></any-input-text>
+            <any-input-text placeholder="Disabled" disabled="true"></any-input-text>
+            <any-input-text placeholder="Readonly" readonly="true"></any-input-text>
+          </div>
+          <output id="input-text-value" class="output">value: —</output>
+        </section>
+
+        <section class="card">
+          <h2>InputTextarea</h2>
+          <div class="stack">
+            <any-input-textarea id="textarea" rows="3" auto-resize="true" placeholder="Message"></any-input-textarea>
+            <any-input-textarea rows="2" disabled="true" placeholder="Disabled"></any-input-textarea>
+          </div>
+          <output id="textarea-value" class="output">value: —</output>
+        </section>
+
+        <section class="card">
+          <h2>InputNumber</h2>
+          <div class="stack">
+            <any-input-number id="input-number" value="5" show-buttons="true" min="0" max="100" step="5"></any-input-number>
+          </div>
+          <output id="input-number-value" class="output">value: 5</output>
+        </section>
+
+        <section class="card">
+          <h2>InputSwitch</h2>
+          <div class="stack">
+            <any-input-switch id="switch" checked="true"></any-input-switch>
+            <any-input-switch disabled="true"></any-input-switch>
+          </div>
+          <output id="switch-value" class="output">checked: true</output>
+        </section>
+
+        <section class="card">
+          <h2>Checkbox</h2>
+          <div class="stack">
+            <any-checkbox id="checkbox" binary="true" label="Accept terms" checked="true"></any-checkbox>
+            <any-checkbox binary="true" label="Disabled" disabled="true"></any-checkbox>
+          </div>
+          <output id="checkbox-value" class="output">checked: true</output>
+        </section>
+
+        <section class="card">
+          <h2>RadioButton</h2>
+          <div class="stack">
+            <any-radio-group id="radio-group" name="framework" value="angular">
+              <any-radio-button name="framework" value="angular" label="Angular"></any-radio-button>
+              <any-radio-button name="framework" value="vue" label="Vue"></any-radio-button>
+            </any-radio-group>
+          </div>
+          <output id="radio-value" class="output">value: angular</output>
+        </section>
+
+        <section class="card">
+          <h2>Dropdown</h2>
+          <any-dropdown
+            id="dropdown"
+            placeholder="Select a framework"
+            filter="true"
+            show-clear="true"
+          ></any-dropdown>
+          <output id="dropdown-value" class="output">value: —</output>
+        </section>
+
+        <section class="card">
+          <h2>Listbox</h2>
+          <any-listbox id="listbox" filter="true"></any-listbox>
+          <output id="listbox-value" class="output">value: —</output>
+        </section>
+
+        <section class="card">
+          <h2>MultiSelect</h2>
+          <any-multiselect
+            id="multiselect"
+            placeholder="Select languages"
+            filter="true"
+            show-clear="true"
+            show-toggle-all="true"
+          ></any-multiselect>
+          <output id="multiselect-value" class="output">value: —</output>
+        </section>
+
+        <section class="card">
+          <h2>TabView</h2>
+          <any-tab-view id="tabview">
+            <any-tab-panel header="One"><p class="muted">First panel</p></any-tab-panel>
+            <any-tab-panel header="Two"><p class="muted">Second panel</p></any-tab-panel>
+            <any-tab-panel header="Three"><p class="muted">Third panel</p></any-tab-panel>
+          </any-tab-view>
+          <output id="tab-value" class="output">active: One</output>
+        </section>
+
+        <section class="card">
+          <h2>VirtualScroller</h2>
+          <any-virtual-scroller id="virtual-scroller" scroller-height="180px" item-size="32">
+            <div slot="item" class="scroller-item">#=item.label#</div>
+          </any-virtual-scroller>
+          <output id="virtual-value" class="output">items: 0</output>
+        </section>
+
+        <section class="card">
+          <h2>Badge</h2>
+          <div class="row">
+            <any-badge value="New" severity="success"></any-badge>
+            <any-badge value="Stable"></any-badge>
+            <any-badge value="Beta" severity="warning" size="lg"></any-badge>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>RippleEffect</h2>
+          <div class="ripple-box" id="ripple-box">
+            Click me
+            <any-ripple-effect></any-ripple-effect>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        Rendered with @anywhere-ui/core · all 14 components, with the live values from their
+        <code>valueChange</code> events.
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
