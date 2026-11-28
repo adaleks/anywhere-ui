@@ -50,24 +50,9 @@ body.landing-page {
 
 .landing-hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   padding: 5rem 4rem 4.5rem;
   background: var(--surface-b);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -35% -15% auto auto;
-    width: 65rem;
-    height: 55rem;
-    background: radial-gradient(
-      closest-side,
-      rgba(var(--primaryColorRGBValue), 0.42),
-      transparent 100%
-    );
-    filter: blur(30px);
-    pointer-events: none;
-  }
 
   &__inner {
     position: relative;
@@ -98,6 +83,33 @@ body.landing-page {
     background: linear-gradient(180deg, transparent, var(--surface-b));
     pointer-events: none;
   }
+}
+
+.landing-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -35% -15% auto auto;
+    width: 65rem;
+    height: 55rem;
+    background: radial-gradient(
+      closest-side,
+      rgba(var(--primaryColorRGBValue), 0.42),
+      transparent 100%
+    );
+    filter: blur(30px);
+  }
+}
+
+.landing-card--controls {
+  position: relative;
+  z-index: 5;
 }
 
 .landing-eyebrow {
