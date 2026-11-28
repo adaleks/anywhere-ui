@@ -28,6 +28,7 @@
 - Fix deploy workflow: expired PAT and npm 6 shadowing the workflow npm [#97](https://github.com/adaleks/anywhere-ui/issues/97)
 - MultiSelect showcase page returns 404 on GitHub Pages (case-sensitive path) [#113](https://github.com/adaleks/anywhere-ui/issues/113)
 - Fix showcase boot flash (shell, theme and primary color) [#119](https://github.com/adaleks/anywhere-ui/issues/119)
+- Fix landing dropdown clipped by the hero section [#122](https://github.com/adaleks/anywhere-ui/issues/122)
 
  **Documentations:**
 
