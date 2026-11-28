@@ -1,0 +1,180 @@
+<div class="landing">
+  <section class="landing-hero">
+    <div class="landing-hero__inner">
+      <div class="landing-hero__copy">
+        <span class="landing-eyebrow">
+          <i class="iconify" data-icon="fa-brands:github"></i>
+          Open Source
+        </span>
+        <h1 class="landing-title">
+          Build interfaces<br />
+          <span class="landing-title__accent">without limits.</span>
+        </h1>
+        <p class="landing-lead">Rich Web Components. Any Framework.</p>
+        <p class="landing-description">
+          A powerful collection of customizable Web Components built with Stencil — ready for Angular,
+          React, Vue and more.
+        </p>
+        <div class="landing-actions">
+          <any-button id="landing-explore" label="Explore Components" icon="fa-solid:arrow-right"
+            icon-pos="right"></any-button>
+          <any-button id="landing-start" label="Get Started" icon="fa-solid:book"
+            style-class="any-button-outlined"></any-button>
+        </div>
+        <div class="landing-stack">
+          <span><i class="iconify" data-icon="fa-solid:cube"></i> Stencil</span>
+          <span><i class="iconify" data-icon="fa-brands:angular"></i> Angular</span>
+          <span><i class="iconify" data-icon="fa-brands:react"></i> React</span>
+          <span><i class="iconify" data-icon="fa-brands:vuejs"></i> Vue</span>
+        </div>
+      </div>
+
+      <div class="landing-hero__visual">
+        <div class="landing-card landing-card--tabs">
+          <any-tab-view id="landing-tabs">
+            <any-tab-panel header="Tab One">
+              <div class="landing-panel">
+                <span class="landing-panel__dot"></span>
+                <div>
+                  <strong>Tab One</strong>
+                  <p>Composable panels, keyboard friendly tabs.</p>
+                </div>
+              </div>
+            </any-tab-panel>
+            <any-tab-panel header="Tab Two">
+              <div class="landing-panel">
+                <span class="landing-panel__dot"></span>
+                <div>
+                  <strong>Tab Two</strong>
+                  <p>Every panel is a plain web component.</p>
+                </div>
+              </div>
+            </any-tab-panel>
+            <any-tab-panel header="Tab Three">
+              <div class="landing-panel">
+                <span class="landing-panel__dot"></span>
+                <div>
+                  <strong>Tab Three</strong>
+                  <p>Works with Angular, React and Vue.</p>
+                </div>
+              </div>
+            </any-tab-panel>
+          </any-tab-view>
+        </div>
+
+        <div class="landing-card landing-card--controls">
+          <div class="landing-control">
+            <span>Notifications</span>
+            <any-input-switch id="landing-switch" checked="true"></any-input-switch>
+          </div>
+          <any-dropdown id="landing-dropdown"></any-dropdown>
+        </div>
+
+        <div class="landing-card landing-card--code">
+          <div class="landing-code__bar">
+            <span class="landing-code__dot"></span>
+            <span class="landing-code__dot"></span>
+            <span class="landing-code__dot"></span>
+          </div>
+          <pre class="landing-code"><code class="language-markup">&lt;any-button theme="primary"&gt;
+  Get Started
+&lt;/any-button&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section landing-why">
+    <span class="landing-section__eyebrow">Why AnywhereUI?</span>
+    <h2 class="landing-section__title">A modern UI library for modern developers</h2>
+    <div class="landing-features">
+      <div class="landing-feature">
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:bolt"></i></span>
+        <h3>Framework Agnostic</h3>
+        <p>One set of Web Components for Angular, React, Vue and more.</p>
+      </div>
+      <div class="landing-feature">
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:gem"></i></span>
+        <h3>Rich Components</h3>
+        <p>Advanced functionality out of the box, from dropdowns to virtual lists.</p>
+      </div>
+      <div class="landing-feature">
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:palette"></i></span>
+        <h3>Customizable</h3>
+        <p>Powerful theming with CSS variables and shadow parts.</p>
+      </div>
+      <div class="landing-feature">
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:code"></i></span>
+        <h3>Developer Friendly</h3>
+        <p>TypeScript, great docs and a predictable API.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section landing-gallery">
+    <div class="landing-gallery__intro">
+      <span class="landing-section__eyebrow">Components at a glance</span>
+      <h2 class="landing-section__title">Powerful components for every project.</h2>
+      <p class="landing-description">From forms to data visualization, AnywhereUI has you covered.</p>
+      <any-button id="landing-browse" label="Browse all components" icon="fa-solid:arrow-right"
+        icon-pos="right"></any-button>
+    </div>
+    <div class="landing-gallery__grid">
+      <div class="landing-gallery__card">
+        <div class="landing-mini">
+          <any-checkbox label="Accept terms" checked="true"></any-checkbox>
+        </div>
+        <h3>Form Components</h3>
+        <p>Checkbox, Input, Dropdown</p>
+      </div>
+      <div class="landing-gallery__card">
+        <div class="landing-mini landing-mini--column">
+          <any-input-text placeholder="Search…"></any-input-text>
+          <any-badge value="New" severity="success"></any-badge>
+        </div>
+        <h3>Data Components</h3>
+        <p>VirtualScroller, Listbox</p>
+      </div>
+      <div class="landing-gallery__card">
+        <div class="landing-mini">
+          <any-tab-view id="landing-mini-tabs">
+            <any-tab-panel header="One"><span class="landing-mini__text">One</span></any-tab-panel>
+            <any-tab-panel header="Two"><span class="landing-mini__text">Two</span></any-tab-panel>
+            <any-tab-panel header="Three"><span class="landing-mini__text">Three</span></any-tab-panel>
+          </any-tab-view>
+        </div>
+        <h3>Navigation</h3>
+        <p>TabView, Menu</p>
+      </div>
+      <div class="landing-gallery__card">
+        <div class="landing-mini">
+          <any-button label="Primary"></any-button>
+          <any-button label="Success" style-class="any-button-success"></any-button>
+        </div>
+        <h3>UI Elements</h3>
+        <p>Button, Badge, Ripple</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="landing-footer__top">
+      <span class="landing-footer__label">Compatible with your favorite frameworks</span>
+      <div class="landing-frameworks__logos">
+        <span><i class="iconify" data-icon="fa-solid:cube"></i> Stencil</span>
+        <span><i class="iconify" data-icon="fa-brands:angular"></i> Angular</span>
+        <span><i class="iconify" data-icon="fa-brands:react"></i> React</span>
+        <span><i class="iconify" data-icon="fa-brands:vuejs"></i> Vue</span>
+      </div>
+      <any-button id="landing-cta" label="Get Started" icon="fa-solid:arrow-right" icon-pos="right"></any-button>
+    </div>
+    <div class="landing-footer__bottom">
+      <span>AnywhereUI v<span class="landing-version"></span> by <b>AdaleksTech</b></span>
+      <div class="landing-footer__links">
+        <a href="/#/setup" data-link>Documentation</a>
+        <a href="https://github.com/adaleks/anywhere-ui" target="_blank">GitHub</a>
+        <a href="https://github.com/adaleks/anywhere-ui/blob/main/CHANGELOG.md" target="_blank">Changelog</a>
+      </div>
+    </div>
+  </footer>
+</div>

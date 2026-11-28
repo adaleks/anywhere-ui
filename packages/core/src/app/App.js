@@ -1,5 +1,6 @@
 // Import statements for various views
 import GetStarted from "./views/GetStarted/GetStarted.js";
+import Home from "./views/Home/Home.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -74,7 +75,9 @@ const onMenuButtonClick = () => {
 
 // Function to update the active state of menu items based on the current path
 const updateMenuActiveState = (currentPath) => {
-  const menuItems = document.querySelectorAll("[data-link]");
+  // Only the sidebar navigation; the landing header has its own active-state
+  // logic in router() (tagging every [data-link] used to mark all three items).
+  const menuItems = document.querySelectorAll(".nav__link[data-link]");
   menuItems.forEach(function (item) {
     item.classList.remove("active");
     if (location.hash === "") {
@@ -108,6 +111,10 @@ const router = async () => {
   const routes = [
     {
       path: "/",
+      view: Home,
+    },
+    {
+      path: "/setup",
       view: GetStarted,
     },
     {
@@ -212,6 +219,16 @@ const router = async () => {
   }
 
   view.executeScript();
+  document.body.classList.toggle("landing-page", viewPath === "/");
+
+  const currentHash = location.hash || "#/";
+  document.querySelectorAll(".landing-nav a").forEach((link) => {
+    const target = link.getAttribute("href").replace("/#", "#");
+    link.classList.toggle(
+      "active",
+      target === currentHash || (target === "#/" && currentHash === "#/")
+    );
+  });
   hideMenu();
 };
 
@@ -229,6 +246,44 @@ document.addEventListener("DOMContentLoaded", () => {
       updateMenuActiveState(currentPath);
     }
   });
+
+  // Theme quick toggle in the topbar: keeps the current theme family and only
+  // flips its light/dark variant.
+  const THEME_PAIRS = {
+    "": "anywhere-default-dark-violet",
+    "anywhere-default-dark-violet": "",
+    "anywhere-default-light-purple": "anywhere-default-dark-purple",
+    "anywhere-default-dark-purple": "anywhere-default-light-purple",
+    "bootstrap4-light-blue": "bootstrap4-dark-blue",
+    "bootstrap4-dark-blue": "bootstrap4-light-blue",
+    "bootstrap4-light-purple": "bootstrap4-dark-purple",
+    "bootstrap4-dark-purple": "bootstrap4-light-purple",
+  };
+
+  const themeToggle = document.querySelector("#landing-theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const wrapper = document.querySelector(".layout-wrapper");
+      const current = html.getAttribute("data-theme") || "";
+      let next = THEME_PAIRS[current];
+      if (next === undefined) {
+        next = current.includes("dark")
+          ? current.replace("dark", "light")
+          : current.replace("light", "dark");
+      }
+      if (next) {
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("anywhereTheme", next);
+      } else {
+        html.removeAttribute("data-theme");
+        localStorage.removeItem("anywhereTheme");
+      }
+      const isDark = next.includes("dark");
+      wrapper?.classList.toggle("layout-wrapper-dark", isDark);
+      wrapper?.classList.toggle("layout-wrapper-light", !isDark);
+    });
+  }
 
   // Event listener for the menu button
   let menuButton = document.querySelector(".menu-button");
