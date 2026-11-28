@@ -66,11 +66,24 @@ export const PRIMARY_COLORS = [
   { label: "Violet", value: "#8f00ff" },
   { label: "Indigo", value: "#4f46e5" },
   { label: "Blue", value: "#2563eb" },
+  { label: "Sky", value: "#0ea5e9" },
+  { label: "Cyan", value: "#06b6d4" },
   { label: "Teal", value: "#0d9488" },
+  { label: "Emerald", value: "#10b981" },
   { label: "Green", value: "#16a34a" },
+  { label: "Lime", value: "#65a30d" },
   { label: "Amber", value: "#d97706" },
+  { label: "Yellow", value: "#eab308" },
   { label: "Orange", value: "#ea580c" },
+  { label: "Rose", value: "#e11d48" },
   { label: "Pink", value: "#db2777" },
+  { label: "Fuchsia", value: "#c026d3" },
+];
+
+export const STYLE_PRESETS = [
+  { id: "default", label: "Default" },
+  { id: "compact", label: "Compact" },
+  { id: "editorial", label: "Editorial" },
 ];
 
 export const THEME_FAMILIES = [
@@ -85,4 +98,11 @@ export const SURFACE_PRESETS = [
   { id: "neutral", label: "Neutral", hue: 0, saturation: 0 },
   { id: "slate", label: "Slate", hue: 215, saturation: 16 },
   { id: "warm", label: "Warm", hue: 32, saturation: 16 },
+];
+
+export const DESIGN_PRESETS = [
+  { id: "default", label: "Default" },
+  { id: "material", label: "Material" },
+  { id: "sharp", label: "Sharp" },
+  { id: "soft", label: "Soft" },
 ];

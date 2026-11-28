@@ -686,3 +686,28 @@ code[class*="language-"] {
     monospace;
   font-size: 0.85rem;
 }
+
+/* typography style presets */
+html.style-compact {
+  font-size: 13px;
+}
+
+html.style-editorial {
+  h1,
+  h2,
+  h3,
+  h4,
+  .doc-hero h1 {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    letter-spacing: 0;
+  }
+
+  .doc-hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+}

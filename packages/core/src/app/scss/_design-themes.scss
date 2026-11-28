@@ -1,0 +1,33 @@
+// Design themes: shape, elevation and typography sets layered on the color themes.
+
+:root[data-design="material"] {
+  --font-family: "Roboto", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --borderRadius: 4px;
+  --roundedButtonBorderRadius: 4px;
+  --inputSwitchBorderRadius: 30px;
+  --raisedButtonShadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --inputOverlayDownShadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+  --focusShadow: 0 0 0 0.2rem var(--focusOutlineColor);
+}
+
+:root[data-design="sharp"] {
+  --font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --borderRadius: 0px;
+  --roundedButtonBorderRadius: 0px;
+  --inputSwitchBorderRadius: 2px;
+  --raisedButtonShadow: none;
+  --inputOverlayDownShadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  --focusShadow: 0 0 0 1px var(--focusOutlineColor);
+}
+
+:root[data-design="soft"] {
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --borderRadius: 12px;
+  --roundedButtonBorderRadius: 999px;
+  --inputSwitchBorderRadius: 30px;
+  --raisedButtonShadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  --inputOverlayDownShadow: 0 18px 38px -18px rgba(0, 0, 0, 0.4);
+  --focusShadow: 0 0 0 0.25rem var(--focusOutlineColor);
+}

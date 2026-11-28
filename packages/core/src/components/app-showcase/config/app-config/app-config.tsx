@@ -1,6 +1,8 @@
 import { Component, h, Element, State } from "@stencil/core";
 import {
+  DESIGN_PRESETS,
   PRIMARY_COLORS,
+  STYLE_PRESETS,
   SURFACE_PRESETS,
   THEME_FAMILIES,
 } from "../../../../app/data/themes";
@@ -165,6 +167,12 @@ export class AppConfig {
     const storedPrimary = this.storage?.getItem("anywherePrimaryColor");
     if (storedPrimary) this.applyPrimary(storedPrimary);
 
+    const storedDesign = this.storage?.getItem("anywhereDesign");
+    if (storedDesign) this.applyDesign(storedDesign);
+
+    const storedStyle = this.storage?.getItem("anywhereStyle");
+    if (storedStyle) this.applyStyle(storedStyle);
+
     const storedSurface = this.storage?.getItem("anywhereSurface");
     if (storedSurface && storedSurface !== "default") {
       this.applySurface(storedSurface);
@@ -225,6 +233,20 @@ export class AppConfig {
       el.addEventListener("click", () => {
         const id = el.getAttribute("data-surface");
         if (id) this.applySurface(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-design]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-design");
+        if (id) this.applyDesign(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-style]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-style");
+        if (id) this.applyStyle(id);
       });
     });
 
@@ -451,6 +473,26 @@ export class AppConfig {
     this.updatePanelState();
   }
 
+  private applyDesign(id: string) {
+    const preset = DESIGN_PRESETS.find((entry) => entry.id === id);
+    if (!preset) return;
+    const root = document.documentElement;
+    if (preset.id === "default") root.removeAttribute("data-design");
+    else root.setAttribute("data-design", preset.id);
+    localStorage.setItem("anywhereDesign", preset.id);
+    this.updatePanelState();
+  }
+
+  private applyStyle(id: string) {
+    const preset = STYLE_PRESETS.find((entry) => entry.id === id);
+    if (!preset) return;
+    const root = document.documentElement;
+    root.classList.remove("style-compact", "style-editorial");
+    if (preset.id !== "default") root.classList.add(`style-${preset.id}`);
+    localStorage.setItem("anywhereStyle", preset.id);
+    this.updatePanelState();
+  }
+
   private updatePanelState() {
     const current = document.documentElement.getAttribute("data-theme") || "";
     const family = THEME_FAMILIES.find(
@@ -469,6 +511,14 @@ export class AppConfig {
         "active",
         el.getAttribute("data-mode") === (current.includes("dark") ? "dark" : "light")
       );
+    });
+    const design = localStorage.getItem("anywhereDesign") || "default";
+    this.element.querySelectorAll("[data-design]").forEach((el) => {
+      el.classList.toggle("active", el.getAttribute("data-design") === design);
+    });
+    const style = localStorage.getItem("anywhereStyle") || "default";
+    this.element.querySelectorAll("[data-style]").forEach((el) => {
+      el.classList.toggle("active", el.getAttribute("data-style") === style);
     });
     const surface = localStorage.getItem("anywhereSurface") || "default";
     this.element.querySelectorAll("[data-surface]").forEach((el) => {
@@ -638,6 +688,36 @@ export class AppConfig {
                 <button type="button" class="segmented__item" data-mode="dark">
                   Dark
                 </button>
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Design</h5>
+              <div class="segmented">
+                {DESIGN_PRESETS.map((design) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-design={design.id}
+                  >
+                    {design.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Style</h5>
+              <div class="segmented">
+                {STYLE_PRESETS.map((style) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-style={style.id}
+                  >
+                    {style.label}
+                  </button>
+                ))}
               </div>
             </div>
 
