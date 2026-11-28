@@ -31,6 +31,7 @@
 - Fix showcase boot flash (shell, theme and primary color) [#119](https://github.com/adaleks/anywhere-ui/issues/119)
 - Fix landing dropdown clipped by the hero section [#122](https://github.com/adaleks/anywhere-ui/issues/122)
 - InputNumber spinner buttons do not emit valueChange [#131](https://github.com/adaleks/anywhere-ui/issues/131)
+- MultiSelect and TabView showcase pages have no icons [#134](https://github.com/adaleks/anywhere-ui/issues/134)
 
  **Documentations:**
 
