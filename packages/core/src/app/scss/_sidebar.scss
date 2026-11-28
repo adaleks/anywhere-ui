@@ -100,3 +100,54 @@
   border-right: 1px solid var(--surface-d);
   display: flex;
 }
+
+/* modern sidebar - theme aware */
+.layout-sidebar {
+  background-color: var(--surface-a);
+
+  .logo {
+    font-size: 1.4rem;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid var(--surface-border);
+
+    span {
+      font-size: 1.6rem;
+    }
+  }
+
+  .layout-menu {
+    padding: 0.5rem 0.75rem 1.5rem;
+    border-right: 0;
+
+    .menu-category {
+      padding: 1.1rem 0.6rem 0.45rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      border-top: 1px solid var(--surface-border);
+
+      &:first-child {
+        border-top: 0;
+        padding-top: 0.5rem;
+      }
+    }
+
+    .menu-items a {
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      color: var(--text-color-secondary);
+      font-size: 0.93rem;
+      transition: background-color 0.15s, color 0.15s;
+
+      &:hover {
+        background-color: var(--surface-c);
+        color: var(--text-color);
+      }
+
+      &.active {
+        color: var(--primaryColor) !important;
+        background-color: rgba(var(--primaryColorRGBValue), 0.12);
+        font-weight: 600;
+      }
+    }
+  }
+}

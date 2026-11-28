@@ -1,4 +1,98 @@
 import { Component, h, Element, State } from "@stencil/core";
+import {
+  DESIGN_PRESETS,
+  PRIMARY_COLORS,
+  STYLE_PRESETS,
+  SURFACE_PRESETS,
+  THEME_FAMILIES,
+} from "../../../../app/data/themes";
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), max);
+
+const hexToRgb = (hex: string) => {
+  const value = hex.replace("#", "");
+  const full =
+    value.length === 3
+      ? value
+          .split("")
+          .map((char) => char + char)
+          .join("")
+      : value;
+  return {
+    r: parseInt(full.slice(0, 2), 16),
+    g: parseInt(full.slice(2, 4), 16),
+    b: parseInt(full.slice(4, 6), 16),
+  };
+};
+
+const rgbToHsl = ({ r, g, b }: { r: number; g: number; b: number }) => {
+  const red = r / 255;
+  const green = g / 255;
+  const blue = b / 255;
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const lightness = (max + min) / 2;
+  if (max === min) return { h: 0, s: 0, l: lightness * 100 };
+  const delta = max - min;
+  const saturation =
+    lightness > 0.5 ? delta / (2 - max - min) : delta / (max + min);
+  let hue = 0;
+  if (max === red) hue = (green - blue) / delta + (green < blue ? 6 : 0);
+  else if (max === green) hue = (blue - red) / delta + 2;
+  else hue = (red - green) / delta + 4;
+  return { h: hue * 60, s: saturation * 100, l: lightness * 100 };
+};
+
+const hslToHex = (h: number, s: number, l: number) => {
+  const hue = ((h % 360) + 360) % 360;
+  const saturation = clamp(s, 0, 100) / 100;
+  const lightness = clamp(l, 0, 100) / 100;
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const x = chroma * (1 - Math.abs(((hue / 60) % 2) - 1));
+  const m = lightness - chroma / 2;
+  let red = 0;
+  let green = 0;
+  let blue = 0;
+  if (hue < 60) [red, green, blue] = [chroma, x, 0];
+  else if (hue < 120) [red, green, blue] = [x, chroma, 0];
+  else if (hue < 180) [red, green, blue] = [0, chroma, x];
+  else if (hue < 240) [red, green, blue] = [0, x, chroma];
+  else if (hue < 300) [red, green, blue] = [x, 0, chroma];
+  else [red, green, blue] = [chroma, 0, x];
+  const channel = (value: number) =>
+    Math.round((value + m) * 255)
+      .toString(16)
+      .padStart(2, "0");
+  return "#" + channel(red) + channel(green) + channel(blue);
+};
+
+const parseColor = (value: string) => {
+  const hex = value.match(/^#([0-9a-f]{3,8})$/i);
+  if (hex) {
+    const rgb = hexToRgb(value);
+    return { ...rgb, a: 1 };
+  }
+  const match = value.match(/^rgba?\(([^)]+)\)$/i);
+  if (!match) return null;
+  const parts = match[1].split(",").map((part) => part.trim());
+  return {
+    r: Number(parts[0]),
+    g: Number(parts[1]),
+    b: Number(parts[2]),
+    a: parts[3] === undefined ? 1 : Number(parts[3]),
+  };
+};
+
+const relativeLuminance = ({ r, g, b }: { r: number; g: number; b: number }) => {
+  const channel = (value: number) => {
+    const normalized = value / 255;
+    return normalized <= 0.03928
+      ? normalized / 12.92
+      : Math.pow((normalized + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
 
 @Component({
   tag: "app-config",
@@ -10,6 +104,10 @@ export class AppConfig {
   @Element() element: HTMLElement;
 
   @State() rippleSwitchChecked = true;
+
+  private themeColorTokens: string[] | null = null;
+
+  private surfaceOverrideNames: string[] = [];
 
   /** localStorage is unavailable during SSR and in restricted environments */
   private get storage(): Storage | null {
@@ -66,7 +164,31 @@ export class AppConfig {
       }
     });
 
+    const storedPrimary = this.storage?.getItem("anywherePrimaryColor");
+    if (storedPrimary) this.applyPrimary(storedPrimary);
+
+    const storedDesign = this.storage?.getItem("anywhereDesign");
+    if (storedDesign) this.applyDesign(storedDesign);
+
+    const storedStyle = this.storage?.getItem("anywhereStyle");
+    if (storedStyle) this.applyStyle(storedStyle);
+
+    const storedSurface = this.storage?.getItem("anywhereSurface");
+    if (storedSurface && storedSurface !== "default") {
+      this.applySurface(storedSurface);
+    }
+
+    new MutationObserver(() => {
+      const surface = localStorage.getItem("anywhereSurface");
+      if (surface && surface !== "default") this.applySurface(surface);
+      this.updatePanelState();
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     this.buyMeACoffeeStyleChange();
+    this.updateThemeSwatches();
   }
 
   attachEventListeners() {
@@ -93,12 +215,45 @@ export class AppConfig {
       }
     });
 
-    this.element.querySelectorAll(".any-link").forEach((el) => {
-      el.addEventListener("click", (event) => {
-        const theme = (event.currentTarget as HTMLElement).getAttribute(
-          "data-select-theme"
-        );
-        this.changeTheme(theme);
+    this.element.querySelectorAll("[data-primary]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const color = el.getAttribute("data-primary");
+        if (color) this.applyPrimary(color);
+      });
+    });
+
+    this.element.querySelectorAll("[data-theme-family]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-theme-family");
+        if (id) this.selectFamily(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-surface]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-surface");
+        if (id) this.applySurface(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-design]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-design");
+        if (id) this.applyDesign(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-style]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-style");
+        if (id) this.applyStyle(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-mode]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const mode = el.getAttribute("data-mode");
+        if (mode) this.setMode(mode);
       });
     });
   }
@@ -106,11 +261,12 @@ export class AppConfig {
   toggleConfigPanel() {
     const configPanel = this.element.querySelector(".layout-config");
     const buttonIcon = this.element.querySelector(".layout-config-button span");
+    if (!configPanel) return;
 
     if (configPanel.classList.contains("layout-config-active")) {
-      buttonIcon.classList.add("any-spin-right");
+      buttonIcon?.classList.add("any-spin-right");
     } else {
-      buttonIcon.classList.add("any-spin-left");
+      buttonIcon?.classList.add("any-spin-left");
     }
 
     configPanel.classList.toggle("layout-config-active");
@@ -123,12 +279,13 @@ export class AppConfig {
   closeConfigPanel() {
     const configPanel = this.element.querySelector(".layout-config");
     const buttonIcon = this.element.querySelector(".layout-config-button span");
+    if (!configPanel) return;
 
     configPanel.classList.remove("layout-config-active");
-    buttonIcon.classList.add("any-spin-right");
+    buttonIcon?.classList.add("any-spin-right");
 
     setTimeout(() => {
-      buttonIcon.classList.remove("any-spin-right");
+      buttonIcon?.classList.remove("any-spin-right");
     }, 1000);
   }
 
@@ -159,12 +316,264 @@ export class AppConfig {
     }
 
     this.updateAppThemeImage(theme);
+    this.updateThemeSwatches();
 
     this.buyMeACoffeeStyleChange();
   }
 
+  private updateThemeSwatches() {
+    this.updatePanelState();
+  }
+
+  private applyPrimary(hex: string) {
+    const root = document.documentElement;
+    const rgb = hexToRgb(hex);
+    const hsl = rgbToHsl(rgb);
+    const dark = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.8, 8, 92));
+    const darker = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.62, 5, 88));
+    const darkRgb = hexToRgb(dark);
+    const darkerRgb = hexToRgb(darker);
+    const set = (name: string, value: string) =>
+      root.style.setProperty(name, value);
+
+    set("--primaryColor", hex);
+    set("--primary-color", hex);
+    set("--primaryColorRGBValue", `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+    set("--primaryDarkColor", dark);
+    set("--primaryDarkColorRGBValue", `${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}`);
+    set("--primaryDarkerColor", darker);
+    set("--primaryDarkerColorRGBValue", `${darkerRgb.r}, ${darkerRgb.g}, ${darkerRgb.b}`);
+    set("--primary-color-h", hsl.h.toFixed(1));
+    set("--primary-color-s", `${hsl.s.toFixed(1)}%`);
+    set("--primary-color-l", `${hsl.l.toFixed(1)}%`);
+    // Pick the text color with the higher contrast against the primary color.
+    const luminance = relativeLuminance(rgb);
+    const contrastWithWhite = 1.05 / (luminance + 0.05);
+    const contrastWithBlack = (luminance + 0.05) / 0.05;
+    const textColor =
+      contrastWithBlack >= contrastWithWhite ? "#212529" : "#ffffff";
+    set("--primaryTextColor", textColor);
+    set("--primary-color-text", textColor);
+    set("--highlight-text-color", textColor);
+    set("--highlightColorText", textColor);
+
+    localStorage.setItem("anywherePrimaryColor", hex);
+    this.updatePanelState();
+  }
+
+  private clearPrimary() {
+    const root = document.documentElement;
+    [
+      "--primaryColor",
+      "--primary-color",
+      "--primary-color-text",
+      "--highlight-text-color",
+      "--highlightColorText",
+      "--primaryColorRGBValue",
+      "--primaryDarkColor",
+      "--primaryDarkColorRGBValue",
+      "--primaryDarkerColor",
+      "--primaryDarkerColorRGBValue",
+      "--primary-color-h",
+      "--primary-color-s",
+      "--primary-color-l",
+      "--primaryTextColor",
+    ].forEach((name) => root.style.removeProperty(name));
+    localStorage.removeItem("anywherePrimaryColor");
+    this.updatePanelState();
+  }
+
+  private applySurface(id: string) {
+    const preset = SURFACE_PRESETS.find((entry) => entry.id === id);
+    if (!preset || preset.id === "default") {
+      this.clearSurface();
+      return;
+    }
+
+    this.clearSurfaceValues();
+
+    const hue = preset.hue ?? 0;
+    const saturation = preset.saturation ?? 0;
+    const root = document.documentElement;
+    const tokens = this.getThemeColorTokens();
+    const overridden: string[] = [];
+
+    for (const name of tokens) {
+      const raw = getComputedStyle(root).getPropertyValue(name).trim();
+      const parsed = parseColor(raw);
+      if (!parsed) continue;
+      const hsl = rgbToHsl(parsed);
+      // Keep the primary/accent colors; tint only the neutral palette.
+      if (hsl.s > 30) continue;
+      const tinted = hexToRgb(hslToHex(hue, saturation, hsl.l));
+      const value =
+        parsed.a < 1
+          ? `rgba(${tinted.r}, ${tinted.g}, ${tinted.b}, ${parsed.a})`
+          : hslToHex(hue, saturation, hsl.l);
+      root.style.setProperty(name, value);
+      overridden.push(name);
+    }
+
+    this.surfaceOverrideNames = overridden;
+    localStorage.setItem("anywhereSurface", preset.id);
+    this.updatePanelState();
+  }
+
+  private getThemeColorTokens(): string[] {
+    if (this.themeColorTokens) return this.themeColorTokens;
+
+    const names = new Set<string>();
+    for (const sheet of Array.from(document.styleSheets)) {
+      let rules: CSSRuleList | null = null;
+      try {
+        rules = sheet.cssRules;
+      } catch {
+        continue;
+      }
+      if (!rules) continue;
+      for (const rule of Array.from(rules)) {
+        const styleRule = rule as CSSStyleRule;
+        if (!styleRule.selectorText?.includes("[data-theme")) continue;
+        for (const name of Array.from(styleRule.style)) {
+          if (name.startsWith("--")) names.add(name);
+        }
+      }
+    }
+    this.themeColorTokens = Array.from(names);
+    return this.themeColorTokens;
+  }
+
+  private clearSurfaceValues() {
+    const names = this.surfaceOverrideNames.length
+      ? this.surfaceOverrideNames
+      : [
+      "--surface-a",
+      "--surface-b",
+      "--surface-c",
+      "--surface-d",
+      "--surface-e",
+      "--surface-f",
+      "--surface-0",
+      "--surface-50",
+      "--surface-100",
+      "--surface-200",
+      "--surface-300",
+      "--surface-400",
+      "--surface-500",
+      "--surface-600",
+      "--surface-700",
+      "--surface-800",
+      "--surface-900",
+      "--surface-ground",
+      "--surface-section",
+      "--surface-card",
+      "--surface-overlay",
+      "--surface-border",
+      "--surface-hover",
+    ];
+    names.forEach((name) => document.documentElement.style.removeProperty(name));
+    this.surfaceOverrideNames = [];
+  }
+
+  private clearSurface() {
+    this.clearSurfaceValues();
+    localStorage.removeItem("anywhereSurface");
+    this.updatePanelState();
+  }
+
+  private applyDesign(id: string) {
+    const preset = DESIGN_PRESETS.find((entry) => entry.id === id);
+    if (!preset) return;
+    const root = document.documentElement;
+    if (preset.id === "default") root.removeAttribute("data-design");
+    else root.setAttribute("data-design", preset.id);
+    localStorage.setItem("anywhereDesign", preset.id);
+    this.updatePanelState();
+  }
+
+  private applyStyle(id: string) {
+    const preset = STYLE_PRESETS.find((entry) => entry.id === id);
+    if (!preset) return;
+    const root = document.documentElement;
+    root.classList.remove("style-compact", "style-editorial");
+    if (preset.id !== "default") root.classList.add(`style-${preset.id}`);
+    localStorage.setItem("anywhereStyle", preset.id);
+    this.updatePanelState();
+  }
+
+  private updatePanelState() {
+    const current = document.documentElement.getAttribute("data-theme") || "";
+    const family = THEME_FAMILIES.find(
+      (entry) => entry.light === current || entry.dark === current
+    );
+    const customPrimary = localStorage.getItem("anywherePrimaryColor");
+
+    this.element.querySelectorAll("[data-theme-family]").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        !!family && el.getAttribute("data-theme-family") === family.id
+      );
+    });
+    this.element.querySelectorAll("[data-mode]").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        el.getAttribute("data-mode") === (current.includes("dark") ? "dark" : "light")
+      );
+    });
+    const design = localStorage.getItem("anywhereDesign") || "default";
+    this.element.querySelectorAll("[data-design]").forEach((el) => {
+      el.classList.toggle("active", el.getAttribute("data-design") === design);
+    });
+    const style = localStorage.getItem("anywhereStyle") || "default";
+    this.element.querySelectorAll("[data-style]").forEach((el) => {
+      el.classList.toggle("active", el.getAttribute("data-style") === style);
+    });
+    const surface = localStorage.getItem("anywhereSurface") || "default";
+    this.element.querySelectorAll("[data-surface]").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        el.getAttribute("data-surface") === surface
+      );
+    });
+    this.element.querySelectorAll(".primary-swatch").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        !!customPrimary && el.getAttribute("data-primary") === customPrimary
+      );
+    });
+  }
+
+  private selectFamily(id: string) {
+    const family = THEME_FAMILIES.find((entry) => entry.id === id);
+    if (!family) return;
+    const current = document.documentElement.getAttribute("data-theme") || "";
+    this.clearPrimary();
+    this.clearSurface();
+    this.changeTheme(current.includes("dark") ? family.dark : family.light);
+  }
+
+  private setMode(mode: string) {
+    const current = document.documentElement.getAttribute("data-theme") || "";
+    const family = THEME_FAMILIES.find(
+      (entry) => entry.light === current || entry.dark === current
+    );
+    const target = family
+      ? mode === "dark"
+        ? family.dark
+        : family.light
+      : mode === "dark"
+        ? THEME_FAMILIES[0].dark
+        : THEME_FAMILIES[0].light;
+    if (target !== current) {
+      this.changeTheme(target);
+      const surface = localStorage.getItem("anywhereSurface");
+      if (surface && surface !== "default") this.applySurface(surface);
+    }
+  }
+
   updateAppThemeImage(theme: string) {
     const appThemeImage = document.querySelector(".app-theme img");
+    if (!appThemeImage) return;
     (
       appThemeImage as HTMLImageElement
     ).src = `assets/images/themes/${this.logoMap[theme]}`;
@@ -172,6 +581,9 @@ export class AppConfig {
   }
 
   buyMeACoffeeStyleChange() {
+    // The coffee button is now a themed link; nothing to recolor.
+    if (!document.querySelector(".bmc-btn")) return;
+
     // Get the primary color from the CSS variable
     var primaryColor = getComputedStyle(document.documentElement)
       .getPropertyValue("--primary-color")
@@ -212,136 +624,117 @@ export class AppConfig {
     return (
       <div class="layout-config">
         <div class="layout-config-content-wrapper">
-          <a tabindex="0" class="layout-config-button">
-            <span
-              style={{ display: "inline-block", width: "26px", height: "26px" }}
-            >
-              <i></i>
-            </span>
-          </a>
-          <a tabindex="0" class="layout-config-close">
-            <span
-              style={{
-                display: "inline-flex",
-                width: "25px",
-                height: "25px",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <i></i>
-            </span>
-          </a>
+          <a tabindex="0" class="layout-config-button" aria-hidden="true"></a>
           <div class="layout-config-content">
-            <div>
-              <h4>Ripple Effect</h4>
+            <div class="layout-config-header">
+              <h4>Theme settings</h4>
+              <button
+                type="button"
+                class="layout-config-close"
+                title="Close"
+                aria-label="Close theme settings"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Primary</h5>
+              <div class="primary-swatches">
+                {PRIMARY_COLORS.map((color) => (
+                  <button
+                    type="button"
+                    class="primary-swatch"
+                    data-primary={color.value}
+                    title={color.label}
+                    aria-label={color.label}
+                    style={{ "--swatch": color.value } as any}
+                  ></button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Surface</h5>
+              <div class="segmented">
+                {SURFACE_PRESETS.map((surface) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-surface={surface.id}
+                  >
+                    {surface.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Theme</h5>
+              <div class="segmented">
+                {THEME_FAMILIES.map((family) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-theme-family={family.id}
+                  >
+                    {family.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Mode</h5>
+              <div class="segmented">
+                <button type="button" class="segmented__item" data-mode="light">
+                  Light
+                </button>
+                <button type="button" class="segmented__item" data-mode="dark">
+                  Dark
+                </button>
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Design</h5>
+              <div class="segmented">
+                {DESIGN_PRESETS.map((design) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-design={design.id}
+                  >
+                    {design.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Style</h5>
+              <div class="segmented">
+                {STYLE_PRESETS.map((style) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-style={style.id}
+                  >
+                    {style.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section layout-config-section--row">
+              <h5>Ripple effect</h5>
               <any-input-switch
                 id="ripple-switch"
                 checked={this.rippleSwitchChecked}
               ></any-input-switch>
-
-              <h4>Free Themes</h4>
-              <p>Built-in component themes created by AdaleksTech.</p>
-
-              <h5>AdaleksTech Design</h5>
-              <div class="grid free-themes">
-                <div class="col-3">
-                  <button class="any-link" data-select-theme="anywhere-default">
-                    <img
-                      src="assets/images/themes/anywhere-default-violet.png"
-                      alt="Adaleks Violet"
-                    />
-                  </button>
-                  <span>Violet</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="anywhere-default-light-purple"
-                  >
-                    <img
-                      src="assets/images/themes/anywhere-light-purple.png"
-                      alt="Adaleks Light Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="anywhere-default-dark-violet"
-                  >
-                    <img
-                      src="assets/images/themes/anywhere-dark-violet.png"
-                      alt="Adaleks Dark Violet"
-                    />
-                  </button>
-                  <span>Violet</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="anywhere-default-dark-purple"
-                  >
-                    <img
-                      src="assets/images/themes/anywhere-dark-purple.png"
-                      alt="Adaleks Dark Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-              </div>
-              <h5>Bootstrap</h5>
-              <div class="grid free-themes">
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-light-blue"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-light-blue.svg"
-                      alt="Bootstrap Light Blue"
-                    />
-                  </button>
-                  <span>Blue</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-light-purple"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-light-purple.svg"
-                      alt="Bootstrap Light Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-dark-blue"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-dark-blue.svg"
-                      alt="Bootstrap Dark Blue"
-                    />
-                  </button>
-                  <span>Blue</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-dark-purple"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-dark-purple.svg"
-                      alt="Bootstrap Dark Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

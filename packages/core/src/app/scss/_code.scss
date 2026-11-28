@@ -111,7 +111,7 @@ pre[class*="language-"]:after {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-    color: #7d8b99;
+    color: #5f6b77;
 }
 
 .token.punctuation {
@@ -289,6 +289,14 @@ div.code-toolbar > .toolbar > .toolbar-item > span:focus {
     pre[class*="language-"] {
         code {
             .token {
+                &.comment,
+                &.block-comment,
+                &.prolog,
+                &.doctype,
+                &.cdata {
+                    color: rgba(255, 255, 255, 0.62) !important;
+                }
+
                 &.tag {
                     color: var(--text-color) !important;
                 }

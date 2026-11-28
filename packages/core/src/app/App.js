@@ -1,5 +1,10 @@
 // Import statements for various views
 import GetStarted from "./views/GetStarted/GetStarted.js";
+import Home from "./views/Home/Home.js";
+import Components from "./views/Components/Components.js";
+import Documentation from "./views/Documentation/Documentation.js";
+import { COMPONENTS } from "./data/components-meta.js";
+import Theming from "./views/Theming/Theming.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -74,7 +79,9 @@ const onMenuButtonClick = () => {
 
 // Function to update the active state of menu items based on the current path
 const updateMenuActiveState = (currentPath) => {
-  const menuItems = document.querySelectorAll("[data-link]");
+  // Only the sidebar navigation; the landing header has its own active-state
+  // logic in router() (tagging every [data-link] used to mark all three items).
+  const menuItems = document.querySelectorAll(".nav__link[data-link]");
   menuItems.forEach(function (item) {
     item.classList.remove("active");
     if (location.hash === "") {
@@ -108,7 +115,23 @@ const router = async () => {
   const routes = [
     {
       path: "/",
+      view: Home,
+    },
+    {
+      path: "/setup",
       view: GetStarted,
+    },
+    {
+      path: "/components",
+      view: Components,
+    },
+    {
+      path: "/documentation",
+      view: Documentation,
+    },
+    {
+      path: "/theming",
+      view: Theming,
     },
     {
       path: "/listbox",
@@ -212,16 +235,55 @@ const router = async () => {
   }
 
   view.executeScript();
+  document.body.classList.toggle("landing-page", viewPath === "/");
+
+  const sectionByPath = {
+    "/": "Home",
+    "/documentation": "Documentation",
+    "/setup": "Documentation",
+    "/components": "Components",
+    "/theming": "Theming",
+  };
+  const activeSection = sectionByPath[viewPath] ?? "";
+  document.querySelectorAll(".landing-nav a").forEach((link) => {
+    link.classList.toggle(
+      "active",
+      !!activeSection && link.textContent.trim() === activeSection
+    );
+  });
+
+  const activeSidebarLink = document.querySelector(".nav__link.active");
+  if (activeSidebarLink) {
+    const items = activeSidebarLink.closest(".menu-items");
+    const category = items?.previousElementSibling;
+    if (category?.classList.contains("menu-category")) {
+      category.classList.remove("collapsed");
+      items.hidden = false;
+      const label = category
+        .querySelector(".menu-category__label")
+        ?.textContent.trim();
+      if (label) {
+        const collapsedGroups = JSON.parse(
+          localStorage.getItem("sidebarCollapsedGroups") || "{}"
+        );
+        collapsedGroups[label] = false;
+        localStorage.setItem(
+          "sidebarCollapsedGroups",
+          JSON.stringify(collapsedGroups)
+        );
+      }
+    }
+  }
   hideMenu();
 };
 
 // Event listener when the DOM content is loaded
 document.addEventListener("DOMContentLoaded", () => {
   document.body.addEventListener("click", (e) => {
-    if (e.target.matches("[data-link]")) {
+    const link = e.target.closest("[data-link]");
+    if (link) {
       e.preventDefault();
-      // const currentPath = e.target.getAttribute("href");
-      const currentPath = e.target.href.substring(e.target.href.indexOf("#"));
+      const currentPath = link.href.substring(link.href.indexOf("#"));
       previousPathname = removeSecondPartOfUrl(currentPath);
       const path = location.hash;
       if (currentPath === path) return;
@@ -229,6 +291,213 @@ document.addEventListener("DOMContentLoaded", () => {
       updateMenuActiveState(currentPath);
     }
   });
+
+  // Theme quick toggle in the topbar: keeps the current theme family and only
+  // flips its light/dark variant.
+  const THEME_PAIRS = {
+    "": "anywhere-default-dark-violet",
+    "anywhere-default-dark-violet": "",
+    "anywhere-default-light-purple": "anywhere-default-dark-purple",
+    "anywhere-default-dark-purple": "anywhere-default-light-purple",
+    "bootstrap4-light-blue": "bootstrap4-dark-blue",
+    "bootstrap4-dark-blue": "bootstrap4-light-blue",
+    "bootstrap4-light-purple": "bootstrap4-dark-purple",
+    "bootstrap4-dark-purple": "bootstrap4-light-purple",
+  };
+
+  const themeToggle = document.querySelector("#landing-theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const wrapper = document.querySelector(".layout-wrapper");
+      const current = html.getAttribute("data-theme") || "";
+      let next = THEME_PAIRS[current];
+      if (next === undefined) {
+        next = current.includes("dark")
+          ? current.replace("dark", "light")
+          : current.replace("light", "dark");
+      }
+      if (next) {
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("anywhereTheme", next);
+      } else {
+        html.removeAttribute("data-theme");
+        localStorage.removeItem("anywhereTheme");
+      }
+      const isDark = next.includes("dark");
+      wrapper?.classList.toggle("layout-wrapper-dark", isDark);
+      wrapper?.classList.toggle("layout-wrapper-light", !isDark);
+    });
+  }
+
+  // Theme settings dropdown (app-config panel) opened from the header
+  const settingsToggle = document.querySelector("#settings-toggle");
+  settingsToggle?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    document
+      .querySelector(".layout-config")
+      ?.classList.toggle("layout-config-active");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      document
+        .querySelector(".layout-config")
+        ?.classList.remove("layout-config-active");
+    }
+  });
+
+  // Subtle elevation of the sticky topbar once the page is scrolled
+  const topbar = document.querySelector(".layout-topbar");
+  if (topbar) {
+    const updateTopbar = () =>
+      topbar.classList.toggle("layout-topbar--scrolled", window.scrollY > 6);
+    window.addEventListener("scroll", updateTopbar, { passive: true });
+    updateTopbar();
+  }
+
+  // Component search in the header
+  const searchInput = document.querySelector("#component-search");
+  const searchResults = document.querySelector("#component-search-results");
+  if (searchInput && searchResults) {
+    let activeIndex = 0;
+    const resultItems = () =>
+      Array.from(searchResults.querySelectorAll(".search-result"));
+
+    const setActive = (index) => {
+      const items = resultItems();
+      if (!items.length) return;
+      activeIndex = (index + items.length) % items.length;
+      items.forEach((item, i) =>
+        item.classList.toggle("search-result--active", i === activeIndex)
+      );
+      items[activeIndex].scrollIntoView({ block: "nearest" });
+    };
+
+    const renderResults = (value) => {
+      const query = (value || "").trim().toLowerCase();
+      const matches = COMPONENTS.filter(
+        (component) =>
+          !query ||
+          (component.name + " " + component.category + " " + component.description)
+            .toLowerCase()
+            .includes(query)
+      );
+      searchResults.innerHTML = matches.length
+        ? matches
+            .map(
+              (component) =>
+                `<a class="search-result" href="/#${component.path}" data-link>
+                  <i class="iconify" data-icon="${component.icon}"></i>
+                  <span>${component.name}</span>
+                  <small>${component.category}</small>
+                </a>`
+            )
+            .join("")
+        : '<div class="search-empty">No components found</div>';
+      searchResults.classList.add("open");
+      setActive(0);
+    };
+
+    searchInput.addEventListener("focus", () => renderResults(searchInput.value));
+    searchInput.addEventListener("input", () => renderResults(searchInput.value));
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setActive(activeIndex + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setActive(activeIndex - 1);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const item = resultItems()[activeIndex];
+        if (item) {
+          const href = item.getAttribute("href") || "";
+          searchResults.classList.remove("open");
+          searchInput.blur();
+          window.location.hash = href.substring(href.indexOf("#"));
+        }
+      } else if (event.key === "Escape") {
+        searchResults.classList.remove("open");
+        searchInput.blur();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".topbar-search")) {
+        searchResults.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchInput.focus();
+        searchInput.select?.();
+      }
+      if (event.key === "Escape") {
+        searchResults.classList.remove("open");
+      }
+    });
+  }
+
+  // Sidebar: per-group counters, collapsible groups and the local filter
+  const sidebar = document.querySelector(".layout-sidebar");
+  if (sidebar) {
+    const collapsedGroups = JSON.parse(
+      localStorage.getItem("sidebarCollapsedGroups") || "{}"
+    );
+
+    sidebar.querySelectorAll(".menu-category").forEach((category) => {
+      const items = category.nextElementSibling;
+      if (!items || !items.classList.contains("menu-items")) return;
+
+      const count = items.querySelectorAll(".nav__link").length;
+      const badge = document.createElement("span");
+      badge.className = "menu-count";
+      badge.textContent = count;
+      const chevron = category.querySelector(".menu-category__chevron");
+      if (chevron) chevron.before(badge);
+      else category.appendChild(badge);
+
+      const label =
+        category.querySelector(".menu-category__label")?.textContent.trim() ||
+        "";
+      if (collapsedGroups[label]) {
+        category.classList.add("collapsed");
+        items.hidden = true;
+      }
+
+      category.addEventListener("click", () => {
+        const collapsed = category.classList.toggle("collapsed");
+        items.hidden = collapsed;
+        collapsedGroups[label] = collapsed;
+        localStorage.setItem(
+          "sidebarCollapsedGroups",
+          JSON.stringify(collapsedGroups)
+        );
+      });
+    });
+
+    const sidebarFilter = sidebar.querySelector("#sidebar-search");
+    sidebarFilter?.addEventListener("input", () => {
+      const query = sidebarFilter.value.trim().toLowerCase();
+      sidebar.querySelectorAll(".menu-items").forEach((items) => {
+        let visible = 0;
+        items.querySelectorAll(".nav__link").forEach((link) => {
+          const match = !query || link.textContent.toLowerCase().includes(query);
+          link.hidden = !match;
+          if (match) visible++;
+        });
+        items.hidden = visible === 0;
+        const category = items.previousElementSibling;
+        if (category && category.classList.contains("menu-category")) {
+          category.hidden = visible === 0;
+          if (query) {
+            category.classList.remove("collapsed");
+          }
+        }
+      });
+    });
+  }
 
   // Event listener for the menu button
   let menuButton = document.querySelector(".menu-button");

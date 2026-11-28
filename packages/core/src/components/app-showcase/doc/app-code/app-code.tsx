@@ -62,8 +62,28 @@ export class AppCode {
     return typeof code === "string" ? code.replace(/^\n+/, "").replace(/\s+$/, "") : "";
   }
 
+  @State() copied = false;
+
   async copyCode() {
-    await navigator.clipboard.writeText(this.normalizeCode(this.code[this.lang]));
+    const text = this.normalizeCode(this.code[this.lang]);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Fallback for browsers without clipboard permissions.
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+    this.copied = true;
+    setTimeout(() => {
+      this.copied = false;
+    }, 1500);
   }
 
   getCode(lang: string = "basic") {
@@ -274,24 +294,16 @@ export class AppCode {
           )}
 
           <any-button
-            icon="fa-solid:copy"
-            title="Copy Code"
-            // pTooltip="Copy Code"
-            // tooltipStyleClass="doc-section-code-tooltip"
-            // tooltipPosition="bottom"
-            onAOnClick={() => this.copyCode()}
+            icon={this.copied ? "fa-solid:check" : "fa-solid:copy"}
+            label={this.copied ? "Copied!" : "Copy code"}
+            title="Copy code"
+            onClick={() => this.copyCode()}
             styleClass={`
               any-button-rounded 
               any-button-text 
               text-sm 
               any-button-plain  
-              any-button-sm
-              any-0  
-              w-2rem  
-              h-2rem  
-              inline-flex  
-              align-items-center  
-              justify-content-center`}
+              any-button-sm`}
           ></any-button>
         </div>
 

@@ -1,4 +1,5 @@
 import { Component, h, Host, Prop, State } from "@stencil/core";
+import { findComponentByName } from "../../../../app/data/components-meta";
 
 @Component({
   tag: "app-doc",
@@ -35,6 +36,7 @@ export class AppDoc {
   }
 
   render() {
+    const meta = findComponentByName(this.header);
     return (
       <Host>
         <div class="doc-component">
@@ -69,8 +71,36 @@ export class AppDoc {
             <div class={`doc-tabpanel ${this.activeTab === 1 ? "hidden" : ""}`}>
               <div class="doc-main">
                 <div class="doc-intro">
-                  <h1>{this.header}</h1>
-                  <p>{this.description}</p>
+                  <nav class="doc-breadcrumb">
+                    <a href="/#/components" data-link>
+                      <i class="iconify" data-icon="fa-solid:grid"></i> Components
+                    </a>
+                    <span>/</span>
+                    <span>{meta?.category ?? "Component"}</span>
+                    <span>/</span>
+                    <span class="doc-breadcrumb__current">{this.header}</span>
+                  </nav>
+                  <div class="doc-hero">
+                    <span class="doc-hero__icon">
+                      <i class="iconify" data-icon={meta?.icon ?? "fa-solid:cube"}></i>
+                    </span>
+                    <div class="doc-hero__body">
+                      <h1>{this.header}</h1>
+                      <p>{this.description}</p>
+                      <div class="doc-chips">
+                        <span class="doc-chip">
+                          <i class="iconify" data-icon="fa-solid:layer-group"></i>
+                          {meta?.category ?? "Component"}
+                        </span>
+                        <span class="doc-chip doc-chip--success">
+                          <i class="iconify" data-icon="fa-solid:check"></i> Stable
+                        </span>
+                        <span class="doc-chip">
+                          <i class="iconify" data-icon="fa-solid:cube"></i> Web Component
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <app-docsection docs={this.docs}></app-docsection>
               </div>
