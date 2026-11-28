@@ -1,5 +1,9 @@
 import { Component, h, Element, State } from "@stencil/core";
-import { PRIMARY_COLORS, THEME_FAMILIES } from "../../../../app/data/themes";
+import {
+  PRIMARY_COLORS,
+  SURFACE_PRESETS,
+  THEME_FAMILIES,
+} from "../../../../app/data/themes";
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
@@ -61,6 +65,23 @@ const hslToHex = (h: number, s: number, l: number) => {
   return "#" + channel(red) + channel(green) + channel(blue);
 };
 
+const parseColor = (value: string) => {
+  const hex = value.match(/^#([0-9a-f]{3,8})$/i);
+  if (hex) {
+    const rgb = hexToRgb(value);
+    return { ...rgb, a: 1 };
+  }
+  const match = value.match(/^rgba?\(([^)]+)\)$/i);
+  if (!match) return null;
+  const parts = match[1].split(",").map((part) => part.trim());
+  return {
+    r: Number(parts[0]),
+    g: Number(parts[1]),
+    b: Number(parts[2]),
+    a: parts[3] === undefined ? 1 : Number(parts[3]),
+  };
+};
+
 const relativeLuminance = ({ r, g, b }: { r: number; g: number; b: number }) => {
   const channel = (value: number) => {
     const normalized = value / 255;
@@ -81,6 +102,10 @@ export class AppConfig {
   @Element() element: HTMLElement;
 
   @State() rippleSwitchChecked = true;
+
+  private themeColorTokens: string[] | null = null;
+
+  private surfaceOverrideNames: string[] = [];
 
   /** localStorage is unavailable during SSR and in restricted environments */
   private get storage(): Storage | null {
@@ -140,6 +165,20 @@ export class AppConfig {
     const storedPrimary = this.storage?.getItem("anywherePrimaryColor");
     if (storedPrimary) this.applyPrimary(storedPrimary);
 
+    const storedSurface = this.storage?.getItem("anywhereSurface");
+    if (storedSurface && storedSurface !== "default") {
+      this.applySurface(storedSurface);
+    }
+
+    new MutationObserver(() => {
+      const surface = localStorage.getItem("anywhereSurface");
+      if (surface && surface !== "default") this.applySurface(surface);
+      this.updatePanelState();
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     this.buyMeACoffeeStyleChange();
     this.updateThemeSwatches();
   }
@@ -179,6 +218,13 @@ export class AppConfig {
       el.addEventListener("click", () => {
         const id = el.getAttribute("data-theme-family");
         if (id) this.selectFamily(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-surface]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-surface");
+        if (id) this.applySurface(id);
       });
     });
 
@@ -307,6 +353,104 @@ export class AppConfig {
     this.updatePanelState();
   }
 
+  private applySurface(id: string) {
+    const preset = SURFACE_PRESETS.find((entry) => entry.id === id);
+    if (!preset || preset.id === "default") {
+      this.clearSurface();
+      return;
+    }
+
+    this.clearSurfaceValues();
+
+    const hue = preset.hue ?? 0;
+    const saturation = preset.saturation ?? 0;
+    const root = document.documentElement;
+    const tokens = this.getThemeColorTokens();
+    const overridden: string[] = [];
+
+    for (const name of tokens) {
+      const raw = getComputedStyle(root).getPropertyValue(name).trim();
+      const parsed = parseColor(raw);
+      if (!parsed) continue;
+      const hsl = rgbToHsl(parsed);
+      // Keep the primary/accent colors; tint only the neutral palette.
+      if (hsl.s > 30) continue;
+      const tinted = hexToRgb(hslToHex(hue, saturation, hsl.l));
+      const value =
+        parsed.a < 1
+          ? `rgba(${tinted.r}, ${tinted.g}, ${tinted.b}, ${parsed.a})`
+          : hslToHex(hue, saturation, hsl.l);
+      root.style.setProperty(name, value);
+      overridden.push(name);
+    }
+
+    this.surfaceOverrideNames = overridden;
+    localStorage.setItem("anywhereSurface", preset.id);
+    this.updatePanelState();
+  }
+
+  private getThemeColorTokens(): string[] {
+    if (this.themeColorTokens) return this.themeColorTokens;
+
+    const names = new Set<string>();
+    for (const sheet of Array.from(document.styleSheets)) {
+      let rules: CSSRuleList | null = null;
+      try {
+        rules = sheet.cssRules;
+      } catch {
+        continue;
+      }
+      if (!rules) continue;
+      for (const rule of Array.from(rules)) {
+        const styleRule = rule as CSSStyleRule;
+        if (!styleRule.selectorText?.includes("[data-theme")) continue;
+        for (const name of Array.from(styleRule.style)) {
+          if (name.startsWith("--")) names.add(name);
+        }
+      }
+    }
+    this.themeColorTokens = Array.from(names);
+    return this.themeColorTokens;
+  }
+
+  private clearSurfaceValues() {
+    const names = this.surfaceOverrideNames.length
+      ? this.surfaceOverrideNames
+      : [
+      "--surface-a",
+      "--surface-b",
+      "--surface-c",
+      "--surface-d",
+      "--surface-e",
+      "--surface-f",
+      "--surface-0",
+      "--surface-50",
+      "--surface-100",
+      "--surface-200",
+      "--surface-300",
+      "--surface-400",
+      "--surface-500",
+      "--surface-600",
+      "--surface-700",
+      "--surface-800",
+      "--surface-900",
+      "--surface-ground",
+      "--surface-section",
+      "--surface-card",
+      "--surface-overlay",
+      "--surface-border",
+      "--surface-hover",
+    ];
+    names.forEach((name) => document.documentElement.style.removeProperty(name));
+    this.surfaceOverrideNames = [];
+  }
+
+  private clearSurface() {
+    this.clearSurfaceValues();
+    localStorage.removeItem("anywhereSurface");
+    this.updatePanelState();
+  }
+
   private updatePanelState() {
     const current = document.documentElement.getAttribute("data-theme") || "";
     const family = THEME_FAMILIES.find(
@@ -326,6 +470,13 @@ export class AppConfig {
         el.getAttribute("data-mode") === (current.includes("dark") ? "dark" : "light")
       );
     });
+    const surface = localStorage.getItem("anywhereSurface") || "default";
+    this.element.querySelectorAll("[data-surface]").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        el.getAttribute("data-surface") === surface
+      );
+    });
     this.element.querySelectorAll(".primary-swatch").forEach((el) => {
       el.classList.toggle(
         "active",
@@ -339,6 +490,7 @@ export class AppConfig {
     if (!family) return;
     const current = document.documentElement.getAttribute("data-theme") || "";
     this.clearPrimary();
+    this.clearSurface();
     this.changeTheme(current.includes("dark") ? family.dark : family.light);
   }
 
@@ -354,7 +506,11 @@ export class AppConfig {
       : mode === "dark"
         ? THEME_FAMILIES[0].dark
         : THEME_FAMILIES[0].light;
-    if (target !== current) this.changeTheme(target);
+    if (target !== current) {
+      this.changeTheme(target);
+      const surface = localStorage.getItem("anywhereSurface");
+      if (surface && surface !== "default") this.applySurface(surface);
+    }
   }
 
   updateAppThemeImage(theme: string) {
@@ -439,6 +595,21 @@ export class AppConfig {
                     aria-label={color.label}
                     style={{ "--swatch": color.value } as any}
                   ></button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Surface</h5>
+              <div class="segmented">
+                {SURFACE_PRESETS.map((surface) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-surface={surface.id}
+                  >
+                    {surface.label}
+                  </button>
                 ))}
               </div>
             </div>

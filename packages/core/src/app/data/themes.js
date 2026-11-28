@@ -79,3 +79,10 @@ export const THEME_FAMILIES = [
   { id: "blue", label: "Bootstrap blue", light: "bootstrap4-light-blue", dark: "bootstrap4-dark-blue" },
   { id: "purple-bs", label: "Bootstrap purple", light: "bootstrap4-light-purple", dark: "bootstrap4-dark-purple" },
 ];
+
+export const SURFACE_PRESETS = [
+  { id: "default", label: "Theme" },
+  { id: "neutral", label: "Neutral", hue: 0, saturation: 0 },
+  { id: "slate", label: "Slate", hue: 215, saturation: 16 },
+  { id: "warm", label: "Warm", hue: 32, saturation: 16 },
+];
