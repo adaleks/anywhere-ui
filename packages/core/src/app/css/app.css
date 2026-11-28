@@ -222,7 +222,7 @@ pre[class*=language-]:after {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  color: #7d8b99;
+  color: #5f6b77;
 }
 
 .token.punctuation {
@@ -398,6 +398,9 @@ div.code-toolbar > .toolbar > .toolbar-item > span:focus {
   text-decoration: none;
 }
 
+.layout-wrapper-dark pre[class*=language-] code .token.comment, .layout-wrapper-dark pre[class*=language-] code .token.block-comment, .layout-wrapper-dark pre[class*=language-] code .token.prolog, .layout-wrapper-dark pre[class*=language-] code .token.doctype, .layout-wrapper-dark pre[class*=language-] code .token.cdata {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
 .layout-wrapper-dark pre[class*=language-] code .token.tag {
   color: var(--text-color) !important;
 }
@@ -2739,6 +2742,101 @@ body::-webkit-scrollbar-corner,
 [data-theme*=dark] code[class*=language-] {
   color: var(--text-color);
   text-shadow: none;
+}
+
+/* readability: strengthen small labels and secondary text */
+.doc-tabmenu li button {
+  color: var(--text-color) !important;
+  opacity: 0.8;
+}
+
+.doc-tabmenu li.doc-tabmenu-active button {
+  color: var(--primary-color) !important;
+  opacity: 1;
+}
+
+.doc-breadcrumb,
+.doc-breadcrumb a {
+  color: var(--text-color);
+}
+
+.doc-breadcrumb span {
+  color: var(--text-color);
+}
+
+.doc-breadcrumb .doc-breadcrumb__current {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.doc-section-nav-label {
+  color: var(--text-color);
+}
+
+.layout-topbar .topbar-search__kbd {
+  color: var(--text-color);
+  font-size: 0.72rem;
+}
+
+.menu-category__label {
+  color: var(--text-color);
+}
+
+.doc-chip {
+  color: var(--text-color) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* crisp typography inspired by the PrimeNG docs */
+:root,
+:root[data-theme] {
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.02em;
+}
+
+.layout-sidebar .layout-menu .menu-items a {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.layout-sidebar .layout-menu .menu-category__label {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.layout-sidebar .layout-menu .menu-count {
+  font-weight: 600;
+}
+
+.doc-intro p,
+.doc-section-description,
+.full-card p {
+  line-height: 1.65;
+}
+
+pre[class*=language-],
+code[class*=language-] {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
 }
 
 /*# sourceMappingURL=app.css.map */
