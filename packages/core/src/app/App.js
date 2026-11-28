@@ -327,6 +327,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Subtle elevation of the sticky topbar once the page is scrolled
+  const topbar = document.querySelector(".layout-topbar");
+  if (topbar) {
+    const updateTopbar = () =>
+      topbar.classList.toggle("layout-topbar--scrolled", window.scrollY > 6);
+    window.addEventListener("scroll", updateTopbar, { passive: true });
+    updateTopbar();
+  }
+
+  // Long API tables get a scroll container with a sticky header
+  window.markLongTables = () => {
+    document.querySelectorAll(".doc-tablewrapper").forEach((wrapper) => {
+      wrapper.classList.toggle(
+        "doc-tablewrapper--scroll",
+        wrapper.scrollHeight > 420
+      );
+    });
+  };
+  window.addEventListener("load", () => setTimeout(window.markLongTables, 400));
+
+  document.body.addEventListener("click", (event) => {
+    if (event.target.closest(".doc-tabmenu button")) {
+      setTimeout(() => window.markLongTables?.(), 350);
+    }
+  });
+
   // Component search in the header
   const searchInput = document.querySelector("#component-search");
   const searchResults = document.querySelector("#component-search-results");

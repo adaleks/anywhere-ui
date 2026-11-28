@@ -459,3 +459,76 @@
 .layout-sidebar .layout-menu .menu-items a {
   padding-left: 2.1rem;
 }
+
+/* polish: focus rings, theme transition, sticky API headers, active section */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--primaryColor);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+body,
+.layout-topbar,
+.layout-sidebar,
+.layout-content,
+.layout-footer,
+.full-card,
+.doc-table,
+.overview-card,
+.landing-card,
+.doc-hero__icon,
+.nav__link,
+.doc-chip {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.layout-topbar--scrolled {
+  box-shadow: 0 12px 30px -26px rgba(0, 0, 0, 0.5);
+}
+
+.doc-tablewrapper--scroll {
+  max-height: 26rem;
+}
+
+.doc-tablewrapper--scroll .doc-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-c);
+}
+
+.doc-section-nav .navbar-item.active-navbar-item {
+  > .navbar-item-content {
+    border-left-color: var(--primaryColor);
+  }
+
+  .any-link {
+    color: var(--primaryColor);
+    font-weight: 600;
+  }
+}
+
+.layout-sidebar .menu-items:not([hidden]) {
+  animation: menu-in 0.18s ease;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -54,6 +54,30 @@ export default class extends AbstractView {
     if (toggle) {
       toggle.checked = true;
     }
+
+    // Reveal the sections as they scroll into view.
+    const reveals = Array.from(
+      document.querySelectorAll(
+        ".landing-section, .landing-feature, .landing-gallery__card, .landing-footer"
+      )
+    );
+    reveals.forEach((element) => element.classList.add("reveal"));
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((element) => observer.observe(element));
+    } else {
+      reveals.forEach((element) => element.classList.add("is-visible"));
+    }
   }
 
   async getHtml() {
