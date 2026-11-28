@@ -61,3 +61,21 @@ export const currentThemeValue = () =>
   typeof document === "undefined"
     ? ""
     : document.documentElement.getAttribute("data-theme") || "";
+
+export const PRIMARY_COLORS = [
+  { label: "Violet", value: "#8f00ff" },
+  { label: "Indigo", value: "#4f46e5" },
+  { label: "Blue", value: "#2563eb" },
+  { label: "Teal", value: "#0d9488" },
+  { label: "Green", value: "#16a34a" },
+  { label: "Amber", value: "#d97706" },
+  { label: "Orange", value: "#ea580c" },
+  { label: "Pink", value: "#db2777" },
+];
+
+export const THEME_FAMILIES = [
+  { id: "violet", label: "Violet", light: "", dark: "anywhere-default-dark-violet" },
+  { id: "purple", label: "Purple", light: "anywhere-default-light-purple", dark: "anywhere-default-dark-purple" },
+  { id: "blue", label: "Bootstrap blue", light: "bootstrap4-light-blue", dark: "bootstrap4-dark-blue" },
+  { id: "purple-bs", label: "Bootstrap purple", light: "bootstrap4-light-purple", dark: "bootstrap4-dark-purple" },
+];

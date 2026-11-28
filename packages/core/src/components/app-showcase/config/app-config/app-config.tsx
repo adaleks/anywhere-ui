@@ -1,5 +1,75 @@
 import { Component, h, Element, State } from "@stencil/core";
-import { THEMES } from "../../../../app/data/themes";
+import { PRIMARY_COLORS, THEME_FAMILIES } from "../../../../app/data/themes";
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), max);
+
+const hexToRgb = (hex: string) => {
+  const value = hex.replace("#", "");
+  const full =
+    value.length === 3
+      ? value
+          .split("")
+          .map((char) => char + char)
+          .join("")
+      : value;
+  return {
+    r: parseInt(full.slice(0, 2), 16),
+    g: parseInt(full.slice(2, 4), 16),
+    b: parseInt(full.slice(4, 6), 16),
+  };
+};
+
+const rgbToHsl = ({ r, g, b }: { r: number; g: number; b: number }) => {
+  const red = r / 255;
+  const green = g / 255;
+  const blue = b / 255;
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const lightness = (max + min) / 2;
+  if (max === min) return { h: 0, s: 0, l: lightness * 100 };
+  const delta = max - min;
+  const saturation =
+    lightness > 0.5 ? delta / (2 - max - min) : delta / (max + min);
+  let hue = 0;
+  if (max === red) hue = (green - blue) / delta + (green < blue ? 6 : 0);
+  else if (max === green) hue = (blue - red) / delta + 2;
+  else hue = (red - green) / delta + 4;
+  return { h: hue * 60, s: saturation * 100, l: lightness * 100 };
+};
+
+const hslToHex = (h: number, s: number, l: number) => {
+  const hue = ((h % 360) + 360) % 360;
+  const saturation = clamp(s, 0, 100) / 100;
+  const lightness = clamp(l, 0, 100) / 100;
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const x = chroma * (1 - Math.abs(((hue / 60) % 2) - 1));
+  const m = lightness - chroma / 2;
+  let red = 0;
+  let green = 0;
+  let blue = 0;
+  if (hue < 60) [red, green, blue] = [chroma, x, 0];
+  else if (hue < 120) [red, green, blue] = [x, chroma, 0];
+  else if (hue < 180) [red, green, blue] = [0, chroma, x];
+  else if (hue < 240) [red, green, blue] = [0, x, chroma];
+  else if (hue < 300) [red, green, blue] = [x, 0, chroma];
+  else [red, green, blue] = [chroma, 0, x];
+  const channel = (value: number) =>
+    Math.round((value + m) * 255)
+      .toString(16)
+      .padStart(2, "0");
+  return "#" + channel(red) + channel(green) + channel(blue);
+};
+
+const relativeLuminance = ({ r, g, b }: { r: number; g: number; b: number }) => {
+  const channel = (value: number) => {
+    const normalized = value / 255;
+    return normalized <= 0.03928
+      ? normalized / 12.92
+      : Math.pow((normalized + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
 
 @Component({
   tag: "app-config",
@@ -67,6 +137,9 @@ export class AppConfig {
       }
     });
 
+    const storedPrimary = this.storage?.getItem("anywherePrimaryColor");
+    if (storedPrimary) this.applyPrimary(storedPrimary);
+
     this.buyMeACoffeeStyleChange();
     this.updateThemeSwatches();
   }
@@ -95,12 +168,24 @@ export class AppConfig {
       }
     });
 
-    this.element.querySelectorAll("[data-select-theme]").forEach((el) => {
-      el.addEventListener("click", (event) => {
-        const theme = (event.currentTarget as HTMLElement).getAttribute(
-          "data-select-theme"
-        );
-        this.changeTheme(theme);
+    this.element.querySelectorAll("[data-primary]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const color = el.getAttribute("data-primary");
+        if (color) this.applyPrimary(color);
+      });
+    });
+
+    this.element.querySelectorAll("[data-theme-family]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-theme-family");
+        if (id) this.selectFamily(id);
+      });
+    });
+
+    this.element.querySelectorAll("[data-mode]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const mode = el.getAttribute("data-mode");
+        if (mode) this.setMode(mode);
       });
     });
   }
@@ -169,13 +254,107 @@ export class AppConfig {
   }
 
   private updateThemeSwatches() {
+    this.updatePanelState();
+  }
+
+  private applyPrimary(hex: string) {
+    const root = document.documentElement;
+    const rgb = hexToRgb(hex);
+    const hsl = rgbToHsl(rgb);
+    const dark = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.8, 8, 92));
+    const darker = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.62, 5, 88));
+    const darkRgb = hexToRgb(dark);
+    const darkerRgb = hexToRgb(darker);
+    const set = (name: string, value: string) =>
+      root.style.setProperty(name, value);
+
+    set("--primaryColor", hex);
+    set("--primary-color", hex);
+    set("--primaryColorRGBValue", `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+    set("--primaryDarkColor", dark);
+    set("--primaryDarkColorRGBValue", `${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}`);
+    set("--primaryDarkerColor", darker);
+    set("--primaryDarkerColorRGBValue", `${darkerRgb.r}, ${darkerRgb.g}, ${darkerRgb.b}`);
+    set("--primary-color-h", hsl.h.toFixed(1));
+    set("--primary-color-s", `${hsl.s.toFixed(1)}%`);
+    set("--primary-color-l", `${hsl.l.toFixed(1)}%`);
+    const textColor =
+      relativeLuminance(rgb) > 0.55 ? "#212529" : "#ffffff";
+    set("--primaryTextColor", textColor);
+    set("--primary-color-text", textColor);
+
+    localStorage.setItem("anywherePrimaryColor", hex);
+    this.updatePanelState();
+  }
+
+  private clearPrimary() {
+    const root = document.documentElement;
+    [
+      "--primaryColor",
+      "--primary-color",
+      "--primary-color-text",
+      "--primaryColorRGBValue",
+      "--primaryDarkColor",
+      "--primaryDarkColorRGBValue",
+      "--primaryDarkerColor",
+      "--primaryDarkerColorRGBValue",
+      "--primary-color-h",
+      "--primary-color-s",
+      "--primary-color-l",
+      "--primaryTextColor",
+    ].forEach((name) => root.style.removeProperty(name));
+    localStorage.removeItem("anywherePrimaryColor");
+    this.updatePanelState();
+  }
+
+  private updatePanelState() {
     const current = document.documentElement.getAttribute("data-theme") || "";
-    this.element.querySelectorAll("[data-select-theme]").forEach((el) => {
+    const family = THEME_FAMILIES.find(
+      (entry) => entry.light === current || entry.dark === current
+    );
+    const customPrimary = localStorage.getItem("anywherePrimaryColor");
+
+    this.element.querySelectorAll("[data-theme-family]").forEach((el) => {
       el.classList.toggle(
         "active",
-        el.getAttribute("data-select-theme") === current
+        !!family && el.getAttribute("data-theme-family") === family.id
       );
     });
+    this.element.querySelectorAll("[data-mode]").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        el.getAttribute("data-mode") === (current.includes("dark") ? "dark" : "light")
+      );
+    });
+    this.element.querySelectorAll(".primary-swatch").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        !!customPrimary && el.getAttribute("data-primary") === customPrimary
+      );
+    });
+  }
+
+  private selectFamily(id: string) {
+    const family = THEME_FAMILIES.find((entry) => entry.id === id);
+    if (!family) return;
+    const current = document.documentElement.getAttribute("data-theme") || "";
+    this.clearPrimary();
+    this.changeTheme(current.includes("dark") ? family.dark : family.light);
+  }
+
+  private setMode(mode: string) {
+    const current = document.documentElement.getAttribute("data-theme") || "";
+    const family = THEME_FAMILIES.find(
+      (entry) => entry.light === current || entry.dark === current
+    );
+    const target = family
+      ? mode === "dark"
+        ? family.dark
+        : family.light
+      : mode === "dark"
+        ? THEME_FAMILIES[0].dark
+        : THEME_FAMILIES[0].light;
+    if (target !== current) this.changeTheme(target);
   }
 
   updateAppThemeImage(theme: string) {
@@ -249,18 +428,45 @@ export class AppConfig {
             </div>
 
             <div class="layout-config-section">
-              <h5>Themes</h5>
-              <div class="theme-swatches">
-                {THEMES.map((theme) => (
+              <h5>Primary</h5>
+              <div class="primary-swatches">
+                {PRIMARY_COLORS.map((color) => (
                   <button
                     type="button"
-                    class="theme-swatch"
-                    data-select-theme={theme.value}
-                    title={`${theme.label} (${theme.mode})`}
-                    aria-label={theme.label}
-                    style={{ "--swatch": theme.primary } as any}
+                    class="primary-swatch"
+                    data-primary={color.value}
+                    title={color.label}
+                    aria-label={color.label}
+                    style={{ "--swatch": color.value } as any}
                   ></button>
                 ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Theme</h5>
+              <div class="segmented">
+                {THEME_FAMILIES.map((family) => (
+                  <button
+                    type="button"
+                    class="segmented__item"
+                    data-theme-family={family.id}
+                  >
+                    {family.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Mode</h5>
+              <div class="segmented">
+                <button type="button" class="segmented__item" data-mode="light">
+                  Light
+                </button>
+                <button type="button" class="segmented__item" data-mode="dark">
+                  Dark
+                </button>
               </div>
             </div>
 
