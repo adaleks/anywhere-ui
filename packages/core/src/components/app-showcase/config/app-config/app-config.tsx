@@ -1,4 +1,5 @@
 import { Component, h, Element, State } from "@stencil/core";
+import { THEMES } from "../../../../app/data/themes";
 
 @Component({
   tag: "app-config",
@@ -67,6 +68,7 @@ export class AppConfig {
     });
 
     this.buyMeACoffeeStyleChange();
+    this.updateThemeSwatches();
   }
 
   attachEventListeners() {
@@ -93,7 +95,7 @@ export class AppConfig {
       }
     });
 
-    this.element.querySelectorAll(".any-link").forEach((el) => {
+    this.element.querySelectorAll("[data-select-theme]").forEach((el) => {
       el.addEventListener("click", (event) => {
         const theme = (event.currentTarget as HTMLElement).getAttribute(
           "data-select-theme"
@@ -106,11 +108,12 @@ export class AppConfig {
   toggleConfigPanel() {
     const configPanel = this.element.querySelector(".layout-config");
     const buttonIcon = this.element.querySelector(".layout-config-button span");
+    if (!configPanel) return;
 
     if (configPanel.classList.contains("layout-config-active")) {
-      buttonIcon.classList.add("any-spin-right");
+      buttonIcon?.classList.add("any-spin-right");
     } else {
-      buttonIcon.classList.add("any-spin-left");
+      buttonIcon?.classList.add("any-spin-left");
     }
 
     configPanel.classList.toggle("layout-config-active");
@@ -123,12 +126,13 @@ export class AppConfig {
   closeConfigPanel() {
     const configPanel = this.element.querySelector(".layout-config");
     const buttonIcon = this.element.querySelector(".layout-config-button span");
+    if (!configPanel) return;
 
     configPanel.classList.remove("layout-config-active");
-    buttonIcon.classList.add("any-spin-right");
+    buttonIcon?.classList.add("any-spin-right");
 
     setTimeout(() => {
-      buttonIcon.classList.remove("any-spin-right");
+      buttonIcon?.classList.remove("any-spin-right");
     }, 1000);
   }
 
@@ -159,8 +163,19 @@ export class AppConfig {
     }
 
     this.updateAppThemeImage(theme);
+    this.updateThemeSwatches();
 
     this.buyMeACoffeeStyleChange();
+  }
+
+  private updateThemeSwatches() {
+    const current = document.documentElement.getAttribute("data-theme") || "";
+    this.element.querySelectorAll("[data-select-theme]").forEach((el) => {
+      el.classList.toggle(
+        "active",
+        el.getAttribute("data-select-theme") === current
+      );
+    });
   }
 
   updateAppThemeImage(theme: string) {
@@ -216,136 +231,45 @@ export class AppConfig {
     return (
       <div class="layout-config">
         <div class="layout-config-content-wrapper">
-          <a tabindex="0" class="layout-config-button">
-            <span
-              style={{ display: "inline-block", width: "26px", height: "26px" }}
-            >
-              <i></i>
-            </span>
-          </a>
-          <a tabindex="0" class="layout-config-close">
-            <span
-              style={{
-                display: "inline-flex",
-                width: "25px",
-                height: "25px",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <i></i>
-            </span>
-          </a>
+          <a tabindex="0" class="layout-config-button" aria-hidden="true"></a>
           <div class="layout-config-content">
-            <div>
-              <h4>Ripple Effect</h4>
+            <div class="layout-config-header">
+              <h4>Theme settings</h4>
+              <button
+                type="button"
+                class="layout-config-close"
+                title="Close"
+                aria-label="Close theme settings"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Themes</h5>
+              <div class="theme-swatches">
+                {THEMES.map((theme) => (
+                  <button
+                    type="button"
+                    class="theme-swatch"
+                    data-select-theme={theme.value}
+                    title={`${theme.label} (${theme.mode})`}
+                    aria-label={theme.label}
+                    style={{ "--swatch": theme.primary } as any}
+                  ></button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section layout-config-section--row">
+              <h5>Ripple effect</h5>
               <any-input-switch
                 id="ripple-switch"
                 checked={this.rippleSwitchChecked}
               ></any-input-switch>
-
-              <h4>Free Themes</h4>
-              <p>Built-in component themes created by AdaleksTech.</p>
-
-              <h5>AdaleksTech Design</h5>
-              <div class="grid free-themes">
-                <div class="col-3">
-                  <button class="any-link" data-select-theme="anywhere-default">
-                    <img
-                      src="assets/images/themes/anywhere-default-violet.png"
-                      alt="Adaleks Violet"
-                    />
-                  </button>
-                  <span>Violet</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="anywhere-default-light-purple"
-                  >
-                    <img
-                      src="assets/images/themes/anywhere-light-purple.png"
-                      alt="Adaleks Light Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="anywhere-default-dark-violet"
-                  >
-                    <img
-                      src="assets/images/themes/anywhere-dark-violet.png"
-                      alt="Adaleks Dark Violet"
-                    />
-                  </button>
-                  <span>Violet</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="anywhere-default-dark-purple"
-                  >
-                    <img
-                      src="assets/images/themes/anywhere-dark-purple.png"
-                      alt="Adaleks Dark Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-              </div>
-              <h5>Bootstrap</h5>
-              <div class="grid free-themes">
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-light-blue"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-light-blue.svg"
-                      alt="Bootstrap Light Blue"
-                    />
-                  </button>
-                  <span>Blue</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-light-purple"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-light-purple.svg"
-                      alt="Bootstrap Light Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-dark-blue"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-dark-blue.svg"
-                      alt="Bootstrap Dark Blue"
-                    />
-                  </button>
-                  <span>Blue</span>
-                </div>
-                <div class="col-3">
-                  <button
-                    class="any-link"
-                    data-select-theme="bootstrap4-dark-purple"
-                  >
-                    <img
-                      src="assets/images/themes/bootstrap4-dark-purple.svg"
-                      alt="Bootstrap Dark Purple"
-                    />
-                  </button>
-                  <span>Purple</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

@@ -330,6 +330,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Theme settings dropdown (app-config panel) opened from the header
+  const settingsToggle = document.querySelector("#settings-toggle");
+  settingsToggle?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    document
+      .querySelector(".layout-config")
+      ?.classList.toggle("layout-config-active");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      document
+        .querySelector(".layout-config")
+        ?.classList.remove("layout-config-active");
+    }
+  });
+
   // Subtle elevation of the sticky topbar once the page is scrolled
   const topbar = document.querySelector(".layout-topbar");
   if (topbar) {
