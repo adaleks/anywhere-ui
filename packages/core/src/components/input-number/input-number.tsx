@@ -701,8 +701,10 @@ export class InputNumber {
     }
 
     this.updateInput(newValue, null, "spin", null);
-    this.updateModel(newValue);
 
+    // handleOnInput() updates the model and emits valueChange; updating the
+    // model here first made the change look like "no change" and the event
+    // never reached the framework bindings.
     this.handleOnInput(event, currentValue, newValue);
   }
 
