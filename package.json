@@ -26,6 +26,8 @@
     "example:vue": "npm -w @anywhere-ui/example-vue run dev",
     "example:angular": "npm -w @anywhere-ui/example-angular run start",
     "example:svelte": "npm -w @anywhere-ui/example-svelte run dev",
+    "build.examples.site": "node scripts/build-examples-site.mjs",
+    "preview.examples.site": "node scripts/serve-examples-site.mjs",
     "build.examples": "npm -w @anywhere-ui/example-vanilla run build && npm -w @anywhere-ui/example-react run build && npm -w @anywhere-ui/example-vue run build && npm -w @anywhere-ui/example-angular run build && npm -w @anywhere-ui/example-svelte run build"
   },
   "devDependencies": {

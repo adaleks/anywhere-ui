@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watchEffect } from "vue";
+import { nextTick, onMounted, ref, watch, watchEffect } from "vue";
 import {
   AnyBadge,
   AnyButton,
@@ -18,37 +18,45 @@ import {
   AnyTabView,
   AnyVirtualScroller,
 } from "@anywhere-ui/vue";
+import {
+  CITY_OPTIONS,
+  FRAMEWORK_OPTIONS,
+  LANGUAGE_OPTIONS,
+  SECTIONS,
+  defaultConfig,
+  defaultValues,
+  labelOf,
+  labelsOf,
+} from "./shared/sections.js";
 
-const options = (values: string[]) => values.map((value) => ({ label: value, value }));
-const FRAMEWORKS = options(["Angular", "React", "Vue", "Vanilla"]);
-const CITIES = options(["New York", "Rome", "London", "Istanbul", "Paris"]);
-const LANGUAGES = options(["TypeScript", "JavaScript", "CSS", "HTML", "Go"]);
-const VIRTUAL_ITEMS = Array.from({ length: 100 }, (_, index) => ({
-  label: `Item ${index + 1}`,
-  value: index + 1,
-}));
-const labelOf = (value: any) =>
-  value && typeof value === "object" ? value.label ?? value.value : value;
+const components: Record<string, any> = {
+  button: AnyButton,
+  "input-text": AnyInputText,
+  "input-textarea": AnyInputTextarea,
+  "input-number": AnyInputNumber,
+  "input-switch": AnyInputSwitch,
+  checkbox: AnyCheckbox,
+  "radio-button": AnyRadioGroup,
+  dropdown: AnyDropdown,
+  listbox: AnyListbox,
+  multiselect: AnyMultiselect,
+  "tab-view": AnyTabView,
+  "virtual-scroller": AnyVirtualScroller,
+  badge: AnyBadge,
+};
 
-const theme = ref("");
-const clicks = ref(0);
-const text = ref("");
-const textarea = ref("");
-const number = ref(5);
-const switchChecked = ref(true);
-const checkboxChecked = ref(true);
-const radio = ref("angular");
-const dropdown = ref<any>(null);
-const listbox = ref<any>(null);
-const multiselect = ref<any[]>([]);
-const tab = ref("One");
-const tabRef = ref<HTMLElement | null>(null);
-const scrollerRef = ref<any>(null);
-const dropdownRef = ref<any>(null);
-const listboxRef = ref<any>(null);
-const multiselectRef = ref<any>(null);
+type LogEntry = { time: string; name: string; detail: string };
+
+const theme = ref("anywhere-default-dark-violet");
+const config = ref<any>(defaultConfig());
+const values = ref<any>(defaultValues());
+const logs = ref<Record<string, LogEntry[]>>({});
+const scrollerHost = ref<HTMLElement | null>(null);
+
+const heroSections = SECTIONS.map((section) => section.title);
 
 watchEffect(() => {
+  document.documentElement.setAttribute("data-framework", "vue");
   if (theme.value) {
     document.documentElement.setAttribute("data-theme", theme.value);
   } else {
@@ -56,231 +64,331 @@ watchEffect(() => {
   }
 });
 
-const elementOf = (reference: any) => reference?.$el ?? reference;
+const applyArrayProps = () => {
+  document.querySelectorAll("any-dropdown").forEach((element: any) => {
+    element.options = FRAMEWORK_OPTIONS;
+  });
+  document.querySelectorAll("any-listbox").forEach((element: any) => {
+    element.options = CITY_OPTIONS;
+  });
+  document.querySelectorAll("any-multiselect").forEach((element: any) => {
+    element.options = LANGUAGE_OPTIONS;
+  });
+};
+
+const setupScroller = () => {
+  const host = document.querySelector("#virtual-scroller [data-scroller-host]") as HTMLElement | null;
+  if (!host) return;
+  let scroller = host.querySelector("any-virtual-scroller") as any;
+  if (!scroller) {
+    scroller = document.createElement("any-virtual-scroller");
+    host.append(scroller);
+  }
+  scroller.setAttribute("scroller-height", config.value["virtual-scroller"].scrollerHeight);
+  scroller.setAttribute("item-size", String(config.value["virtual-scroller"].itemSize));
+  scroller.innerHTML = '<div slot="item">#=item.label#</div>';
+  scroller.items = virtualItems(Number(config.value["virtual-scroller"].items));
+};
 
 onMounted(() => {
-  const dropdown = elementOf(dropdownRef.value);
-  if (dropdown) dropdown.options = FRAMEWORKS;
-  const listbox = elementOf(listboxRef.value);
-  if (listbox) listbox.options = CITIES;
-  const multiselect = elementOf(multiselectRef.value);
-  if (multiselect) multiselect.options = LANGUAGES;
-  const scroller = elementOf(scrollerRef.value);
-  if (scroller) {
-    scroller.setAttribute("scroller-height", "180px");
-    scroller.setAttribute("item-size", "32");
-    scroller.innerHTML = '<div slot="item">#=item.label#</div>';
-    scroller.items = VIRTUAL_ITEMS;
-  }
+  document.documentElement.setAttribute("data-framework", "vue");
+  applyArrayProps();
+  setupScroller();
 });
 
-const onTabClick = () => {
+watch(config, () => nextTick(() => { applyArrayProps(); setupScroller(); }), { deep: true });
+
+const setOption = (sectionId: string, key: string, value: any) => {
+  config.value = {
+    ...config.value,
+    [sectionId]: { ...config.value[sectionId], [key]: value },
+  };
+};
+
+const append = (sectionId: string, name: string, detail: any) => {
+  const entry: LogEntry = {
+    time: new Date().toLocaleTimeString(),
+    name,
+    detail: JSON.stringify(detail ?? null),
+  };
+  logs.value = {
+    ...logs.value,
+    [sectionId]: [entry, ...(logs.value[sectionId] ?? [])].slice(0, 40),
+  };
+};
+
+const handleValue = (section: any, event: CustomEvent) => {
+  const detail = event.detail;
+  const next =
+    section.model === "checked"
+      ? detail?.checked
+      : detail?.value !== undefined
+        ? detail.value
+        : detail;
+  values.value = { ...values.value, [section.id]: next };
+  append(section.id, "valueChange", detail);
+};
+
+const listeners = (section: any) => ({
+  valueChange: (event: CustomEvent) => handleValue(section, event),
+  aOnClick: (event: CustomEvent) => append(section.id, "aOnClick", event.detail ?? {}),
+});
+
+const modelProps = (section: any) => {
+  if (section.model === "value") return { value: values.value[section.id] };
+  if (section.model === "checked") return { checked: values.value[section.id] };
+  return {};
+};
+
+const virtualItems = (count: number) =>
+  Array.from({ length: count }, (_, index) => ({
+    label: `Item ${index + 1}`,
+    value: index + 1,
+  }));
+
+const propsFor = (section: any) => {
+  const props: any = { ...config.value[section.id], ...modelProps(section) };
+  // Array props are assigned as DOM properties in applyArrayProps(); Vue's
+  // custom-element proxies would otherwise serialize them as attributes.
+  if (section.id === "dropdown" || section.id === "listbox" || section.id === "multiselect") {
+    delete props.options;
+  }
+  if (section.id === "virtual-scroller") {
+    delete props.items;
+  }
+  return props;
+};
+
+const displayValue = (section: any) => {
+  if (section.model === "checked") return String(values.value[section.id]);
+  if (section.model === "value") {
+    const value = values.value[section.id];
+    if (Array.isArray(value)) return labelsOf(value) || "—";
+    return labelOf(value) ?? "—";
+  }
+  return "";
+};
+
+const logTab = (section: any) => {
   window.setTimeout(() => {
-    const labels = ["One", "Two", "Three"];
-    const view = tabRef.value?.querySelector("any-tab-view") as any;
-    tab.value = labels[view?.activeIndex ?? 0] ?? "One";
-  }, 50);
+    const view = document.querySelector("any-tab-view") as any;
+    append(section.id, "activeIndex", view?.activeIndex ?? 0);
+  }, 60);
 };
 </script>
 
 <template>
-  <div class="shell">
-    <header>
-      <div class="brand"><span>ANY</span>WHEREUI · Vue</div>
-      <label class="theme-select">
-        Theme
-        <select v-model="theme">
-          <option value="">Violet (default)</option>
-          <option value="anywhere-default-dark-violet">Violet dark</option>
-          <option value="anywhere-default-light-purple">Purple light</option>
-          <option value="anywhere-default-dark-purple">Purple dark</option>
-          <option value="bootstrap4-light-blue">Bootstrap light blue</option>
-          <option value="bootstrap4-light-purple">Bootstrap light purple</option>
-          <option value="bootstrap4-dark-blue">Bootstrap dark blue</option>
-          <option value="bootstrap4-dark-purple">Bootstrap dark purple</option>
-        </select>
-      </label>
+  <div class="site">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">ANY</span>
+        <span class="brand-name">ANYWHERE<span>UI</span></span>
+        <span class="framework-badge">Vue</span>
+      </div>
+      <div class="header-actions">
+        <a class="back-link" href="../">← Examples</a>
+        <label class="theme-select">
+          Theme
+          <select v-model="theme">
+            <option value="">Violet light</option>
+            <option value="anywhere-default-dark-violet">Violet dark (default)</option>
+            <option value="anywhere-default-light-purple">Purple light</option>
+            <option value="anywhere-default-dark-purple">Purple dark</option>
+            <option value="bootstrap4-light-blue">Bootstrap light blue</option>
+            <option value="bootstrap4-light-purple">Bootstrap light purple</option>
+            <option value="bootstrap4-dark-blue">Bootstrap dark blue</option>
+            <option value="bootstrap4-dark-purple">Bootstrap dark purple</option>
+          </select>
+        </label>
+      </div>
     </header>
 
-    <h1>All components with the Vue bindings</h1>
-    <p class="lead">
-      Every component comes from <code>@anywhere-ui/vue</code>; the outputs show the values received
-      through the wrapper events.
-    </p>
-
-    <div class="grid">
-      <section class="card">
-        <h2>Button</h2>
-        <div class="row">
-          <AnyButton
-            label="Primary"
-            icon="fa-solid:arrow-right"
-            icon-pos="right"
-            @aOnClick="clicks++"
-          />
-          <AnyButton label="Outlined" style-class="any-button-outlined" />
-          <AnyButton label="Disabled" :disabled="true" />
+    <section class="hero">
+      <div>
+        <div class="eyebrow">AnywhereUI × Vue</div>
+        <h1>Every component.<br /><em>Vue native</em> feel.</h1>
+        <p>
+          One playground for all 14 AnywhereUI components with the Vue bindings: every option is
+          live, every event is logged, and the same design language continues across the other
+          frameworks.
+        </p>
+        <div class="hero-meta">
+          <span class="chip"><strong>14</strong> components</span>
+          <span class="chip">Vue <strong>3.5</strong></span>
+          <span class="chip">@anywhere-ui/vue</span>
+          <span class="chip">v0.4.0</span>
         </div>
-        <output class="output">clicks: {{ clicks }}</output>
-      </section>
+      </div>
+      <aside class="hero-card">
+        <h2>On this page</h2>
+        <ul class="section-list">
+          <li v-for="title in heroSections" :key="title">{{ title }}</li>
+        </ul>
+      </aside>
+    </section>
 
-      <section class="card">
-        <h2>InputText</h2>
-        <div class="stack">
-          <AnyInputText
-            label="Name"
-            :float-label="true"
-            :value="text"
-            @valueChange="text = $event.detail ?? ''"
-          />
-          <AnyInputText placeholder="Disabled" :disabled="true" />
-          <AnyInputText placeholder="Readonly" :readonly="true" />
+    <nav class="component-nav">
+      <a v-for="section in SECTIONS" :key="section.id" :href="`#${section.id}`">
+        {{ section.title }}
+      </a>
+    </nav>
+
+    <main class="sections">
+      <section
+        v-for="(section, index) in SECTIONS"
+        :id="section.id"
+        :key="section.id"
+        class="component"
+      >
+        <header class="component-head">
+          <div class="component-title">
+            <span class="component-index">{{ String(index + 1).padStart(2, "0") }}</span>
+            <h2>{{ section.title }}</h2>
+          </div>
+          <code class="component-tag">&lt;{{ section.tag }}&gt;</code>
+        </header>
+        <div class="component-body">
+          <div class="preview">
+            <div class="preview-inner">
+              <div
+                v-if="section.id === 'tab-view'"
+                style="width: 100%"
+                @click="logTab(section)"
+              >
+                <component
+                  :is="components[section.id]"
+                  v-bind="propsFor(section)"
+                  v-on="listeners(section)"
+                >
+                  <AnyTabPanel header="Overview">
+                    <p class="preview-description">The first panel with any content.</p>
+                  </AnyTabPanel>
+                  <AnyTabPanel header="Details" :disabled="config['tab-view'].disableSecond">
+                    <p class="preview-description">The second panel.</p>
+                  </AnyTabPanel>
+                  <AnyTabPanel header="Notes">
+                    <p class="preview-description">The third panel.</p>
+                  </AnyTabPanel>
+                </component>
+              </div>
+
+              <div
+                v-else-if="section.id === 'ripple-effect'"
+                class="ripple-host"
+                @click="append(section.id, 'aOnClick', { type: config['ripple-effect'].type })"
+              >
+                Click me
+                <AnyRippleEffect :type="config['ripple-effect'].type" />
+              </div>
+
+              <div
+                v-else-if="section.id === 'virtual-scroller'"
+                ref="scrollerHost"
+                data-scroller-host
+                style="width: 100%"
+              ></div>
+
+              <component
+                v-else-if="section.id !== 'badge'"
+                :is="components[section.id]"
+                v-bind="propsFor(section)"
+                v-on="listeners(section)"
+              >
+                <template v-if="section.id === 'radio-button'">
+                  <AnyRadioButton
+                    name="framework"
+                    value="angular"
+                    label="Angular"
+                    :disabled="config['radio-button'].disabled"
+                  />
+                  <AnyRadioButton
+                    name="framework"
+                    value="vue"
+                    label="Vue"
+                    :disabled="config['radio-button'].disabled"
+                  />
+                  <AnyRadioButton
+                    name="framework"
+                    value="svelte"
+                    label="Svelte"
+                    :disabled="config['radio-button'].disabled"
+                  />
+                </template>
+              </component>
+
+              <AnyBadge v-else v-bind="config.badge" />
+            </div>
+            <p class="preview-description">{{ section.description }}</p>
+            <div v-if="section.model !== 'none'" class="state-line">
+              bound value: <strong>{{ displayValue(section) }}</strong>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <div>
+              <h3 class="panel-title">Options</h3>
+              <div class="controls">
+                <label v-for="option in section.options" :key="option.key" class="control">
+                  <span>{{ option.key }}</span>
+                  <input
+                    v-if="option.type === 'toggle'"
+                    type="checkbox"
+                    :checked="!!config[section.id][option.key]"
+                    @change="setOption(section.id, option.key, $event.target.checked)"
+                  />
+                  <select
+                    v-else-if="option.type === 'select'"
+                    :value="config[section.id][option.key]"
+                    @change="setOption(section.id, option.key, $event.target.value)"
+                  >
+                    <option v-for="choice in option.choices" :key="choice" :value="choice">
+                      {{ choice || "(default)" }}
+                    </option>
+                  </select>
+                  <input
+                    v-else-if="option.type === 'number'"
+                    type="number"
+                    :value="config[section.id][option.key]"
+                    :min="option.min"
+                    :max="option.max"
+                    :step="option.step"
+                    @change="setOption(section.id, option.key, Number($event.target.value))"
+                  />
+                  <input
+                    v-else
+                    type="text"
+                    :value="config[section.id][option.key]"
+                    @input="setOption(section.id, option.key, $event.target.value)"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="debug">
+              <div class="debug-head">
+                <h3 class="panel-title">Events</h3>
+                <button type="button" @click="logs = { ...logs, [section.id]: [] }">clear</button>
+              </div>
+              <div class="event-log">
+                <div v-if="!(logs[section.id]?.length)" class="event-empty">
+                  interact with the component…
+                </div>
+                <div v-for="(entry, logIndex) in logs[section.id]" :key="logIndex" class="event-row">
+                  <span class="event-time">{{ entry.time }}</span>
+                  <span class="event-name">{{ entry.name }}</span>
+                  <span class="event-detail">{{ entry.detail }}</span>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
-        <output class="output">value: {{ text || "—" }}</output>
       </section>
+    </main>
 
-      <section class="card">
-        <h2>InputTextarea</h2>
-        <div class="stack">
-          <AnyInputTextarea
-            :rows="3"
-            :auto-resize="true"
-            placeholder="Message"
-            :value="textarea"
-            @valueChange="textarea = $event.detail?.value ?? ''"
-          />
-          <AnyInputTextarea :rows="2" :disabled="true" placeholder="Disabled" />
-        </div>
-        <output class="output">value: {{ textarea || "—" }}</output>
-      </section>
-
-      <section class="card">
-        <h2>InputNumber</h2>
-        <AnyInputNumber
-          :value="number"
-          :show-buttons="true"
-          :min="0"
-          :max="100"
-          :step="5"
-          @valueChange="number = $event.detail?.value ?? 0"
-        />
-        <output class="output">value: {{ number }}</output>
-      </section>
-
-      <section class="card">
-        <h2>InputSwitch</h2>
-        <div class="stack">
-          <AnyInputSwitch
-            :checked="switchChecked"
-            @valueChange="switchChecked = !!$event.detail?.checked"
-          />
-          <AnyInputSwitch :disabled="true" />
-        </div>
-        <output class="output">checked: {{ switchChecked }}</output>
-      </section>
-
-      <section class="card">
-        <h2>Checkbox</h2>
-        <div class="stack">
-          <AnyCheckbox
-            :binary="true"
-            label="Accept terms"
-            :checked="checkboxChecked"
-            @valueChange="checkboxChecked = !!$event.detail?.checked"
-          />
-          <AnyCheckbox :binary="true" label="Disabled" :disabled="true" />
-        </div>
-        <output class="output">checked: {{ checkboxChecked }}</output>
-      </section>
-
-      <section class="card">
-        <h2>RadioButton</h2>
-        <AnyRadioGroup
-          name="framework"
-          :value="radio"
-          @valueChange="radio = $event.detail?.value ?? ''"
-        >
-          <AnyRadioButton name="framework" value="angular" label="Angular" />
-          <AnyRadioButton name="framework" value="vue" label="Vue" />
-        </AnyRadioGroup>
-        <output class="output">value: {{ radio || "—" }}</output>
-      </section>
-
-      <section class="card">
-        <h2>Dropdown</h2>
-        <AnyDropdown
-          placeholder="Select a framework"
-          :filter="true"
-          :show-clear="true"
-          ref="dropdownRef"
-          @valueChange="dropdown = $event.detail?.value ?? null"
-        />
-        <output class="output">value: {{ labelOf(dropdown) ?? "—" }}</output>
-      </section>
-
-      <section class="card">
-        <h2>Listbox</h2>
-        <AnyListbox
-          :filter="true"
-          ref="listboxRef"
-          @valueChange="listbox = $event.detail?.value ?? null"
-        />
-        <output class="output">value: {{ labelOf(listbox) ?? "—" }}</output>
-      </section>
-
-      <section class="card">
-        <h2>MultiSelect</h2>
-        <AnyMultiselect
-          placeholder="Select languages"
-          :filter="true"
-          :show-clear="true"
-          :show-toggle-all="true"
-          ref="multiselectRef"
-          @valueChange="multiselect = $event.detail?.value ?? []"
-        />
-        <output class="output">
-          value: {{ multiselect.map(labelOf).join(", ") || "—" }}
-        </output>
-      </section>
-
-      <section class="card">
-        <h2>TabView</h2>
-        <div ref="tabRef" @click="onTabClick">
-          <AnyTabView>
-            <AnyTabPanel header="One"><p class="muted">First panel</p></AnyTabPanel>
-            <AnyTabPanel header="Two"><p class="muted">Second panel</p></AnyTabPanel>
-            <AnyTabPanel header="Three"><p class="muted">Third panel</p></AnyTabPanel>
-          </AnyTabView>
-        </div>
-        <output class="output">active: {{ tab }}</output>
-      </section>
-
-      <section class="card">
-        <h2>VirtualScroller</h2>
-        <AnyVirtualScroller ref="scrollerRef" scroller-height="180px" :item-size="32" />
-        <output class="output">items: {{ VIRTUAL_ITEMS.length }}</output>
-      </section>
-
-      <section class="card">
-        <h2>Badge</h2>
-        <div class="row">
-          <AnyBadge value="New" severity="success" />
-          <AnyBadge value="Stable" />
-          <AnyBadge value="Beta" severity="warning" size="lg" />
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>RippleEffect</h2>
-        <div class="ripple-box">
-          Click me
-          <AnyRippleEffect />
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      Rendered with @anywhere-ui/vue · all 14 components, with the live values from their events.
+    <footer class="chapter-footer">
+      <span>AnywhereUI × Vue · all components, options and events in one page.</span>
+      <a href="https://github.com/adaleks/anywhere-ui" target="_blank" rel="noreferrer">GitHub ↗</a>
     </footer>
   </div>
 </template>
+

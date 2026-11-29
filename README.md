@@ -138,6 +138,22 @@ shadow parts:
 
 ![Component documentation](assets/readme/docs-dark.png)
 
+## Examples
+
+Every binding has an interactive playground with live options and an event debug log under
+[`packages/examples`](packages/examples): `npm run example:react`, `example:vue`, `example:angular`,
+`example:svelte` or `example:vanilla`.
+
+The assembled multi-framework site is live at
+[examples preview](https://adaleks.github.io/anywhere-ui-examples-preview/) and
+[examples production](https://adaleks.github.io/anywhere-ui-examples-production/):
+
+[Vanilla](https://adaleks.github.io/anywhere-ui-examples-preview/vanilla/) ·
+[React](https://adaleks.github.io/anywhere-ui-examples-preview/react/) ·
+[Vue](https://adaleks.github.io/anywhere-ui-examples-preview/vue/) ·
+[Angular](https://adaleks.github.io/anywhere-ui-examples-preview/angular/) ·
+[Svelte](https://adaleks.github.io/anywhere-ui-examples-preview/svelte/)
+
 ## Development
 
 Requirements: **Node.js >= 22.22.3** (the repository uses Node 26 via `.nvmrc`) and npm 11 workspaces.

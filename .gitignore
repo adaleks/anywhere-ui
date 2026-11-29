@@ -42,3 +42,9 @@ screenshots/
 .playwright-browsers/
 test-results/
 playwright-report/
+
+# generated example playground files
+packages/examples/*/src/shared/
+
+# assembled examples deployment site
+packages/examples/dist-examples/

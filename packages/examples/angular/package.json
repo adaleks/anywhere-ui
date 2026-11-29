@@ -7,8 +7,8 @@
     "start": "ng serve --port 3104",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "prestart": "node scripts/sync-core.mjs",
-    "prebuild": "node scripts/sync-core.mjs"
+    "prestart": "node ../../../scripts/sync-example-shared.mjs",
+    "prebuild": "node ../../../scripts/sync-example-shared.mjs"
   },
   "dependencies": {
     "@angular/common": "^22.3.0",

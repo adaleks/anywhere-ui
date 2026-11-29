@@ -51,7 +51,7 @@
             ],
             "styles": [
               "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css",
-              "src/styles.css"
+              "src/shared/playground.css"
             ]
           },
           "configurations": {

@@ -1,177 +1,234 @@
-<div class="shell">
-  <header>
-    <div class="brand"><span>ANY</span>WHEREUI · Angular</div>
-    <label class="theme-select">
-      Theme
-      <select [value]="theme" (change)="setTheme($any($event.target).value)">
-        @for (option of themes; track option[0]) {
-          <option [value]="option[0]">{{ option[1] }}</option>
-        }
-      </select>
-    </label>
+<div class="site">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">ANY</span>
+      <span class="brand-name">ANYWHERE<span>UI</span></span>
+      <span class="framework-badge">Angular</span>
+    </div>
+    <div class="header-actions">
+      <a class="back-link" href="../">← Examples</a>
+      <label class="theme-select">
+        Theme
+        <select [value]="theme" (change)="setTheme($any($event.target).value)">
+          @for (option of themes; track option[0]) {
+            <option [value]="option[0]">{{ option[1] }}</option>
+          }
+        </select>
+      </label>
+    </div>
   </header>
 
-  <h1>All components with the Angular bindings</h1>
-  <p class="lead">
-    Every component comes from <code>@anywhere-ui/angular</code>; the outputs show the values from
-    the Angular bindings and value accessors.
-  </p>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Button</h2>
-      <div class="row">
-        <any-button
-          label="Primary"
-          icon="fa-solid:arrow-right"
-          iconPos="right"
-          (aOnClick)="clicks = clicks + 1"
-        ></any-button>
-        <any-button label="Outlined" [styleClass]="'any-button-outlined'"></any-button>
-        <any-button label="Disabled" [disabled]="true"></any-button>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">AnywhereUI × Angular</div>
+      <h1>Every component.<br /><em>Angular native</em> feel.</h1>
+      <p>
+        One playground for all 14 AnywhereUI components with the Angular bindings: every option is
+        live, every event is logged, and the same design language continues across the other
+        frameworks.
+      </p>
+      <div class="hero-meta">
+        <span class="chip"><strong>14</strong> components</span>
+        <span class="chip">Angular <strong>22</strong></span>
+        <span class="chip">&#64;anywhere-ui/angular</span>
+        <span class="chip">v0.4.0</span>
       </div>
-      <output class="output">clicks: {{ clicks }}</output>
-    </section>
+    </div>
+    <aside class="hero-card">
+      <h2>On this page</h2>
+      <ul class="section-list">
+        @for (section of sections; track section.id) {
+          <li>{{ section.title }}</li>
+        }
+      </ul>
+    </aside>
+  </section>
 
-    <section class="card">
-      <h2>InputText</h2>
-      <div class="stack">
-        <any-input-text label="Name" [floatLabel]="true" [(ngModel)]="text"></any-input-text>
-        <any-input-text placeholder="Disabled" [disabled]="true"></any-input-text>
-        <any-input-text placeholder="Readonly" [readonly]="true"></any-input-text>
-      </div>
-      <output class="output">value: {{ text || '—' }}</output>
-    </section>
+  <nav class="component-nav">
+    @for (section of sections; track section.id) {
+      <a [href]="'#' + section.id">{{ section.title }}</a>
+    }
+  </nav>
 
-    <section class="card">
-      <h2>InputTextarea</h2>
-      <div class="stack">
-        <any-input-textarea
-          [rows]="3"
-          [autoResize]="true"
-          placeholder="Message"
-          [value]="textarea"
-          (valueChange)="textarea = $any($event.detail?.value) ?? ''"
-        ></any-input-textarea>
-        <any-input-textarea [rows]="2" [disabled]="true" placeholder="Disabled"></any-input-textarea>
-      </div>
-      <output class="output">value: {{ textarea || '—' }}</output>
-    </section>
+  <main class="sections">
+    @for (section of sections; track section.id; let index = $index) {
+      <section class="component" [id]="section.id">
+        <header class="component-head">
+          <div class="component-title">
+            <span class="component-index">{{ (index + 1).toString().padStart(2, '0') }}</span>
+            <h2>{{ section.title }}</h2>
+          </div>
+          <code class="component-tag">&lt;{{ section.tag }}&gt;</code>
+        </header>
+        <div class="component-body">
+          <div class="preview">
+            <div class="preview-inner">
+              @switch (section.id) {
+                @case ('button') {
+                  <any-button
+                  ></any-button>
+                }
+                @case ('input-text') {
+                  <any-input-text
+                  ></any-input-text>
+                }
+                @case ('input-textarea') {
+                  <any-input-textarea
+                  ></any-input-textarea>
+                }
+                @case ('input-number') {
+                  <any-input-number
+                  ></any-input-number>
+                }
+                @case ('input-switch') {
+                  <any-input-switch
+                  ></any-input-switch>
+                }
+                @case ('checkbox') {
+                  <any-checkbox
+                  ></any-checkbox>
+                }
+                @case ('radio-button') {
+                  <any-radio-group
+                  >
+                    @for (radio of radioOptions(); track radio.value) {
+                      <any-radio-button></any-radio-button>
+                    }
+                  </any-radio-group>
+                }
+                @case ('dropdown') {
+                  <any-dropdown
+                  ></any-dropdown>
+                }
+                @case ('listbox') {
+                  <any-listbox
+                  ></any-listbox>
+                }
+                @case ('multiselect') {
+                  <any-multiselect
+                  ></any-multiselect>
+                }
+                @case ('tab-view') {
+                  <div style="width: 100%" (click)="onTabClick()">
+                    <any-tab-view
+                    >
+                      <any-tab-panel header="Overview">
+                        <p class="preview-description">The first panel with any content.</p>
+                      </any-tab-panel>
+                      <any-tab-panel
+                        header="Details"
+                      >
+                        <p class="preview-description">The second panel.</p>
+                      </any-tab-panel>
+                      <any-tab-panel header="Notes">
+                        <p class="preview-description">The third panel.</p>
+                      </any-tab-panel>
+                    </any-tab-view>
+                  </div>
+                }
+                @case ('virtual-scroller') {
+                  <any-virtual-scroller
+                  >
+                    <div slot="item">#=item.label#</div>
+                  </any-virtual-scroller>
+                }
+                @case ('badge') {
+                  <any-badge></any-badge>
+                }
+                @case ('ripple-effect') {
+                  <div
+                    class="ripple-host"
+                    (click)="append('ripple-effect', 'aOnClick', { type: config['ripple-effect'].type })"
+                  >
+                    Click me
+                    <any-ripple-effect></any-ripple-effect>
+                  </div>
+                }
+              }
+            </div>
+            <p class="preview-description">{{ section.description }}</p>
+            @if (section.model !== 'none') {
+              <div class="state-line">
+                bound value: <strong>{{ displayValue(section) }}</strong>
+              </div>
+            }
+          </div>
 
-    <section class="card">
-      <h2>InputNumber</h2>
-      <any-input-number
-        [(ngModel)]="number"
-        [showButtons]="true"
-        [min]="0"
-        [max]="100"
-        [step]="5"
-      ></any-input-number>
-      <output class="output">value: {{ number ?? '—' }}</output>
-    </section>
+          <aside class="panel">
+            <div>
+              <h3 class="panel-title">Options</h3>
+              <div class="controls">
+                @for (option of section.options; track option.key) {
+                  <label class="control">
+                    <span>{{ option.key }}</span>
+                    @switch (option.type) {
+                      @case ('toggle') {
+                        <input
+                          type="checkbox"
+                          [checked]="!!config[section.id][option.key]"
+                          (change)="setOption(section.id, option.key, $any($event.target).checked)"
+                        />
+                      }
+                      @case ('select') {
+                        <select
+                          [value]="config[section.id][option.key]"
+                          (change)="setOption(section.id, option.key, $any($event.target).value)"
+                        >
+                          @for (choice of option.choices; track choice) {
+                            <option [value]="choice">{{ choice || '(default)' }}</option>
+                          }
+                        </select>
+                      }
+                      @case ('number') {
+                        <input
+                          type="number"
+                          [value]="config[section.id][option.key]"
+                          [min]="option.min"
+                          [max]="option.max"
+                          [step]="option.step"
+                          (change)="setOption(section.id, option.key, +$any($event.target).value)"
+                        />
+                      }
+                      @default {
+                        <input
+                          type="text"
+                          [value]="config[section.id][option.key]"
+                          (input)="setOption(section.id, option.key, $any($event.target).value)"
+                        />
+                      }
+                    }
+                  </label>
+                }
+              </div>
+            </div>
 
-    <section class="card">
-      <h2>InputSwitch</h2>
-      <div class="stack">
-        <any-input-switch [(ngModel)]="switchChecked"></any-input-switch>
-        <any-input-switch [disabled]="true"></any-input-switch>
-      </div>
-      <output class="output">checked: {{ switchChecked }}</output>
-    </section>
+            <div class="debug">
+              <div class="debug-head">
+                <h3 class="panel-title">Events</h3>
+                <button type="button" (click)="logs[section.id] = []">clear</button>
+              </div>
+              <div class="event-log">
+                @if (!(logs[section.id]?.length)) {
+                  <div class="event-empty">interact with the component…</div>
+                } @else {
+                  @for (entry of logs[section.id]; track $index) {
+                    <div class="event-row">
+                      <span class="event-time">{{ entry.time }}</span>
+                      <span class="event-name">{{ entry.name }}</span>
+                      <span class="event-detail">{{ entry.detail }}</span>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    }
+  </main>
 
-    <section class="card">
-      <h2>Checkbox</h2>
-      <div class="stack">
-        <any-checkbox [binary]="true" label="Accept terms" [(ngModel)]="checkboxChecked"></any-checkbox>
-        <any-checkbox [binary]="true" label="Disabled" [disabled]="true"></any-checkbox>
-      </div>
-      <output class="output">checked: {{ checkboxChecked }}</output>
-    </section>
-
-    <section class="card">
-      <h2>RadioButton</h2>
-      <any-radio-group name="framework" [(ngModel)]="radio">
-        <any-radio-button name="framework" value="angular" label="Angular"></any-radio-button>
-        <any-radio-button name="framework" value="vue" label="Vue"></any-radio-button>
-      </any-radio-group>
-      <output class="output">value: {{ radio || '—' }}</output>
-    </section>
-
-    <section class="card">
-      <h2>Dropdown</h2>
-      <any-dropdown
-        placeholder="Select a framework"
-        [filter]="true"
-        [showClear]="true"
-        [options]="frameworks"
-        (valueChange)="dropdown = $any($event.detail?.value)"
-      ></any-dropdown>
-      <output class="output">value: {{ labelOf(dropdown) || '—' }}</output>
-    </section>
-
-    <section class="card">
-      <h2>Listbox</h2>
-      <any-listbox
-        [filter]="true"
-        [options]="cities"
-        (valueChange)="listbox = $any($event.detail?.value)"
-      ></any-listbox>
-      <output class="output">value: {{ labelOf(listbox) || '—' }}</output>
-    </section>
-
-    <section class="card">
-      <h2>MultiSelect</h2>
-      <any-multiselect
-        placeholder="Select languages"
-        [filter]="true"
-        [showClear]="true"
-        [showToggleAll]="true"
-        [options]="languages"
-        (valueChange)="multiselect = $any($event.detail?.value) ?? []"
-      ></any-multiselect>
-      <output class="output">value: {{ labelsOf(multiselect) || '—' }}</output>
-    </section>
-
-    <section class="card">
-      <h2>TabView</h2>
-      <div (click)="onTabClick()">
-        <any-tab-view #tabView>
-          <any-tab-panel header="One"><p class="muted">First panel</p></any-tab-panel>
-          <any-tab-panel header="Two"><p class="muted">Second panel</p></any-tab-panel>
-          <any-tab-panel header="Three"><p class="muted">Third panel</p></any-tab-panel>
-        </any-tab-view>
-      </div>
-      <output class="output">active: {{ tab }}</output>
-    </section>
-
-    <section class="card">
-      <h2>VirtualScroller</h2>
-      <any-virtual-scroller scroller-height="180px" [itemSize]="32" [items]="virtualItems">
-        <div slot="item">#=item.label#</div>
-      </any-virtual-scroller>
-      <output class="output">items: {{ virtualItems.length }}</output>
-    </section>
-
-    <section class="card">
-      <h2>Badge</h2>
-      <div class="row">
-        <any-badge value="New" severity="success"></any-badge>
-        <any-badge value="Stable"></any-badge>
-        <any-badge value="Beta" severity="warning" size="lg"></any-badge>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>RippleEffect</h2>
-      <div class="ripple-box">
-        Click me
-        <any-ripple-effect></any-ripple-effect>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    Rendered with @anywhere-ui/angular · all 14 components, with the live values from the Angular
-    bindings.
+  <footer class="chapter-footer">
+    <span>AnywhereUI × Angular · all components, options and events in one page.</span>
+    <a href="https://github.com/adaleks/anywhere-ui" target="_blank" rel="noreferrer">GitHub ↗</a>
   </footer>
 </div>

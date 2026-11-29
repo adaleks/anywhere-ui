@@ -18,35 +18,53 @@
     AnyTabView,
     AnyVirtualScroller,
   } from "@anywhere-ui/svelte";
+  import {
+    CITY_OPTIONS,
+    FRAMEWORK_OPTIONS,
+    LANGUAGE_OPTIONS,
+    SECTIONS,
+    defaultConfig,
+    defaultValues,
+    labelOf,
+    labelsOf,
+  } from "./shared/sections.js";
 
-  const options = (values: string[]) =>
-    values.map((value) => ({ label: value, value }));
+  const components: Record<string, any> = {
+    button: AnyButton,
+    "input-text": AnyInputText,
+    "input-textarea": AnyInputTextarea,
+    "input-number": AnyInputNumber,
+    "input-switch": AnyInputSwitch,
+    checkbox: AnyCheckbox,
+    "radio-button": AnyRadioGroup,
+    dropdown: AnyDropdown,
+    listbox: AnyListbox,
+    multiselect: AnyMultiselect,
+    "tab-view": AnyTabView,
+    "virtual-scroller": AnyVirtualScroller,
+    badge: AnyBadge,
+  };
 
-  const FRAMEWORKS = options(["Angular", "React", "Vue", "Svelte"]);
-  const CITIES = options(["New York", "Rome", "London", "Istanbul", "Paris"]);
-  const LANGUAGES = options(["TypeScript", "JavaScript", "CSS", "HTML", "Go"]);
-  const VIRTUAL_ITEMS = Array.from({ length: 100 }, (_, index) => ({
-    label: `Item ${index + 1}`,
-    value: index + 1,
-  }));
+  type LogEntry = { time: string; name: string; detail: string };
 
-  const labelOf = (value: any) =>
-    value && typeof value === "object" ? value.label ?? value.value : value;
+  let theme = $state("anywhere-default-dark-violet");
+  let config = $state<any>(defaultConfig());
+  let values = $state<any>(defaultValues());
+  let logs = $state<Record<string, LogEntry[]>>({});
 
-  let theme = $state("");
-  let clicks = $state(0);
-  let text = $state("");
-  let textarea = $state("");
-  let number = $state(5);
-  let switchChecked = $state(true);
-  let checkboxChecked = $state(true);
-  let radio = $state("angular");
-  let dropdown = $state<any>(null);
-  let listbox = $state<any>(null);
-  let multiselect = $state<any[]>([]);
-  let tab = $state("One");
+  const heroSections = SECTIONS.map((section) => section.title);
 
   $effect(() => {
+    const element = document.querySelector("#virtual-scroller any-virtual-scroller") as any;
+    if (!element) return;
+    if (!element.querySelector('[slot="item"]')) {
+      element.innerHTML = '<div slot="item">#=item.label#</div>';
+    }
+    element.items = virtualItems(Number(config["virtual-scroller"].items));
+  });
+
+  $effect(() => {
+    document.documentElement.setAttribute("data-framework", "svelte");
     if (theme) {
       document.documentElement.setAttribute("data-theme", theme);
     } else {
@@ -54,196 +72,300 @@
     }
   });
 
+  const setOption = (sectionId: string, key: string, value: any) => {
+    config = { ...config, [sectionId]: { ...config[sectionId], [key]: value } };
+  };
+
+  const append = (sectionId: string, name: string, detail: any) => {
+    const entry: LogEntry = {
+      time: new Date().toLocaleTimeString(),
+      name,
+      detail: JSON.stringify(detail ?? null),
+    };
+    logs = {
+      ...logs,
+      [sectionId]: [entry, ...(logs[sectionId] ?? [])].slice(0, 40),
+    };
+  };
+
+  const handleValue = (section: any, event: CustomEvent) => {
+    const detail = event.detail;
+    const next =
+      section.model === "checked"
+        ? detail?.checked
+        : detail?.value !== undefined
+          ? detail.value
+          : detail;
+    values = { ...values, [section.id]: next };
+    append(section.id, "valueChange", detail);
+  };
+
+  const modelProps = (section: any) => {
+    if (section.model === "value") return { value: values[section.id] };
+    if (section.model === "checked") return { checked: values[section.id] };
+    return {};
+  };
+
+  const virtualItems = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      label: `Item ${index + 1}`,
+      value: index + 1,
+    }));
+
+  const propsFor = (section: any) => {
+    const props: any = { ...config[section.id], ...modelProps(section) };
+    if (section.id === "dropdown") props.options = FRAMEWORK_OPTIONS;
+    if (section.id === "listbox") props.options = CITY_OPTIONS;
+    if (section.id === "multiselect") props.options = LANGUAGE_OPTIONS;
+    if (section.id === "virtual-scroller") {
+      props.items = virtualItems(Number(props.items));
+    }
+    return props;
+  };
+
+  const displayValue = (section: any) => {
+    if (section.model === "checked") return String(values[section.id]);
+    if (section.model === "value") {
+      const value = values[section.id];
+      if (Array.isArray(value)) return labelsOf(value) || "—";
+      return labelOf(value) ?? "—";
+    }
+    return "";
+  };
+
   onMount(() => {
     const view = document.querySelector("any-tab-view");
     const handler = () => {
       window.setTimeout(() => {
         const current = document.querySelector("any-tab-view") as any;
-        const labels = ["One", "Two", "Three"];
-        tab = labels[current?.activeIndex ?? 0] ?? "One";
-      }, 50);
+        append("tab-view", "activeIndex", current?.activeIndex ?? 0);
+      }, 60);
     };
     view?.addEventListener("click", handler);
     return () => view?.removeEventListener("click", handler);
   });
 </script>
 
-<div class="shell">
-  <header>
-    <div class="brand"><span>ANY</span>WHEREUI · Svelte</div>
-    <label class="theme-select">
-      Theme
-      <select bind:value={theme}>
-        <option value="">Violet (default)</option>
-        <option value="anywhere-default-dark-violet">Violet dark</option>
-        <option value="anywhere-default-light-purple">Purple light</option>
-        <option value="anywhere-default-dark-purple">Purple dark</option>
-        <option value="bootstrap4-light-blue">Bootstrap light blue</option>
-        <option value="bootstrap4-light-purple">Bootstrap light purple</option>
-        <option value="bootstrap4-dark-blue">Bootstrap dark blue</option>
-        <option value="bootstrap4-dark-purple">Bootstrap dark purple</option>
-      </select>
-    </label>
+<div class="site">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">ANY</span>
+      <span class="brand-name">ANYWHERE<span>UI</span></span>
+      <span class="framework-badge">Svelte</span>
+    </div>
+    <div class="header-actions">
+      <a class="back-link" href="../">← Examples</a>
+      <label class="theme-select">
+        Theme
+        <select bind:value={theme}>
+          <option value="">Violet light</option>
+          <option value="anywhere-default-dark-violet">Violet dark (default)</option>
+          <option value="anywhere-default-light-purple">Purple light</option>
+          <option value="anywhere-default-dark-purple">Purple dark</option>
+          <option value="bootstrap4-light-blue">Bootstrap light blue</option>
+          <option value="bootstrap4-light-purple">Bootstrap light purple</option>
+          <option value="bootstrap4-dark-blue">Bootstrap dark blue</option>
+          <option value="bootstrap4-dark-purple">Bootstrap dark purple</option>
+        </select>
+      </label>
+    </div>
   </header>
 
-  <h1>All components with the Svelte bindings</h1>
-  <p class="lead">
-    Every component comes from <code>@anywhere-ui/svelte</code>; the outputs show the values from
-    the Svelte bindings.
-  </p>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Button</h2>
-      <div class="row">
-        <AnyButton
-          label="Primary"
-          icon="fa-solid:arrow-right"
-          iconPos="right"
-          onAOnClick={() => (clicks += 1)}
-        />
-        <AnyButton label="Outlined" styleClass="any-button-outlined" />
-        <AnyButton label="Disabled" disabled />
+  <section class="hero">
+    <div>
+      <div class="eyebrow">AnywhereUI × Svelte</div>
+      <h1>Every component.<br /><em>Svelte native</em> feel.</h1>
+      <p>
+        One playground for all 14 AnywhereUI components with the Svelte bindings: every option is
+        live, every event is logged, and the same design language continues across the other
+        frameworks.
+      </p>
+      <div class="hero-meta">
+        <span class="chip"><strong>14</strong> components</span>
+        <span class="chip">Svelte <strong>5</strong></span>
+        <span class="chip">@anywhere-ui/svelte</span>
+        <span class="chip">v0.4.0</span>
       </div>
-      <output class="output">clicks: {clicks}</output>
-    </section>
+    </div>
+    <aside class="hero-card">
+      <h2>On this page</h2>
+      <ul class="section-list">
+        {#each heroSections as title (title)}
+          <li>{title}</li>
+        {/each}
+      </ul>
+    </aside>
+  </section>
 
-    <section class="card">
-      <h2>InputText</h2>
-      <div class="stack">
-        <AnyInputText label="Name" floatLabel bind:value={text} />
-        <AnyInputText placeholder="Disabled" disabled />
-        <AnyInputText placeholder="Readonly" readonly />
-      </div>
-      <output class="output">value: {text || "—"}</output>
-    </section>
+  <nav class="component-nav">
+    {#each SECTIONS as section (section.id)}
+      <a href={`#${section.id}`}>{section.title}</a>
+    {/each}
+  </nav>
 
-    <section class="card">
-      <h2>InputTextarea</h2>
-      <div class="stack">
-        <AnyInputTextarea
-          rows={3}
-          autoResize
-          placeholder="Message"
-          bind:value={textarea}
-        />
-        <AnyInputTextarea rows={2} disabled placeholder="Disabled" />
-      </div>
-      <output class="output">value: {textarea || "—"}</output>
-    </section>
+  <main class="sections">
+    {#each SECTIONS as section, index (section.id)}
+      {@const Comp = components[section.id]}
+      <section class="component" id={section.id}>
+        <header class="component-head">
+          <div class="component-title">
+            <span class="component-index">{String(index + 1).padStart(2, "0")}</span>
+            <h2>{section.title}</h2>
+          </div>
+          <code class="component-tag">&lt;{section.tag}&gt;</code>
+        </header>
+        <div class="component-body">
+          <div class="preview">
+            <div class="preview-inner">
+              {#if section.id === "tab-view"}
+                <Comp
+                  {...propsFor(section)}
+                  onValueChange={(event) => handleValue(section, event)}
+                  onAOnClick={(event) => append(section.id, "aOnClick", event.detail ?? {})}
+                >
+                  <AnyTabPanel header="Overview">
+                    <p class="preview-description">The first panel with any content.</p>
+                  </AnyTabPanel>
+                  <AnyTabPanel header="Details" disabled={config["tab-view"].disableSecond}>
+                    <p class="preview-description">The second panel.</p>
+                  </AnyTabPanel>
+                  <AnyTabPanel header="Notes">
+                    <p class="preview-description">The third panel.</p>
+                  </AnyTabPanel>
+                </Comp>
+              {:else if section.id === "ripple-effect"}
+                <div
+                  class="ripple-host"
+                  role="button"
+                  tabindex="0"
+                  onclick={() => append(section.id, "aOnClick", { type: config["ripple-effect"].type })}
+                  onkeydown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      append(section.id, "aOnClick", { type: config["ripple-effect"].type });
+                    }
+                  }}
+                >
+                  Click me
+                  <AnyRippleEffect type={config["ripple-effect"].type} />
+                </div>
+              {:else if section.id === "badge"}
+                <Comp {...config.badge} />
+              {:else}
+                <Comp
+                  {...propsFor(section)}
+                  onValueChange={(event) => handleValue(section, event)}
+                  onAOnClick={(event) => append(section.id, "aOnClick", event.detail ?? {})}
+                >
+                  {#if section.id === "radio-button"}
+                    <AnyRadioButton
+                      name="framework"
+                      value="angular"
+                      label="Angular"
+                      disabled={config["radio-button"].disabled}
+                    />
+                    <AnyRadioButton
+                      name="framework"
+                      value="vue"
+                      label="Vue"
+                      disabled={config["radio-button"].disabled}
+                    />
+                    <AnyRadioButton
+                      name="framework"
+                      value="svelte"
+                      label="Svelte"
+                      disabled={config["radio-button"].disabled}
+                    />
+                  {/if}
+                </Comp>
+              {/if}
+            </div>
+            <p class="preview-description">{section.description}</p>
+            {#if section.model !== "none"}
+              <div class="state-line">
+                bound value: <strong>{displayValue(section)}</strong>
+              </div>
+            {/if}
+          </div>
 
-    <section class="card">
-      <h2>InputNumber</h2>
-      <AnyInputNumber
-        bind:value={number}
-        showButtons
-        min={0}
-        max={100}
-        step={5}
-      />
-      <output class="output">value: {number}</output>
-    </section>
+          <aside class="panel">
+            <div>
+              <h3 class="panel-title">Options</h3>
+              <div class="controls">
+                {#each section.options as option (option.key)}
+                  <label class="control">
+                    <span>{option.key}</span>
+                    {#if option.type === "toggle"}
+                      <input
+                        type="checkbox"
+                        checked={!!config[section.id][option.key]}
+                        onchange={(event) =>
+                          setOption(section.id, option.key, event.currentTarget.checked)}
+                      />
+                    {:else if option.type === "select"}
+                      <select
+                        value={config[section.id][option.key]}
+                        onchange={(event) =>
+                          setOption(section.id, option.key, event.currentTarget.value)}
+                      >
+                        {#each option.choices as choice (choice)}
+                          <option value={choice}>{choice || "(default)"}</option>
+                        {/each}
+                      </select>
+                    {:else if option.type === "number"}
+                      <input
+                        type="number"
+                        value={config[section.id][option.key]}
+                        min={option.min}
+                        max={option.max}
+                        step={option.step}
+                        onchange={(event) =>
+                          setOption(section.id, option.key, Number(event.currentTarget.value))}
+                      />
+                    {:else}
+                      <input
+                        type="text"
+                        value={config[section.id][option.key]}
+                        oninput={(event) =>
+                          setOption(section.id, option.key, event.currentTarget.value)}
+                      />
+                    {/if}
+                  </label>
+                {/each}
+              </div>
+            </div>
 
-    <section class="card">
-      <h2>InputSwitch</h2>
-      <div class="stack">
-        <AnyInputSwitch bind:checked={switchChecked} />
-        <AnyInputSwitch disabled />
-      </div>
-      <output class="output">checked: {switchChecked}</output>
-    </section>
+            <div class="debug">
+              <div class="debug-head">
+                <h3 class="panel-title">Events</h3>
+                <button
+                  type="button"
+                  onclick={() => (logs = { ...logs, [section.id]: [] })}
+                >
+                  clear
+                </button>
+              </div>
+              <div class="event-log">
+                {#if !(logs[section.id]?.length)}
+                  <div class="event-empty">interact with the component…</div>
+                {:else}
+                  {#each logs[section.id] as entry, logIndex (`${entry.time}-${logIndex}`)}
+                    <div class="event-row">
+                      <span class="event-time">{entry.time}</span>
+                      <span class="event-name">{entry.name}</span>
+                      <span class="event-detail">{entry.detail}</span>
+                    </div>
+                  {/each}
+                {/if}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    {/each}
+  </main>
 
-    <section class="card">
-      <h2>Checkbox</h2>
-      <div class="stack">
-        <AnyCheckbox binary label="Accept terms" bind:checked={checkboxChecked} />
-        <AnyCheckbox binary label="Disabled" disabled />
-      </div>
-      <output class="output">checked: {checkboxChecked}</output>
-    </section>
-
-    <section class="card">
-      <h2>RadioButton</h2>
-      <AnyRadioGroup name="framework" bind:value={radio}>
-        <AnyRadioButton name="framework" value="angular" label="Angular" />
-        <AnyRadioButton name="framework" value="vue" label="Vue" />
-      </AnyRadioGroup>
-      <output class="output">value: {radio || "—"}</output>
-    </section>
-
-    <section class="card">
-      <h2>Dropdown</h2>
-      <AnyDropdown
-        placeholder="Select a framework"
-        filter
-        showClear
-        options={FRAMEWORKS}
-        bind:value={dropdown}
-      />
-      <output class="output">value: {labelOf(dropdown) ?? "—"}</output>
-    </section>
-
-    <section class="card">
-      <h2>Listbox</h2>
-      <AnyListbox filter options={CITIES} bind:value={listbox} />
-      <output class="output">value: {labelOf(listbox) ?? "—"}</output>
-    </section>
-
-    <section class="card">
-      <h2>MultiSelect</h2>
-      <AnyMultiselect
-        placeholder="Select languages"
-        filter
-        showClear
-        showToggleAll
-        options={LANGUAGES}
-        bind:value={multiselect}
-      />
-      <output class="output">
-        value: {multiselect.map(labelOf).join(", ") || "—"}
-      </output>
-    </section>
-
-    <section class="card">
-      <h2>TabView</h2>
-      <AnyTabView>
-        <AnyTabPanel header="One"><p class="muted">First panel</p></AnyTabPanel>
-        <AnyTabPanel header="Two"><p class="muted">Second panel</p></AnyTabPanel>
-        <AnyTabPanel header="Three"><p class="muted">Third panel</p></AnyTabPanel>
-      </AnyTabView>
-      <output class="output">active: {tab}</output>
-    </section>
-
-    <section class="card">
-      <h2>VirtualScroller</h2>
-      <AnyVirtualScroller
-        scrollerHeight="180px"
-        itemSize={32}
-        items={VIRTUAL_ITEMS}
-      />
-      <output class="output">items: {VIRTUAL_ITEMS.length}</output>
-    </section>
-
-    <section class="card">
-      <h2>Badge</h2>
-      <div class="row">
-        <AnyBadge value="New" severity="success" />
-        <AnyBadge value="Stable" />
-        <AnyBadge value="Beta" severity="warning" size="lg" />
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>RippleEffect</h2>
-      <div class="ripple-box">
-        Click me
-        <AnyRippleEffect />
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    Rendered with @anywhere-ui/svelte · all 14 components, with the live values from the Svelte
-    bindings.
+  <footer class="chapter-footer">
+    <span>AnywhereUI × Svelte · all components, options and events in one page.</span>
+    <a href="https://github.com/adaleks/anywhere-ui" target="_blank" rel="noreferrer">GitHub ↗</a>
   </footer>
 </div>

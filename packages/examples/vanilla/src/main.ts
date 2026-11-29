@@ -1,113 +1,388 @@
-import { defineCustomElements } from "@anywhere-ui/core/loader";
+import { defineCustomElements } from "@anywhere-ui/core/dist/components/index.js";
 import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
-import "./style.css";
+import "./shared/playground.css";
+import {
+  CITY_OPTIONS,
+  FRAMEWORK_OPTIONS,
+  LANGUAGE_OPTIONS,
+  SECTIONS,
+  defaultConfig,
+  defaultValues,
+  labelOf,
+  labelsOf,
+} from "./shared/sections.js";
 
-const options = (values: string[]) =>
-  values.map((value) => ({ label: value, value }));
+type LogEntry = { time: string; name: string; detail: string };
 
-const FRAMEWORKS = options(["Angular", "React", "Vue", "Vanilla"]);
-const CITIES = options(["New York", "Rome", "London", "Istanbul", "Paris"]);
-const LANGUAGES = options(["TypeScript", "JavaScript", "CSS", "HTML", "Go"]);
-const ITEMS = Array.from({ length: 100 }, (_, index) => ({
-  label: `Item ${index + 1}`,
-  value: index + 1,
-}));
+const config: any = defaultConfig();
+const values: any = defaultValues();
+const logs: Record<string, LogEntry[]> = {};
+const logElements: Record<string, HTMLElement> = {};
 
-const labelOf = (value: any) =>
-  value && typeof value === "object" ? value.label ?? value.value : value;
+const app = document.querySelector("#app")!;
 
-const output = (id: string, text: string) => {
-  const element = document.querySelector(`#${id}`);
-  if (element) element.textContent = text;
+const h = (tag: string, className = "", text = "") => {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
 };
 
-document.querySelector<HTMLSelectElement>("#theme")?.addEventListener("change", (event) => {
-  const theme = (event.target as HTMLSelectElement).value;
-  if (theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-  } else {
-    document.documentElement.removeAttribute("data-theme");
+const append = (sectionId: string, name: string, detail: any) => {
+  const entry: LogEntry = {
+    time: new Date().toLocaleTimeString(),
+    name,
+    detail: JSON.stringify(detail ?? null),
+  };
+  logs[sectionId] = [entry, ...(logs[sectionId] ?? [])].slice(0, 40);
+  renderLog(sectionId);
+};
+
+const renderLog = (sectionId: string) => {
+  const element = logElements[sectionId];
+  if (!element) return;
+  element.replaceChildren();
+  const entries = logs[sectionId] ?? [];
+  if (!entries.length) {
+    element.append(h("div", "event-empty", "interact with the component…"));
+    return;
   }
-});
+  for (const entry of entries) {
+    const row = h("div", "event-row");
+    row.append(
+      h("span", "event-time", entry.time),
+      h("span", "event-name", entry.name),
+      h("span", "event-detail", entry.detail)
+    );
+    element.append(row);
+  }
+};
 
-defineCustomElements().then(() => {
-  const query = <T extends Element = HTMLElement>(selector: string) =>
-    document.querySelector(selector) as T | null;
+const displayValue = (section: any) => {
+  if (section.model === "checked") return String(values[section.id]);
+  if (section.model === "value") {
+    const value = values[section.id];
+    if (Array.isArray(value)) return labelsOf(value) || "—";
+    return labelOf(value) ?? "—";
+  }
+  return "";
+};
 
-  let clicks = 0;
-  query("#btn-primary")?.addEventListener("aOnClick", () => {
-    clicks += 1;
-    output("btn-count", `clicks: ${clicks}`);
-  });
+const virtualItems = (count: number) =>
+  Array.from({ length: count }, (_, index) => ({
+    label: `Item ${index + 1}`,
+    value: index + 1,
+  }));
 
-  const inputText = query<HTMLElement & { value?: string }>("#input-text");
-  inputText?.addEventListener("valueChange", (event: CustomEvent) => {
-    output("input-text-value", `value: ${event.detail ?? "—"}`);
-  });
+const optionValues = (section: any) => {
+  const props: any = { ...config[section.id] };
+  if (section.model === "value") props.value = values[section.id];
+  if (section.model === "checked") props.checked = values[section.id];
+  if (section.id === "dropdown") props.options = FRAMEWORK_OPTIONS;
+  if (section.id === "listbox") props.options = CITY_OPTIONS;
+  if (section.id === "multiselect") props.options = LANGUAGE_OPTIONS;
+  if (section.id === "virtual-scroller") {
+    props.items = virtualItems(Number(config["virtual-scroller"].items));
+  }
+  return props;
+};
 
-  const textarea = query("#textarea");
-  textarea?.addEventListener("valueChange", (event: CustomEvent) => {
-    output("textarea-value", `value: ${event.detail?.value ?? "—"}`);
-  });
+const applyProps = (section: any, component: any, stateLine?: HTMLElement) => {
+  const props = optionValues(section);
+  for (const [key, value] of Object.entries(props)) {
+    try {
+      component[key] = value;
+    } catch {
+      // ignore read-only properties
+    }
+  }
 
-  const inputNumber = query("#input-number");
-  inputNumber?.addEventListener("valueChange", (event: CustomEvent) => {
-    output("input-number-value", `value: ${event.detail?.value ?? "—"}`);
-  });
+  if (section.id === "tab-view") {
+    const panels = Array.from(component.querySelectorAll("any-tab-panel"));
+    if (panels[1]) panels[1].disabled = !!config["tab-view"].disableSecond;
+  }
 
-  const inputSwitch = query("#switch");
-  inputSwitch?.addEventListener("valueChange", (event: CustomEvent) => {
-    output("switch-value", `checked: ${event.detail?.checked}`);
-  });
+  if (stateLine) {
+    stateLine.replaceChildren(
+      document.createTextNode("bound value: "),
+      Object.assign(document.createElement("strong"), {
+        textContent: displayValue(section),
+      })
+    );
+  }
+};
 
-  const checkbox = query("#checkbox");
-  checkbox?.addEventListener("valueChange", (event: CustomEvent) => {
-    output("checkbox-value", `checked: ${event.detail?.checked}`);
-  });
+const createPreview = (section: any, stateLine: HTMLElement) => {
+  if (section.id === "ripple-effect") {
+    const host = h("div", "ripple-host", "Click me");
+    const ripple = document.createElement("any-ripple-effect");
+    ripple.type = config["ripple-effect"].type;
+    host.append(ripple);
+    host.addEventListener("click", () =>
+      append(section.id, "aOnClick", { type: config["ripple-effect"].type })
+    );
+    return host;
+  }
 
-  const radioGroup = query("#radio-group");
-  radioGroup?.addEventListener("valueChange", (event: CustomEvent) => {
-    output("radio-value", `value: ${event.detail?.value ?? "—"}`);
-  });
+  const component: any = document.createElement(section.tag);
+  applyProps(section, component, stateLine);
 
-  const dropdown = query<HTMLElement & { options: any[] }>("#dropdown");
-  if (dropdown) {
-    dropdown.options = FRAMEWORKS;
-    dropdown.addEventListener("valueChange", (event: CustomEvent) => {
-      output("dropdown-value", `value: ${labelOf(event.detail?.value) ?? "—"}`);
+  if (section.model) {
+    component.addEventListener("valueChange", (event: CustomEvent) => {
+      const detail = event.detail;
+      values[section.id] =
+        section.model === "checked"
+          ? detail?.checked
+          : detail?.value !== undefined
+            ? detail.value
+            : detail;
+      append(section.id, "valueChange", detail);
+      applyProps(section, component, stateLine);
     });
   }
 
-  const listbox = query<HTMLElement & { options: any[] }>("#listbox");
-  if (listbox) {
-    listbox.options = CITIES;
-    listbox.addEventListener("valueChange", (event: CustomEvent) => {
-      output("listbox-value", `value: ${labelOf(event.detail?.value) ?? "—"}`);
-    });
+  component.addEventListener("aOnClick", (event: CustomEvent) => {
+    append(section.id, "aOnClick", event.detail ?? {});
+  });
+
+  if (section.id === "radio-button") {
+    component.name = config["radio-button"].name;
+    for (const [value, label] of [
+      ["angular", "Angular"],
+      ["vue", "Vue"],
+      ["svelte", "Svelte"],
+    ]) {
+      const radio = document.createElement("any-radio-button");
+      radio.name = config["radio-button"].name;
+      radio.value = value;
+      radio.label = label;
+      radio.disabled = !!config["radio-button"].disabled;
+      component.append(radio);
+    }
   }
 
-  const multiselect = query<HTMLElement & { options: any[] }>("#multiselect");
-  if (multiselect) {
-    multiselect.options = LANGUAGES;
-    multiselect.addEventListener("valueChange", (event: CustomEvent) => {
-      const value = event.detail?.value ?? [];
-      output("multiselect-value", `value: ${value.map(labelOf).join(", ") || "—"}`);
-    });
-  }
-
-  const tabView = query<HTMLElement & { activeIndex: number }>("#tabview");
-  if (tabView) {
-    const labels = ["One", "Two", "Three"];
-    tabView.addEventListener("click", () => {
+  if (section.id === "tab-view") {
+    for (const [header, text] of [
+      ["Overview", "The first panel with any content."],
+      ["Details", "The second panel."],
+      ["Notes", "The third panel."],
+    ]) {
+      const panel = document.createElement("any-tab-panel");
+      panel.header = header;
+      const paragraph = h("p", "preview-description", text);
+      panel.append(paragraph);
+      component.append(panel);
+    }
+    component.addEventListener("click", () => {
       window.setTimeout(() => {
-        output("tab-value", `active: ${labels[tabView.activeIndex] ?? "One"}`);
-      }, 50);
+        append(section.id, "activeIndex", component.activeIndex ?? 0);
+      }, 60);
     });
   }
 
-  const scroller = query<HTMLElement & { items: any[] }>("#virtual-scroller");
-  if (scroller) {
-    scroller.items = ITEMS;
-    output("virtual-value", `items: ${ITEMS.length}`);
+  if (section.id === "virtual-scroller") {
+    component.innerHTML = '<div slot="item">#=item.label#</div>';
+    applyProps(section, component, stateLine);
   }
-});
+
+  return component;
+};
+
+const createSection = (section: any, index: number) => {
+  const article = h("section", "component");
+  article.id = section.id;
+
+  const header = h("header", "component-head");
+  const title = h("div", "component-title");
+  title.append(
+    h("span", "component-index", String(index + 1).padStart(2, "0")),
+    h("h2", "", section.title)
+  );
+  header.append(title, h("code", "component-tag", `<${section.tag}>`));
+
+  const body = h("div", "component-body");
+  const preview = h("div", "preview");
+  const inner = h("div", "preview-inner");
+  const stateLine = h("div", "state-line");
+  const component = createPreview(section, stateLine);
+  inner.append(component);
+  preview.append(inner, h("p", "preview-description", section.description));
+  if (section.model !== "none") preview.append(stateLine);
+
+  const panel = h("aside", "panel");
+  const controlsBlock = h("div");
+  controlsBlock.append(h("h3", "panel-title", "Options"));
+  const controls = h("div", "controls");
+
+  for (const option of section.options) {
+    const label = h("label", "control");
+    label.append(h("span", "", option.key));
+    let input: HTMLInputElement | HTMLSelectElement;
+    if (option.type === "toggle") {
+      input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = !!config[section.id][option.key];
+      input.addEventListener("change", () => {
+        config[section.id][option.key] = input.checked;
+        applyProps(section, component, stateLine);
+      });
+    } else if (option.type === "select") {
+      const select = document.createElement("select");
+      for (const choice of option.choices) {
+        const optionElement = document.createElement("option");
+        optionElement.value = choice;
+        optionElement.textContent = choice || "(default)";
+        select.append(optionElement);
+      }
+      select.value = config[section.id][option.key];
+      select.addEventListener("change", () => {
+        config[section.id][option.key] = select.value;
+        applyProps(section, component, stateLine);
+      });
+      input = select;
+    } else {
+      input = document.createElement("input");
+      input.type = option.type === "number" ? "number" : "text";
+      if (option.type === "number") {
+        input.min = String(option.min ?? "");
+        input.max = String(option.max ?? "");
+        input.step = String(option.step ?? 1);
+      }
+      input.value = String(config[section.id][option.key] ?? "");
+      input.addEventListener("input", () => {
+        config[section.id][option.key] =
+          option.type === "number" ? Number(input.value) : input.value;
+        applyProps(section, component, stateLine);
+      });
+    }
+    label.append(input);
+    controls.append(label);
+  }
+  controlsBlock.append(controls);
+
+  const debug = h("div", "debug");
+  const debugHead = h("div", "debug-head");
+  debugHead.append(h("h3", "panel-title", "Events"));
+  const clear = h("button", "", "clear");
+  clear.type = "button";
+  clear.addEventListener("click", () => {
+    logs[section.id] = [];
+    renderLog(section.id);
+  });
+  debugHead.append(clear);
+  const log = h("div", "event-log");
+  logElements[section.id] = log;
+  debug.append(debugHead, log);
+  renderLog(section.id);
+
+  panel.append(controlsBlock, debug);
+  body.append(preview, panel);
+  article.append(header, body);
+  return article;
+};
+
+const buildSite = () => {
+  const site = h("div", "site");
+
+  const header = h("header", "site-header");
+  const brand = h("div", "brand");
+  brand.append(
+    h("span", "brand-mark", "ANY"),
+    Object.assign(h("span", "brand-name"), {
+      innerHTML: "ANYWHERE<span>UI</span>",
+    }),
+    h("span", "framework-badge", "Vanilla")
+  );
+  const actions = h("div", "header-actions");
+  const back = h("a", "back-link", "← Examples");
+  back.href = "../";
+  actions.append(back);
+  const themeLabel = h("label", "theme-select", "Theme ");
+  const themeSelect = document.createElement("select");
+  for (const [value, label] of [
+    ["", "Violet light"],
+    ["anywhere-default-dark-violet", "Violet dark (default)"],
+    ["anywhere-default-light-purple", "Purple light"],
+    ["anywhere-default-dark-purple", "Purple dark"],
+    ["bootstrap4-light-blue", "Bootstrap light blue"],
+    ["bootstrap4-light-purple", "Bootstrap light purple"],
+    ["bootstrap4-dark-blue", "Bootstrap dark blue"],
+    ["bootstrap4-dark-purple", "Bootstrap dark purple"],
+  ]) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    themeSelect.append(option);
+  }
+  themeSelect.value = "anywhere-default-dark-violet";
+  themeSelect.addEventListener("change", () => {
+    if (themeSelect.value) {
+      document.documentElement.setAttribute("data-theme", themeSelect.value);
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  });
+  themeLabel.append(themeSelect);
+  actions.append(themeLabel);
+  header.append(brand, actions);
+
+  const hero = h("section", "hero");
+  const heroCopy = h("div");
+  heroCopy.append(h("div", "eyebrow", "AnywhereUI × Vanilla"));
+  heroCopy.append(
+    Object.assign(h("h1"), {
+      innerHTML: "Every component.<br /><em>Vanilla native</em> feel.",
+    })
+  );
+  heroCopy.append(
+    h(
+      "p",
+      "",
+      "One playground for all 14 AnywhereUI components with plain custom elements: every option is live, every event is logged, and the same design language continues across the other frameworks."
+    )
+  );
+  const meta = h("div", "hero-meta");
+  for (const [strong, text] of [
+    ["14", " components"],
+    ["", "Web Components"],
+    ["", "@anywhere-ui/core"],
+    ["", "v0.4.0"],
+  ] as const) {
+    const chip = h("span", "chip");
+    if (strong) chip.append(h("strong", "", strong));
+    chip.append(document.createTextNode(text));
+    meta.append(chip);
+  }
+  heroCopy.append(meta);
+
+  const card = h("aside", "hero-card");
+  card.append(h("h2", "", "On this page"));
+  const list = h("ul", "section-list");
+  for (const section of SECTIONS) list.append(h("li", "", section.title));
+  card.append(list);
+  hero.append(heroCopy, card);
+
+  const nav = h("nav", "component-nav");
+  for (const section of SECTIONS) {
+    const link = h("a", "", section.title);
+    link.href = `#${section.id}`;
+    nav.append(link);
+  }
+
+  const main = h("main", "sections");
+  SECTIONS.forEach((section, index) => main.append(createSection(section, index)));
+
+  const footer = h("footer", "chapter-footer");
+  footer.append(h("span", "", "AnywhereUI × Vanilla · all components, options and events in one page."));
+  const github = h("a", "", "GitHub ↗");
+  github.href = "https://github.com/adaleks/anywhere-ui";
+  github.target = "_blank";
+  footer.append(github);
+
+  site.append(header, hero, nav, main, footer);
+  app.append(site);
+  document.documentElement.setAttribute("data-framework", "vanilla");
+};
+
+defineCustomElements();
+buildSite();
