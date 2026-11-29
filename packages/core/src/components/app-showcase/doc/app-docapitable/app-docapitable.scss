@@ -77,7 +77,7 @@
         }
 
         &:first-child {
-          color: var(--text-color);
+          color: var(--primaryColor);
           font-weight: 600;
           font-family:
             ui-monospace,
@@ -102,7 +102,7 @@
           position: relative;
           scroll-margin-top: 6.5rem;
           background-color: var(--surface-c);
-          color: var(--text-color);
+          color: var(--primaryColor);
           border-radius: 6px;
           padding: 2px 6px;
           font-weight: 600;
