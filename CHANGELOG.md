@@ -23,6 +23,7 @@
 - Add showcase theme settings: primary colors, surfaces, design themes and typography [#116](https://github.com/adaleks/anywhere-ui/issues/116)
 - Add framework example projects under packages/examples [#128](https://github.com/adaleks/anywhere-ui/issues/128)
 - API table first column should use the theme primary color [#137](https://github.com/adaleks/anywhere-ui/issues/137)
+- Interactive examples playground and GitHub Pages deployment [#142](https://github.com/adaleks/anywhere-ui/issues/142)
 
  **Fixed Bugs:**
 
