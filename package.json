@@ -13,7 +13,7 @@
     "build-doc-json": "npm -w @anywhere-ui/core run build-doc-json",
     "build.watch": "npm -w @anywhere-ui/core run build.watch",
     "build.core": "npm -w @anywhere-ui/core run build",
-    "build.framework-bindings": "npm -w @anywhere-ui/angular run build && npm -w @anywhere-ui/react run build && npm -w @anywhere-ui/vue run build",
+    "build.framework-bindings": "npm -w @anywhere-ui/angular run build && npm -w @anywhere-ui/react run build && npm -w @anywhere-ui/vue run build && npm -w @anywhere-ui/svelte run build",
     "generate": "bash packages/core/scripts/generate.sh",
     "deploy-docs": "npm -w @anywhere-ui/core run deploy-docs",
     "initialize-ghpages": "npm -w @anywhere-ui/core run initialize-ghpages",
@@ -25,7 +25,8 @@
     "example:react": "npm -w @anywhere-ui/example-react run dev",
     "example:vue": "npm -w @anywhere-ui/example-vue run dev",
     "example:angular": "npm -w @anywhere-ui/example-angular run start",
-    "build.examples": "npm -w @anywhere-ui/example-vanilla run build && npm -w @anywhere-ui/example-react run build && npm -w @anywhere-ui/example-vue run build && npm -w @anywhere-ui/example-angular run build"
+    "example:svelte": "npm -w @anywhere-ui/example-svelte run dev",
+    "build.examples": "npm -w @anywhere-ui/example-vanilla run build && npm -w @anywhere-ui/example-react run build && npm -w @anywhere-ui/example-vue run build && npm -w @anywhere-ui/example-angular run build && npm -w @anywhere-ui/example-svelte run build"
   },
   "devDependencies": {
     "grunt": "^1.6.3",

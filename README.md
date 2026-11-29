@@ -39,6 +39,7 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 | **Angular** | [`@anywhere-ui/angular`](https://www.npmjs.com/package/@anywhere-ui/angular) | [![version](https://img.shields.io/npm/v/@anywhere-ui/angular/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/angular) | [`README.md`](packages/angular/README.md) |
 | **React**   | [`@anywhere-ui/react`](https://www.npmjs.com/package/@anywhere-ui/react)     | [![version](https://img.shields.io/npm/v/@anywhere-ui/react/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/react)     | [`README.md`](packages/react/README.md)   |
 | **Vue**     | [`@anywhere-ui/vue`](https://www.npmjs.com/package/@anywhere-ui/vue)         | [![version](https://img.shields.io/npm/v/@anywhere-ui/vue/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/vue)         | [`README.md`](packages/vue/README.md)     |
+| **Svelte**  | [`@anywhere-ui/svelte`](https://www.npmjs.com/package/@anywhere-ui/svelte)   | [![version](https://img.shields.io/npm/v/@anywhere-ui/svelte/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/svelte)   | [`README.md`](packages/svelte/README.md)  |
 
 ## Quick start
 

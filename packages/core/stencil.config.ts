@@ -9,6 +9,11 @@ import {
   ComponentModelConfig,
 } from "@stencil/vue-output-target";
 import { reactOutputTarget } from "@stencil/react-output-target";
+import { typesOutputTarget } from "@stencil/types-output-target";
+
+// Dev builds only need the showcase; keep the production `dist` output (and its
+// lazy loader chunks) so the framework examples can run at the same time.
+const isDevBuild = process.argv.includes("--dev");
 
 const angularValueAccessorBindings: ValueAccessorConfig[] = [
   {
@@ -128,11 +133,18 @@ export const config: Config = {
       generateTypeDeclarations: true,
       customElementsExportBehavior: "bundle",
       externalRuntime: false,
+      // keep the production custom-elements output when running the dev server
+      empty: !isDevBuild,
     },
-    {
-      type: "dist",
-      esmLoaderPath: "../loader",
-    },
+    ...(isDevBuild
+      ? []
+      : [
+          {
+            type: "dist" as const,
+            esmLoaderPath: "../loader",
+          },
+        ]),
+
     {
       type: "docs-readme",
       footer: "*Built with love by **AdaleksTech!***",
@@ -170,6 +182,9 @@ export const config: Config = {
     }),
     reactOutputTarget({
       outDir: "../react/src",
+    }),
+    typesOutputTarget({
+      svelteTypesPath: "../svelte/src/lib/svelte-native-types.d.ts",
     }),
   ],
   devServer: {

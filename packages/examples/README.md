@@ -12,6 +12,7 @@ effect), plus a theme switcher and live value outputs.
 | `react` | React 19 + Vite | http://localhost:3102 |
 | `vue` | Vue 3 + Vite | http://localhost:3103 |
 | `angular` | Angular 22 (standalone + NgModule proxies) | http://localhost:3104 |
+| `svelte` | Svelte 5 (wrapper components) | http://localhost:3105 |
 
 ## Running
 
@@ -20,7 +21,7 @@ The examples link to the local packages, so build the core and the bindings firs
 ```bash
 npm install
 npm run build            # core + framework bindings
-npm run example:vanilla  # or example:react / example:vue / example:angular
+npm run example:vanilla  # or example:react / example:vue / example:angular / example:svelte
 ```
 
 Build every example at once:
@@ -39,3 +40,5 @@ npm run build.examples
   `dist/esm` chunks into `public/` before `ng serve` / `ng build`.
 - `npm run build` in the repository root is required after changing the library before the examples
   pick up the new output.
+- The Svelte example uses the wrapper components from `@anywhere-ui/svelte` (`bind:value` /
+  `bind:checked`), so it needs the Svelte package to be built as well.

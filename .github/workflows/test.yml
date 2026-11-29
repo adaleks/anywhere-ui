@@ -69,5 +69,11 @@ jobs:
       - name: Build core and framework bindings
         run: npm run build
 
+      - name: Type-check Svelte bindings
+        run: npm -w @anywhere-ui/svelte run check
+
+      - name: Type-check the Svelte example
+        run: npm -w @anywhere-ui/example-svelte run check
+
       - name: Build framework examples
         run: npm run build.examples
