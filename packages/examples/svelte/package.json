@@ -1,0 +1,23 @@
+{
+  "name": "@anywhere-ui/example-svelte",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3105",
+    "build": "vite build",
+    "preview": "vite preview --port 3105",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@anywhere-ui/core": "*",
+    "@anywhere-ui/svelte": "*",
+    "svelte": "^5.59.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "svelte-check": "^4.7.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  }
+}

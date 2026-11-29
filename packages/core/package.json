@@ -61,6 +61,7 @@
     "@stencil/playwright": "^0.6.1",
     "@stencil/react-output-target": "^1.8.1",
     "@stencil/sass": "^3.3.3",
+    "@stencil/types-output-target": "^1.1.0",
     "@stencil/vitest": "^1.16.2",
     "@stencil/vue-output-target": "^0.15.0",
     "@types/clusterize.js": "^0.18.3",

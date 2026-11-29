@@ -1,0 +1,25 @@
+<script lang="ts">
+  import AnyElement from "../internal/AnyElement.svelte";
+
+  let {
+    checked = $bindable(false),
+    value,
+    binary = false,
+    label,
+    disabled = false,
+    name,
+    inputId,
+    onValueChange,
+    ...rest
+  }: any = $props();
+</script>
+
+<AnyElement
+  tag="any-checkbox"
+  model="checked"
+  detail="checked"
+  props={{ value, binary, label, disabled, name, inputId }}
+  bind:checked
+  onValueChange={onValueChange}
+  {...rest}
+/>
