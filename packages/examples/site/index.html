@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>AnywhereUI · Examples</title>
+    <style>
+      :root {
+        --bg: #070b10;
+        --surface: #0e151e;
+        --surface-2: #131c27;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #e9eff7;
+        --muted: #93a2b6;
+        --muted-2: #6f7f93;
+        --accent: #a855f7;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 500px at 15% -10%, rgba(168, 85, 247, 0.16), transparent 60%),
+          radial-gradient(900px 500px at 90% 0%, rgba(97, 218, 251, 0.08), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { width: min(1120px, calc(100% - 2.5rem)); margin: 0 auto; padding: 3.5rem 0 4rem; }
+      .brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 800; letter-spacing: 0.12em; font-size: 0.82rem; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: #a855f7; color: #12051f; display: grid; place-items: center; font-size: 0.72rem; font-weight: 900; }
+      .brand span { color: #a855f7; }
+      .eyebrow { color: #a855f7; text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem; font-weight: 800; margin: 4rem 0 1rem; }
+      h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 850; }
+      h1 em { font-style: normal; color: #a855f7; }
+      .lead { max-width: 60ch; color: var(--muted); font-size: 1.02rem; line-height: 1.65; margin: 1.1rem 0 0; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+      .card {
+        display: flex; flex-direction: column; gap: 0.55rem;
+        border: 1px solid var(--border); border-radius: 16px;
+        background: linear-gradient(160deg, var(--surface-2), var(--surface));
+        padding: 1.2rem 1.25rem; min-height: 150px;
+        text-decoration: none; color: inherit;
+        transition: transform 0.18s, border-color 0.18s;
+      }
+      .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+      .card::before { content: ""; width: 26px; height: 4px; border-radius: 4px; background: var(--accent); }
+      .card h2 { margin: 0.3rem 0 0; font-size: 1.15rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
+      .card span { margin-top: auto; padding-top: 0.8rem; color: var(--accent); font-size: 0.78rem; font-weight: 650; }
+      .vanilla { --accent: #a855f7; }
+      .react { --accent: #61dafb; }
+      .vue { --accent: #42b883; }
+      .angular { --accent: #ff3d5a; }
+      .svelte { --accent: #ff6a3d; }
+      .footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted-2); font-size: 0.78rem; }
+      .footer a { color: var(--muted); text-decoration: none; }
+      .footer a:hover { color: #a855f7; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand"><span class="brand-mark">ANY</span><span>ANYWHEREUI</span>&nbsp;EXAMPLES</div>
+      <div class="eyebrow">AnywhereUI × every framework</div>
+      <h1>One library.<br /><em>Five playgrounds.</em></h1>
+      <p class="lead">
+        The same 14 web components with the same options and event debug log, shown through the
+        Angular, React, Vue, Svelte and plain custom-element bindings. Pick a chapter.
+      </p>
+      <div class="grid">
+        <a class="card vanilla" href="./vanilla/">
+          <h2>Vanilla</h2>
+          <p>Plain custom elements, no framework, every event logged.</p>
+          <span>Open playground →</span>
+        </a>
+        <a class="card react" href="./react/">
+          <h2>React</h2>
+          <p>React 19 wrappers with props, bindings and event callbacks.</p>
+          <span>Open playground →</span>
+        </a>
+        <a class="card vue" href="./vue/">
+          <h2>Vue</h2>
+          <p>Vue 3 proxies with v-model and the same live options.</p>
+          <span>Open playground →</span>
+        </a>
+        <a class="card angular" href="./angular/">
+          <h2>Angular</h2>
+          <p>Angular 22 with the AnywhereUI directives and value accessors.</p>
+          <span>Open playground →</span>
+        </a>
+        <a class="card svelte" href="./svelte/">
+          <h2>Svelte</h2>
+          <p>Svelte 5 wrappers with bind:value and bind:checked.</p>
+          <span>Open playground →</span>
+        </a>
+      </div>
+      <div class="footer">
+        <span>AnywhereUI examples · all components, options and events.</span>
+        <a href="https://github.com/adaleks/anywhere-ui" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </body>
+</html>

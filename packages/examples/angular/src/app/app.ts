@@ -1,44 +1,35 @@
-import { Component, ViewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { AnywhereUiModule } from '@anywhere-ui/angular';
+import { AfterViewInit, CUSTOM_ELEMENTS_SCHEMA, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import {
+  CITY_OPTIONS,
+  FRAMEWORK_OPTIONS,
+  LANGUAGE_OPTIONS,
+  SECTIONS,
+  defaultConfig,
+  defaultValues,
+  labelOf,
+  labelsOf,
+} from '../shared/sections.js';
+
+type LogEntry = { time: string; name: string; detail: string };
 
 @Component({
   selector: 'app-root',
-  imports: [AnywhereUiModule, FormsModule],
+  imports: [],
   styleUrl: './app.css',
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './app.html',
 })
-export class App {
-  @ViewChild('tabView') tabView?: any;
-
-  frameworks = [
-    { label: 'Angular', value: 'angular' },
-    { label: 'React', value: 'react' },
-    { label: 'Vue', value: 'vue' },
-    { label: 'Vanilla', value: 'vanilla' },
-  ];
-  cities = [
-    { label: 'New York', value: 'ny' },
-    { label: 'Rome', value: 'rome' },
-    { label: 'London', value: 'london' },
-    { label: 'Istanbul', value: 'istanbul' },
-    { label: 'Paris', value: 'paris' },
-  ];
-  languages = [
-    { label: 'TypeScript', value: 'ts' },
-    { label: 'JavaScript', value: 'js' },
-    { label: 'CSS', value: 'css' },
-    { label: 'HTML', value: 'html' },
-    { label: 'Go', value: 'go' },
-  ];
-  virtualItems = Array.from({ length: 100 }, (_, index) => ({
-    label: `Item ${index + 1}`,
-    value: index + 1,
-  }));
+export class App implements OnInit, AfterViewInit {
+  sections = SECTIONS;
+  config: any = defaultConfig();
+  values: any = defaultValues();
+  logs: Record<string, LogEntry[]> = {};
+  handlers: Record<string, any> = {};
+  theme = 'anywhere-default-dark-violet';
 
   themes: Array<[string, string]> = [
-    ['', 'Violet (default)'],
-    ['anywhere-default-dark-violet', 'Violet dark'],
+    ['', 'Violet light'],
+    ['anywhere-default-dark-violet', 'Violet dark (default)'],
     ['anywhere-default-light-purple', 'Purple light'],
     ['anywhere-default-dark-purple', 'Purple dark'],
     ['bootstrap4-light-blue', 'Bootstrap light blue'],
@@ -47,18 +38,79 @@ export class App {
     ['bootstrap4-dark-purple', 'Bootstrap dark purple'],
   ];
 
-  theme = '';
-  clicks = 0;
-  text = '';
-  textarea = '';
-  number: number | null = 5;
-  switchChecked = true;
-  checkboxChecked = true;
-  radio = 'angular';
-  dropdown: any = null;
-  listbox: any = null;
-  multiselect: any[] = [];
-  tab = 'One';
+  constructor(private readonly cdr: ChangeDetectorRef) {
+    for (const section of SECTIONS) {
+      this.handlers[section.id] = {
+        valueChange: (event: CustomEvent) => this.onValueChange(section, event),
+        aOnClick: (event: CustomEvent) =>
+          this.append(section.id, 'aOnClick', event.detail ?? {}),
+      };
+    }
+  }
+
+  private attached = new Set<string>();
+
+  ngOnInit(): void {
+    document.documentElement.setAttribute('data-framework', 'angular');
+  }
+
+  ngAfterViewInit(): void {
+    this.applyAll();
+    // the custom elements can be upgraded slightly after the view init tick
+    window.setTimeout(() => this.applyAll(), 120);
+  }
+
+  private applyAll(): void {
+    for (const section of this.sections) {
+      this.applySection(section.id);
+    }
+  }
+
+  private applySection(sectionId: string): void {
+    const section = this.sections.find((item) => item.id === sectionId);
+    if (!section) return;
+    const host: any = document.querySelector('#' + sectionId + ' ' + section.tag);
+    if (!host) {
+      return;
+    }
+
+    const props = this.props(sectionId);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === undefined) continue;
+      try {
+        host[key] = value;
+      } catch {
+        // ignore read-only DOM properties
+      }
+    }
+
+    if (sectionId === 'radio-button') {
+      const radios = Array.from(host.querySelectorAll('any-radio-button')) as any[];
+      this.radioOptions().forEach((radio, index) => {
+        const element = radios[index];
+        if (!element) return;
+        for (const [key, value] of Object.entries(radio)) {
+          try {
+            element[key] = value;
+          } catch {
+            // ignore
+          }
+        }
+      });
+    }
+
+    if (sectionId === 'tab-view') {
+      const panels = Array.from(host.querySelectorAll('any-tab-panel')) as any[];
+      if (panels[1]) panels[1].disabled = !!this.config['tab-view'].disableSecond;
+    }
+
+    if (!this.attached.has(sectionId)) {
+      const handlers = this.handlers[sectionId];
+      if (handlers?.valueChange) host.addEventListener('valueChange', handlers.valueChange);
+      if (handlers?.aOnClick) host.addEventListener('aOnClick', handlers.aOnClick);
+      this.attached.add(sectionId);
+    }
+  }
 
   setTheme(value: string): void {
     this.theme = value;
@@ -69,18 +121,97 @@ export class App {
     }
   }
 
+  events(sectionId: string) {
+    return this.handlers[sectionId] ?? {};
+  }
+
+  private radioProps(value: string, label: string) {
+    return {
+      name: this.config['radio-button'].name,
+      value,
+      label,
+      disabled: !!this.config['radio-button'].disabled,
+    };
+  }
+
+  radioOptions() {
+    return [
+      this.radioProps('angular', 'Angular'),
+      this.radioProps('vue', 'Vue'),
+      this.radioProps('svelte', 'Svelte'),
+    ];
+  }
+
+  virtualItems(count: number): any[] {
+    return Array.from({ length: Number(count) }, (_, index) => ({
+      label: `Item ${index + 1}`,
+      value: index + 1,
+    }));
+  }
+
+  props(sectionId: string): any {
+    const section = SECTIONS.find((item) => item.id === sectionId);
+    const props: any = { ...this.config[sectionId] };
+    if (section?.model === 'value') props.value = this.values[sectionId];
+    if (section?.model === 'checked') props.checked = this.values[sectionId];
+    if (sectionId === 'dropdown') props.options = FRAMEWORK_OPTIONS;
+    if (sectionId === 'listbox') props.options = CITY_OPTIONS;
+    if (sectionId === 'multiselect') props.options = LANGUAGE_OPTIONS;
+    if (sectionId === 'virtual-scroller') {
+      props.items = this.virtualItems(this.config['virtual-scroller'].items);
+    }
+    return props;
+  }
+
+  setOption(sectionId: string, key: string, value: any): void {
+    this.config[sectionId] = { ...this.config[sectionId], [key]: value };
+    this.applySection(sectionId);
+  }
+
+  onElementValue(sectionId: string, event: CustomEvent): void {
+    const section = this.sections.find((item) => item.id === sectionId);
+    if (section) this.onValueChange(section, event);
+  }
+
+  onElementClick(sectionId: string, event: CustomEvent): void {
+    this.append(sectionId, 'aOnClick', event.detail ?? {});
+  }
+
+  append(sectionId: string, name: string, detail: any): void {
+    const entry: LogEntry = {
+      time: new Date().toLocaleTimeString(),
+      name,
+      detail: JSON.stringify(detail ?? null),
+    };
+    this.logs[sectionId] = [entry, ...(this.logs[sectionId] ?? [])].slice(0, 40);
+    this.cdr.detectChanges();
+  }
+
+  private onValueChange(section: any, event: CustomEvent): void {
+    const detail = event.detail;
+    this.values[section.id] =
+      section.model === 'checked'
+        ? detail?.checked
+        : detail?.value !== undefined
+          ? detail.value
+          : detail;
+    this.append(section.id, 'valueChange', detail);
+  }
+
+  displayValue(section: any): string {
+    if (section.model === 'checked') return String(this.values[section.id]);
+    if (section.model === 'value') {
+      const value = this.values[section.id];
+      if (Array.isArray(value)) return labelsOf(value) || '—';
+      return labelOf(value) ?? '—';
+    }
+    return '';
+  }
+
   onTabClick(): void {
     window.setTimeout(() => {
-      const labels = ['One', 'Two', 'Three'];
-      this.tab = labels[this.tabView?.activeIndex ?? 0] ?? 'One';
-    }, 50);
-  }
-
-  labelOf(value: any): string {
-    return value && typeof value === 'object' ? value.label ?? value.value : value;
-  }
-
-  labelsOf(values: any[]): string {
-    return (values ?? []).map((value) => this.labelOf(value)).join(', ');
+      const view = document.querySelector('any-tab-view') as any;
+      this.append('tab-view', 'activeIndex', view?.activeIndex ?? 0);
+    }, 60);
   }
 }

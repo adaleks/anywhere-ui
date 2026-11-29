@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AnyBadge,
   AnyButton,
@@ -16,280 +16,377 @@ import {
   AnyTabPanel,
   AnyTabView,
 } from "@anywhere-ui/react";
+import {
+  CITY_OPTIONS,
+  FRAMEWORK_OPTIONS,
+  LANGUAGE_OPTIONS,
+  SECTIONS,
+  defaultConfig,
+  defaultValues,
+  labelOf,
+  labelsOf,
+} from "./shared/sections.js";
+import "./shared/playground.css";
 
-const options = (values: string[]) => values.map((value) => ({ label: value, value }));
-const FRAMEWORKS = options(["Angular", "React", "Vue", "Vanilla"]);
-const CITIES = options(["New York", "Rome", "London", "Istanbul", "Paris"]);
-const LANGUAGES = options(["TypeScript", "JavaScript", "CSS", "HTML", "Go"]);
-const VIRTUAL_ITEMS = Array.from({ length: 100 }, (_, index) => ({
-  label: `Item ${index + 1}`,
-  value: index + 1,
-}));
-
-const labelOf = (value: any) =>
-  value && typeof value === "object" ? value.label ?? value.value : value;
+type LogEntry = { time: string; name: string; detail: string };
 
 export default function App() {
-  const [theme, setTheme] = useState("");
-  const [clicks, setClicks] = useState(0);
-  const [text, setText] = useState("");
-  const [textarea, setTextarea] = useState("");
-  const [number, setNumber] = useState(5);
-  const [switchChecked, setSwitchChecked] = useState(true);
-  const [checkboxChecked, setCheckboxChecked] = useState(true);
-  const [radio, setRadio] = useState("angular");
-  const [dropdown, setDropdown] = useState<any>(null);
-  const [listbox, setListbox] = useState<any>(null);
-  const [multiselect, setMultiselect] = useState<any[]>([]);
-  const [tab, setTab] = useState("One");
-  const tabRef = useRef<any>(null);
+  const [theme, setTheme] = useState("anywhere-default-dark-violet");
+  const [config, setConfig] = useState<any>(defaultConfig);
+  const [values, setValues] = useState<any>(defaultValues);
+  const [logs, setLogs] = useState<Record<string, LogEntry[]>>({});
   const scrollerHostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    document.documentElement.setAttribute("data-framework", "react");
     document.documentElement.setAttribute("data-theme", theme);
     if (!theme) document.documentElement.removeAttribute("data-theme");
   }, [theme]);
 
-  useEffect(() => {
-    const host = scrollerHostRef.current;
-    if (!host) return;
-    let cancelled = false;
-
-    // Create the element imperatively: the Stencil component needs the item
-    // template in its light DOM before the items are assigned.
-    const scroller = document.createElement("any-virtual-scroller");
-    scroller.setAttribute("scroller-height", "180px");
-    scroller.setAttribute("item-size", "32");
-    scroller.innerHTML = '<div slot="item">#=item.label#</div>';
-    host.replaceChildren(scroller);
-
-    customElements.whenDefined("any-virtual-scroller").then(() => {
-      if (cancelled) return;
-      (scroller as any).items = VIRTUAL_ITEMS;
-    });
-
-    return () => {
-      cancelled = true;
-      host.replaceChildren();
-    };
-  }, []);
-
-  const onTabClick = () => {
-    window.setTimeout(() => {
-      const labels = ["One", "Two", "Three"];
-      const view =
-        tabRef.current?.querySelector?.("any-tab-view") ?? tabRef.current;
-      setTab(labels[view?.activeIndex ?? 0] ?? "One");
-    }, 50);
+  const setOption = (sectionId: string, key: string, value: any) => {
+    setConfig((previous: any) => ({
+      ...previous,
+      [sectionId]: { ...previous[sectionId], [key]: value },
+    }));
   };
 
-  return (
-    <div className="shell">
-      <header>
-        <div className="brand">
-          <span>ANY</span>WHEREUI · React
-        </div>
-        <label className="theme-select">
-          Theme
-          <select value={theme} onChange={(event) => setTheme(event.target.value)}>
-            <option value="">Violet (default)</option>
-            <option value="anywhere-default-dark-violet">Violet dark</option>
-            <option value="anywhere-default-light-purple">Purple light</option>
-            <option value="anywhere-default-dark-purple">Purple dark</option>
-            <option value="bootstrap4-light-blue">Bootstrap light blue</option>
-            <option value="bootstrap4-light-purple">Bootstrap light purple</option>
-            <option value="bootstrap4-dark-blue">Bootstrap dark blue</option>
-            <option value="bootstrap4-dark-purple">Bootstrap dark purple</option>
-          </select>
-        </label>
-      </header>
+  const append = (sectionId: string, name: string, detail: any) => {
+    const entry: LogEntry = {
+      time: new Date().toLocaleTimeString(),
+      name,
+      detail: JSON.stringify(detail ?? null),
+    };
+    setLogs((previous) => ({
+      ...previous,
+      [sectionId]: [entry, ...(previous[sectionId] ?? [])].slice(0, 40),
+    }));
+  };
 
-      <h1>All components with the React bindings</h1>
-      <p className="lead">
-        Every component comes from <code>@anywhere-ui/react</code>; the outputs show the values
-        received through the wrapper event props.
-      </p>
+  const modelProps = (section: any) => {
+    if (section.model === "value") return { value: values[section.id] };
+    if (section.model === "checked") return { checked: values[section.id] };
+    return {};
+  };
 
-      <div className="grid">
-        <section className="card">
-          <h2>Button</h2>
-          <div className="row">
-            <AnyButton
-              label="Primary"
-              icon="fa-solid:arrow-right"
-              iconPos="right"
-              onAOnClick={() => setClicks((value) => value + 1)}
+  const events = (section: any) => ({
+    onValueChange: (event: CustomEvent) => {
+      const detail = event.detail;
+      const next =
+        section.model === "checked"
+          ? detail?.checked
+          : detail?.value !== undefined
+            ? detail.value
+            : detail;
+      setValues((previous: any) => ({ ...previous, [section.id]: next }));
+      append(section.id, "valueChange", detail);
+    },
+    onAOnClick: (event: CustomEvent) => append(section.id, "aOnClick", event.detail ?? {}),
+  });
+
+  const preview = (section: any) => {
+    const props: any = { ...config[section.id], ...modelProps(section) };
+    const handlers = events(section);
+
+    switch (section.id) {
+      case "button":
+        return <AnyButton {...props} {...handlers} />;
+      case "input-text":
+        return <AnyInputText {...props} {...handlers} />;
+      case "input-textarea":
+        return <AnyInputTextarea {...props} {...handlers} />;
+      case "input-number":
+        return <AnyInputNumber {...props} {...handlers} />;
+      case "input-switch":
+        return <AnyInputSwitch {...props} {...handlers} />;
+      case "checkbox":
+        return <AnyCheckbox {...props} {...handlers} />;
+      case "radio-button":
+        return (
+          <AnyRadioGroup {...props} {...handlers}>
+            <AnyRadioButton
+              name={config["radio-button"].name}
+              value="angular"
+              label="Angular"
+              disabled={config["radio-button"].disabled}
             />
-            <AnyButton label="Outlined" styleClass="any-button-outlined" />
-            <AnyButton label="Disabled" disabled />
-          </div>
-          <output className="output">clicks: {clicks}</output>
-        </section>
-
-        <section className="card">
-          <h2>InputText</h2>
-          <div className="stack">
-            <AnyInputText
-              label="Name"
-              floatLabel
-              value={text}
-              onValueChange={(event: CustomEvent) => setText(event.detail ?? "")}
+            <AnyRadioButton
+              name={config["radio-button"].name}
+              value="vue"
+              label="Vue"
+              disabled={config["radio-button"].disabled}
             />
-            <AnyInputText placeholder="Disabled" disabled />
-            <AnyInputText placeholder="Readonly" readonly />
-          </div>
-          <output className="output">value: {text || "—"}</output>
-        </section>
-
-        <section className="card">
-          <h2>InputTextarea</h2>
-          <div className="stack">
-            <AnyInputTextarea
-              rows={3}
-              autoResize
-              placeholder="Message"
-              value={textarea}
-              onValueChange={(event: CustomEvent) => setTextarea(event.detail?.value ?? event.detail ?? "")}
+            <AnyRadioButton
+              name={config["radio-button"].name}
+              value="svelte"
+              label="Svelte"
+              disabled={config["radio-button"].disabled}
             />
-            <AnyInputTextarea rows={2} disabled placeholder="Disabled" />
-          </div>
-          <output className="output">value: {textarea || "—"}</output>
-        </section>
-
-        <section className="card">
-          <h2>InputNumber</h2>
-          <AnyInputNumber
-            value={number}
-            showButtons
-            min={0}
-            max={100}
-            step={5}
-            onValueChange={(event: CustomEvent) => setNumber(event.detail?.value ?? 0)}
-          />
-          <output className="output">value: {number}</output>
-        </section>
-
-        <section className="card">
-          <h2>InputSwitch</h2>
-          <div className="stack">
-            <AnyInputSwitch
-              checked={switchChecked}
-              onValueChange={(event: CustomEvent) => setSwitchChecked(!!event.detail?.checked)}
-            />
-            <AnyInputSwitch disabled />
-          </div>
-          <output className="output">checked: {String(switchChecked)}</output>
-        </section>
-
-        <section className="card">
-          <h2>Checkbox</h2>
-          <div className="stack">
-            <AnyCheckbox
-              binary
-              label="Accept terms"
-              checked={checkboxChecked}
-              onValueChange={(event: CustomEvent) => setCheckboxChecked(!!event.detail?.checked)}
-            />
-            <AnyCheckbox binary label="Disabled" disabled />
-          </div>
-          <output className="output">checked: {String(checkboxChecked)}</output>
-        </section>
-
-        <section className="card">
-          <h2>RadioButton</h2>
-          <AnyRadioGroup
-            name="framework"
-            value={radio}
-            onValueChange={(event: CustomEvent) => setRadio(event.detail?.value ?? "")}
-          >
-            <AnyRadioButton name="framework" value="angular" label="Angular" />
-            <AnyRadioButton name="framework" value="vue" label="Vue" />
           </AnyRadioGroup>
-          <output className="output">value: {radio || "—"}</output>
-        </section>
-
-        <section className="card">
-          <h2>Dropdown</h2>
-          <AnyDropdown
-            placeholder="Select a framework"
-            filter
-            showClear
-            options={FRAMEWORKS}
-            onValueChange={(event: CustomEvent) => setDropdown(event.detail?.value ?? null)}
-          />
-          <output className="output">value: {labelOf(dropdown) ?? "—"}</output>
-        </section>
-
-        <section className="card">
-          <h2>Listbox</h2>
-          <AnyListbox
-            filter
-            options={CITIES}
-            onValueChange={(event: CustomEvent) => setListbox(event.detail?.value ?? null)}
-          />
-          <output className="output">value: {labelOf(listbox) ?? "—"}</output>
-        </section>
-
-        <section className="card">
-          <h2>MultiSelect</h2>
-          <AnyMultiselect
-            placeholder="Select languages"
-            filter
-            showClear
-            showToggleAll
-            options={LANGUAGES}
-            onValueChange={(event: CustomEvent) => setMultiselect(event.detail?.value ?? [])}
-          />
-          <output className="output">
-            value: {multiselect.map(labelOf).join(", ") || "—"}
-          </output>
-        </section>
-
-        <section className="card">
-          <h2>TabView</h2>
-          <div ref={tabRef} onClick={onTabClick}>
-            <AnyTabView>
-              <AnyTabPanel header="One">
-                <p className="muted">First panel</p>
+        );
+      case "dropdown":
+        return <AnyDropdown {...props} options={FRAMEWORK_OPTIONS} {...handlers} />;
+      case "listbox":
+        return <AnyListbox {...props} options={CITY_OPTIONS} {...handlers} />;
+      case "multiselect":
+        return <AnyMultiselect {...props} options={LANGUAGE_OPTIONS} {...handlers} />;
+      case "tab-view":
+        return (
+          <div
+            onClick={() => {
+              window.setTimeout(() => {
+                const view = document.querySelector("any-tab-view") as any;
+                append(section.id, "activeIndex", view?.activeIndex ?? 0);
+              }, 60);
+            }}
+          >
+            <AnyTabView activeIndex={config["tab-view"].activeIndex}>
+              <AnyTabPanel header="Overview">
+                <p className="preview-description">The first panel with any content.</p>
               </AnyTabPanel>
-              <AnyTabPanel header="Two">
-                <p className="muted">Second panel</p>
+              <AnyTabPanel header="Details" disabled={config["tab-view"].disableSecond}>
+                <p className="preview-description">The second panel.</p>
               </AnyTabPanel>
-              <AnyTabPanel header="Three">
-                <p className="muted">Third panel</p>
+              <AnyTabPanel header="Notes">
+                <p className="preview-description">The third panel.</p>
               </AnyTabPanel>
             </AnyTabView>
           </div>
-          <output className="output">active: {tab}</output>
-        </section>
-
-        <section className="card">
-          <h2>VirtualScroller</h2>
-          <div ref={scrollerHostRef} />
-          <output className="output">items: {VIRTUAL_ITEMS.length}</output>
-        </section>
-
-        <section className="card">
-          <h2>Badge</h2>
-          <div className="row">
-            <AnyBadge value="New" severity="success" />
-            <AnyBadge value="Stable" />
-            <AnyBadge value="Beta" severity="warning" size="lg" />
-          </div>
-        </section>
-
-        <section className="card">
-          <h2>RippleEffect</h2>
-          <div className="ripple-box">
+        );
+      case "virtual-scroller":
+        return <div ref={scrollerHostRef} />;
+      case "badge":
+        return <AnyBadge {...config.badge} />;
+      case "ripple-effect":
+        return (
+          <div
+            className="ripple-host"
+            onClick={() => append(section.id, "aOnClick", { type: config["ripple-effect"].type })}
+          >
             Click me
-            <AnyRippleEffect />
+            <AnyRippleEffect type={config["ripple-effect"].type} />
           </div>
-        </section>
-      </div>
+        );
+      default:
+        return null;
+    }
+  };
 
-      <footer>
-        Rendered with @anywhere-ui/react · all 14 components, with the live values from their
-        event props.
+  const displayValue = (section: any) => {
+    if (section.model === "checked") return String(values[section.id]);
+    if (section.model === "value") {
+      const value = values[section.id];
+      if (Array.isArray(value)) return labelsOf(value) || "—";
+      return labelOf(value) ?? "—";
+    }
+    return "";
+  };
+
+  useEffect(() => {
+    const host = scrollerHostRef.current;
+    if (!host) return;
+    let scroller = host.querySelector("any-virtual-scroller") as any;
+    if (!scroller) {
+      scroller = document.createElement("any-virtual-scroller");
+      host.append(scroller);
+    }
+    scroller.setAttribute("scroller-height", config["virtual-scroller"].scrollerHeight);
+    scroller.setAttribute("item-size", String(config["virtual-scroller"].itemSize));
+    scroller.innerHTML = '<div slot="item">#=item.label#</div>';
+    scroller.items = Array.from(
+      { length: Number(config["virtual-scroller"].items) },
+      (_, index) => ({ label: `Item ${index + 1}`, value: index + 1 })
+    );
+  }, [
+    config["virtual-scroller"].items,
+    config["virtual-scroller"].itemSize,
+    config["virtual-scroller"].scrollerHeight,
+  ]);
+
+  const heroSections = useMemo(() => SECTIONS.map((section) => section.title), []);
+
+  return (
+    <div className="site">
+      <header className="site-header">
+        <div className="brand">
+          <span className="brand-mark">ANY</span>
+          <span className="brand-name">
+            ANYWHERE<span>UI</span>
+          </span>
+          <span className="framework-badge">React</span>
+        </div>
+        <div className="header-actions">
+          <a className="back-link" href="../">← Examples</a>
+          <label className="theme-select">
+            Theme
+            <select value={theme} onChange={(event) => setTheme(event.target.value)}>
+              <option value="">Violet light</option>
+              <option value="anywhere-default-dark-violet">Violet dark (default)</option>
+              <option value="anywhere-default-light-purple">Purple light</option>
+              <option value="anywhere-default-dark-purple">Purple dark</option>
+              <option value="bootstrap4-light-blue">Bootstrap light blue</option>
+              <option value="bootstrap4-light-purple">Bootstrap light purple</option>
+              <option value="bootstrap4-dark-blue">Bootstrap dark blue</option>
+              <option value="bootstrap4-dark-purple">Bootstrap dark purple</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div>
+          <div className="eyebrow">AnywhereUI × React</div>
+          <h1>
+            Every component.
+            <br />
+            <em>React native</em> feel.
+          </h1>
+          <p>
+            One playground for all 14 AnywhereUI components with the React bindings: every option is
+            live, every event is logged, and the same design language continues across the other
+            frameworks.
+          </p>
+          <div className="hero-meta">
+            <span className="chip">
+              <strong>14</strong> components
+            </span>
+            <span className="chip">
+              React <strong>19</strong>
+            </span>
+            <span className="chip">@anywhere-ui/react</span>
+            <span className="chip">v0.4.0</span>
+          </div>
+        </div>
+        <aside className="hero-card">
+          <h2>On this page</h2>
+          <ul className="section-list">
+            {heroSections.map((title) => (
+              <li key={title}>{title}</li>
+            ))}
+          </ul>
+        </aside>
+      </section>
+
+      <nav className="component-nav">
+        {SECTIONS.map((section) => (
+          <a key={section.id} href={`#${section.id}`}>
+            {section.title}
+          </a>
+        ))}
+      </nav>
+
+      <main className="sections">
+        {SECTIONS.map((section, index) => {
+          const sectionLogs = logs[section.id] ?? [];
+          return (
+            <section className="component" id={section.id} key={section.id}>
+              <header className="component-head">
+                <div className="component-title">
+                  <span className="component-index">{String(index + 1).padStart(2, "0")}</span>
+                  <h2>{section.title}</h2>
+                </div>
+                <code className="component-tag">&lt;{section.tag}&gt;</code>
+              </header>
+              <div className="component-body">
+                <div className="preview">
+                  <div className="preview-inner">{preview(section)}</div>
+                  <p className="preview-description">{section.description}</p>
+                  {section.model !== "none" && (
+                    <div className="state-line">
+                      bound value: <strong>{displayValue(section)}</strong>
+                    </div>
+                  )}
+                </div>
+                <aside className="panel">
+                  <div>
+                    <h3 className="panel-title">Options</h3>
+                    <div className="controls">
+                      {section.options.map((option: any) => (
+                        <label className="control" key={option.key}>
+                          <span>{option.key}</span>
+                          {option.type === "toggle" ? (
+                            <input
+                              type="checkbox"
+                              checked={!!config[section.id][option.key]}
+                              onChange={(event) =>
+                                setOption(section.id, option.key, event.target.checked)
+                              }
+                            />
+                          ) : option.type === "select" ? (
+                            <select
+                              value={config[section.id][option.key]}
+                              onChange={(event) =>
+                                setOption(section.id, option.key, event.target.value)
+                              }
+                            >
+                              {option.choices.map((choice: string) => (
+                                <option value={choice} key={choice}>
+                                  {choice || "(default)"}
+                                </option>
+                              ))}
+                            </select>
+                          ) : option.type === "number" ? (
+                            <input
+                              type="number"
+                              value={config[section.id][option.key]}
+                              min={option.min}
+                              max={option.max}
+                              step={option.step}
+                              onChange={(event) =>
+                                setOption(section.id, option.key, Number(event.target.value))
+                              }
+                            />
+                          ) : (
+                            <input
+                              type="text"
+                              value={config[section.id][option.key]}
+                              onChange={(event) =>
+                                setOption(section.id, option.key, event.target.value)
+                              }
+                            />
+                          )}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="debug">
+                    <div className="debug-head">
+                      <h3 className="panel-title">Events</h3>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLogs((previous) => ({ ...previous, [section.id]: [] }))
+                        }
+                      >
+                        clear
+                      </button>
+                    </div>
+                    <div className="event-log">
+                      {sectionLogs.length === 0 ? (
+                        <div className="event-empty">interact with the component…</div>
+                      ) : (
+                        sectionLogs.map((entry, logIndex) => (
+                          <div className="event-row" key={`${entry.time}-${logIndex}`}>
+                            <span className="event-time">{entry.time}</span>
+                            <span className="event-name">{entry.name}</span>
+                            <span className="event-detail">{entry.detail}</span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          );
+        })}
+      </main>
+
+      <footer className="chapter-footer">
+        <span>AnywhereUI × React · all components, options and events in one page.</span>
+        <a href="https://github.com/adaleks/anywhere-ui" target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
       </footer>
     </div>
   );

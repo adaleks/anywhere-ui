@@ -7,7 +7,9 @@
     "dev": "vite --port 3105",
     "build": "vite build",
     "preview": "vite preview --port 3105",
-    "check": "svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "predev": "node ../../../scripts/sync-example-shared.mjs",
+    "prebuild": "node ../../../scripts/sync-example-shared.mjs"
   },
   "dependencies": {
     "@anywhere-ui/core": "*",

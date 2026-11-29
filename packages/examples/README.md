@@ -1,44 +1,57 @@
 # AnywhereUI examples
 
-Small framework examples that consume the **local workspace packages** (`@anywhere-ui/core`,
-`@anywhere-ui/angular`, `@anywhere-ui/react`, `@anywhere-ui/vue`) and render the same set of
-components: all 14 core components (button, input text, input textarea, input number, input switch,
-checkbox, radio button, dropdown, listbox, multiselect, tab view, virtual scroller, badge and ripple
-effect), plus a theme switcher and live value outputs.
+A multi-framework playground for the AnywhereUI web components. Every framework chapter shows the
+same 14 components with:
 
-| Example | Stack | Dev server |
-| ------- | ----- | ---------- |
-| `vanilla` | plain HTML + TypeScript + Vite | http://localhost:3101 |
-| `react` | React 19 + Vite | http://localhost:3102 |
-| `vue` | Vue 3 + Vite | http://localhost:3103 |
-| `angular` | Angular 22 (standalone + NgModule proxies) | http://localhost:3104 |
-| `svelte` | Svelte 5 (wrapper components) | http://localhost:3105 |
+- a live preview,
+- an **Options** panel that toggles the component props on and off,
+- an **Events** debug log with the timestamp, event name and payload (and a clear button),
+- the current bound value.
 
-## Running
+| Chapter | Stack | Dev server | Accent |
+| ------- | ----- | ---------- | ------ |
+| `vanilla` | plain custom elements + TypeScript + Vite | http://localhost:3101 | purple |
+| `react` | React 19 + Vite | http://localhost:3102 | cyan |
+| `vue` | Vue 3 + Vite | http://localhost:3103 | green |
+| `angular` | Angular 22, custom elements + direct DOM props | http://localhost:3104 | red |
+| `svelte` | Svelte 5 wrappers from `@anywhere-ui/svelte` | http://localhost:3105 | orange |
 
-The examples link to the local packages, so build the core and the bindings first:
+The shared component metadata, controls and playground styles live in `shared/` and are copied into
+each app by `scripts/sync-example-shared.mjs` (runs automatically before `dev`/`build`).
+
+## Development
+
+Build the core and the bindings first, then start a chapter:
 
 ```bash
 npm install
-npm run build            # core + framework bindings
-npm run example:vanilla  # or example:react / example:vue / example:angular / example:svelte
+npm run build
+npm run example:react   # or example:vanilla / example:vue / example:angular / example:svelte
 ```
 
-Build every example at once:
+The Stencil dev server (`npm start`) and the framework examples can run at the same time: the dev
+build keeps the production `dist` and `dist-custom-elements` outputs, so the examples keep using the
+last `npm run build.core` result while the showcase reloads live.
+
+## Build all chapters
 
 ```bash
-npm run build.examples
+npm run build.examples      # each app into its own dist folder
 ```
 
-## Notes
+## Deployment site
 
-- The Vite examples import `@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css` for the theme tokens
-  and register the elements with `defineCustomElements()` (React/Vue via their wrappers).
-- The Angular example bootstraps the Stencil loader **outside** the Angular bundle via
-  `public/bootstrap-elements.js`. Bundling the loader duplicates the Stencil runtime and makes the
-  lazy entries fail with an `externalRuntime` error, so `scripts/sync-core.mjs` copies the loader and
-  `dist/esm` chunks into `public/` before `ng serve` / `ng build`.
-- `npm run build` in the repository root is required after changing the library before the examples
-  pick up the new output.
-- The Svelte example uses the wrapper components from `@anywhere-ui/svelte` (`bind:value` /
-  `bind:checked`), so it needs the Svelte package to be built as well.
+`npm run build.examples.site` builds every chapter with a deployment base path and assembles the
+landing page plus one folder per framework:
+
+```bash
+EXAMPLES_BASE=/anywhere-ui-examples-preview/ npm run build.examples.site
+# output: packages/examples/dist-examples
+```
+
+GitHub Actions workflow `.github/workflows/deploy-examples.yml` publishes that output:
+
+- `push` to `main` → `anywhere-ui-examples-preview` (`EXAMPLES_DEPLOY_KEY`)
+- `release` `v*` → `anywhere-ui-examples-production` (`EXAMPLES_DEPLOY_KEY_PROD`)
+
+Both repositories need to exist and serve GitHub Pages from their default branch.

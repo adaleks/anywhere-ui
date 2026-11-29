@@ -149,6 +149,8 @@ export class AnyVirtualScroller {
       let itemSlotNode = this.element
         .querySelector('[slot="item"]')
         .cloneNode(true) as HTMLElement;
+      // Stencil marks scoped slot content hidden; cloned virtual rows must be visible.
+      itemSlotNode.removeAttribute("hidden");
       let loadingItemSlotNode = null;
       let loadingItemSlotNodeHTML = null;
       if (this.lazy) {
@@ -256,6 +258,7 @@ export class AnyVirtualScroller {
     let itemSlotNode = this.element
       .querySelector('[slot="item"]')
       .cloneNode(true) as HTMLElement;
+    itemSlotNode.removeAttribute("hidden");
     if (this.lazy) {
       itemSlotNode = this.element
         .querySelector('[slot="loadingItem"]')

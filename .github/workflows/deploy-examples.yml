@@ -1,0 +1,128 @@
+name: Deploy Examples
+
+on:
+  push:
+    branches:
+      - main
+  release:
+    types: [published]
+  workflow_dispatch:
+
+env:
+  PREVIEW_ENV: Preview
+  PRODUCTION_ENV: Production
+
+jobs:
+  deploy_preview:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: Examples Preview
+      url: https://adaleks.github.io/anywhere-ui-examples-preview
+    steps:
+      - name: Checkout Main Project
+        uses: actions/checkout@v4
+        with:
+          path: anywhere-ui
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.0.0
+
+      - name: Install dependencies
+        run: cd anywhere-ui && npm ci
+
+      - name: Build examples site
+        run: |
+          cd anywhere-ui
+          npm run build
+          EXAMPLES_BASE=/anywhere-ui-examples-preview/ npm run build.examples.site
+
+      - name: Checkout Preview Project
+        uses: actions/checkout@v4
+        with:
+          repository: adaleks/anywhere-ui-examples-preview
+          ssh-key: ${{ secrets.EXAMPLES_DEPLOY_KEY }}
+          path: ./anywhere-ui-examples-preview
+
+      - name: Copy the built site
+        run: |
+          FILES=./anywhere-ui/packages/examples/dist-examples
+          if [ -d "$FILES" ]; then
+            find ./anywhere-ui-examples-preview -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+            cp -R "$FILES"/* ./anywhere-ui-examples-preview
+          else
+            echo "There is no dist-examples folder. Make sure the examples site is built."
+            exit 1
+          fi
+
+      - name: Push Preview Project
+        run: |
+          cd ./anywhere-ui-examples-preview
+          git add .
+          if ! git diff-index --quiet HEAD; then
+            git config user.name gjovanovicst
+            git config user.email gjovanovic.st@gmail.com
+            git commit -am "File Replicated from anywhere-ui"
+            git push
+          else
+            echo "Nothing to commit, working tree clean"
+          fi
+
+  deploy_production:
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref_name, 'v')
+    environment:
+      name: Examples Production
+      url: https://adaleks.github.io/anywhere-ui-examples-production
+    steps:
+      - name: Checkout Main Project
+        uses: actions/checkout@v4
+        with:
+          path: anywhere-ui
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.0.0
+
+      - name: Install dependencies
+        run: cd anywhere-ui && npm ci
+
+      - name: Build examples site
+        run: |
+          cd anywhere-ui
+          npm run build
+          EXAMPLES_BASE=/anywhere-ui-examples-production/ npm run build.examples.site
+
+      - name: Checkout Production Project
+        uses: actions/checkout@v4
+        with:
+          repository: adaleks/anywhere-ui-examples-production
+          ssh-key: ${{ secrets.EXAMPLES_DEPLOY_KEY_PROD }}
+          path: ./anywhere-ui-examples-production
+
+      - name: Copy the built site
+        run: |
+          FILES=./anywhere-ui/packages/examples/dist-examples
+          if [ -d "$FILES" ]; then
+            find ./anywhere-ui-examples-production -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+            cp -R "$FILES"/* ./anywhere-ui-examples-production
+          else
+            echo "There is no dist-examples folder. Make sure the examples site is built."
+            exit 1
+          fi
+
+      - name: Push Production Project
+        run: |
+          cd ./anywhere-ui-examples-production
+          git add .
+          if ! git diff-index --quiet HEAD; then
+            git config user.name gjovanovicst
+            git config user.email gjovanovic.st@gmail.com
+            git commit -am "File Replicated from anywhere-ui"
+            git push
+          else
+            echo "Nothing to commit, working tree clean"
+          fi

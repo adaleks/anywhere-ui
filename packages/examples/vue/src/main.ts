@@ -1,7 +1,7 @@
 import { createApp } from "vue";
-import { defineCustomElements } from "@anywhere-ui/core/loader";
+import { defineCustomElements } from "@anywhere-ui/core/dist/components/index.js";
 import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
-import "./style.css";
+import "./shared/playground.css";
 import App from "./App.vue";
 
 defineCustomElements();
