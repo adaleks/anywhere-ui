@@ -7,6 +7,7 @@
 
 - MultiSelect Component [#38](https://github.com/adaleks/anywhere-ui/issues/38)
 - Filtering and Multiple Selection in Listbox component [#39](https://github.com/adaleks/anywhere-ui/issues/39)
+- Svelte bindings package with full wrapper components [#40](https://github.com/adaleks/anywhere-ui/issues/40)
 - Overlay Component [#61](https://github.com/adaleks/anywhere-ui/issues/61)
 - Translation API for easier i18n in AnywhereUI [#62](https://github.com/adaleks/anywhere-ui/issues/62)
 - Migrate to Stencil v4 [#63](https://github.com/adaleks/anywhere-ui/issues/63)
