@@ -100,7 +100,8 @@ This also applies to small or generated changes (changelog refreshes, version bu
 - Release: `GITHUB_TOKEN=$(gh auth token) npm run generate-changelog` renders the dated
   `## [vX.Y.Z](…/tree/vX.Y.Z)` section from the same issues and replaces `Unreleased`. Then tag, push
   the tag, commit `CHANGELOG.md` and `gh release create`.
-- `0.4.0` is still in progress — do not publish a release until the milestone is done.
+- `0.4.0` is released (tag `v0.4.0`, all packages on npm `latest`). The next release is `0.5.0` —
+  do not publish it until the `0.5.0` milestone is done.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
 
