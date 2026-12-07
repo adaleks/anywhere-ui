@@ -16,6 +16,8 @@ import { loadIcons } from "../../utils/load-icons";
 import { renderHiddenInput } from "../../utils/helpers";
 import { config } from "../../global/config";
 import { classNames, getPT, mergeStyles } from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyCheckboxPassThroughOptions } from "./checkbox-pt";
 
 /**
@@ -99,6 +101,12 @@ export class AnyCheckbox {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * External styles adopted into this component's shadow root. The global
+   * `externalStyles` config is applied as well.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
    * Name of the checkbox group.
    */
   @Prop() name: string = this.inputId;
@@ -155,6 +163,15 @@ export class AnyCheckbox {
     this.loadIcons();
   }
 
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
   private destroyed = false;
 
   private isUnstyled = false;
@@ -177,6 +194,10 @@ export class AnyCheckbox {
     this.checkbox = this.element.shadowRoot.querySelector(
       "input[type='checkbox']"
     ) as HTMLElement;
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
   }
 
   async loadIcons() {

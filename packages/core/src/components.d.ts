@@ -6,10 +6,12 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { AnywhereStyle } from "./utils/styles";
 import { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { AnywhereStyle } from "./utils/styles";
 export { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
@@ -161,6 +163,11 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
         /**
           * Focuses on the checkbox element.
          */
@@ -2725,6 +2732,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
         /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-cb-${checkboxIds++}`

@@ -60,6 +60,7 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'labelStyleClass',
   'pt',
   'unstyled',
+  'externalStyles',
   'name',
   'readonly',
   'styleClass',

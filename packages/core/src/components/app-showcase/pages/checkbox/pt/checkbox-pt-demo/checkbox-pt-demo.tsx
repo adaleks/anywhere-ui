@@ -29,6 +29,8 @@ export class CheckboxPtDemo {
 
   @State() activeSection: string = "";
 
+  @State() unstyled: boolean = false;
+
   @Event() valueChange!: EventEmitter<boolean>;
 
   readonly sections: PtSection[] = [
@@ -110,6 +112,7 @@ checkbox.pt = {
                 class={highlightClass}
                 label="Pass through checkbox"
                 binary={true}
+                unstyled={this.unstyled}
                 pt={{
                   root: {
                     style: {
@@ -121,12 +124,19 @@ checkbox.pt = {
                       gap: "0.5rem",
                     },
                   },
+                  input: { style: { display: "none" } },
                   box: ({ state }) => ({
                     style: {
+                      width: "1.25rem",
+                      height: "1.25rem",
+                      border: "1px solid var(--primaryColor)",
                       borderRadius: state.checked ? "50%" : "6px",
                       background: state.checked
                         ? "var(--primaryColor)"
                         : "transparent",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                       transition: "all 150ms ease",
                     },
                   }),
@@ -137,6 +147,16 @@ checkbox.pt = {
             </div>
 
             <aside class="pt-sections surface-card border-1 border-round p-3">
+              <button
+                type="button"
+                class={{
+                  "pt-unstyled-toggle": true,
+                  "pt-unstyled-toggle--active": this.unstyled,
+                }}
+                onClick={() => (this.unstyled = !this.unstyled)}
+              >
+                Unstyled mode: {this.unstyled ? "on" : "off"}
+              </button>
               <div class="pt-sections__title">PT sections</div>
               {this.sections.map((section) => (
                 <button
