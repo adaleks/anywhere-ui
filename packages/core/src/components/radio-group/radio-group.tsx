@@ -12,8 +12,14 @@ import {
 } from "@stencil/core";
 
 import { RadioGroupChangeEventDetail } from "./radio-group-inteface";
+import { config } from "../../global/config";
+import { classNames, getPT, splitPT } from "../../utils/pt";
+import type { AnyRadioGroupPassThroughOptions } from "./radio-group-pt";
 // import { renderHiddenInput } from "../../utils/helpers";
 
+/**
+ * @part root - The radio group host.
+ */
 @Component({
   tag: "any-radio-group",
   styleUrl: "radio-group.scss",
@@ -41,6 +47,23 @@ export class RadioGroup implements ComponentInterface {
    */
   @Prop({ mutable: true }) value?: any | null;
 
+  /**
+   * Pass Through options for the radio group.
+   */
+  @Prop() pt?: AnyRadioGroupPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  private isUnstyled = false;
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
   @Watch("value")
   valueChanged(value: any | undefined) {
     this.setRadioTabindex(value);
@@ -54,6 +77,8 @@ export class RadioGroup implements ComponentInterface {
   @Event() valueChange!: EventEmitter<RadioGroupChangeEventDetail>;
 
   componentDidLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.setRadioTabindex(this.value);
   }
 
@@ -104,9 +129,26 @@ export class RadioGroup implements ComponentInterface {
 
   render() {
     const { name, labelId, label } = this;
+    const rootPT = splitPT(
+      getPT(
+        "radio-group",
+        "root",
+        this.pt,
+        { props: this, state: { value: this.value }, instance: this },
+        config.get("pt", {})
+      )
+    );
 
     return (
       <Host
+        {...rootPT.attrs}
+        part={classNames("root", rootPT.part)}
+        class={classNames(
+          "any-radio-group",
+          this.isUnstyled && "any-unstyled",
+          rootPT.class
+        )}
+        style={rootPT.style}
         role="radiogroup"
         aria-labelledby={label ? labelId : null}
         onClick={this.onClick}

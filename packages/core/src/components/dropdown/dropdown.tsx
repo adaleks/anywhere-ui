@@ -16,6 +16,16 @@ import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
 import { findAndReplaceInnerHtml, get } from "../../utils/utils";
 import { renderHiddenInput } from "../../utils/helpers";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyDropdownPassThroughOptions } from "./dropdown-pt";
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -50,6 +60,8 @@ export class AnyDropdown {
   private textInput?: HTMLInputElement;
 
   @Element() private element: HTMLElement;
+
+  private isUnstyled = false;
 
   @State() isOpened: boolean = false;
 
@@ -122,6 +134,21 @@ export class AnyDropdown {
    * Inline style of the element.
    */
   @Prop() anyStyle?: any = null;
+
+  /**
+   * Pass Through options for the dropdown sections.
+   */
+  @Prop() pt?: AnyDropdownPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
    * Height of the viewport in pixels, a scrollbar is defined if height of list exceeds this value.
@@ -246,10 +273,23 @@ export class AnyDropdown {
     this.handleClickOutside(e);
   }
 
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
   componentDidLoad() {
     this.dropdownWrapper = this.element.shadowRoot.querySelector(
       ".any-dropdown"
     ) as HTMLElement;
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
     // const dropdownPanelClone = this.element.shadowRoot.querySelector(
     //   ".any-dropdown-panel-clone"
     // ) as HTMLElement;
@@ -283,6 +323,8 @@ export class AnyDropdown {
   }
 
   componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
     this.hasSelectedItemSlot = !!this.element.querySelector(
       '[slot="selectedItem"]'
@@ -448,15 +490,36 @@ export class AnyDropdown {
       disabled
     );
 
+    const ptContext = {
+      props: this,
+      state: { disabled, opened: this.isOpened },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("dropdown", "root", this.pt, ptContext, globalPT)
+    );
+    const labelPT = splitPT(
+      getPT("dropdown", "label", this.pt, ptContext, globalPT)
+    );
+    const triggerPT = splitPT(
+      getPT("dropdown", "trigger", this.pt, ptContext, globalPT)
+    );
+    const panelPT = splitPT(
+      getPT("dropdown", "panel", this.pt, ptContext, globalPT)
+    );
+
     return (
-      <Host>
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
         <div
-          part="any-dropdown"
-          style={this.anyStyle}
-          class={
-            "any-component any-dropdown any-corner-all" +
-            (this.disabled ? " any-disabled" : "")
-          }
+          {...rootPT.attrs}
+          part={classNames("any-dropdown", "root", rootPT.part)}
+          style={mergeStyles(this.anyStyle, rootPT.style)}
+          class={classNames(
+            "any-component any-dropdown any-corner-all",
+            disabled && "any-disabled",
+            rootPT.class
+          )}
           tabindex={this.anyTabIndex}
           onFocus={(e) => {
             this.onFocusCallback(e);
@@ -467,7 +530,15 @@ export class AnyDropdown {
           onClick={(e) => this.handleElementClick(e)}
         >
           {this.hasSelectedItemSlot && this.selectedItem ? (
-            <span class="any-dropdown-label any-inputtext any-corner-all any-placeholder">
+            <span
+              {...labelPT.attrs}
+              part={classNames("label", labelPT.part)}
+              class={classNames(
+                "any-dropdown-label any-inputtext any-corner-all any-placeholder",
+                labelPT.class
+              )}
+              style={labelPT.style}
+            >
               <div
                 slot="selectedItem"
                 innerHTML={this.getContent("selectedItem", this.selectedItem)}
@@ -475,12 +546,18 @@ export class AnyDropdown {
             </span>
           ) : (
             <span
+              {...labelPT.attrs}
+              part={classNames("label", labelPT.part)}
               innerHTML={
                 this.selectedOptionLabel
                   ? this.selectedOptionLabel
                   : this.placeholder
               }
-              class="any-dropdown-label any-inputtext any-corner-all any-placeholder"
+              class={classNames(
+                "any-dropdown-label any-inputtext any-corner-all any-placeholder",
+                labelPT.class
+              )}
+              style={labelPT.style}
             ></span>
           )}
           <div class="any-hidden-accessible">
@@ -506,17 +583,27 @@ export class AnyDropdown {
             ></i>
           )}
           <div
-            class="any-dropdown-trigger any-state-default any-corner-right"
+            {...triggerPT.attrs}
+            part={classNames("trigger", triggerPT.part)}
+            class={classNames(
+              "any-dropdown-trigger any-state-default any-corner-right",
+              triggerPT.class
+            )}
+            style={triggerPT.style}
             aria-expanded={this.isOpened}
           >
             <span class="any-dropdown-trigger-icon iconify"></span>
           </div>
           <any-overlay
-            style={
-              !this.virtualScroll && {
-                "max-height": this.panelScrollHeight,
-              }
-            }
+            {...panelPT.attrs}
+            part={classNames("panel", panelPT.part)}
+            class={panelPT.class}
+            style={mergeStyles(
+              !this.virtualScroll
+                ? { "max-height": this.panelScrollHeight }
+                : undefined,
+              panelPT.style
+            )}
             target={this.element}
             visible={this.isOpened}
             hideAnimation={this.hideAnimation}

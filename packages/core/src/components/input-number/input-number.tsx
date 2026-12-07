@@ -6,7 +6,16 @@ import {
   Prop,
   Event,
   EventEmitter,
+  Watch,
 } from "@stencil/core";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import type { AnyInputNumberPassThroughOptions } from "./input-number-pt";
 
 /**
  * InputNumber is a component for numeric input, allowing users to input numeric values.
@@ -14,6 +23,10 @@ import {
  * @tag any-input-number - The custom tag for this component.
  * @styleUrl input-number.scss - The stylesheet associated with this component.
  * @scoped true - Indicates that the styles are scoped to this component only.
+ * @part root - The component root.
+ * @part buttonGroup - The stacked button group.
+ * @part upButton - The increment button wrapper.
+ * @part downButton - The decrement button wrapper.
  * @slot start - Represents the content or elements to be placed before the numeric input.
  *   Use this slot to add any content or components before the input field.
  * @slot end - Represents the content or elements to be placed after the numeric input.
@@ -247,6 +260,16 @@ export class InputNumber {
   @Prop() inputStyleClass: string;
 
   /**
+   * Pass Through options for the input number sections.
+   */
+  @Prop() pt?: AnyInputNumberPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
    * Callback to invoke when the value is entered.
    */
   @Event() aOnInput: EventEmitter<any>;
@@ -311,8 +334,17 @@ export class InputNumber {
 
   _disabled: boolean;
 
+  private isUnstyled = false;
+
   componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.constructParser();
+  }
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
   /**
@@ -1467,24 +1499,50 @@ export class InputNumber {
   }
 
   render() {
+    const ptContext = {
+      props: this,
+      state: { disabled: this.disabled, readonly: this.readonly },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("input-number", "root", this.pt, ptContext, globalPT)
+    );
+    const buttonGroupPT = splitPT(
+      getPT("input-number", "buttonGroup", this.pt, ptContext, globalPT)
+    );
+    const upButtonPT = splitPT(
+      getPT("input-number", "upButton", this.pt, ptContext, globalPT)
+    );
+    const downButtonPT = splitPT(
+      getPT("input-number", "downButton", this.pt, ptContext, globalPT)
+    );
+    const startButtonPT =
+      this.buttonLayout === "vertical" ? upButtonPT : downButtonPT;
+    const endButtonPT =
+      this.buttonLayout === "vertical" ? downButtonPT : upButtonPT;
+
     return (
-      <Host>
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
         <div class="any-element">
           <span
-            style={this.anyStyle}
-            class={
-              "any-component any-inputnumber" +
-              (this.showButtons && this.buttonLayout === "stacked"
-                ? " any-inputnumber-buttons-stacked"
-                : "") +
-              (this.showButtons && this.buttonLayout === "horizontal"
-                ? " any-inputnumber-buttons-horizontal"
-                : "") +
-              (this.showButtons && this.buttonLayout === "vertical"
-                ? " any-inputnumber-buttons-vertical"
-                : "") +
-              (this.styleClass ? " " + this.styleClass : "")
-            }
+            {...rootPT.attrs}
+            part={classNames("root", rootPT.part)}
+            style={mergeStyles(this.anyStyle, rootPT.style)}
+            class={classNames(
+              "any-component any-inputnumber",
+              this.showButtons &&
+                this.buttonLayout === "stacked" &&
+                "any-inputnumber-buttons-stacked",
+              this.showButtons &&
+                this.buttonLayout === "horizontal" &&
+                "any-inputnumber-buttons-horizontal",
+              this.showButtons &&
+                this.buttonLayout === "vertical" &&
+                "any-inputnumber-buttons-vertical",
+              this.styleClass,
+              rootPT.class
+            )}
           >
             <any-input-text
               exportparts="any-inputtext"
@@ -1521,9 +1579,24 @@ export class InputNumber {
               }
             >
               {this.showButtons && this.buttonLayout === "stacked" && (
-                <span class={"any-inputnumber-button-group"} slot="end">
+                <span
+                  {...buttonGroupPT.attrs}
+                  part={classNames("buttonGroup", buttonGroupPT.part)}
+                  class={classNames(
+                    "any-inputnumber-button-group",
+                    buttonGroupPT.class
+                  )}
+                  style={buttonGroupPT.style}
+                  slot="end"
+                >
                   <span
-                    class={"any-inputnumber-button any-inputnumber-button-up"}
+                    {...upButtonPT.attrs}
+                    part={classNames("upButton", upButtonPT.part)}
+                    class={classNames(
+                      "any-inputnumber-button any-inputnumber-button-up",
+                      upButtonPT.class
+                    )}
+                    style={upButtonPT.style}
                   >
                     <any-button
                       anyStyle={{ display: "flex" }}
@@ -1532,7 +1605,13 @@ export class InputNumber {
                     ></any-button>
                   </span>
                   <span
-                    class={"any-inputnumber-button any-inputnumber-button-down"}
+                    {...downButtonPT.attrs}
+                    part={classNames("downButton", downButtonPT.part)}
+                    class={classNames(
+                      "any-inputnumber-button any-inputnumber-button-down",
+                      downButtonPT.class
+                    )}
+                    style={downButtonPT.style}
                   >
                     <any-button
                       anyStyle={{ display: "flex" }}
@@ -1544,13 +1623,22 @@ export class InputNumber {
               )}
               {this.showButtons && this.buttonLayout !== "stacked" && (
                 <span
+                  {...startButtonPT.attrs}
                   slot="start"
-                  class={
-                    "any-inputnumber-button" +
-                    (this.buttonLayout === "vertical"
-                      ? " any-inputnumber-button-up"
-                      : " any-inputnumber-button-down")
-                  }
+                  part={classNames(
+                    this.buttonLayout === "vertical"
+                      ? "upButton"
+                      : "downButton",
+                    startButtonPT.part
+                  )}
+                  class={classNames(
+                    "any-inputnumber-button",
+                    this.buttonLayout === "vertical"
+                      ? "any-inputnumber-button-up"
+                      : "any-inputnumber-button-down",
+                    startButtonPT.class
+                  )}
+                  style={startButtonPT.style}
                 >
                   <any-button
                     icon={
@@ -1565,13 +1653,22 @@ export class InputNumber {
               )}
               {this.showButtons && this.buttonLayout !== "stacked" && (
                 <span
+                  {...endButtonPT.attrs}
                   slot="end"
-                  class={
-                    "any-inputnumber-button" +
-                    (this.buttonLayout === "vertical"
-                      ? " any-inputnumber-button-down"
-                      : " any-inputnumber-button-up")
-                  }
+                  part={classNames(
+                    this.buttonLayout === "vertical"
+                      ? "downButton"
+                      : "upButton",
+                    endButtonPT.part
+                  )}
+                  class={classNames(
+                    "any-inputnumber-button",
+                    this.buttonLayout === "vertical"
+                      ? "any-inputnumber-button-down"
+                      : "any-inputnumber-button-up",
+                    endButtonPT.class
+                  )}
+                  style={endButtonPT.style}
                 >
                   <any-button
                     icon={

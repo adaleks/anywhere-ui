@@ -8,6 +8,7 @@ import {
   EventEmitter,
   Event,
   Method,
+  Watch,
 } from "@stencil/core";
 
 import {
@@ -15,7 +16,24 @@ import {
   // getAriaLabel,
   removeEventListener,
 } from "../../utils/helpers";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyRadioButtonPassThroughOptions } from "./radio-button-pt";
 
+/**
+ * @part root - The component root.
+ * @part input - The native radio input.
+ * @part box - The visual radio box.
+ * @part icon - The inner radio icon.
+ * @part label - The label.
+ */
 @Component({
   tag: "any-radio-button",
   styleUrl: "radio-button.scss",
@@ -27,6 +45,7 @@ export class RadioButton {
   private radiobutton: HTMLElement | null = null;
   private nativeInput!: HTMLInputElement;
   private radioGroup: HTMLAnyRadioGroupElement | null = null;
+  private isUnstyled = false;
 
   /**
    * If `true`, the radio is focused.
@@ -67,6 +86,21 @@ export class RadioButton {
    * Style class of the label.
    */
   @Prop() labelStyleClass: string = null;
+
+  /**
+   * Pass Through options for the radio button sections.
+   */
+  @Prop() pt?: AnyRadioButtonPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
    * When present, it specifies that the element should be disabled.
@@ -135,12 +169,28 @@ export class RadioButton {
     }
   };
 
-  componentWillLoad() {}
+  componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
+  }
 
   componentDidLoad() {
     this.radiobutton = this.element.shadowRoot.querySelector(
       "input[type='radio']"
     ) as HTMLElement;
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
   }
 
   onClick(event, focus: boolean) {
@@ -172,22 +222,51 @@ export class RadioButton {
   render() {
     const { checked, focused, disabled } = this;
 
+    const ptContext = {
+      props: this,
+      state: { checked, focused, disabled },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("radio-button", "root", this.pt, ptContext, globalPT)
+    );
+    const inputPT = splitPT(
+      getPT("radio-button", "input", this.pt, ptContext, globalPT)
+    );
+    const boxPT = splitPT(
+      getPT("radio-button", "box", this.pt, ptContext, globalPT)
+    );
+    const iconPT = splitPT(
+      getPT("radio-button", "icon", this.pt, ptContext, globalPT)
+    );
+    const labelPT = splitPT(
+      getPT("radio-button", "label", this.pt, ptContext, globalPT)
+    );
+
     return (
-      <Host>
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
         <div class="any-element any-element-flex">
           <div
-            style={this.anyStyle}
-            class={
-              "any-radiobutton any-component " +
-              (this.styleClass ? " " + this.styleClass : "") +
-              (checked ? " any-radiobutton-checked" : "") +
-              (focused ? " any-radiobutton-focused" : "") +
-              (disabled ? " any-radiobutton-disabled" : "")
-            }
+            {...rootPT.attrs}
+            part={classNames("root", rootPT.part)}
+            style={mergeStyles(this.anyStyle, rootPT.style)}
+            class={classNames(
+              "any-radiobutton any-component",
+              this.styleClass,
+              checked && "any-radiobutton-checked",
+              focused && "any-radiobutton-focused",
+              disabled && "any-radiobutton-disabled",
+              rootPT.class
+            )}
             role="radio"
           >
             <div class="any-hidden-accessible">
               <input
+                {...inputPT.attrs}
+                part={classNames("input", inputPT.part)}
+                class={inputPT.class}
+                style={inputPT.style}
                 type="radio"
                 id={this.inputId}
                 name={this.name}
@@ -208,27 +287,40 @@ export class RadioButton {
               />
             </div>
             <div
-              class={
-                "any-radiobutton-box " +
-                (checked ? " any-highlight" : "") +
-                (focused ? " any-focus" : "") +
-                (disabled ? " any-disabled" : "")
-              }
+              {...boxPT.attrs}
+              part={classNames("box", boxPT.part)}
+              class={classNames(
+                "any-radiobutton-box",
+                checked && "any-highlight",
+                focused && "any-focus",
+                disabled && "any-disabled",
+                boxPT.class
+              )}
+              style={boxPT.style}
               onClick={(e) => {
                 this.onClick(e, true);
               }}
             >
-              <span class="any-radiobutton-icon"></span>
+              <span
+                {...iconPT.attrs}
+                part={classNames("icon", iconPT.part)}
+                class={classNames("any-radiobutton-icon", iconPT.class)}
+                style={iconPT.style}
+              ></span>
             </div>
           </div>
           <label
-            class={
-              "any-radiobutton-label" +
-              (this.labelStyleClass ? " " + this.labelStyleClass : "") +
-              (checked ? " any-radiobutton-label-active" : "") +
-              (focused ? " any-radiobutton-label-focus" : "") +
-              (disabled ? " any-disabled" : "")
-            }
+            {...labelPT.attrs}
+            part={classNames("label", labelPT.part)}
+            class={classNames(
+              "any-radiobutton-label",
+              this.labelStyleClass,
+              checked && "any-radiobutton-label-active",
+              focused && "any-radiobutton-label-focus",
+              disabled && "any-disabled",
+              labelPT.class
+            )}
+            style={labelPT.style}
             onClick={(e) => {
               this.onClick(e, true);
             }}

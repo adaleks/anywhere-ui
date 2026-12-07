@@ -7,17 +7,20 @@
 
 ## Properties
 
-| Property          | Attribute           | Description                                                               | Type      | Default                            |
-| ----------------- | ------------------- | ------------------------------------------------------------------------- | --------- | ---------------------------------- |
-| `anyStyle`        | `any-style`         | Inline style of the component.                                            | `any`     | `null`                             |
-| `anyTabIndex`     | `any-tab-index`     | Index of the element in tabbing order                                     | `number`  | `0`                                |
-| `disabled`        | `disabled`          | When present, it specifies that the element should be disabled.           | `boolean` | `false`                            |
-| `inputId`         | `input-id`          | Identifier of the focus input to match a label defined for the component. | `string`  | `` `any-rb-${radiobuttonIds++}` `` |
-| `label`           | `label`             | Label of the radiobutton.                                                 | `string`  | `null`                             |
-| `labelStyleClass` | `label-style-class` | Style class of the label.                                                 | `string`  | `null`                             |
-| `name`            | `name`              | The name of the control, which is submitted with the form data.           | `string`  | `this.inputId`                     |
-| `styleClass`      | `style-class`       | Style class of the component.                                             | `any`     | `null`                             |
-| `value`           | `value`             | the value of the radio.                                                   | `any`     | `undefined`                        |
+| Property          | Attribute           | Description                                                               | Type                               | Default                            |
+| ----------------- | ------------------- | ------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------- |
+| `anyStyle`        | `any-style`         | Inline style of the component.                                            | `any`                              | `null`                             |
+| `anyTabIndex`     | `any-tab-index`     | Index of the element in tabbing order                                     | `number`                           | `0`                                |
+| `disabled`        | `disabled`          | When present, it specifies that the element should be disabled.           | `boolean`                          | `false`                            |
+| `externalStyles`  | --                  | External styles adopted into this component's shadow root.                | `AnywhereStyle[]`                  | `null`                             |
+| `inputId`         | `input-id`          | Identifier of the focus input to match a label defined for the component. | `string`                           | `` `any-rb-${radiobuttonIds++}` `` |
+| `label`           | `label`             | Label of the radiobutton.                                                 | `string`                           | `null`                             |
+| `labelStyleClass` | `label-style-class` | Style class of the label.                                                 | `string`                           | `null`                             |
+| `name`            | `name`              | The name of the control, which is submitted with the form data.           | `string`                           | `this.inputId`                     |
+| `pt`              | --                  | Pass Through options for the radio button sections.                       | `AnyRadioButtonPassThroughOptions` | `null`                             |
+| `styleClass`      | `style-class`       | Style class of the component.                                             | `any`                              | `null`                             |
+| `unstyled`        | `unstyled`          | Removes the default styles. Falls back to the global `unstyled` config.   | `boolean`                          | `undefined`                        |
+| `value`           | `value`             | the value of the radio.                                                   | `any`                              | `undefined`                        |
 
 
 ## Events
@@ -46,6 +49,17 @@ Applies focus.
 Type: `Promise<void>`
 
 
+
+
+## Shadow Parts
+
+| Part      | Description             |
+| --------- | ----------------------- |
+| `"box"`   | The visual radio box.   |
+| `"icon"`  | The inner radio icon.   |
+| `"input"` | The native radio input. |
+| `"label"` | The label.              |
+| `"root"`  | The component root.     |
 
 
 ## Dependencies
