@@ -151,6 +151,23 @@ export const getPT = (
 };
 
 /**
+ * Splits resolved PT options into the JSX-friendly pieces. `class`, `style` and
+ * `part` need explicit handling next to the component's own values; everything
+ * else can be spread as attributes.
+ */
+export interface SplitPT {
+  attrs: Record<string, any>;
+  class?: string;
+  style?: any;
+  part?: string;
+}
+
+export const splitPT = (options: Record<string, any> = {}): SplitPT => {
+  const { class: className, style, part, ...attrs } = options;
+  return { attrs, class: className, style, part };
+};
+
+/**
  * Merges inline styles coming from `anyStyle` and PT.
  */
 export const mergeStyles = (...styles: any[]): any => {

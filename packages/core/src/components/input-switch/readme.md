@@ -11,19 +11,22 @@ InputSwitch is used to select a boolean value.
 
 ## Properties
 
-| Property        | Attribute         | Description                                                                                                     | Type      | Default                             |
-| --------------- | ----------------- | --------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------- |
-| `anyStyle`      | `any-style`       | Inline style of the component.                                                                                  | `any`     | `null`                              |
-| `anyTabIndex`   | `any-tab-index`   | Index of the element in tabbing order                                                                           | `number`  | `0`                                 |
-| `ariaLabeledBy` | `aria-labeled-by` | Establishes relationships between the component and label(s) where its value should be one or more element IDs. | `string`  | `null`                              |
-| `checked`       | `checked`         | If `true`, the input-switch is selected.                                                                        | `boolean` | `false`                             |
-| `disabled`      | `disabled`        | When present, it specifies that the element should be disabled.                                                 | `boolean` | `false`                             |
-| `falseValue`    | `false-value`     | Value in unchecked state.                                                                                       | `any`     | `false`                             |
-| `inputId`       | `input-id`        | Identifier of the focus input to match a label defined for the component.                                       | `string`  | `` `any-isw-${inputSwitchIds++}` `` |
-| `name`          | `name`            | Name of the checkbox group.                                                                                     | `string`  | `this.inputId`                      |
-| `readonly`      | `readonly`        | When present, it specifies that the component cannot be edited.                                                 | `boolean` | `false`                             |
-| `styleClass`    | `style-class`     | Style class of the component.                                                                                   | `any`     | `null`                              |
-| `trueValue`     | `true-value`      | Value in checked state.                                                                                         | `any`     | `true`                              |
+| Property         | Attribute         | Description                                                                                                       | Type                               | Default                             |
+| ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------- |
+| `anyStyle`       | `any-style`       | Inline style of the component.                                                                                    | `any`                              | `null`                              |
+| `anyTabIndex`    | `any-tab-index`   | Index of the element in tabbing order                                                                             | `number`                           | `0`                                 |
+| `ariaLabeledBy`  | `aria-labeled-by` | Establishes relationships between the component and label(s) where its value should be one or more element IDs.   | `string`                           | `null`                              |
+| `checked`        | `checked`         | If `true`, the input-switch is selected.                                                                          | `boolean`                          | `false`                             |
+| `disabled`       | `disabled`        | When present, it specifies that the element should be disabled.                                                   | `boolean`                          | `false`                             |
+| `externalStyles` | --                | External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well. | `AnywhereStyle[]`                  | `null`                              |
+| `falseValue`     | `false-value`     | Value in unchecked state.                                                                                         | `any`                              | `false`                             |
+| `inputId`        | `input-id`        | Identifier of the focus input to match a label defined for the component.                                         | `string`                           | `` `any-isw-${inputSwitchIds++}` `` |
+| `name`           | `name`            | Name of the checkbox group.                                                                                       | `string`                           | `this.inputId`                      |
+| `pt`             | --                | Pass Through options for the input switch sections.                                                               | `AnyInputSwitchPassThroughOptions` | `null`                              |
+| `readonly`       | `readonly`        | When present, it specifies that the component cannot be edited.                                                   | `boolean`                          | `false`                             |
+| `styleClass`     | `style-class`     | Style class of the component.                                                                                     | `any`                              | `null`                              |
+| `trueValue`      | `true-value`      | Value in checked state.                                                                                           | `any`                              | `true`                              |
+| `unstyled`       | `unstyled`        | Removes the default styles. Falls back to the global `unstyled` config.                                           | `boolean`                          | `undefined`                         |
 
 
 ## Events
@@ -33,6 +36,15 @@ InputSwitch is used to select a boolean value.
 | `aOnBlur`     | Emitted when the toggle loses focus.               | `CustomEvent<any>` |
 | `aOnFocus`    | Emitted when the toggle has focus.                 | `CustomEvent<any>` |
 | `valueChange` | Callback to invoke when value of dropdown changes. | `CustomEvent<any>` |
+
+
+## Shadow Parts
+
+| Part       | Description                |
+| ---------- | -------------------------- |
+| `"input"`  | The native checkbox input. |
+| `"root"`   | The component root.        |
+| `"slider"` | The visual slider.         |
 
 
 ## CSS Custom Properties

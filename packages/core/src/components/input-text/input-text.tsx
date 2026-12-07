@@ -9,12 +9,26 @@ import {
   Element,
   Method,
 } from "@stencil/core";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import type { AnyInputTextPassThroughOptions } from "./input-text-pt";
 
 /**
  * The InputText component is a wrapper to the HTML input element with custom styling and additional
  * functionality.
  *
+ * @part root - The component root.
+ * @part wrapper - The input wrapper.
+ * @part label - The label.
  * @part any-inputtext - The main input text element.
+ * @part input - The main input text element.
+ * @part iconLeft - The left icon wrapper.
+ * @part iconRight - The right icon wrapper.
  * @slot iconLeft - Slot for an icon to be placed on the left side of the input.
  * @slot start - Slot for content to be placed at the start of the input.
  * @slot end - Slot for content to be placed at the end of the input.
@@ -100,6 +114,16 @@ export class AnyInputText {
   @Prop() inputClass?: string = null;
 
   /**
+   * Pass Through options for the input text sections.
+   */
+  @Prop() pt?: AnyInputTextPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
    * Size of the input field.
    */
   @Prop() size: number;
@@ -171,44 +195,107 @@ export class AnyInputText {
     }
   }
 
+  private isUnstyled = false;
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
+  componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
   render() {
+    const ptContext = {
+      props: this,
+      state: {
+        value: this.value,
+        disabled: this.disabled,
+        readonly: this.readonly,
+      },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("input-text", "root", this.pt, ptContext, globalPT)
+    );
+    const wrapperPT = splitPT(
+      getPT("input-text", "wrapper", this.pt, ptContext, globalPT)
+    );
+    const labelPT = splitPT(
+      getPT("input-text", "label", this.pt, ptContext, globalPT)
+    );
+    const inputPT = splitPT(
+      getPT("input-text", "input", this.pt, ptContext, globalPT)
+    );
+    const iconLeftPT = splitPT(
+      getPT("input-text", "iconLeft", this.pt, ptContext, globalPT)
+    );
+    const iconRightPT = splitPT(
+      getPT("input-text", "iconRight", this.pt, ptContext, globalPT)
+    );
+
     return (
-      <Host>
-        <div class="any-element">
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+        <div
+          {...rootPT.attrs}
+          part={classNames("root", rootPT.part)}
+          class={classNames("any-element", rootPT.class)}
+          style={rootPT.style}
+        >
           <div
-            class={
-              this.floatLabel
-                ? " any-float-label " +
-                  (this.inputWrapperClass ? this.inputWrapperClass : "")
-                : this.inputWrapperClass
-            }
+            {...wrapperPT.attrs}
+            part={classNames("wrapper", wrapperPT.part)}
+            class={classNames(
+              this.floatLabel && "any-float-label",
+              this.inputWrapperClass,
+              wrapperPT.class
+            )}
+            style={wrapperPT.style}
           >
             <i
-              class={
-                this.leftIconClass ? this.leftIconClass + " iconify" : "iconify"
-              }
+              {...iconLeftPT.attrs}
+              part={classNames("iconLeft", iconLeftPT.part)}
+              class={classNames(
+                this.leftIconClass,
+                "iconify",
+                iconLeftPT.class
+              )}
+              style={iconLeftPT.style}
             >
               <slot name="iconLeft" />
             </i>
             {this.label && !this.floatLabel && (
-              <label htmlFor={this.inputId}>{this.label}</label>
+              <label
+                {...labelPT.attrs}
+                part={classNames("label", labelPT.part)}
+                class={labelPT.class}
+                style={labelPT.style}
+                htmlFor={this.inputId}
+              >
+                {this.label}
+              </label>
             )}
             <span
-              class={
-                (this.floatLabel ? "any-float-label " : "") +
-                (this.inputHolderClass ? this.inputHolderClass : "")
-              }
+              part={classNames("inputHolder")}
+              class={classNames(
+                this.floatLabel && "any-float-label",
+                this.inputHolderClass
+              )}
             >
               <slot name="start" />
               <input
-                part="any-inputtext"
+                {...inputPT.attrs}
+                part={classNames("any-inputtext", "input", inputPT.part)}
                 id={this.inputId}
                 name={this.name}
                 disabled={this.disabled}
                 readonly={this.readonly}
                 placeholder={this.placeholder}
                 type="text"
-                style={this.inputStyle}
+                style={mergeStyles(this.inputStyle, inputPT.style)}
                 size={this.size}
                 maxlength={this.maxlength}
                 tabindex={this.anyTabIndex}
@@ -216,26 +303,37 @@ export class AnyInputText {
                 aria-required={this.anyAriaRequired}
                 required={this.required}
                 autocomplete={this.autocomplete}
-                class={
-                  (this.value
-                    ? "any-component any-inputtext any-corner-all any-filled"
-                    : "any-component any-inputtext any-corner-all") +
-                  (this.inputClass ? " " + this.inputClass : "")
-                }
+                class={classNames(
+                  "any-component any-inputtext any-corner-all",
+                  this.value && "any-filled",
+                  this.inputClass,
+                  inputPT.class
+                )}
                 value={this.value}
                 onInput={this.inputChanged.bind(this)}
               />
               <slot name="end" />
               {this.label && this.floatLabel && (
-                <label htmlFor={this.inputId}>{this.label}</label>
+                <label
+                  {...labelPT.attrs}
+                  part={classNames("label", labelPT.part)}
+                  class={labelPT.class}
+                  style={labelPT.style}
+                  htmlFor={this.inputId}
+                >
+                  {this.label}
+                </label>
               )}
             </span>
             <i
-              class={
-                this.rightIconClass
-                  ? this.rightIconClass + " iconify"
-                  : "iconify"
-              }
+              {...iconRightPT.attrs}
+              part={classNames("iconRight", iconRightPT.part)}
+              class={classNames(
+                this.rightIconClass,
+                "iconify",
+                iconRightPT.class
+              )}
+              style={iconRightPT.style}
             >
               <slot name="iconRight" />
             </i>

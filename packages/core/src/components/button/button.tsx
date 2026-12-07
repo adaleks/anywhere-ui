@@ -13,13 +13,29 @@ import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
 import { hasShadowDom } from "../../utils/helpers";
 import { waitForElm } from "../../utils/utils";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyButtonPassThroughOptions } from "./button-pt";
 
 /**
  * Button is an extension to the standard button element with icons and theming.
  *
  * @slot content - Custom content rendered inside the button.
  * @part any-button - The native button element.
+ * @part root - The native button element.
+ * @part content - The custom content span.
  * @part any-button-label - The label element.
+ * @part label - The label element.
+ * @part icon - The icon element.
+ * @part loadingIcon - The icon element while loading.
+ * @part badge - The badge element.
  */
 @Component({
   tag: "any-button",
@@ -28,6 +44,8 @@ import { waitForElm } from "../../utils/utils";
 })
 export class AnyButton {
   private hasContentSlot: boolean = false;
+
+  private isUnstyled = false;
 
   @Element() private element: HTMLElement;
 
@@ -102,6 +120,22 @@ export class AnyButton {
   @Prop() anyStyle?: any = null;
 
   /**
+   * Pass Through options for the button sections.
+   */
+  @Prop() pt?: AnyButtonPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * External styles adopted into this component's shadow root. The global
+   * `externalStyles` config is applied as well.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
    * Callback to execute when button is clicked.
    */
   @Event() aOnClick?: EventEmitter;
@@ -125,6 +159,15 @@ export class AnyButton {
     );
   }
 
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
   @Method()
   async getButtonRef() {
     return this.element.shadowRoot.querySelector("button");
@@ -138,8 +181,17 @@ export class AnyButton {
    * No return value.
    */
   componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasContentSlot = !!this.element.querySelector('[slot="content"]');
     this.loadIcons();
+  }
+
+  componentDidLoad() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
   }
 
   /**
@@ -210,26 +262,71 @@ export class AnyButton {
   }
 
   render() {
+    const ptContext = {
+      props: this,
+      state: { disabled: this.disabled, loading: this.loading },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(getPT("button", "root", this.pt, ptContext, globalPT));
+    const contentPT = splitPT(
+      getPT("button", "content", this.pt, ptContext, globalPT)
+    );
+    const labelPT = splitPT(
+      getPT("button", "label", this.pt, ptContext, globalPT)
+    );
+    const iconPT = splitPT(getPT("button", "icon", this.pt, ptContext, globalPT));
+    const loadingIconPT = splitPT(
+      getPT("button", "loadingIcon", this.pt, ptContext, globalPT)
+    );
+    const badgePT = splitPT(
+      getPT("button", "badge", this.pt, ptContext, globalPT)
+    );
+
+    const iconAttrs = this.loading
+      ? { ...iconPT.attrs, ...loadingIconPT.attrs }
+      : iconPT.attrs;
+    const iconStyle = this.loading
+      ? mergeStyles(iconPT.style, loadingIconPT.style)
+      : iconPT.style;
+    const iconPart = classNames(
+      "icon",
+      this.loading && "loadingIcon",
+      iconPT.part,
+      this.loading && loadingIconPT.part
+    );
+    const iconClass = classNames(
+      "any-button-icon",
+      this.iconPos === "left" && this.label && "any-button-icon-left",
+      this.iconPos === "right" && this.label && "any-button-icon-right",
+      this.iconPos === "top" && this.label && "any-button-icon-top",
+      this.iconPos === "bottom" && this.label && "any-button-icon-bottom",
+      this.loading && "any-button-loading-icon",
+      this.loading && this.loadingIconStyleClass,
+      iconPT.class,
+      this.loading && loadingIconPT.class
+    );
+
     return (
-      <Host class="any-element">
+      <Host class={classNames("any-element", this.isUnstyled && "any-unstyled")}>
         <div style={{ display: "none" }}>
           <slot name="content" />
         </div>
         <button
-          part="any-button"
+          {...rootPT.attrs}
+          part={classNames("any-button", "root", rootPT.part)}
           type={this.type}
-          style={this.anyStyle}
-          class={
-            "any-button any-component" +
-            (this.disabled || this.loading ? " any-disabled" : "") +
-            (this.styleClass ? " " + this.styleClass : "") +
-            ((this.iconPos === "top" || this.iconPos === "bottom") && this.label
-              ? " any-button-vertical"
-              : "") +
-            (this.icon && !this.label && !this.badge
-              ? " any-button-icon-only"
-              : "")
-          }
+          style={mergeStyles(this.anyStyle, rootPT.style)}
+          class={classNames(
+            "any-button any-component",
+            (this.disabled || this.loading) && "any-disabled",
+            this.styleClass,
+            (this.iconPos === "top" || this.iconPos === "bottom") &&
+              this.label &&
+              "any-button-vertical",
+            this.icon && !this.label && !this.badge && "any-button-icon-only",
+            rootPT.class
+          )}
           disabled={this.disabled || this.loading}
           onClick={(e) => this.handleClick(e)}
           onBlur={(e) => this.aOnBlur.emit(e)}
@@ -237,45 +334,48 @@ export class AnyButton {
         >
           {this.hasContentSlot && (
             <span
-              class="any-button-content"
+              {...contentPT.attrs}
+              part={classNames("content", contentPT.part)}
+              class={classNames("any-button-content", contentPT.class)}
+              style={contentPT.style}
               innerHTML={this.getContent("content")}
             ></span>
           )}
           {(this.icon || (this.loading && !this.hasContentSlot)) && (
             <span
+              {...iconAttrs}
               aria-hidden="true"
-              class={
-                "any-button-icon" +
-                (this.iconPos === "left" && this.label
-                  ? " any-button-icon-left"
-                  : "") +
-                (this.iconPos === "right" && this.label
-                  ? " any-button-icon-right"
-                  : "") +
-                (this.iconPos === "top" && this.label
-                  ? " any-button-icon-top"
-                  : "") +
-                (this.iconPos === "bottom" && this.label
-                  ? " any-button-icon-bottom"
-                  : "") +
-                (this.loading
-                  ? " any-button-loading-icon " + this.loadingIconStyleClass
-                  : "")
-              }
+              part={iconPart}
+              class={iconClass}
+              style={iconStyle}
             ></span>
           )}
           {!this.hasContentSlot &&
             (this.label ? (
-              <span part="any-button-label" class="any-button-label">
+              <span
+                {...labelPT.attrs}
+                part={classNames("any-button-label", "label", labelPT.part)}
+                class={classNames("any-button-label", labelPT.class)}
+                style={labelPT.style}
+              >
                 {this.label}
               </span>
             ) : (
-              <span part="any-button-label" class="any-button-label">
+              <span
+                {...labelPT.attrs}
+                part={classNames("any-button-label", "label", labelPT.part)}
+                class={classNames("any-button-label", labelPT.class)}
+                style={labelPT.style}
+              >
                 &nbsp;
               </span>
             ))}
           {!this.hasContentSlot && this.badge && (
             <any-badge
+              {...badgePT.attrs}
+              part={classNames("badge", badgePT.part)}
+              class={badgePT.class}
+              style={badgePT.style}
               value={this.badge}
               styleClass={this.badgeClass}
             ></any-badge>
