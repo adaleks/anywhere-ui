@@ -1,6 +1,7 @@
 import { /*getMode, setMode,*/ setPlatformHelpers } from "@stencil/core";
 import { Translation } from "./translation";
 import type { PTGlobalOptions } from "./pt";
+import type { AnywhereStyle } from "./styles";
 
 export interface AnywhereUIConfig {
   /**
@@ -24,7 +25,7 @@ export interface AnywhereUIConfig {
    * External style sheets adopted by every component shadow root. Use this to
    * style PT classes inside shadow DOM.
    */
-  externalStyles?: CSSStyleSheet[];
+  externalStyles?: AnywhereStyle | AnywhereStyle[];
 
   /**
    * The mode determines which platform styles to use for the whole application.

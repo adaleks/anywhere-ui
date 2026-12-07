@@ -97,7 +97,7 @@ export declare interface AnyButton extends Components.AnyButton {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
   methods: ['inputFocus']
 })
 @Component({
@@ -105,7 +105,7 @@ export declare interface AnyButton extends Components.AnyButton {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })

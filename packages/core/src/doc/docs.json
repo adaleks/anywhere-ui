@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T22:35:14",
+  "timestamp": "2026-12-07T22:57:59",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -1076,6 +1076,41 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -16375,6 +16410,11 @@
       "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
       "docstring": "Pass Through options for the checkbox.",
       "path": "src/components/checkbox/checkbox-pt.ts"
+    },
+    "src/utils/styles.ts::AnywhereStyle": {
+      "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
+      "docstring": "",
+      "path": "src/utils/styles.ts"
     },
     "src/components/input-textarea/input-textarea-interface.ts::TextareaChangeEventDetail": {
       "declaration": "export interface TextareaChangeEventDetail {\r\n  value?: string | null;\r\n}",

@@ -24,6 +24,26 @@
   align-self: start;
 }
 
+.pt-unstyled-toggle {
+  width: 100%;
+  margin-bottom: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--surface-300);
+  border-radius: 0.5rem;
+  background: var(--surface-b);
+  color: var(--textColor);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.pt-unstyled-toggle--active {
+  border-color: var(--primaryColor);
+  background: color-mix(in srgb, var(--primaryColor) 12%, transparent);
+  color: var(--primaryColor);
+}
+
 .pt-sections__title {
   margin-bottom: 0.25rem;
   color: var(--textColor);
