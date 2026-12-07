@@ -18,6 +18,15 @@ import { ObjectUtils } from "../../utils/objectutils";
 import { config } from "../../global/config";
 import { TranslationKeys } from "../../utils/translation-keys";
 import { findAndReplaceInnerHtml } from "../../utils/utils";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyMultiselectPassThroughOptions } from "./multiselect-pt";
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -52,6 +61,8 @@ export class AnyMultiselect {
 
   @Element() private element: HTMLElement;
 
+  private isUnstyled = false;
+
   @State() isOpened: boolean = false;
   @State() focus: boolean;
 
@@ -59,6 +70,21 @@ export class AnyMultiselect {
    * Inline style of the element
    */
   @Prop() anyStyle?: any = null;
+
+  /**
+   * Pass Through options for the multiselect sections.
+   */
+  @Prop() pt?: AnyMultiselectPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
    * Index of the element in tabbing order
@@ -233,7 +259,20 @@ export class AnyMultiselect {
     }
   }
 
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
   componentDidLoad() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
     if (this.selectedItem)
       if (this.showClear) {
         const multiselectClearElement = this.element.shadowRoot.querySelector(
@@ -250,6 +289,8 @@ export class AnyMultiselect {
   }
 
   componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
     // this.hasSelectedItemSlot = !!this.element.querySelector(
     //   '[slot="selectedItem"]'
@@ -512,15 +553,37 @@ export class AnyMultiselect {
       disabled
     );
 
+    const ptContext = {
+      props: this,
+      state: { disabled, focus: this.focus, opened: this.isOpened },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("multiselect", "root", this.pt, ptContext, globalPT)
+    );
+    const labelPT = splitPT(
+      getPT("multiselect", "label", this.pt, ptContext, globalPT)
+    );
+    const triggerPT = splitPT(
+      getPT("multiselect", "trigger", this.pt, ptContext, globalPT)
+    );
+    const panelPT = splitPT(
+      getPT("multiselect", "panel", this.pt, ptContext, globalPT)
+    );
+
     return (
-      <Host>
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
         <div
-          class={
-            "any-component any-multiselect any-corner-all" +
-            (disabled ? " any-disabled" : "") +
-            (focus ? " any-focus" : "")
-          }
-          style={anyStyle}
+          {...rootPT.attrs}
+          part={classNames("root", rootPT.part)}
+          class={classNames(
+            "any-component any-multiselect any-corner-all",
+            disabled && "any-disabled",
+            focus && "any-focus",
+            rootPT.class
+          )}
+          style={mergeStyles(anyStyle, rootPT.style)}
           onClick={(e) => this.handleElementClick(e)}
         >
           <div class="any-hidden-accessible">
@@ -540,13 +603,16 @@ export class AnyMultiselect {
           </div>
           <div class={"any-multiselect-label-container"}>
             <div
-              class={
-                "any-multiselect-label" +
+              {...labelPT.attrs}
+              part={classNames("label", labelPT.part)}
+              class={classNames(
+                "any-multiselect-label",
                 (valuesAsString === defaultLabel ||
-                valuesAsString === placeholder
-                  ? " any-placeholder"
-                  : "")
-              }
+                  valuesAsString === placeholder) &&
+                  "any-placeholder",
+                labelPT.class
+              )}
+              style={labelPT.style}
             >
               {this.valuesAsString}
             </div>
@@ -559,17 +625,27 @@ export class AnyMultiselect {
             ></i>
           )}
           <div
-            class="any-multiselect-trigger any-state-default any-corner-right"
+            {...triggerPT.attrs}
+            part={classNames("trigger", triggerPT.part)}
+            class={classNames(
+              "any-multiselect-trigger any-state-default any-corner-right",
+              triggerPT.class
+            )}
+            style={triggerPT.style}
             aria-expanded={this.isOpened}
           >
             <span class="any-dropdown-trigger-icon iconify"></span>
           </div>
           <any-overlay
-            style={
-              !this.virtualScroll && {
-                "max-height": this.panelScrollHeight,
-              }
-            }
+            {...panelPT.attrs}
+            part={classNames("panel", panelPT.part)}
+            class={panelPT.class}
+            style={mergeStyles(
+              !this.virtualScroll
+                ? { "max-height": this.panelScrollHeight }
+                : undefined,
+              panelPT.style
+            )}
             target={this.element}
             visible={this.isOpened}
             hideAnimation={this.hideAnimation}

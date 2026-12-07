@@ -23,6 +23,15 @@ import { filterService } from "../../utils/filterService";
 import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
 import { TranslationKeys } from "../../utils/translation-keys";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyListboxPassThroughOptions } from "./listbox-pt";
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -58,6 +67,7 @@ const hasSomeParentTheClass = (element, classname) => {
 })
 export class AnyListbox {
   private didInit: boolean = false;
+  private isUnstyled = false;
   private itemPointerEvent: any = {};
   private mutationO?: MutationObserver;
   private hasItemSlot: boolean = false;
@@ -65,7 +75,7 @@ export class AnyListbox {
   public optionTouched: boolean = false;
   public _filterValue: string;
   public _options: any[];
-  public _translations = config.get("translations");
+  public _translations = config.get("translations") || {};
   // private clusterize: any = null;
 
   @State() _filteredOptions: any[];
@@ -106,6 +116,21 @@ export class AnyListbox {
    * Inline style of the element.
    */
   @Prop() anyStyle: any = null;
+
+  /**
+   * Pass Through options for the listbox sections.
+   */
+  @Prop() pt?: AnyListboxPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
    * Inline style of the list element.
@@ -272,6 +297,8 @@ export class AnyListbox {
   }
 
   componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
     const parent = this.element.parentNode as HTMLElement;
     if (parent.classList.contains("any-dropdown-items-wrapper")) {
@@ -300,6 +327,19 @@ export class AnyListbox {
 
   componentDidLoad() {
     this.didInit = true;
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
   }
 
   componentWillRender() {}
@@ -456,7 +496,7 @@ export class AnyListbox {
    */
   private setSelectedVirtualOptionMultiple(values: any[]): void {
     const optionElementsMap = {};
-    const optionLabels = this.optionsToRender.map((option) =>
+    const optionLabels = (this.optionsToRender || []).map((option) =>
       get(this.optionLabel.split("."), option)
     );
 
@@ -765,14 +805,34 @@ export class AnyListbox {
    * Renders a single option row (used both for flat and grouped lists).
    */
   private renderOption(option: any, key: string | number) {
+    const selected = this.isSelected(option);
+    const itemPT = splitPT(
+      getPT(
+        "listbox",
+        "item",
+        this.pt,
+        {
+          props: this,
+          state: { selected, disabled: this.disabled },
+          instance: this,
+        },
+        config.get("pt", {})
+      )
+    );
+
     return (
       <li
+        {...itemPT.attrs}
         key={key}
-        class={
-          "any-listbox-item" + (this.isSelected(option) ? " any-highlight" : "")
-        }
+        part={classNames("item", itemPT.part)}
+        class={classNames(
+          "any-listbox-item",
+          selected && "any-highlight",
+          itemPT.class
+        )}
+        style={itemPT.style}
         tabindex={this.hasTabIndex ? "0" : null}
-        aria-selected={this.isSelected(option)}
+        aria-selected={selected}
         aria-label={this.getOptionLabel(option)}
         onClick={(e) => this.itemClick(e, option)}
       >
@@ -823,21 +883,51 @@ export class AnyListbox {
       );
     }
 
+    const ptContext = {
+      props: this,
+      state: { disabled, multiple, filter },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("listbox", "root", this.pt, ptContext, globalPT)
+    );
+    const headerPT = splitPT(
+      getPT("listbox", "header", this.pt, ptContext, globalPT)
+    );
+    const listPT = splitPT(
+      getPT("listbox", "list", this.pt, ptContext, globalPT)
+    );
+    const groupPT = splitPT(
+      getPT("listbox", "group", this.pt, ptContext, globalPT)
+    );
+    const emptyPT = splitPT(
+      getPT("listbox", "empty", this.pt, ptContext, globalPT)
+    );
+
     return (
-      <Host>
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
         <div class="any-element">
           <div style={{ display: "none" }}>
             <slot name="item" />
           </div>
           <div
-            class={
-              "any-component any-listbox any-corner-all" +
-              (disabled ? " any-disabled" : "")
-            }
-            style={this.anyStyle}
+            {...rootPT.attrs}
+            part={classNames("root", rootPT.part)}
+            class={classNames(
+              "any-component any-listbox any-corner-all",
+              disabled && "any-disabled",
+              rootPT.class
+            )}
+            style={mergeStyles(this.anyStyle, rootPT.style)}
           >
             {((checkbox && multiple && showToggleAll) || filter) && (
-              <div class="any-listbox-header">
+              <div
+                {...headerPT.attrs}
+                part={classNames("header", headerPT.part)}
+                class={classNames("any-listbox-header", headerPT.class)}
+                style={headerPT.style}
+              >
                 {checkbox && multiple && showToggleAll && (
                   <any-checkbox
                     binary={true}
@@ -873,13 +963,23 @@ export class AnyListbox {
               }}
             >
               {!virtualScroll ? (
-                <ul class="any-listbox-list" part="items">
+                <ul
+                  {...listPT.attrs}
+                  class={classNames("any-listbox-list", listPT.class)}
+                  part={classNames("items", "list", listPT.part)}
+                  style={listPT.style}
+                >
                   {this.group
-                    ? this.optionsToRender.map((groupOption, groupIndex) => (
+                    ? (this.optionsToRender || []).map((groupOption, groupIndex) => (
                         <Fragment>
                           <li
-                            class="any-listbox-item-group"
-                            part="group"
+                            {...groupPT.attrs}
+                            part={classNames("group", groupPT.part)}
+                            class={classNames(
+                              "any-listbox-item-group",
+                              groupPT.class
+                            )}
+                            style={groupPT.style}
                             aria-label={this.getOptionLabel(groupOption)}
                           >
                             {this.getOptionLabel(groupOption)}
@@ -893,16 +993,32 @@ export class AnyListbox {
                           )}
                         </Fragment>
                       ))
-                    : this.optionsToRender.map((option, i) =>
+                    : (this.optionsToRender || []).map((option, i) =>
                         this.renderOption(option, i)
                       )}
                   {this.hasFilter() && this.isEmpty() && (
-                    <li class="any-listbox-empty-message">
+                    <li
+                      {...emptyPT.attrs}
+                      part={classNames("empty", emptyPT.part)}
+                      class={classNames(
+                        "any-listbox-empty-message",
+                        emptyPT.class
+                      )}
+                      style={emptyPT.style}
+                    >
                       {this.emptyFilterMessageLabel}
                     </li>
                   )}
                   {!this.hasFilter() && this.isEmpty() && (
-                    <li class="any-listbox-empty-message">
+                    <li
+                      {...emptyPT.attrs}
+                      part={classNames("empty", emptyPT.part)}
+                      class={classNames(
+                        "any-listbox-empty-message",
+                        emptyPT.class
+                      )}
+                      style={emptyPT.style}
+                    >
                       {this.emptyMessageLabel}
                     </li>
                   )}

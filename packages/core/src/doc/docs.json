@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T23:09:33",
+  "timestamp": "2026-12-07T23:37:34",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -1952,6 +1952,41 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "filter",
           "type": "boolean",
           "complexType": {
@@ -2212,6 +2247,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyDropdownPassThroughOptions",
+          "complexType": {
+            "original": "AnyDropdownPassThroughOptions",
+            "resolved": "AnyDropdownPassThroughOptions",
+            "references": {
+              "AnyDropdownPassThroughOptions": {
+                "location": "import",
+                "path": "./dropdown-pt",
+                "id": "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions",
+                "referenceLocation": "AnyDropdownPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the dropdown sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyDropdownPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -2288,6 +2358,35 @@
             }
           ],
           "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
           "values": [
             {
               "type": "boolean"
@@ -2635,6 +2734,22 @@
         {
           "name": "scoped",
           "text": "true - Indicates that the styles are scoped to this component only."
+        },
+        {
+          "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "buttonGroup - The stacked button group."
+        },
+        {
+          "name": "part",
+          "text": "upButton - The increment button wrapper."
+        },
+        {
+          "name": "part",
+          "text": "downButton - The decrement button wrapper."
         },
         {
           "name": "slot",
@@ -3498,6 +3613,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyInputNumberPassThroughOptions",
+          "complexType": {
+            "original": "AnyInputNumberPassThroughOptions",
+            "resolved": "AnyInputNumberPassThroughOptions",
+            "references": {
+              "AnyInputNumberPassThroughOptions": {
+                "location": "import",
+                "path": "./input-number-pt",
+                "id": "src/components/input-number/input-number-pt.ts::AnyInputNumberPassThroughOptions",
+                "referenceLocation": "AnyInputNumberPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the input number sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyInputNumberPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -3649,6 +3799,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -3868,7 +4047,24 @@
           "docs": "Represents the content or elements to be placed before the numeric input.\r\nUse this slot to add any content or components before the input field."
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "buttonGroup",
+          "docs": "The stacked button group."
+        },
+        {
+          "name": "downButton",
+          "docs": "The decrement button wrapper."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        },
+        {
+          "name": "upButton",
+          "docs": "The increment button wrapper."
+        }
+      ],
       "states": [],
       "dependents": [
         "input-number-buttons",
@@ -6367,6 +6563,41 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "filter",
           "type": "boolean",
           "complexType": {
@@ -6824,6 +7055,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyListboxPassThroughOptions",
+          "complexType": {
+            "original": "AnyListboxPassThroughOptions",
+            "resolved": "AnyListboxPassThroughOptions",
+            "references": {
+              "AnyListboxPassThroughOptions": {
+                "location": "import",
+                "path": "./listbox-pt",
+                "id": "src/components/listbox/listbox-pt.ts::AnyListboxPassThroughOptions",
+                "referenceLocation": "AnyListboxPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the listbox sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyListboxPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -6935,6 +7201,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -7506,6 +7801,41 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "filter",
           "type": "boolean",
           "complexType": {
@@ -7824,6 +8154,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyMultiselectPassThroughOptions",
+          "complexType": {
+            "original": "AnyMultiselectPassThroughOptions",
+            "resolved": "AnyMultiselectPassThroughOptions",
+            "references": {
+              "AnyMultiselectPassThroughOptions": {
+                "location": "import",
+                "path": "./multiselect-pt",
+                "id": "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions",
+                "referenceLocation": "AnyMultiselectPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the multiselect sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyMultiselectPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -7935,6 +8300,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -8516,7 +8910,28 @@
       "tag": "any-radio-button",
       "readme": "# any-radio-button\r\n\r\n\r\n\r",
       "docs": "",
-      "docsTags": [],
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "input - The native radio input."
+        },
+        {
+          "name": "part",
+          "text": "box - The visual radio box."
+        },
+        {
+          "name": "part",
+          "text": "icon - The inner radio icon."
+        },
+        {
+          "name": "part",
+          "text": "label - The label."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -8602,6 +9017,41 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -8723,6 +9173,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyRadioButtonPassThroughOptions",
+          "complexType": {
+            "original": "AnyRadioButtonPassThroughOptions",
+            "resolved": "AnyRadioButtonPassThroughOptions",
+            "references": {
+              "AnyRadioButtonPassThroughOptions": {
+                "location": "import",
+                "path": "./radio-button-pt",
+                "id": "src/components/radio-button/radio-button-pt.ts::AnyRadioButtonPassThroughOptions",
+                "referenceLocation": "AnyRadioButtonPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the radio button sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyRadioButtonPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "styleClass",
           "type": "any",
           "complexType": {
@@ -8747,6 +9232,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -8858,7 +9372,28 @@
       "listeners": [],
       "styles": [],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "box",
+          "docs": "The visual radio box."
+        },
+        {
+          "name": "icon",
+          "docs": "The inner radio icon."
+        },
+        {
+          "name": "input",
+          "docs": "The native radio input."
+        },
+        {
+          "name": "label",
+          "docs": "The label."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        }
+      ],
       "states": [],
       "dependents": [
         "radio-button-basic",
@@ -8880,7 +9415,12 @@
       "tag": "any-radio-group",
       "readme": "# any-radio-group\r\n\r\n\r\n\r",
       "docs": "",
-      "docsTags": [],
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The radio group host."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -8942,6 +9482,70 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyRadioGroupPassThroughOptions",
+          "complexType": {
+            "original": "AnyRadioGroupPassThroughOptions",
+            "resolved": "AnyRadioGroupPassThroughOptions",
+            "references": {
+              "AnyRadioGroupPassThroughOptions": {
+                "location": "import",
+                "path": "./radio-group-pt",
+                "id": "src/components/radio-group/radio-group-pt.ts::AnyRadioGroupPassThroughOptions",
+                "referenceLocation": "AnyRadioGroupPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the radio group.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyRadioGroupPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "value",
           "type": "any",
           "complexType": {
@@ -8992,7 +9596,12 @@
       "listeners": [],
       "styles": [],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "root",
+          "docs": "The radio group host."
+        }
+      ],
       "states": [],
       "dependents": [
         "radio-button-basic",
@@ -16903,6 +17512,16 @@
       "docstring": "Pass Through options for the checkbox.",
       "path": "src/components/checkbox/checkbox-pt.ts"
     },
+    "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
+      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n}",
+      "docstring": "Pass Through options for the dropdown.",
+      "path": "src/components/dropdown/dropdown-pt.ts"
+    },
+    "src/components/input-number/input-number-pt.ts::AnyInputNumberPassThroughOptions": {
+      "declaration": "export interface AnyInputNumberPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The stacked button group. */\n  buttonGroup?: PTSection;\n  /** The increment button wrapper. */\n  upButton?: PTSection;\n  /** The decrement button wrapper. */\n  downButton?: PTSection;\n}",
+      "docstring": "Pass Through options for the input number.",
+      "path": "src/components/input-number/input-number-pt.ts"
+    },
     "src/components/input-switch/input-switch-pt.ts::AnyInputSwitchPassThroughOptions": {
       "declaration": "export interface AnyInputSwitchPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual slider. */\n  slider?: PTSection;\n}",
       "docstring": "Pass Through options for the input switch.",
@@ -16923,10 +17542,30 @@
       "docstring": "",
       "path": "src/components/input-textarea/input-textarea-interface.ts"
     },
+    "src/components/listbox/listbox-pt.ts::AnyListboxPassThroughOptions": {
+      "declaration": "export interface AnyListboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The optional header with filter/toggle-all. */\n  header?: PTSection;\n  /** The list element. */\n  list?: PTSection;\n  /** A list item. */\n  item?: PTSection;\n  /** A group heading. */\n  group?: PTSection;\n  /** The empty message. */\n  empty?: PTSection;\n}",
+      "docstring": "Pass Through options for the listbox.",
+      "path": "src/components/listbox/listbox-pt.ts"
+    },
     "src/components/listbox/listbox-interface.ts::SelectChangeEventDetail": {
       "declaration": "export interface SelectChangeEventDetail<T = any> {\r\n    originalEvent: T;\r\n    value: T;\r\n}",
       "docstring": "",
       "path": "src/components/listbox/listbox-interface.ts"
+    },
+    "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
+      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n}",
+      "docstring": "Pass Through options for the multiselect.",
+      "path": "src/components/multiselect/multiselect-pt.ts"
+    },
+    "src/components/radio-button/radio-button-pt.ts::AnyRadioButtonPassThroughOptions": {
+      "declaration": "export interface AnyRadioButtonPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native radio input. */\n  input?: PTSection;\n  /** The visual radio box. */\n  box?: PTSection;\n  /** The inner radio icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
+      "docstring": "Pass Through options for the radio button.",
+      "path": "src/components/radio-button/radio-button-pt.ts"
+    },
+    "src/components/radio-group/radio-group-pt.ts::AnyRadioGroupPassThroughOptions": {
+      "declaration": "export interface AnyRadioGroupPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n}",
+      "docstring": "Pass Through options for the radio group.",
+      "path": "src/components/radio-group/radio-group-pt.ts"
     },
     "src/components/radio-group/radio-group-inteface.ts::RadioGroupChangeEventDetail": {
       "declaration": "export interface RadioGroupChangeEventDetail<T = any> {\r\n  value: T;\r\n}",

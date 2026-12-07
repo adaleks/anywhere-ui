@@ -8,20 +8,32 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnywhereStyle } from "./utils/styles";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
+import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 import { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
 import { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
 import { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/input-textarea-pt";
 import { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
+import { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
+import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
+import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnywhereStyle } from "./utils/styles";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
+export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 export { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
 export { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
 export { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/input-textarea-pt";
 export { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
+export { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
+export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
+export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 export namespace Components {
     /**
@@ -281,6 +293,11 @@ export namespace Components {
          */
         "dropdownIcon"?: string;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When specified, displays a filter input at header.
           * @default false
          */
@@ -326,6 +343,11 @@ export namespace Components {
          */
         "placeholder"?: string;
         /**
+          * Pass Through options for the dropdown sections.
+          * @default null
+         */
+        "pt"?: AnyDropdownPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed.
           * @default false
          */
@@ -340,6 +362,11 @@ export namespace Components {
           * @default false
          */
         "showClear"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the dropdown list.
           * @default null
@@ -503,6 +530,11 @@ export namespace Components {
          */
         "placeholder": string;
         /**
+          * Pass Through options for the input number sections.
+          * @default null
+         */
+        "pt"?: AnyInputNumberPassThroughOptions;
+        /**
           * When present, it specifies that an input field is read-only.
           * @default false
          */
@@ -529,6 +561,11 @@ export namespace Components {
           * Style class of the component.
          */
         "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Whether to use grouping separators, such as thousands separators or thousand/lakh/crore separators.
           * @default true
@@ -867,6 +904,11 @@ export namespace Components {
          */
         "emptyMessage": string;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When specified, displays a filter input at header.
           * @default false
          */
@@ -946,6 +988,11 @@ export namespace Components {
          */
         "options": any[];
         /**
+          * Pass Through options for the listbox sections.
+          * @default null
+         */
+        "pt"?: AnyListboxPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed.
           * @default false
          */
@@ -970,6 +1017,11 @@ export namespace Components {
           * @default true
          */
         "showToggleAll": boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the listbox.
           * @default null
@@ -1026,6 +1078,11 @@ export namespace Components {
          */
         "dropdownIcon"?: string;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When specified, displays a filter input at header
           * @default true
          */
@@ -1081,6 +1138,11 @@ export namespace Components {
          */
         "placeholder"?: string;
         /**
+          * Pass Through options for the multiselect sections.
+          * @default null
+         */
+        "pt"?: AnyMultiselectPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed
           * @default false
          */
@@ -1100,6 +1162,11 @@ export namespace Components {
           * @default true
          */
         "showToggleAll": boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the dropdown list
           * @default null
@@ -1159,6 +1226,11 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-rb-${radiobuttonIds++}`
          */
@@ -1179,6 +1251,11 @@ export namespace Components {
          */
         "name": string;
         /**
+          * Pass Through options for the radio button sections.
+          * @default null
+         */
+        "pt"?: AnyRadioButtonPassThroughOptions;
+        /**
           * Applies focus.
          */
         "setFocus": (ev: any) => Promise<void>;
@@ -1187,6 +1264,11 @@ export namespace Components {
           * @default null
          */
         "styleClass": any;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * the value of the radio.
          */
@@ -1203,6 +1285,16 @@ export namespace Components {
           * @default this.inputId
          */
         "name": string;
+        /**
+          * Pass Through options for the radio group.
+          * @default null
+         */
+        "pt"?: AnyRadioGroupPassThroughOptions;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * the value of the radio group.
          */
@@ -2908,6 +3000,11 @@ declare namespace LocalJSX {
          */
         "dropdownIcon"?: string;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When specified, displays a filter input at header.
           * @default false
          */
@@ -2985,6 +3082,11 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Pass Through options for the dropdown sections.
+          * @default null
+         */
+        "pt"?: AnyDropdownPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed.
           * @default false
          */
@@ -2999,6 +3101,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "showClear"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the dropdown list.
           * @default null
@@ -3182,6 +3289,11 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Pass Through options for the input number sections.
+          * @default null
+         */
+        "pt"?: AnyInputNumberPassThroughOptions;
+        /**
           * When present, it specifies that an input field is read-only.
           * @default false
          */
@@ -3208,6 +3320,11 @@ declare namespace LocalJSX {
           * Style class of the component.
          */
         "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Whether to use grouping separators, such as thousands separators or thousand/lakh/crore separators.
           * @default true
@@ -3564,6 +3681,11 @@ declare namespace LocalJSX {
          */
         "emptyMessage"?: string;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When specified, displays a filter input at header.
           * @default false
          */
@@ -3647,6 +3769,11 @@ declare namespace LocalJSX {
          */
         "options"?: any[];
         /**
+          * Pass Through options for the listbox sections.
+          * @default null
+         */
+        "pt"?: AnyListboxPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed.
           * @default false
          */
@@ -3666,6 +3793,11 @@ declare namespace LocalJSX {
           * @default true
          */
         "showToggleAll"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the listbox.
           * @default null
@@ -3721,6 +3853,11 @@ declare namespace LocalJSX {
           * @default "fa-solid:chevron-down"
          */
         "dropdownIcon"?: string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
         /**
           * When specified, displays a filter input at header
           * @default true
@@ -3809,6 +3946,11 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Pass Through options for the multiselect sections.
+          * @default null
+         */
+        "pt"?: AnyMultiselectPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed
           * @default false
          */
@@ -3828,6 +3970,11 @@ declare namespace LocalJSX {
           * @default true
          */
         "showToggleAll"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the dropdown list
           * @default null
@@ -3903,6 +4050,11 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-rb-${radiobuttonIds++}`
          */
@@ -3935,10 +4087,20 @@ declare namespace LocalJSX {
          */
         "onAOnSelect"?: (event: AnyRadioButtonCustomEvent<any>) => void;
         /**
+          * Pass Through options for the radio button sections.
+          * @default null
+         */
+        "pt"?: AnyRadioButtonPassThroughOptions;
+        /**
           * Style class of the component.
           * @default null
          */
         "styleClass"?: any;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * the value of the radio.
          */
@@ -3959,6 +4121,16 @@ declare namespace LocalJSX {
           * Emitted when the value has changed.
          */
         "onValueChange"?: (event: AnyRadioGroupCustomEvent<RadioGroupChangeEventDetail>) => void;
+        /**
+          * Pass Through options for the radio group.
+          * @default null
+         */
+        "pt"?: AnyRadioGroupPassThroughOptions;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * the value of the radio group.
          */
@@ -4486,6 +4658,7 @@ declare namespace LocalJSX {
         "hideAnimation": string;
         "anyTabIndex": number;
         "anyStyle": string;
+        "unstyled": boolean;
         "panelScrollHeight": string;
         "showClear": boolean;
         "autoZIndex": boolean;
@@ -4536,6 +4709,7 @@ declare namespace LocalJSX {
         "inputStyle": string;
         "inputWrapperClass": string;
         "inputStyleClass": string;
+        "unstyled": boolean;
     }
     interface AnyInputSwitchAttributes {
         "inputId": string;
@@ -4600,6 +4774,7 @@ declare namespace LocalJSX {
         "optionValue": string;
         "value": string;
         "anyStyle": string;
+        "unstyled": boolean;
         "listStyle": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -4624,6 +4799,7 @@ declare namespace LocalJSX {
     }
     interface AnyMultiselectAttributes {
         "anyStyle": string;
+        "unstyled": boolean;
         "anyTabIndex": number;
         "clearIcon": string;
         "checkbox": boolean;
@@ -4663,6 +4839,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "labelStyleClass": string;
+        "unstyled": boolean;
         "disabled": boolean;
         "name": string;
         "anyTabIndex": number;
@@ -4671,6 +4848,7 @@ declare namespace LocalJSX {
         "allowEmptySelection": boolean;
         "name": string;
         "value": string;
+        "unstyled": boolean;
     }
     interface AnyRippleEffectAttributes {
         "type": "bounded" | "unbounded";

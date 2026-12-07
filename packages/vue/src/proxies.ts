@@ -94,6 +94,9 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'hideAnimation',
   'anyTabIndex',
   'anyStyle',
+  'pt',
+  'unstyled',
+  'externalStyles',
   'panelScrollHeight',
   'showClear',
   'autoZIndex',
@@ -164,6 +167,8 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
   'inputStyle',
   'inputWrapperClass',
   'inputStyleClass',
+  'pt',
+  'unstyled',
   'aOnInput',
   'aOnFocus',
   'aOnBlur',
@@ -277,6 +282,9 @@ export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["val
   'optionValue',
   'value',
   'anyStyle',
+  'pt',
+  'unstyled',
+  'externalStyles',
   'listStyle',
   'disabled',
   'readonly',
@@ -307,6 +315,9 @@ export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["val
 
 export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]>('any-multiselect', undefined, [
   'anyStyle',
+  'pt',
+  'unstyled',
+  'externalStyles',
   'anyTabIndex',
   'clearIcon',
   'checkbox',
@@ -359,6 +370,9 @@ export const AnyRadioButton: StencilVueComponent<JSX.AnyRadioButton, JSX.AnyRadi
   'anyStyle',
   'styleClass',
   'labelStyleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
   'disabled',
   'name',
   'anyTabIndex',
@@ -377,6 +391,8 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
   'allowEmptySelection',
   'name',
   'value',
+  'pt',
+  'unstyled',
   'valueChange'
 ], [
   'valueChange'
