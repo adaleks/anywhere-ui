@@ -54,7 +54,7 @@ export declare interface AnyBadgeOverlay extends Components.AnyBadgeOverlay {}
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'styleClass', 'type'],
+  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'styleClass', 'type', 'unstyled'],
   methods: ['getButtonRef']
 })
 @Component({
@@ -62,7 +62,7 @@ export declare interface AnyBadgeOverlay extends Components.AnyBadgeOverlay {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'styleClass', 'type'],
+  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'styleClass', 'type', 'unstyled'],
   outputs: ['aOnClick', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -259,14 +259,14 @@ export declare interface AnyInputNumber extends Components.AnyInputNumber {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'falseValue', 'inputId', 'name', 'readonly', 'styleClass', 'trueValue']
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'externalStyles', 'falseValue', 'inputId', 'name', 'pt', 'readonly', 'styleClass', 'trueValue', 'unstyled']
 })
 @Component({
   selector: 'any-input-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'falseValue', 'inputId', 'name', 'readonly', 'styleClass', 'trueValue'],
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'externalStyles', 'falseValue', 'inputId', 'name', 'pt', 'readonly', 'styleClass', 'trueValue', 'unstyled'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -301,7 +301,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 
 
 @ProxyCmp({
-  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'readonly', 'required', 'rightIconClass', 'size', 'value'],
+  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   methods: ['getInputRef']
 })
 @Component({
@@ -309,7 +309,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'readonly', 'required', 'rightIconClass', 'size', 'value'],
+  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   outputs: ['valueChange'],
   standalone: false
 })
@@ -334,7 +334,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
 
 
 @ProxyCmp({
-  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'inputId', 'inputWrapperClass', 'label', 'name', 'placeholder', 'readonly', 'rows', 'spellcheck', 'value', 'wrap'],
+  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'inputId', 'inputWrapperClass', 'label', 'name', 'placeholder', 'pt', 'readonly', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   methods: ['setFocus', 'getInputElement']
 })
 @Component({
@@ -342,7 +342,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'inputId', 'inputWrapperClass', 'label', 'name', 'placeholder', 'readonly', 'rows', 'spellcheck', 'value', 'wrap'],
+  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'inputId', 'inputWrapperClass', 'label', 'name', 'placeholder', 'pt', 'readonly', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   outputs: ['aOnBlur', 'aOnFocus', 'aOnResize', 'aOnInput', 'valueChange'],
   standalone: false
 })

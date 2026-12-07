@@ -135,3 +135,12 @@
     right: 0.5rem;
   }
 }
+
+:host(.any-unstyled) {
+  all: revert;
+  box-sizing: border-box;
+}
+
+:host(.any-unstyled) * {
+  all: revert;
+}

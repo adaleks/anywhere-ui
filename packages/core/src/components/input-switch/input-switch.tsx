@@ -7,12 +7,27 @@ import {
   EventEmitter,
   State,
   Prop,
+  Watch,
 } from "@stencil/core";
 
 import { renderHiddenInput } from "../../utils/helpers";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyInputSwitchPassThroughOptions } from "./input-switch-pt";
 
 /**
  * InputSwitch is used to select a boolean value.
+ *
+ * @part root - The component root.
+ * @part input - The native checkbox input.
+ * @part slider - The visual slider.
  */
 @Component({
   tag: "any-input-switch",
@@ -22,6 +37,7 @@ import { renderHiddenInput } from "../../utils/helpers";
 export class InputSwitch {
   private inputswitch: HTMLElement | null = null;
   private value: any = false;
+  private isUnstyled = false;
 
   @Element() private element: HTMLElement;
 
@@ -83,6 +99,22 @@ export class InputSwitch {
   @Prop() ariaLabeledBy?: string = null;
 
   /**
+   * Pass Through options for the input switch sections.
+   */
+  @Prop() pt?: AnyInputSwitchPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * External styles adopted into this component's shadow root. The global
+   * `externalStyles` config is applied as well.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
    * Callback to invoke when value of dropdown changes.
    */
   @Event() valueChange?: EventEmitter;
@@ -97,12 +129,30 @@ export class InputSwitch {
    */
   @Event() aOnBlur?: EventEmitter;
 
+  componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
   componentDidLoad() {
     this.inputswitch = this.element.shadowRoot.querySelector(
       "input[type='checkbox']"
     ) as HTMLInputElement;
 
     this.value = this.checked ? this.trueValue : this.falseValue;
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
   }
 
   onFocus() {
@@ -153,17 +203,36 @@ export class InputSwitch {
 
     renderHiddenInput(true, element, name, checked ? value : "", disabled);
 
+    const ptContext = {
+      props: this,
+      state: { checked, focused: this.focused, disabled },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("input-switch", "root", this.pt, ptContext, globalPT)
+    );
+    const inputPT = splitPT(
+      getPT("input-switch", "input", this.pt, ptContext, globalPT)
+    );
+    const sliderPT = splitPT(
+      getPT("input-switch", "slider", this.pt, ptContext, globalPT)
+    );
+
     return (
-      <Host>
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
         <div class="any-element">
           <div
-            class={
-              "any-inputswitch any-component" +
-              (checked ? " any-inputswitch-checked" : "") +
-              (this.focused ? " any-focus" : "") +
-              (disabled ? " any-disabled" : "")
-            }
-            style={this.anyStyle}
+            {...rootPT.attrs}
+            part={classNames("root", rootPT.part)}
+            class={classNames(
+              "any-inputswitch any-component",
+              checked && "any-inputswitch-checked",
+              this.focused && "any-focus",
+              disabled && "any-disabled",
+              rootPT.class
+            )}
+            style={mergeStyles(this.anyStyle, rootPT.style)}
             onClick={(e) => {
               this.onClick(e);
             }}
@@ -173,6 +242,10 @@ export class InputSwitch {
           >
             <div class="any-hidden-accessible">
               <input
+                {...inputPT.attrs}
+                part={classNames("input", inputPT.part)}
+                class={inputPT.class}
+                style={inputPT.style}
                 type="checkbox"
                 tabindex={this.anyTabIndex}
                 aria-labelledby={this.ariaLabeledBy}
@@ -194,7 +267,12 @@ export class InputSwitch {
                 }}
               />
             </div>
-            <span class="any-inputswitch-slider"></span>
+            <span
+              {...sliderPT.attrs}
+              part={classNames("slider", sliderPT.part)}
+              class={classNames("any-inputswitch-slider", sliderPT.class)}
+              style={sliderPT.style}
+            ></span>
           </div>
         </div>
       </Host>

@@ -11,9 +11,22 @@ import {
 } from "@stencil/core";
 import { Attributes, inheritAttributes, raf } from "../../utils/helpers";
 import { TextareaChangeEventDetail } from "./input-textarea-interface";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import type { AnyInputTextareaPassThroughOptions } from "./input-textarea-pt";
 
 /**
  * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
+ *
+ * @part root - The component root.
+ * @part wrapper - The textarea wrapper.
+ * @part label - The label.
+ * @part textarea - The native textarea.
  */
 @Component({
   tag: "any-input-textarea",
@@ -24,6 +37,7 @@ export class InputTextarea {
   private nativeInput?: HTMLTextAreaElement;
   private inheritedAttributes: Attributes = {};
   private resizeOb: ResizeObserver;
+  private isUnstyled = false;
 
   @Element() element: HTMLElement;
 
@@ -98,6 +112,16 @@ export class InputTextarea {
   @Prop() inputWrapperClass: string = null;
 
   /**
+   * Pass Through options for the input textarea sections.
+   */
+  @Prop() pt?: AnyInputTextareaPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
    * The value of the textarea.
    */
   @Prop({ mutable: true }) value?: string | null = "";
@@ -143,7 +167,14 @@ export class InputTextarea {
   }
 
   componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.inheritedAttributes = inheritAttributes(this.element, ["title"]);
+  }
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
   componentDidLoad() {
@@ -240,27 +271,69 @@ export class InputTextarea {
 
   render() {
     const labelId = this.inputId + "-lbl";
+    const ptContext = {
+      props: this,
+      state: {
+        value: this.value,
+        disabled: this.disabled,
+        readonly: this.readonly,
+        autoResize: this.autoResize,
+      },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("input-textarea", "root", this.pt, ptContext, globalPT)
+    );
+    const wrapperPT = splitPT(
+      getPT("input-textarea", "wrapper", this.pt, ptContext, globalPT)
+    );
+    const labelPT = splitPT(
+      getPT("input-textarea", "label", this.pt, ptContext, globalPT)
+    );
+    const textareaPT = splitPT(
+      getPT("input-textarea", "textarea", this.pt, ptContext, globalPT)
+    );
 
     return (
-      <Host>
-        <div class="any-element">
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+        <div
+          {...rootPT.attrs}
+          part={classNames("root", rootPT.part)}
+          class={classNames("any-element", rootPT.class)}
+          style={rootPT.style}
+        >
           <div
-            class={
-              this.floatLabel
-                ? " any-float-label " +
-                  (this.inputWrapperClass ? this.inputWrapperClass : "")
-                : this.inputWrapperClass
-            }
+            {...wrapperPT.attrs}
+            part={classNames("wrapper", wrapperPT.part)}
+            class={classNames(
+              this.floatLabel && "any-float-label",
+              this.inputWrapperClass,
+              wrapperPT.class
+            )}
+            style={wrapperPT.style}
           >
             {this.label && !this.floatLabel && (
-              <label htmlFor={this.inputId}>{this.label}</label>
+              <label
+                {...labelPT.attrs}
+                part={classNames("label", labelPT.part)}
+                class={labelPT.class}
+                style={labelPT.style}
+                htmlFor={this.inputId}
+              >
+                {this.label}
+              </label>
             )}
             <textarea
-              class={
-                "any-inputtextarea any-inputtext any-component any-corner-all" +
-                (this.autoResize ? " any-inputtextarea-resizable" : "") +
-                (this.value ? " any-filled" : "")
-              }
+              {...textareaPT.attrs}
+              part={classNames("textarea", textareaPT.part)}
+              class={classNames(
+                "any-inputtextarea any-inputtext any-component any-corner-all",
+                this.autoResize && "any-inputtextarea-resizable",
+                this.value && "any-filled",
+                textareaPT.class
+              )}
+              style={textareaPT.style}
               aria-labelledby={this.label ? labelId : null}
               ref={(el) => (this.nativeInput = el)}
               autoCapitalize={this.autocapitalize}
@@ -288,7 +361,15 @@ export class InputTextarea {
               {this.value}
             </textarea>
             {this.label && this.floatLabel && (
-              <label htmlFor={this.inputId}>{this.label}</label>
+              <label
+                {...labelPT.attrs}
+                part={classNames("label", labelPT.part)}
+                class={labelPT.class}
+                style={labelPT.style}
+                htmlFor={this.inputId}
+              >
+                {this.label}
+              </label>
             )}
           </div>
         </div>

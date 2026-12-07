@@ -5,13 +5,21 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnywhereStyle } from "./utils/styles";
+import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
+import { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
+import { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/input-textarea-pt";
 import { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
-export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnywhereStyle } from "./utils/styles";
+export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
+export { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
+export { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/input-textarea-pt";
 export { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
@@ -77,6 +85,11 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
         "getButtonRef": () => Promise<HTMLButtonElement>;
         /**
           * Name of the icon.
@@ -119,6 +132,11 @@ export namespace Components {
          */
         "loadingIconStyleClass": string;
         /**
+          * Pass Through options for the button sections.
+          * @default null
+         */
+        "pt"?: AnyButtonPassThroughOptions;
+        /**
           * Style class of the element.
           * @default null
          */
@@ -128,6 +146,11 @@ export namespace Components {
           * @default "button"
          */
         "type": "button" | "submit" | "reset";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Checkbox is an extension to the standard checkbox element with theming.
@@ -547,6 +570,11 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * Value in unchecked state.
           * @default false
          */
@@ -562,6 +590,11 @@ export namespace Components {
          */
         "name": string;
         /**
+          * Pass Through options for the input switch sections.
+          * @default null
+         */
+        "pt"?: AnyInputSwitchPassThroughOptions;
+        /**
           * When present, it specifies that the component cannot be edited.
           * @default false
          */
@@ -576,6 +609,11 @@ export namespace Components {
           * @default true
          */
         "trueValue": any;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * The InputText component is a wrapper to the HTML input element with custom styling and additional
@@ -664,6 +702,11 @@ export namespace Components {
          */
         "placeholder": string;
         /**
+          * Pass Through options for the input text sections.
+          * @default null
+         */
+        "pt"?: AnyInputTextPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed
           * @default false
          */
@@ -681,6 +724,11 @@ export namespace Components {
           * Size of the input field.
          */
         "size": number;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the input text
           * @default null
@@ -745,6 +793,11 @@ export namespace Components {
          */
         "placeholder": string;
         /**
+          * Pass Through options for the input textarea sections.
+          * @default null
+         */
+        "pt"?: AnyInputTextareaPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed
           * @default false
          */
@@ -766,6 +819,11 @@ export namespace Components {
           * @default false
          */
         "spellcheck": boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * The value of the textarea.
           * @default ""
@@ -2636,6 +2694,11 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * Name of the icon.
           * @default null
          */
@@ -2688,6 +2751,11 @@ declare namespace LocalJSX {
          */
         "onAOnFocus"?: (event: AnyButtonCustomEvent<any>) => void;
         /**
+          * Pass Through options for the button sections.
+          * @default null
+         */
+        "pt"?: AnyButtonPassThroughOptions;
+        /**
           * Style class of the element.
           * @default null
          */
@@ -2697,6 +2765,11 @@ declare namespace LocalJSX {
           * @default "button"
          */
         "type"?: "button" | "submit" | "reset";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Checkbox is an extension to the standard checkbox element with theming.
@@ -3176,6 +3249,11 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * Value in unchecked state.
           * @default false
          */
@@ -3203,6 +3281,11 @@ declare namespace LocalJSX {
          */
         "onValueChange"?: (event: AnyInputSwitchCustomEvent<any>) => void;
         /**
+          * Pass Through options for the input switch sections.
+          * @default null
+         */
+        "pt"?: AnyInputSwitchPassThroughOptions;
+        /**
           * When present, it specifies that the component cannot be edited.
           * @default false
          */
@@ -3217,6 +3300,11 @@ declare namespace LocalJSX {
           * @default true
          */
         "trueValue"?: any;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * The InputText component is a wrapper to the HTML input element with custom styling and additional
@@ -3303,6 +3391,11 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Pass Through options for the input text sections.
+          * @default null
+         */
+        "pt"?: AnyInputTextPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed
           * @default false
          */
@@ -3320,6 +3413,11 @@ declare namespace LocalJSX {
           * Size of the input field.
          */
         "size"?: number;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Value of the input text
           * @default null
@@ -3400,6 +3498,11 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Pass Through options for the input textarea sections.
+          * @default null
+         */
+        "pt"?: AnyInputTextareaPassThroughOptions;
+        /**
           * When present, it specifies that the element value cannot be changed
           * @default false
          */
@@ -3413,6 +3516,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "spellcheck"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * The value of the textarea.
           * @default ""
@@ -4346,6 +4454,7 @@ declare namespace LocalJSX {
         "loadingIconStyleClass": string;
         "loading": boolean;
         "anyStyle": string;
+        "unstyled": boolean;
     }
     interface AnyCheckboxAttributes {
         "anyStyle": string;
@@ -4440,6 +4549,7 @@ declare namespace LocalJSX {
         "falseValue": string;
         "anyTabIndex": number;
         "ariaLabeledBy": string;
+        "unstyled": boolean;
     }
     interface AnyInputTextAttributes {
         "value": string;
@@ -4456,6 +4566,7 @@ declare namespace LocalJSX {
         "leftIconClass": string;
         "inputStyle": string;
         "inputClass": string;
+        "unstyled": boolean;
         "size": number;
         "maxlength": number;
         "anyTabIndex": string;
@@ -4479,6 +4590,7 @@ declare namespace LocalJSX {
         "wrap": "hard" | "soft" | "off";
         "autocapitalize": string;
         "inputWrapperClass": string;
+        "unstyled": boolean;
         "value": string | null;
     }
     interface AnyListboxAttributes {

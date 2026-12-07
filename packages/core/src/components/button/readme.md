@@ -11,22 +11,25 @@ Button is an extension to the standard button element with icons and theming.
 
 ## Properties
 
-| Property                | Attribute                  | Description                                                       | Type                                     | Default              |
-| ----------------------- | -------------------------- | ----------------------------------------------------------------- | ---------------------------------------- | -------------------- |
-| `anyStyle`              | `any-style`                | Inline style of the element.                                      | `any`                                    | `null`               |
-| `badge`                 | `badge`                    | Value of the badge.                                               | `string`                                 | `null`               |
-| `badgeClass`            | `badge-class`              | Style class of the badge.                                         | `string`                                 | `null`               |
-| `disabled`              | `disabled`                 | When present, it specifies that the component should be disabled. | `boolean`                                | `false`              |
-| `icon`                  | `icon`                     | Name of the icon.                                                 | `string`                                 | `null`               |
-| `iconHeight`            | `icon-height`              | Height of the icon                                                | `number`                                 | `null`               |
-| `iconPos`               | `icon-pos`                 | Position of the icon, valid values are "left" and "right".        | `"bottom" \| "left" \| "right" \| "top"` | `"left"`             |
-| `iconWidth`             | `icon-width`               | Width of the icon                                                 | `number`                                 | `null`               |
-| `label`                 | `label`                    | Text of the button.                                               | `string`                                 | `null`               |
-| `loading`               | `loading`                  | Whether the button is in loading state.                           | `boolean`                                | `false`              |
-| `loadingIcon`           | `loading-icon`             | Icon to display in loading state.                                 | `string`                                 | `"fa-solid:spinner"` |
-| `loadingIconStyleClass` | `loading-icon-style-class` | Style class of the icon element                                   | `string`                                 | `"any-spin"`         |
-| `styleClass`            | `style-class`              | Style class of the element.                                       | `string`                                 | `null`               |
-| `type`                  | `type`                     | Type of the button.                                               | `"button" \| "reset" \| "submit"`        | `"button"`           |
+| Property                | Attribute                  | Description                                                                                                       | Type                                     | Default              |
+| ----------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | -------------------- |
+| `anyStyle`              | `any-style`                | Inline style of the element.                                                                                      | `any`                                    | `null`               |
+| `badge`                 | `badge`                    | Value of the badge.                                                                                               | `string`                                 | `null`               |
+| `badgeClass`            | `badge-class`              | Style class of the badge.                                                                                         | `string`                                 | `null`               |
+| `disabled`              | `disabled`                 | When present, it specifies that the component should be disabled.                                                 | `boolean`                                | `false`              |
+| `externalStyles`        | --                         | External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well. | `AnywhereStyle[]`                        | `null`               |
+| `icon`                  | `icon`                     | Name of the icon.                                                                                                 | `string`                                 | `null`               |
+| `iconHeight`            | `icon-height`              | Height of the icon                                                                                                | `number`                                 | `null`               |
+| `iconPos`               | `icon-pos`                 | Position of the icon, valid values are "left" and "right".                                                        | `"bottom" \| "left" \| "right" \| "top"` | `"left"`             |
+| `iconWidth`             | `icon-width`               | Width of the icon                                                                                                 | `number`                                 | `null`               |
+| `label`                 | `label`                    | Text of the button.                                                                                               | `string`                                 | `null`               |
+| `loading`               | `loading`                  | Whether the button is in loading state.                                                                           | `boolean`                                | `false`              |
+| `loadingIcon`           | `loading-icon`             | Icon to display in loading state.                                                                                 | `string`                                 | `"fa-solid:spinner"` |
+| `loadingIconStyleClass` | `loading-icon-style-class` | Style class of the icon element                                                                                   | `string`                                 | `"any-spin"`         |
+| `pt`                    | --                         | Pass Through options for the button sections.                                                                     | `AnyButtonPassThroughOptions`            | `null`               |
+| `styleClass`            | `style-class`              | Style class of the element.                                                                                       | `string`                                 | `null`               |
+| `type`                  | `type`                     | Type of the button.                                                                                               | `"button" \| "reset" \| "submit"`        | `"button"`           |
+| `unstyled`              | `unstyled`                 | Removes the default styles. Falls back to the global `unstyled` config.                                           | `boolean`                                | `undefined`          |
 
 
 ## Events
@@ -60,10 +63,16 @@ Type: `Promise<HTMLButtonElement>`
 
 ## Shadow Parts
 
-| Part                 | Description                |
-| -------------------- | -------------------------- |
-| `"any-button"`       | The native button element. |
-| `"any-button-label"` | The label element.         |
+| Part                 | Description                     |
+| -------------------- | ------------------------------- |
+| `"any-button"`       | The native button element.      |
+| `"any-button-label"` | The label element.              |
+| `"badge"`            | The badge element.              |
+| `"content"`          | The custom content span.        |
+| `"icon"`             | The icon element.               |
+| `"label"`            | The label element.              |
+| `"loadingIcon"`      | The icon element while loading. |
+| `"root"`             | The native button element.      |
 
 
 ## Dependencies

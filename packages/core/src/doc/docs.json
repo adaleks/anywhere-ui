@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T22:57:59",
+  "timestamp": "2026-12-07T23:09:33",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -278,7 +278,31 @@
         },
         {
           "name": "part",
+          "text": "root - The native button element."
+        },
+        {
+          "name": "part",
+          "text": "content - The custom content span."
+        },
+        {
+          "name": "part",
           "text": "any-button-label - The label element."
+        },
+        {
+          "name": "part",
+          "text": "label - The label element."
+        },
+        {
+          "name": "part",
+          "text": "icon - The icon element."
+        },
+        {
+          "name": "part",
+          "text": "loadingIcon - The icon element while loading."
+        },
+        {
+          "name": "part",
+          "text": "badge - The badge element."
         }
       ],
       "usage": {},
@@ -395,6 +419,41 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\r\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -645,6 +704,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyButtonPassThroughOptions",
+          "complexType": {
+            "original": "AnyButtonPassThroughOptions",
+            "resolved": "AnyButtonPassThroughOptions",
+            "references": {
+              "AnyButtonPassThroughOptions": {
+                "location": "import",
+                "path": "./button-pt",
+                "id": "src/components/button/button-pt.ts::AnyButtonPassThroughOptions",
+                "referenceLocation": "AnyButtonPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the button sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyButtonPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "styleClass",
           "type": "string",
           "complexType": {
@@ -707,6 +801,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -800,6 +923,30 @@
         {
           "name": "any-button-label",
           "docs": "The label element."
+        },
+        {
+          "name": "badge",
+          "docs": "The badge element."
+        },
+        {
+          "name": "content",
+          "docs": "The custom content span."
+        },
+        {
+          "name": "icon",
+          "docs": "The icon element."
+        },
+        {
+          "name": "label",
+          "docs": "The label element."
+        },
+        {
+          "name": "loadingIcon",
+          "docs": "The icon element while loading."
+        },
+        {
+          "name": "root",
+          "docs": "The native button element."
         }
       ],
       "states": [],
@@ -3778,7 +3925,20 @@
       "tag": "any-input-switch",
       "readme": "# any-input-switch\r\n\r\n\r\n\r",
       "docs": "InputSwitch is used to select a boolean value.",
-      "docsTags": [],
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "input - The native checkbox input."
+        },
+        {
+          "name": "part",
+          "text": "slider - The visual slider."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -3927,6 +4087,41 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\r\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "falseValue",
           "type": "any",
           "complexType": {
@@ -4014,6 +4209,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyInputSwitchPassThroughOptions",
+          "complexType": {
+            "original": "AnyInputSwitchPassThroughOptions",
+            "resolved": "AnyInputSwitchPassThroughOptions",
+            "references": {
+              "AnyInputSwitchPassThroughOptions": {
+                "location": "import",
+                "path": "./input-switch-pt",
+                "id": "src/components/input-switch/input-switch-pt.ts::AnyInputSwitchPassThroughOptions",
+                "referenceLocation": "AnyInputSwitchPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the input switch sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyInputSwitchPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -4096,6 +4326,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -4215,7 +4474,20 @@
         }
       ],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "input",
+          "docs": "The native checkbox input."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        },
+        {
+          "name": "slider",
+          "docs": "The visual slider."
+        }
+      ],
       "states": [],
       "dependents": [
         "app-config",
@@ -4248,7 +4520,31 @@
       "docsTags": [
         {
           "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "wrapper - The input wrapper."
+        },
+        {
+          "name": "part",
+          "text": "label - The label."
+        },
+        {
+          "name": "part",
           "text": "any-inputtext - The main input text element."
+        },
+        {
+          "name": "part",
+          "text": "input - The main input text element."
+        },
+        {
+          "name": "part",
+          "text": "iconLeft - The left icon wrapper."
+        },
+        {
+          "name": "part",
+          "text": "iconRight - The right icon wrapper."
         },
         {
           "name": "slot",
@@ -4704,6 +5000,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyInputTextPassThroughOptions",
+          "complexType": {
+            "original": "AnyInputTextPassThroughOptions",
+            "resolved": "AnyInputTextPassThroughOptions",
+            "references": {
+              "AnyInputTextPassThroughOptions": {
+                "location": "import",
+                "path": "./input-text-pt",
+                "id": "src/components/input-text/input-text-pt.ts::AnyInputTextPassThroughOptions",
+                "referenceLocation": "AnyInputTextPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the input text sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyInputTextPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -4803,6 +5134,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -4985,6 +5345,30 @@
         {
           "name": "any-inputtext",
           "docs": "The main input text element."
+        },
+        {
+          "name": "iconLeft",
+          "docs": "The left icon wrapper."
+        },
+        {
+          "name": "iconRight",
+          "docs": "The right icon wrapper."
+        },
+        {
+          "name": "input",
+          "docs": "The main input text element."
+        },
+        {
+          "name": "label",
+          "docs": "The label."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        },
+        {
+          "name": "wrapper",
+          "docs": "The input wrapper."
         }
       ],
       "states": [],
@@ -5024,7 +5408,24 @@
       "tag": "any-input-textarea",
       "readme": "# any-input-textarea\r\n\r\n\r\n\r",
       "docs": "The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.",
-      "docsTags": [],
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "wrapper - The textarea wrapper."
+        },
+        {
+          "name": "part",
+          "text": "label - The label."
+        },
+        {
+          "name": "part",
+          "text": "textarea - The native textarea."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -5312,6 +5713,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyInputTextareaPassThroughOptions",
+          "complexType": {
+            "original": "AnyInputTextareaPassThroughOptions",
+            "resolved": "AnyInputTextareaPassThroughOptions",
+            "references": {
+              "AnyInputTextareaPassThroughOptions": {
+                "location": "import",
+                "path": "./input-textarea-pt",
+                "id": "src/components/input-textarea/input-textarea-pt.ts::AnyInputTextareaPassThroughOptions",
+                "referenceLocation": "AnyInputTextareaPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the input textarea sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyInputTextareaPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -5388,6 +5824,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -5672,7 +6137,24 @@
         }
       ],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "label",
+          "docs": "The label."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        },
+        {
+          "name": "textarea",
+          "docs": "The native textarea."
+        },
+        {
+          "name": "wrapper",
+          "docs": "The textarea wrapper."
+        }
+      ],
       "states": [],
       "dependents": [
         "input-textarea-auto-resize",
@@ -16406,15 +16888,35 @@
     }
   ],
   "typeLibrary": {
-    "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
-      "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
-      "docstring": "Pass Through options for the checkbox.",
-      "path": "src/components/checkbox/checkbox-pt.ts"
+    "src/components/button/button-pt.ts::AnyButtonPassThroughOptions": {
+      "declaration": "export interface AnyButtonPassThroughOptions extends PTOptions {\n  /** The native button element. */\n  root?: PTSection;\n  /** The button content when the content slot is used. */\n  content?: PTSection;\n  /** The label span. */\n  label?: PTSection;\n  /** The icon span. */\n  icon?: PTSection;\n  /** The icon span while loading. */\n  loadingIcon?: PTSection;\n  /** The badge element. */\n  badge?: PTSection;\n}",
+      "docstring": "Pass Through options for the button.",
+      "path": "src/components/button/button-pt.ts"
     },
     "src/utils/styles.ts::AnywhereStyle": {
       "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
       "docstring": "",
       "path": "src/utils/styles.ts"
+    },
+    "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
+      "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
+      "docstring": "Pass Through options for the checkbox.",
+      "path": "src/components/checkbox/checkbox-pt.ts"
+    },
+    "src/components/input-switch/input-switch-pt.ts::AnyInputSwitchPassThroughOptions": {
+      "declaration": "export interface AnyInputSwitchPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual slider. */\n  slider?: PTSection;\n}",
+      "docstring": "Pass Through options for the input switch.",
+      "path": "src/components/input-switch/input-switch-pt.ts"
+    },
+    "src/components/input-text/input-text-pt.ts::AnyInputTextPassThroughOptions": {
+      "declaration": "export interface AnyInputTextPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The wrapper around the input and label. */\n  wrapper?: PTSection;\n  /** The label. */\n  label?: PTSection;\n  /** The native input. */\n  input?: PTSection;\n  /** The left icon wrapper. */\n  iconLeft?: PTSection;\n  /** The right icon wrapper. */\n  iconRight?: PTSection;\n}",
+      "docstring": "Pass Through options for the input text.",
+      "path": "src/components/input-text/input-text-pt.ts"
+    },
+    "src/components/input-textarea/input-textarea-pt.ts::AnyInputTextareaPassThroughOptions": {
+      "declaration": "export interface AnyInputTextareaPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The wrapper around the label and textarea. */\n  wrapper?: PTSection;\n  /** The label. */\n  label?: PTSection;\n  /** The native textarea. */\n  textarea?: PTSection;\n}",
+      "docstring": "Pass Through options for the input textarea.",
+      "path": "src/components/input-textarea/input-textarea-pt.ts"
     },
     "src/components/input-textarea/input-textarea-interface.ts::TextareaChangeEventDetail": {
       "declaration": "export interface TextareaChangeEventDetail {\r\n  value?: string | null;\r\n}",
