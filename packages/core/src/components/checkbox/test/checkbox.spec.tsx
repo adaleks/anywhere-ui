@@ -1,6 +1,7 @@
 import { describe, it, expect, render } from "@stencil/vitest";
 import { vi } from "vitest";
 import "../checkbox";
+import { config } from "../../../global/config";
 
 const getBox = (root: HTMLElement) =>
   root.shadowRoot.querySelector(".any-checkbox-box") as HTMLElement;
@@ -114,5 +115,57 @@ describe("any-checkbox", () => {
 
     expect((root as any).checked).toBe(true);
     expect((root as any).value).toBe(true);
+  });
+
+  it("applies pass through classes, styles and parts", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-checkbox></any-checkbox>"
+    );
+    await setProps({
+      label: "Label",
+      pt: {
+        root: { class: "pt-root", "data-pt": "root" },
+        box: ({ state }) => ({
+          class: { "pt-box-checked": state.checked },
+          style: { borderRadius: "2px" },
+        }),
+        label: { class: "pt-label" },
+      },
+    });
+
+    const rootElement = root.shadowRoot.querySelector(
+      '[part~="root"]'
+    ) as HTMLElement;
+    const box = getBox(root);
+    const label = root.shadowRoot.querySelector(
+      '[part~="label"]'
+    ) as HTMLElement;
+
+    expect(rootElement.classList.contains("pt-root")).toBe(true);
+    expect(rootElement.getAttribute("data-pt")).toBe("root");
+    expect(box.getAttribute("part")).toContain("box");
+    expect(box.classList.contains("pt-box-checked")).toBe(false);
+    expect(box.getAttribute("style")).toContain("border-radius");
+
+    box.click();
+    await waitForChanges();
+
+    expect(box.classList.contains("pt-box-checked")).toBe(true);
+    expect(label.classList.contains("pt-label")).toBe(true);
+  });
+
+  it("reads global PT options and the unstyled config", async () => {
+    config.set("pt", { checkbox: { box: { class: "global-pt-box" } } });
+    config.set("unstyled", true);
+
+    try {
+      const { root } = await render("<any-checkbox></any-checkbox>");
+
+      expect(root.classList.contains("any-unstyled")).toBe(true);
+      expect(getBox(root).classList.contains("global-pt-box")).toBe(true);
+    } finally {
+      config.set("pt", {});
+      config.set("unstyled", false);
+    }
   });
 });

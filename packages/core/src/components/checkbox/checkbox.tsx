@@ -14,10 +14,18 @@ import {
 import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
 import { renderHiddenInput } from "../../utils/helpers";
+import { config } from "../../global/config";
+import { classNames, getPT, mergeStyles } from "../../utils/pt";
+import type { AnyCheckboxPassThroughOptions } from "./checkbox-pt";
 
 /**
  * Checkbox is an extension to the standard checkbox element with theming.
  *
+ * @part root - The component root.
+ * @part input - The native checkbox input.
+ * @part box - The visual checkbox box.
+ * @part icon - The check icon.
+ * @part label - The label.
  * @part any-checkbox-box-highlight - This represents the container that encapsulates the checkbox mark and its associated visual elements.
  * @part any-checkbox-box - This refers to the actual checkmark symbol within the checkbox, indicating the checked state of the component.
  * @slot label - Represents the label or content associated with the checkbox.
@@ -81,6 +89,16 @@ export class AnyCheckbox {
   @Prop() labelStyleClass: string = null;
 
   /**
+   * Pass Through options for the checkbox sections.
+   */
+  @Prop() pt?: AnyCheckboxPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
    * Name of the checkbox group.
    */
   @Prop() name: string = this.inputId;
@@ -139,7 +157,11 @@ export class AnyCheckbox {
 
   private destroyed = false;
 
+  private isUnstyled = false;
+
   componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.loadIcons();
   }
 
@@ -223,9 +245,57 @@ export class AnyCheckbox {
 
     renderHiddenInput(true, element, name, checked ? value : "", disabled);
 
+    const ptContext = {
+      props: this,
+      state: { checked, focused: this.focused, disabled },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = getPT("checkbox", "root", this.pt, ptContext, globalPT);
+    const inputPT = getPT("checkbox", "input", this.pt, ptContext, globalPT);
+    const boxPT = getPT("checkbox", "box", this.pt, ptContext, globalPT);
+    const iconPT = getPT("checkbox", "icon", this.pt, ptContext, globalPT);
+    const labelPT = getPT("checkbox", "label", this.pt, ptContext, globalPT);
+
+    const {
+      class: rootClass,
+      style: rootStyle,
+      part: rootPart,
+      ...rootAttrs
+    } = rootPT;
+    const {
+      class: inputClass,
+      style: inputStyle,
+      part: inputPart,
+      ...inputAttrs
+    } = inputPT;
+    const {
+      class: boxClass,
+      style: boxStyle,
+      part: boxPart,
+      ...boxAttrs
+    } = boxPT;
+    const {
+      class: iconClass,
+      style: iconStyle,
+      part: iconPart,
+      ...iconAttrs
+    } = iconPT;
+    const {
+      class: labelClass,
+      style: labelStyle,
+      part: labelPart,
+      ...labelAttrs
+    } = labelPT;
+
     return (
-      <Host>
-        <div class="any-element any-element-flex">
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+        <div
+          {...rootAttrs}
+          part={classNames("root", rootPart)}
+          class={classNames("any-element any-element-flex", rootClass)}
+          style={rootStyle}
+        >
           <div
             class={
               "any-checkbox any-component" +
@@ -238,6 +308,7 @@ export class AnyCheckbox {
           >
             <div class="any-hidden-accessible">
               <input
+                {...inputAttrs}
                 type="checkbox"
                 id={this.inputId}
                 name={this.name}
@@ -246,6 +317,9 @@ export class AnyCheckbox {
                 value={this.value}
                 aria-checked={`${checked}`}
                 tabindex={this.anyTabIndex}
+                part={classNames("input", inputPart)}
+                class={inputClass}
+                style={inputStyle}
                 onFocus={() => {
                   this.onFocus();
                 }}
@@ -259,36 +333,52 @@ export class AnyCheckbox {
               <slot name="label" />
             </div>
             <div
-              part={checked ? "any-checkbox-box-highlight" : "any-checkbox-box"}
-              class={
-                "any-checkbox-box" +
-                (checked ? " any-highlight" : "") +
-                (this.focused ? " any-focus" : "") +
-                (disabled ? " any-disabled" : "")
-              }
+              {...boxAttrs}
+              part={classNames(
+                checked ? "any-checkbox-box-highlight" : "any-checkbox-box",
+                "box",
+                boxPart
+              )}
+              class={classNames(
+                "any-checkbox-box",
+                checked && "any-highlight",
+                this.focused && "any-focus",
+                disabled && "any-disabled",
+                boxClass
+              )}
+              style={boxStyle}
               onClick={(e) => {
                 this.onClick(e, true);
               }}
             >
               <span
-                class="any-checkbox-icon iconify"
-                style={{ visibility: checked ? "visible" : "hidden" }}
+                {...iconAttrs}
+                part={classNames("icon", iconPart)}
+                class={classNames("any-checkbox-icon iconify", iconClass)}
+                style={mergeStyles(
+                  { visibility: checked ? "visible" : "hidden" },
+                  iconStyle
+                )}
               ></span>
             </div>
           </div>
           {this.label && (
             <label
+              {...labelAttrs}
               onClick={(e) => {
                 this.onClick(e, true);
               }}
               htmlFor={this.inputId}
-              class={
-                "any-checkbox-label" +
-                (this.labelStyleClass ? " " + this.labelStyleClass : "") +
-                (checked ? " any-checkbox-label-active" : "") +
-                (this.focused ? " any-checkbox-label-focus" : "") +
-                (disabled ? " any-disabled" : "")
-              }
+              part={classNames("label", labelPart)}
+              class={classNames(
+                "any-checkbox-label",
+                this.labelStyleClass,
+                checked && "any-checkbox-label-active",
+                this.focused && "any-checkbox-label-focus",
+                disabled && "any-disabled",
+                labelClass
+              )}
+              style={labelStyle}
             >
               {this.label}
             </label>

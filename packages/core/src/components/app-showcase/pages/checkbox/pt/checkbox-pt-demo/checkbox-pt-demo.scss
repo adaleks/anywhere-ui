@@ -1,0 +1,130 @@
+:host {
+  display: block;
+}
+
+.pt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pt-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 11rem;
+  padding: 2rem;
+}
+
+.pt-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-self: start;
+}
+
+.pt-sections__title {
+  margin-bottom: 0.25rem;
+  color: var(--textColor);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pt-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.pt-section:hover,
+.pt-section:focus-visible,
+.pt-section--active {
+  border-color: var(--primaryColor);
+  background: color-mix(in srgb, var(--primaryColor) 10%, transparent);
+  outline: none;
+}
+
+.pt-section__name {
+  color: var(--primaryColor);
+  font-family: var(--fontFamilyMonospace, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pt-section__hint {
+  color: var(--textColorSecondary, var(--textColor));
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+/* The parts live inside the checkbox shadow root; ::part() is the bridge. */
+any-checkbox.pt-highlight-root::part(root),
+any-checkbox.pt-highlight-box::part(box),
+any-checkbox.pt-highlight-icon::part(icon),
+any-checkbox.pt-highlight-label::part(label),
+any-checkbox.pt-highlight-input::part(input) {
+  outline: 2px dashed var(--primaryColor);
+  outline-offset: 3px;
+}
+
+any-checkbox.pt-highlight-input::part(input) {
+  outline: none;
+}
+
+.pt-code {
+  overflow: hidden;
+  border: 1px solid var(--surface-300);
+  border-radius: 0.75rem;
+  background: var(--surface-a);
+}
+
+.pt-code__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--surface-300);
+  background: var(--surface-b);
+}
+
+.pt-code__title {
+  color: var(--textColor);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pt-code__meta {
+  color: var(--textColorSecondary, var(--textColor));
+  font-family: var(--fontFamilyMonospace, monospace);
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+.pt-code app-code {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .pt-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pt-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

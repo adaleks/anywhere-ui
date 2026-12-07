@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-28T01:20:12",
+  "timestamp": "2026-12-07T22:35:14",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -873,6 +873,26 @@
       "docsTags": [
         {
           "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "input - The native checkbox input."
+        },
+        {
+          "name": "part",
+          "text": "box - The visual checkbox box."
+        },
+        {
+          "name": "part",
+          "text": "icon - The check icon."
+        },
+        {
+          "name": "part",
+          "text": "label - The label."
+        },
+        {
+          "name": "part",
           "text": "any-checkbox-box-highlight - This represents the container that encapsulates the checkbox mark and its associated visual elements."
         },
         {
@@ -1177,6 +1197,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyCheckboxPassThroughOptions",
+          "complexType": {
+            "original": "AnyCheckboxPassThroughOptions",
+            "resolved": "AnyCheckboxPassThroughOptions",
+            "references": {
+              "AnyCheckboxPassThroughOptions": {
+                "location": "import",
+                "path": "./checkbox-pt",
+                "id": "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions",
+                "referenceLocation": "AnyCheckboxPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the checkbox sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyCheckboxPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "readonly",
           "type": "boolean",
           "complexType": {
@@ -1230,6 +1285,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -1399,6 +1483,26 @@
         {
           "name": "any-checkbox-box-highlight",
           "docs": "This represents the container that encapsulates the checkbox mark and its associated visual elements."
+        },
+        {
+          "name": "box",
+          "docs": "The visual checkbox box."
+        },
+        {
+          "name": "icon",
+          "docs": "The check icon."
+        },
+        {
+          "name": "input",
+          "docs": "The native checkbox input."
+        },
+        {
+          "name": "label",
+          "docs": "The label."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
         }
       ],
       "states": [],
@@ -1409,6 +1513,7 @@
         "checkbox-dynamic",
         "checkbox-group",
         "checkbox-label",
+        "checkbox-pt-demo",
         "checkbox-readonly"
       ],
       "dependencies": [],
@@ -1429,6 +1534,9 @@
           "any-checkbox"
         ],
         "checkbox-label": [
+          "any-checkbox"
+        ],
+        "checkbox-pt-demo": [
           "any-checkbox"
         ],
         "checkbox-readonly": [
@@ -9552,6 +9660,7 @@
         "checkbox-dynamic",
         "checkbox-group",
         "checkbox-label",
+        "checkbox-pt-demo",
         "checkbox-readonly",
         "dropdown-basic",
         "dropdown-disabled",
@@ -9653,6 +9762,9 @@
           "app-code"
         ],
         "checkbox-label": [
+          "app-code"
+        ],
+        "checkbox-pt-demo": [
           "app-code"
         ],
         "checkbox-readonly": [
@@ -10676,6 +10788,7 @@
         "checkbox-dynamic",
         "checkbox-group",
         "checkbox-label",
+        "checkbox-pt-demo",
         "checkbox-readonly",
         "dropdown-basic",
         "dropdown-disabled",
@@ -10771,6 +10884,9 @@
           "app-docsectiontext"
         ],
         "checkbox-label": [
+          "app-docsectiontext"
+        ],
+        "checkbox-pt-demo": [
           "app-docsectiontext"
         ],
         "checkbox-readonly": [
@@ -12312,6 +12428,105 @@
       ],
       "dependencyGraph": {
         "checkbox-label": [
+          "app-docsectiontext",
+          "any-checkbox",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/checkbox/pt/checkbox-pt-demo/checkbox-pt-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "checkbox-pt-demo",
+      "readme": "# checkbox-pt-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "valueChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-checkbox",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "checkbox-pt-demo": [
           "app-docsectiontext",
           "any-checkbox",
           "app-code"
@@ -16156,6 +16371,11 @@
     }
   ],
   "typeLibrary": {
+    "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
+      "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
+      "docstring": "Pass Through options for the checkbox.",
+      "path": "src/components/checkbox/checkbox-pt.ts"
+    },
     "src/components/input-textarea/input-textarea-interface.ts::TextareaChangeEventDetail": {
       "declaration": "export interface TextareaChangeEventDetail {\r\n  value?: string | null;\r\n}",
       "docstring": "",

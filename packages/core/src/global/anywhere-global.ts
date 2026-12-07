@@ -42,6 +42,10 @@ export const initialize = (userConfig: AnywhereUIConfig = {}) => {
     saveConfig(win, configObj);
   }
 
+  config.set("unstyled", config.getBoolean("unstyled", false));
+  config.set("pt", config.get("pt", {}));
+  config.set("externalStyles", config.get("externalStyles", null));
+
   config.set("translations", {
     emptyMessage: "No results found",
     emptyFilterMessage: "No results found",

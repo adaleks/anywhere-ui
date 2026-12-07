@@ -44,6 +44,7 @@ export const DIRECTIVES = [
   d.CheckboxDynamic,
   d.CheckboxGroup,
   d.CheckboxLabel,
+  d.CheckboxPtDemo,
   d.CheckboxReadonly,
   d.DropdownBasic,
   d.DropdownDisabled,

@@ -86,13 +86,12 @@ export class AppCode {
     }, 1500);
   }
 
-  getCode(lang: string = "basic") {
+  getCode(lang: string = this.lang) {
     if (this.code) {
       if (this.fullCodeVisible || this.hideToggleCode) {
-        return this.normalizeCode(this.code[lang]);
-      } else {
-        return this.normalizeCode(this.code["basic"]);
+        return this.normalizeCode(this.code[lang] ?? this.code["basic"]);
       }
+      return this.normalizeCode(this.code[this.lang] ?? this.code["basic"]);
     }
     return "";
   }
@@ -308,8 +307,21 @@ export class AppCode {
         </div>
 
         {this.code && (
-          <pre class="language-markup">
-            <code ref={(el) => (this.codeElement = el)}>
+          <pre
+            class={`language-${
+              this.lang === "basic" || this.lang === "html"
+                ? "markup"
+                : this.lang
+            }`}
+          >
+            <code
+              class={`language-${
+                this.lang === "basic" || this.lang === "html"
+                  ? "markup"
+                  : this.lang
+              }`}
+              ref={(el) => (this.codeElement = el)}
+            >
               {this.getCode(this.lang)}
             </code>
           </pre>
