@@ -1,5 +1,6 @@
 import { /*getMode, setMode,*/ setPlatformHelpers } from "@stencil/core";
 import { Translation } from "./translation";
+import type { PTGlobalOptions } from "./pt";
 
 export interface AnywhereUIConfig {
   /**
@@ -13,6 +14,17 @@ export interface AnywhereUIConfig {
    * Theming is implemented with the pass through properties in unstyled mode.
    */
   unstyled?: boolean;
+
+  /**
+   * Global pass through options, keyed by component name and section.
+   */
+  pt?: PTGlobalOptions;
+
+  /**
+   * External style sheets adopted by every component shadow root. Use this to
+   * style PT classes inside shadow DOM.
+   */
+  externalStyles?: CSSStyleSheet[];
 
   /**
    * The mode determines which platform styles to use for the whole application.

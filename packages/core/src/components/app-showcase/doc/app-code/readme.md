@@ -39,6 +39,7 @@
  - [checkbox-dynamic](../../pages/checkbox/checkbox-dynamic)
  - [checkbox-group](../../pages/checkbox/checkbox-group)
  - [checkbox-label](../../pages/checkbox/checkbox-label)
+ - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
  - [dropdown-basic](../../pages/dropdown/dropdown-basic)
  - [dropdown-disabled](../../pages/dropdown/dropdown-disabled)
@@ -109,6 +110,7 @@ graph TD;
   checkbox-dynamic --> app-code
   checkbox-group --> app-code
   checkbox-label --> app-code
+  checkbox-pt-demo --> app-code
   checkbox-readonly --> app-code
   dropdown-basic --> app-code
   dropdown-disabled --> app-code

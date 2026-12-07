@@ -40,6 +40,11 @@ export default class extends AbstractView {
         label: "Dynamic",
         component: "checkbox-dynamic",
       },
+      {
+        id: "pt",
+        label: "Pass Through",
+        component: "checkbox-pt-demo",
+      },
     ];
   }
 

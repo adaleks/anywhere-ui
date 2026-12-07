@@ -58,6 +58,8 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'inputId',
   'label',
   'labelStyleClass',
+  'pt',
+  'unstyled',
   'name',
   'readonly',
   'styleClass',
@@ -590,6 +592,15 @@ export const CheckboxGroup: StencilVueComponent<JSX.CheckboxGroup> = /*@__PURE__
 
 
 export const CheckboxLabel: StencilVueComponent<JSX.CheckboxLabel> = /*@__PURE__*/ defineContainer<JSX.CheckboxLabel>('checkbox-label', undefined, [
+  'textId',
+  'textTitle',
+  'valueChange'
+], [
+  'valueChange'
+]);
+
+
+export const CheckboxPtDemo: StencilVueComponent<JSX.CheckboxPtDemo> = /*@__PURE__*/ defineContainer<JSX.CheckboxPtDemo>('checkbox-pt-demo', undefined, [
   'textId',
   'textTitle',
   'valueChange'

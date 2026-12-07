@@ -52,6 +52,7 @@ import { CheckboxDisabled as CheckboxDisabledElement, defineCustomElement as def
 import { CheckboxDynamic as CheckboxDynamicElement, defineCustomElement as defineCheckboxDynamic } from '@anywhere-ui/core/dist/components/checkbox-dynamic.js';
 import { CheckboxGroup as CheckboxGroupElement, defineCustomElement as defineCheckboxGroup } from '@anywhere-ui/core/dist/components/checkbox-group.js';
 import { CheckboxLabel as CheckboxLabelElement, defineCustomElement as defineCheckboxLabel } from '@anywhere-ui/core/dist/components/checkbox-label.js';
+import { CheckboxPtDemo as CheckboxPtDemoElement, defineCustomElement as defineCheckboxPtDemo } from '@anywhere-ui/core/dist/components/checkbox-pt-demo.js';
 import { CheckboxReadonly as CheckboxReadonlyElement, defineCustomElement as defineCheckboxReadonly } from '@anywhere-ui/core/dist/components/checkbox-readonly.js';
 import { DropdownBasic as DropdownBasicElement, defineCustomElement as defineDropdownBasic } from '@anywhere-ui/core/dist/components/dropdown-basic.js';
 import { DropdownDisabled as DropdownDisabledElement, defineCustomElement as defineDropdownDisabled } from '@anywhere-ui/core/dist/components/dropdown-disabled.js';
@@ -95,7 +96,7 @@ import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defin
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -704,6 +705,21 @@ export const CheckboxLabel: StencilReactComponent<CheckboxLabelElement, Checkbox
       onValueChange: 'valueChange'
     } as CheckboxLabelEvents,
     defineCustomElement: defineCheckboxLabel,
+});
+
+export type CheckboxPtDemoEvents = {
+  onValueChange: EventName<CheckboxPtDemoCustomEvent<boolean>>
+};
+
+export const CheckboxPtDemo: StencilReactComponent<CheckboxPtDemoElement, CheckboxPtDemoEvents, Components.CheckboxPtDemo> = /*@__PURE__*/ createComponent<CheckboxPtDemoElement, CheckboxPtDemoEvents, Components.CheckboxPtDemo>({
+    tagName: 'checkbox-pt-demo',
+    elementClass: CheckboxPtDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onValueChange: 'valueChange'
+    } as CheckboxPtDemoEvents,
+    defineCustomElement: defineCheckboxPtDemo,
 });
 
 export type CheckboxReadonlyEvents = {

@@ -97,7 +97,7 @@ export declare interface AnyButton extends Components.AnyButton {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'inputId', 'label', 'labelStyleClass', 'name', 'readonly', 'styleClass', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
   methods: ['inputFocus']
 })
 @Component({
@@ -105,7 +105,7 @@ export declare interface AnyButton extends Components.AnyButton {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'inputId', 'label', 'labelStyleClass', 'name', 'readonly', 'styleClass', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -1315,6 +1315,36 @@ import type { CheckboxLabelCustomEvent } from '@anywhere-ui/core';
 export declare interface CheckboxLabel extends Components.CheckboxLabel {
 
   valueChange: EventEmitter<CheckboxLabelCustomEvent<boolean>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'checkbox-pt-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  outputs: ['valueChange'],
+  standalone: false
+})
+export class CheckboxPtDemo {
+  protected el: HTMLCheckboxPtDemoElement;
+  @Output() valueChange = new EventEmitter<CheckboxPtDemoCustomEvent<boolean>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { CheckboxPtDemoCustomEvent } from '@anywhere-ui/core';
+
+export declare interface CheckboxPtDemo extends Components.CheckboxPtDemo {
+
+  valueChange: EventEmitter<CheckboxPtDemoCustomEvent<boolean>>;
 }
 
 

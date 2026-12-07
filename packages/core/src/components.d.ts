@@ -5,9 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
+export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
@@ -184,6 +186,11 @@ export namespace Components {
          */
         "name": string;
         /**
+          * Pass Through options for the checkbox sections.
+          * @default null
+         */
+        "pt"?: AnyCheckboxPassThroughOptions;
+        /**
           * When present, it specifies that the component cannot be edited.
           * @default false
          */
@@ -193,6 +200,11 @@ export namespace Components {
           * @default null
          */
         "styleClass": any;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * The value of the checkbox does not mean if it's checked or not, use the `checked` property for that.  The value of a checkbox is analogous to the value of an `<input type="checkbox">`, it's only used when the checkbox participates in a native `<form>`.
           * @default "on"
@@ -1392,6 +1404,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface CheckboxPtDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxReadonly {
         "textId": string;
         "textTitle": string;
@@ -1636,6 +1652,10 @@ export interface CheckboxGroupCustomEvent<T> extends CustomEvent<T> {
 export interface CheckboxLabelCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLCheckboxLabelElement;
+}
+export interface CheckboxPtDemoCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCheckboxPtDemoElement;
 }
 export interface CheckboxReadonlyCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2169,6 +2189,23 @@ declare global {
         prototype: HTMLCheckboxLabelElement;
         new (): HTMLCheckboxLabelElement;
     };
+    interface HTMLCheckboxPtDemoElementEventMap {
+        "valueChange": boolean;
+    }
+    interface HTMLCheckboxPtDemoElement extends Components.CheckboxPtDemo, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCheckboxPtDemoElementEventMap>(type: K, listener: (this: HTMLCheckboxPtDemoElement, ev: CheckboxPtDemoCustomEvent<HTMLCheckboxPtDemoElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCheckboxPtDemoElementEventMap>(type: K, listener: (this: HTMLCheckboxPtDemoElement, ev: CheckboxPtDemoCustomEvent<HTMLCheckboxPtDemoElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCheckboxPtDemoElement: {
+        prototype: HTMLCheckboxPtDemoElement;
+        new (): HTMLCheckboxPtDemoElement;
+    };
     interface HTMLCheckboxReadonlyElementEventMap {
         "valueChange": boolean;
     }
@@ -2481,6 +2518,7 @@ declare global {
         "checkbox-dynamic": HTMLCheckboxDynamicElement;
         "checkbox-group": HTMLCheckboxGroupElement;
         "checkbox-label": HTMLCheckboxLabelElement;
+        "checkbox-pt-demo": HTMLCheckboxPtDemoElement;
         "checkbox-readonly": HTMLCheckboxReadonlyElement;
         "dropdown-basic": HTMLDropdownBasicElement;
         "dropdown-disabled": HTMLDropdownDisabledElement;
@@ -2720,6 +2758,11 @@ declare namespace LocalJSX {
          */
         "onValueChange"?: (event: AnyCheckboxCustomEvent<any>) => void;
         /**
+          * Pass Through options for the checkbox sections.
+          * @default null
+         */
+        "pt"?: AnyCheckboxPassThroughOptions;
+        /**
           * When present, it specifies that the component cannot be edited.
           * @default false
          */
@@ -2729,6 +2772,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "styleClass"?: any;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * The value of the checkbox does not mean if it's checked or not, use the `checked` property for that.  The value of a checkbox is analogous to the value of an `<input type="checkbox">`, it's only used when the checkbox participates in a native `<form>`.
           * @default "on"
@@ -4082,6 +4130,11 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface CheckboxPtDemo {
+        "onValueChange"?: (event: CheckboxPtDemoCustomEvent<boolean>) => void;
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface CheckboxReadonly {
         "onValueChange"?: (event: CheckboxReadonlyCustomEvent<boolean>) => void;
         "textId"?: string;
@@ -4292,6 +4345,7 @@ declare namespace LocalJSX {
         "inputId": string;
         "label": string;
         "labelStyleClass": string;
+        "unstyled": boolean;
         "name": string;
         "readonly": boolean;
         "styleClass": string;
@@ -4625,6 +4679,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface CheckboxPtDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxReadonlyAttributes {
         "textId": string;
         "textTitle": string;
@@ -4841,6 +4899,7 @@ declare namespace LocalJSX {
         "checkbox-dynamic": Omit<CheckboxDynamic, keyof CheckboxDynamicAttributes> & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes]?: CheckboxDynamic[K] } & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes as `attr:${K}`]?: CheckboxDynamicAttributes[K] } & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes as `prop:${K}`]?: CheckboxDynamic[K] };
         "checkbox-group": Omit<CheckboxGroup, keyof CheckboxGroupAttributes> & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes]?: CheckboxGroup[K] } & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes as `attr:${K}`]?: CheckboxGroupAttributes[K] } & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes as `prop:${K}`]?: CheckboxGroup[K] };
         "checkbox-label": Omit<CheckboxLabel, keyof CheckboxLabelAttributes> & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes]?: CheckboxLabel[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `attr:${K}`]?: CheckboxLabelAttributes[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `prop:${K}`]?: CheckboxLabel[K] };
+        "checkbox-pt-demo": Omit<CheckboxPtDemo, keyof CheckboxPtDemoAttributes> & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes]?: CheckboxPtDemo[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `attr:${K}`]?: CheckboxPtDemoAttributes[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `prop:${K}`]?: CheckboxPtDemo[K] };
         "checkbox-readonly": Omit<CheckboxReadonly, keyof CheckboxReadonlyAttributes> & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes]?: CheckboxReadonly[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `attr:${K}`]?: CheckboxReadonlyAttributes[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `prop:${K}`]?: CheckboxReadonly[K] };
         "dropdown-basic": Omit<DropdownBasic, keyof DropdownBasicAttributes> & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes]?: DropdownBasic[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `attr:${K}`]?: DropdownBasicAttributes[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `prop:${K}`]?: DropdownBasic[K] };
         "dropdown-disabled": Omit<DropdownDisabled, keyof DropdownDisabledAttributes> & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes]?: DropdownDisabled[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `attr:${K}`]?: DropdownDisabledAttributes[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `prop:${K}`]?: DropdownDisabled[K] };
@@ -4972,6 +5031,7 @@ declare module "@stencil/core" {
             "checkbox-dynamic": LocalJSX.IntrinsicElements["checkbox-dynamic"] & JSXBase.HTMLAttributes<HTMLCheckboxDynamicElement>;
             "checkbox-group": LocalJSX.IntrinsicElements["checkbox-group"] & JSXBase.HTMLAttributes<HTMLCheckboxGroupElement>;
             "checkbox-label": LocalJSX.IntrinsicElements["checkbox-label"] & JSXBase.HTMLAttributes<HTMLCheckboxLabelElement>;
+            "checkbox-pt-demo": LocalJSX.IntrinsicElements["checkbox-pt-demo"] & JSXBase.HTMLAttributes<HTMLCheckboxPtDemoElement>;
             "checkbox-readonly": LocalJSX.IntrinsicElements["checkbox-readonly"] & JSXBase.HTMLAttributes<HTMLCheckboxReadonlyElement>;
             "dropdown-basic": LocalJSX.IntrinsicElements["dropdown-basic"] & JSXBase.HTMLAttributes<HTMLDropdownBasicElement>;
             "dropdown-disabled": LocalJSX.IntrinsicElements["dropdown-disabled"] & JSXBase.HTMLAttributes<HTMLDropdownDisabledElement>;
