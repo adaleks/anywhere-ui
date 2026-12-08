@@ -23,6 +23,7 @@
 
 ### Used by
 
+ - [app-pttable](../app-pttable)
  - [badge-inline](../../pages/badge/badge-inline)
  - [badge-numbers](../../pages/badge/badge-numbers)
  - [badge-positioned](../../pages/badge/badge-positioned)
@@ -94,6 +95,7 @@ graph TD;
   app-code --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect
+  app-pttable --> app-code
   badge-inline --> app-code
   badge-numbers --> app-code
   badge-positioned --> app-code

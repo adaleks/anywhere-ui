@@ -1,0 +1,61 @@
+<div class="doc-component">
+  <div class="doc-intro">
+    <h1>Pass Through</h1>
+    <p>
+      Pass Through (PT) lets you style the semantic sections of a component
+      without replacing its markup. Enable it globally or per instance.
+    </p>
+  </div>
+
+  <h2>Global unstyled mode</h2>
+  <p>
+    Set <code>unstyled</code> to remove the default look and provide your own
+    styles through PT, <code>externalStyles</code> or <code>::part()</code>.
+  </p>
+
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>import { setupConfig } from "@anywhere-ui/core";
+
+setupConfig({
+  unstyled: true,
+  pt: {
+    checkbox: {
+      box: { class: "my-checkbox-box" },
+    },
+  },
+});</code></pre>
+  </div>
+
+  <h2>Per-instance options</h2>
+  <p>
+    Section values can be objects or functions. The function receives the
+    component <code>props</code>, runtime <code>state</code> and
+    <code>instance</code>.
+  </p>
+
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>&lt;any-checkbox
+  label="Accept terms"
+  pt={{
+    box: ({ state }) => ({
+      style: { borderRadius: state.checked ? "50%" : "6px" },
+    }),
+    label: { class: "my-label" },
+  }}
+&gt;&lt;/any-checkbox&gt;</code></pre>
+  </div>
+
+  <h2>Shadow DOM</h2>
+  <p>
+    Inline <code>style</code> works inside the shadow root directly. For
+    classes, adopt a stylesheet with <code>externalStyles</code> or target the
+    exposed <code>::part(name)</code>. Every PT section also exposes a
+    matching part.
+  </p>
+
+  <h2>Live example</h2>
+  <checkbox-pt-demo
+    text-title="Live Pass Through checkbox"
+    text-id="pt-live"
+  ></checkbox-pt-demo>
+</div>

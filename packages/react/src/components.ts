@@ -36,6 +36,7 @@ import { AppDocapitable as AppDocapitableElement, defineCustomElement as defineA
 import { AppDocsection as AppDocsectionElement, defineCustomElement as defineAppDocsection } from '@anywhere-ui/core/dist/components/app-docsection.js';
 import { AppDocsectionNav as AppDocsectionNavElement, defineCustomElement as defineAppDocsectionNav } from '@anywhere-ui/core/dist/components/app-docsection-nav.js';
 import { AppDocsectiontext as AppDocsectiontextElement, defineCustomElement as defineAppDocsectiontext } from '@anywhere-ui/core/dist/components/app-docsectiontext.js';
+import { AppPttable as AppPttableElement, defineCustomElement as defineAppPttable } from '@anywhere-ui/core/dist/components/app-pttable.js';
 import { BadgeInline as BadgeInlineElement, defineCustomElement as defineBadgeInline } from '@anywhere-ui/core/dist/components/badge-inline.js';
 import { BadgeNumbers as BadgeNumbersElement, defineCustomElement as defineBadgeNumbers } from '@anywhere-ui/core/dist/components/badge-numbers.js';
 import { BadgePositioned as BadgePositionedElement, defineCustomElement as defineBadgePositioned } from '@anywhere-ui/core/dist/components/badge-positioned.js';
@@ -509,6 +510,17 @@ export const AppDocsectiontext: StencilReactComponent<AppDocsectiontextElement, 
     react: React,
     events: {} as AppDocsectiontextEvents,
     defineCustomElement: defineAppDocsectiontext,
+});
+
+export type AppPttableEvents = NonNullable<unknown>;
+
+export const AppPttable: StencilReactComponent<AppPttableElement, AppPttableEvents, Components.AppPttable, 'tag'> = /*@__PURE__*/ createComponent<AppPttableElement, AppPttableEvents, Components.AppPttable, 'tag'>({
+    tagName: 'app-pttable',
+    elementClass: AppPttableElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AppPttableEvents,
+    defineCustomElement: defineAppPttable,
 });
 
 export type BadgeInlineEvents = NonNullable<unknown>;

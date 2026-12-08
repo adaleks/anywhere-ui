@@ -527,6 +527,12 @@ export const AppDocsectiontext: StencilVueComponent<JSX.AppDocsectiontext> = /*@
 ]);
 
 
+export const AppPttable: StencilVueComponent<JSX.AppPttable> = /*@__PURE__*/ defineContainer<JSX.AppPttable>('app-pttable', undefined, [
+  'tag',
+  'sections'
+]);
+
+
 export const BadgeInline: StencilVueComponent<JSX.BadgeInline> = /*@__PURE__*/ defineContainer<JSX.BadgeInline>('badge-inline', undefined, [
   'textId',
   'textTitle'

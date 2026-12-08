@@ -1,5 +1,6 @@
 import { Component, h, Host, Prop, State } from "@stencil/core";
 import { findComponentByName } from "../../../../app/data/components-meta";
+import { PASS_THROUGH_SECTIONS } from "../../../../app/data/pass-through-sections";
 
 @Component({
   tag: "app-doc",
@@ -22,6 +23,8 @@ export class AppDoc {
 
     if (currentURL.includes("/api")) {
       this.activeTab = 1;
+    } else if (currentURL.includes("/pt")) {
+      this.activeTab = 2;
     } else {
       this.activeTab = 0;
     }
@@ -37,6 +40,11 @@ export class AppDoc {
 
   render() {
     const meta = findComponentByName(this.header);
+    const tag = this.apiDocs?.[0];
+    const ptSections = tag
+      ? (PASS_THROUGH_SECTIONS as any)[tag]
+      : undefined;
+
     return (
       <Host>
         <div class="doc-component">
@@ -54,6 +62,13 @@ export class AppDoc {
                   </button>
                 </li>
               )}
+              {ptSections && (
+                <li class={this.activeTab === 2 ? "doc-tabmenu-active" : ""}>
+                  <button type="button" onClick={() => this.activateTab(2)}>
+                    PASS THROUGH
+                  </button>
+                </li>
+              )}
             </ul>
             <div class="app-demoactions">
               <div class="any-d-flex any-ai-end any-jc-end any-mt-3">
@@ -68,7 +83,7 @@ export class AppDoc {
             </div>
           </div>
           <div class="doc-tabpanels">
-            <div class={`doc-tabpanel ${this.activeTab === 1 ? "hidden" : ""}`}>
+            <div class={`doc-tabpanel ${this.activeTab !== 0 ? "hidden" : ""}`}>
               <div class="doc-main">
                 <div class="doc-intro">
                   <nav class="doc-breadcrumb">
@@ -106,12 +121,17 @@ export class AppDoc {
               </div>
               <app-docsection-nav docs={this.docs}></app-docsection-nav>
             </div>
-            <div class={`${this.activeTab === 0 ? "hidden" : ""}`}>
+            <div class={`${this.activeTab !== 1 ? "hidden" : ""}`}>
               <app-docapisection
                 docs={this.apiDocs}
                 header={this.header}
               ></app-docapisection>
             </div>
+            {ptSections && (
+              <div class={`${this.activeTab !== 2 ? "hidden" : ""}`}>
+                <app-pttable tag={tag} sections={ptSections}></app-pttable>
+              </div>
+            )}
           </div>
         </div>
       </Host>

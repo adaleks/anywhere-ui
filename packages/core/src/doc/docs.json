@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-08T00:04:37",
+  "timestamp": "2026-12-08T00:27:45",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -11155,6 +11155,7 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "app-pttable",
         "badge-inline",
         "badge-numbers",
         "badge-positioned",
@@ -11226,6 +11227,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "app-pttable": [
+          "app-code"
         ],
         "badge-inline": [
           "app-code"
@@ -11593,14 +11597,16 @@
         "any-button",
         "app-docsection",
         "app-docsection-nav",
-        "app-docapisection"
+        "app-docapisection",
+        "app-pttable"
       ],
       "dependencyGraph": {
         "app-doc": [
           "any-button",
           "app-docsection",
           "app-docsection-nav",
-          "app-docapisection"
+          "app-docapisection",
+          "app-pttable"
         ],
         "any-button": [
           "any-badge",
@@ -11609,6 +11615,12 @@
         "app-docapisection": [
           "app-docsection",
           "app-docsection-nav"
+        ],
+        "app-pttable": [
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
         ]
       }
     },
@@ -12528,6 +12540,100 @@
         ],
         "vs-prepopulated": [
           "app-docsectiontext"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/doc/app-pttable/app-pttable.tsx",
+      "encapsulation": "scoped",
+      "tag": "app-pttable",
+      "docs": "Reference table for a component's Pass Through sections.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "sections",
+          "type": "PtSection[]",
+          "complexType": {
+            "original": "PtSection[]",
+            "resolved": "PtSection[]",
+            "references": {
+              "PtSection": {
+                "location": "global",
+                "id": "global::PtSection"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "PtSection[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "tag",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "app-doc"
+      ],
+      "dependencies": [
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "app-pttable": [
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-doc": [
+          "app-pttable"
         ]
       }
     },
