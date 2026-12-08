@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.5.0](https://github.com/adaleks/anywhere-ui/tree/v0.5.0) (08/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Core PT engine: config, merge helpers and types [#147](https://github.com/adaleks/anywhere-ui/issues/147)
+- Unstyled mode: reset stylesheet, externalStyles and CSS parts [#148](https://github.com/adaleks/anywhere-ui/issues/148)
+- Apply PT sections to all components [#149](https://github.com/adaleks/anywhere-ui/issues/149)
+- Docs, showcase and examples for unstyled/PT [#150](https://github.com/adaleks/anywhere-ui/issues/150)
+- Unstyled mode and Pass Through (PT) API [#151](https://github.com/adaleks/anywhere-ui/issues/151)
+- Live Pass Through demos for all components [#157](https://github.com/adaleks/anywhere-ui/issues/157)
+
+---
+
 ## [v0.4.0](https://github.com/adaleks/anywhere-ui/tree/v0.4.0) (07/12/2026)
 
  **Implemented New Features and Enhancements:**
