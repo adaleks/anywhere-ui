@@ -1,0 +1,100 @@
+:host {
+  display: block;
+}
+
+.pt-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pt-demo__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 11rem;
+  padding: 2rem;
+  overflow: auto;
+
+  /* Some components (e.g. the button) use height: 100%; do not let the
+     centered flex preview stretch them to the card height. */
+  > * {
+    height: auto;
+  }
+}
+
+.pt-demo__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-self: start;
+}
+
+.pt-demo__title {
+  margin-bottom: 0.25rem;
+  color: var(--textColor);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pt-demo__section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.pt-demo__section:hover,
+.pt-demo__section:focus-visible,
+.pt-demo__section--active {
+  border-color: var(--primaryColor);
+  background: color-mix(in srgb, var(--primaryColor) 10%, transparent);
+  outline: none;
+}
+
+.pt-demo__section-name {
+  color: var(--primaryColor);
+  font-family: var(--fontFamilyMonospace, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pt-demo__section-hint {
+  color: var(--textColorSecondary, var(--textColor));
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.pt-ripple-host {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--primaryColor);
+  border-radius: 0.5rem;
+  background: var(--primaryColor);
+  color: var(--primaryColorText, #fff);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .pt-demo {
+    grid-template-columns: 1fr;
+  }
+
+  .pt-demo__sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

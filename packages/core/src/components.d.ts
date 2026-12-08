@@ -1553,9 +1553,33 @@ export namespace Components {
         "textTitle": string;
     }
     /**
+     * Generic live Pass Through demo: component preview + section list with
+     * part highlighting.
+     */
+    interface AppPtDemo {
+        /**
+          * @default null
+         */
+        "demo": {
+    html?: string;
+    selector?: string;
+    props?: Record<string, any>;
+    setup?: (target: HTMLElement) => void;
+  };
+        /**
+          * @default []
+         */
+        "sections": PtSection[];
+        "tag": string;
+    }
+    /**
      * Reference table for a component's Pass Through sections.
      */
     interface AppPttable {
+        /**
+          * @default null
+         */
+        "demo": any;
         /**
           * @default []
          */
@@ -2261,6 +2285,16 @@ declare global {
         new (): HTMLAppDocsectiontextElement;
     };
     /**
+     * Generic live Pass Through demo: component preview + section list with
+     * part highlighting.
+     */
+    interface HTMLAppPtDemoElement extends Components.AppPtDemo, HTMLStencilElement {
+    }
+    var HTMLAppPtDemoElement: {
+        prototype: HTMLAppPtDemoElement;
+        new (): HTMLAppPtDemoElement;
+    };
+    /**
      * Reference table for a component's Pass Through sections.
      */
     interface HTMLAppPttableElement extends Components.AppPttable, HTMLStencilElement {
@@ -2733,6 +2767,7 @@ declare global {
         "app-docsection": HTMLAppDocsectionElement;
         "app-docsection-nav": HTMLAppDocsectionNavElement;
         "app-docsectiontext": HTMLAppDocsectiontextElement;
+        "app-pt-demo": HTMLAppPtDemoElement;
         "app-pttable": HTMLAppPttableElement;
         "badge-inline": HTMLBadgeInlineElement;
         "badge-numbers": HTMLBadgeNumbersElement;
@@ -4476,9 +4511,33 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     /**
+     * Generic live Pass Through demo: component preview + section list with
+     * part highlighting.
+     */
+    interface AppPtDemo {
+        /**
+          * @default null
+         */
+        "demo"?: {
+    html?: string;
+    selector?: string;
+    props?: Record<string, any>;
+    setup?: (target: HTMLElement) => void;
+  };
+        /**
+          * @default []
+         */
+        "sections"?: PtSection[];
+        "tag": string;
+    }
+    /**
      * Reference table for a component's Pass Through sections.
      */
     interface AppPttable {
+        /**
+          * @default null
+         */
+        "demo"?: any;
         /**
           * @default []
          */
@@ -5053,8 +5112,12 @@ declare namespace LocalJSX {
         "parentDescription": string;
         "parentId": string;
     }
+    interface AppPtDemoAttributes {
+        "tag": string;
+    }
     interface AppPttableAttributes {
         "tag": string;
+        "demo": string;
     }
     interface BadgeInlineAttributes {
         "textId": string;
@@ -5324,6 +5387,7 @@ declare namespace LocalJSX {
         "app-docsection": AppDocsection;
         "app-docsection-nav": AppDocsectionNav;
         "app-docsectiontext": Omit<AppDocsectiontext, keyof AppDocsectiontextAttributes> & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes]?: AppDocsectiontext[K] } & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes as `attr:${K}`]?: AppDocsectiontextAttributes[K] } & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes as `prop:${K}`]?: AppDocsectiontext[K] };
+        "app-pt-demo": Omit<AppPtDemo, keyof AppPtDemoAttributes> & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes]?: AppPtDemo[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `attr:${K}`]?: AppPtDemoAttributes[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `prop:${K}`]?: AppPtDemo[K] } & OneOf<"tag", AppPtDemo["tag"], AppPtDemoAttributes["tag"]>;
         "app-pttable": Omit<AppPttable, keyof AppPttableAttributes> & { [K in keyof AppPttable & keyof AppPttableAttributes]?: AppPttable[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `attr:${K}`]?: AppPttableAttributes[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `prop:${K}`]?: AppPttable[K] } & OneOf<"tag", AppPttable["tag"], AppPttableAttributes["tag"]>;
         "badge-inline": Omit<BadgeInline, keyof BadgeInlineAttributes> & { [K in keyof BadgeInline & keyof BadgeInlineAttributes]?: BadgeInline[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `attr:${K}`]?: BadgeInlineAttributes[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `prop:${K}`]?: BadgeInline[K] };
         "badge-numbers": Omit<BadgeNumbers, keyof BadgeNumbersAttributes> & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes]?: BadgeNumbers[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `attr:${K}`]?: BadgeNumbersAttributes[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `prop:${K}`]?: BadgeNumbers[K] };
@@ -5457,6 +5521,11 @@ declare module "@stencil/core" {
             "app-docsection": LocalJSX.IntrinsicElements["app-docsection"] & JSXBase.HTMLAttributes<HTMLAppDocsectionElement>;
             "app-docsection-nav": LocalJSX.IntrinsicElements["app-docsection-nav"] & JSXBase.HTMLAttributes<HTMLAppDocsectionNavElement>;
             "app-docsectiontext": LocalJSX.IntrinsicElements["app-docsectiontext"] & JSXBase.HTMLAttributes<HTMLAppDocsectiontextElement>;
+            /**
+             * Generic live Pass Through demo: component preview + section list with
+             * part highlighting.
+             */
+            "app-pt-demo": LocalJSX.IntrinsicElements["app-pt-demo"] & JSXBase.HTMLAttributes<HTMLAppPtDemoElement>;
             /**
              * Reference table for a component's Pass Through sections.
              */

@@ -1,6 +1,7 @@
 import { Component, h, Host, Prop, State } from "@stencil/core";
 import { findComponentByName } from "../../../../app/data/components-meta";
 import { PASS_THROUGH_SECTIONS } from "../../../../app/data/pass-through-sections";
+import { PT_DEMOS } from "../../../../app/data/pt-demos";
 
 @Component({
   tag: "app-doc",
@@ -44,6 +45,7 @@ export class AppDoc {
     const ptSections = tag
       ? (PASS_THROUGH_SECTIONS as any)[tag]
       : undefined;
+    const ptDemo = tag ? (PT_DEMOS as any)[tag] : undefined;
 
     return (
       <Host>
@@ -129,7 +131,11 @@ export class AppDoc {
             </div>
             {ptSections && (
               <div class={`${this.activeTab !== 2 ? "hidden" : ""}`}>
-                <app-pttable tag={tag} sections={ptSections}></app-pttable>
+                <app-pttable
+                  tag={tag}
+                  sections={ptSections}
+                  demo={ptDemo}
+                ></app-pttable>
               </div>
             )}
           </div>

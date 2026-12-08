@@ -39,7 +39,8 @@ graph TD;
   any-button --> any-ripple-effect
   app-docapisection --> app-docsection
   app-docapisection --> app-docsection-nav
-  app-pttable --> app-code
+  app-pttable --> app-pt-demo
+  app-pt-demo --> app-code
   app-code --> any-button
   style app-doc fill:#f9f,stroke:#333,stroke-width:4px
 ```

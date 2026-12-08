@@ -527,9 +527,17 @@ export const AppDocsectiontext: StencilVueComponent<JSX.AppDocsectiontext> = /*@
 ]);
 
 
+export const AppPtDemo: StencilVueComponent<JSX.AppPtDemo> = /*@__PURE__*/ defineContainer<JSX.AppPtDemo>('app-pt-demo', undefined, [
+  'tag',
+  'sections',
+  'demo'
+]);
+
+
 export const AppPttable: StencilVueComponent<JSX.AppPttable> = /*@__PURE__*/ defineContainer<JSX.AppPttable>('app-pttable', undefined, [
   'tag',
-  'sections'
+  'sections',
+  'demo'
 ]);
 
 
