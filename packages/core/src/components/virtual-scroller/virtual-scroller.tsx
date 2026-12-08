@@ -11,6 +11,14 @@ import {
 } from "@stencil/core";
 import Clusterize from "clusterize.js";
 import { getRows, uuid, scrollStop } from "../../utils/utils";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import type { AnyVirtualScrollerPassThroughOptions } from "./virtual-scroller-pt";
 
 /**
  * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
@@ -68,6 +76,18 @@ export class AnyVirtualScroller {
    * Inline style of the component
    */
   @Prop() anyStyle: any = null;
+
+  /**
+   * Pass Through options for the virtual scroller sections.
+   */
+  @Prop() pt?: AnyVirtualScrollerPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  private isUnstyled = false;
 
   /**
    * Inline style of the component
@@ -186,6 +206,8 @@ export class AnyVirtualScroller {
   }
 
   async componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasHeaderSlot = !!this.element.querySelector('[slot="header"]');
 
     // if (!this.items) this.items = [];
@@ -193,6 +215,11 @@ export class AnyVirtualScroller {
 
   async componentDidLoad() {
     await this.checkAndLoadIfVisible();
+  }
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
   async checkAndLoadIfVisible() {
@@ -385,38 +412,102 @@ export class AnyVirtualScroller {
   }
 
   render() {
+    const rootPT = splitPT(
+      getPT(
+        "virtual-scroller",
+        "root",
+        this.pt,
+        { props: this, state: {}, instance: this },
+        config.get("pt", {})
+      )
+    );
+    const scrollerPT = splitPT(
+      getPT(
+        "virtual-scroller",
+        "scroller",
+        this.pt,
+        { props: this, state: {}, instance: this },
+        config.get("pt", {})
+      )
+    );
+    const contentPT = splitPT(
+      getPT(
+        "virtual-scroller",
+        "content",
+        this.pt,
+        { props: this, state: {}, instance: this },
+        config.get("pt", {})
+      )
+    );
+    const headerPT = splitPT(
+      getPT(
+        "virtual-scroller",
+        "header",
+        this.pt,
+        { props: this, state: {}, instance: this },
+        config.get("pt", {})
+      )
+    );
+    const footerPT = splitPT(
+      getPT(
+        "virtual-scroller",
+        "footer",
+        this.pt,
+        { props: this, state: {}, instance: this },
+        config.get("pt", {})
+      )
+    );
+
     return (
-      <Host>
+      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
         <div class="any-element">
           <div style={{ display: "none" }}>
             <slot name="item" />
             <slot name="loadingItem" />
           </div>
           <div
-            class={
-              "any-component any-virtualscroller" +
-              (this.styleClass ? " " + this.styleClass : "")
-            }
-            style={this.anyStyle}
+            {...rootPT.attrs}
+            part={classNames("root", rootPT.part)}
+            class={classNames(
+              "any-component any-virtualscroller",
+              this.styleClass,
+              rootPT.class
+            )}
+            style={mergeStyles(this.anyStyle, rootPT.style)}
           >
             {this.hasHeaderSlot && (
-              <div class="any-virtualscroller-header">
+              <div
+                {...headerPT.attrs}
+                part={classNames("header", headerPT.part)}
+                class={classNames("any-virtualscroller-header", headerPT.class)}
+                style={headerPT.style}
+              >
                 <slot name="header" />
               </div>
             )}
             <div
+              {...scrollerPT.attrs}
               id={"any-virtualscroller-scroll-" + this.instanceUuid}
-              class="any-virtualscroller-scroll clusterize-scroll"
-              style={{ height: this.scrollerHeight }}
+              part={classNames("scroller", scrollerPT.part)}
+              class={classNames(
+                "any-virtualscroller-scroll clusterize-scroll",
+                scrollerPT.class
+              )}
+              style={mergeStyles(
+                { height: this.scrollerHeight },
+                scrollerPT.style
+              )}
             >
               <this.contentElemTag
+                {...contentPT.attrs}
                 id={"any-virtualscroller-content-" + this.instanceUuid}
-                class={
-                  "any-virtualscroller-content clusterize-content" +
-                  this.contentElemClass
-                    ? " " + this.contentElemClass
-                    : ""
-                }
+                part={classNames("content", contentPT.part)}
+                class={classNames(
+                  "any-virtualscroller-content clusterize-content",
+                  this.contentElemClass,
+                  contentPT.class
+                )}
+                style={contentPT.style}
               >
                 <this.itemTag
                   class="clusterize-no-data"
@@ -424,7 +515,12 @@ export class AnyVirtualScroller {
                 ></this.itemTag>
               </this.contentElemTag>
             </div>
-            <div class="any-virtualscroller-footer">
+            <div
+              {...footerPT.attrs}
+              part={classNames("footer", footerPT.part)}
+              class={classNames("any-virtualscroller-footer", footerPT.class)}
+              style={footerPT.style}
+            >
               <slot name="footer" />
             </div>
           </div>

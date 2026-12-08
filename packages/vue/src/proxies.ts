@@ -14,7 +14,10 @@ export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineC
   'anyStyle',
   'size',
   'severity',
-  'value'
+  'value',
+  'pt',
+  'unstyled',
+  'externalStyles'
 ]);
 
 
@@ -402,7 +405,10 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
 
 export const AnyRippleEffect: StencilVueComponent<JSX.AnyRippleEffect> = /*@__PURE__*/ defineContainer<JSX.AnyRippleEffect>('any-ripple-effect', undefined, [
   'type',
-  'anyStyle'
+  'anyStyle',
+  'pt',
+  'unstyled',
+  'externalStyles'
 ]);
 
 
@@ -416,7 +422,10 @@ export const AnyTabPanel: StencilVueComponent<JSX.AnyTabPanel> = /*@__PURE__*/ d
 export const AnyTabView: StencilVueComponent<JSX.AnyTabView> = /*@__PURE__*/ defineContainer<JSX.AnyTabView>('any-tab-view', undefined, [
   'activeIndex',
   'anyStyle',
-  'styleClass'
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles'
 ]);
 
 
@@ -427,6 +436,8 @@ export const AnyVirtualScroller: StencilVueComponent<JSX.AnyVirtualScroller> = /
   'lazy',
   'rowsPerPage',
   'anyStyle',
+  'pt',
+  'unstyled',
   'styleClass',
   'itemTag',
   'contentElemTag',

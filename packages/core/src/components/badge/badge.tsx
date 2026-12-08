@@ -1,8 +1,18 @@
-import { Component, Host, h, Prop } from "@stencil/core";
+import { Component, Host, h, Prop, Watch, Element } from "@stencil/core";
+import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyBadgePassThroughOptions } from "./badge-pt";
 
 /**
  * Badge is a small status indicator for another element.
  *
+ * @part root - The badge host.
  * @part any-badge - The badge element.
  */
 @Component({
@@ -11,30 +21,46 @@ import { Component, Host, h, Prop } from "@stencil/core";
   shadow: true,
 })
 export class AnyBadge {
-  /**
-   * Style class of the component.
-   */
+  @Element() private element: HTMLElement;
+
   @Prop() styleClass: string = null;
 
-  /**
-   * Inline style of the component.
-   */
   @Prop() anyStyle: any = null;
 
-  /**
-   * Size of the badge, valid options are "large" and "xlarge".
-   */
   @Prop() size: string = null;
 
-  /**
-   * Severity type of the badge.
-   */
   @Prop() severity: string = null;
 
-  /**
-   * Value to display inside the badge.
-   */
   @Prop() value: string = null;
+
+  @Prop() pt?: AnyBadgePassThroughOptions = null;
+
+  @Prop() unstyled?: boolean = undefined;
+
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  private isUnstyled = false;
+
+  componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
+  componentDidLoad() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
 
   containerClass() {
     return (
@@ -55,13 +81,34 @@ export class AnyBadge {
   }
 
   render() {
+    const rootPT = splitPT(
+      getPT(
+        "badge",
+        "root",
+        this.pt,
+        { props: this, state: { value: this.value }, instance: this },
+        config.get("pt", {})
+      )
+    );
+
     return (
-      <Host>
-        <div class="any-element">
-          <span part="any-badge" class={this.containerClass()}>
-            {this.value}
-          </span>
-        </div>
+      <Host
+        {...rootPT.attrs}
+        part={classNames("root", rootPT.part)}
+        class={classNames(
+          "any-element",
+          this.isUnstyled && "any-unstyled",
+          rootPT.class
+        )}
+        style={rootPT.style}
+      >
+        <span
+          part="any-badge"
+          class={this.containerClass()}
+          style={this.anyStyle}
+        >
+          {this.value}
+        </span>
       </Host>
     );
   }

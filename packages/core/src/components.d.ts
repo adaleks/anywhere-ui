@@ -5,8 +5,9 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
+import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { AnywhereStyle } from "./utils/styles";
+import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
@@ -20,8 +21,12 @@ import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multi
 import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
-export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
+import { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
+import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
+export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { AnywhereStyle } from "./utils/styles";
+export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
@@ -35,33 +40,43 @@ export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multi
 export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
+export { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
+export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+export { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export namespace Components {
     /**
      * Badge is a small status indicator for another element.
      */
     interface AnyBadge {
         /**
-          * Inline style of the component.
           * @default null
          */
         "anyStyle": any;
         /**
-          * Severity type of the badge.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default null
+         */
+        "pt"?: AnyBadgePassThroughOptions;
+        /**
           * @default null
          */
         "severity": string;
         /**
-          * Size of the badge, valid options are "large" and "xlarge".
           * @default null
          */
         "size": string;
         /**
-          * Style class of the component.
           * @default null
          */
         "styleClass": string;
         /**
-          * Value to display inside the badge.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
           * @default null
          */
         "value": string;
@@ -1310,10 +1325,25 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Pass Through options for the ripple sections.
+          * @default null
+         */
+        "pt"?: AnyRippleEffectPassThroughOptions;
+        /**
           * Sets the type of ripple-effect:
           * @default "bounded"
          */
         "type": "bounded" | "unbounded";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     interface AnyTabPanel {
         /**
@@ -1344,10 +1374,25 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Pass Through options for the tab view sections.
+          * @default null
+         */
+        "pt"?: AnyTabViewPassThroughOptions;
+        /**
           * Style class of the component.
           * @default null
          */
         "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
@@ -1404,6 +1449,11 @@ export namespace Components {
          */
         "noDataText": string;
         /**
+          * Pass Through options for the virtual scroller sections.
+          * @default null
+         */
+        "pt"?: AnyVirtualScrollerPassThroughOptions;
+        /**
           * Number of rows to display per page
           * @default null
          */
@@ -1423,6 +1473,11 @@ export namespace Components {
           * @default null
          */
         "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     interface AppCode {
         "code": any;
@@ -2729,27 +2784,34 @@ declare namespace LocalJSX {
      */
     interface AnyBadge {
         /**
-          * Inline style of the component.
           * @default null
          */
         "anyStyle"?: any;
         /**
-          * Severity type of the badge.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default null
+         */
+        "pt"?: AnyBadgePassThroughOptions;
+        /**
           * @default null
          */
         "severity"?: string;
         /**
-          * Size of the badge, valid options are "large" and "xlarge".
           * @default null
          */
         "size"?: string;
         /**
-          * Style class of the component.
           * @default null
          */
         "styleClass"?: string;
         /**
-          * Value to display inside the badge.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
           * @default null
          */
         "value"?: string;
@@ -4146,10 +4208,25 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Pass Through options for the ripple sections.
+          * @default null
+         */
+        "pt"?: AnyRippleEffectPassThroughOptions;
+        /**
           * Sets the type of ripple-effect:
           * @default "bounded"
          */
         "type"?: "bounded" | "unbounded";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     interface AnyTabPanel {
         /**
@@ -4180,10 +4257,25 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Pass Through options for the tab view sections.
+          * @default null
+         */
+        "pt"?: AnyTabViewPassThroughOptions;
+        /**
           * Style class of the component.
           * @default null
          */
         "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
@@ -4260,6 +4352,11 @@ declare namespace LocalJSX {
          */
         "onScrollingProgress"?: (event: AnyVirtualScrollerCustomEvent<any>) => void;
         /**
+          * Pass Through options for the virtual scroller sections.
+          * @default null
+         */
+        "pt"?: AnyVirtualScrollerPassThroughOptions;
+        /**
           * Number of rows to display per page
           * @default null
          */
@@ -4279,6 +4376,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     interface AppCode {
         "code": any;
@@ -4607,6 +4709,7 @@ declare namespace LocalJSX {
         "size": string;
         "severity": string;
         "value": string;
+        "unstyled": boolean;
     }
     interface AnyBadgeOverlayAttributes {
         "styleClass": string;
@@ -4853,6 +4956,7 @@ declare namespace LocalJSX {
     interface AnyRippleEffectAttributes {
         "type": "bounded" | "unbounded";
         "anyStyle": string;
+        "unstyled": boolean;
     }
     interface AnyTabPanelAttributes {
         "header": string;
@@ -4863,6 +4967,7 @@ declare namespace LocalJSX {
         "activeIndex": number;
         "anyStyle": string;
         "styleClass": string;
+        "unstyled": boolean;
     }
     interface AnyVirtualScrollerAttributes {
         "scrollerHeight": string;
@@ -4870,6 +4975,7 @@ declare namespace LocalJSX {
         "lazy": boolean;
         "rowsPerPage": number;
         "anyStyle": string;
+        "unstyled": boolean;
         "styleClass": string;
         "itemTag": string;
         "contentElemTag": string;

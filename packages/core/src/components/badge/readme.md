@@ -11,13 +11,16 @@ Badge is a small status indicator for another element.
 
 ## Properties
 
-| Property     | Attribute     | Description                                                | Type     | Default |
-| ------------ | ------------- | ---------------------------------------------------------- | -------- | ------- |
-| `anyStyle`   | `any-style`   | Inline style of the component.                             | `any`    | `null`  |
-| `severity`   | `severity`    | Severity type of the badge.                                | `string` | `null`  |
-| `size`       | `size`        | Size of the badge, valid options are "large" and "xlarge". | `string` | `null`  |
-| `styleClass` | `style-class` | Style class of the component.                              | `string` | `null`  |
-| `value`      | `value`       | Value to display inside the badge.                         | `string` | `null`  |
+| Property         | Attribute     | Description | Type                         | Default     |
+| ---------------- | ------------- | ----------- | ---------------------------- | ----------- |
+| `anyStyle`       | `any-style`   |             | `any`                        | `null`      |
+| `externalStyles` | --            |             | `AnywhereStyle[]`            | `null`      |
+| `pt`             | --            |             | `AnyBadgePassThroughOptions` | `null`      |
+| `severity`       | `severity`    |             | `string`                     | `null`      |
+| `size`           | `size`        |             | `string`                     | `null`      |
+| `styleClass`     | `style-class` |             | `string`                     | `null`      |
+| `unstyled`       | `unstyled`    |             | `boolean`                    | `undefined` |
+| `value`          | `value`       |             | `string`                     | `null`      |
 
 
 ## Shadow Parts
@@ -25,6 +28,7 @@ Badge is a small status indicator for another element.
 | Part          | Description        |
 | ------------- | ------------------ |
 | `"any-badge"` | The badge element. |
+| `"root"`      | The badge host.    |
 
 
 ## Dependencies
