@@ -55,7 +55,24 @@
   let values = $state<any>(defaultValues());
   let logs = $state<Record<string, LogEntry[]>>({});
 
-  const heroSections = SECTIONS.map((section) => section.title);
+  const initialSectionId = () => {
+    const hash = window.location.hash.replace(/^#/, "");
+    return SECTIONS.some((section) => section.id === hash)
+      ? hash
+      : SECTIONS[0].id;
+  };
+  let activeId = $state(initialSectionId());
+  const activeSection = $derived(
+    SECTIONS.find((section) => section.id === activeId) ?? SECTIONS[0]
+  );
+  const visibleSections = $derived(
+    SECTIONS.filter((section) => section.id === activeId)
+  );
+  const selectSection = (id: string) => {
+    activeId = id;
+    history.replaceState(null, "", `#${id}`);
+  };
+  const sectionIndex = (section: any) => SECTIONS.indexOf(section);
 
   $effect(() => {
     const element = document.querySelector("#virtual-scroller any-virtual-scroller") as any;
@@ -63,7 +80,11 @@
     if (!element.querySelector('[slot="item"]')) {
       element.innerHTML = '<div slot="item">#=item.label#</div>';
     }
-    element.items = virtualItems(Number(config["virtual-scroller"].items));
+    const customItems = config["virtual-scroller"].items;
+    element.items =
+      Array.isArray(customItems) && customItems.length
+        ? customItems
+        : virtualItems(Number(config["virtual-scroller"].itemCount));
   });
 
   $effect(() => {
@@ -117,11 +138,12 @@
 
   const propsFor = (section: any) => {
     const props: any = { ...config[section.id], ...modelProps(section) };
-    if (section.id === "dropdown") props.options = FRAMEWORK_OPTIONS;
-    if (section.id === "listbox") props.options = CITY_OPTIONS;
-    if (section.id === "multiselect") props.options = LANGUAGE_OPTIONS;
     if (section.id === "virtual-scroller") {
-      props.items = virtualItems(Number(props.items));
+      const customItems = config["virtual-scroller"].items;
+      props.items =
+        Array.isArray(customItems) && customItems.length
+          ? customItems
+          : virtualItems(Number(config["virtual-scroller"].itemCount));
     }
     return props;
   };
@@ -145,7 +167,17 @@
       }, 60);
     };
     view?.addEventListener("click", handler);
-    return () => view?.removeEventListener("click", handler);
+    const onHashChange = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (SECTIONS.some((section) => section.id === hash)) {
+        activeId = hash;
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      view?.removeEventListener("click", handler);
+      window.removeEventListener("hashchange", onHashChange);
+    };
   });
 </script>
 
@@ -191,28 +223,35 @@
       </div>
     </div>
     <aside class="hero-card">
-      <h2>On this page</h2>
-      <ul class="section-list">
-        {#each heroSections as title (title)}
-          <li>{title}</li>
-        {/each}
-      </ul>
+      <h2>Active component</h2>
+      <div class="section-list">
+        <strong>{activeSection.title}</strong>
+        <p>{activeSection.description}</p>
+        <code>&lt;{activeSection.tag}&gt;</code>
+      </div>
     </aside>
   </section>
 
   <nav class="component-nav">
     {#each SECTIONS as section (section.id)}
-      <a href={`#${section.id}`}>{section.title}</a>
+      <a
+        href={`#${section.id}`}
+        class:active={activeId === section.id}
+        onclick={(event) => {
+          event.preventDefault();
+          selectSection(section.id);
+        }}>{section.title}</a
+      >
     {/each}
   </nav>
 
   <main class="sections">
-    {#each SECTIONS as section, index (section.id)}
+    {#each visibleSections as section (section.id)}
       {@const Comp = components[section.id]}
       <section class="component" id={section.id}>
         <header class="component-head">
           <div class="component-title">
-            <span class="component-index">{String(index + 1).padStart(2, "0")}</span>
+            <span class="component-index">{String(sectionIndex(section) + 1).padStart(2, "0")}</span>
             <h2>{section.title}</h2>
           </div>
           <code class="component-tag">&lt;{section.tag}&gt;</code>
@@ -296,7 +335,7 @@
               <div class="controls">
                 {#each section.options as option (option.key)}
                   <label class="control">
-                    <span>{option.key}</span>
+                    <span>{option.key}{option.type === "json" ? " (JSON)" : ""}</span>
                     {#if option.type === "toggle"}
                       <input
                         type="checkbox"

@@ -332,6 +332,27 @@ code,
   background: var(--surface-2);
 }
 
+.component-nav a.active {
+  color: var(--accent-contrast, #fff);
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.hero-card .section-list strong {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.hero-card .section-list p {
+  margin: 0;
+}
+
+.hero-card .section-list code {
+  color: var(--accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+}
+
 /* component sections */
 .sections {
   display: grid;

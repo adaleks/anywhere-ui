@@ -35,27 +35,31 @@
       </div>
     </div>
     <aside class="hero-card">
-      <h2>On this page</h2>
-      <ul class="section-list">
-        @for (section of sections; track section.id) {
-          <li>{{ section.title }}</li>
-        }
-      </ul>
+      <h2>Active component</h2>
+      <div class="section-list">
+        <strong>{{ activeSection.title }}</strong>
+        <p>{{ activeSection.description }}</p>
+        <code>&lt;{{ activeSection.tag }}&gt;</code>
+      </div>
     </aside>
   </section>
 
   <nav class="component-nav">
     @for (section of sections; track section.id) {
-      <a [href]="'#' + section.id">{{ section.title }}</a>
+      <a
+        [href]="'#' + section.id"
+        [class.active]="activeId === section.id"
+        (click)="$event.preventDefault(); selectSection(section.id)"
+      >{{ section.title }}</a>
     }
   </nav>
 
   <main class="sections">
-    @for (section of sections; track section.id; let index = $index) {
+    @for (section of visibleSections; track section.id) {
       <section class="component" [id]="section.id">
         <header class="component-head">
           <div class="component-title">
-            <span class="component-index">{{ (index + 1).toString().padStart(2, '0') }}</span>
+            <span class="component-index">{{ (sectionIndex(section) + 1).toString().padStart(2, '0') }}</span>
             <h2>{{ section.title }}</h2>
           </div>
           <code class="component-tag">&lt;{{ section.tag }}&gt;</code>
@@ -160,7 +164,7 @@
               <div class="controls">
                 @for (option of section.options; track option.key) {
                   <label class="control">
-                    <span>{{ option.key }}</span>
+                    <span>{{ option.key }}{{ option.type === 'json' ? ' (JSON)' : '' }}</span>
                     @switch (option.type) {
                       @case ('toggle') {
                         <input

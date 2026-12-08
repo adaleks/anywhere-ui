@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref, watch, watchEffect } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch, watchEffect } from "vue";
 import {
   AnyBadge,
   AnyButton,
@@ -56,7 +56,28 @@ const values = ref<any>(defaultValues());
 const logs = ref<Record<string, LogEntry[]>>({});
 const scrollerHost = ref<HTMLElement | null>(null);
 
-const heroSections = SECTIONS.map((section) => section.title);
+const initialSectionId = () => {
+  const hash = window.location.hash.replace(/^#/, "");
+  return SECTIONS.some((section) => section.id === hash) ? hash : SECTIONS[0].id;
+};
+const activeId = ref(initialSectionId());
+const activeSection = computed(
+  () => SECTIONS.find((section) => section.id === activeId.value) ?? SECTIONS[0]
+);
+const visibleSections = computed(() =>
+  SECTIONS.filter((section) => section.id === activeId.value)
+);
+const selectSection = (id: string) => {
+  activeId.value = id;
+  history.replaceState(null, "", `#${id}`);
+};
+const onHashChange = () => {
+  const hash = window.location.hash.replace(/^#/, "");
+  if (SECTIONS.some((section) => section.id === hash)) {
+    activeId.value = hash;
+  }
+};
+const sectionIndex = (section: any) => SECTIONS.indexOf(section);
 
 watchEffect(() => {
   document.documentElement.setAttribute("data-framework", "vue");
@@ -69,13 +90,13 @@ watchEffect(() => {
 
 const applyArrayProps = () => {
   document.querySelectorAll("any-dropdown").forEach((element: any) => {
-    element.options = FRAMEWORK_OPTIONS;
+    element.options = config.value["dropdown"].options;
   });
   document.querySelectorAll("any-listbox").forEach((element: any) => {
-    element.options = CITY_OPTIONS;
+    element.options = config.value["listbox"].options;
   });
   document.querySelectorAll("any-multiselect").forEach((element: any) => {
-    element.options = LANGUAGE_OPTIONS;
+    element.options = config.value["multiselect"].options;
   });
 };
 
@@ -90,14 +111,21 @@ const setupScroller = () => {
   scroller.setAttribute("scroller-height", config.value["virtual-scroller"].scrollerHeight);
   scroller.setAttribute("item-size", String(config.value["virtual-scroller"].itemSize));
   scroller.innerHTML = '<div slot="item">#=item.label#</div>';
-  scroller.items = virtualItems(Number(config.value["virtual-scroller"].items));
+  const customItems = config.value["virtual-scroller"].items;
+  scroller.items =
+    Array.isArray(customItems) && customItems.length
+      ? customItems
+      : virtualItems(Number(config.value["virtual-scroller"].itemCount));
 };
 
 onMounted(() => {
   document.documentElement.setAttribute("data-framework", "vue");
   applyArrayProps();
   setupScroller();
+  window.addEventListener("hashchange", onHashChange);
 });
+
+onUnmounted(() => window.removeEventListener("hashchange", onHashChange));
 
 watch(config, () => nextTick(() => { applyArrayProps(); setupScroller(); }), { deep: true });
 
@@ -223,29 +251,37 @@ const logTab = (section: any) => {
         </div>
       </div>
       <aside class="hero-card">
-        <h2>On this page</h2>
-        <ul class="section-list">
-          <li v-for="title in heroSections" :key="title">{{ title }}</li>
-        </ul>
+        <h2>Active component</h2>
+        <div class="section-list">
+          <strong>{{ activeSection.title }}</strong>
+          <p>{{ activeSection.description }}</p>
+          <code>&lt;{{ activeSection.tag }}&gt;</code>
+        </div>
       </aside>
     </section>
 
     <nav class="component-nav">
-      <a v-for="section in SECTIONS" :key="section.id" :href="`#${section.id}`">
+      <a
+        v-for="section in SECTIONS"
+        :key="section.id"
+        :href="`#${section.id}`"
+        :class="{ active: activeId === section.id }"
+        @click.prevent="selectSection(section.id)"
+      >
         {{ section.title }}
       </a>
     </nav>
 
     <main class="sections">
       <section
-        v-for="(section, index) in SECTIONS"
+        v-for="section in visibleSections"
         :id="section.id"
         :key="section.id"
         class="component"
       >
         <header class="component-head">
           <div class="component-title">
-            <span class="component-index">{{ String(index + 1).padStart(2, "0") }}</span>
+            <span class="component-index">{{ String(sectionIndex(section) + 1).padStart(2, "0") }}</span>
             <h2>{{ section.title }}</h2>
           </div>
           <code class="component-tag">&lt;{{ section.tag }}&gt;</code>
@@ -332,7 +368,7 @@ const logTab = (section: any) => {
               <h3 class="panel-title">Options</h3>
               <div class="controls">
                 <label v-for="option in section.options" :key="option.key" class="control">
-                  <span>{{ option.key }}</span>
+                  <span>{{ option.key }}{{ option.type === 'json' ? ' (JSON)' : '' }}</span>
                   <input
                     v-if="option.type === 'toggle'"
                     type="checkbox"
