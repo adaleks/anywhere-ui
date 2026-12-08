@@ -1552,6 +1552,16 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    /**
+     * Reference table for a component's Pass Through sections.
+     */
+    interface AppPttable {
+        /**
+          * @default []
+         */
+        "sections": PtSection[];
+        "tag": string;
+    }
     interface BadgeInline {
         "textId": string;
         "textTitle": string;
@@ -2250,6 +2260,15 @@ declare global {
         prototype: HTMLAppDocsectiontextElement;
         new (): HTMLAppDocsectiontextElement;
     };
+    /**
+     * Reference table for a component's Pass Through sections.
+     */
+    interface HTMLAppPttableElement extends Components.AppPttable, HTMLStencilElement {
+    }
+    var HTMLAppPttableElement: {
+        prototype: HTMLAppPttableElement;
+        new (): HTMLAppPttableElement;
+    };
     interface HTMLBadgeInlineElement extends Components.BadgeInline, HTMLStencilElement {
     }
     var HTMLBadgeInlineElement: {
@@ -2714,6 +2733,7 @@ declare global {
         "app-docsection": HTMLAppDocsectionElement;
         "app-docsection-nav": HTMLAppDocsectionNavElement;
         "app-docsectiontext": HTMLAppDocsectiontextElement;
+        "app-pttable": HTMLAppPttableElement;
         "badge-inline": HTMLBadgeInlineElement;
         "badge-numbers": HTMLBadgeNumbersElement;
         "badge-positioned": HTMLBadgePositionedElement;
@@ -4455,6 +4475,16 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    /**
+     * Reference table for a component's Pass Through sections.
+     */
+    interface AppPttable {
+        /**
+          * @default []
+         */
+        "sections"?: PtSection[];
+        "tag": string;
+    }
     interface BadgeInline {
         "textId"?: string;
         "textTitle"?: string;
@@ -5023,6 +5053,9 @@ declare namespace LocalJSX {
         "parentDescription": string;
         "parentId": string;
     }
+    interface AppPttableAttributes {
+        "tag": string;
+    }
     interface BadgeInlineAttributes {
         "textId": string;
         "textTitle": string;
@@ -5291,6 +5324,7 @@ declare namespace LocalJSX {
         "app-docsection": AppDocsection;
         "app-docsection-nav": AppDocsectionNav;
         "app-docsectiontext": Omit<AppDocsectiontext, keyof AppDocsectiontextAttributes> & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes]?: AppDocsectiontext[K] } & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes as `attr:${K}`]?: AppDocsectiontextAttributes[K] } & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes as `prop:${K}`]?: AppDocsectiontext[K] };
+        "app-pttable": Omit<AppPttable, keyof AppPttableAttributes> & { [K in keyof AppPttable & keyof AppPttableAttributes]?: AppPttable[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `attr:${K}`]?: AppPttableAttributes[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `prop:${K}`]?: AppPttable[K] } & OneOf<"tag", AppPttable["tag"], AppPttableAttributes["tag"]>;
         "badge-inline": Omit<BadgeInline, keyof BadgeInlineAttributes> & { [K in keyof BadgeInline & keyof BadgeInlineAttributes]?: BadgeInline[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `attr:${K}`]?: BadgeInlineAttributes[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `prop:${K}`]?: BadgeInline[K] };
         "badge-numbers": Omit<BadgeNumbers, keyof BadgeNumbersAttributes> & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes]?: BadgeNumbers[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `attr:${K}`]?: BadgeNumbersAttributes[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `prop:${K}`]?: BadgeNumbers[K] };
         "badge-positioned": Omit<BadgePositioned, keyof BadgePositionedAttributes> & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes]?: BadgePositioned[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `attr:${K}`]?: BadgePositionedAttributes[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `prop:${K}`]?: BadgePositioned[K] };
@@ -5423,6 +5457,10 @@ declare module "@stencil/core" {
             "app-docsection": LocalJSX.IntrinsicElements["app-docsection"] & JSXBase.HTMLAttributes<HTMLAppDocsectionElement>;
             "app-docsection-nav": LocalJSX.IntrinsicElements["app-docsection-nav"] & JSXBase.HTMLAttributes<HTMLAppDocsectionNavElement>;
             "app-docsectiontext": LocalJSX.IntrinsicElements["app-docsectiontext"] & JSXBase.HTMLAttributes<HTMLAppDocsectiontextElement>;
+            /**
+             * Reference table for a component's Pass Through sections.
+             */
+            "app-pttable": LocalJSX.IntrinsicElements["app-pttable"] & JSXBase.HTMLAttributes<HTMLAppPttableElement>;
             "badge-inline": LocalJSX.IntrinsicElements["badge-inline"] & JSXBase.HTMLAttributes<HTMLBadgeInlineElement>;
             "badge-numbers": LocalJSX.IntrinsicElements["badge-numbers"] & JSXBase.HTMLAttributes<HTMLBadgeNumbersElement>;
             "badge-positioned": LocalJSX.IntrinsicElements["badge-positioned"] & JSXBase.HTMLAttributes<HTMLBadgePositionedElement>;

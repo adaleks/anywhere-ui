@@ -916,6 +916,29 @@ export declare interface AppDocsectiontext extends Components.AppDocsectiontext 
 
 
 @ProxyCmp({
+  inputs: ['sections', 'tag']
+})
+@Component({
+  selector: 'app-pttable',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['sections', { name: 'tag', required: true }],
+  standalone: false
+})
+export class AppPttable {
+  protected el: HTMLAppPttableElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AppPttable extends Components.AppPttable {}
+
+
+@ProxyCmp({
   inputs: ['textId', 'textTitle']
 })
 @Component({

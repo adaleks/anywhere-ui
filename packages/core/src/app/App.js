@@ -5,6 +5,7 @@ import Components from "./views/Components/Components.js";
 import Documentation from "./views/Documentation/Documentation.js";
 import { COMPONENTS } from "./data/components-meta.js";
 import Theming from "./views/Theming/Theming.js";
+import PassThrough from "./views/PassThrough/PassThrough.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -134,6 +135,10 @@ const router = async () => {
       view: Theming,
     },
     {
+      path: "/pass-through",
+      view: PassThrough,
+    },
+    {
       path: "/listbox",
       view: Listbox,
     },
@@ -243,6 +248,7 @@ const router = async () => {
     "/setup": "Documentation",
     "/components": "Components",
     "/theming": "Theming",
+    "/pass-through": "Pass Through",
   };
   const activeSection = sectionByPath[viewPath] ?? "";
   document.querySelectorAll(".landing-nav a").forEach((link) => {

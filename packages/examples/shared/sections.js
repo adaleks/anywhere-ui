@@ -91,7 +91,8 @@ export const SECTIONS = [
     id: "checkbox",
     title: "Checkbox",
     tag: "any-checkbox",
-    description: "Binary selection with a label.",
+    description:
+      "Binary selection with a label. Styled through the Pass Through API.",
     model: "checked",
     initial: true,
     events: ["valueChange"],
@@ -255,6 +256,23 @@ export const defaultConfig = () => {
     config[section.id] = {};
     for (const option of section.options) {
       config[section.id][option.key] = option.value;
+    }
+    if (section.id === "checkbox") {
+      config[section.id].pt = {
+        root: {
+          style: {
+            padding: "0.35rem 0.6rem",
+            border: "1px solid var(--accent)",
+            borderRadius: "0.75rem",
+          },
+        },
+        box: {
+          style: {
+            borderRadius: "50%",
+            borderColor: "var(--accent)",
+          },
+        },
+      };
     }
   }
   return config;

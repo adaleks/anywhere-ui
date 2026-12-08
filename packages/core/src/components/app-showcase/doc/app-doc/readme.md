@@ -25,6 +25,7 @@
 - [app-docsection](../app-docsection)
 - [app-docsection-nav](../app-docsection-nav)
 - [app-docapisection](../app-docapisection)
+- [app-pttable](../app-pttable)
 
 ### Graph
 ```mermaid
@@ -33,10 +34,13 @@ graph TD;
   app-doc --> app-docsection
   app-doc --> app-docsection-nav
   app-doc --> app-docapisection
+  app-doc --> app-pttable
   any-button --> any-badge
   any-button --> any-ripple-effect
   app-docapisection --> app-docsection
   app-docapisection --> app-docsection-nav
+  app-pttable --> app-code
+  app-code --> any-button
   style app-doc fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
