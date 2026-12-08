@@ -189,6 +189,14 @@
                           (change)="setOption(section.id, option.key, +$any($event.target).value)"
                         />
                       }
+                      @case ('json') {
+                        <textarea
+                          class="control-json"
+                          rows="3"
+                          [value]="formatOptionValue(option, config[section.id][option.key])"
+                          (input)="setOption(section.id, option.key, parseOptionValue(option, $any($event.target).value))"
+                        ></textarea>
+                      }
                       @default {
                         <input
                           type="text"

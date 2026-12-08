@@ -1,3 +1,5 @@
+import { COMPONENT_API } from "./component-api.js";
+
 export const SECTIONS = [
   {
     id: "button",
@@ -250,11 +252,126 @@ export const labelOf = (value) =>
 export const labelsOf = (values) =>
   (Array.isArray(values) ? values : []).map((value) => labelOf(value)).join(", ");
 
+const SKIP_API_PROPS = new Set(["externalStyles", "options", "items"]);
+
+const optionType = (prop) => {
+  const type = prop.type || "any";
+  if (type === "boolean") {
+    return "toggle";
+  }
+  if (type === "number") {
+    return "number";
+  }
+  if (
+    /any|object|\[\]|Array|Record|CSSStyleSheet|PassThrough/i.test(type) ||
+    prop.name === "pt"
+  ) {
+    return "json";
+  }
+  if (prop.values && prop.values.length > 1 && prop.values.length <= 12) {
+    return "select";
+  }
+  return "text";
+};
+
+const parseDefault = (prop) => {
+  const raw = prop.default;
+  if (raw == null || raw === "null" || raw === "undefined") {
+    return null;
+  }
+  if (raw === "true") {
+    return true;
+  }
+  if (raw === "false") {
+    return false;
+  }
+  if (/^-?\d+(\.\d+)?$/.test(raw)) {
+    return Number(raw);
+  }
+  if (raw.startsWith("{") || raw.startsWith("[")) {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return raw;
+    }
+  }
+  return raw.replace(/^["']|["']$/g, "");
+};
+
+const optionFromProp = (prop) => ({
+  key: prop.name,
+  type: optionType(prop),
+  value: parseDefault(prop),
+  ...(prop.values && prop.values.length > 1 ? { choices: prop.values } : {}),
+});
+
+/**
+ * Curated options plus every public component prop that is not already
+ * covered. Props that the playground drives through the model (`value` /
+ * `checked`) and complex data props provided by the demo are skipped.
+ */
+export const optionsFor = (section) => {
+  const curated = section.options || [];
+  const covered = new Set(curated.map((option) => option.key));
+  const modelKey =
+    section.model === "value"
+      ? "value"
+      : section.model === "checked"
+        ? "checked"
+        : null;
+  const api = COMPONENT_API[section.tag]?.props || [];
+  return [
+    ...curated,
+    ...api
+      .filter(
+        (prop) =>
+          !covered.has(prop.name) &&
+          !SKIP_API_PROPS.has(prop.name) &&
+          prop.name !== modelKey
+      )
+      .map(optionFromProp),
+  ];
+};
+
+export const eventsFor = (section) => {
+  const curated = section.events || [];
+  const api = COMPONENT_API[section.tag]?.events || [];
+  return [...new Set([...curated, ...api])];
+};
+
+export const parseOptionValue = (option, raw) => {
+  if (option.type === "number") {
+    return raw === "" ? null : Number(raw);
+  }
+  if (option.type === "json") {
+    if (raw === "") {
+      return null;
+    }
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return raw;
+    }
+  }
+  return raw;
+};
+
+export const formatOptionValue = (option, value) => {
+  if (option.type === "json") {
+    try {
+      return JSON.stringify(value ?? null);
+    } catch {
+      return "";
+    }
+  }
+  return value == null ? "" : String(value);
+};
+
 export const defaultConfig = () => {
   const config = {};
   for (const section of SECTIONS) {
     config[section.id] = {};
-    for (const option of section.options) {
+    for (const option of optionsFor(section)) {
       config[section.id][option.key] = option.value;
     }
     if (section.id === "checkbox") {
@@ -287,3 +404,10 @@ export const defaultValues = () => {
   }
   return values;
 };
+
+// Merge the generated component API into the sections once so the existing
+// framework renderers keep using `section.options` / `section.events`.
+for (const section of SECTIONS) {
+  section.options = optionsFor(section);
+  section.events = eventsFor(section);
+}

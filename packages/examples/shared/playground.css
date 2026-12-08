@@ -489,7 +489,8 @@ code,
 
 .control input[type="text"],
 .control input[type="number"],
-.control select {
+.control select,
+.control-json {
   width: 150px;
   max-width: 100%;
   background: var(--surface-2);
@@ -499,6 +500,19 @@ code,
   padding: 0.32rem 0.5rem;
   font: inherit;
   font-size: 0.78rem;
+}
+
+.control:has(.control-json) {
+  grid-template-columns: 1fr;
+}
+
+.control-json {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.35;
 }
 
 .control input[type="number"] {
