@@ -9,6 +9,7 @@ import {
   labelOf,
   labelsOf,
 } from '../shared/sections.js';
+import { APP_VERSION } from '../shared/version.js';
 
 type LogEntry = { time: string; name: string; detail: string };
 
@@ -26,6 +27,7 @@ export class App implements OnInit, AfterViewInit {
   logs: Record<string, LogEntry[]> = {};
   handlers: Record<string, any> = {};
   theme = 'anywhere-default-dark-violet';
+  appVersion = APP_VERSION;
 
   themes: Array<[string, string]> = [
     ['', 'Violet light'],

@@ -56,6 +56,7 @@ export default class extends AbstractView {
         { label: "Angular", value: "angular" },
         { label: "React", value: "react" },
         { label: "Vue", value: "vue" },
+        { label: "Svelte", value: "svelte" },
         { label: "Vanilla", value: "vanilla" },
       ];
       dropdown.placeholder = "Select option";

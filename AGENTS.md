@@ -100,6 +100,8 @@ This also applies to small or generated changes (changelog refreshes, version bu
 - Release: `GITHUB_TOKEN=$(gh auth token) npm run generate-changelog` renders the dated
   `## [vX.Y.Z](…/tree/vX.Y.Z)` section from the same issues and replaces `Unreleased`. Then tag, push
   the tag, commit `CHANGELOG.md` and `gh release create`.
+- Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
+  version follow `@anywhere-ui/core`.
 - `0.5.0` is released (tag `v0.5.0`, all packages on npm `latest`). The next release is `0.6.0` —
   do not publish it until the `0.6.0` milestone is done.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in

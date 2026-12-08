@@ -28,6 +28,7 @@
     labelOf,
     labelsOf,
   } from "./shared/sections.js";
+  import { APP_VERSION } from "./shared/version.js";
 
   const components: Record<string, any> = {
     button: AnyButton,
@@ -184,7 +185,7 @@
         <span class="chip"><strong>14</strong> components</span>
         <span class="chip">Svelte <strong>5</strong></span>
         <span class="chip">@anywhere-ui/svelte</span>
-        <span class="chip">v0.4.0</span>
+        <span class="chip">v{APP_VERSION}</span>
       </div>
     </div>
     <aside class="hero-card">
