@@ -26,6 +26,7 @@ import {
   labelOf,
   labelsOf,
 } from "./shared/sections.js";
+import { APP_VERSION } from "./shared/version.js";
 import "./shared/playground.css";
 
 type LogEntry = { time: string; name: string; detail: string };
@@ -253,7 +254,7 @@ export default function App() {
               React <strong>19</strong>
             </span>
             <span className="chip">@anywhere-ui/react</span>
-            <span className="chip">v0.4.0</span>
+            <span className="chip">v{APP_VERSION}</span>
           </div>
         </div>
         <aside className="hero-card">

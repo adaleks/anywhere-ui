@@ -11,6 +11,7 @@ import {
   labelOf,
   labelsOf,
 } from "./shared/sections.js";
+import { APP_VERSION } from "./shared/version.js";
 
 type LogEntry = { time: string; name: string; detail: string };
 
@@ -346,7 +347,7 @@ const buildSite = () => {
     ["14", " components"],
     ["", "Web Components"],
     ["", "@anywhere-ui/core"],
-    ["", "v0.4.0"],
+    ["", `v${APP_VERSION}`],
   ] as const) {
     const chip = h("span", "chip");
     if (strong) chip.append(h("strong", "", strong));
