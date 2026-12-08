@@ -13,6 +13,7 @@ Reference table for a component's Pass Through sections.
 
 | Property           | Attribute | Description | Type          | Default     |
 | ------------------ | --------- | ----------- | ------------- | ----------- |
+| `demo`             | `demo`    |             | `any`         | `null`      |
 | `sections`         | --        |             | `PtSection[]` | `[]`        |
 | `tag` _(required)_ | `tag`     |             | `string`      | `undefined` |
 
@@ -25,12 +26,13 @@ Reference table for a component's Pass Through sections.
 
 ### Depends on
 
-- [app-code](../app-code)
+- [app-pt-demo](../app-pt-demo)
 
 ### Graph
 ```mermaid
 graph TD;
-  app-pttable --> app-code
+  app-pttable --> app-pt-demo
+  app-pt-demo --> app-code
   app-code --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect

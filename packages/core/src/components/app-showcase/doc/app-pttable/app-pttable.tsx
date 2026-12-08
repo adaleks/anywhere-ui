@@ -17,32 +17,7 @@ interface PtSection {
 export class AppPttable {
   @Prop() tag!: string;
   @Prop() sections: PtSection[] = [];
-
-  private get componentName(): string {
-    return (this.tag || "").replace(/^any-/, "");
-  }
-
-  private get code() {
-    const section = this.sections[0]?.name || "root";
-    return {
-      javascript: `
-setupConfig({
-  pt: {
-    ${this.componentName}: {
-      ${section}: {
-        class: "my-${this.componentName}-${section}",
-      },
-    },
-  },
-});
-
-// or per instance
-document.querySelector("${this.tag}").pt = {
-  ${section}: { class: "my-${this.componentName}-${section}" },
-};
-`,
-    };
-  }
+  @Prop() demo: any = null;
 
   render() {
     return (
@@ -54,6 +29,12 @@ document.querySelector("${this.tag}").pt = {
             replacing its markup. Values can be objects or functions receiving{" "}
             <code>{`{ props, state, instance }`}</code>.
           </p>
+
+          <app-pt-demo
+            tag={this.tag}
+            sections={this.sections}
+            demo={this.demo}
+          ></app-pt-demo>
 
           <table class="pt-reference__table">
             <thead>
@@ -78,8 +59,6 @@ document.querySelector("${this.tag}").pt = {
             Inside shadow DOM, inline <code>style</code> works directly; use{" "}
             <code>externalStyles</code> or <code>::part(name)</code> for classes.
           </div>
-
-          <app-code code={this.code} selector="pt-reference"></app-code>
         </div>
       </Host>
     );

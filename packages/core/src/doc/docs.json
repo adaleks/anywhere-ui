@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-08T00:27:45",
+  "timestamp": "2026-12-08T01:02:19",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -11155,7 +11155,7 @@
       "parts": [],
       "states": [],
       "dependents": [
-        "app-pttable",
+        "app-pt-demo",
         "badge-inline",
         "badge-numbers",
         "badge-positioned",
@@ -11228,7 +11228,7 @@
           "any-badge",
           "any-ripple-effect"
         ],
-        "app-pttable": [
+        "app-pt-demo": [
           "app-code"
         ],
         "badge-inline": [
@@ -11617,6 +11617,9 @@
           "app-docsection-nav"
         ],
         "app-pttable": [
+          "app-pt-demo"
+        ],
+        "app-pt-demo": [
           "app-code"
         ],
         "app-code": [
@@ -12544,13 +12547,175 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/doc/app-pt-demo/app-pt-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "app-pt-demo",
+      "readme": "# app-pt-demo\n\n\n",
+      "docs": "Generic live Pass Through demo: component preview + section list with\npart highlighting.",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "demo",
+          "type": "{ html?: string; selector?: string; props?: Record<string, any>; setup?: (target: HTMLElement) => void; }",
+          "complexType": {
+            "original": "{\n    html?: string;\n    selector?: string;\n    props?: Record<string, any>;\n    setup?: (target: HTMLElement) => void;\n  }",
+            "resolved": "{ html?: string; selector?: string; props?: Record<string, any>; setup?: (target: HTMLElement) => void; }",
+            "references": {
+              "Record": {
+                "location": "global",
+                "id": "global::Record"
+              },
+              "HTMLElement": {
+                "location": "global",
+                "id": "global::HTMLElement"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "{ html?: string; selector?: string; props?: Record<string, any>; setup?: (target: HTMLElement) => void; }"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "sections",
+          "type": "PtSection[]",
+          "complexType": {
+            "original": "PtSection[]",
+            "resolved": "PtSection[]",
+            "references": {
+              "PtSection": {
+                "location": "global",
+                "id": "global::PtSection"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "PtSection[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "tag",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "tag",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": true,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "app-pttable"
+      ],
+      "dependencies": [
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "app-pt-demo": [
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-pttable": [
+          "app-pt-demo"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/doc/app-pttable/app-pttable.tsx",
       "encapsulation": "scoped",
       "tag": "app-pttable",
+      "readme": "# app-pttable\n\n\n",
       "docs": "Reference table for a component's Pass Through sections.",
       "docsTags": [],
       "usage": {},
       "props": [
+        {
+          "name": "demo",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "demo",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
         {
           "name": "sections",
           "type": "PtSection[]",
@@ -12619,10 +12784,13 @@
         "app-doc"
       ],
       "dependencies": [
-        "app-code"
+        "app-pt-demo"
       ],
       "dependencyGraph": {
         "app-pttable": [
+          "app-pt-demo"
+        ],
+        "app-pt-demo": [
           "app-code"
         ],
         "app-code": [

@@ -28,6 +28,7 @@ export const DIRECTIVES = [
   d.AppDocsection,
   d.AppDocsectionNav,
   d.AppDocsectiontext,
+  d.AppPtDemo,
   d.AppPttable,
   d.BadgeInline,
   d.BadgeNumbers,

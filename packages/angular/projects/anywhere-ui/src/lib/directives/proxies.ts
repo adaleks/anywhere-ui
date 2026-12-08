@@ -916,14 +916,37 @@ export declare interface AppDocsectiontext extends Components.AppDocsectiontext 
 
 
 @ProxyCmp({
-  inputs: ['sections', 'tag']
+  inputs: ['demo', 'sections', 'tag']
+})
+@Component({
+  selector: 'app-pt-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['demo', 'sections', { name: 'tag', required: true }],
+  standalone: false
+})
+export class AppPtDemo {
+  protected el: HTMLAppPtDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AppPtDemo extends Components.AppPtDemo {}
+
+
+@ProxyCmp({
+  inputs: ['demo', 'sections', 'tag']
 })
 @Component({
   selector: 'app-pttable',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['sections', { name: 'tag', required: true }],
+  inputs: ['demo', 'sections', { name: 'tag', required: true }],
   standalone: false
 })
 export class AppPttable {
