@@ -1,6 +1,6 @@
 export interface SectionOption {
   key: string;
-  type: "toggle" | "select" | "number" | "text";
+  type: "toggle" | "select" | "number" | "text" | "json";
   value: any;
   choices?: string[];
   min?: number;
@@ -25,5 +25,9 @@ export const CITY_OPTIONS: Array<{ label: string; value: string }>;
 export const LANGUAGE_OPTIONS: Array<{ label: string; value: string }>;
 export function labelOf(value: any): any;
 export function labelsOf(values: any[]): string;
+export function optionsFor(section: Section): SectionOption[];
+export function eventsFor(section: Section): string[];
+export function parseOptionValue(option: SectionOption, raw: string): any;
+export function formatOptionValue(option: SectionOption, value: any): string;
 export function defaultConfig(): Record<string, any>;
 export function defaultValues(): Record<string, any>;

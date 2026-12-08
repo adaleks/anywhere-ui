@@ -25,8 +25,10 @@ import {
   SECTIONS,
   defaultConfig,
   defaultValues,
+  formatOptionValue,
   labelOf,
   labelsOf,
+  parseOptionValue,
 } from "./shared/sections.js";
 import { APP_VERSION } from "./shared/version.js";
 
@@ -355,6 +357,13 @@ const logTab = (section: any) => {
                     :step="option.step"
                     @change="setOption(section.id, option.key, Number($event.target.value))"
                   />
+                  <textarea
+                    v-else-if="option.type === 'json'"
+                    class="control-json"
+                    rows="3"
+                    :value="formatOptionValue(option, config[section.id][option.key])"
+                    @input="setOption(section.id, option.key, parseOptionValue(option, $event.target.value))"
+                  ></textarea>
                   <input
                     v-else
                     type="text"

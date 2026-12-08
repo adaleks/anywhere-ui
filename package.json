@@ -29,7 +29,8 @@
     "build.examples.site": "node scripts/build-examples-site.mjs",
     "preview.examples.site": "node scripts/serve-examples-site.mjs",
     "build.examples": "node scripts/sync-example-shared.mjs && npm -w @anywhere-ui/example-vanilla run build && npm -w @anywhere-ui/example-react run build && npm -w @anywhere-ui/example-vue run build && npm -w @anywhere-ui/example-angular run build && npm -w @anywhere-ui/example-svelte run build",
-    "sync:examples": "node scripts/sync-example-shared.mjs"
+    "sync:examples": "node scripts/sync-example-shared.mjs",
+    "audit:examples": "node scripts/audit-example-api.mjs"
   },
   "devDependencies": {
     "grunt": "^1.6.3",

@@ -23,8 +23,10 @@ import {
   SECTIONS,
   defaultConfig,
   defaultValues,
+  formatOptionValue,
   labelOf,
   labelsOf,
+  parseOptionValue,
 } from "./shared/sections.js";
 import { APP_VERSION } from "./shared/version.js";
 import "./shared/playground.css";
@@ -334,6 +336,19 @@ export default function App() {
                               step={option.step}
                               onChange={(event) =>
                                 setOption(section.id, option.key, Number(event.target.value))
+                              }
+                            />
+                          ) : option.type === "json" ? (
+                            <textarea
+                              className="control-json"
+                              rows={3}
+                              value={formatOptionValue(option, config[section.id][option.key])}
+                              onChange={(event) =>
+                                setOption(
+                                  section.id,
+                                  option.key,
+                                  parseOptionValue(option, event.target.value)
+                                )
                               }
                             />
                           ) : (

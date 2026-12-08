@@ -25,8 +25,10 @@
     SECTIONS,
     defaultConfig,
     defaultValues,
+    formatOptionValue,
     labelOf,
     labelsOf,
+    parseOptionValue,
   } from "./shared/sections.js";
   import { APP_VERSION } from "./shared/version.js";
 
@@ -322,6 +324,18 @@
                         onchange={(event) =>
                           setOption(section.id, option.key, Number(event.currentTarget.value))}
                       />
+                    {:else if option.type === "json"}
+                      <textarea
+                        class="control-json"
+                        rows="3"
+                        value={formatOptionValue(option, config[section.id][option.key])}
+                        oninput={(event) =>
+                          setOption(
+                            section.id,
+                            option.key,
+                            parseOptionValue(option, event.currentTarget.value)
+                          )}
+                      ></textarea>
                     {:else}
                       <input
                         type="text"

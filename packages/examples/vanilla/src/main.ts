@@ -8,8 +8,10 @@ import {
   SECTIONS,
   defaultConfig,
   defaultValues,
+  formatOptionValue,
   labelOf,
   labelsOf,
+  parseOptionValue,
 } from "./shared/sections.js";
 import { APP_VERSION } from "./shared/version.js";
 
@@ -218,7 +220,7 @@ const createSection = (section: any, index: number) => {
   for (const option of section.options) {
     const label = h("label", "control");
     label.append(h("span", "", option.key));
-    let input: HTMLInputElement | HTMLSelectElement;
+    let input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
     if (option.type === "toggle") {
       input = document.createElement("input");
       input.type = "checkbox";
@@ -241,6 +243,19 @@ const createSection = (section: any, index: number) => {
         applyProps(section, component, stateLine);
       });
       input = select;
+    } else if (option.type === "json") {
+      const textarea = document.createElement("textarea");
+      textarea.className = "control-json";
+      textarea.rows = 3;
+      textarea.value = formatOptionValue(option, config[section.id][option.key]);
+      textarea.addEventListener("input", () => {
+        config[section.id][option.key] = parseOptionValue(
+          option,
+          textarea.value
+        );
+        applyProps(section, component, stateLine);
+      });
+      input = textarea;
     } else {
       input = document.createElement("input");
       input.type = option.type === "number" ? "number" : "text";

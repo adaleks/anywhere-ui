@@ -12,6 +12,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { generateExampleApi } from "./generate-example-api.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..");
@@ -21,6 +22,8 @@ const corePackage = JSON.parse(
   readFileSync(join(repoRoot, "packages/core/package.json"), "utf8")
 );
 const version = corePackage.version;
+
+generateExampleApi();
 
 for (const name of examples) {
   const exampleRoot = join(repoRoot, "packages/examples", name);

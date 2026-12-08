@@ -6,8 +6,10 @@ import {
   SECTIONS,
   defaultConfig,
   defaultValues,
+  formatOptionValue,
   labelOf,
   labelsOf,
+  parseOptionValue,
 } from '../shared/sections.js';
 import { APP_VERSION } from '../shared/version.js';
 
@@ -28,6 +30,8 @@ export class App implements OnInit, AfterViewInit {
   handlers: Record<string, any> = {};
   theme = 'anywhere-default-dark-violet';
   appVersion = APP_VERSION;
+  formatOptionValue = formatOptionValue;
+  parseOptionValue = parseOptionValue;
 
   themes: Array<[string, string]> = [
     ['', 'Violet light'],
