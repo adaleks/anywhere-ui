@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T23:37:34",
+  "timestamp": "2026-12-08T00:04:37",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -13,6 +13,10 @@
       "readme": "# any-badge-overlay\r\n\r\n\r\n\r",
       "docs": "Badge is a small status indicator for another element.",
       "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The badge host."
+        },
         {
           "name": "part",
           "text": "any-badge - The badge element."
@@ -31,7 +35,7 @@
           "mutable": false,
           "attr": "any-style",
           "reflectToAttr": false,
-          "docs": "Inline style of the component.",
+          "docs": "",
           "docsTags": [
             {
               "name": "default",
@@ -50,6 +54,76 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyBadgePassThroughOptions",
+          "complexType": {
+            "original": "AnyBadgePassThroughOptions",
+            "resolved": "AnyBadgePassThroughOptions",
+            "references": {
+              "AnyBadgePassThroughOptions": {
+                "location": "import",
+                "path": "./badge-pt",
+                "id": "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions",
+                "referenceLocation": "AnyBadgePassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyBadgePassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "severity",
           "type": "string",
           "complexType": {
@@ -60,7 +134,7 @@
           "mutable": false,
           "attr": "severity",
           "reflectToAttr": false,
-          "docs": "Severity type of the badge.",
+          "docs": "",
           "docsTags": [
             {
               "name": "default",
@@ -89,7 +163,7 @@
           "mutable": false,
           "attr": "size",
           "reflectToAttr": false,
-          "docs": "Size of the badge, valid options are \"large\" and \"xlarge\".",
+          "docs": "",
           "docsTags": [
             {
               "name": "default",
@@ -118,7 +192,7 @@
           "mutable": false,
           "attr": "style-class",
           "reflectToAttr": false,
-          "docs": "Style class of the component.",
+          "docs": "",
           "docsTags": [
             {
               "name": "default",
@@ -137,6 +211,35 @@
           "setter": false
         },
         {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "value",
           "type": "string",
           "complexType": {
@@ -147,7 +250,7 @@
           "mutable": false,
           "attr": "value",
           "reflectToAttr": false,
-          "docs": "Value to display inside the badge.",
+          "docs": "",
           "docsTags": [
             {
               "name": "default",
@@ -175,6 +278,10 @@
         {
           "name": "any-badge",
           "docs": "The badge element."
+        },
+        {
+          "name": "root",
+          "docs": "The badge host."
         }
       ],
       "states": [],
@@ -9626,7 +9733,15 @@
       "docsTags": [
         {
           "name": "part",
+          "text": "root - The ripple host."
+        },
+        {
+          "name": "part",
           "text": "any-ink - The ripple ink element."
+        },
+        {
+          "name": "part",
+          "text": "ink - The ripple ink element."
         }
       ],
       "usage": {},
@@ -9656,6 +9771,76 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyRippleEffectPassThroughOptions",
+          "complexType": {
+            "original": "AnyRippleEffectPassThroughOptions",
+            "resolved": "AnyRippleEffectPassThroughOptions",
+            "references": {
+              "AnyRippleEffectPassThroughOptions": {
+                "location": "import",
+                "path": "./ripple-effect-pt",
+                "id": "src/components/ripple-effect/ripple-effect-pt.ts::AnyRippleEffectPassThroughOptions",
+                "referenceLocation": "AnyRippleEffectPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the ripple sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyRippleEffectPassThroughOptions"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -9693,6 +9878,35 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [],
@@ -9704,6 +9918,14 @@
         {
           "name": "any-ink",
           "docs": "The ripple ink element."
+        },
+        {
+          "name": "ink",
+          "docs": "The ripple ink element."
+        },
+        {
+          "name": "root",
+          "docs": "The ripple host."
         }
       ],
       "states": [],
@@ -9924,6 +10146,76 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyTabViewPassThroughOptions",
+          "complexType": {
+            "original": "AnyTabViewPassThroughOptions",
+            "resolved": "AnyTabViewPassThroughOptions",
+            "references": {
+              "AnyTabViewPassThroughOptions": {
+                "location": "import",
+                "path": "./tab-view-pt",
+                "id": "src/components/tab-view/tab-view-pt.ts::AnyTabViewPassThroughOptions",
+                "referenceLocation": "AnyTabViewPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the tab view sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyTabViewPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "styleClass",
           "type": "string",
           "complexType": {
@@ -9948,6 +10240,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -10304,6 +10625,41 @@
           "setter": false
         },
         {
+          "name": "pt",
+          "type": "AnyVirtualScrollerPassThroughOptions",
+          "complexType": {
+            "original": "AnyVirtualScrollerPassThroughOptions",
+            "resolved": "AnyVirtualScrollerPassThroughOptions",
+            "references": {
+              "AnyVirtualScrollerPassThroughOptions": {
+                "location": "import",
+                "path": "./virtual-scroller-pt",
+                "id": "src/components/virtual-scroller/virtual-scroller-pt.ts::AnyVirtualScrollerPassThroughOptions",
+                "referenceLocation": "AnyVirtualScrollerPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the virtual scroller sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyVirtualScrollerPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "rowsPerPage",
           "type": "number",
           "complexType": {
@@ -10415,6 +10771,35 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -17497,15 +17882,20 @@
     }
   ],
   "typeLibrary": {
-    "src/components/button/button-pt.ts::AnyButtonPassThroughOptions": {
-      "declaration": "export interface AnyButtonPassThroughOptions extends PTOptions {\n  /** The native button element. */\n  root?: PTSection;\n  /** The button content when the content slot is used. */\n  content?: PTSection;\n  /** The label span. */\n  label?: PTSection;\n  /** The icon span. */\n  icon?: PTSection;\n  /** The icon span while loading. */\n  loadingIcon?: PTSection;\n  /** The badge element. */\n  badge?: PTSection;\n}",
-      "docstring": "Pass Through options for the button.",
-      "path": "src/components/button/button-pt.ts"
+    "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
+      "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n}",
+      "docstring": "Pass Through options for the badge.",
+      "path": "src/components/badge/badge-pt.ts"
     },
     "src/utils/styles.ts::AnywhereStyle": {
       "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
       "docstring": "",
       "path": "src/utils/styles.ts"
+    },
+    "src/components/button/button-pt.ts::AnyButtonPassThroughOptions": {
+      "declaration": "export interface AnyButtonPassThroughOptions extends PTOptions {\n  /** The native button element. */\n  root?: PTSection;\n  /** The button content when the content slot is used. */\n  content?: PTSection;\n  /** The label span. */\n  label?: PTSection;\n  /** The icon span. */\n  icon?: PTSection;\n  /** The icon span while loading. */\n  loadingIcon?: PTSection;\n  /** The badge element. */\n  badge?: PTSection;\n}",
+      "docstring": "Pass Through options for the button.",
+      "path": "src/components/button/button-pt.ts"
     },
     "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
       "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
@@ -17571,6 +17961,21 @@
       "declaration": "export interface RadioGroupChangeEventDetail<T = any> {\r\n  value: T;\r\n}",
       "docstring": "",
       "path": "src/components/radio-group/radio-group-inteface.ts"
+    },
+    "src/components/ripple-effect/ripple-effect-pt.ts::AnyRippleEffectPassThroughOptions": {
+      "declaration": "export interface AnyRippleEffectPassThroughOptions extends PTOptions {\n  /** The ripple host. */\n  root?: PTSection;\n  /** The ink element. */\n  ink?: PTSection;\n}",
+      "docstring": "Pass Through options for the ripple effect.",
+      "path": "src/components/ripple-effect/ripple-effect-pt.ts"
+    },
+    "src/components/tab-view/tab-view-pt.ts::AnyTabViewPassThroughOptions": {
+      "declaration": "export interface AnyTabViewPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The tab navigation list. */\n  nav?: PTSection;\n  /** A tab list item. */\n  tab?: PTSection;\n  /** The clickable tab link. */\n  navLink?: PTSection;\n  /** The tab title. */\n  title?: PTSection;\n  /** The panels container. */\n  panel?: PTSection;\n}",
+      "docstring": "Pass Through options for the tab view.",
+      "path": "src/components/tab-view/tab-view-pt.ts"
+    },
+    "src/components/virtual-scroller/virtual-scroller-pt.ts::AnyVirtualScrollerPassThroughOptions": {
+      "declaration": "export interface AnyVirtualScrollerPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The scroll container. */\n  scroller?: PTSection;\n  /** The content container. */\n  content?: PTSection;\n  /** The optional header. */\n  header?: PTSection;\n  /** The footer. */\n  footer?: PTSection;\n}",
+      "docstring": "Pass Through options for the virtual scroller.",
+      "path": "src/components/virtual-scroller/virtual-scroller-pt.ts"
     }
   }
 }

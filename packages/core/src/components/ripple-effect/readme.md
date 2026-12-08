@@ -11,10 +11,13 @@ RippleEffect adds an ink ripple to its parent element.
 
 ## Properties
 
-| Property   | Attribute   | Description                     | Type                       | Default     |
-| ---------- | ----------- | ------------------------------- | -------------------------- | ----------- |
-| `anyStyle` | `any-style` | Inline style of the component.  | `any`                      | `null`      |
-| `type`     | `type`      | Sets the type of ripple-effect: | `"bounded" \| "unbounded"` | `"bounded"` |
+| Property         | Attribute   | Description                                                             | Type                                | Default     |
+| ---------------- | ----------- | ----------------------------------------------------------------------- | ----------------------------------- | ----------- |
+| `anyStyle`       | `any-style` | Inline style of the component.                                          | `any`                               | `null`      |
+| `externalStyles` | --          | External styles adopted into this component's shadow root.              | `AnywhereStyle[]`                   | `null`      |
+| `pt`             | --          | Pass Through options for the ripple sections.                           | `AnyRippleEffectPassThroughOptions` | `null`      |
+| `type`           | `type`      | Sets the type of ripple-effect:                                         | `"bounded" \| "unbounded"`          | `"bounded"` |
+| `unstyled`       | `unstyled`  | Removes the default styles. Falls back to the global `unstyled` config. | `boolean`                           | `undefined` |
 
 
 ## Shadow Parts
@@ -22,6 +25,8 @@ RippleEffect adds an ink ripple to its parent element.
 | Part        | Description             |
 | ----------- | ----------------------- |
 | `"any-ink"` | The ripple ink element. |
+| `"ink"`     | The ripple ink element. |
+| `"root"`    | The ripple host.        |
 
 
 ## Dependencies

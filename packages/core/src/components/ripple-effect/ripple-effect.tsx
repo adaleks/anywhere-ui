@@ -1,11 +1,22 @@
-import { Component, Host, h, Element, Prop } from "@stencil/core";
+import { Component, Host, h, Element, Prop, Watch } from "@stencil/core";
 import { DomHandler } from "../../utils/dom";
 import { config } from "../../global/config";
+import {
+  classNames,
+  getPT,
+  mergeStyles,
+  splitPT,
+} from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyRippleEffectPassThroughOptions } from "./ripple-effect-pt";
 
 /**
  * RippleEffect adds an ink ripple to its parent element.
  *
+ * @part root - The ripple host.
  * @part any-ink - The ripple ink element.
+ * @part ink - The ripple ink element.
  */
 @Component({
   tag: "any-ripple-effect",
@@ -31,11 +42,46 @@ export class RippleEffect {
    */
   @Prop() anyStyle: any = null;
 
+  /**
+   * Pass Through options for the ripple sections.
+   */
+  @Prop() pt?: AnyRippleEffectPassThroughOptions = null;
+
+  /**
+   * Removes the default styles. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  private isUnstyled = false;
+
+  componentWillLoad() {
+    this.isUnstyled =
+      this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
   connectedCallback() {
     this.useRippleEffect = config.getBoolean("rippleEffect", true);
   }
 
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
   componentDidLoad() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
     if (this.useRippleEffect) {
       this.create();
       this.mouseDownListener = this.onMouseDown.bind(this);
@@ -96,9 +142,36 @@ export class RippleEffect {
   }
 
   render() {
+    const ptContext = {
+      props: this,
+      state: { type: this.type },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const rootPT = splitPT(
+      getPT("ripple-effect", "root", this.pt, ptContext, globalPT)
+    );
+    const inkPT = splitPT(
+      getPT("ripple-effect", "ink", this.pt, ptContext, globalPT)
+    );
+
     return (
-      <Host class="any-ripple any-element" style={this.anyStyle}>
-        <span part="any-ink" class="any-ink"></span>
+      <Host
+        {...rootPT.attrs}
+        part={classNames("root", rootPT.part)}
+        class={classNames(
+          "any-ripple any-element",
+          this.isUnstyled && "any-unstyled",
+          rootPT.class
+        )}
+        style={mergeStyles(this.anyStyle, rootPT.style)}
+      >
+        <span
+          {...inkPT.attrs}
+          part={classNames("any-ink", "ink", inkPT.part)}
+          class={classNames("any-ink", inkPT.class)}
+          style={inkPT.style}
+        ></span>
       </Host>
     );
   }

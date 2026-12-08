@@ -8,14 +8,14 @@ import { Components } from '@anywhere-ui/core';
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'severity', 'size', 'styleClass', 'value']
+  inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'severity', 'size', 'styleClass', 'value'],
+  inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value'],
   standalone: false
 })
 export class AnyBadge {
@@ -612,14 +612,14 @@ export declare interface AnyRadioGroup extends Components.AnyRadioGroup {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'type']
+  inputs: ['anyStyle', 'externalStyles', 'pt', 'type', 'unstyled']
 })
 @Component({
   selector: 'any-ripple-effect',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'type'],
+  inputs: ['anyStyle', 'externalStyles', 'pt', 'type', 'unstyled'],
   standalone: false
 })
 export class AnyRippleEffect {
@@ -658,14 +658,14 @@ export declare interface AnyTabPanel extends Components.AnyTabPanel {}
 
 
 @ProxyCmp({
-  inputs: ['activeIndex', 'anyStyle', 'styleClass']
+  inputs: ['activeIndex', 'anyStyle', 'externalStyles', 'pt', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-tab-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['activeIndex', 'anyStyle', 'styleClass'],
+  inputs: ['activeIndex', 'anyStyle', 'externalStyles', 'pt', 'styleClass', 'unstyled'],
   standalone: false
 })
 export class AnyTabView {
@@ -681,14 +681,14 @@ export declare interface AnyTabView extends Components.AnyTabView {}
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass']
+  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-virtual-scroller',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass'],
+  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled'],
   outputs: ['scrollingProgress', 'clusterChanged', 'clusterWillChange', 'aOnLazyLoad', 'aOnItemClick'],
   standalone: false
 })
