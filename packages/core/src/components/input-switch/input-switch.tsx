@@ -173,6 +173,11 @@ export class InputSwitch {
   }
 
   onClick(event: Event) {
+    // The hidden native input handles its own change and the click bubbles to
+    // this handler; avoid toggling a second time.
+    if ((event.target as HTMLElement)?.tagName === "INPUT") {
+      return;
+    }
     if (!this.disabled && !this.readonly) {
       event.preventDefault();
       this.toggle(event);
@@ -195,7 +200,7 @@ export class InputSwitch {
   }
 
   isChecked() {
-    return this.value === this.trueValue;
+    return this.checked;
   }
 
   render() {
@@ -264,6 +269,9 @@ export class InputSwitch {
                 }}
                 onChange={(e) => {
                   this.handleChange(e);
+                }}
+                onClick={(e) => {
+                  e.stopPropagation();
                 }}
               />
             </div>

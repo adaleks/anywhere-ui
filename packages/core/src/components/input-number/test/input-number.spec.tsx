@@ -45,4 +45,14 @@ describe("any-input-number", () => {
 
     expect(root.classList.contains("any-unstyled")).toBe(true);
   });
+
+  it("tolerates a null locale", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-input-number></any-input-number>"
+    );
+    await setProps({ locale: null, value: 5 });
+    await waitForChanges();
+
+    expect(root.querySelector("any-input-text")).not.toBeNull();
+  });
 });
