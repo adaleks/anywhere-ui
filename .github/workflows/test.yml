@@ -76,7 +76,7 @@ jobs:
         run: npm -w @anywhere-ui/example-svelte run check
 
       - name: Build framework examples
-        run: npm run build.examples
+        run: npm run build.examples.site
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
