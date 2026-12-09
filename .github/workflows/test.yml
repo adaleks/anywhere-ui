@@ -77,3 +77,9 @@ jobs:
 
       - name: Build framework examples
         run: npm run build.examples
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test example interactions
+        run: npm run test.examples

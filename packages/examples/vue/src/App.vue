@@ -54,7 +54,6 @@ const theme = ref("anywhere-default-dark-violet");
 const config = ref<any>(defaultConfig());
 const values = ref<any>(defaultValues());
 const logs = ref<Record<string, LogEntry[]>>({});
-const scrollerHost = ref<HTMLElement | null>(null);
 
 const initialSectionId = () => {
   const hash = window.location.hash.replace(/^#/, "");
@@ -100,34 +99,15 @@ const applyArrayProps = () => {
   });
 };
 
-const setupScroller = () => {
-  const host = document.querySelector("#virtual-scroller [data-scroller-host]") as HTMLElement | null;
-  if (!host) return;
-  let scroller = host.querySelector("any-virtual-scroller") as any;
-  if (!scroller) {
-    scroller = document.createElement("any-virtual-scroller");
-    host.append(scroller);
-  }
-  scroller.setAttribute("scroller-height", config.value["virtual-scroller"].scrollerHeight);
-  scroller.setAttribute("item-size", String(config.value["virtual-scroller"].itemSize));
-  scroller.innerHTML = '<div slot="item">#=item.label#</div>';
-  const customItems = config.value["virtual-scroller"].items;
-  scroller.items =
-    Array.isArray(customItems) && customItems.length
-      ? customItems
-      : virtualItems(Number(config.value["virtual-scroller"].itemCount));
-};
-
 onMounted(() => {
   document.documentElement.setAttribute("data-framework", "vue");
   applyArrayProps();
-  setupScroller();
   window.addEventListener("hashchange", onHashChange);
 });
 
 onUnmounted(() => window.removeEventListener("hashchange", onHashChange));
 
-watch(config, () => nextTick(() => { applyArrayProps(); setupScroller(); }), { deep: true });
+watch(config, () => nextTick(() => applyArrayProps()), { deep: true });
 
 const setOption = (sectionId: string, key: string, value: any) => {
   config.value = {
@@ -185,7 +165,11 @@ const propsFor = (section: any) => {
     delete props.options;
   }
   if (section.id === "virtual-scroller") {
-    delete props.items;
+    const customItems = config.value["virtual-scroller"].items;
+    props.items =
+      Array.isArray(customItems) && customItems.length
+        ? customItems
+        : virtualItems(Number(config.value["virtual-scroller"].itemCount));
   }
   return props;
 };
@@ -320,12 +304,14 @@ const logTab = (section: any) => {
                 <AnyRippleEffect :type="config['ripple-effect'].type" />
               </div>
 
-              <div
+              <component
                 v-else-if="section.id === 'virtual-scroller'"
-                ref="scrollerHost"
-                data-scroller-host
-                style="width: 100%"
-              ></div>
+                :is="components['virtual-scroller']"
+                v-bind="propsFor(section)"
+                v-on="listeners(section)"
+              >
+                <div slot="item">#=item.label#</div>
+              </component>
 
               <component
                 v-else-if="section.id !== 'badge'"

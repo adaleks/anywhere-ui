@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AnyBadge,
   AnyButton,
@@ -15,6 +15,7 @@ import {
   AnyRippleEffect,
   AnyTabPanel,
   AnyTabView,
+  AnyVirtualScroller,
 } from "@anywhere-ui/react";
 import {
   CITY_OPTIONS,
@@ -38,7 +39,6 @@ export default function App() {
   const [config, setConfig] = useState<any>(defaultConfig);
   const [values, setValues] = useState<any>(defaultValues);
   const [logs, setLogs] = useState<Record<string, LogEntry[]>>({});
-  const scrollerHostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-framework", "react");
@@ -155,8 +155,26 @@ export default function App() {
             </AnyTabView>
           </div>
         );
-      case "virtual-scroller":
-        return <div ref={scrollerHostRef} />;
+      case "virtual-scroller": {
+        const customItems = config["virtual-scroller"].items;
+        const items =
+          Array.isArray(customItems) && customItems.length
+            ? customItems
+            : Array.from(
+                { length: Number(config["virtual-scroller"].itemCount) },
+                (_, index) => ({ label: `Item ${index + 1}`, value: index + 1 })
+              );
+        return (
+          <AnyVirtualScroller
+            {...handlers}
+            items={items}
+            itemSize={Number(config["virtual-scroller"].itemSize)}
+            scrollerHeight={config["virtual-scroller"].scrollerHeight}
+          >
+            <div slot="item">#=item.label#</div>
+          </AnyVirtualScroller>
+        );
+      }
       case "badge":
         return <AnyBadge {...config.badge} />;
       case "ripple-effect":
@@ -183,32 +201,6 @@ export default function App() {
     }
     return "";
   };
-
-  useEffect(() => {
-    const host = scrollerHostRef.current;
-    if (!host) return;
-    let scroller = host.querySelector("any-virtual-scroller") as any;
-    if (!scroller) {
-      scroller = document.createElement("any-virtual-scroller");
-      host.append(scroller);
-    }
-    scroller.setAttribute("scroller-height", config["virtual-scroller"].scrollerHeight);
-    scroller.setAttribute("item-size", String(config["virtual-scroller"].itemSize));
-    scroller.innerHTML = '<div slot="item">#=item.label#</div>';
-    const customItems = config["virtual-scroller"].items;
-    scroller.items =
-      Array.isArray(customItems) && customItems.length
-        ? customItems
-        : Array.from(
-            { length: Number(config["virtual-scroller"].itemCount) },
-            (_, index) => ({ label: `Item ${index + 1}`, value: index + 1 })
-          );
-  }, [
-    config["virtual-scroller"].itemCount,
-    config["virtual-scroller"].items,
-    config["virtual-scroller"].itemSize,
-    config["virtual-scroller"].scrollerHeight,
-  ]);
 
   const initialSectionId = () => {
     const hash = window.location.hash.replace(/^#/, "");

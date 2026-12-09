@@ -75,19 +75,6 @@
   const sectionIndex = (section: any) => SECTIONS.indexOf(section);
 
   $effect(() => {
-    const element = document.querySelector("#virtual-scroller any-virtual-scroller") as any;
-    if (!element) return;
-    if (!element.querySelector('[slot="item"]')) {
-      element.innerHTML = '<div slot="item">#=item.label#</div>';
-    }
-    const customItems = config["virtual-scroller"].items;
-    element.items =
-      Array.isArray(customItems) && customItems.length
-        ? customItems
-        : virtualItems(Number(config["virtual-scroller"].itemCount));
-  });
-
-  $effect(() => {
     document.documentElement.setAttribute("data-framework", "svelte");
     if (theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -135,6 +122,20 @@
       label: `Item ${index + 1}`,
       value: index + 1,
     }));
+
+  const scrollerAction = (node: any, value: any) => {
+    const apply = (next: any) => {
+      node.scrollerHeight = next.scrollerHeight;
+      node.itemSize = Number(next.itemSize);
+      const customItems = next.items;
+      node.items =
+        Array.isArray(customItems) && customItems.length
+          ? customItems
+          : virtualItems(Number(next.itemCount));
+    };
+    apply(value);
+    return { update: apply };
+  };
 
   const propsFor = (section: any) => {
     const props: any = { ...config[section.id], ...modelProps(section) };
@@ -292,6 +293,10 @@
                 </div>
               {:else if section.id === "badge"}
                 <Comp {...config.badge} />
+              {:else if section.id === "virtual-scroller"}
+                <any-virtual-scroller use:scrollerAction={config["virtual-scroller"]}>
+                  <div slot="item">#=item.label#</div>
+                </any-virtual-scroller>
               {:else}
                 <Comp
                   {...propsFor(section)}
