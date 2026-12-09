@@ -84,9 +84,13 @@ const scheduleBuild = (filename) => {
   const normalized = (filename ?? "").replace(/\\/g, "/");
   if (
     !normalized ||
+    normalized === "shared" ||
+    normalized.endsWith("/shared") ||
+    normalized.endsWith("\\shared") ||
     normalized.startsWith("shared/") ||
     normalized.includes("/shared/") ||
     normalized.includes("\\shared\\") ||
+    normalized.includes("component-api.") ||
     /node_modules|dist-examples|\.tmp|\.log/.test(normalized)
   ) {
     return;

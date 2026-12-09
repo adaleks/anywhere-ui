@@ -85,8 +85,8 @@ export const SECTIONS = [
     events: ["valueChange"],
     options: [
       { key: "disabled", type: "toggle", value: false },
-      { key: "trueValue", type: "text", value: "true" },
-      { key: "falseValue", type: "text", value: "false" },
+      { key: "trueValue", type: "json", value: true },
+      { key: "falseValue", type: "json", value: false },
     ],
   },
   {
@@ -259,7 +259,15 @@ const DEMO_DATA_OPTIONS = {
   multiselect: LANGUAGE_OPTIONS,
 };
 
-const SKIP_API_PROPS = new Set(["externalStyles", "options", "items"]);
+const SKIP_API_PROPS = new Set([
+  "externalStyles",
+  "options",
+  "items",
+  // These defaults are generated source expressions, not values; let the
+  // component create them.
+  "inputId",
+  "name",
+]);
 
 const uniqueValues = (prop) => [...new Set(prop.values || [])];
 

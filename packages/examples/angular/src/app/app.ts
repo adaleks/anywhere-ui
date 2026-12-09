@@ -40,6 +40,10 @@ export class App implements OnInit, AfterViewInit {
     this.activeId = id;
     history.replaceState(null, '', `#${id}`);
     this.cdr.detectChanges();
+    window.setTimeout(() => {
+      this.applySection(id);
+      this.cdr.detectChanges();
+    });
   }
   config: any = defaultConfig();
   values: any = defaultValues();
@@ -71,7 +75,7 @@ export class App implements OnInit, AfterViewInit {
     }
   }
 
-  private attached = new Set<string>();
+  private attached = new WeakSet<Element>();
 
   ngOnInit(): void {
     document.documentElement.setAttribute('data-framework', 'angular');
@@ -87,6 +91,10 @@ export class App implements OnInit, AfterViewInit {
     if (SECTIONS.some((section) => section.id === hash)) {
       this.activeId = hash;
       this.cdr.detectChanges();
+      window.setTimeout(() => {
+        this.applySection(hash);
+        this.cdr.detectChanges();
+      });
     }
   };
 
@@ -144,11 +152,11 @@ export class App implements OnInit, AfterViewInit {
       if (panels[1]) panels[1].disabled = !!this.config['tab-view'].disableSecond;
     }
 
-    if (!this.attached.has(sectionId)) {
+    if (!this.attached.has(host)) {
       const handlers = this.handlers[sectionId];
       if (handlers?.valueChange) host.addEventListener('valueChange', handlers.valueChange);
       if (handlers?.aOnClick) host.addEventListener('aOnClick', handlers.aOnClick);
-      this.attached.add(sectionId);
+      this.attached.add(host);
     }
   }
 
