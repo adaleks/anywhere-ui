@@ -529,7 +529,7 @@ export class InputNumber {
   }
 
   getOptions() {
-    return {
+    const options: Record<string, any> = {
       localeMatcher: this.localeMatcher,
       style: this.mode,
       currency: this.currency,
@@ -538,12 +538,18 @@ export class InputNumber {
       minimumFractionDigits: this.minFractionDigits,
       maximumFractionDigits: this.maxFractionDigits,
     };
+    for (const key of Object.keys(options)) {
+      if (options[key] == null) {
+        delete options[key];
+      }
+    }
+    return options;
   }
 
   constructParser() {
-    this.numberFormat = new Intl.NumberFormat(this.locale, this.getOptions());
+    this.numberFormat = new Intl.NumberFormat(this.locale ?? undefined, this.getOptions());
     // const numerals = [
-    //   ...new Intl.NumberFormat(this.locale, { useGrouping: false }).format(
+    //   ...new Intl.NumberFormat(this.locale ?? undefined, { useGrouping: false }).format(
     //     9876543210
     //     ),
     //   ].reverse();
@@ -570,7 +576,7 @@ export class InputNumber {
   }
 
   getDecimalExpression() {
-    const formatter = new Intl.NumberFormat(this.locale, {
+    const formatter = new Intl.NumberFormat(this.locale ?? undefined, {
       ...this.getOptions(),
       useGrouping: false,
     });
@@ -585,7 +591,7 @@ export class InputNumber {
   }
 
   getGroupingExpression() {
-    const formatter = new Intl.NumberFormat(this.locale, { useGrouping: true });
+    const formatter = new Intl.NumberFormat(this.locale ?? undefined, { useGrouping: true });
     this.groupChar = formatter
       .format(1000000)
       .trim()
@@ -595,7 +601,7 @@ export class InputNumber {
   }
 
   getMinusSignExpression() {
-    const formatter = new Intl.NumberFormat(this.locale, {
+    const formatter = new Intl.NumberFormat(this.locale ?? undefined, {
       useGrouping: false,
     });
     return new RegExp(
@@ -606,7 +612,7 @@ export class InputNumber {
 
   getCurrencyExpression() {
     if (this.currency) {
-      const formatter = new Intl.NumberFormat(this.locale, {
+      const formatter = new Intl.NumberFormat(this.locale ?? undefined, {
         style: "currency",
         currency: this.currency,
         currencyDisplay: this.currencyDisplay,
@@ -630,11 +636,10 @@ export class InputNumber {
     if (this.aPrefix) {
       this.aPrefixChar = this.aPrefix;
     } else {
-      const formatter = new Intl.NumberFormat(this.locale, {
-        style: this.mode,
-        currency: this.currency,
-        currencyDisplay: this.currencyDisplay,
-      });
+      const formatter = new Intl.NumberFormat(
+        this.locale ?? undefined,
+        this.getOptions()
+      );
       this.aPrefixChar = formatter.format(1).split("1")[0];
     }
 
@@ -645,10 +650,8 @@ export class InputNumber {
     if (this.aSuffix) {
       this.aSuffixChar = this.aSuffix;
     } else {
-      const formatter = new Intl.NumberFormat(this.locale, {
-        style: this.mode,
-        currency: this.currency,
-        currencyDisplay: this.currencyDisplay,
+      const formatter = new Intl.NumberFormat(this.locale ?? undefined, {
+        ...this.getOptions(),
         minimumFractionDigits: 0,
         maximumFractionDigits: 0,
       });
@@ -666,7 +669,7 @@ export class InputNumber {
       }
 
       if (this.format) {
-        let formatter = new Intl.NumberFormat(this.locale, this.getOptions());
+        let formatter = new Intl.NumberFormat(this.locale ?? undefined, this.getOptions());
         let formattedValue = formatter.format(value);
         if (this.aPrefix) {
           formattedValue = this.aPrefix + formattedValue;

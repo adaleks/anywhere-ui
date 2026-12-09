@@ -40,4 +40,34 @@ describe("any-input-switch", () => {
 
     expect(root.classList.contains("any-unstyled")).toBe(true);
   });
+
+  it("toggles once when the hidden input is clicked", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-input-switch></any-input-switch>"
+    );
+    await setProps({ checked: true, trueValue: true, falseValue: false });
+
+    const events: boolean[] = [];
+    root.addEventListener("valueChange", (event: CustomEvent) => {
+      events.push(event.detail.checked);
+    });
+
+    root.shadowRoot.querySelector("input").click();
+    await waitForChanges();
+
+    expect(events).toEqual([false]);
+    expect((root as any).checked).toBe(false);
+  });
+
+  it("toggles from the rendered switch after an external checked update", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-input-switch></any-input-switch>"
+    );
+    await setProps({ checked: true, trueValue: true, falseValue: false });
+
+    root.shadowRoot.querySelector(".any-inputswitch").click();
+    await waitForChanges();
+
+    expect((root as any).checked).toBe(false);
+  });
 });
