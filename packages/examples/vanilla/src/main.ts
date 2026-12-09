@@ -81,11 +81,12 @@ const optionValues = (section: any) => {
   const props: any = { ...config[section.id] };
   if (section.model === "value") props.value = values[section.id];
   if (section.model === "checked") props.checked = values[section.id];
-  if (section.id === "dropdown") props.options = FRAMEWORK_OPTIONS;
-  if (section.id === "listbox") props.options = CITY_OPTIONS;
-  if (section.id === "multiselect") props.options = LANGUAGE_OPTIONS;
   if (section.id === "virtual-scroller") {
-    props.items = virtualItems(Number(config["virtual-scroller"].items));
+    const customItems = config["virtual-scroller"].items;
+    props.items =
+      Array.isArray(customItems) && customItems.length
+        ? customItems
+        : virtualItems(Number(config["virtual-scroller"].itemCount));
   }
   return props;
 };
@@ -219,7 +220,9 @@ const createSection = (section: any, index: number) => {
 
   for (const option of section.options) {
     const label = h("label", "control");
-    label.append(h("span", "", option.key));
+    label.append(
+      h("span", "", option.key + (option.type === "json" ? " (JSON)" : ""))
+    );
     let input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
     if (option.type === "toggle") {
       input = document.createElement("input");
@@ -371,22 +374,65 @@ const buildSite = () => {
   }
   heroCopy.append(meta);
 
+  const initialSectionId = () => {
+    const hash = window.location.hash.replace(/^#/, "");
+    return SECTIONS.some((section) => section.id === hash)
+      ? hash
+      : SECTIONS[0].id;
+  };
+  let activeId = initialSectionId();
+
   const card = h("aside", "hero-card");
-  card.append(h("h2", "", "On this page"));
-  const list = h("ul", "section-list");
-  for (const section of SECTIONS) list.append(h("li", "", section.title));
-  card.append(list);
+  card.append(h("h2", "", "Active component"));
+  const cardBody = h("div", "section-list");
+  card.append(cardBody);
   hero.append(heroCopy, card);
 
   const nav = h("nav", "component-nav");
   for (const section of SECTIONS) {
     const link = h("a", "", section.title);
     link.href = `#${section.id}`;
+    link.dataset.section = section.id;
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      selectSection(section.id);
+    });
     nav.append(link);
   }
 
   const main = h("main", "sections");
-  SECTIONS.forEach((section, index) => main.append(createSection(section, index)));
+
+  const renderActive = () => {
+    const section = SECTIONS.find((item) => item.id === activeId) ?? SECTIONS[0];
+    cardBody.replaceChildren(
+      h("strong", "", section.title),
+      h("p", "", section.description),
+      h("code", "", `<${section.tag}>`)
+    );
+    nav.querySelectorAll("a").forEach((link) => {
+      link.classList.toggle(
+        "active",
+        (link as HTMLElement).dataset.section === activeId
+      );
+    });
+    main.replaceChildren(createSection(section, SECTIONS.indexOf(section)));
+  };
+
+  const selectSection = (id: string) => {
+    activeId = id;
+    history.replaceState(null, "", `#${id}`);
+    renderActive();
+  };
+
+  window.addEventListener("hashchange", () => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (SECTIONS.some((section) => section.id === hash)) {
+      activeId = hash;
+      renderActive();
+    }
+  });
+
+  renderActive();
 
   const footer = h("footer", "chapter-footer");
   footer.append(h("span", "", "AnywhereUI × Vanilla · all components, options and events in one page."));

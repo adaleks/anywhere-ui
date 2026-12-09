@@ -24,6 +24,27 @@ type LogEntry = { time: string; name: string; detail: string };
 })
 export class App implements OnInit, AfterViewInit {
   sections = SECTIONS;
+  activeId = SECTIONS[0].id;
+  get visibleSections() {
+    return SECTIONS.filter((section) => section.id === this.activeId);
+  }
+  get activeSection() {
+    return (
+      SECTIONS.find((section) => section.id === this.activeId) ?? SECTIONS[0]
+    );
+  }
+  sectionIndex(section: any): number {
+    return SECTIONS.indexOf(section);
+  }
+  selectSection(id: string): void {
+    this.activeId = id;
+    history.replaceState(null, '', `#${id}`);
+    this.cdr.detectChanges();
+    window.setTimeout(() => {
+      this.applySection(id);
+      this.cdr.detectChanges();
+    });
+  }
   config: any = defaultConfig();
   values: any = defaultValues();
   logs: Record<string, LogEntry[]> = {};
@@ -54,10 +75,31 @@ export class App implements OnInit, AfterViewInit {
     }
   }
 
-  private attached = new Set<string>();
+  private attached = new WeakSet<Element>();
 
   ngOnInit(): void {
     document.documentElement.setAttribute('data-framework', 'angular');
+    const hash = window.location.hash.replace(/^#/, '');
+    if (SECTIONS.some((section) => section.id === hash)) {
+      this.activeId = hash;
+    }
+    window.addEventListener('hashchange', this.onHashChange);
+  }
+
+  private readonly onHashChange = () => {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (SECTIONS.some((section) => section.id === hash)) {
+      this.activeId = hash;
+      this.cdr.detectChanges();
+      window.setTimeout(() => {
+        this.applySection(hash);
+        this.cdr.detectChanges();
+      });
+    }
+  };
+
+  ngOnDestroy(): void {
+    window.removeEventListener('hashchange', this.onHashChange);
   }
 
   ngAfterViewInit(): void {
@@ -110,11 +152,11 @@ export class App implements OnInit, AfterViewInit {
       if (panels[1]) panels[1].disabled = !!this.config['tab-view'].disableSecond;
     }
 
-    if (!this.attached.has(sectionId)) {
+    if (!this.attached.has(host)) {
       const handlers = this.handlers[sectionId];
       if (handlers?.valueChange) host.addEventListener('valueChange', handlers.valueChange);
       if (handlers?.aOnClick) host.addEventListener('aOnClick', handlers.aOnClick);
-      this.attached.add(sectionId);
+      this.attached.add(host);
     }
   }
 
@@ -160,11 +202,12 @@ export class App implements OnInit, AfterViewInit {
     const props: any = { ...this.config[sectionId] };
     if (section?.model === 'value') props.value = this.values[sectionId];
     if (section?.model === 'checked') props.checked = this.values[sectionId];
-    if (sectionId === 'dropdown') props.options = FRAMEWORK_OPTIONS;
-    if (sectionId === 'listbox') props.options = CITY_OPTIONS;
-    if (sectionId === 'multiselect') props.options = LANGUAGE_OPTIONS;
     if (sectionId === 'virtual-scroller') {
-      props.items = this.virtualItems(this.config['virtual-scroller'].items);
+      const customItems = this.config['virtual-scroller'].items;
+      props.items =
+        Array.isArray(customItems) && customItems.length
+          ? customItems
+          : this.virtualItems(this.config['virtual-scroller'].itemCount);
     }
     return props;
   }

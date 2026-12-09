@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnyBadge,
   AnyButton,
@@ -127,11 +127,11 @@ export default function App() {
           </AnyRadioGroup>
         );
       case "dropdown":
-        return <AnyDropdown {...props} options={FRAMEWORK_OPTIONS} {...handlers} />;
+        return <AnyDropdown {...props} options={config[section.id].options} {...handlers} />;
       case "listbox":
-        return <AnyListbox {...props} options={CITY_OPTIONS} {...handlers} />;
+        return <AnyListbox {...props} options={config[section.id].options} {...handlers} />;
       case "multiselect":
-        return <AnyMultiselect {...props} options={LANGUAGE_OPTIONS} {...handlers} />;
+        return <AnyMultiselect {...props} options={config[section.id].options} {...handlers} />;
       case "tab-view":
         return (
           <div
@@ -195,17 +195,47 @@ export default function App() {
     scroller.setAttribute("scroller-height", config["virtual-scroller"].scrollerHeight);
     scroller.setAttribute("item-size", String(config["virtual-scroller"].itemSize));
     scroller.innerHTML = '<div slot="item">#=item.label#</div>';
-    scroller.items = Array.from(
-      { length: Number(config["virtual-scroller"].items) },
-      (_, index) => ({ label: `Item ${index + 1}`, value: index + 1 })
-    );
+    const customItems = config["virtual-scroller"].items;
+    scroller.items =
+      Array.isArray(customItems) && customItems.length
+        ? customItems
+        : Array.from(
+            { length: Number(config["virtual-scroller"].itemCount) },
+            (_, index) => ({ label: `Item ${index + 1}`, value: index + 1 })
+          );
   }, [
+    config["virtual-scroller"].itemCount,
     config["virtual-scroller"].items,
     config["virtual-scroller"].itemSize,
     config["virtual-scroller"].scrollerHeight,
   ]);
 
-  const heroSections = useMemo(() => SECTIONS.map((section) => section.title), []);
+  const initialSectionId = () => {
+    const hash = window.location.hash.replace(/^#/, "");
+    return SECTIONS.some((section) => section.id === hash)
+      ? hash
+      : SECTIONS[0].id;
+  };
+  const [activeId, setActiveId] = useState(initialSectionId);
+  const activeSection =
+    SECTIONS.find((section) => section.id === activeId) ?? SECTIONS[0];
+  const visibleSections = SECTIONS.filter((section) => section.id === activeId);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (SECTIONS.some((section) => section.id === hash)) {
+        setActiveId(hash);
+      }
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const selectSection = (id: string) => {
+    setActiveId(id);
+    history.replaceState(null, "", `#${id}`);
+  };
 
   return (
     <div className="site">
@@ -260,25 +290,34 @@ export default function App() {
           </div>
         </div>
         <aside className="hero-card">
-          <h2>On this page</h2>
-          <ul className="section-list">
-            {heroSections.map((title) => (
-              <li key={title}>{title}</li>
-            ))}
-          </ul>
+          <h2>Active component</h2>
+          <div className="section-list">
+            <strong>{activeSection.title}</strong>
+            <p>{activeSection.description}</p>
+            <code>{`<${activeSection.tag}>`}</code>
+          </div>
         </aside>
       </section>
 
       <nav className="component-nav">
         {SECTIONS.map((section) => (
-          <a key={section.id} href={`#${section.id}`}>
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            className={activeId === section.id ? "active" : ""}
+            onClick={(event) => {
+              event.preventDefault();
+              selectSection(section.id);
+            }}
+          >
             {section.title}
           </a>
         ))}
       </nav>
 
       <main className="sections">
-        {SECTIONS.map((section, index) => {
+        {visibleSections.map((section) => {
+          const index = SECTIONS.indexOf(section);
           const sectionLogs = logs[section.id] ?? [];
           return (
             <section className="component" id={section.id} key={section.id}>
@@ -305,7 +344,7 @@ export default function App() {
                     <div className="controls">
                       {section.options.map((option: any) => (
                         <label className="control" key={option.key}>
-                          <span>{option.key}</span>
+                          <span>{option.key}{option.type === "json" ? " (JSON)" : ""}</span>
                           {option.type === "toggle" ? (
                             <input
                               type="checkbox"

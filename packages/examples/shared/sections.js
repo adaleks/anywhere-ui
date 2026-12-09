@@ -85,8 +85,8 @@ export const SECTIONS = [
     events: ["valueChange"],
     options: [
       { key: "disabled", type: "toggle", value: false },
-      { key: "trueValue", type: "text", value: "true" },
-      { key: "falseValue", type: "text", value: "false" },
+      { key: "trueValue", type: "json", value: true },
+      { key: "falseValue", type: "json", value: false },
     ],
   },
   {
@@ -183,7 +183,8 @@ export const SECTIONS = [
     model: "none",
     events: [],
     options: [
-      { key: "items", type: "number", value: 100, min: 20, max: 1000, step: 20 },
+      { key: "itemCount", type: "number", value: 100, min: 20, max: 1000, step: 20 },
+      { key: "items", type: "json", value: null },
       { key: "itemSize", type: "number", value: 32, min: 24, max: 56 },
       {
         key: "scrollerHeight",
@@ -252,7 +253,23 @@ export const labelOf = (value) =>
 export const labelsOf = (values) =>
   (Array.isArray(values) ? values : []).map((value) => labelOf(value)).join(", ");
 
-const SKIP_API_PROPS = new Set(["externalStyles", "options", "items"]);
+const DEMO_DATA_OPTIONS = {
+  dropdown: FRAMEWORK_OPTIONS,
+  listbox: CITY_OPTIONS,
+  multiselect: LANGUAGE_OPTIONS,
+};
+
+const SKIP_API_PROPS = new Set([
+  "externalStyles",
+  "options",
+  "items",
+  // These defaults are generated source expressions, not values; let the
+  // component create them.
+  "inputId",
+  "name",
+]);
+
+const uniqueValues = (prop) => [...new Set(prop.values || [])];
 
 const optionType = (prop) => {
   const type = prop.type || "any";
@@ -268,7 +285,8 @@ const optionType = (prop) => {
   ) {
     return "json";
   }
-  if (prop.values && prop.values.length > 1 && prop.values.length <= 12) {
+  const values = uniqueValues(prop);
+  if (values.length > 1 && values.length <= 12) {
     return "select";
   }
   return "text";
@@ -302,7 +320,9 @@ const optionFromProp = (prop) => ({
   key: prop.name,
   type: optionType(prop),
   value: parseDefault(prop),
-  ...(prop.values && prop.values.length > 1 ? { choices: prop.values } : {}),
+  ...(uniqueValues(prop).length > 1
+    ? { choices: uniqueValues(prop) }
+    : {}),
 });
 
 /**
@@ -320,8 +340,12 @@ export const optionsFor = (section) => {
         ? "checked"
         : null;
   const api = COMPONENT_API[section.tag]?.props || [];
+  const dataOptions = DEMO_DATA_OPTIONS[section.id];
   return [
     ...curated,
+    ...(dataOptions && !covered.has("options")
+      ? [{ key: "options", type: "json", value: dataOptions }]
+      : []),
     ...api
       .filter(
         (prop) =>
