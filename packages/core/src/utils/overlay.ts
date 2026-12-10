@@ -67,6 +67,8 @@ export interface OverlayControllerOptions {
   anchor?: HTMLElement | null;
   /** Portal container; defaults to document.body. */
   appendTo?: HTMLElement | (() => HTMLElement) | null;
+  /** Set to false for panels that stay inside the component shadow root. */
+  portal?: boolean;
   placement?: OverlayPlacement;
   offset?: number;
   padding?: number;
@@ -285,7 +287,9 @@ export class OverlayController {
   private readonly options: OverlayControllerOptions;
   private originalParent: Node | null = null;
   private originalNextSibling: Node | null = null;
+  private movedToPortal = false;
   private originalTabIndex: string | null = null;
+  private originalDisplay = "";
   private previousFocus: HTMLElement | null = null;
   private isOpenState = false;
   private listenersAttached = false;
@@ -297,6 +301,7 @@ export class OverlayController {
     }
     this.options = {
       appendTo: () => document.body,
+      portal: true,
       placement: "bottom-start",
       offset: 0,
       padding: 8,
@@ -311,6 +316,7 @@ export class OverlayController {
       ...options,
     };
     this.panel = options.panel;
+    this.originalDisplay = options.panel.style.display;
   }
 
   get isOpen() {
@@ -336,10 +342,13 @@ export class OverlayController {
 
     const portal = this.resolvePortal();
     if (portal && this.panel.parentElement !== portal) {
+      this.movedToPortal = true;
       portal.appendChild(this.panel);
     }
 
     this.panel.hidden = false;
+    this.panel.classList.remove("any-overlay-hidden");
+    this.panel.style.display = this.originalDisplay;
     this.panel.setAttribute("data-any-overlay-state", "open");
     this.panel.style.position = "fixed";
     this.panel.style.margin = "0";
@@ -385,8 +394,10 @@ export class OverlayController {
 
     const finish = () => {
       this.panel.hidden = true;
+      this.panel.classList.add("any-overlay-hidden");
+      this.panel.style.display = "none";
       this.panel.setAttribute("data-any-overlay-state", "closed");
-      if (this.originalParent) {
+      if (this.originalParent && this.movedToPortal) {
         if (this.originalNextSibling?.parentNode === this.originalParent) {
           this.originalParent.insertBefore(this.panel, this.originalNextSibling);
         } else {
@@ -404,6 +415,7 @@ export class OverlayController {
       this.previousFocus = null;
       this.originalParent = null;
       this.originalNextSibling = null;
+      this.movedToPortal = false;
       this.closeTimer = null;
       this.options.onClose?.();
     };
@@ -448,6 +460,9 @@ export class OverlayController {
   }
 
   private resolvePortal(): HTMLElement | null {
+    if (this.options.portal === false) {
+      return null;
+    }
     const appendTo = this.options.appendTo;
     if (typeof appendTo === "function") {
       return appendTo() ?? null;

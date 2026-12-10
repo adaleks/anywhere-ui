@@ -8,18 +8,22 @@
     detail = "value",
     value = $bindable(),
     checked = $bindable(),
+    visible = $bindable(false),
     onValueChange,
+    onVisibleChange,
     events = {},
     children,
     ...rest
   }: {
     tag: string;
     props?: Record<string, any>;
-    model?: "value" | "checked" | "both";
+    model?: "value" | "checked" | "visible" | "both";
     detail?: "value" | "checked" | "raw";
     value?: any;
     checked?: any;
+    visible?: boolean;
     onValueChange?: (event: CustomEvent) => void;
+    onVisibleChange?: (event: CustomEvent<boolean>) => void;
     events?: Record<string, (event: Event) => void>;
     children?: Snippet;
     [key: string]: any;
@@ -52,13 +56,25 @@
     if (model === "checked" || model === "both") {
       if (checked !== undefined) element.checked = checked;
     }
+    if (model === "visible") {
+      if (visible !== undefined) element.visible = visible;
+    }
   });
 
   $effect(() => {
     if (!element) return;
     const cleanups: Array<() => void> = [];
 
-    if (model) {
+    if (model === "visible") {
+      const handler = (event: CustomEvent<boolean>) => {
+        visible = !!event.detail;
+        onVisibleChange?.(event);
+      };
+      element.addEventListener("visibleChange", handler);
+      cleanups.push(() =>
+        element.removeEventListener("visibleChange", handler)
+      );
+    } else if (model) {
       const handler = (event: CustomEvent) => {
         const payload = payloadOf(event);
         if (model === "value" || model === "both") value = payload;

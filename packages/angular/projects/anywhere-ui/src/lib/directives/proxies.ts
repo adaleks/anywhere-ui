@@ -140,6 +140,92 @@ export declare interface AnyCheckbox extends Components.AnyCheckbox {
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
+  methods: ['open', 'close', 'toggle']
+})
+@Component({
+  selector: 'any-dialog',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
+  outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
+  standalone: false
+})
+export class AnyDialog {
+  protected el: HTMLAnyDialogElement;
+  @Output() visibleChange = new EventEmitter<AnyDialogCustomEvent<boolean>>();
+  @Output() aOnShow = new EventEmitter<AnyDialogCustomEvent<void>>();
+  @Output() aOnHide = new EventEmitter<AnyDialogCustomEvent<void>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyDialogCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyDialog extends Components.AnyDialog {
+  /**
+   * Emitted when visibility changes.
+   */
+  visibleChange: EventEmitter<AnyDialogCustomEvent<boolean>>;
+  /**
+   * Emitted after the dialog becomes visible.
+   */
+  aOnShow: EventEmitter<AnyDialogCustomEvent<void>>;
+  /**
+   * Emitted after the dialog becomes hidden.
+   */
+  aOnHide: EventEmitter<AnyDialogCustomEvent<void>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
+  methods: ['open', 'close', 'toggle']
+})
+@Component({
+  selector: 'any-drawer',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
+  outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
+  standalone: false
+})
+export class AnyDrawer {
+  protected el: HTMLAnyDrawerElement;
+  @Output() visibleChange = new EventEmitter<AnyDrawerCustomEvent<boolean>>();
+  @Output() aOnShow = new EventEmitter<AnyDrawerCustomEvent<void>>();
+  @Output() aOnHide = new EventEmitter<AnyDrawerCustomEvent<void>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyDrawerCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyDrawer extends Components.AnyDrawer {
+  /**
+   * Emitted when visibility changes.
+   */
+  visibleChange: EventEmitter<AnyDrawerCustomEvent<boolean>>;
+  /**
+   * Emitted after the drawer becomes visible.
+   */
+  aOnShow: EventEmitter<AnyDrawerCustomEvent<void>>;
+  /**
+   * Emitted after the drawer becomes hidden.
+   */
+  aOnHide: EventEmitter<AnyDrawerCustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'hideAnimation', 'inputId', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll']
 })
 @Component({

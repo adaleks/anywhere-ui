@@ -82,6 +82,69 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
 'checked', 'valueChange', undefined);
 
 
+export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defineContainer<JSX.AnyDialog>('any-dialog', undefined, [
+  'visible',
+  'header',
+  'modal',
+  'dismissableMask',
+  'closeOnEscape',
+  'closable',
+  'showHeader',
+  'blockScroll',
+  'width',
+  'height',
+  'position',
+  'anyStyle',
+  'styleClass',
+  'maskStyleClass',
+  'contentStyleClass',
+  'headerStyleClass',
+  'ariaLabel',
+  'ariaLabelledBy',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'visibleChange',
+  'aOnShow',
+  'aOnHide'
+], [
+  'visibleChange',
+  'aOnShow',
+  'aOnHide'
+]);
+
+
+export const AnyDrawer: StencilVueComponent<JSX.AnyDrawer> = /*@__PURE__*/ defineContainer<JSX.AnyDrawer>('any-drawer', undefined, [
+  'visible',
+  'header',
+  'position',
+  'size',
+  'modal',
+  'dismissableMask',
+  'closeOnEscape',
+  'closable',
+  'showHeader',
+  'blockScroll',
+  'anyStyle',
+  'styleClass',
+  'maskStyleClass',
+  'contentStyleClass',
+  'headerStyleClass',
+  'ariaLabel',
+  'ariaLabelledBy',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'visibleChange',
+  'aOnShow',
+  'aOnHide'
+], [
+  'visibleChange',
+  'aOnShow',
+  'aOnHide'
+]);
+
+
 export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDropdown, JSX.AnyDropdown["value"]>('any-dropdown', undefined, [
   'options',
   'optionLabel',

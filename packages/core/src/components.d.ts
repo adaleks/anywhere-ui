@@ -9,6 +9,8 @@ import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { AnywhereStyle } from "./utils/styles";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
+import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 import { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
@@ -28,6 +30,8 @@ export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { AnywhereStyle } from "./utils/styles";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
+export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 export { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
@@ -267,6 +271,245 @@ export namespace Components {
           * @default "on"
          */
         "value": any;
+    }
+    /**
+     * Dialog is a modal or non-modal window positioned over the page.
+     */
+    interface AnyDialog {
+        /**
+          * Inline style of the dialog panel.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the dialog.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * ID of the element that labels the dialog.
+          * @default null
+         */
+        "ariaLabelledBy": string;
+        /**
+          * Whether the page is locked while the dialog is open.
+          * @default true
+         */
+        "blockScroll": boolean;
+        /**
+          * Whether the header close button is shown.
+          * @default true
+         */
+        "closable": boolean;
+        /**
+          * Closes the dialog.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Whether Escape closes the dialog.
+          * @default true
+         */
+        "closeOnEscape": boolean;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass": string;
+        /**
+          * Whether the backdrop closes the dialog.
+          * @default true
+         */
+        "dismissableMask": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Dialog title. The `header` slot can be used for custom markup.
+          * @default null
+         */
+        "header": string;
+        /**
+          * Style class of the header.
+          * @default null
+         */
+        "headerStyleClass": string;
+        /**
+          * Maximum height of the dialog.
+          * @default "auto"
+         */
+        "height": string;
+        /**
+          * Style class of the backdrop.
+          * @default null
+         */
+        "maskStyleClass": string;
+        /**
+          * Whether the dialog is modal (focus trap and scroll lock).
+          * @default true
+         */
+        "modal": boolean;
+        /**
+          * Opens the dialog.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Position of the dialog in the viewport.
+          * @default "center"
+         */
+        "position": "center" | "top" | "bottom";
+        /**
+          * Pass Through options for the dialog sections.
+          * @default null
+         */
+        "pt"?: AnyDialogPassThroughOptions;
+        /**
+          * Whether the header is rendered.
+          * @default true
+         */
+        "showHeader": boolean;
+        /**
+          * Style class of the dialog panel.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Toggles the dialog.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the dialog is visible.
+          * @default false
+         */
+        "visible": boolean;
+        /**
+          * Width of the dialog, for example `32rem` or `min(90vw, 48rem)`.
+          * @default "min(90vw, 32rem)"
+         */
+        "width": string;
+    }
+    /**
+     * Drawer is a panel displayed from an edge of the screen.
+     */
+    interface AnyDrawer {
+        /**
+          * Inline style of the drawer panel.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the drawer.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * ID of the element that labels the drawer.
+          * @default null
+         */
+        "ariaLabelledBy": string;
+        /**
+          * Whether the page is locked while the drawer is open.
+          * @default true
+         */
+        "blockScroll": boolean;
+        /**
+          * Whether the header close button is shown.
+          * @default true
+         */
+        "closable": boolean;
+        /**
+          * Closes the drawer.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Whether Escape closes the drawer.
+          * @default true
+         */
+        "closeOnEscape": boolean;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass": string;
+        /**
+          * Whether the backdrop closes the drawer.
+          * @default true
+         */
+        "dismissableMask": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Header title. The `header` slot can be used for custom markup.
+          * @default null
+         */
+        "header": string;
+        /**
+          * Style class of the header.
+          * @default null
+         */
+        "headerStyleClass": string;
+        /**
+          * Style class of the backdrop.
+          * @default null
+         */
+        "maskStyleClass": string;
+        /**
+          * Whether the drawer is modal (focus trap and scroll lock).
+          * @default true
+         */
+        "modal": boolean;
+        /**
+          * Opens the drawer.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Edge of the screen the drawer opens from.
+          * @default "right"
+         */
+        "position": "left" | "right" | "top" | "bottom";
+        /**
+          * Pass Through options for the drawer sections.
+          * @default null
+         */
+        "pt"?: AnyDrawerPassThroughOptions;
+        /**
+          * Whether the header is rendered.
+          * @default true
+         */
+        "showHeader": boolean;
+        /**
+          * Width for left/right drawers or height for top/bottom drawers.
+          * @default "20rem"
+         */
+        "size": string;
+        /**
+          * Style class of the drawer panel.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Toggles the drawer.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the drawer is visible.
+          * @default false
+         */
+        "visible": boolean;
     }
     /**
      * Dropdown, also known as Select, is used to choose an item from a collection of options.
@@ -1835,6 +2078,14 @@ export interface AnyCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyCheckboxElement;
 }
+export interface AnyDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyDialogElement;
+}
+export interface AnyDrawerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyDrawerElement;
+}
 export interface AnyDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyDropdownElement;
@@ -1966,6 +2217,50 @@ declare global {
     var HTMLAnyCheckboxElement: {
         prototype: HTMLAnyCheckboxElement;
         new (): HTMLAnyCheckboxElement;
+    };
+    interface HTMLAnyDialogElementEventMap {
+        "visibleChange": boolean;
+        "aOnShow": void;
+        "aOnHide": void;
+    }
+    /**
+     * Dialog is a modal or non-modal window positioned over the page.
+     */
+    interface HTMLAnyDialogElement extends Components.AnyDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyDialogElementEventMap>(type: K, listener: (this: HTMLAnyDialogElement, ev: AnyDialogCustomEvent<HTMLAnyDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyDialogElementEventMap>(type: K, listener: (this: HTMLAnyDialogElement, ev: AnyDialogCustomEvent<HTMLAnyDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyDialogElement: {
+        prototype: HTMLAnyDialogElement;
+        new (): HTMLAnyDialogElement;
+    };
+    interface HTMLAnyDrawerElementEventMap {
+        "visibleChange": boolean;
+        "aOnShow": void;
+        "aOnHide": void;
+    }
+    /**
+     * Drawer is a panel displayed from an edge of the screen.
+     */
+    interface HTMLAnyDrawerElement extends Components.AnyDrawer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyDrawerElementEventMap>(type: K, listener: (this: HTMLAnyDrawerElement, ev: AnyDrawerCustomEvent<HTMLAnyDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyDrawerElementEventMap>(type: K, listener: (this: HTMLAnyDrawerElement, ev: AnyDrawerCustomEvent<HTMLAnyDrawerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyDrawerElement: {
+        prototype: HTMLAnyDrawerElement;
+        new (): HTMLAnyDrawerElement;
     };
     interface HTMLAnyDropdownElementEventMap {
         "valueChange": any;
@@ -2745,6 +3040,8 @@ declare global {
         "any-badge-overlay": HTMLAnyBadgeOverlayElement;
         "any-button": HTMLAnyButtonElement;
         "any-checkbox": HTMLAnyCheckboxElement;
+        "any-dialog": HTMLAnyDialogElement;
+        "any-drawer": HTMLAnyDrawerElement;
         "any-dropdown": HTMLAnyDropdownElement;
         "any-input-number": HTMLAnyInputNumberElement;
         "any-input-switch": HTMLAnyInputSwitchElement;
@@ -3076,6 +3373,245 @@ declare namespace LocalJSX {
           * @default "on"
          */
         "value"?: any;
+    }
+    /**
+     * Dialog is a modal or non-modal window positioned over the page.
+     */
+    interface AnyDialog {
+        /**
+          * Inline style of the dialog panel.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the dialog.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * ID of the element that labels the dialog.
+          * @default null
+         */
+        "ariaLabelledBy"?: string;
+        /**
+          * Whether the page is locked while the dialog is open.
+          * @default true
+         */
+        "blockScroll"?: boolean;
+        /**
+          * Whether the header close button is shown.
+          * @default true
+         */
+        "closable"?: boolean;
+        /**
+          * Whether Escape closes the dialog.
+          * @default true
+         */
+        "closeOnEscape"?: boolean;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass"?: string;
+        /**
+          * Whether the backdrop closes the dialog.
+          * @default true
+         */
+        "dismissableMask"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Dialog title. The `header` slot can be used for custom markup.
+          * @default null
+         */
+        "header"?: string;
+        /**
+          * Style class of the header.
+          * @default null
+         */
+        "headerStyleClass"?: string;
+        /**
+          * Maximum height of the dialog.
+          * @default "auto"
+         */
+        "height"?: string;
+        /**
+          * Style class of the backdrop.
+          * @default null
+         */
+        "maskStyleClass"?: string;
+        /**
+          * Whether the dialog is modal (focus trap and scroll lock).
+          * @default true
+         */
+        "modal"?: boolean;
+        /**
+          * Emitted after the dialog becomes hidden.
+         */
+        "onAOnHide"?: (event: AnyDialogCustomEvent<void>) => void;
+        /**
+          * Emitted after the dialog becomes visible.
+         */
+        "onAOnShow"?: (event: AnyDialogCustomEvent<void>) => void;
+        /**
+          * Emitted when visibility changes.
+         */
+        "onVisibleChange"?: (event: AnyDialogCustomEvent<boolean>) => void;
+        /**
+          * Position of the dialog in the viewport.
+          * @default "center"
+         */
+        "position"?: "center" | "top" | "bottom";
+        /**
+          * Pass Through options for the dialog sections.
+          * @default null
+         */
+        "pt"?: AnyDialogPassThroughOptions;
+        /**
+          * Whether the header is rendered.
+          * @default true
+         */
+        "showHeader"?: boolean;
+        /**
+          * Style class of the dialog panel.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the dialog is visible.
+          * @default false
+         */
+        "visible"?: boolean;
+        /**
+          * Width of the dialog, for example `32rem` or `min(90vw, 48rem)`.
+          * @default "min(90vw, 32rem)"
+         */
+        "width"?: string;
+    }
+    /**
+     * Drawer is a panel displayed from an edge of the screen.
+     */
+    interface AnyDrawer {
+        /**
+          * Inline style of the drawer panel.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the drawer.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * ID of the element that labels the drawer.
+          * @default null
+         */
+        "ariaLabelledBy"?: string;
+        /**
+          * Whether the page is locked while the drawer is open.
+          * @default true
+         */
+        "blockScroll"?: boolean;
+        /**
+          * Whether the header close button is shown.
+          * @default true
+         */
+        "closable"?: boolean;
+        /**
+          * Whether Escape closes the drawer.
+          * @default true
+         */
+        "closeOnEscape"?: boolean;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass"?: string;
+        /**
+          * Whether the backdrop closes the drawer.
+          * @default true
+         */
+        "dismissableMask"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Header title. The `header` slot can be used for custom markup.
+          * @default null
+         */
+        "header"?: string;
+        /**
+          * Style class of the header.
+          * @default null
+         */
+        "headerStyleClass"?: string;
+        /**
+          * Style class of the backdrop.
+          * @default null
+         */
+        "maskStyleClass"?: string;
+        /**
+          * Whether the drawer is modal (focus trap and scroll lock).
+          * @default true
+         */
+        "modal"?: boolean;
+        /**
+          * Emitted after the drawer becomes hidden.
+         */
+        "onAOnHide"?: (event: AnyDrawerCustomEvent<void>) => void;
+        /**
+          * Emitted after the drawer becomes visible.
+         */
+        "onAOnShow"?: (event: AnyDrawerCustomEvent<void>) => void;
+        /**
+          * Emitted when visibility changes.
+         */
+        "onVisibleChange"?: (event: AnyDrawerCustomEvent<boolean>) => void;
+        /**
+          * Edge of the screen the drawer opens from.
+          * @default "right"
+         */
+        "position"?: "left" | "right" | "top" | "bottom";
+        /**
+          * Pass Through options for the drawer sections.
+          * @default null
+         */
+        "pt"?: AnyDrawerPassThroughOptions;
+        /**
+          * Whether the header is rendered.
+          * @default true
+         */
+        "showHeader"?: boolean;
+        /**
+          * Width for left/right drawers or height for top/bottom drawers.
+          * @default "20rem"
+         */
+        "size"?: string;
+        /**
+          * Style class of the drawer panel.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the drawer is visible.
+          * @default false
+         */
+        "visible"?: boolean;
     }
     /**
      * Dropdown, also known as Select, is used to choose an item from a collection of options.
@@ -4836,6 +5372,47 @@ declare namespace LocalJSX {
         "styleClass": string;
         "value": string;
     }
+    interface AnyDialogAttributes {
+        "visible": boolean;
+        "header": string;
+        "modal": boolean;
+        "dismissableMask": boolean;
+        "closeOnEscape": boolean;
+        "closable": boolean;
+        "showHeader": boolean;
+        "blockScroll": boolean;
+        "width": string;
+        "height": string;
+        "position": "center" | "top" | "bottom";
+        "anyStyle": string;
+        "styleClass": string;
+        "maskStyleClass": string;
+        "contentStyleClass": string;
+        "headerStyleClass": string;
+        "ariaLabel": string;
+        "ariaLabelledBy": string;
+        "unstyled": boolean;
+    }
+    interface AnyDrawerAttributes {
+        "visible": boolean;
+        "header": string;
+        "position": "left" | "right" | "top" | "bottom";
+        "size": string;
+        "modal": boolean;
+        "dismissableMask": boolean;
+        "closeOnEscape": boolean;
+        "closable": boolean;
+        "showHeader": boolean;
+        "blockScroll": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "maskStyleClass": string;
+        "contentStyleClass": string;
+        "headerStyleClass": string;
+        "ariaLabel": string;
+        "ariaLabelledBy": string;
+        "unstyled": boolean;
+    }
     interface AnyDropdownAttributes {
         "optionLabel": string;
         "inputId": string;
@@ -5365,6 +5942,8 @@ declare namespace LocalJSX {
         "any-badge-overlay": Omit<AnyBadgeOverlay, keyof AnyBadgeOverlayAttributes> & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes]?: AnyBadgeOverlay[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `attr:${K}`]?: AnyBadgeOverlayAttributes[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `prop:${K}`]?: AnyBadgeOverlay[K] };
         "any-button": Omit<AnyButton, keyof AnyButtonAttributes> & { [K in keyof AnyButton & keyof AnyButtonAttributes]?: AnyButton[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `attr:${K}`]?: AnyButtonAttributes[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `prop:${K}`]?: AnyButton[K] };
         "any-checkbox": Omit<AnyCheckbox, keyof AnyCheckboxAttributes> & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes]?: AnyCheckbox[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `attr:${K}`]?: AnyCheckboxAttributes[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `prop:${K}`]?: AnyCheckbox[K] };
+        "any-dialog": Omit<AnyDialog, keyof AnyDialogAttributes> & { [K in keyof AnyDialog & keyof AnyDialogAttributes]?: AnyDialog[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `attr:${K}`]?: AnyDialogAttributes[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `prop:${K}`]?: AnyDialog[K] };
+        "any-drawer": Omit<AnyDrawer, keyof AnyDrawerAttributes> & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes]?: AnyDrawer[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `attr:${K}`]?: AnyDrawerAttributes[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `prop:${K}`]?: AnyDrawer[K] };
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
         "any-input-number": Omit<AnyInputNumber, keyof AnyInputNumberAttributes> & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes]?: AnyInputNumber[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `attr:${K}`]?: AnyInputNumberAttributes[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `prop:${K}`]?: AnyInputNumber[K] };
         "any-input-switch": Omit<AnyInputSwitch, keyof AnyInputSwitchAttributes> & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes]?: AnyInputSwitch[K] } & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes as `attr:${K}`]?: AnyInputSwitchAttributes[K] } & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes as `prop:${K}`]?: AnyInputSwitch[K] };
@@ -5468,6 +6047,14 @@ declare module "@stencil/core" {
              * Checkbox is an extension to the standard checkbox element with theming.
              */
             "any-checkbox": LocalJSX.IntrinsicElements["any-checkbox"] & JSXBase.HTMLAttributes<HTMLAnyCheckboxElement>;
+            /**
+             * Dialog is a modal or non-modal window positioned over the page.
+             */
+            "any-dialog": LocalJSX.IntrinsicElements["any-dialog"] & JSXBase.HTMLAttributes<HTMLAnyDialogElement>;
+            /**
+             * Drawer is a panel displayed from an edge of the screen.
+             */
+            "any-drawer": LocalJSX.IntrinsicElements["any-drawer"] & JSXBase.HTMLAttributes<HTMLAnyDrawerElement>;
             /**
              * Dropdown, also known as Select, is used to choose an item from a collection of options.
              */

@@ -56,6 +56,7 @@ mount(App, { target: document.getElementById("app")! });
 Every wrapper supports:
 
 - `bind:value` (or `bind:checked` for the boolean controls)
+- `bind:visible` for `AnyDialog` and `AnyDrawer`
 - `onValueChange` callback when you need the raw `CustomEvent`
 - normal attributes such as `class`, `id`, `style` and ARIA attributes
 - array/object props (`options`, `items`) applied as DOM properties
@@ -64,7 +65,7 @@ Every wrapper supports:
 
 `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyInputSwitch`, `AnyCheckbox`,
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyTabView`,
-`AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyRippleEffect`.
+`AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyRippleEffect`, `AnyDialog`, `AnyDrawer`.
 
 ## Typing the raw custom elements
 
