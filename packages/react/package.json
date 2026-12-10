@@ -1,7 +1,7 @@
 {
   "name": "@anywhere-ui/react",
   "sideEffects": false,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "AnywhereUI integration for React apps",
   "license": "MIT",
   "keywords": [
@@ -55,7 +55,7 @@
   },
   "buildnum": "0",
   "dependencies": {
-    "@anywhere-ui/core": "^0.5.0",
+    "@anywhere-ui/core": "^0.6.0",
     "@anywhere-ui/flex": "^1.0.2",
     "@stencil/react-output-target": "^1.8.1"
   }

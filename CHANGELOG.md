@@ -1,5 +1,21 @@
 # Changelog
 
+## [v0.6.0](https://github.com/adaleks/anywhere-ui/tree/v0.6.0) (10/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Show Svelte on the showcase home page [#162](https://github.com/adaleks/anywhere-ui/issues/162)
+- Keep examples versions in sync with core [#163](https://github.com/adaleks/anywhere-ui/issues/163)
+- Expose all component props and events in the examples [#164](https://github.com/adaleks/anywhere-ui/issues/164)
+- Add automated interaction checks for the examples playgrounds [#168](https://github.com/adaleks/anywhere-ui/issues/168)
+
+ **Fixed Bugs:**
+
+- InputNumber crashes with a null locale [#169](https://github.com/adaleks/anywhere-ui/issues/169)
+- InputSwitch can toggle twice on a single click [#170](https://github.com/adaleks/anywhere-ui/issues/170)
+
+---
+
 ## [v0.5.0](https://github.com/adaleks/anywhere-ui/tree/v0.5.0) (08/12/2026)
 
  **Implemented New Features and Enhancements:**

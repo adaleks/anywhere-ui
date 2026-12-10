@@ -1,6 +1,6 @@
 {
   "name": "@anywhere-ui/svelte",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "AnywhereUI integration for Svelte apps.",
   "license": "MIT",
   "type": "module",
@@ -27,7 +27,7 @@
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@anywhere-ui/core": "^0.5.0"
+    "@anywhere-ui/core": "^0.6.0"
   },
   "peerDependencies": {
     "svelte": "^5.0.0"
