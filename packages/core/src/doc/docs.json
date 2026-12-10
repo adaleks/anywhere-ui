@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-08T20:37:53",
+  "timestamp": "2026-12-10T23:20:26",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -1832,6 +1832,1685 @@
           "any-checkbox"
         ]
       }
+    },
+    {
+      "filePath": "src/components/dialog/dialog.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-dialog",
+      "readme": "# any-dialog\n\n\n",
+      "docs": "Dialog is a modal or non-modal window positioned over the page.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "header - Custom header content."
+        },
+        {
+          "name": "slot",
+          "text": "footer - Custom footer content."
+        },
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "mask - The backdrop."
+        },
+        {
+          "name": "part",
+          "text": "wrapper - The positioning wrapper."
+        },
+        {
+          "name": "part",
+          "text": "panel - The dialog panel."
+        },
+        {
+          "name": "part",
+          "text": "header - The header."
+        },
+        {
+          "name": "part",
+          "text": "title - The header title."
+        },
+        {
+          "name": "part",
+          "text": "closeButton - The close button."
+        },
+        {
+          "name": "part",
+          "text": "content - The content area."
+        },
+        {
+          "name": "part",
+          "text": "footer - The footer."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the dialog panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label for the dialog.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabelledBy",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-labelled-by",
+          "reflectToAttr": false,
+          "docs": "ID of the element that labels the dialog.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "blockScroll",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "block-scroll",
+          "reflectToAttr": false,
+          "docs": "Whether the page is locked while the dialog is open.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "closable",
+          "reflectToAttr": false,
+          "docs": "Whether the header close button is shown.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-on-escape",
+          "reflectToAttr": false,
+          "docs": "Whether Escape closes the dialog.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "contentStyleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "content-style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the content area.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dismissableMask",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "dismissable-mask",
+          "reflectToAttr": false,
+          "docs": "Whether the backdrop closes the dialog.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Dialog title. The `header` slot can be used for custom markup.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "headerStyleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header-style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the header.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "height",
+          "reflectToAttr": false,
+          "docs": "Maximum height of the dialog.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"auto\""
+            }
+          ],
+          "default": "\"auto\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "maskStyleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "mask-style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the backdrop.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "modal",
+          "reflectToAttr": false,
+          "docs": "Whether the dialog is modal (focus trap and scroll lock).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "position",
+          "type": "\"bottom\" | \"center\" | \"top\"",
+          "complexType": {
+            "original": "\"center\" | \"top\" | \"bottom\"",
+            "resolved": "\"bottom\" | \"center\" | \"top\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "position",
+          "reflectToAttr": false,
+          "docs": "Position of the dialog in the viewport.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"center\""
+            }
+          ],
+          "default": "\"center\"",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "center",
+              "type": "string"
+            },
+            {
+              "value": "top",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyDialogPassThroughOptions",
+          "complexType": {
+            "original": "AnyDialogPassThroughOptions",
+            "resolved": "AnyDialogPassThroughOptions",
+            "references": {
+              "AnyDialogPassThroughOptions": {
+                "location": "import",
+                "path": "./dialog-pt",
+                "id": "src/components/dialog/dialog-pt.ts::AnyDialogPassThroughOptions",
+                "referenceLocation": "AnyDialogPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the dialog sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyDialogPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showHeader",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-header",
+          "reflectToAttr": false,
+          "docs": "Whether the header is rendered.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the dialog panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "visible",
+          "reflectToAttr": false,
+          "docs": "Whether the dialog is visible.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "width",
+          "reflectToAttr": false,
+          "docs": "Width of the dialog, for example `32rem` or `min(90vw, 48rem)`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"min(90vw, 32rem)\""
+            }
+          ],
+          "default": "\"min(90vw, 32rem)\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Closes the dialog.",
+          "docsTags": []
+        },
+        {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "open() => Promise<void>",
+          "parameters": [],
+          "docs": "Opens the dialog.",
+          "docsTags": []
+        },
+        {
+          "name": "toggle",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "toggle() => Promise<void>",
+          "parameters": [],
+          "docs": "Toggles the dialog.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnHide",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after the dialog becomes hidden.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnShow",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after the dialog becomes visible.",
+          "docsTags": []
+        },
+        {
+          "event": "visibleChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when visibility changes.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The default slot"
+        },
+        {
+          "name": "footer",
+          "docs": "Custom footer content."
+        },
+        {
+          "name": "header",
+          "docs": "Custom header content."
+        }
+      ],
+      "parts": [
+        {
+          "name": "closeButton",
+          "docs": "The close button."
+        },
+        {
+          "name": "content",
+          "docs": "The content area."
+        },
+        {
+          "name": "footer",
+          "docs": "The footer."
+        },
+        {
+          "name": "header",
+          "docs": "The header."
+        },
+        {
+          "name": "mask",
+          "docs": "The backdrop."
+        },
+        {
+          "name": "panel",
+          "docs": "The dialog panel."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        },
+        {
+          "name": "title",
+          "docs": "The header title."
+        },
+        {
+          "name": "wrapper",
+          "docs": "The positioning wrapper."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/drawer/drawer.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-drawer",
+      "readme": "# any-drawer\n\n\n",
+      "docs": "Drawer is a panel displayed from an edge of the screen.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "header - Custom header content."
+        },
+        {
+          "name": "slot",
+          "text": "footer - Custom footer content."
+        },
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "mask - The backdrop."
+        },
+        {
+          "name": "part",
+          "text": "panel - The drawer panel."
+        },
+        {
+          "name": "part",
+          "text": "header - The header."
+        },
+        {
+          "name": "part",
+          "text": "title - The header title."
+        },
+        {
+          "name": "part",
+          "text": "closeButton - The close button."
+        },
+        {
+          "name": "part",
+          "text": "content - The content area."
+        },
+        {
+          "name": "part",
+          "text": "footer - The footer."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the drawer panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label for the drawer.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabelledBy",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-labelled-by",
+          "reflectToAttr": false,
+          "docs": "ID of the element that labels the drawer.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "blockScroll",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "block-scroll",
+          "reflectToAttr": false,
+          "docs": "Whether the page is locked while the drawer is open.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "closable",
+          "reflectToAttr": false,
+          "docs": "Whether the header close button is shown.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-on-escape",
+          "reflectToAttr": false,
+          "docs": "Whether Escape closes the drawer.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "contentStyleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "content-style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the content area.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dismissableMask",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "dismissable-mask",
+          "reflectToAttr": false,
+          "docs": "Whether the backdrop closes the drawer.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Header title. The `header` slot can be used for custom markup.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "headerStyleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header-style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the header.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "maskStyleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "mask-style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the backdrop.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "modal",
+          "reflectToAttr": false,
+          "docs": "Whether the drawer is modal (focus trap and scroll lock).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "position",
+          "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+          "complexType": {
+            "original": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+            "resolved": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "position",
+          "reflectToAttr": false,
+          "docs": "Edge of the screen the drawer opens from.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"right\""
+            }
+          ],
+          "default": "\"right\"",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "left",
+              "type": "string"
+            },
+            {
+              "value": "right",
+              "type": "string"
+            },
+            {
+              "value": "top",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyDrawerPassThroughOptions",
+          "complexType": {
+            "original": "AnyDrawerPassThroughOptions",
+            "resolved": "AnyDrawerPassThroughOptions",
+            "references": {
+              "AnyDrawerPassThroughOptions": {
+                "location": "import",
+                "path": "./drawer-pt",
+                "id": "src/components/drawer/drawer-pt.ts::AnyDrawerPassThroughOptions",
+                "referenceLocation": "AnyDrawerPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the drawer sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyDrawerPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showHeader",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-header",
+          "reflectToAttr": false,
+          "docs": "Whether the header is rendered.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Width for left/right drawers or height for top/bottom drawers.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"20rem\""
+            }
+          ],
+          "default": "\"20rem\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the drawer panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "visible",
+          "reflectToAttr": false,
+          "docs": "Whether the drawer is visible.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Closes the drawer.",
+          "docsTags": []
+        },
+        {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "open() => Promise<void>",
+          "parameters": [],
+          "docs": "Opens the drawer.",
+          "docsTags": []
+        },
+        {
+          "name": "toggle",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "toggle() => Promise<void>",
+          "parameters": [],
+          "docs": "Toggles the drawer.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnHide",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after the drawer becomes hidden.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnShow",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after the drawer becomes visible.",
+          "docsTags": []
+        },
+        {
+          "event": "visibleChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when visibility changes.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The default slot"
+        },
+        {
+          "name": "footer",
+          "docs": "Custom footer content."
+        },
+        {
+          "name": "header",
+          "docs": "Custom header content."
+        }
+      ],
+      "parts": [
+        {
+          "name": "closeButton",
+          "docs": "The close button."
+        },
+        {
+          "name": "content",
+          "docs": "The content area."
+        },
+        {
+          "name": "footer",
+          "docs": "The footer."
+        },
+        {
+          "name": "header",
+          "docs": "The header."
+        },
+        {
+          "name": "mask",
+          "docs": "The backdrop."
+        },
+        {
+          "name": "panel",
+          "docs": "The drawer panel."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        },
+        {
+          "name": "title",
+          "docs": "The header title."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "src/components/dropdown/dropdown.tsx",
@@ -18175,6 +19854,16 @@
       "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
       "docstring": "Pass Through options for the checkbox.",
       "path": "src/components/checkbox/checkbox-pt.ts"
+    },
+    "src/components/dialog/dialog-pt.ts::AnyDialogPassThroughOptions": {
+      "declaration": "export interface AnyDialogPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel wrapper. */\n  wrapper?: PTSection;\n  /** Dialog panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n}",
+      "docstring": "Pass Through options for the dialog.",
+      "path": "src/components/dialog/dialog-pt.ts"
+    },
+    "src/components/drawer/drawer-pt.ts::AnyDrawerPassThroughOptions": {
+      "declaration": "export interface AnyDrawerPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n}",
+      "docstring": "Pass Through options for the drawer.",
+      "path": "src/components/drawer/drawer-pt.ts"
     },
     "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
       "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n}",

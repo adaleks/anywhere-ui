@@ -14,6 +14,8 @@ import { AnyBadge as AnyBadgeElement, defineCustomElement as defineAnyBadge } fr
 import { AnyBadgeOverlay as AnyBadgeOverlayElement, defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { AnyButton as AnyButtonElement, defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
 import { AnyCheckbox as AnyCheckboxElement, defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
+import { AnyDialog as AnyDialogElement, defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/components/any-dialog.js';
+import { AnyDrawer as AnyDrawerElement, defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement, defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
 import { AnyInputNumber as AnyInputNumberElement, defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
 import { AnyInputSwitch as AnyInputSwitchElement, defineCustomElement as defineAnyInputSwitch } from '@anywhere-ui/core/dist/components/any-input-switch.js';
@@ -98,7 +100,7 @@ import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defin
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -159,6 +161,44 @@ export const AnyCheckbox: StencilReactComponent<AnyCheckboxElement, AnyCheckboxE
       onAOnBlur: 'aOnBlur'
     } as AnyCheckboxEvents,
     defineCustomElement: defineAnyCheckbox,
+});
+
+export type AnyDialogEvents = {
+  onVisibleChange: EventName<AnyDialogCustomEvent<boolean>>,
+  onAOnShow: EventName<AnyDialogCustomEvent<void>>,
+  onAOnHide: EventName<AnyDialogCustomEvent<void>>
+};
+
+export const AnyDialog: StencilReactComponent<AnyDialogElement, AnyDialogEvents, Components.AnyDialog> = /*@__PURE__*/ createComponent<AnyDialogElement, AnyDialogEvents, Components.AnyDialog>({
+    tagName: 'any-dialog',
+    elementClass: AnyDialogElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onVisibleChange: 'visibleChange',
+      onAOnShow: 'aOnShow',
+      onAOnHide: 'aOnHide'
+    } as AnyDialogEvents,
+    defineCustomElement: defineAnyDialog,
+});
+
+export type AnyDrawerEvents = {
+  onVisibleChange: EventName<AnyDrawerCustomEvent<boolean>>,
+  onAOnShow: EventName<AnyDrawerCustomEvent<void>>,
+  onAOnHide: EventName<AnyDrawerCustomEvent<void>>
+};
+
+export const AnyDrawer: StencilReactComponent<AnyDrawerElement, AnyDrawerEvents, Components.AnyDrawer> = /*@__PURE__*/ createComponent<AnyDrawerElement, AnyDrawerEvents, Components.AnyDrawer>({
+    tagName: 'any-drawer',
+    elementClass: AnyDrawerElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onVisibleChange: 'visibleChange',
+      onAOnShow: 'aOnShow',
+      onAOnHide: 'aOnHide'
+    } as AnyDrawerEvents,
+    defineCustomElement: defineAnyDrawer,
 });
 
 export type AnyDropdownEvents = {

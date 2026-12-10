@@ -1,0 +1,236 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  position: fixed;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 1000;
+
+  .any-drawer-mask {
+    display: none;
+  }
+}
+
+:host(.any-drawer-open) {
+  .any-drawer-mask {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--maskbg);
+    pointer-events: auto;
+    animation: any-drawer-mask-in 0.15s ease-out;
+  }
+
+  .any-drawer {
+    pointer-events: auto;
+  }
+}
+
+:host(:not(.any-drawer-open)) .any-drawer {
+  display: none !important;
+}
+
+.any-drawer-mask-passive {
+  display: none !important;
+}
+
+.any-drawer {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text-color);
+  background: var(--surface-overlay, var(--surface-f));
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+  outline: none;
+  max-width: 100vw;
+  max-height: 100vh;
+
+  &[hidden],
+  &.any-overlay-hidden {
+    display: none !important;
+  }
+
+  &[data-any-overlay-state="closing"] {
+    opacity: 0;
+    transition: opacity 0.14s ease-in;
+  }
+}
+
+.any-drawer-left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-right: 1px solid var(--surface-border);
+  animation: any-drawer-left-in 0.18s ease-out;
+
+  &[data-any-overlay-state="closing"] {
+    transform: translateX(-100%);
+    transition:
+      transform 0.16s ease-in,
+      opacity 0.14s ease-in;
+  }
+}
+
+.any-drawer-right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-left: 1px solid var(--surface-border);
+  animation: any-drawer-right-in 0.18s ease-out;
+
+  &[data-any-overlay-state="closing"] {
+    transform: translateX(100%);
+    transition:
+      transform 0.16s ease-in,
+      opacity 0.14s ease-in;
+  }
+}
+
+.any-drawer-top {
+  top: 0;
+  right: 0;
+  left: 0;
+  border-bottom: 1px solid var(--surface-border);
+  animation: any-drawer-top-in 0.18s ease-out;
+
+  &[data-any-overlay-state="closing"] {
+    transform: translateY(-100%);
+    transition:
+      transform 0.16s ease-in,
+      opacity 0.14s ease-in;
+  }
+}
+
+.any-drawer-bottom {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-top: 1px solid var(--surface-border);
+  animation: any-drawer-bottom-in 0.18s ease-out;
+
+  &[data-any-overlay-state="closing"] {
+    transform: translateY(100%);
+    transition:
+      transform 0.16s ease-in,
+      opacity 0.14s ease-in;
+  }
+}
+
+.any-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.any-drawer-title {
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.any-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--border-radius);
+  color: var(--text-color-secondary);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+  flex: 0 0 auto;
+
+  &:hover {
+    color: var(--text-color);
+    background: var(--surface-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+}
+
+.any-drawer-content {
+  min-height: 0;
+  overflow: auto;
+  flex: 1 1 auto;
+  padding: 1.1rem;
+  color: var(--text-color);
+}
+
+.any-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.8rem 1.1rem;
+  border-top: 1px solid var(--surface-border);
+
+  &:empty {
+    display: none;
+  }
+}
+
+@keyframes any-drawer-mask-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes any-drawer-left-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes any-drawer-right-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes any-drawer-top-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes any-drawer-bottom-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.any-drawer-open) .any-drawer-mask,
+  .any-drawer,
+  .any-drawer[data-any-overlay-state="closing"] {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}

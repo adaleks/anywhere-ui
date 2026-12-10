@@ -40,6 +40,7 @@ disconnectedCallback() {
 | `panel` | required | Element rendered by the component |
 | `anchor` | none | Element used for positioning |
 | `appendTo` | `document.body` | Portal target, or a function returning it |
+| `portal` | `true` | Set `false` to keep the panel inside the component shadow root |
 | `placement` | `bottom-start` | Preferred side; flips when it does not fit |
 | `offset` | `0` | Gap between anchor and panel |
 | `padding` | `8` | Minimum viewport padding |
