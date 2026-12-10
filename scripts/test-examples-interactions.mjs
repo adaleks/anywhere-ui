@@ -119,8 +119,23 @@ const interactions = {
     }
   },
   async badge(framework, id) {
+    const selector = `#${id} any-badge`;
+    await page
+      .waitForFunction(
+        (query) => {
+          const element = document.querySelector(query);
+          const text =
+            element?.shadowRoot?.textContent || element?.textContent || "";
+          return (
+            element?.classList.contains("hydrated") && text.trim().length > 0
+          );
+        },
+        selector,
+        { timeout: 4_000 }
+      )
+      .catch(() => undefined);
     const text = await page
-      .locator(`#${id} any-badge`)
+      .locator(selector)
       .evaluate((element) => element.shadowRoot?.textContent || element.textContent);
     if (!text.trim()) {
       fail(`${framework}/#${id}: badge is empty`);
