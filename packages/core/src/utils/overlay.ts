@@ -118,10 +118,11 @@ export const computeOverlayPosition = (
   const offset = options.offset ?? 0;
   const padding = options.padding ?? 8;
   const requested = options.placement ?? "bottom-start";
-  const [side, align = "start"] = requested.split("-") as [
+  const [side, explicitAlign] = requested.split("-") as [
     string,
     "start" | "end" | undefined
   ];
+  const align = explicitAlign ?? "center";
 
   const anchorRight = rightOf(anchor);
   const anchorBottom = bottomOf(anchor);
@@ -453,6 +454,20 @@ export class OverlayController {
     this.panel.style.top = `${position.top}px`;
     this.panel.style.left = `${position.left}px`;
     this.panel.setAttribute("data-any-overlay-placement", position.placement);
+  }
+
+  /** Updates the preferred placement and repositions an open panel. */
+  setPlacement(placement: OverlayPlacement) {
+    this.options.placement = placement;
+    this.updatePosition();
+  }
+
+  setDismissOnEscape(value: boolean) {
+    this.options.dismissOnEscape = value;
+  }
+
+  setDismissOnOutsideClick(value: boolean) {
+    this.options.dismissOnOutsideClick = value;
   }
 
   destroy() {

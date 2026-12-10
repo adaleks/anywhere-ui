@@ -1,0 +1,69 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  display: inline-block;
+}
+
+.any-tooltip {
+  position: fixed;
+  z-index: 1100;
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: 0.42rem 0.62rem;
+  color: var(--text-color);
+  background: var(--surface-overlay, var(--surface-f));
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  pointer-events: none;
+
+  &[hidden],
+  &.any-overlay-hidden {
+    display: none !important;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 5px solid transparent;
+  }
+
+  &[data-any-overlay-placement^="top"]::after {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top-color: var(--surface-border);
+    margin-top: -1px;
+  }
+
+  &[data-any-overlay-placement^="bottom"]::after {
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-bottom-color: var(--surface-border);
+    margin-bottom: -1px;
+  }
+
+  &[data-any-overlay-placement^="left"]::after {
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left-color: var(--surface-border);
+    margin-left: -1px;
+  }
+
+  &[data-any-overlay-placement^="right"]::after {
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-right-color: var(--surface-border);
+    margin-right: -1px;
+  }
+}
+
+.any-tooltip-content {
+  overflow-wrap: anywhere;
+}

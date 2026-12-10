@@ -42,7 +42,7 @@ describe("computeOverlayPosition", () => {
     );
 
     expect(result.top).toBe(112);
-    expect(result.placement).toBe("top-start");
+    expect(result.placement).toBe("top");
   });
 
   it("shifts a panel back into the viewport", () => {

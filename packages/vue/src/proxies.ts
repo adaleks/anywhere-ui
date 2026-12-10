@@ -429,6 +429,29 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
 'value', 'valueChange', undefined);
 
 
+export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ defineContainer<JSX.AnyPopover>('any-popover', undefined, [
+  'visible',
+  'target',
+  'position',
+  'dismissable',
+  'closeOnEscape',
+  'anyStyle',
+  'styleClass',
+  'contentStyleClass',
+  'ariaLabel',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'visibleChange',
+  'aOnShow',
+  'aOnHide'
+], [
+  'visibleChange',
+  'aOnShow',
+  'aOnHide'
+]);
+
+
 export const AnyRadioButton: StencilVueComponent<JSX.AnyRadioButton, JSX.AnyRadioButton["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyRadioButton, JSX.AnyRadioButton["value"]>('any-radio-button', undefined, [
   'value',
   'inputId',
@@ -489,6 +512,28 @@ export const AnyTabView: StencilVueComponent<JSX.AnyTabView> = /*@__PURE__*/ def
   'pt',
   'unstyled',
   'externalStyles'
+]);
+
+
+export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ defineContainer<JSX.AnyTooltip>('any-tooltip', undefined, [
+  'content',
+  'target',
+  'position',
+  'showDelay',
+  'hideDelay',
+  'disabled',
+  'anyStyle',
+  'styleClass',
+  'contentStyleClass',
+  'ariaLabel',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnShow',
+  'aOnHide'
+], [
+  'aOnShow',
+  'aOnHide'
 ]);
 
 

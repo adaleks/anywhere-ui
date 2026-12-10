@@ -20,11 +20,14 @@ import { TextareaChangeEventDetail } from "./components/input-textarea/input-tex
 import { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+import { OverlayPlacement } from "./utils/overlay";
+import { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 import { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { AnywhereStyle } from "./utils/styles";
@@ -41,11 +44,14 @@ export { TextareaChangeEventDetail } from "./components/input-textarea/input-tex
 export { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+export { OverlayPlacement } from "./utils/overlay";
+export { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 export { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+export { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 export { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export namespace Components {
     /**
@@ -1467,6 +1473,84 @@ export namespace Components {
          */
         "visible": boolean;
     }
+    /**
+     * Popover displays interactive content anchored to a trigger.
+     * Use a `trigger` slot or the `target` prop. The default slot is the content.
+     */
+    interface AnyPopover {
+        /**
+          * Inline style of the popover panel.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the popover.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Closes the popover.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Whether Escape closes the popover.
+          * @default true
+         */
+        "closeOnEscape": boolean;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass": string;
+        /**
+          * Whether clicking outside closes the popover.
+          * @default true
+         */
+        "dismissable": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Preferred placement relative to the trigger.
+          * @default "bottom-start"
+         */
+        "position": OverlayPlacement;
+        /**
+          * Pass Through options for the popover sections.
+          * @default null
+         */
+        "pt"?: AnyPopoverPassThroughOptions;
+        /**
+          * Opens the popover.
+         */
+        "show": () => Promise<void>;
+        /**
+          * Style class of the popover panel.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Optional external trigger. Defaults to the element with `slot="trigger"`.
+          * @default null
+         */
+        "target": HTMLElement;
+        /**
+          * Toggles the popover.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the popover is visible.
+          * @default false
+         */
+        "visible": boolean;
+    }
     interface AnyRadioButton {
         /**
           * Inline style of the component.
@@ -1631,6 +1715,86 @@ export namespace Components {
           * @default null
          */
         "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Tooltip displays a short description while a trigger is hovered or focused.
+     * The default slot is the trigger. The `content` slot can be used for rich
+     * content; otherwise use the `content` prop.
+     */
+    interface AnyTooltip {
+        /**
+          * Inline style of the tooltip panel.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the tooltip.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Plain text tooltip content.
+          * @default null
+         */
+        "content": string;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass": string;
+        /**
+          * Disables the tooltip.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Hides the tooltip.
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Delay before hiding the tooltip.
+          * @default 0
+         */
+        "hideDelay": number;
+        /**
+          * Preferred tooltip side.
+          * @default "top"
+         */
+        "position": "top" | "bottom" | "left" | "right";
+        /**
+          * Pass Through options for the tooltip sections.
+          * @default null
+         */
+        "pt"?: AnyTooltipPassThroughOptions;
+        /**
+          * Shows the tooltip.
+         */
+        "show": () => Promise<void>;
+        /**
+          * Delay before showing the tooltip.
+          * @default 0
+         */
+        "showDelay": number;
+        /**
+          * Style class of the tooltip panel.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Optional external trigger. Defaults to the host element.
+          * @default null
+         */
+        "target": HTMLElement;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -2118,6 +2282,10 @@ export interface AnyOverlayCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyOverlayElement;
 }
+export interface AnyPopoverCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyPopoverElement;
+}
 export interface AnyRadioButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyRadioButtonElement;
@@ -2125,6 +2293,10 @@ export interface AnyRadioButtonCustomEvent<T> extends CustomEvent<T> {
 export interface AnyRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyRadioGroupElement;
+}
+export interface AnyTooltipCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyTooltipElement;
 }
 export interface AnyVirtualScrollerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2450,6 +2622,29 @@ declare global {
         prototype: HTMLAnyOverlayElement;
         new (): HTMLAnyOverlayElement;
     };
+    interface HTMLAnyPopoverElementEventMap {
+        "visibleChange": boolean;
+        "aOnShow": void;
+        "aOnHide": void;
+    }
+    /**
+     * Popover displays interactive content anchored to a trigger.
+     * Use a `trigger` slot or the `target` prop. The default slot is the content.
+     */
+    interface HTMLAnyPopoverElement extends Components.AnyPopover, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyPopoverElementEventMap>(type: K, listener: (this: HTMLAnyPopoverElement, ev: AnyPopoverCustomEvent<HTMLAnyPopoverElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyPopoverElementEventMap>(type: K, listener: (this: HTMLAnyPopoverElement, ev: AnyPopoverCustomEvent<HTMLAnyPopoverElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyPopoverElement: {
+        prototype: HTMLAnyPopoverElement;
+        new (): HTMLAnyPopoverElement;
+    };
     interface HTMLAnyRadioButtonElementEventMap {
         "aOnSelect": any;
         "aOnFocus": any;
@@ -2506,6 +2701,29 @@ declare global {
     var HTMLAnyTabViewElement: {
         prototype: HTMLAnyTabViewElement;
         new (): HTMLAnyTabViewElement;
+    };
+    interface HTMLAnyTooltipElementEventMap {
+        "aOnShow": void;
+        "aOnHide": void;
+    }
+    /**
+     * Tooltip displays a short description while a trigger is hovered or focused.
+     * The default slot is the trigger. The `content` slot can be used for rich
+     * content; otherwise use the `content` prop.
+     */
+    interface HTMLAnyTooltipElement extends Components.AnyTooltip, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyTooltipElementEventMap>(type: K, listener: (this: HTMLAnyTooltipElement, ev: AnyTooltipCustomEvent<HTMLAnyTooltipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyTooltipElementEventMap>(type: K, listener: (this: HTMLAnyTooltipElement, ev: AnyTooltipCustomEvent<HTMLAnyTooltipElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyTooltipElement: {
+        prototype: HTMLAnyTooltipElement;
+        new (): HTMLAnyTooltipElement;
     };
     interface HTMLAnyVirtualScrollerElementEventMap {
         "scrollingProgress": any;
@@ -3050,11 +3268,13 @@ declare global {
         "any-listbox": HTMLAnyListboxElement;
         "any-multiselect": HTMLAnyMultiselectElement;
         "any-overlay": HTMLAnyOverlayElement;
+        "any-popover": HTMLAnyPopoverElement;
         "any-radio-button": HTMLAnyRadioButtonElement;
         "any-radio-group": HTMLAnyRadioGroupElement;
         "any-ripple-effect": HTMLAnyRippleEffectElement;
         "any-tab-panel": HTMLAnyTabPanelElement;
         "any-tab-view": HTMLAnyTabViewElement;
+        "any-tooltip": HTMLAnyTooltipElement;
         "any-virtual-scroller": HTMLAnyVirtualScrollerElement;
         "app-code": HTMLAppCodeElement;
         "app-config": HTMLAppConfigElement;
@@ -4686,6 +4906,84 @@ declare namespace LocalJSX {
          */
         "visible"?: boolean;
     }
+    /**
+     * Popover displays interactive content anchored to a trigger.
+     * Use a `trigger` slot or the `target` prop. The default slot is the content.
+     */
+    interface AnyPopover {
+        /**
+          * Inline style of the popover panel.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the popover.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Whether Escape closes the popover.
+          * @default true
+         */
+        "closeOnEscape"?: boolean;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass"?: string;
+        /**
+          * Whether clicking outside closes the popover.
+          * @default true
+         */
+        "dismissable"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Emitted after the popover becomes hidden.
+         */
+        "onAOnHide"?: (event: AnyPopoverCustomEvent<void>) => void;
+        /**
+          * Emitted after the popover becomes visible.
+         */
+        "onAOnShow"?: (event: AnyPopoverCustomEvent<void>) => void;
+        /**
+          * Emitted when visibility changes.
+         */
+        "onVisibleChange"?: (event: AnyPopoverCustomEvent<boolean>) => void;
+        /**
+          * Preferred placement relative to the trigger.
+          * @default "bottom-start"
+         */
+        "position"?: OverlayPlacement;
+        /**
+          * Pass Through options for the popover sections.
+          * @default null
+         */
+        "pt"?: AnyPopoverPassThroughOptions;
+        /**
+          * Style class of the popover panel.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Optional external trigger. Defaults to the element with `slot="trigger"`.
+          * @default null
+         */
+        "target"?: HTMLElement;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the popover is visible.
+          * @default false
+         */
+        "visible"?: boolean;
+    }
     interface AnyRadioButton {
         /**
           * Inline style of the component.
@@ -4862,6 +5160,86 @@ declare namespace LocalJSX {
           * @default null
          */
         "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Tooltip displays a short description while a trigger is hovered or focused.
+     * The default slot is the trigger. The `content` slot can be used for rich
+     * content; otherwise use the `content` prop.
+     */
+    interface AnyTooltip {
+        /**
+          * Inline style of the tooltip panel.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the tooltip.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Plain text tooltip content.
+          * @default null
+         */
+        "content"?: string;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "contentStyleClass"?: string;
+        /**
+          * Disables the tooltip.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Delay before hiding the tooltip.
+          * @default 0
+         */
+        "hideDelay"?: number;
+        /**
+          * Emitted when the tooltip becomes hidden.
+         */
+        "onAOnHide"?: (event: AnyTooltipCustomEvent<void>) => void;
+        /**
+          * Emitted when the tooltip becomes visible.
+         */
+        "onAOnShow"?: (event: AnyTooltipCustomEvent<void>) => void;
+        /**
+          * Preferred tooltip side.
+          * @default "top"
+         */
+        "position"?: "top" | "bottom" | "left" | "right";
+        /**
+          * Pass Through options for the tooltip sections.
+          * @default null
+         */
+        "pt"?: AnyTooltipPassThroughOptions;
+        /**
+          * Delay before showing the tooltip.
+          * @default 0
+         */
+        "showDelay"?: number;
+        /**
+          * Style class of the tooltip panel.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Optional external trigger. Defaults to the host element.
+          * @default null
+         */
+        "target"?: HTMLElement;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -5601,6 +5979,17 @@ declare namespace LocalJSX {
         "hideAnimation": string;
         "visible": boolean;
     }
+    interface AnyPopoverAttributes {
+        "visible": boolean;
+        "position": OverlayPlacement;
+        "dismissable": boolean;
+        "closeOnEscape": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "contentStyleClass": string;
+        "ariaLabel": string;
+        "unstyled": boolean;
+    }
     interface AnyRadioButtonAttributes {
         "value": string;
         "inputId": string;
@@ -5633,6 +6022,18 @@ declare namespace LocalJSX {
         "activeIndex": number;
         "anyStyle": string;
         "styleClass": string;
+        "unstyled": boolean;
+    }
+    interface AnyTooltipAttributes {
+        "content": string;
+        "position": "top" | "bottom" | "left" | "right";
+        "showDelay": number;
+        "hideDelay": number;
+        "disabled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "contentStyleClass": string;
+        "ariaLabel": string;
         "unstyled": boolean;
     }
     interface AnyVirtualScrollerAttributes {
@@ -5952,11 +6353,13 @@ declare namespace LocalJSX {
         "any-listbox": Omit<AnyListbox, keyof AnyListboxAttributes> & { [K in keyof AnyListbox & keyof AnyListboxAttributes]?: AnyListbox[K] } & { [K in keyof AnyListbox & keyof AnyListboxAttributes as `attr:${K}`]?: AnyListboxAttributes[K] } & { [K in keyof AnyListbox & keyof AnyListboxAttributes as `prop:${K}`]?: AnyListbox[K] };
         "any-multiselect": Omit<AnyMultiselect, keyof AnyMultiselectAttributes> & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes]?: AnyMultiselect[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `attr:${K}`]?: AnyMultiselectAttributes[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `prop:${K}`]?: AnyMultiselect[K] };
         "any-overlay": Omit<AnyOverlay, keyof AnyOverlayAttributes> & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes]?: AnyOverlay[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `attr:${K}`]?: AnyOverlayAttributes[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `prop:${K}`]?: AnyOverlay[K] };
+        "any-popover": Omit<AnyPopover, keyof AnyPopoverAttributes> & { [K in keyof AnyPopover & keyof AnyPopoverAttributes]?: AnyPopover[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `attr:${K}`]?: AnyPopoverAttributes[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `prop:${K}`]?: AnyPopover[K] };
         "any-radio-button": Omit<AnyRadioButton, keyof AnyRadioButtonAttributes> & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes]?: AnyRadioButton[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `attr:${K}`]?: AnyRadioButtonAttributes[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `prop:${K}`]?: AnyRadioButton[K] };
         "any-radio-group": Omit<AnyRadioGroup, keyof AnyRadioGroupAttributes> & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes]?: AnyRadioGroup[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `attr:${K}`]?: AnyRadioGroupAttributes[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `prop:${K}`]?: AnyRadioGroup[K] };
         "any-ripple-effect": Omit<AnyRippleEffect, keyof AnyRippleEffectAttributes> & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes]?: AnyRippleEffect[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `attr:${K}`]?: AnyRippleEffectAttributes[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `prop:${K}`]?: AnyRippleEffect[K] };
         "any-tab-panel": Omit<AnyTabPanel, keyof AnyTabPanelAttributes> & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes]?: AnyTabPanel[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `attr:${K}`]?: AnyTabPanelAttributes[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `prop:${K}`]?: AnyTabPanel[K] };
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
+        "any-tooltip": Omit<AnyTooltip, keyof AnyTooltipAttributes> & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes]?: AnyTooltip[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `attr:${K}`]?: AnyTooltipAttributes[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `prop:${K}`]?: AnyTooltip[K] };
         "any-virtual-scroller": Omit<AnyVirtualScroller, keyof AnyVirtualScrollerAttributes> & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes]?: AnyVirtualScroller[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `attr:${K}`]?: AnyVirtualScrollerAttributes[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `prop:${K}`]?: AnyVirtualScroller[K] };
         "app-code": Omit<AppCode, keyof AppCodeAttributes> & { [K in keyof AppCode & keyof AppCodeAttributes]?: AppCode[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `attr:${K}`]?: AppCodeAttributes[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `prop:${K}`]?: AppCode[K] } & OneOf<"code", AppCode["code"], AppCodeAttributes["code"]> & OneOf<"selector", AppCode["selector"], AppCodeAttributes["selector"]>;
         "app-config": AppConfig;
@@ -6088,6 +6491,11 @@ declare module "@stencil/core" {
              */
             "any-multiselect": LocalJSX.IntrinsicElements["any-multiselect"] & JSXBase.HTMLAttributes<HTMLAnyMultiselectElement>;
             "any-overlay": LocalJSX.IntrinsicElements["any-overlay"] & JSXBase.HTMLAttributes<HTMLAnyOverlayElement>;
+            /**
+             * Popover displays interactive content anchored to a trigger.
+             * Use a `trigger` slot or the `target` prop. The default slot is the content.
+             */
+            "any-popover": LocalJSX.IntrinsicElements["any-popover"] & JSXBase.HTMLAttributes<HTMLAnyPopoverElement>;
             "any-radio-button": LocalJSX.IntrinsicElements["any-radio-button"] & JSXBase.HTMLAttributes<HTMLAnyRadioButtonElement>;
             "any-radio-group": LocalJSX.IntrinsicElements["any-radio-group"] & JSXBase.HTMLAttributes<HTMLAnyRadioGroupElement>;
             /**
@@ -6096,6 +6504,12 @@ declare module "@stencil/core" {
             "any-ripple-effect": LocalJSX.IntrinsicElements["any-ripple-effect"] & JSXBase.HTMLAttributes<HTMLAnyRippleEffectElement>;
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
+            /**
+             * Tooltip displays a short description while a trigger is hovered or focused.
+             * The default slot is the trigger. The `content` slot can be used for rich
+             * content; otherwise use the `content` prop.
+             */
+            "any-tooltip": LocalJSX.IntrinsicElements["any-tooltip"] & JSXBase.HTMLAttributes<HTMLAnyTooltipElement>;
             /**
              * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
              */
