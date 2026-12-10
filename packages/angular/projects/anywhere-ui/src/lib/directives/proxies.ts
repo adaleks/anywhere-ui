@@ -622,6 +622,49 @@ export declare interface AnyOverlay extends Components.AnyOverlay {
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'dismissable', 'externalStyles', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
+  methods: ['show', 'close', 'toggle']
+})
+@Component({
+  selector: 'any-popover',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'dismissable', 'externalStyles', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
+  outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
+  standalone: false
+})
+export class AnyPopover {
+  protected el: HTMLAnyPopoverElement;
+  @Output() visibleChange = new EventEmitter<AnyPopoverCustomEvent<boolean>>();
+  @Output() aOnShow = new EventEmitter<AnyPopoverCustomEvent<void>>();
+  @Output() aOnHide = new EventEmitter<AnyPopoverCustomEvent<void>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyPopoverCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyPopover extends Components.AnyPopover {
+  /**
+   * Emitted when visibility changes.
+   */
+  visibleChange: EventEmitter<AnyPopoverCustomEvent<boolean>>;
+  /**
+   * Emitted after the popover becomes visible.
+   */
+  aOnShow: EventEmitter<AnyPopoverCustomEvent<void>>;
+  /**
+   * Emitted after the popover becomes hidden.
+   */
+  aOnHide: EventEmitter<AnyPopoverCustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'styleClass', 'unstyled', 'value'],
   methods: ['setFocus']
 })
@@ -764,6 +807,44 @@ export class AnyTabView {
 
 
 export declare interface AnyTabView extends Components.AnyTabView {}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'unstyled'],
+  methods: ['show', 'hide']
+})
+@Component({
+  selector: 'any-tooltip',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'unstyled'],
+  outputs: ['aOnShow', 'aOnHide'],
+  standalone: false
+})
+export class AnyTooltip {
+  protected el: HTMLAnyTooltipElement;
+  @Output() aOnShow = new EventEmitter<AnyTooltipCustomEvent<void>>();
+  @Output() aOnHide = new EventEmitter<AnyTooltipCustomEvent<void>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyTooltipCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyTooltip extends Components.AnyTooltip {
+  /**
+   * Emitted when the tooltip becomes visible.
+   */
+  aOnShow: EventEmitter<AnyTooltipCustomEvent<void>>;
+  /**
+   * Emitted when the tooltip becomes hidden.
+   */
+  aOnHide: EventEmitter<AnyTooltipCustomEvent<void>>;
+}
 
 
 @ProxyCmp({

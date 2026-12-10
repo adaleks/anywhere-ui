@@ -24,11 +24,13 @@ import { AnyInputTextarea as AnyInputTextareaElement, defineCustomElement as def
 import { AnyListbox as AnyListboxElement, defineCustomElement as defineAnyListbox } from '@anywhere-ui/core/dist/components/any-listbox.js';
 import { AnyMultiselect as AnyMultiselectElement, defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { AnyOverlay as AnyOverlayElement, defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
+import { AnyPopover as AnyPopoverElement, defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { AnyRadioButton as AnyRadioButtonElement, defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { AnyRadioGroup as AnyRadioGroupElement, defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
 import { AnyRippleEffect as AnyRippleEffectElement, defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
 import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
+import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 import { AppCode as AppCodeElement, defineCustomElement as defineAppCode } from '@anywhere-ui/core/dist/components/app-code.js';
 import { AppConfig as AppConfigElement, defineCustomElement as defineAppConfig } from '@anywhere-ui/core/dist/components/app-config.js';
@@ -100,7 +102,7 @@ import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defin
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -375,6 +377,25 @@ export const AnyOverlay: StencilReactComponent<AnyOverlayElement, AnyOverlayEven
     defineCustomElement: defineAnyOverlay,
 });
 
+export type AnyPopoverEvents = {
+  onVisibleChange: EventName<AnyPopoverCustomEvent<boolean>>,
+  onAOnShow: EventName<AnyPopoverCustomEvent<void>>,
+  onAOnHide: EventName<AnyPopoverCustomEvent<void>>
+};
+
+export const AnyPopover: StencilReactComponent<AnyPopoverElement, AnyPopoverEvents, Components.AnyPopover> = /*@__PURE__*/ createComponent<AnyPopoverElement, AnyPopoverEvents, Components.AnyPopover>({
+    tagName: 'any-popover',
+    elementClass: AnyPopoverElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onVisibleChange: 'visibleChange',
+      onAOnShow: 'aOnShow',
+      onAOnHide: 'aOnHide'
+    } as AnyPopoverEvents,
+    defineCustomElement: defineAnyPopover,
+});
+
 export type AnyRadioButtonEvents = {
   onAOnSelect: EventName<AnyRadioButtonCustomEvent<any>>,
   onAOnFocus: EventName<AnyRadioButtonCustomEvent<any>>,
@@ -440,6 +461,23 @@ export const AnyTabView: StencilReactComponent<AnyTabViewElement, AnyTabViewEven
     react: React,
     events: {} as AnyTabViewEvents,
     defineCustomElement: defineAnyTabView,
+});
+
+export type AnyTooltipEvents = {
+  onAOnShow: EventName<AnyTooltipCustomEvent<void>>,
+  onAOnHide: EventName<AnyTooltipCustomEvent<void>>
+};
+
+export const AnyTooltip: StencilReactComponent<AnyTooltipElement, AnyTooltipEvents, Components.AnyTooltip> = /*@__PURE__*/ createComponent<AnyTooltipElement, AnyTooltipEvents, Components.AnyTooltip>({
+    tagName: 'any-tooltip',
+    elementClass: AnyTooltipElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnShow: 'aOnShow',
+      onAOnHide: 'aOnHide'
+    } as AnyTooltipEvents,
+    defineCustomElement: defineAnyTooltip,
 });
 
 export type AnyVirtualScrollerEvents = {

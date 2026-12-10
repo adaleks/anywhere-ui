@@ -18,3 +18,5 @@ export { default as AnyBadge } from "./components/AnyBadge.svelte";
 export { default as AnyRippleEffect } from "./components/AnyRippleEffect.svelte";
 export { default as AnyDialog } from "./components/AnyDialog.svelte";
 export { default as AnyDrawer } from "./components/AnyDrawer.svelte";
+export { default as AnyTooltip } from "./components/AnyTooltip.svelte";
+export { default as AnyPopover } from "./components/AnyPopover.svelte";
