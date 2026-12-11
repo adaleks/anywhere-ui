@@ -91,6 +91,85 @@ export const COMPONENT_API = {
     ],
     "events": []
   },
+  "any-breadcrumb": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "\"Breadcrumb\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "items",
+        "type": "MenuItem[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "MenuItem[]"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyBreadcrumbPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyBreadcrumbPassThroughOptions"
+        ]
+      },
+      {
+        "name": "separator",
+        "type": "string",
+        "default": "\"/\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnItemSelect"
+    ]
+  },
   "any-button": {
     "props": [
       {
@@ -409,6 +488,87 @@ export const COMPONENT_API = {
       "aOnBlur",
       "aOnFocus",
       "valueChange"
+    ]
+  },
+  "any-contextmenu": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "items",
+        "type": "MenuItem[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "MenuItem[]"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyContextMenuPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyContextMenuPassThroughOptions"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "target",
+        "type": "HTMLElement",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "HTMLElement"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnHide",
+      "aOnItemSelect",
+      "aOnShow"
     ]
   },
   "any-dialog": {
@@ -2236,6 +2396,156 @@ export const COMPONENT_API = {
       "valueChange"
     ]
   },
+  "any-menu": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "items",
+        "type": "MenuItem[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "MenuItem[]"
+        ]
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"vertical\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyMenuPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyMenuPassThroughOptions"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnItemSelect"
+    ]
+  },
+  "any-menubar": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "items",
+        "type": "MenuItem[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "MenuItem[]"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyMenubarPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyMenubarPassThroughOptions"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnItemSelect"
+    ]
+  },
   "any-multiselect": {
     "props": [
       {
@@ -2566,6 +2876,134 @@ export const COMPONENT_API = {
       "aOnShowStart"
     ]
   },
+  "any-popover": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "closeOnEscape",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "contentStyleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "dismissable",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "position",
+        "type": "\"bottom\" | \"bottom-end\" | \"bottom-start\" | \"left\" | \"left-end\" | \"left-start\" | \"right\" | \"right-end\" | \"right-start\" | \"top\" | \"top-end\" | \"top-start\"",
+        "default": "\"bottom-start\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyPopoverPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyPopoverPassThroughOptions"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "target",
+        "type": "HTMLElement",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "HTMLElement"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnHide",
+      "aOnShow",
+      "visibleChange"
+    ]
+  },
   "any-radio-button": {
     "props": [
       {
@@ -2876,6 +3314,134 @@ export const COMPONENT_API = {
       }
     ],
     "events": []
+  },
+  "any-tooltip": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "contentStyleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "hideDelay",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "position",
+        "type": "\"bottom\" | \"left\" | \"right\" | \"top\"",
+        "default": "\"top\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyTooltipPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyTooltipPassThroughOptions"
+        ]
+      },
+      {
+        "name": "showDelay",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "target",
+        "type": "HTMLElement",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "HTMLElement"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnHide",
+      "aOnShow"
+    ]
   },
   "any-virtual-scroller": {
     "props": [

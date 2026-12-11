@@ -8,4 +8,5 @@ export type {
   PTValue,
 } from "./utils/pt";
 export type { AnywhereStyle } from "./utils/styles";
+export type { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export * from "./interfaces";

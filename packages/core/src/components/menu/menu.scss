@@ -1,0 +1,120 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  display: inline-block;
+  position: relative;
+}
+
+.any-menu-list {
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  min-width: 12rem;
+  color: var(--text-color);
+  background: var(--surface-overlay, var(--surface-f));
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.any-menu-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  background: transparent;
+  border: 0;
+  min-width: 0;
+}
+
+.any-menu-item-wrapper {
+  position: relative;
+}
+
+.any-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.42rem 0.6rem;
+  border: 0;
+  border-radius: calc(var(--border-radius) - 1px);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.83rem;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: var(--surface-hover);
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.any-menu-horizontal > .any-menu-item-wrapper > .any-menu-item {
+  width: auto;
+  white-space: nowrap;
+}
+
+.any-menu-icon {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.any-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.any-menu-submenu-arrow {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--text-color-secondary);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.any-menu-submenu {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 0.15rem);
+  z-index: 20;
+}
+
+.any-menu-horizontal > .any-menu-item-wrapper > .any-menu-submenu {
+  top: calc(100% + 0.15rem);
+  left: 0;
+}
+
+.any-menu-submenu > .any-menu-list {
+  min-width: 11rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.any-menu-separator {
+  height: 1px;
+  margin: 0.3rem 0.45rem;
+  background: var(--surface-border);
+}
+
+.any-menu-separator + .any-menu-separator {
+  display: none;
+}
