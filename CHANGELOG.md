@@ -1,5 +1,24 @@
 # Changelog
 
+## [Unreleased]
+
+### Application Shell (0.7.0)
+
+New overlay and navigation primitives: `any-dialog`, `any-drawer`, `any-tooltip`,
+`any-popover`, `any-menu`, `any-menubar`, `any-breadcrumb`, `any-contextmenu`
+and `any-toast`.
+
+- Dialog and Drawer share the overlay controller with focus trapping, Escape
+  dismissal, focus restore and reduced-motion support.
+- Tooltip and Popover expose accessible trigger relationships and anchored,
+  viewport-aware positioning.
+- Menu, Menubar and ContextMenu use one menu model with submenus, separators,
+  disabled items and keyboard navigation.
+- Toast uses the framework-agnostic `toast` store; mount one `<any-toast>` and
+  call `toast.show(...)`.
+- Pass Through sections and CSS parts are available for every new component.
+- Added dedicated showcase pages and examples for every component.
+
 ## [v0.6.0](https://github.com/adaleks/anywhere-ui/tree/v0.6.0) (10/12/2026)
 
  **Implemented New Features and Enhancements:**

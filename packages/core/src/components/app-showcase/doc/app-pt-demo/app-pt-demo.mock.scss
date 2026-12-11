@@ -1,0 +1,150 @@
+.pt-mock {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  min-height: 13rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-b);
+}
+
+.pt-mock__mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.65);
+}
+
+.pt-mock__panel {
+  position: relative;
+  margin: 1.25rem auto;
+  width: min(22rem, calc(100% - 2rem));
+  border: 1px solid var(--surface-border);
+  border-radius: 0.65rem;
+  background: var(--surface-a);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.pt-mock-drawer .pt-mock__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  width: min(17rem, 80%);
+  border-radius: 0;
+}
+
+.pt-mock__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.pt-mock__header button,
+.pt-mock__toast button {
+  border: 0;
+  background: transparent;
+  color: var(--text-color-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.pt-mock__content {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem;
+}
+
+.pt-mock__line {
+  display: block;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-c);
+}
+
+.pt-mock__line--short {
+  width: 60%;
+}
+
+.pt-mock__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.pt-mock__button {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.4rem;
+  color: var(--text-color-secondary);
+  font-size: 0.7rem;
+}
+
+.pt-mock__button--primary {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.pt-mock-toast {
+  min-height: 13rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 1rem;
+  background: transparent;
+  border-style: dashed;
+}
+
+.pt-mock__stack {
+  width: min(20rem, 100%);
+}
+
+.pt-mock__toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-left: 3px solid var(--green-500);
+  border-radius: 0.55rem;
+  background: var(--surface-a);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.pt-mock__toast-icon {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: var(--green-500);
+}
+
+.pt-mock__toast [data-pt-section="content"] {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1 1 auto;
+}
+
+.pt-mock__toast strong {
+  font-size: 0.78rem;
+}
+
+.pt-mock__toast p {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 600px) {
+  .pt-mock-drawer .pt-mock__panel {
+    width: 85%;
+  }
+}

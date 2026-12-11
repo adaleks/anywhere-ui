@@ -75,6 +75,12 @@ jobs:
       - name: Type-check the Svelte example
         run: npm -w @anywhere-ui/example-svelte run check
 
+      - name: Audit showcase coverage
+        run: npm run audit:showcase
+
+      - name: Audit example API coverage
+        run: npm run audit:examples
+
       - name: Build framework examples
         run: npm run build.examples.site
 

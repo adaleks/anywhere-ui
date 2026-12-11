@@ -1,0 +1,28 @@
+.drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.drawer-demo-content {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.drawer-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.drawer-field-label {
+  color: var(--text-color-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.drawer-demo-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

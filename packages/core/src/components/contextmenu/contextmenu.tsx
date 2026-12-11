@@ -264,6 +264,7 @@ export class AnyContextMenu {
           <any-menu
             ref={(element) => (this.menuElement = element)}
             items={this.items}
+            unstyled={this.isUnstyled}
           />
         </div>
       </Host>

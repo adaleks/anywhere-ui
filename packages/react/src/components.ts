@@ -51,6 +51,9 @@ import { BadgeInline as BadgeInlineElement, defineCustomElement as defineBadgeIn
 import { BadgeNumbers as BadgeNumbersElement, defineCustomElement as defineBadgeNumbers } from '@anywhere-ui/core/dist/components/badge-numbers.js';
 import { BadgePositioned as BadgePositionedElement, defineCustomElement as defineBadgePositioned } from '@anywhere-ui/core/dist/components/badge-positioned.js';
 import { BadgeSizes as BadgeSizesElement, defineCustomElement as defineBadgeSizes } from '@anywhere-ui/core/dist/components/badge-sizes.js';
+import { BreadcrumbBasic as BreadcrumbBasicElement, defineCustomElement as defineBreadcrumbBasic } from '@anywhere-ui/core/dist/components/breadcrumb-basic.js';
+import { BreadcrumbExamples as BreadcrumbExamplesElement, defineCustomElement as defineBreadcrumbExamples } from '@anywhere-ui/core/dist/components/breadcrumb-examples.js';
+import { BreadcrumbIcons as BreadcrumbIconsElement, defineCustomElement as defineBreadcrumbIcons } from '@anywhere-ui/core/dist/components/breadcrumb-icons.js';
 import { ButtonBadges as ButtonBadgesElement, defineCustomElement as defineButtonBadges } from '@anywhere-ui/core/dist/components/button-badges.js';
 import { ButtonBasic as ButtonBasicElement, defineCustomElement as defineButtonBasic } from '@anywhere-ui/core/dist/components/button-basic.js';
 import { ButtonIconStyles as ButtonIconStylesElement, defineCustomElement as defineButtonIconStyles } from '@anywhere-ui/core/dist/components/button-icon-styles.js';
@@ -65,6 +68,15 @@ import { CheckboxGroup as CheckboxGroupElement, defineCustomElement as defineChe
 import { CheckboxLabel as CheckboxLabelElement, defineCustomElement as defineCheckboxLabel } from '@anywhere-ui/core/dist/components/checkbox-label.js';
 import { CheckboxPtDemo as CheckboxPtDemoElement, defineCustomElement as defineCheckboxPtDemo } from '@anywhere-ui/core/dist/components/checkbox-pt-demo.js';
 import { CheckboxReadonly as CheckboxReadonlyElement, defineCustomElement as defineCheckboxReadonly } from '@anywhere-ui/core/dist/components/checkbox-readonly.js';
+import { ContextmenuBasic as ContextmenuBasicElement, defineCustomElement as defineContextmenuBasic } from '@anywhere-ui/core/dist/components/contextmenu-basic.js';
+import { ContextmenuExamples as ContextmenuExamplesElement, defineCustomElement as defineContextmenuExamples } from '@anywhere-ui/core/dist/components/contextmenu-examples.js';
+import { ContextmenuTable as ContextmenuTableElement, defineCustomElement as defineContextmenuTable } from '@anywhere-ui/core/dist/components/contextmenu-table.js';
+import { DialogBasic as DialogBasicElement, defineCustomElement as defineDialogBasic } from '@anywhere-ui/core/dist/components/dialog-basic.js';
+import { DialogExamples as DialogExamplesElement, defineCustomElement as defineDialogExamples } from '@anywhere-ui/core/dist/components/dialog-examples.js';
+import { DialogPositions as DialogPositionsElement, defineCustomElement as defineDialogPositions } from '@anywhere-ui/core/dist/components/dialog-positions.js';
+import { DrawerBasic as DrawerBasicElement, defineCustomElement as defineDrawerBasic } from '@anywhere-ui/core/dist/components/drawer-basic.js';
+import { DrawerExamples as DrawerExamplesElement, defineCustomElement as defineDrawerExamples } from '@anywhere-ui/core/dist/components/drawer-examples.js';
+import { DrawerPositions as DrawerPositionsElement, defineCustomElement as defineDrawerPositions } from '@anywhere-ui/core/dist/components/drawer-positions.js';
 import { DropdownBasic as DropdownBasicElement, defineCustomElement as defineDropdownBasic } from '@anywhere-ui/core/dist/components/dropdown-basic.js';
 import { DropdownDisabled as DropdownDisabledElement, defineCustomElement as defineDropdownDisabled } from '@anywhere-ui/core/dist/components/dropdown-disabled.js';
 import { DropdownFilter as DropdownFilterElement, defineCustomElement as defineDropdownFilter } from '@anywhere-ui/core/dist/components/dropdown-filter.js';
@@ -96,15 +108,30 @@ import { ListboxGrouping as ListboxGroupingElement, defineCustomElement as defin
 import { ListboxMultiple as ListboxMultipleElement, defineCustomElement as defineListboxMultiple } from '@anywhere-ui/core/dist/components/listbox-multiple.js';
 import { ListboxTemplate as ListboxTemplateElement, defineCustomElement as defineListboxTemplate } from '@anywhere-ui/core/dist/components/listbox-template.js';
 import { ListboxVirtualScroll as ListboxVirtualScrollElement, defineCustomElement as defineListboxVirtualScroll } from '@anywhere-ui/core/dist/components/listbox-virtual-scroll.js';
+import { MenuBasic as MenuBasicElement, defineCustomElement as defineMenuBasic } from '@anywhere-ui/core/dist/components/menu-basic.js';
+import { MenuExamples as MenuExamplesElement, defineCustomElement as defineMenuExamples } from '@anywhere-ui/core/dist/components/menu-examples.js';
+import { MenuNested as MenuNestedElement, defineCustomElement as defineMenuNested } from '@anywhere-ui/core/dist/components/menu-nested.js';
+import { MenubarBasic as MenubarBasicElement, defineCustomElement as defineMenubarBasic } from '@anywhere-ui/core/dist/components/menubar-basic.js';
+import { MenubarCommands as MenubarCommandsElement, defineCustomElement as defineMenubarCommands } from '@anywhere-ui/core/dist/components/menubar-commands.js';
+import { MenubarExamples as MenubarExamplesElement, defineCustomElement as defineMenubarExamples } from '@anywhere-ui/core/dist/components/menubar-examples.js';
 import { MsBasic as MsBasicElement, defineCustomElement as defineMsBasic } from '@anywhere-ui/core/dist/components/ms-basic.js';
 import { MsTemplate as MsTemplateElement, defineCustomElement as defineMsTemplate } from '@anywhere-ui/core/dist/components/ms-template.js';
 import { MsVirtual as MsVirtualElement, defineCustomElement as defineMsVirtual } from '@anywhere-ui/core/dist/components/ms-virtual.js';
+import { PopoverBasic as PopoverBasicElement, defineCustomElement as definePopoverBasic } from '@anywhere-ui/core/dist/components/popover-basic.js';
+import { PopoverExamples as PopoverExamplesElement, defineCustomElement as definePopoverExamples } from '@anywhere-ui/core/dist/components/popover-examples.js';
+import { PopoverPositions as PopoverPositionsElement, defineCustomElement as definePopoverPositions } from '@anywhere-ui/core/dist/components/popover-positions.js';
 import { RadioButtonBasic as RadioButtonBasicElement, defineCustomElement as defineRadioButtonBasic } from '@anywhere-ui/core/dist/components/radio-button-basic.js';
 import { RadioButtonDynamic as RadioButtonDynamicElement, defineCustomElement as defineRadioButtonDynamic } from '@anywhere-ui/core/dist/components/radio-button-dynamic.js';
 import { RippleEffectBasic as RippleEffectBasicElement, defineCustomElement as defineRippleEffectBasic } from '@anywhere-ui/core/dist/components/ripple-effect-basic.js';
 import { TabViewBasic as TabViewBasicElement, defineCustomElement as defineTabViewBasic } from '@anywhere-ui/core/dist/components/tab-view-basic.js';
 import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defineTabViewDisabled } from '@anywhere-ui/core/dist/components/tab-view-disabled.js';
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
+import { ToastBasic as ToastBasicElement, defineCustomElement as defineToastBasic } from '@anywhere-ui/core/dist/components/toast-basic.js';
+import { ToastExamples as ToastExamplesElement, defineCustomElement as defineToastExamples } from '@anywhere-ui/core/dist/components/toast-examples.js';
+import { ToastPositions as ToastPositionsElement, defineCustomElement as defineToastPositions } from '@anywhere-ui/core/dist/components/toast-positions.js';
+import { TooltipBasic as TooltipBasicElement, defineCustomElement as defineTooltipBasic } from '@anywhere-ui/core/dist/components/tooltip-basic.js';
+import { TooltipExamples as TooltipExamplesElement, defineCustomElement as defineTooltipExamples } from '@anywhere-ui/core/dist/components/tooltip-examples.js';
+import { TooltipPositions as TooltipPositionsElement, defineCustomElement as defineTooltipPositions } from '@anywhere-ui/core/dist/components/tooltip-positions.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
 import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
@@ -737,6 +764,39 @@ export const BadgeSizes: StencilReactComponent<BadgeSizesElement, BadgeSizesEven
     defineCustomElement: defineBadgeSizes,
 });
 
+export type BreadcrumbBasicEvents = NonNullable<unknown>;
+
+export const BreadcrumbBasic: StencilReactComponent<BreadcrumbBasicElement, BreadcrumbBasicEvents, Components.BreadcrumbBasic> = /*@__PURE__*/ createComponent<BreadcrumbBasicElement, BreadcrumbBasicEvents, Components.BreadcrumbBasic>({
+    tagName: 'breadcrumb-basic',
+    elementClass: BreadcrumbBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as BreadcrumbBasicEvents,
+    defineCustomElement: defineBreadcrumbBasic,
+});
+
+export type BreadcrumbExamplesEvents = NonNullable<unknown>;
+
+export const BreadcrumbExamples: StencilReactComponent<BreadcrumbExamplesElement, BreadcrumbExamplesEvents, Components.BreadcrumbExamples> = /*@__PURE__*/ createComponent<BreadcrumbExamplesElement, BreadcrumbExamplesEvents, Components.BreadcrumbExamples>({
+    tagName: 'breadcrumb-examples',
+    elementClass: BreadcrumbExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as BreadcrumbExamplesEvents,
+    defineCustomElement: defineBreadcrumbExamples,
+});
+
+export type BreadcrumbIconsEvents = NonNullable<unknown>;
+
+export const BreadcrumbIcons: StencilReactComponent<BreadcrumbIconsElement, BreadcrumbIconsEvents, Components.BreadcrumbIcons> = /*@__PURE__*/ createComponent<BreadcrumbIconsElement, BreadcrumbIconsEvents, Components.BreadcrumbIcons>({
+    tagName: 'breadcrumb-icons',
+    elementClass: BreadcrumbIconsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as BreadcrumbIconsEvents,
+    defineCustomElement: defineBreadcrumbIcons,
+});
+
 export type ButtonBadgesEvents = NonNullable<unknown>;
 
 export const ButtonBadges: StencilReactComponent<ButtonBadgesElement, ButtonBadgesEvents, Components.ButtonBadges> = /*@__PURE__*/ createComponent<ButtonBadgesElement, ButtonBadgesEvents, Components.ButtonBadges>({
@@ -917,6 +977,105 @@ export const CheckboxReadonly: StencilReactComponent<CheckboxReadonlyElement, Ch
       onValueChange: 'valueChange'
     } as CheckboxReadonlyEvents,
     defineCustomElement: defineCheckboxReadonly,
+});
+
+export type ContextmenuBasicEvents = NonNullable<unknown>;
+
+export const ContextmenuBasic: StencilReactComponent<ContextmenuBasicElement, ContextmenuBasicEvents, Components.ContextmenuBasic> = /*@__PURE__*/ createComponent<ContextmenuBasicElement, ContextmenuBasicEvents, Components.ContextmenuBasic>({
+    tagName: 'contextmenu-basic',
+    elementClass: ContextmenuBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ContextmenuBasicEvents,
+    defineCustomElement: defineContextmenuBasic,
+});
+
+export type ContextmenuExamplesEvents = NonNullable<unknown>;
+
+export const ContextmenuExamples: StencilReactComponent<ContextmenuExamplesElement, ContextmenuExamplesEvents, Components.ContextmenuExamples> = /*@__PURE__*/ createComponent<ContextmenuExamplesElement, ContextmenuExamplesEvents, Components.ContextmenuExamples>({
+    tagName: 'contextmenu-examples',
+    elementClass: ContextmenuExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ContextmenuExamplesEvents,
+    defineCustomElement: defineContextmenuExamples,
+});
+
+export type ContextmenuTableEvents = NonNullable<unknown>;
+
+export const ContextmenuTable: StencilReactComponent<ContextmenuTableElement, ContextmenuTableEvents, Components.ContextmenuTable> = /*@__PURE__*/ createComponent<ContextmenuTableElement, ContextmenuTableEvents, Components.ContextmenuTable>({
+    tagName: 'contextmenu-table',
+    elementClass: ContextmenuTableElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ContextmenuTableEvents,
+    defineCustomElement: defineContextmenuTable,
+});
+
+export type DialogBasicEvents = NonNullable<unknown>;
+
+export const DialogBasic: StencilReactComponent<DialogBasicElement, DialogBasicEvents, Components.DialogBasic> = /*@__PURE__*/ createComponent<DialogBasicElement, DialogBasicEvents, Components.DialogBasic>({
+    tagName: 'dialog-basic',
+    elementClass: DialogBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DialogBasicEvents,
+    defineCustomElement: defineDialogBasic,
+});
+
+export type DialogExamplesEvents = NonNullable<unknown>;
+
+export const DialogExamples: StencilReactComponent<DialogExamplesElement, DialogExamplesEvents, Components.DialogExamples> = /*@__PURE__*/ createComponent<DialogExamplesElement, DialogExamplesEvents, Components.DialogExamples>({
+    tagName: 'dialog-examples',
+    elementClass: DialogExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DialogExamplesEvents,
+    defineCustomElement: defineDialogExamples,
+});
+
+export type DialogPositionsEvents = NonNullable<unknown>;
+
+export const DialogPositions: StencilReactComponent<DialogPositionsElement, DialogPositionsEvents, Components.DialogPositions> = /*@__PURE__*/ createComponent<DialogPositionsElement, DialogPositionsEvents, Components.DialogPositions>({
+    tagName: 'dialog-positions',
+    elementClass: DialogPositionsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DialogPositionsEvents,
+    defineCustomElement: defineDialogPositions,
+});
+
+export type DrawerBasicEvents = NonNullable<unknown>;
+
+export const DrawerBasic: StencilReactComponent<DrawerBasicElement, DrawerBasicEvents, Components.DrawerBasic> = /*@__PURE__*/ createComponent<DrawerBasicElement, DrawerBasicEvents, Components.DrawerBasic>({
+    tagName: 'drawer-basic',
+    elementClass: DrawerBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DrawerBasicEvents,
+    defineCustomElement: defineDrawerBasic,
+});
+
+export type DrawerExamplesEvents = NonNullable<unknown>;
+
+export const DrawerExamples: StencilReactComponent<DrawerExamplesElement, DrawerExamplesEvents, Components.DrawerExamples> = /*@__PURE__*/ createComponent<DrawerExamplesElement, DrawerExamplesEvents, Components.DrawerExamples>({
+    tagName: 'drawer-examples',
+    elementClass: DrawerExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DrawerExamplesEvents,
+    defineCustomElement: defineDrawerExamples,
+});
+
+export type DrawerPositionsEvents = NonNullable<unknown>;
+
+export const DrawerPositions: StencilReactComponent<DrawerPositionsElement, DrawerPositionsEvents, Components.DrawerPositions> = /*@__PURE__*/ createComponent<DrawerPositionsElement, DrawerPositionsEvents, Components.DrawerPositions>({
+    tagName: 'drawer-positions',
+    elementClass: DrawerPositionsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DrawerPositionsEvents,
+    defineCustomElement: defineDrawerPositions,
 });
 
 export type DropdownBasicEvents = NonNullable<unknown>;
@@ -1260,6 +1419,72 @@ export const ListboxVirtualScroll: StencilReactComponent<ListboxVirtualScrollEle
     defineCustomElement: defineListboxVirtualScroll,
 });
 
+export type MenuBasicEvents = NonNullable<unknown>;
+
+export const MenuBasic: StencilReactComponent<MenuBasicElement, MenuBasicEvents, Components.MenuBasic> = /*@__PURE__*/ createComponent<MenuBasicElement, MenuBasicEvents, Components.MenuBasic>({
+    tagName: 'menu-basic',
+    elementClass: MenuBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MenuBasicEvents,
+    defineCustomElement: defineMenuBasic,
+});
+
+export type MenuExamplesEvents = NonNullable<unknown>;
+
+export const MenuExamples: StencilReactComponent<MenuExamplesElement, MenuExamplesEvents, Components.MenuExamples> = /*@__PURE__*/ createComponent<MenuExamplesElement, MenuExamplesEvents, Components.MenuExamples>({
+    tagName: 'menu-examples',
+    elementClass: MenuExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MenuExamplesEvents,
+    defineCustomElement: defineMenuExamples,
+});
+
+export type MenuNestedEvents = NonNullable<unknown>;
+
+export const MenuNested: StencilReactComponent<MenuNestedElement, MenuNestedEvents, Components.MenuNested> = /*@__PURE__*/ createComponent<MenuNestedElement, MenuNestedEvents, Components.MenuNested>({
+    tagName: 'menu-nested',
+    elementClass: MenuNestedElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MenuNestedEvents,
+    defineCustomElement: defineMenuNested,
+});
+
+export type MenubarBasicEvents = NonNullable<unknown>;
+
+export const MenubarBasic: StencilReactComponent<MenubarBasicElement, MenubarBasicEvents, Components.MenubarBasic> = /*@__PURE__*/ createComponent<MenubarBasicElement, MenubarBasicEvents, Components.MenubarBasic>({
+    tagName: 'menubar-basic',
+    elementClass: MenubarBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MenubarBasicEvents,
+    defineCustomElement: defineMenubarBasic,
+});
+
+export type MenubarCommandsEvents = NonNullable<unknown>;
+
+export const MenubarCommands: StencilReactComponent<MenubarCommandsElement, MenubarCommandsEvents, Components.MenubarCommands> = /*@__PURE__*/ createComponent<MenubarCommandsElement, MenubarCommandsEvents, Components.MenubarCommands>({
+    tagName: 'menubar-commands',
+    elementClass: MenubarCommandsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MenubarCommandsEvents,
+    defineCustomElement: defineMenubarCommands,
+});
+
+export type MenubarExamplesEvents = NonNullable<unknown>;
+
+export const MenubarExamples: StencilReactComponent<MenubarExamplesElement, MenubarExamplesEvents, Components.MenubarExamples> = /*@__PURE__*/ createComponent<MenubarExamplesElement, MenubarExamplesEvents, Components.MenubarExamples>({
+    tagName: 'menubar-examples',
+    elementClass: MenubarExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MenubarExamplesEvents,
+    defineCustomElement: defineMenubarExamples,
+});
+
 export type MsBasicEvents = NonNullable<unknown>;
 
 export const MsBasic: StencilReactComponent<MsBasicElement, MsBasicEvents, Components.MsBasic> = /*@__PURE__*/ createComponent<MsBasicElement, MsBasicEvents, Components.MsBasic>({
@@ -1291,6 +1516,39 @@ export const MsVirtual: StencilReactComponent<MsVirtualElement, MsVirtualEvents,
     react: React,
     events: {} as MsVirtualEvents,
     defineCustomElement: defineMsVirtual,
+});
+
+export type PopoverBasicEvents = NonNullable<unknown>;
+
+export const PopoverBasic: StencilReactComponent<PopoverBasicElement, PopoverBasicEvents, Components.PopoverBasic> = /*@__PURE__*/ createComponent<PopoverBasicElement, PopoverBasicEvents, Components.PopoverBasic>({
+    tagName: 'popover-basic',
+    elementClass: PopoverBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PopoverBasicEvents,
+    defineCustomElement: definePopoverBasic,
+});
+
+export type PopoverExamplesEvents = NonNullable<unknown>;
+
+export const PopoverExamples: StencilReactComponent<PopoverExamplesElement, PopoverExamplesEvents, Components.PopoverExamples> = /*@__PURE__*/ createComponent<PopoverExamplesElement, PopoverExamplesEvents, Components.PopoverExamples>({
+    tagName: 'popover-examples',
+    elementClass: PopoverExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PopoverExamplesEvents,
+    defineCustomElement: definePopoverExamples,
+});
+
+export type PopoverPositionsEvents = NonNullable<unknown>;
+
+export const PopoverPositions: StencilReactComponent<PopoverPositionsElement, PopoverPositionsEvents, Components.PopoverPositions> = /*@__PURE__*/ createComponent<PopoverPositionsElement, PopoverPositionsEvents, Components.PopoverPositions>({
+    tagName: 'popover-positions',
+    elementClass: PopoverPositionsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PopoverPositionsEvents,
+    defineCustomElement: definePopoverPositions,
 });
 
 export type RadioButtonBasicEvents = NonNullable<unknown>;
@@ -1357,6 +1615,72 @@ export const TabViewProgrammatic: StencilReactComponent<TabViewProgrammaticEleme
     react: React,
     events: {} as TabViewProgrammaticEvents,
     defineCustomElement: defineTabViewProgrammatic,
+});
+
+export type ToastBasicEvents = NonNullable<unknown>;
+
+export const ToastBasic: StencilReactComponent<ToastBasicElement, ToastBasicEvents, Components.ToastBasic> = /*@__PURE__*/ createComponent<ToastBasicElement, ToastBasicEvents, Components.ToastBasic>({
+    tagName: 'toast-basic',
+    elementClass: ToastBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ToastBasicEvents,
+    defineCustomElement: defineToastBasic,
+});
+
+export type ToastExamplesEvents = NonNullable<unknown>;
+
+export const ToastExamples: StencilReactComponent<ToastExamplesElement, ToastExamplesEvents, Components.ToastExamples> = /*@__PURE__*/ createComponent<ToastExamplesElement, ToastExamplesEvents, Components.ToastExamples>({
+    tagName: 'toast-examples',
+    elementClass: ToastExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ToastExamplesEvents,
+    defineCustomElement: defineToastExamples,
+});
+
+export type ToastPositionsEvents = NonNullable<unknown>;
+
+export const ToastPositions: StencilReactComponent<ToastPositionsElement, ToastPositionsEvents, Components.ToastPositions> = /*@__PURE__*/ createComponent<ToastPositionsElement, ToastPositionsEvents, Components.ToastPositions>({
+    tagName: 'toast-positions',
+    elementClass: ToastPositionsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ToastPositionsEvents,
+    defineCustomElement: defineToastPositions,
+});
+
+export type TooltipBasicEvents = NonNullable<unknown>;
+
+export const TooltipBasic: StencilReactComponent<TooltipBasicElement, TooltipBasicEvents, Components.TooltipBasic> = /*@__PURE__*/ createComponent<TooltipBasicElement, TooltipBasicEvents, Components.TooltipBasic>({
+    tagName: 'tooltip-basic',
+    elementClass: TooltipBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TooltipBasicEvents,
+    defineCustomElement: defineTooltipBasic,
+});
+
+export type TooltipExamplesEvents = NonNullable<unknown>;
+
+export const TooltipExamples: StencilReactComponent<TooltipExamplesElement, TooltipExamplesEvents, Components.TooltipExamples> = /*@__PURE__*/ createComponent<TooltipExamplesElement, TooltipExamplesEvents, Components.TooltipExamples>({
+    tagName: 'tooltip-examples',
+    elementClass: TooltipExamplesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TooltipExamplesEvents,
+    defineCustomElement: defineTooltipExamples,
+});
+
+export type TooltipPositionsEvents = NonNullable<unknown>;
+
+export const TooltipPositions: StencilReactComponent<TooltipPositionsElement, TooltipPositionsEvents, Components.TooltipPositions> = /*@__PURE__*/ createComponent<TooltipPositionsElement, TooltipPositionsEvents, Components.TooltipPositions>({
+    tagName: 'tooltip-positions',
+    elementClass: TooltipPositionsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TooltipPositionsEvents,
+    defineCustomElement: defineTooltipPositions,
 });
 
 export type VsLazyEvents = NonNullable<unknown>;

@@ -357,16 +357,32 @@ export class AnyMenu {
                 }
               >
                 {item.icon && (
-                  <i
-                    {...sections.icon.attrs}
-                    class={classNames(
-                      "any-menu-icon",
-                      item.icon,
-                      sections.icon.class
-                    )}
-                    style={sections.icon.style}
-                    aria-hidden="true"
-                  />
+                  item.icon.startsWith("text:") ? (
+                    <span
+                      {...sections.icon.attrs}
+                      class={classNames(
+                        "any-menu-icon",
+                        "any-menu-icon-text",
+                        sections.icon.class
+                      )}
+                      style={sections.icon.style}
+                      aria-hidden="true"
+                    >
+                      {item.icon.slice(5)}
+                    </span>
+                  ) : (
+                    <i
+                      {...sections.icon.attrs}
+                      class={classNames(
+                        "any-menu-icon",
+                        item.icon?.includes(":") ? "iconify" : item.icon,
+                        sections.icon.class
+                      )}
+                      data-icon={item.icon?.includes(":") ? item.icon : undefined}
+                      style={sections.icon.style}
+                      aria-hidden="true"
+                    />
+                  )
                 )}
                 <span
                   {...sections.label.attrs}

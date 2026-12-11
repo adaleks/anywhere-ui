@@ -209,12 +209,14 @@ export const getFocusableElements = (container: HTMLElement): HTMLElement[] => {
 interface ScrollLockState {
   count: number;
   overflow: string;
+  htmlOverflow: string;
   paddingRight: string;
 }
 
 const scrollLock: ScrollLockState = {
   count: 0,
   overflow: "",
+  htmlOverflow: "",
   paddingRight: "",
 };
 
@@ -227,12 +229,14 @@ const lockBodyScroll = () => {
       window.innerWidth - document.documentElement.clientWidth
     );
     scrollLock.overflow = body.style.overflow;
+    scrollLock.htmlOverflow = document.documentElement.style.overflow;
     scrollLock.paddingRight = body.style.paddingRight;
     if (scrollbarWidth > 0) {
       const current = parseFloat(window.getComputedStyle(body).paddingRight) || 0;
       body.style.paddingRight = `${current + scrollbarWidth}px`;
     }
     body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
   }
   scrollLock.count += 1;
 };
@@ -242,6 +246,7 @@ const unlockBodyScroll = () => {
   scrollLock.count -= 1;
   if (scrollLock.count === 0) {
     document.body.style.overflow = scrollLock.overflow;
+    document.documentElement.style.overflow = scrollLock.htmlOverflow;
     document.body.style.paddingRight = scrollLock.paddingRight;
   }
 };

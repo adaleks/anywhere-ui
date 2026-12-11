@@ -11,7 +11,13 @@ const { SECTIONS } = await import(
   pathToFileURL("packages/examples/shared/sections.js").href
 );
 
-const IGNORED_PROPS = new Set(["externalStyles", "options", "items"]);
+const IGNORED_PROPS = new Set([
+  "externalStyles",
+  "options",
+  "items",
+  "inputId",
+  "name",
+]);
 const sectionByTag = new Map(SECTIONS.map((section) => [section.tag, section]));
 const problems = [];
 

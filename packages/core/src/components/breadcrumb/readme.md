@@ -43,6 +43,23 @@ Breadcrumb displays the current page location in a hierarchy.
 | `"separator"` | The separator.     |
 
 
+## Dependencies
+
+### Used by
+
+ - [breadcrumb-basic](../app-showcase/pages/breadcrumb/breadcrumb-basic)
+ - [breadcrumb-examples](../app-showcase/pages/breadcrumb/breadcrumb-examples)
+ - [breadcrumb-icons](../app-showcase/pages/breadcrumb/breadcrumb-icons)
+
+### Graph
+```mermaid
+graph TD;
+  breadcrumb-basic --> any-breadcrumb
+  breadcrumb-examples --> any-breadcrumb
+  breadcrumb-icons --> any-breadcrumb
+  style any-breadcrumb fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

@@ -14,3 +14,8 @@
 @import "./overview";
 @import "./modern";
 @import "./design-themes";
+
+html,
+body {
+  overflow-x: clip;
+}

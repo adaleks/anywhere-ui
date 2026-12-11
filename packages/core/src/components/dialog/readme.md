@@ -102,6 +102,23 @@ Type: `Promise<void>`
 | `"wrapper"`     | The positioning wrapper. |
 
 
+## Dependencies
+
+### Used by
+
+ - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
+ - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
+ - [dialog-positions](../app-showcase/pages/dialog/dialog-positions)
+
+### Graph
+```mermaid
+graph TD;
+  dialog-basic --> any-dialog
+  dialog-examples --> any-dialog
+  dialog-positions --> any-dialog
+  style any-dialog fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

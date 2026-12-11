@@ -1,0 +1,94 @@
+// Static guardrail for the showcase: every 0.7.0 component must have a route,
+// sidebar link, docs page, demo, Pass Through registry, examples section and
+// unstyled styles. Run after the core build.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { COMPONENTS } from "../packages/core/src/app/data/components-meta.js";
+import { SECTIONS } from "../packages/examples/shared/sections.js";
+import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..");
+const read = (path) => readFileSync(join(root, path), "utf8");
+const app = read("packages/core/src/app/App.js");
+const sidebar = read("packages/core/src/index.html");
+const docs = JSON.parse(read("packages/core/src/doc/docs.json"));
+const problems = [];
+
+const shell = [
+  ["Dialog", "any-dialog", "/dialog"],
+  ["Drawer", "any-drawer", "/drawer"],
+  ["Tooltip", "any-tooltip", "/tooltip"],
+  ["Popover", "any-popover", "/popover"],
+  ["Menu", "any-menu", "/menu"],
+  ["Menubar", "any-menubar", "/menubar"],
+  ["Breadcrumb", "any-breadcrumb", "/breadcrumb"],
+  ["ContextMenu", "any-contextmenu", "/contextmenu"],
+  ["Toast", "any-toast", "/toast"],
+];
+
+for (const [name, tag, path] of shell) {
+  if (!app.includes(`path: "${path}"`)) problems.push(`${name}: missing route ${path}`);
+  if (!app.includes(`view: ${name}`)) problems.push(`${name}: missing view import ${name}`);
+  if (!sidebar.includes(`href="/#${path}"`)) problems.push(`${name}: missing sidebar link`);
+  for (const ext of [".js", ".html"]) {
+    const view = `packages/core/src/app/views/${name}/${name}${ext}`;
+    if (!existsSync(join(root, view))) problems.push(`${name}: missing ${view}`);
+  }
+  if (!docs.components.some((component) => component.tag === tag)) {
+    problems.push(`${name}: missing docs component ${tag}`);
+  }
+  if (!(PASS_THROUGH_SECTIONS[tag] || []).length) {
+    problems.push(`${name}: missing Pass Through sections`);
+  }
+  if (!SECTIONS.some((section) => section.tag === tag)) {
+    problems.push(`${name}: missing examples section for ${tag}`);
+  }
+  const pageDir = join(root, "packages/core/src/components/app-showcase/pages", name.toLowerCase());
+  if (!existsSync(pageDir) || !readdirSync(pageDir, { recursive: true }).some((file) => String(file).endsWith(".tsx"))) {
+    problems.push(`${name}: missing showcase demo component`);
+  }
+  const demoFiles = existsSync(pageDir)
+    ? readdirSync(pageDir, { recursive: true })
+        .map((file) => String(file))
+        .filter((file) => file.endsWith(".tsx"))
+    : [];
+  for (const file of demoFiles) {
+    const source = readFileSync(join(pageDir, file), "utf8");
+    if (!source.includes("<app-code")) continue;
+    if (
+      !source.includes("basic:") ||
+      !source.includes("html:") ||
+      !source.includes("javascript:")
+    ) {
+      problems.push(
+        `${name}: ${file} needs basic, html and javascript code examples`
+      );
+    }
+  }
+  const scss = `packages/core/src/components/${name.toLowerCase()}/${name.toLowerCase()}.scss`;
+  if (existsSync(join(root, scss)) && !read(scss).includes(":host(.any-unstyled)")) {
+    problems.push(`${name}: missing unstyled reset in ${scss}`);
+  }
+  const view = read(`packages/core/src/app/views/${name}/${name}.js`);
+  const sectionCount = (view.match(/id: "/g) || []).length;
+  if (sectionCount < 4) {
+    problems.push(`${name}: expected at least 4 On this page sections, got ${sectionCount}`);
+  }
+}
+
+if (SECTIONS.length !== COMPONENTS.length) {
+  problems.push(
+    `examples sections (${SECTIONS.length}) do not match component metadata (${COMPONENTS.length})`
+  );
+}
+
+if (problems.length) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+
+console.log(
+  `[showcase] OK: ${COMPONENTS.length} components, ${SECTIONS.length} example sections, ${shell.length} shell pages`
+);

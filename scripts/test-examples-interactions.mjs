@@ -12,6 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..");
 const root = join(repoRoot, "packages/examples/dist-examples");
 const frameworks = ["vanilla", "react", "vue", "angular", "svelte"];
+const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast"];
 const failures = [];
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -118,7 +119,30 @@ const interactions = {
       fail(`${framework}/#${id}: virtual scroller has no items`);
     }
   },
-  async badge(framework, id) {
+  async menu(framework, id) {
+    const list = page.locator(`#${id} any-menu`);
+    const before = await list.evaluate((element) => {
+      const listElement = element.shadowRoot?.querySelector(".any-menu-list");
+      return listElement ? getComputedStyle(listElement).backgroundColor : "";
+    });
+    const toggled = await page.evaluate((sectionId) => {
+      const control = [...document.querySelectorAll(`#${sectionId} .control`)].find((label) =>
+        label.textContent?.toLowerCase().includes("unstyled")
+      );
+      const input = control?.querySelector('input[type="checkbox"]');
+      if (!input) return false;
+      input.click();
+      return true;
+    }, id);
+    await page.waitForTimeout(250);
+    const after = await list.evaluate((element) => {
+      const listElement = element.shadowRoot?.querySelector(".any-menu-list");
+      return listElement ? getComputedStyle(listElement).backgroundColor : "";
+    });
+    if (!toggled || before === after) {
+      fail(`${framework}/#${id}: unstyled did not change the menu styles`);
+    }
+  },  async badge(framework, id) {
     const selector = `#${id} any-badge`;
     await page
       .waitForFunction(
@@ -165,6 +189,9 @@ try {
           state: "attached",
           timeout: 15_000,
         });
+        await page
+          .waitForSelector(`#${id} ${section.tag}.hydrated`, { timeout: 8_000 })
+          .catch(() => undefined);
         const component = page.locator(`#${id} ${section.tag}`);
         const visibilityTarget =
           id === "ripple-effect"
@@ -182,6 +209,26 @@ try {
         const controls = await page.locator(`#${id} .control`).count();
         if (controls === 0) {
           fail(`${framework}/#${id}: no option controls rendered`);
+        }
+        if (shellIds.includes(id)) {
+          const toggled = await page.evaluate((sectionId) => {
+            const control = [...document.querySelectorAll(`#${sectionId} .control`)].find((label) =>
+              label.textContent?.toLowerCase().includes("unstyled")
+            );
+            const input = control?.querySelector('input[type="checkbox"]');
+            if (!input || input.checked) return false;
+            input.click();
+            return true;
+          }, id);
+          await page.waitForTimeout(200);
+          const hasUnstyled = await component.evaluate((element) =>
+            element.classList.contains("any-unstyled") ||
+            !!element.querySelector(".any-unstyled") ||
+            !!element.shadowRoot?.querySelector(".any-unstyled")
+          );
+          if (!toggled || !hasUnstyled) {
+            fail(`${framework}/#${id}: unstyled was not applied to the component`);
+          }
         }
         const interact = interactions[id];
         if (interact) {

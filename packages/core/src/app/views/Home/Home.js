@@ -1,4 +1,5 @@
 import AbstractView from "../AbstractView.js";
+import { COMPONENTS } from "../../data/components-meta.js";
 
 export default class extends AbstractView {
   constructor(params) {
@@ -7,6 +8,11 @@ export default class extends AbstractView {
   }
 
   executeScript() {
+    const componentCount = document.querySelector("#landing-component-count");
+    if (componentCount) {
+      componentCount.textContent = String(COMPONENTS.length);
+    }
+
     const version = document.querySelector("#any-ui-version");
     const landingVersion = document.querySelector(".landing-version");
     if (version && landingVersion) {

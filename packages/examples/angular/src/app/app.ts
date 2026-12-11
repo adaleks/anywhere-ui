@@ -1,9 +1,11 @@
 import { AfterViewInit, CUSTOM_ELEMENTS_SCHEMA, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import {
   CITY_OPTIONS,
   FRAMEWORK_OPTIONS,
   LANGUAGE_OPTIONS,
   SECTIONS,
+  SHELL_MARKUP,
   defaultConfig,
   defaultValues,
   formatOptionValue,
@@ -11,6 +13,8 @@ import {
   labelsOf,
   parseOptionValue,
 } from '../shared/sections.js';
+import { setupShellDemo } from '../shared/shell-demo.js';
+import { mountShellExample } from '../shared/shell-examples.js';
 import { APP_VERSION } from '../shared/version.js';
 
 type LogEntry = { time: string; name: string; detail: string };
@@ -65,7 +69,10 @@ export class App implements OnInit, AfterViewInit {
     ['bootstrap4-dark-purple', 'Bootstrap dark purple'],
   ];
 
-  constructor(private readonly cdr: ChangeDetectorRef) {
+  shellMarkup: any;
+  shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast"];
+  constructor(private readonly cdr: ChangeDetectorRef, private readonly sanitizer: DomSanitizer) {
+    this.shellMarkup = this.sanitizer.bypassSecurityTrustHtml(SHELL_MARKUP);
     for (const section of SECTIONS) {
       this.handlers[section.id] = {
         valueChange: (event: CustomEvent) => this.onValueChange(section, event),
@@ -118,6 +125,13 @@ export class App implements OnInit, AfterViewInit {
     const section = this.sections.find((item) => item.id === sectionId);
     if (!section) return;
     const host: any = document.querySelector('#' + sectionId + ' ' + section.tag);
+    if (this.shellIds.includes(sectionId)) {
+      const shellHost = document.querySelector(`#${sectionId} .shell-example-host`) as HTMLElement | null;
+      mountShellExample(shellHost, sectionId, this.config[sectionId]);
+    }
+    if (sectionId === "app-shell") {
+      setupShellDemo(document.querySelector("#app-shell"), this.config["app-shell"].items);
+    }
     if (!host) {
       return;
     }

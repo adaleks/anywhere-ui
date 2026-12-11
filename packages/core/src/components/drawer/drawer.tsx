@@ -176,6 +176,7 @@ export class AnyDrawer {
       this.overlay = new OverlayController({
         panel: this.panelElement,
         portal: false,
+        baseZIndex: 1200,
         modal: this.modal,
         focusTrap: this.modal,
         autoFocus: this.modal,

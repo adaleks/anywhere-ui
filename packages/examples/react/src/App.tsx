@@ -22,6 +22,7 @@ import {
   FRAMEWORK_OPTIONS,
   LANGUAGE_OPTIONS,
   SECTIONS,
+  SHELL_MARKUP,
   defaultConfig,
   defaultValues,
   formatOptionValue,
@@ -29,6 +30,8 @@ import {
   labelsOf,
   parseOptionValue,
 } from "./shared/sections.js";
+import { setupShellDemo } from "./shared/shell-demo.js";
+import { mountShellExample } from "./shared/shell-examples.js";
 import { APP_VERSION } from "./shared/version.js";
 import "./shared/playground.css";
 
@@ -155,7 +158,32 @@ export default function App() {
             </AnyTabView>
           </div>
         );
-      case "virtual-scroller": {
+      case "dialog":
+      case "drawer":
+      case "tooltip":
+      case "popover":
+      case "menu":
+      case "menubar":
+      case "breadcrumb":
+      case "contextmenu":
+      case "toast":
+        return (
+          <div
+            className="shell-example-host"
+            ref={(element) => {
+              if (element) mountShellExample(element, section.id, config[section.id]);
+            }}
+          />
+        );      case "app-shell":
+        return (
+          <div
+            className="shell-example-host"
+            ref={(element) => {
+              if (element) setupShellDemo(element, config[section.id].items);
+            }}
+            dangerouslySetInnerHTML={{ __html: SHELL_MARKUP }}
+          />
+        );      case "virtual-scroller": {
         const customItems = config["virtual-scroller"].items;
         const items =
           Array.isArray(customItems) && customItems.length
@@ -266,13 +294,13 @@ export default function App() {
             <em>React native</em> feel.
           </h1>
           <p>
-            One playground for all 14 AnywhereUI components with the React bindings: every option is
+            One playground for all 23 AnywhereUI components with the React bindings: every option is
             live, every event is logged, and the same design language continues across the other
             frameworks.
           </p>
           <div className="hero-meta">
             <span className="chip">
-              <strong>14</strong> components
+              <strong>23</strong> components
             </span>
             <span className="chip">
               React <strong>19</strong>

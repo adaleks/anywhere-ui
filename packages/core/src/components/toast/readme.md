@@ -66,6 +66,19 @@ Type: `Promise<string>`
 | `"summary"`     | The summary line.    |
 
 
+## Dependencies
+
+### Used by
+
+ - [toast-positions](../app-showcase/pages/toast/toast-positions)
+
+### Graph
+```mermaid
+graph TD;
+  toast-positions --> any-toast
+  style any-toast fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

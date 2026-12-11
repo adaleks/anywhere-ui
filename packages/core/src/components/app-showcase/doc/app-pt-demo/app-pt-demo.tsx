@@ -20,7 +20,7 @@ interface PtSection {
   tag: "app-pt-demo",
   styleUrl: "app-pt-demo.scss",
   shadow: false,
-  scoped: true,
+  scoped: false,
 })
 export class AppPtDemo {
   @Element() element: HTMLElement;
@@ -69,6 +69,12 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
+    if (!this.demo && ["any-dialog", "any-drawer", "any-toast"].includes(this.tag)) {
+      this.previewHost.innerHTML = this.mockMarkup(this.tag);
+      this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
+      return;
+    }
+
     this.previewHost.innerHTML =
       this.demo?.html || `<${this.tag}></${this.tag}>`;
     const selector = this.demo?.selector || this.tag;
@@ -83,6 +89,45 @@ export class AppPtDemo {
       Object.assign(this.target, this.demo.props);
     }
     this.demo?.setup?.(this.target);
+  }
+
+  private mockMarkup(tag: string) {
+    if (tag === "any-toast") {
+      return `
+        <div class="pt-mock pt-mock-toast" data-pt-section="root">
+          <div class="pt-mock__stack" data-pt-section="container">
+            <div class="pt-mock__toast" data-pt-section="message">
+              <span class="pt-mock__toast-icon" data-pt-section="icon"></span>
+              <div data-pt-section="content">
+                <strong data-pt-section="summary">Saved</strong>
+                <p data-pt-section="detail">Your changes were saved.</p>
+              </div>
+              <button type="button" data-pt-section="closeButton">×</button>
+            </div>
+          </div>
+        </div>`;
+    }
+    const drawer = tag === "any-drawer";
+    return `
+      <div class="pt-mock ${drawer ? "pt-mock-drawer" : "pt-mock-dialog"}" data-pt-section="root">
+        <div class="pt-mock__mask" data-pt-section="mask"></div>
+        ${drawer ? "" : '<div class="pt-mock__wrapper" data-pt-section="wrapper">'}
+        <div class="pt-mock__panel" data-pt-section="panel">
+          <div class="pt-mock__header" data-pt-section="header">
+            <strong data-pt-section="title">${drawer ? "Filters" : "Settings"}</strong>
+            <button type="button" data-pt-section="closeButton">×</button>
+          </div>
+          <div class="pt-mock__content" data-pt-section="content">
+            <span class="pt-mock__line"></span>
+            <span class="pt-mock__line pt-mock__line--short"></span>
+          </div>
+          <div class="pt-mock__footer" data-pt-section="footer">
+            <span class="pt-mock__button">Cancel</span>
+            <span class="pt-mock__button pt-mock__button--primary">Save</span>
+          </div>
+        </div>
+        ${drawer ? "" : "</div>"}
+      </div>`;
   }
 
   private setActive(section: string) {
@@ -107,11 +152,15 @@ export class AppPtDemo {
     const target = this.previewHost?.querySelector(
       this.demo?.selector || this.tag
     ) as HTMLElement;
-    if (!target) {
+    const mock = this.previewHost?.querySelector(
+      `[data-pt-section="${section}"]`
+    ) as HTMLElement;
+    if (!target && !mock) {
       return;
     }
 
     const part =
+      mock ||
       (target.matches(`[part~="${section}"]`) && target) ||
       (target.shadowRoot?.querySelector(
         `[part~="${section}"]`

@@ -14,58 +14,46 @@
   gap: 0.6rem;
   padding: 1rem;
   pointer-events: none;
-}
 
-.any-toast-container-top-right {
-  .any-toast-container {
+  &.any-toast-container-top-right {
     position: absolute;
     top: 0;
     right: 0;
     align-items: flex-end;
   }
-}
 
-.any-toast-container-top-left {
-  .any-toast-container {
+  &.any-toast-container-top-left {
     position: absolute;
     top: 0;
     left: 0;
     align-items: flex-start;
   }
-}
 
-.any-toast-container-top-center {
-  .any-toast-container {
+  &.any-toast-container-top-center {
     position: absolute;
     top: 0;
     left: 50%;
     transform: translateX(-50%);
     align-items: center;
   }
-}
 
-.any-toast-container-bottom-right {
-  .any-toast-container {
+  &.any-toast-container-bottom-right {
     position: absolute;
     right: 0;
     bottom: 0;
     align-items: flex-end;
     flex-direction: column-reverse;
   }
-}
 
-.any-toast-container-bottom-left {
-  .any-toast-container {
+  &.any-toast-container-bottom-left {
     position: absolute;
     bottom: 0;
     left: 0;
     align-items: flex-start;
     flex-direction: column-reverse;
   }
-}
 
-.any-toast-container-bottom-center {
-  .any-toast-container {
+  &.any-toast-container-bottom-center {
     position: absolute;
     bottom: 0;
     left: 50%;
@@ -74,7 +62,6 @@
     flex-direction: column-reverse;
   }
 }
-
 .any-toast-message {
   display: flex;
   align-items: flex-start;
@@ -197,4 +184,26 @@
   .any-toast-message {
     animation: none;
   }
+}
+
+:host(.any-unstyled) .any-toast-message {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+:host(.any-unstyled) .any-toast-icon {
+  display: none;
+}
+
+:host(.any-unstyled) .any-toast-close {
+  width: auto;
+  height: auto;
+  padding: 0;
+  color: inherit;
+  background: transparent;
 }

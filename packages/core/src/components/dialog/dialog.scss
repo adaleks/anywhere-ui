@@ -5,7 +5,7 @@
   inset: 0;
   display: block;
   pointer-events: none;
-  z-index: 1000;
+  z-index: 1200;
 
   .any-dialog-mask,
   .any-dialog-wrapper {
@@ -193,4 +193,38 @@
   :host(.any-dialog-open) .any-dialog-mask {
     animation: none;
   }
+}
+
+:host(.any-unstyled) .any-dialog-mask {
+  background: transparent;
+}
+
+:host(.any-unstyled) .any-dialog {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:host(.any-unstyled) .any-dialog-header,
+:host(.any-unstyled) .any-dialog-footer {
+  padding: 0;
+  border: 0;
+}
+
+:host(.any-unstyled) .any-dialog-content {
+  padding: 0;
+}
+
+:host(.any-unstyled) .any-dialog-close {
+  width: auto;
+  height: auto;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+}
+
+:host(.any-unstyled.any-dialog-open) .any-dialog {
+  animation: none;
 }

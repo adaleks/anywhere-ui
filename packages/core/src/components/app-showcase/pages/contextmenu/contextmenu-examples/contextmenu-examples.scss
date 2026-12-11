@@ -1,0 +1,21 @@
+.contextmenu-example {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.context-target {
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+  padding: 1rem;
+  border: 1px dashed var(--surface-border, #475569);
+  border-radius: var(--border-radius, 6px);
+  color: var(--text-color-secondary);
+  user-select: none;
+}
+
+.context-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}

@@ -2272,6 +2272,16 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface BreadcrumbBasic {
+    }
+    interface BreadcrumbExamples {
+        /**
+          * @default "separator"
+         */
+        "textId": string;
+    }
+    interface BreadcrumbIcons {
+    }
     interface ButtonBadges {
         "textId": string;
         "textTitle": string;
@@ -2327,6 +2337,36 @@ export namespace Components {
     interface CheckboxReadonly {
         "textId": string;
         "textTitle": string;
+    }
+    interface ContextmenuBasic {
+    }
+    interface ContextmenuExamples {
+        /**
+          * @default "nested"
+         */
+        "textId": string;
+    }
+    interface ContextmenuTable {
+    }
+    interface DialogBasic {
+    }
+    interface DialogExamples {
+        /**
+          * @default "forms"
+         */
+        "textId": string;
+    }
+    interface DialogPositions {
+    }
+    interface DrawerBasic {
+    }
+    interface DrawerExamples {
+        /**
+          * @default "forms"
+         */
+        "textId": string;
+    }
+    interface DrawerPositions {
     }
     interface DropdownBasic {
         "textId": string;
@@ -2452,6 +2492,26 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface MenuBasic {
+    }
+    interface MenuExamples {
+        /**
+          * @default "icons"
+         */
+        "textId": string;
+    }
+    interface MenuNested {
+    }
+    interface MenubarBasic {
+    }
+    interface MenubarCommands {
+    }
+    interface MenubarExamples {
+        /**
+          * @default "nested"
+         */
+        "textId": string;
+    }
     interface MsBasic {
         "textId": string;
         "textTitle": string;
@@ -2463,6 +2523,16 @@ export namespace Components {
     interface MsVirtual {
         "textId": string;
         "textTitle": string;
+    }
+    interface PopoverBasic {
+    }
+    interface PopoverExamples {
+        /**
+          * @default "form"
+         */
+        "textId": string;
+    }
+    interface PopoverPositions {
     }
     interface RadioButtonBasic {
         "textId": string;
@@ -2487,6 +2557,26 @@ export namespace Components {
     interface TabViewProgrammatic {
         "textId": string;
         "textTitle": string;
+    }
+    interface ToastBasic {
+    }
+    interface ToastExamples {
+        /**
+          * @default "sticky"
+         */
+        "textId": string;
+    }
+    interface ToastPositions {
+    }
+    interface TooltipBasic {
+    }
+    interface TooltipExamples {
+        /**
+          * @default "delays"
+         */
+        "textId": string;
+    }
+    interface TooltipPositions {
     }
     interface VsLazy {
         "textId": string;
@@ -3210,6 +3300,24 @@ declare global {
         prototype: HTMLBadgeSizesElement;
         new (): HTMLBadgeSizesElement;
     };
+    interface HTMLBreadcrumbBasicElement extends Components.BreadcrumbBasic, HTMLStencilElement {
+    }
+    var HTMLBreadcrumbBasicElement: {
+        prototype: HTMLBreadcrumbBasicElement;
+        new (): HTMLBreadcrumbBasicElement;
+    };
+    interface HTMLBreadcrumbExamplesElement extends Components.BreadcrumbExamples, HTMLStencilElement {
+    }
+    var HTMLBreadcrumbExamplesElement: {
+        prototype: HTMLBreadcrumbExamplesElement;
+        new (): HTMLBreadcrumbExamplesElement;
+    };
+    interface HTMLBreadcrumbIconsElement extends Components.BreadcrumbIcons, HTMLStencilElement {
+    }
+    var HTMLBreadcrumbIconsElement: {
+        prototype: HTMLBreadcrumbIconsElement;
+        new (): HTMLBreadcrumbIconsElement;
+    };
     interface HTMLButtonBadgesElement extends Components.ButtonBadges, HTMLStencilElement {
     }
     var HTMLButtonBadgesElement: {
@@ -3370,6 +3478,60 @@ declare global {
     var HTMLCheckboxReadonlyElement: {
         prototype: HTMLCheckboxReadonlyElement;
         new (): HTMLCheckboxReadonlyElement;
+    };
+    interface HTMLContextmenuBasicElement extends Components.ContextmenuBasic, HTMLStencilElement {
+    }
+    var HTMLContextmenuBasicElement: {
+        prototype: HTMLContextmenuBasicElement;
+        new (): HTMLContextmenuBasicElement;
+    };
+    interface HTMLContextmenuExamplesElement extends Components.ContextmenuExamples, HTMLStencilElement {
+    }
+    var HTMLContextmenuExamplesElement: {
+        prototype: HTMLContextmenuExamplesElement;
+        new (): HTMLContextmenuExamplesElement;
+    };
+    interface HTMLContextmenuTableElement extends Components.ContextmenuTable, HTMLStencilElement {
+    }
+    var HTMLContextmenuTableElement: {
+        prototype: HTMLContextmenuTableElement;
+        new (): HTMLContextmenuTableElement;
+    };
+    interface HTMLDialogBasicElement extends Components.DialogBasic, HTMLStencilElement {
+    }
+    var HTMLDialogBasicElement: {
+        prototype: HTMLDialogBasicElement;
+        new (): HTMLDialogBasicElement;
+    };
+    interface HTMLDialogExamplesElement extends Components.DialogExamples, HTMLStencilElement {
+    }
+    var HTMLDialogExamplesElement: {
+        prototype: HTMLDialogExamplesElement;
+        new (): HTMLDialogExamplesElement;
+    };
+    interface HTMLDialogPositionsElement extends Components.DialogPositions, HTMLStencilElement {
+    }
+    var HTMLDialogPositionsElement: {
+        prototype: HTMLDialogPositionsElement;
+        new (): HTMLDialogPositionsElement;
+    };
+    interface HTMLDrawerBasicElement extends Components.DrawerBasic, HTMLStencilElement {
+    }
+    var HTMLDrawerBasicElement: {
+        prototype: HTMLDrawerBasicElement;
+        new (): HTMLDrawerBasicElement;
+    };
+    interface HTMLDrawerExamplesElement extends Components.DrawerExamples, HTMLStencilElement {
+    }
+    var HTMLDrawerExamplesElement: {
+        prototype: HTMLDrawerExamplesElement;
+        new (): HTMLDrawerExamplesElement;
+    };
+    interface HTMLDrawerPositionsElement extends Components.DrawerPositions, HTMLStencilElement {
+    }
+    var HTMLDrawerPositionsElement: {
+        prototype: HTMLDrawerPositionsElement;
+        new (): HTMLDrawerPositionsElement;
     };
     interface HTMLDropdownBasicElement extends Components.DropdownBasic, HTMLStencilElement {
     }
@@ -3557,6 +3719,42 @@ declare global {
         prototype: HTMLListboxVirtualScrollElement;
         new (): HTMLListboxVirtualScrollElement;
     };
+    interface HTMLMenuBasicElement extends Components.MenuBasic, HTMLStencilElement {
+    }
+    var HTMLMenuBasicElement: {
+        prototype: HTMLMenuBasicElement;
+        new (): HTMLMenuBasicElement;
+    };
+    interface HTMLMenuExamplesElement extends Components.MenuExamples, HTMLStencilElement {
+    }
+    var HTMLMenuExamplesElement: {
+        prototype: HTMLMenuExamplesElement;
+        new (): HTMLMenuExamplesElement;
+    };
+    interface HTMLMenuNestedElement extends Components.MenuNested, HTMLStencilElement {
+    }
+    var HTMLMenuNestedElement: {
+        prototype: HTMLMenuNestedElement;
+        new (): HTMLMenuNestedElement;
+    };
+    interface HTMLMenubarBasicElement extends Components.MenubarBasic, HTMLStencilElement {
+    }
+    var HTMLMenubarBasicElement: {
+        prototype: HTMLMenubarBasicElement;
+        new (): HTMLMenubarBasicElement;
+    };
+    interface HTMLMenubarCommandsElement extends Components.MenubarCommands, HTMLStencilElement {
+    }
+    var HTMLMenubarCommandsElement: {
+        prototype: HTMLMenubarCommandsElement;
+        new (): HTMLMenubarCommandsElement;
+    };
+    interface HTMLMenubarExamplesElement extends Components.MenubarExamples, HTMLStencilElement {
+    }
+    var HTMLMenubarExamplesElement: {
+        prototype: HTMLMenubarExamplesElement;
+        new (): HTMLMenubarExamplesElement;
+    };
     interface HTMLMsBasicElement extends Components.MsBasic, HTMLStencilElement {
     }
     var HTMLMsBasicElement: {
@@ -3574,6 +3772,24 @@ declare global {
     var HTMLMsVirtualElement: {
         prototype: HTMLMsVirtualElement;
         new (): HTMLMsVirtualElement;
+    };
+    interface HTMLPopoverBasicElement extends Components.PopoverBasic, HTMLStencilElement {
+    }
+    var HTMLPopoverBasicElement: {
+        prototype: HTMLPopoverBasicElement;
+        new (): HTMLPopoverBasicElement;
+    };
+    interface HTMLPopoverExamplesElement extends Components.PopoverExamples, HTMLStencilElement {
+    }
+    var HTMLPopoverExamplesElement: {
+        prototype: HTMLPopoverExamplesElement;
+        new (): HTMLPopoverExamplesElement;
+    };
+    interface HTMLPopoverPositionsElement extends Components.PopoverPositions, HTMLStencilElement {
+    }
+    var HTMLPopoverPositionsElement: {
+        prototype: HTMLPopoverPositionsElement;
+        new (): HTMLPopoverPositionsElement;
     };
     interface HTMLRadioButtonBasicElement extends Components.RadioButtonBasic, HTMLStencilElement {
     }
@@ -3610,6 +3826,42 @@ declare global {
     var HTMLTabViewProgrammaticElement: {
         prototype: HTMLTabViewProgrammaticElement;
         new (): HTMLTabViewProgrammaticElement;
+    };
+    interface HTMLToastBasicElement extends Components.ToastBasic, HTMLStencilElement {
+    }
+    var HTMLToastBasicElement: {
+        prototype: HTMLToastBasicElement;
+        new (): HTMLToastBasicElement;
+    };
+    interface HTMLToastExamplesElement extends Components.ToastExamples, HTMLStencilElement {
+    }
+    var HTMLToastExamplesElement: {
+        prototype: HTMLToastExamplesElement;
+        new (): HTMLToastExamplesElement;
+    };
+    interface HTMLToastPositionsElement extends Components.ToastPositions, HTMLStencilElement {
+    }
+    var HTMLToastPositionsElement: {
+        prototype: HTMLToastPositionsElement;
+        new (): HTMLToastPositionsElement;
+    };
+    interface HTMLTooltipBasicElement extends Components.TooltipBasic, HTMLStencilElement {
+    }
+    var HTMLTooltipBasicElement: {
+        prototype: HTMLTooltipBasicElement;
+        new (): HTMLTooltipBasicElement;
+    };
+    interface HTMLTooltipExamplesElement extends Components.TooltipExamples, HTMLStencilElement {
+    }
+    var HTMLTooltipExamplesElement: {
+        prototype: HTMLTooltipExamplesElement;
+        new (): HTMLTooltipExamplesElement;
+    };
+    interface HTMLTooltipPositionsElement extends Components.TooltipPositions, HTMLStencilElement {
+    }
+    var HTMLTooltipPositionsElement: {
+        prototype: HTMLTooltipPositionsElement;
+        new (): HTMLTooltipPositionsElement;
     };
     interface HTMLVsLazyElement extends Components.VsLazy, HTMLStencilElement {
     }
@@ -3665,6 +3917,9 @@ declare global {
         "badge-numbers": HTMLBadgeNumbersElement;
         "badge-positioned": HTMLBadgePositionedElement;
         "badge-sizes": HTMLBadgeSizesElement;
+        "breadcrumb-basic": HTMLBreadcrumbBasicElement;
+        "breadcrumb-examples": HTMLBreadcrumbExamplesElement;
+        "breadcrumb-icons": HTMLBreadcrumbIconsElement;
         "button-badges": HTMLButtonBadgesElement;
         "button-basic": HTMLButtonBasicElement;
         "button-icon-styles": HTMLButtonIconStylesElement;
@@ -3679,6 +3934,15 @@ declare global {
         "checkbox-label": HTMLCheckboxLabelElement;
         "checkbox-pt-demo": HTMLCheckboxPtDemoElement;
         "checkbox-readonly": HTMLCheckboxReadonlyElement;
+        "contextmenu-basic": HTMLContextmenuBasicElement;
+        "contextmenu-examples": HTMLContextmenuExamplesElement;
+        "contextmenu-table": HTMLContextmenuTableElement;
+        "dialog-basic": HTMLDialogBasicElement;
+        "dialog-examples": HTMLDialogExamplesElement;
+        "dialog-positions": HTMLDialogPositionsElement;
+        "drawer-basic": HTMLDrawerBasicElement;
+        "drawer-examples": HTMLDrawerExamplesElement;
+        "drawer-positions": HTMLDrawerPositionsElement;
         "dropdown-basic": HTMLDropdownBasicElement;
         "dropdown-disabled": HTMLDropdownDisabledElement;
         "dropdown-filter": HTMLDropdownFilterElement;
@@ -3710,15 +3974,30 @@ declare global {
         "listbox-multiple": HTMLListboxMultipleElement;
         "listbox-template": HTMLListboxTemplateElement;
         "listbox-virtual-scroll": HTMLListboxVirtualScrollElement;
+        "menu-basic": HTMLMenuBasicElement;
+        "menu-examples": HTMLMenuExamplesElement;
+        "menu-nested": HTMLMenuNestedElement;
+        "menubar-basic": HTMLMenubarBasicElement;
+        "menubar-commands": HTMLMenubarCommandsElement;
+        "menubar-examples": HTMLMenubarExamplesElement;
         "ms-basic": HTMLMsBasicElement;
         "ms-template": HTMLMsTemplateElement;
         "ms-virtual": HTMLMsVirtualElement;
+        "popover-basic": HTMLPopoverBasicElement;
+        "popover-examples": HTMLPopoverExamplesElement;
+        "popover-positions": HTMLPopoverPositionsElement;
         "radio-button-basic": HTMLRadioButtonBasicElement;
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
         "tab-view-basic": HTMLTabViewBasicElement;
         "tab-view-disabled": HTMLTabViewDisabledElement;
         "tab-view-programmatic": HTMLTabViewProgrammaticElement;
+        "toast-basic": HTMLToastBasicElement;
+        "toast-examples": HTMLToastExamplesElement;
+        "toast-positions": HTMLToastPositionsElement;
+        "tooltip-basic": HTMLTooltipBasicElement;
+        "tooltip-examples": HTMLTooltipExamplesElement;
+        "tooltip-positions": HTMLTooltipPositionsElement;
         "vs-lazy": HTMLVsLazyElement;
         "vs-prepopulated": HTMLVsPrepopulatedElement;
     }
@@ -6098,6 +6377,16 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface BreadcrumbBasic {
+    }
+    interface BreadcrumbExamples {
+        /**
+          * @default "separator"
+         */
+        "textId"?: string;
+    }
+    interface BreadcrumbIcons {
+    }
     interface ButtonBadges {
         "textId"?: string;
         "textTitle"?: string;
@@ -6160,6 +6449,36 @@ declare namespace LocalJSX {
         "onValueChange"?: (event: CheckboxReadonlyCustomEvent<boolean>) => void;
         "textId"?: string;
         "textTitle"?: string;
+    }
+    interface ContextmenuBasic {
+    }
+    interface ContextmenuExamples {
+        /**
+          * @default "nested"
+         */
+        "textId"?: string;
+    }
+    interface ContextmenuTable {
+    }
+    interface DialogBasic {
+    }
+    interface DialogExamples {
+        /**
+          * @default "forms"
+         */
+        "textId"?: string;
+    }
+    interface DialogPositions {
+    }
+    interface DrawerBasic {
+    }
+    interface DrawerExamples {
+        /**
+          * @default "forms"
+         */
+        "textId"?: string;
+    }
+    interface DrawerPositions {
     }
     interface DropdownBasic {
         "textId"?: string;
@@ -6285,6 +6604,26 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface MenuBasic {
+    }
+    interface MenuExamples {
+        /**
+          * @default "icons"
+         */
+        "textId"?: string;
+    }
+    interface MenuNested {
+    }
+    interface MenubarBasic {
+    }
+    interface MenubarCommands {
+    }
+    interface MenubarExamples {
+        /**
+          * @default "nested"
+         */
+        "textId"?: string;
+    }
     interface MsBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -6296,6 +6635,16 @@ declare namespace LocalJSX {
     interface MsVirtual {
         "textId"?: string;
         "textTitle"?: string;
+    }
+    interface PopoverBasic {
+    }
+    interface PopoverExamples {
+        /**
+          * @default "form"
+         */
+        "textId"?: string;
+    }
+    interface PopoverPositions {
     }
     interface RadioButtonBasic {
         "textId"?: string;
@@ -6320,6 +6669,26 @@ declare namespace LocalJSX {
     interface TabViewProgrammatic {
         "textId"?: string;
         "textTitle"?: string;
+    }
+    interface ToastBasic {
+    }
+    interface ToastExamples {
+        /**
+          * @default "sticky"
+         */
+        "textId"?: string;
+    }
+    interface ToastPositions {
+    }
+    interface TooltipBasic {
+    }
+    interface TooltipExamples {
+        /**
+          * @default "delays"
+         */
+        "textId"?: string;
+    }
+    interface TooltipPositions {
     }
     interface VsLazy {
         "textId"?: string;
@@ -6776,6 +7145,9 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface BreadcrumbExamplesAttributes {
+        "textId": string;
+    }
     interface ButtonBadgesAttributes {
         "textId": string;
         "textTitle": string;
@@ -6831,6 +7203,15 @@ declare namespace LocalJSX {
     interface CheckboxReadonlyAttributes {
         "textId": string;
         "textTitle": string;
+    }
+    interface ContextmenuExamplesAttributes {
+        "textId": string;
+    }
+    interface DialogExamplesAttributes {
+        "textId": string;
+    }
+    interface DrawerExamplesAttributes {
+        "textId": string;
     }
     interface DropdownBasicAttributes {
         "textId": string;
@@ -6956,6 +7337,12 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface MenuExamplesAttributes {
+        "textId": string;
+    }
+    interface MenubarExamplesAttributes {
+        "textId": string;
+    }
     interface MsBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -6967,6 +7354,9 @@ declare namespace LocalJSX {
     interface MsVirtualAttributes {
         "textId": string;
         "textTitle": string;
+    }
+    interface PopoverExamplesAttributes {
+        "textId": string;
     }
     interface RadioButtonBasicAttributes {
         "textId": string;
@@ -6991,6 +7381,12 @@ declare namespace LocalJSX {
     interface TabViewProgrammaticAttributes {
         "textId": string;
         "textTitle": string;
+    }
+    interface ToastExamplesAttributes {
+        "textId": string;
+    }
+    interface TooltipExamplesAttributes {
+        "textId": string;
     }
     interface VsLazyAttributes {
         "textId": string;
@@ -7043,6 +7439,9 @@ declare namespace LocalJSX {
         "badge-numbers": Omit<BadgeNumbers, keyof BadgeNumbersAttributes> & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes]?: BadgeNumbers[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `attr:${K}`]?: BadgeNumbersAttributes[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `prop:${K}`]?: BadgeNumbers[K] };
         "badge-positioned": Omit<BadgePositioned, keyof BadgePositionedAttributes> & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes]?: BadgePositioned[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `attr:${K}`]?: BadgePositionedAttributes[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `prop:${K}`]?: BadgePositioned[K] };
         "badge-sizes": Omit<BadgeSizes, keyof BadgeSizesAttributes> & { [K in keyof BadgeSizes & keyof BadgeSizesAttributes]?: BadgeSizes[K] } & { [K in keyof BadgeSizes & keyof BadgeSizesAttributes as `attr:${K}`]?: BadgeSizesAttributes[K] } & { [K in keyof BadgeSizes & keyof BadgeSizesAttributes as `prop:${K}`]?: BadgeSizes[K] };
+        "breadcrumb-basic": BreadcrumbBasic;
+        "breadcrumb-examples": Omit<BreadcrumbExamples, keyof BreadcrumbExamplesAttributes> & { [K in keyof BreadcrumbExamples & keyof BreadcrumbExamplesAttributes]?: BreadcrumbExamples[K] } & { [K in keyof BreadcrumbExamples & keyof BreadcrumbExamplesAttributes as `attr:${K}`]?: BreadcrumbExamplesAttributes[K] } & { [K in keyof BreadcrumbExamples & keyof BreadcrumbExamplesAttributes as `prop:${K}`]?: BreadcrumbExamples[K] };
+        "breadcrumb-icons": BreadcrumbIcons;
         "button-badges": Omit<ButtonBadges, keyof ButtonBadgesAttributes> & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes]?: ButtonBadges[K] } & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes as `attr:${K}`]?: ButtonBadgesAttributes[K] } & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes as `prop:${K}`]?: ButtonBadges[K] };
         "button-basic": Omit<ButtonBasic, keyof ButtonBasicAttributes> & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes]?: ButtonBasic[K] } & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes as `attr:${K}`]?: ButtonBasicAttributes[K] } & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes as `prop:${K}`]?: ButtonBasic[K] };
         "button-icon-styles": Omit<ButtonIconStyles, keyof ButtonIconStylesAttributes> & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes]?: ButtonIconStyles[K] } & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes as `attr:${K}`]?: ButtonIconStylesAttributes[K] } & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes as `prop:${K}`]?: ButtonIconStyles[K] };
@@ -7057,6 +7456,15 @@ declare namespace LocalJSX {
         "checkbox-label": Omit<CheckboxLabel, keyof CheckboxLabelAttributes> & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes]?: CheckboxLabel[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `attr:${K}`]?: CheckboxLabelAttributes[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `prop:${K}`]?: CheckboxLabel[K] };
         "checkbox-pt-demo": Omit<CheckboxPtDemo, keyof CheckboxPtDemoAttributes> & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes]?: CheckboxPtDemo[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `attr:${K}`]?: CheckboxPtDemoAttributes[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `prop:${K}`]?: CheckboxPtDemo[K] };
         "checkbox-readonly": Omit<CheckboxReadonly, keyof CheckboxReadonlyAttributes> & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes]?: CheckboxReadonly[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `attr:${K}`]?: CheckboxReadonlyAttributes[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `prop:${K}`]?: CheckboxReadonly[K] };
+        "contextmenu-basic": ContextmenuBasic;
+        "contextmenu-examples": Omit<ContextmenuExamples, keyof ContextmenuExamplesAttributes> & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes]?: ContextmenuExamples[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `attr:${K}`]?: ContextmenuExamplesAttributes[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `prop:${K}`]?: ContextmenuExamples[K] };
+        "contextmenu-table": ContextmenuTable;
+        "dialog-basic": DialogBasic;
+        "dialog-examples": Omit<DialogExamples, keyof DialogExamplesAttributes> & { [K in keyof DialogExamples & keyof DialogExamplesAttributes]?: DialogExamples[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `attr:${K}`]?: DialogExamplesAttributes[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `prop:${K}`]?: DialogExamples[K] };
+        "dialog-positions": DialogPositions;
+        "drawer-basic": DrawerBasic;
+        "drawer-examples": Omit<DrawerExamples, keyof DrawerExamplesAttributes> & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes]?: DrawerExamples[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `attr:${K}`]?: DrawerExamplesAttributes[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `prop:${K}`]?: DrawerExamples[K] };
+        "drawer-positions": DrawerPositions;
         "dropdown-basic": Omit<DropdownBasic, keyof DropdownBasicAttributes> & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes]?: DropdownBasic[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `attr:${K}`]?: DropdownBasicAttributes[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `prop:${K}`]?: DropdownBasic[K] };
         "dropdown-disabled": Omit<DropdownDisabled, keyof DropdownDisabledAttributes> & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes]?: DropdownDisabled[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `attr:${K}`]?: DropdownDisabledAttributes[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `prop:${K}`]?: DropdownDisabled[K] };
         "dropdown-filter": Omit<DropdownFilter, keyof DropdownFilterAttributes> & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes]?: DropdownFilter[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `attr:${K}`]?: DropdownFilterAttributes[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `prop:${K}`]?: DropdownFilter[K] };
@@ -7088,15 +7496,30 @@ declare namespace LocalJSX {
         "listbox-multiple": Omit<ListboxMultiple, keyof ListboxMultipleAttributes> & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes]?: ListboxMultiple[K] } & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes as `attr:${K}`]?: ListboxMultipleAttributes[K] } & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes as `prop:${K}`]?: ListboxMultiple[K] };
         "listbox-template": Omit<ListboxTemplate, keyof ListboxTemplateAttributes> & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes]?: ListboxTemplate[K] } & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes as `attr:${K}`]?: ListboxTemplateAttributes[K] } & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes as `prop:${K}`]?: ListboxTemplate[K] };
         "listbox-virtual-scroll": Omit<ListboxVirtualScroll, keyof ListboxVirtualScrollAttributes> & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes]?: ListboxVirtualScroll[K] } & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes as `attr:${K}`]?: ListboxVirtualScrollAttributes[K] } & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes as `prop:${K}`]?: ListboxVirtualScroll[K] };
+        "menu-basic": MenuBasic;
+        "menu-examples": Omit<MenuExamples, keyof MenuExamplesAttributes> & { [K in keyof MenuExamples & keyof MenuExamplesAttributes]?: MenuExamples[K] } & { [K in keyof MenuExamples & keyof MenuExamplesAttributes as `attr:${K}`]?: MenuExamplesAttributes[K] } & { [K in keyof MenuExamples & keyof MenuExamplesAttributes as `prop:${K}`]?: MenuExamples[K] };
+        "menu-nested": MenuNested;
+        "menubar-basic": MenubarBasic;
+        "menubar-commands": MenubarCommands;
+        "menubar-examples": Omit<MenubarExamples, keyof MenubarExamplesAttributes> & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes]?: MenubarExamples[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `attr:${K}`]?: MenubarExamplesAttributes[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `prop:${K}`]?: MenubarExamples[K] };
         "ms-basic": Omit<MsBasic, keyof MsBasicAttributes> & { [K in keyof MsBasic & keyof MsBasicAttributes]?: MsBasic[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `attr:${K}`]?: MsBasicAttributes[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `prop:${K}`]?: MsBasic[K] };
         "ms-template": Omit<MsTemplate, keyof MsTemplateAttributes> & { [K in keyof MsTemplate & keyof MsTemplateAttributes]?: MsTemplate[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `attr:${K}`]?: MsTemplateAttributes[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `prop:${K}`]?: MsTemplate[K] };
         "ms-virtual": Omit<MsVirtual, keyof MsVirtualAttributes> & { [K in keyof MsVirtual & keyof MsVirtualAttributes]?: MsVirtual[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `attr:${K}`]?: MsVirtualAttributes[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `prop:${K}`]?: MsVirtual[K] };
+        "popover-basic": PopoverBasic;
+        "popover-examples": Omit<PopoverExamples, keyof PopoverExamplesAttributes> & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes]?: PopoverExamples[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `attr:${K}`]?: PopoverExamplesAttributes[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `prop:${K}`]?: PopoverExamples[K] };
+        "popover-positions": PopoverPositions;
         "radio-button-basic": Omit<RadioButtonBasic, keyof RadioButtonBasicAttributes> & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes]?: RadioButtonBasic[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `attr:${K}`]?: RadioButtonBasicAttributes[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `prop:${K}`]?: RadioButtonBasic[K] };
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
         "tab-view-basic": Omit<TabViewBasic, keyof TabViewBasicAttributes> & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes]?: TabViewBasic[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `attr:${K}`]?: TabViewBasicAttributes[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `prop:${K}`]?: TabViewBasic[K] };
         "tab-view-disabled": Omit<TabViewDisabled, keyof TabViewDisabledAttributes> & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes]?: TabViewDisabled[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `attr:${K}`]?: TabViewDisabledAttributes[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `prop:${K}`]?: TabViewDisabled[K] };
         "tab-view-programmatic": Omit<TabViewProgrammatic, keyof TabViewProgrammaticAttributes> & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes]?: TabViewProgrammatic[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `attr:${K}`]?: TabViewProgrammaticAttributes[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `prop:${K}`]?: TabViewProgrammatic[K] };
+        "toast-basic": ToastBasic;
+        "toast-examples": Omit<ToastExamples, keyof ToastExamplesAttributes> & { [K in keyof ToastExamples & keyof ToastExamplesAttributes]?: ToastExamples[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `attr:${K}`]?: ToastExamplesAttributes[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `prop:${K}`]?: ToastExamples[K] };
+        "toast-positions": ToastPositions;
+        "tooltip-basic": TooltipBasic;
+        "tooltip-examples": Omit<TooltipExamples, keyof TooltipExamplesAttributes> & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes]?: TooltipExamples[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `attr:${K}`]?: TooltipExamplesAttributes[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `prop:${K}`]?: TooltipExamples[K] };
+        "tooltip-positions": TooltipPositions;
         "vs-lazy": Omit<VsLazy, keyof VsLazyAttributes> & { [K in keyof VsLazy & keyof VsLazyAttributes]?: VsLazy[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `attr:${K}`]?: VsLazyAttributes[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `prop:${K}`]?: VsLazy[K] };
         "vs-prepopulated": Omit<VsPrepopulated, keyof VsPrepopulatedAttributes> & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes]?: VsPrepopulated[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `attr:${K}`]?: VsPrepopulatedAttributes[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `prop:${K}`]?: VsPrepopulated[K] };
     }
@@ -7223,6 +7646,9 @@ declare module "@stencil/core" {
             "badge-numbers": LocalJSX.IntrinsicElements["badge-numbers"] & JSXBase.HTMLAttributes<HTMLBadgeNumbersElement>;
             "badge-positioned": LocalJSX.IntrinsicElements["badge-positioned"] & JSXBase.HTMLAttributes<HTMLBadgePositionedElement>;
             "badge-sizes": LocalJSX.IntrinsicElements["badge-sizes"] & JSXBase.HTMLAttributes<HTMLBadgeSizesElement>;
+            "breadcrumb-basic": LocalJSX.IntrinsicElements["breadcrumb-basic"] & JSXBase.HTMLAttributes<HTMLBreadcrumbBasicElement>;
+            "breadcrumb-examples": LocalJSX.IntrinsicElements["breadcrumb-examples"] & JSXBase.HTMLAttributes<HTMLBreadcrumbExamplesElement>;
+            "breadcrumb-icons": LocalJSX.IntrinsicElements["breadcrumb-icons"] & JSXBase.HTMLAttributes<HTMLBreadcrumbIconsElement>;
             "button-badges": LocalJSX.IntrinsicElements["button-badges"] & JSXBase.HTMLAttributes<HTMLButtonBadgesElement>;
             "button-basic": LocalJSX.IntrinsicElements["button-basic"] & JSXBase.HTMLAttributes<HTMLButtonBasicElement>;
             "button-icon-styles": LocalJSX.IntrinsicElements["button-icon-styles"] & JSXBase.HTMLAttributes<HTMLButtonIconStylesElement>;
@@ -7237,6 +7663,15 @@ declare module "@stencil/core" {
             "checkbox-label": LocalJSX.IntrinsicElements["checkbox-label"] & JSXBase.HTMLAttributes<HTMLCheckboxLabelElement>;
             "checkbox-pt-demo": LocalJSX.IntrinsicElements["checkbox-pt-demo"] & JSXBase.HTMLAttributes<HTMLCheckboxPtDemoElement>;
             "checkbox-readonly": LocalJSX.IntrinsicElements["checkbox-readonly"] & JSXBase.HTMLAttributes<HTMLCheckboxReadonlyElement>;
+            "contextmenu-basic": LocalJSX.IntrinsicElements["contextmenu-basic"] & JSXBase.HTMLAttributes<HTMLContextmenuBasicElement>;
+            "contextmenu-examples": LocalJSX.IntrinsicElements["contextmenu-examples"] & JSXBase.HTMLAttributes<HTMLContextmenuExamplesElement>;
+            "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
+            "dialog-basic": LocalJSX.IntrinsicElements["dialog-basic"] & JSXBase.HTMLAttributes<HTMLDialogBasicElement>;
+            "dialog-examples": LocalJSX.IntrinsicElements["dialog-examples"] & JSXBase.HTMLAttributes<HTMLDialogExamplesElement>;
+            "dialog-positions": LocalJSX.IntrinsicElements["dialog-positions"] & JSXBase.HTMLAttributes<HTMLDialogPositionsElement>;
+            "drawer-basic": LocalJSX.IntrinsicElements["drawer-basic"] & JSXBase.HTMLAttributes<HTMLDrawerBasicElement>;
+            "drawer-examples": LocalJSX.IntrinsicElements["drawer-examples"] & JSXBase.HTMLAttributes<HTMLDrawerExamplesElement>;
+            "drawer-positions": LocalJSX.IntrinsicElements["drawer-positions"] & JSXBase.HTMLAttributes<HTMLDrawerPositionsElement>;
             "dropdown-basic": LocalJSX.IntrinsicElements["dropdown-basic"] & JSXBase.HTMLAttributes<HTMLDropdownBasicElement>;
             "dropdown-disabled": LocalJSX.IntrinsicElements["dropdown-disabled"] & JSXBase.HTMLAttributes<HTMLDropdownDisabledElement>;
             "dropdown-filter": LocalJSX.IntrinsicElements["dropdown-filter"] & JSXBase.HTMLAttributes<HTMLDropdownFilterElement>;
@@ -7268,15 +7703,30 @@ declare module "@stencil/core" {
             "listbox-multiple": LocalJSX.IntrinsicElements["listbox-multiple"] & JSXBase.HTMLAttributes<HTMLListboxMultipleElement>;
             "listbox-template": LocalJSX.IntrinsicElements["listbox-template"] & JSXBase.HTMLAttributes<HTMLListboxTemplateElement>;
             "listbox-virtual-scroll": LocalJSX.IntrinsicElements["listbox-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLListboxVirtualScrollElement>;
+            "menu-basic": LocalJSX.IntrinsicElements["menu-basic"] & JSXBase.HTMLAttributes<HTMLMenuBasicElement>;
+            "menu-examples": LocalJSX.IntrinsicElements["menu-examples"] & JSXBase.HTMLAttributes<HTMLMenuExamplesElement>;
+            "menu-nested": LocalJSX.IntrinsicElements["menu-nested"] & JSXBase.HTMLAttributes<HTMLMenuNestedElement>;
+            "menubar-basic": LocalJSX.IntrinsicElements["menubar-basic"] & JSXBase.HTMLAttributes<HTMLMenubarBasicElement>;
+            "menubar-commands": LocalJSX.IntrinsicElements["menubar-commands"] & JSXBase.HTMLAttributes<HTMLMenubarCommandsElement>;
+            "menubar-examples": LocalJSX.IntrinsicElements["menubar-examples"] & JSXBase.HTMLAttributes<HTMLMenubarExamplesElement>;
             "ms-basic": LocalJSX.IntrinsicElements["ms-basic"] & JSXBase.HTMLAttributes<HTMLMsBasicElement>;
             "ms-template": LocalJSX.IntrinsicElements["ms-template"] & JSXBase.HTMLAttributes<HTMLMsTemplateElement>;
             "ms-virtual": LocalJSX.IntrinsicElements["ms-virtual"] & JSXBase.HTMLAttributes<HTMLMsVirtualElement>;
+            "popover-basic": LocalJSX.IntrinsicElements["popover-basic"] & JSXBase.HTMLAttributes<HTMLPopoverBasicElement>;
+            "popover-examples": LocalJSX.IntrinsicElements["popover-examples"] & JSXBase.HTMLAttributes<HTMLPopoverExamplesElement>;
+            "popover-positions": LocalJSX.IntrinsicElements["popover-positions"] & JSXBase.HTMLAttributes<HTMLPopoverPositionsElement>;
             "radio-button-basic": LocalJSX.IntrinsicElements["radio-button-basic"] & JSXBase.HTMLAttributes<HTMLRadioButtonBasicElement>;
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
             "tab-view-basic": LocalJSX.IntrinsicElements["tab-view-basic"] & JSXBase.HTMLAttributes<HTMLTabViewBasicElement>;
             "tab-view-disabled": LocalJSX.IntrinsicElements["tab-view-disabled"] & JSXBase.HTMLAttributes<HTMLTabViewDisabledElement>;
             "tab-view-programmatic": LocalJSX.IntrinsicElements["tab-view-programmatic"] & JSXBase.HTMLAttributes<HTMLTabViewProgrammaticElement>;
+            "toast-basic": LocalJSX.IntrinsicElements["toast-basic"] & JSXBase.HTMLAttributes<HTMLToastBasicElement>;
+            "toast-examples": LocalJSX.IntrinsicElements["toast-examples"] & JSXBase.HTMLAttributes<HTMLToastExamplesElement>;
+            "toast-positions": LocalJSX.IntrinsicElements["toast-positions"] & JSXBase.HTMLAttributes<HTMLToastPositionsElement>;
+            "tooltip-basic": LocalJSX.IntrinsicElements["tooltip-basic"] & JSXBase.HTMLAttributes<HTMLTooltipBasicElement>;
+            "tooltip-examples": LocalJSX.IntrinsicElements["tooltip-examples"] & JSXBase.HTMLAttributes<HTMLTooltipExamplesElement>;
+            "tooltip-positions": LocalJSX.IntrinsicElements["tooltip-positions"] & JSXBase.HTMLAttributes<HTMLTooltipPositionsElement>;
             "vs-lazy": LocalJSX.IntrinsicElements["vs-lazy"] & JSXBase.HTMLAttributes<HTMLVsLazyElement>;
             "vs-prepopulated": LocalJSX.IntrinsicElements["vs-prepopulated"] & JSXBase.HTMLAttributes<HTMLVsPrepopulatedElement>;
         }

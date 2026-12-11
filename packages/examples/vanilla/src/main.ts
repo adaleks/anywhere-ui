@@ -6,6 +6,7 @@ import {
   FRAMEWORK_OPTIONS,
   LANGUAGE_OPTIONS,
   SECTIONS,
+  SHELL_MARKUP,
   defaultConfig,
   defaultValues,
   formatOptionValue,
@@ -13,6 +14,8 @@ import {
   labelsOf,
   parseOptionValue,
 } from "./shared/sections.js";
+import { setupShellDemo } from "./shared/shell-demo.js";
+import { mountShellExample } from "./shared/shell-examples.js";
 import { APP_VERSION } from "./shared/version.js";
 
 type LogEntry = { time: string; name: string; detail: string };
@@ -92,10 +95,16 @@ const optionValues = (section: any) => {
 };
 
 const applyProps = (section: any, component: any, stateLine?: HTMLElement) => {
+  const target =
+    component?.classList?.contains("shell-example-host")
+      ? Array.from(component.children).find((child) =>
+          child.tagName.startsWith("ANY-")
+        ) ?? component
+      : component;
   const props = optionValues(section);
   for (const [key, value] of Object.entries(props)) {
     try {
-      component[key] = value;
+      target[key] = value;
     } catch {
       // ignore read-only properties
     }
@@ -117,6 +126,19 @@ const applyProps = (section: any, component: any, stateLine?: HTMLElement) => {
 };
 
 const createPreview = (section: any, stateLine: HTMLElement) => {
+  if (["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast"].includes(section.id)) {
+    const host = document.createElement("div");
+    host.className = "shell-example-host";
+    mountShellExample(host, section.id, config[section.id]);
+    return host;
+  }
+  if (section.id === "app-shell") {
+    const host = document.createElement("div");
+    host.className = "shell-example-host";
+    host.innerHTML = SHELL_MARKUP;
+    setupShellDemo(host, config["app-shell"].items);
+    return host;
+  }
   if (section.id === "ripple-effect") {
     const host = h("div", "ripple-host", "Click me");
     const ripple = document.createElement("any-ripple-effect");
@@ -357,12 +379,12 @@ const buildSite = () => {
     h(
       "p",
       "",
-      "One playground for all 14 AnywhereUI components with plain custom elements: every option is live, every event is logged, and the same design language continues across the other frameworks."
+      "One playground for all 23 AnywhereUI components with plain custom elements: every option is live, every event is logged, and the same design language continues across the other frameworks."
     )
   );
   const meta = h("div", "hero-meta");
   for (const [strong, text] of [
-    ["14", " components"],
+    ["23", " components"],
     ["", "Web Components"],
     ["", "@anywhere-ui/core"],
     ["", `v${APP_VERSION}`],

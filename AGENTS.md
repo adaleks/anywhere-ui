@@ -227,3 +227,22 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
 - `context7-mcp` — up-to-date Stencil / Angular / Vue / React API answers (resolve library first).
 - `diagnose-windows-sandbox-acl` — when file access is unexpectedly denied on Windows.
 - The `office*` skills are irrelevant to this repository.
+## Showcase / component acceptance checklist
+
+Before opening a PR that adds or changes a showcase component, verify all of the
+following. `npm run audit:showcase` enforces the static parts.
+
+- [ ] `COMPONENTS` metadata entry with the final category and icon.
+- [ ] Route in `src/app/App.js` and an exact sidebar link in `src/index.html`.
+- [ ] `src/app/views/<Name>` page plus at least 4 `On this page` feature sections.
+- [ ] Feature and API tabs resolve from `docs.json`; PT sections exist in
+      `pass-through-sections.js` (and a useful `PT_DEMOS` entry when possible).
+- [ ] An examples section in `packages/examples/shared/sections.js`, rendered by
+      all five framework playgrounds, covered by `test.examples`.
+- [ ] `unstyled` has a visible reset in the component SCSS (`:host(.any-unstyled)`).
+- [ ] Overlay z-index sits above the showcase topbar; top/edge overlays stay visible.
+- [ ] No horizontal page/content scroll in the demo, including Drawer content.
+- [ ] HTML and JavaScript code tabs are present where the demo uses an API/event.
+- [ ] Light and dark themes both look intentional; reduced-motion rules exist.
+- [ ] `npm run audit:showcase`, `npm run audit:examples`, `npm run test.examples`,
+      `npm test` and the affected Playwright tests pass.

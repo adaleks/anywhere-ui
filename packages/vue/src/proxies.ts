@@ -748,6 +748,17 @@ export const BadgeSizes: StencilVueComponent<JSX.BadgeSizes> = /*@__PURE__*/ def
 ]);
 
 
+export const BreadcrumbBasic: StencilVueComponent<JSX.BreadcrumbBasic> = /*@__PURE__*/ defineContainer<JSX.BreadcrumbBasic>('breadcrumb-basic', undefined);
+
+
+export const BreadcrumbExamples: StencilVueComponent<JSX.BreadcrumbExamples> = /*@__PURE__*/ defineContainer<JSX.BreadcrumbExamples>('breadcrumb-examples', undefined, [
+  'textId'
+]);
+
+
+export const BreadcrumbIcons: StencilVueComponent<JSX.BreadcrumbIcons> = /*@__PURE__*/ defineContainer<JSX.BreadcrumbIcons>('breadcrumb-icons', undefined);
+
+
 export const ButtonBadges: StencilVueComponent<JSX.ButtonBadges> = /*@__PURE__*/ defineContainer<JSX.ButtonBadges>('button-badges', undefined, [
   'textId',
   'textTitle'
@@ -851,6 +862,39 @@ export const CheckboxReadonly: StencilVueComponent<JSX.CheckboxReadonly> = /*@__
 ], [
   'valueChange'
 ]);
+
+
+export const ContextmenuBasic: StencilVueComponent<JSX.ContextmenuBasic> = /*@__PURE__*/ defineContainer<JSX.ContextmenuBasic>('contextmenu-basic', undefined);
+
+
+export const ContextmenuExamples: StencilVueComponent<JSX.ContextmenuExamples> = /*@__PURE__*/ defineContainer<JSX.ContextmenuExamples>('contextmenu-examples', undefined, [
+  'textId'
+]);
+
+
+export const ContextmenuTable: StencilVueComponent<JSX.ContextmenuTable> = /*@__PURE__*/ defineContainer<JSX.ContextmenuTable>('contextmenu-table', undefined);
+
+
+export const DialogBasic: StencilVueComponent<JSX.DialogBasic> = /*@__PURE__*/ defineContainer<JSX.DialogBasic>('dialog-basic', undefined);
+
+
+export const DialogExamples: StencilVueComponent<JSX.DialogExamples> = /*@__PURE__*/ defineContainer<JSX.DialogExamples>('dialog-examples', undefined, [
+  'textId'
+]);
+
+
+export const DialogPositions: StencilVueComponent<JSX.DialogPositions> = /*@__PURE__*/ defineContainer<JSX.DialogPositions>('dialog-positions', undefined);
+
+
+export const DrawerBasic: StencilVueComponent<JSX.DrawerBasic> = /*@__PURE__*/ defineContainer<JSX.DrawerBasic>('drawer-basic', undefined);
+
+
+export const DrawerExamples: StencilVueComponent<JSX.DrawerExamples> = /*@__PURE__*/ defineContainer<JSX.DrawerExamples>('drawer-examples', undefined, [
+  'textId'
+]);
+
+
+export const DrawerPositions: StencilVueComponent<JSX.DrawerPositions> = /*@__PURE__*/ defineContainer<JSX.DrawerPositions>('drawer-positions', undefined);
 
 
 export const DropdownBasic: StencilVueComponent<JSX.DropdownBasic> = /*@__PURE__*/ defineContainer<JSX.DropdownBasic>('dropdown-basic', undefined, [
@@ -1039,6 +1083,28 @@ export const ListboxVirtualScroll: StencilVueComponent<JSX.ListboxVirtualScroll>
 ]);
 
 
+export const MenuBasic: StencilVueComponent<JSX.MenuBasic> = /*@__PURE__*/ defineContainer<JSX.MenuBasic>('menu-basic', undefined);
+
+
+export const MenuExamples: StencilVueComponent<JSX.MenuExamples> = /*@__PURE__*/ defineContainer<JSX.MenuExamples>('menu-examples', undefined, [
+  'textId'
+]);
+
+
+export const MenuNested: StencilVueComponent<JSX.MenuNested> = /*@__PURE__*/ defineContainer<JSX.MenuNested>('menu-nested', undefined);
+
+
+export const MenubarBasic: StencilVueComponent<JSX.MenubarBasic> = /*@__PURE__*/ defineContainer<JSX.MenubarBasic>('menubar-basic', undefined);
+
+
+export const MenubarCommands: StencilVueComponent<JSX.MenubarCommands> = /*@__PURE__*/ defineContainer<JSX.MenubarCommands>('menubar-commands', undefined);
+
+
+export const MenubarExamples: StencilVueComponent<JSX.MenubarExamples> = /*@__PURE__*/ defineContainer<JSX.MenubarExamples>('menubar-examples', undefined, [
+  'textId'
+]);
+
+
 export const MsBasic: StencilVueComponent<JSX.MsBasic> = /*@__PURE__*/ defineContainer<JSX.MsBasic>('ms-basic', undefined, [
   'textId',
   'textTitle'
@@ -1055,6 +1121,17 @@ export const MsVirtual: StencilVueComponent<JSX.MsVirtual> = /*@__PURE__*/ defin
   'textId',
   'textTitle'
 ]);
+
+
+export const PopoverBasic: StencilVueComponent<JSX.PopoverBasic> = /*@__PURE__*/ defineContainer<JSX.PopoverBasic>('popover-basic', undefined);
+
+
+export const PopoverExamples: StencilVueComponent<JSX.PopoverExamples> = /*@__PURE__*/ defineContainer<JSX.PopoverExamples>('popover-examples', undefined, [
+  'textId'
+]);
+
+
+export const PopoverPositions: StencilVueComponent<JSX.PopoverPositions> = /*@__PURE__*/ defineContainer<JSX.PopoverPositions>('popover-positions', undefined);
 
 
 export const RadioButtonBasic: StencilVueComponent<JSX.RadioButtonBasic> = /*@__PURE__*/ defineContainer<JSX.RadioButtonBasic>('radio-button-basic', undefined, [
@@ -1091,6 +1168,28 @@ export const TabViewProgrammatic: StencilVueComponent<JSX.TabViewProgrammatic> =
   'textId',
   'textTitle'
 ]);
+
+
+export const ToastBasic: StencilVueComponent<JSX.ToastBasic> = /*@__PURE__*/ defineContainer<JSX.ToastBasic>('toast-basic', undefined);
+
+
+export const ToastExamples: StencilVueComponent<JSX.ToastExamples> = /*@__PURE__*/ defineContainer<JSX.ToastExamples>('toast-examples', undefined, [
+  'textId'
+]);
+
+
+export const ToastPositions: StencilVueComponent<JSX.ToastPositions> = /*@__PURE__*/ defineContainer<JSX.ToastPositions>('toast-positions', undefined);
+
+
+export const TooltipBasic: StencilVueComponent<JSX.TooltipBasic> = /*@__PURE__*/ defineContainer<JSX.TooltipBasic>('tooltip-basic', undefined);
+
+
+export const TooltipExamples: StencilVueComponent<JSX.TooltipExamples> = /*@__PURE__*/ defineContainer<JSX.TooltipExamples>('tooltip-examples', undefined, [
+  'textId'
+]);
+
+
+export const TooltipPositions: StencilVueComponent<JSX.TooltipPositions> = /*@__PURE__*/ defineContainer<JSX.TooltipPositions>('tooltip-positions', undefined);
 
 
 export const VsLazy: StencilVueComponent<JSX.VsLazy> = /*@__PURE__*/ defineContainer<JSX.VsLazy>('vs-lazy', undefined, [

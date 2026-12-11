@@ -108,20 +108,30 @@ The input element, or null if not found.
 
  - [any-input-number](../input-number)
  - [any-listbox](../listbox)
+ - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
+ - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
+ - [drawer-basic](../app-showcase/pages/drawer/drawer-basic)
+ - [drawer-examples](../app-showcase/pages/drawer/drawer-examples)
  - [input-text-basic](../app-showcase/pages/input-text/input-text-basic)
  - [input-text-disabled](../app-showcase/pages/input-text/input-text-disabled)
  - [input-text-float-label](../app-showcase/pages/input-text/input-text-float-label)
  - [input-text-icons](../app-showcase/pages/input-text/input-text-icons)
+ - [popover-examples](../app-showcase/pages/popover/popover-examples)
 
 ### Graph
 ```mermaid
 graph TD;
   any-input-number --> any-input-text
   any-listbox --> any-input-text
+  dialog-basic --> any-input-text
+  dialog-examples --> any-input-text
+  drawer-basic --> any-input-text
+  drawer-examples --> any-input-text
   input-text-basic --> any-input-text
   input-text-disabled --> any-input-text
   input-text-float-label --> any-input-text
   input-text-icons --> any-input-text
+  popover-examples --> any-input-text
   style any-input-text fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

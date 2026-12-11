@@ -1,0 +1,22 @@
+.dialog-demo-content {
+  display: grid;
+  gap: 1rem;
+  min-width: min(22rem, 70vw);
+}
+
+.dialog-demo-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.dialog-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dialog-field-label {
+  color: var(--text-color-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}

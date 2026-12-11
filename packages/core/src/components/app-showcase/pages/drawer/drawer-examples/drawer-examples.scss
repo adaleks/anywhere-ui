@@ -1,0 +1,27 @@
+.form-grid {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.drawer-template {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  color: var(--text-color-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.drawer-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

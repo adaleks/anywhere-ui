@@ -34,6 +34,9 @@
  - [badge-numbers](../../pages/badge/badge-numbers)
  - [badge-positioned](../../pages/badge/badge-positioned)
  - [badge-sizes](../../pages/badge/badge-sizes)
+ - [breadcrumb-basic](../../pages/breadcrumb/breadcrumb-basic)
+ - [breadcrumb-examples](../../pages/breadcrumb/breadcrumb-examples)
+ - [breadcrumb-icons](../../pages/breadcrumb/breadcrumb-icons)
  - [button-badges](../../pages/button/button-badges)
  - [button-basic](../../pages/button/button-basic)
  - [button-icon-styles](../../pages/button/button-icon-styles)
@@ -48,6 +51,15 @@
  - [checkbox-label](../../pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
+ - [contextmenu-basic](../../pages/contextmenu/contextmenu-basic)
+ - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
+ - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
+ - [dialog-basic](../../pages/dialog/dialog-basic)
+ - [dialog-examples](../../pages/dialog/dialog-examples)
+ - [dialog-positions](../../pages/dialog/dialog-positions)
+ - [drawer-basic](../../pages/drawer/drawer-basic)
+ - [drawer-examples](../../pages/drawer/drawer-examples)
+ - [drawer-positions](../../pages/drawer/drawer-positions)
  - [dropdown-basic](../../pages/dropdown/dropdown-basic)
  - [dropdown-disabled](../../pages/dropdown/dropdown-disabled)
  - [dropdown-filter](../../pages/dropdown/dropdown-filter)
@@ -79,15 +91,30 @@
  - [listbox-multiple](../../pages/listbox/listbox-multiple)
  - [listbox-template](../../pages/listbox/listbox-template)
  - [listbox-virtual-scroll](../../pages/listbox/listbox-virtual-scroll)
+ - [menu-basic](../../pages/menu/menu-basic)
+ - [menu-examples](../../pages/menu/menu-examples)
+ - [menu-nested](../../pages/menu/menu-nested)
+ - [menubar-basic](../../pages/menubar/menubar-basic)
+ - [menubar-commands](../../pages/menubar/menubar-commands)
+ - [menubar-examples](../../pages/menubar/menubar-examples)
  - [ms-basic](../../pages/multiselect/ms-basic)
  - [ms-template](../../pages/multiselect/ms-template)
  - [ms-virtual](../../pages/multiselect/ms-virtual)
+ - [popover-basic](../../pages/popover/popover-basic)
+ - [popover-examples](../../pages/popover/popover-examples)
+ - [popover-positions](../../pages/popover/popover-positions)
  - [radio-button-basic](../../pages/radio-button/radio-button-basic)
  - [radio-button-dynamic](../../pages/radio-button/radio-button-dynamic)
  - [ripple-effect-basic](../../pages/ripple-effect/ripple-effect-basic)
  - [tab-view-basic](../../pages/tab-view/tab-view-basic)
  - [tab-view-disabled](../../pages/tab-view/tab-view-disabled)
  - [tab-view-programmatic](../../pages/tab-view/tab-view-programmatic)
+ - [toast-basic](../../pages/toast/toast-basic)
+ - [toast-examples](../../pages/toast/toast-examples)
+ - [toast-positions](../../pages/toast/toast-positions)
+ - [tooltip-basic](../../pages/tooltip/tooltip-basic)
+ - [tooltip-examples](../../pages/tooltip/tooltip-examples)
+ - [tooltip-positions](../../pages/tooltip/tooltip-positions)
  - [vs-lazy](../../pages/virtual-scroller/vs-lazy)
  - [vs-prepopulated](../../pages/virtual-scroller/vs-prepopulated)
 
@@ -99,6 +126,9 @@ graph TD;
   badge-numbers --> app-docsectiontext
   badge-positioned --> app-docsectiontext
   badge-sizes --> app-docsectiontext
+  breadcrumb-basic --> app-docsectiontext
+  breadcrumb-examples --> app-docsectiontext
+  breadcrumb-icons --> app-docsectiontext
   button-badges --> app-docsectiontext
   button-basic --> app-docsectiontext
   button-icon-styles --> app-docsectiontext
@@ -113,6 +143,15 @@ graph TD;
   checkbox-label --> app-docsectiontext
   checkbox-pt-demo --> app-docsectiontext
   checkbox-readonly --> app-docsectiontext
+  contextmenu-basic --> app-docsectiontext
+  contextmenu-examples --> app-docsectiontext
+  contextmenu-table --> app-docsectiontext
+  dialog-basic --> app-docsectiontext
+  dialog-examples --> app-docsectiontext
+  dialog-positions --> app-docsectiontext
+  drawer-basic --> app-docsectiontext
+  drawer-examples --> app-docsectiontext
+  drawer-positions --> app-docsectiontext
   dropdown-basic --> app-docsectiontext
   dropdown-disabled --> app-docsectiontext
   dropdown-filter --> app-docsectiontext
@@ -144,15 +183,30 @@ graph TD;
   listbox-multiple --> app-docsectiontext
   listbox-template --> app-docsectiontext
   listbox-virtual-scroll --> app-docsectiontext
+  menu-basic --> app-docsectiontext
+  menu-examples --> app-docsectiontext
+  menu-nested --> app-docsectiontext
+  menubar-basic --> app-docsectiontext
+  menubar-commands --> app-docsectiontext
+  menubar-examples --> app-docsectiontext
   ms-basic --> app-docsectiontext
   ms-template --> app-docsectiontext
   ms-virtual --> app-docsectiontext
+  popover-basic --> app-docsectiontext
+  popover-examples --> app-docsectiontext
+  popover-positions --> app-docsectiontext
   radio-button-basic --> app-docsectiontext
   radio-button-dynamic --> app-docsectiontext
   ripple-effect-basic --> app-docsectiontext
   tab-view-basic --> app-docsectiontext
   tab-view-disabled --> app-docsectiontext
   tab-view-programmatic --> app-docsectiontext
+  toast-basic --> app-docsectiontext
+  toast-examples --> app-docsectiontext
+  toast-positions --> app-docsectiontext
+  tooltip-basic --> app-docsectiontext
+  tooltip-examples --> app-docsectiontext
+  tooltip-positions --> app-docsectiontext
   vs-lazy --> app-docsectiontext
   vs-prepopulated --> app-docsectiontext
   style app-docsectiontext fill:#f9f,stroke:#333,stroke-width:4px

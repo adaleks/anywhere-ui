@@ -178,7 +178,7 @@ export class AnyToast {
           sections.root.class
         )}
         style={mergeStyles(
-          { zIndex: String(this.baseZIndex), maxWidth: this.maxWidth },
+          { zIndex: String(this.baseZIndex) },
           this.anyStyle,
           sections.root.style
         )}
@@ -207,7 +207,7 @@ export class AnyToast {
                   `any-toast-${severity}`,
                   sections.message.class
                 )}
-                style={sections.message.style}
+                style={mergeStyles({ maxWidth: this.maxWidth }, sections.message.style)}
                 data-severity={severity}
                 role={severity === "error" ? "alert" : "status"}
               >

@@ -31,3 +31,5 @@ export function parseOptionValue(option: SectionOption, raw: string): any;
 export function formatOptionValue(option: SectionOption, value: any): string;
 export function defaultConfig(): Record<string, any>;
 export function defaultValues(): Record<string, any>;
+
+export const SHELL_MARKUP: string;
