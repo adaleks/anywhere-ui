@@ -206,6 +206,7 @@ export class AnyDialog {
       });
       if (this.visible) {
         this.overlay.open();
+        if (this.modal) this.focusFirst();
       }
     }
   }
@@ -217,8 +218,12 @@ export class AnyDialog {
   @Watch("visible")
   visibleChanged(visible: boolean) {
     if (!this.overlay) return;
-    if (visible) this.overlay.open();
-    else this.overlay.close();
+    if (visible) {
+      this.overlay.open();
+      if (this.modal) this.focusFirst();
+    } else {
+      this.overlay.close();
+    }
   }
 
   @Watch("unstyled")
@@ -256,6 +261,18 @@ export class AnyDialog {
     event.preventDefault();
     this.overlay?.close();
   };
+
+  private focusFirst() {
+    const focus = () => {
+      const target =
+        this.panelElement?.querySelector<HTMLElement>(
+          "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"
+        ) ?? this.panelElement;
+      target?.focus();
+    };
+    window.requestAnimationFrame(focus);
+    window.setTimeout(focus, 60);
+  }
 
   render() {
     const ptContext = {
@@ -338,7 +355,7 @@ export class AnyDialog {
             )}
             role="dialog"
             aria-modal={this.modal ? "true" : undefined}
-            aria-label={this.ariaLabel}
+            aria-label={this.ariaLabel ?? this.header ?? "Dialog"}
             aria-labelledby={this.ariaLabelledBy}
           >
             {this.showHeader && (

@@ -492,7 +492,17 @@ export class OverlayController {
       this.panel.querySelector<HTMLElement>("[autofocus]") ??
       getFocusableElements(this.panel)[0] ??
       this.panel;
-    target?.focus?.();
+    const focus = () => {
+      if (this.isOpenState && target?.isConnected) {
+        target.focus?.();
+      }
+    };
+    focus();
+    // Component CSS often applies the visible state on the next render; retry
+    // once so auto-focus is not lost on a still-hidden panel.
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(focus);
+    }
   }
 
   private focusable(): HTMLElement[] {

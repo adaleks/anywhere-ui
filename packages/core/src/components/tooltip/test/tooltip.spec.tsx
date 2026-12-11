@@ -14,16 +14,17 @@ describe("any-tooltip", () => {
 
     expect(panel(root).hidden).toBe(true);
 
-    root.dispatchEvent(new MouseEvent("pointerenter", { bubbles: true }));
+    const trigger = root.querySelector("button");
+    trigger.dispatchEvent(new MouseEvent("pointerenter", { bubbles: true }));
     await waitForChanges();
     expect(panel(root).hidden).toBe(false);
     expect(panel(root).textContent).toContain("Helpful text");
-    expect(root.getAttribute("aria-describedby")).toBe(panel(root).id);
+    expect(trigger.getAttribute("aria-describedby")).toBe(panel(root).id);
 
-    root.dispatchEvent(new MouseEvent("pointerleave", { bubbles: true }));
+    trigger.dispatchEvent(new MouseEvent("pointerleave", { bubbles: true }));
     await waitForChanges();
     expect(panel(root).hidden).toBe(true);
-    expect(root.hasAttribute("aria-describedby")).toBe(false);
+    expect(trigger.hasAttribute("aria-describedby")).toBe(false);
   });
 
   it("does not show while disabled", async () => {
