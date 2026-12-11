@@ -1,0 +1,21 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  display: inline-block;
+}
+
+.any-contextmenu-panel {
+  position: fixed;
+  z-index: 1100;
+  min-width: 11rem;
+  max-width: min(24rem, calc(100vw - 1rem));
+
+  &[hidden],
+  &.any-overlay-hidden {
+    display: none !important;
+  }
+}
+
+any-menu {
+  display: block;
+}

@@ -1,0 +1,67 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  display: block;
+}
+
+.any-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-color-secondary);
+  font-size: 0.82rem;
+}
+
+.any-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.any-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-color-secondary);
+  text-decoration: none;
+  border-radius: calc(var(--border-radius) - 1px);
+  padding: 0.1rem 0.15rem;
+
+  &:hover {
+    color: var(--text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+  }
+}
+
+.any-breadcrumb-item[aria-current="page"] .any-breadcrumb-link {
+  color: var(--text-color);
+  font-weight: 650;
+}
+
+.any-breadcrumb-link-disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.any-breadcrumb-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.any-breadcrumb-separator {
+  color: var(--text-color-secondary);
+  opacity: 0.7;
+  user-select: none;
+}

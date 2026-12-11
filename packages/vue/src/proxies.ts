@@ -26,6 +26,21 @@ export const AnyBadgeOverlay: StencilVueComponent<JSX.AnyBadgeOverlay> = /*@__PU
 ]);
 
 
+export const AnyBreadcrumb: StencilVueComponent<JSX.AnyBreadcrumb> = /*@__PURE__*/ defineContainer<JSX.AnyBreadcrumb>('any-breadcrumb', undefined, [
+  'items',
+  'separator',
+  'anyStyle',
+  'styleClass',
+  'ariaLabel',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnItemSelect'
+], [
+  'aOnItemSelect'
+]);
+
+
 export const AnyButton: StencilVueComponent<JSX.AnyButton> = /*@__PURE__*/ defineContainer<JSX.AnyButton>('any-button', undefined, [
   'type',
   'label',
@@ -80,6 +95,25 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'aOnBlur'
 ],
 'checked', 'valueChange', undefined);
+
+
+export const AnyContextmenu: StencilVueComponent<JSX.AnyContextmenu> = /*@__PURE__*/ defineContainer<JSX.AnyContextmenu>('any-contextmenu', undefined, [
+  'items',
+  'target',
+  'disabled',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnItemSelect',
+  'aOnShow',
+  'aOnHide'
+], [
+  'aOnItemSelect',
+  'aOnShow',
+  'aOnHide'
+]);
 
 
 export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defineContainer<JSX.AnyDialog>('any-dialog', undefined, [
@@ -377,6 +411,35 @@ export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["val
   'valueChange'
 ],
 'value', 'valueChange', undefined);
+
+
+export const AnyMenu: StencilVueComponent<JSX.AnyMenu> = /*@__PURE__*/ defineContainer<JSX.AnyMenu>('any-menu', undefined, [
+  'items',
+  'orientation',
+  'anyStyle',
+  'styleClass',
+  'ariaLabel',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnItemSelect'
+], [
+  'aOnItemSelect'
+]);
+
+
+export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ defineContainer<JSX.AnyMenubar>('any-menubar', undefined, [
+  'items',
+  'anyStyle',
+  'styleClass',
+  'ariaLabel',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnItemSelect'
+], [
+  'aOnItemSelect'
+]);
 
 
 export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]>('any-multiselect', undefined, [

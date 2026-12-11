@@ -54,6 +54,39 @@ export declare interface AnyBadgeOverlay extends Components.AnyBadgeOverlay {}
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'separator', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-breadcrumb',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'separator', 'styleClass', 'unstyled'],
+  outputs: ['aOnItemSelect'],
+  standalone: false
+})
+export class AnyBreadcrumb {
+  protected el: HTMLAnyBreadcrumbElement;
+  @Output() aOnItemSelect = new EventEmitter<AnyBreadcrumbCustomEvent<IAnyBreadcrumbMenuItemCommandEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyBreadcrumbCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent as IAnyBreadcrumbMenuItemCommandEvent } from '@anywhere-ui/core';
+
+export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
+  /**
+   * Emitted when an item is selected.
+   */
+  aOnItemSelect: EventEmitter<AnyBreadcrumbCustomEvent<IAnyBreadcrumbMenuItemCommandEvent>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'styleClass', 'type', 'unstyled'],
   methods: ['getButtonRef']
 })
@@ -136,6 +169,50 @@ export declare interface AnyCheckbox extends Components.AnyCheckbox {
    * Emitted when the toggle loses focus.
    */
   aOnBlur: EventEmitter<AnyCheckboxCustomEvent<any>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'disabled', 'externalStyles', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
+  methods: ['openAt', 'close']
+})
+@Component({
+  selector: 'any-contextmenu',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'disabled', 'externalStyles', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
+  outputs: ['aOnItemSelect', 'aOnShow', 'aOnHide'],
+  standalone: false
+})
+export class AnyContextmenu {
+  protected el: HTMLAnyContextmenuElement;
+  @Output() aOnItemSelect = new EventEmitter<AnyContextmenuCustomEvent<IAnyContextmenuMenuItemCommandEvent>>();
+  @Output() aOnShow = new EventEmitter<AnyContextmenuCustomEvent<void>>();
+  @Output() aOnHide = new EventEmitter<AnyContextmenuCustomEvent<void>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyContextmenuCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent as IAnyContextmenuMenuItemCommandEvent } from '@anywhere-ui/core';
+
+export declare interface AnyContextmenu extends Components.AnyContextmenu {
+  /**
+   * Emitted when an item is selected.
+   */
+  aOnItemSelect: EventEmitter<AnyContextmenuCustomEvent<IAnyContextmenuMenuItemCommandEvent>>;
+  /**
+   * Emitted after the context menu becomes visible.
+   */
+  aOnShow: EventEmitter<AnyContextmenuCustomEvent<void>>;
+  /**
+   * Emitted after the context menu becomes hidden.
+   */
+  aOnHide: EventEmitter<AnyContextmenuCustomEvent<void>>;
 }
 
 
@@ -504,6 +581,73 @@ export declare interface AnyListbox extends Components.AnyListbox {
    * Callback to invoke when value of listbox changes
    */
   valueChange: EventEmitter<AnyListboxCustomEvent<IAnyListboxSelectChangeEventDetail>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
+  methods: ['focusFirst', 'closeSubmenus']
+})
+@Component({
+  selector: 'any-menu',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
+  outputs: ['aOnItemSelect'],
+  standalone: false
+})
+export class AnyMenu {
+  protected el: HTMLAnyMenuElement;
+  @Output() aOnItemSelect = new EventEmitter<AnyMenuCustomEvent<IAnyMenuMenuItemCommandEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyMenuCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent as IAnyMenuMenuItemCommandEvent } from '@anywhere-ui/core';
+
+export declare interface AnyMenu extends Components.AnyMenu {
+  /**
+   * Emitted when an item is selected.
+   */
+  aOnItemSelect: EventEmitter<AnyMenuCustomEvent<IAnyMenuMenuItemCommandEvent>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-menubar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'styleClass', 'unstyled'],
+  outputs: ['aOnItemSelect'],
+  standalone: false
+})
+export class AnyMenubar {
+  protected el: HTMLAnyMenubarElement;
+  @Output() aOnItemSelect = new EventEmitter<AnyMenubarCustomEvent<IAnyMenubarMenuItemCommandEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyMenubarCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent as IAnyMenubarMenuItemCommandEvent } from '@anywhere-ui/core';
+
+export declare interface AnyMenubar extends Components.AnyMenubar {
+  /**
+   * Emitted when an item is selected.
+   */
+  aOnItemSelect: EventEmitter<AnyMenubarCustomEvent<IAnyMenubarMenuItemCommandEvent>>;
 }
 
 

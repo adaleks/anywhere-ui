@@ -12,8 +12,10 @@ import { createComponent } from '@stencil/react-output-target/runtime';
 import type { Components } from '@anywhere-ui/core/dist/components';
 import { AnyBadge as AnyBadgeElement, defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/components/any-badge.js';
 import { AnyBadgeOverlay as AnyBadgeOverlayElement, defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
+import { AnyBreadcrumb as AnyBreadcrumbElement, defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
 import { AnyButton as AnyButtonElement, defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
 import { AnyCheckbox as AnyCheckboxElement, defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
+import { AnyContextmenu as AnyContextmenuElement, defineCustomElement as defineAnyContextmenu } from '@anywhere-ui/core/dist/components/any-contextmenu.js';
 import { AnyDialog as AnyDialogElement, defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/components/any-dialog.js';
 import { AnyDrawer as AnyDrawerElement, defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement, defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
@@ -22,6 +24,8 @@ import { AnyInputSwitch as AnyInputSwitchElement, defineCustomElement as defineA
 import { AnyInputText as AnyInputTextElement, defineCustomElement as defineAnyInputText } from '@anywhere-ui/core/dist/components/any-input-text.js';
 import { AnyInputTextarea as AnyInputTextareaElement, defineCustomElement as defineAnyInputTextarea } from '@anywhere-ui/core/dist/components/any-input-textarea.js';
 import { AnyListbox as AnyListboxElement, defineCustomElement as defineAnyListbox } from '@anywhere-ui/core/dist/components/any-listbox.js';
+import { AnyMenu as AnyMenuElement, defineCustomElement as defineAnyMenu } from '@anywhere-ui/core/dist/components/any-menu.js';
+import { AnyMenubar as AnyMenubarElement, defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/components/any-menubar.js';
 import { AnyMultiselect as AnyMultiselectElement, defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { AnyOverlay as AnyOverlayElement, defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
 import { AnyPopover as AnyPopoverElement, defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
@@ -102,7 +106,7 @@ import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defin
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -125,6 +129,21 @@ export const AnyBadgeOverlay: StencilReactComponent<AnyBadgeOverlayElement, AnyB
     react: React,
     events: {} as AnyBadgeOverlayEvents,
     defineCustomElement: defineAnyBadgeOverlay,
+});
+
+export type AnyBreadcrumbEvents = {
+  onAOnItemSelect: EventName<AnyBreadcrumbCustomEvent<MenuItemCommandEvent>>
+};
+
+export const AnyBreadcrumb: StencilReactComponent<AnyBreadcrumbElement, AnyBreadcrumbEvents, Components.AnyBreadcrumb> = /*@__PURE__*/ createComponent<AnyBreadcrumbElement, AnyBreadcrumbEvents, Components.AnyBreadcrumb>({
+    tagName: 'any-breadcrumb',
+    elementClass: AnyBreadcrumbElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnItemSelect: 'aOnItemSelect'
+    } as AnyBreadcrumbEvents,
+    defineCustomElement: defineAnyBreadcrumb,
 });
 
 export type AnyButtonEvents = {
@@ -163,6 +182,25 @@ export const AnyCheckbox: StencilReactComponent<AnyCheckboxElement, AnyCheckboxE
       onAOnBlur: 'aOnBlur'
     } as AnyCheckboxEvents,
     defineCustomElement: defineAnyCheckbox,
+});
+
+export type AnyContextmenuEvents = {
+  onAOnItemSelect: EventName<AnyContextmenuCustomEvent<MenuItemCommandEvent>>,
+  onAOnShow: EventName<AnyContextmenuCustomEvent<void>>,
+  onAOnHide: EventName<AnyContextmenuCustomEvent<void>>
+};
+
+export const AnyContextmenu: StencilReactComponent<AnyContextmenuElement, AnyContextmenuEvents, Components.AnyContextmenu> = /*@__PURE__*/ createComponent<AnyContextmenuElement, AnyContextmenuEvents, Components.AnyContextmenu>({
+    tagName: 'any-contextmenu',
+    elementClass: AnyContextmenuElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnItemSelect: 'aOnItemSelect',
+      onAOnShow: 'aOnShow',
+      onAOnHide: 'aOnHide'
+    } as AnyContextmenuEvents,
+    defineCustomElement: defineAnyContextmenu,
 });
 
 export type AnyDialogEvents = {
@@ -325,6 +363,36 @@ export const AnyListbox: StencilReactComponent<AnyListboxElement, AnyListboxEven
       onValueChange: 'valueChange'
     } as AnyListboxEvents,
     defineCustomElement: defineAnyListbox,
+});
+
+export type AnyMenuEvents = {
+  onAOnItemSelect: EventName<AnyMenuCustomEvent<MenuItemCommandEvent>>
+};
+
+export const AnyMenu: StencilReactComponent<AnyMenuElement, AnyMenuEvents, Components.AnyMenu> = /*@__PURE__*/ createComponent<AnyMenuElement, AnyMenuEvents, Components.AnyMenu>({
+    tagName: 'any-menu',
+    elementClass: AnyMenuElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnItemSelect: 'aOnItemSelect'
+    } as AnyMenuEvents,
+    defineCustomElement: defineAnyMenu,
+});
+
+export type AnyMenubarEvents = {
+  onAOnItemSelect: EventName<AnyMenubarCustomEvent<MenuItemCommandEvent>>
+};
+
+export const AnyMenubar: StencilReactComponent<AnyMenubarElement, AnyMenubarEvents, Components.AnyMenubar> = /*@__PURE__*/ createComponent<AnyMenubarElement, AnyMenubarEvents, Components.AnyMenubar>({
+    tagName: 'any-menubar',
+    elementClass: AnyMenubarElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnItemSelect: 'aOnItemSelect'
+    } as AnyMenubarEvents,
+    defineCustomElement: defineAnyMenubar,
 });
 
 export type AnyMultiselectEvents = {

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T23:53:22",
+  "timestamp": "2026-12-11T00:34:53",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -367,6 +367,357 @@
           "any-badge-overlay"
         ]
       }
+    },
+    {
+      "filePath": "src/components/breadcrumb/breadcrumb.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-breadcrumb",
+      "readme": "# any-breadcrumb\n\n\n",
+      "docs": "Breadcrumb displays the current page location in a hierarchy.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "list - The ordered list."
+        },
+        {
+          "name": "part",
+          "text": "item - An item wrapper."
+        },
+        {
+          "name": "part",
+          "text": "link - The item link."
+        },
+        {
+          "name": "part",
+          "text": "separator - The separator."
+        },
+        {
+          "name": "part",
+          "text": "icon - The optional icon."
+        },
+        {
+          "name": "part",
+          "text": "label - The label."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the breadcrumb.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label for the navigation landmark.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Breadcrumb\""
+            }
+          ],
+          "default": "\"Breadcrumb\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "complexType": {
+            "original": "MenuItem[]",
+            "resolved": "MenuItem[]",
+            "references": {
+              "MenuItem": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItem",
+                "referenceLocation": "MenuItem"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Breadcrumb items.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "MenuItem[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyBreadcrumbPassThroughOptions",
+          "complexType": {
+            "original": "AnyBreadcrumbPassThroughOptions",
+            "resolved": "AnyBreadcrumbPassThroughOptions",
+            "references": {
+              "AnyBreadcrumbPassThroughOptions": {
+                "location": "import",
+                "path": "./breadcrumb-pt",
+                "id": "src/components/breadcrumb/breadcrumb-pt.ts::AnyBreadcrumbPassThroughOptions",
+                "referenceLocation": "AnyBreadcrumbPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the breadcrumb sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyBreadcrumbPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "separator",
+          "reflectToAttr": false,
+          "docs": "Separator between items.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"/\""
+            }
+          ],
+          "default": "\"/\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the breadcrumb.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "aOnItemSelect",
+          "detail": "MenuItemCommandEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "MenuItemCommandEvent",
+            "resolved": "MenuItemCommandEvent",
+            "references": {
+              "MenuItemCommandEvent": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItemCommandEvent",
+                "referenceLocation": "MenuItemCommandEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when an item is selected.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [
+        {
+          "name": "icon",
+          "docs": "The optional icon."
+        },
+        {
+          "name": "item",
+          "docs": "An item wrapper."
+        },
+        {
+          "name": "label",
+          "docs": "The label."
+        },
+        {
+          "name": "link",
+          "docs": "The item link."
+        },
+        {
+          "name": "list",
+          "docs": "The ordered list."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        },
+        {
+          "name": "separator",
+          "docs": "The separator."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "src/components/button/button.tsx",
@@ -1830,6 +2181,431 @@
         ],
         "checkbox-readonly": [
           "any-checkbox"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/contextmenu/contextmenu.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-contextmenu",
+      "readme": "# any-contextmenu\n\n\n",
+      "docs": "ContextMenu opens a menu at the pointer position, usually on right click.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- The trigger area."
+        },
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "panel - The overlay panel."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the context menu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "complexType": {
+            "original": "MenuItem[]",
+            "resolved": "MenuItem[]",
+            "references": {
+              "MenuItem": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItem",
+                "referenceLocation": "MenuItem"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Menu items.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "MenuItem[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyContextMenuPassThroughOptions",
+          "complexType": {
+            "original": "AnyContextMenuPassThroughOptions",
+            "resolved": "AnyContextMenuPassThroughOptions",
+            "references": {
+              "AnyContextMenuPassThroughOptions": {
+                "location": "import",
+                "path": "./contextmenu-pt",
+                "id": "src/components/contextmenu/contextmenu-pt.ts::AnyContextMenuPassThroughOptions",
+                "referenceLocation": "AnyContextMenuPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the context menu sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyContextMenuPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "target",
+          "type": "HTMLElement",
+          "complexType": {
+            "original": "HTMLElement",
+            "resolved": "HTMLElement",
+            "references": {
+              "HTMLElement": {
+                "location": "global",
+                "id": "global::HTMLElement"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Optional external trigger. Defaults to the host element.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "HTMLElement"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Closes the context menu.",
+          "docsTags": []
+        },
+        {
+          "name": "openAt",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "(x: number, y: number) => Promise<void>",
+            "parameters": [
+              {
+                "name": "x",
+                "type": "number",
+                "docs": ""
+              },
+              {
+                "name": "y",
+                "type": "number",
+                "docs": ""
+              }
+            ],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "openAt(x: number, y: number) => Promise<void>",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "number",
+              "docs": ""
+            },
+            {
+              "name": "y",
+              "type": "number",
+              "docs": ""
+            }
+          ],
+          "docs": "Opens the menu at viewport coordinates.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnHide",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after the context menu becomes hidden.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnItemSelect",
+          "detail": "MenuItemCommandEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "MenuItemCommandEvent",
+            "resolved": "MenuItemCommandEvent",
+            "references": {
+              "MenuItemCommandEvent": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItemCommandEvent",
+                "referenceLocation": "MenuItemCommandEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when an item is selected.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnShow",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after the context menu becomes visible.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The trigger area."
+        }
+      ],
+      "parts": [
+        {
+          "name": "panel",
+          "docs": "The overlay panel."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-menu"
+      ],
+      "dependencyGraph": {
+        "any-contextmenu": [
+          "any-menu"
         ]
       }
     },
@@ -9333,6 +10109,709 @@
         ],
         "listbox-virtual-scroll": [
           "any-listbox"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/menu/menu.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-menu",
+      "readme": "# any-menu\n\n\n",
+      "docs": "Menu displays a vertical or horizontal list of commands and nested submenus.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "list - The menu list."
+        },
+        {
+          "name": "part",
+          "text": "item - A menu item."
+        },
+        {
+          "name": "part",
+          "text": "itemLink - The item button."
+        },
+        {
+          "name": "part",
+          "text": "icon - The optional item icon."
+        },
+        {
+          "name": "part",
+          "text": "label - The item label."
+        },
+        {
+          "name": "part",
+          "text": "submenu - The submenu container."
+        },
+        {
+          "name": "part",
+          "text": "separator - A separator item."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the menu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label for the menu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "complexType": {
+            "original": "MenuItem[]",
+            "resolved": "MenuItem[]",
+            "references": {
+              "MenuItem": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItem",
+                "referenceLocation": "MenuItem"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Menu items. Items can contain nested `items` for submenus.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "MenuItem[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "complexType": {
+            "original": "\"vertical\" | \"horizontal\"",
+            "resolved": "\"horizontal\" | \"vertical\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "orientation",
+          "reflectToAttr": false,
+          "docs": "Root menu orientation; submenus always open vertically.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"vertical\""
+            }
+          ],
+          "default": "\"vertical\"",
+          "values": [
+            {
+              "value": "horizontal",
+              "type": "string"
+            },
+            {
+              "value": "vertical",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyMenuPassThroughOptions",
+          "complexType": {
+            "original": "AnyMenuPassThroughOptions",
+            "resolved": "AnyMenuPassThroughOptions",
+            "references": {
+              "AnyMenuPassThroughOptions": {
+                "location": "import",
+                "path": "./menu-pt",
+                "id": "src/components/menu/menu-pt.ts::AnyMenuPassThroughOptions",
+                "referenceLocation": "AnyMenuPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the menu sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyMenuPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the menu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "closeSubmenus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "closeSubmenus() => Promise<void>",
+          "parameters": [],
+          "docs": "Closes all open submenus.",
+          "docsTags": []
+        },
+        {
+          "name": "focusFirst",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLElement": {
+                "location": "global",
+                "id": "global::HTMLElement"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "focusFirst() => Promise<void>",
+          "parameters": [],
+          "docs": "Focuses the first enabled root item.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnItemSelect",
+          "detail": "MenuItemCommandEvent",
+          "bubbles": false,
+          "complexType": {
+            "original": "MenuItemCommandEvent",
+            "resolved": "MenuItemCommandEvent",
+            "references": {
+              "MenuItemCommandEvent": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItemCommandEvent",
+                "referenceLocation": "MenuItemCommandEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when an item is selected.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [
+        {
+          "name": "icon",
+          "docs": "The optional item icon."
+        },
+        {
+          "name": "item",
+          "docs": "A menu item."
+        },
+        {
+          "name": "itemLink",
+          "docs": "The item button."
+        },
+        {
+          "name": "label",
+          "docs": "The item label."
+        },
+        {
+          "name": "list",
+          "docs": "The menu list."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        },
+        {
+          "name": "separator",
+          "docs": "A separator item."
+        },
+        {
+          "name": "submenu",
+          "docs": "The submenu container."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "any-contextmenu",
+        "any-menubar"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "any-contextmenu": [
+          "any-menu"
+        ],
+        "any-menubar": [
+          "any-menu"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/menubar/menubar.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-menubar",
+      "readme": "# any-menubar\n\n\n",
+      "docs": "Menubar is a horizontal menu with nested submenus.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The host element."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the menu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label for the menubar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "complexType": {
+            "original": "MenuItem[]",
+            "resolved": "MenuItem[]",
+            "references": {
+              "MenuItem": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItem",
+                "referenceLocation": "MenuItem"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Menu items. Items can contain nested `items` for submenus.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "MenuItem[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyMenubarPassThroughOptions",
+          "complexType": {
+            "original": "AnyMenubarPassThroughOptions",
+            "resolved": "AnyMenubarPassThroughOptions",
+            "references": {
+              "AnyMenubarPassThroughOptions": {
+                "location": "import",
+                "path": "./menubar-pt",
+                "id": "src/components/menubar/menubar-pt.ts::AnyMenubarPassThroughOptions",
+                "referenceLocation": "AnyMenubarPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options forwarded to the menu sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyMenubarPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the menu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "aOnItemSelect",
+          "detail": "MenuItemCommandEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "MenuItemCommandEvent",
+            "resolved": "MenuItemCommandEvent",
+            "references": {
+              "MenuItemCommandEvent": {
+                "location": "import",
+                "path": "../../utils/menu-model",
+                "id": "src/utils/menu-model.ts::MenuItemCommandEvent",
+                "referenceLocation": "MenuItemCommandEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when an item is selected.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [
+        {
+          "name": "root",
+          "docs": "The host element."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-menu"
+      ],
+      "dependencyGraph": {
+        "any-menubar": [
+          "any-menu"
         ]
       }
     },
@@ -20987,6 +22466,21 @@
       "docstring": "",
       "path": "src/utils/styles.ts"
     },
+    "src/utils/menu-model.ts::MenuItem": {
+      "declaration": "export interface MenuItem {\n  /** Visible label. */\n  label?: string;\n  /** Optional icon class or Iconify key. */\n  icon?: string;\n  /** Navigation URL. The component emits a select event and leaves navigation to the app. */\n  url?: string;\n  /** Link target when the app handles `url`. */\n  target?: string;\n  /** Prevents interaction with the item. */\n  disabled?: boolean;\n  /** Renders a separator instead of an item. */\n  separator?: boolean;\n  /** Hides the item. */\n  visible?: boolean;\n  /** Nested items; submenus are supported by Menu, Menubar and ContextMenu. */\n  items?: MenuItem[];\n  /** Called after the item is selected. */\n  command?: (event: MenuItemCommandEvent) => void;\n}",
+      "docstring": "Shared menu model used by Menu, Menubar, Breadcrumb and ContextMenu.",
+      "path": "src/utils/menu-model.ts"
+    },
+    "src/components/breadcrumb/breadcrumb-pt.ts::AnyBreadcrumbPassThroughOptions": {
+      "declaration": "export interface AnyBreadcrumbPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Breadcrumb list. */\n  list?: PTSection;\n  /** Item wrapper. */\n  item?: PTSection;\n  /** Item link. */\n  link?: PTSection;\n  /** Separator. */\n  separator?: PTSection;\n  /** Item icon. */\n  icon?: PTSection;\n  /** Item label. */\n  label?: PTSection;\n}",
+      "docstring": "Pass Through options for the breadcrumb.",
+      "path": "src/components/breadcrumb/breadcrumb-pt.ts"
+    },
+    "src/utils/menu-model.ts::MenuItemCommandEvent": {
+      "declaration": "export interface MenuItemCommandEvent {\n  originalEvent: Event;\n  item: MenuItem;\n}",
+      "docstring": "",
+      "path": "src/utils/menu-model.ts"
+    },
     "src/components/button/button-pt.ts::AnyButtonPassThroughOptions": {
       "declaration": "export interface AnyButtonPassThroughOptions extends PTOptions {\n  /** The native button element. */\n  root?: PTSection;\n  /** The button content when the content slot is used. */\n  content?: PTSection;\n  /** The label span. */\n  label?: PTSection;\n  /** The icon span. */\n  icon?: PTSection;\n  /** The icon span while loading. */\n  loadingIcon?: PTSection;\n  /** The badge element. */\n  badge?: PTSection;\n}",
       "docstring": "Pass Through options for the button.",
@@ -20996,6 +22490,11 @@
       "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
       "docstring": "Pass Through options for the checkbox.",
       "path": "src/components/checkbox/checkbox-pt.ts"
+    },
+    "src/components/contextmenu/contextmenu-pt.ts::AnyContextMenuPassThroughOptions": {
+      "declaration": "export interface AnyContextMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Overlay panel. */\n  panel?: PTSection;\n}",
+      "docstring": "Pass Through options for the context menu.",
+      "path": "src/components/contextmenu/contextmenu-pt.ts"
     },
     "src/components/dialog/dialog-pt.ts::AnyDialogPassThroughOptions": {
       "declaration": "export interface AnyDialogPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel wrapper. */\n  wrapper?: PTSection;\n  /** Dialog panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n}",
@@ -21046,6 +22545,16 @@
       "declaration": "export interface SelectChangeEventDetail<T = any> {\r\n    originalEvent: T;\r\n    value: T;\r\n}",
       "docstring": "",
       "path": "src/components/listbox/listbox-interface.ts"
+    },
+    "src/components/menu/menu-pt.ts::AnyMenuPassThroughOptions": {
+      "declaration": "export interface AnyMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Menu list. */\n  list?: PTSection;\n  /** Menu item. */\n  item?: PTSection;\n  /** Item link/button. */\n  itemLink?: PTSection;\n  /** Item icon. */\n  icon?: PTSection;\n  /** Item label. */\n  label?: PTSection;\n  /** Submenu container. */\n  submenu?: PTSection;\n  /** Separator. */\n  separator?: PTSection;\n}",
+      "docstring": "Pass Through options for the menu.",
+      "path": "src/components/menu/menu-pt.ts"
+    },
+    "src/components/menubar/menubar-pt.ts::AnyMenubarPassThroughOptions": {
+      "declaration": "export interface AnyMenubarPassThroughOptions\n  extends AnyMenuPassThroughOptions {}",
+      "docstring": "Menubar uses the menu sections; the root list is horizontal.",
+      "path": "src/components/menubar/menubar-pt.ts"
     },
     "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
       "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n}",

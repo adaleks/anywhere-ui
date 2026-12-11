@@ -7,8 +7,11 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { AnywhereStyle } from "./utils/styles";
+import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
+import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
@@ -19,6 +22,8 @@ import { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/
 import { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 import { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
+import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
+import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
 import { OverlayPlacement } from "./utils/overlay";
 import { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
@@ -31,8 +36,11 @@ import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { AnywhereStyle } from "./utils/styles";
+export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
+export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
@@ -43,6 +51,8 @@ export { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/
 export { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 export { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
+export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
+export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
 export { OverlayPlacement } from "./utils/overlay";
 export { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
@@ -97,6 +107,51 @@ export namespace Components {
           * @default null
          */
         "styleClass": string;
+    }
+    /**
+     * Breadcrumb displays the current page location in a hierarchy.
+     */
+    interface AnyBreadcrumb {
+        /**
+          * Inline style of the breadcrumb.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the navigation landmark.
+          * @default "Breadcrumb"
+         */
+        "ariaLabel": string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Breadcrumb items.
+          * @default []
+         */
+        "items": MenuItem[];
+        /**
+          * Pass Through options for the breadcrumb sections.
+          * @default null
+         */
+        "pt"?: AnyBreadcrumbPassThroughOptions;
+        /**
+          * Separator between items.
+          * @default "/"
+         */
+        "separator": string;
+        /**
+          * Style class of the breadcrumb.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Button is an extension to the standard button element with icons and theming.
@@ -277,6 +332,59 @@ export namespace Components {
           * @default "on"
          */
         "value": any;
+    }
+    /**
+     * ContextMenu opens a menu at the pointer position, usually on right click.
+     */
+    interface AnyContextmenu {
+        /**
+          * Inline style of the panel.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Closes the context menu.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Disables the context menu.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Menu items.
+          * @default []
+         */
+        "items": MenuItem[];
+        /**
+          * Opens the menu at viewport coordinates.
+         */
+        "openAt": (x: number, y: number) => Promise<void>;
+        /**
+          * Pass Through options for the context menu sections.
+          * @default null
+         */
+        "pt"?: AnyContextMenuPassThroughOptions;
+        /**
+          * Style class of the panel.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Optional external trigger. Defaults to the host element.
+          * @default null
+         */
+        "target": HTMLElement;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -1298,6 +1406,99 @@ export namespace Components {
         "virtualScroll": boolean;
     }
     /**
+     * Menu displays a vertical or horizontal list of commands and nested submenus.
+     */
+    interface AnyMenu {
+        /**
+          * Inline style of the menu.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the menu.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Closes all open submenus.
+         */
+        "closeSubmenus": () => Promise<void>;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Focuses the first enabled root item.
+         */
+        "focusFirst": () => Promise<void>;
+        /**
+          * Menu items. Items can contain nested `items` for submenus.
+          * @default []
+         */
+        "items": MenuItem[];
+        /**
+          * Root menu orientation; submenus always open vertically.
+          * @default "vertical"
+         */
+        "orientation": "vertical" | "horizontal";
+        /**
+          * Pass Through options for the menu sections.
+          * @default null
+         */
+        "pt"?: AnyMenuPassThroughOptions;
+        /**
+          * Style class of the menu.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Menubar is a horizontal menu with nested submenus.
+     */
+    interface AnyMenubar {
+        /**
+          * Inline style of the menu.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the menubar.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Menu items. Items can contain nested `items` for submenus.
+          * @default []
+         */
+        "items": MenuItem[];
+        /**
+          * Pass Through options forwarded to the menu sections.
+          * @default null
+         */
+        "pt"?: AnyMenubarPassThroughOptions;
+        /**
+          * Style class of the menu.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * MultiSelect is used to select multiple items from a collection.
      */
     interface AnyMultiselect {
@@ -2234,6 +2435,10 @@ export namespace Components {
         "textTitle": string;
     }
 }
+export interface AnyBreadcrumbCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyBreadcrumbElement;
+}
 export interface AnyButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyButtonElement;
@@ -2241,6 +2446,10 @@ export interface AnyButtonCustomEvent<T> extends CustomEvent<T> {
 export interface AnyCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyCheckboxElement;
+}
+export interface AnyContextmenuCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyContextmenuElement;
 }
 export interface AnyDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2273,6 +2482,14 @@ export interface AnyInputTextareaCustomEvent<T> extends CustomEvent<T> {
 export interface AnyListboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyListboxElement;
+}
+export interface AnyMenuCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyMenuElement;
+}
+export interface AnyMenubarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyMenubarElement;
 }
 export interface AnyMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -2346,6 +2563,26 @@ declare global {
         prototype: HTMLAnyBadgeOverlayElement;
         new (): HTMLAnyBadgeOverlayElement;
     };
+    interface HTMLAnyBreadcrumbElementEventMap {
+        "aOnItemSelect": MenuItemCommandEvent;
+    }
+    /**
+     * Breadcrumb displays the current page location in a hierarchy.
+     */
+    interface HTMLAnyBreadcrumbElement extends Components.AnyBreadcrumb, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyBreadcrumbElementEventMap>(type: K, listener: (this: HTMLAnyBreadcrumbElement, ev: AnyBreadcrumbCustomEvent<HTMLAnyBreadcrumbElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyBreadcrumbElementEventMap>(type: K, listener: (this: HTMLAnyBreadcrumbElement, ev: AnyBreadcrumbCustomEvent<HTMLAnyBreadcrumbElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyBreadcrumbElement: {
+        prototype: HTMLAnyBreadcrumbElement;
+        new (): HTMLAnyBreadcrumbElement;
+    };
     interface HTMLAnyButtonElementEventMap {
         "aOnClick": any;
         "aOnFocus": any;
@@ -2389,6 +2626,28 @@ declare global {
     var HTMLAnyCheckboxElement: {
         prototype: HTMLAnyCheckboxElement;
         new (): HTMLAnyCheckboxElement;
+    };
+    interface HTMLAnyContextmenuElementEventMap {
+        "aOnItemSelect": MenuItemCommandEvent;
+        "aOnShow": void;
+        "aOnHide": void;
+    }
+    /**
+     * ContextMenu opens a menu at the pointer position, usually on right click.
+     */
+    interface HTMLAnyContextmenuElement extends Components.AnyContextmenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyContextmenuElementEventMap>(type: K, listener: (this: HTMLAnyContextmenuElement, ev: AnyContextmenuCustomEvent<HTMLAnyContextmenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyContextmenuElementEventMap>(type: K, listener: (this: HTMLAnyContextmenuElement, ev: AnyContextmenuCustomEvent<HTMLAnyContextmenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyContextmenuElement: {
+        prototype: HTMLAnyContextmenuElement;
+        new (): HTMLAnyContextmenuElement;
     };
     interface HTMLAnyDialogElementEventMap {
         "visibleChange": boolean;
@@ -2574,6 +2833,46 @@ declare global {
     var HTMLAnyListboxElement: {
         prototype: HTMLAnyListboxElement;
         new (): HTMLAnyListboxElement;
+    };
+    interface HTMLAnyMenuElementEventMap {
+        "aOnItemSelect": MenuItemCommandEvent;
+    }
+    /**
+     * Menu displays a vertical or horizontal list of commands and nested submenus.
+     */
+    interface HTMLAnyMenuElement extends Components.AnyMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyMenuElementEventMap>(type: K, listener: (this: HTMLAnyMenuElement, ev: AnyMenuCustomEvent<HTMLAnyMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyMenuElementEventMap>(type: K, listener: (this: HTMLAnyMenuElement, ev: AnyMenuCustomEvent<HTMLAnyMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyMenuElement: {
+        prototype: HTMLAnyMenuElement;
+        new (): HTMLAnyMenuElement;
+    };
+    interface HTMLAnyMenubarElementEventMap {
+        "aOnItemSelect": MenuItemCommandEvent;
+    }
+    /**
+     * Menubar is a horizontal menu with nested submenus.
+     */
+    interface HTMLAnyMenubarElement extends Components.AnyMenubar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyMenubarElementEventMap>(type: K, listener: (this: HTMLAnyMenubarElement, ev: AnyMenubarCustomEvent<HTMLAnyMenubarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyMenubarElementEventMap>(type: K, listener: (this: HTMLAnyMenubarElement, ev: AnyMenubarCustomEvent<HTMLAnyMenubarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyMenubarElement: {
+        prototype: HTMLAnyMenubarElement;
+        new (): HTMLAnyMenubarElement;
     };
     interface HTMLAnyMultiselectElementEventMap {
         "valueChange": any;
@@ -3256,8 +3555,10 @@ declare global {
     interface HTMLElementTagNameMap {
         "any-badge": HTMLAnyBadgeElement;
         "any-badge-overlay": HTMLAnyBadgeOverlayElement;
+        "any-breadcrumb": HTMLAnyBreadcrumbElement;
         "any-button": HTMLAnyButtonElement;
         "any-checkbox": HTMLAnyCheckboxElement;
+        "any-contextmenu": HTMLAnyContextmenuElement;
         "any-dialog": HTMLAnyDialogElement;
         "any-drawer": HTMLAnyDrawerElement;
         "any-dropdown": HTMLAnyDropdownElement;
@@ -3266,6 +3567,8 @@ declare global {
         "any-input-text": HTMLAnyInputTextElement;
         "any-input-textarea": HTMLAnyInputTextareaElement;
         "any-listbox": HTMLAnyListboxElement;
+        "any-menu": HTMLAnyMenuElement;
+        "any-menubar": HTMLAnyMenubarElement;
         "any-multiselect": HTMLAnyMultiselectElement;
         "any-overlay": HTMLAnyOverlayElement;
         "any-popover": HTMLAnyPopoverElement;
@@ -3394,6 +3697,55 @@ declare namespace LocalJSX {
           * @default null
          */
         "styleClass"?: string;
+    }
+    /**
+     * Breadcrumb displays the current page location in a hierarchy.
+     */
+    interface AnyBreadcrumb {
+        /**
+          * Inline style of the breadcrumb.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the navigation landmark.
+          * @default "Breadcrumb"
+         */
+        "ariaLabel"?: string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Breadcrumb items.
+          * @default []
+         */
+        "items"?: MenuItem[];
+        /**
+          * Emitted when an item is selected.
+         */
+        "onAOnItemSelect"?: (event: AnyBreadcrumbCustomEvent<MenuItemCommandEvent>) => void;
+        /**
+          * Pass Through options for the breadcrumb sections.
+          * @default null
+         */
+        "pt"?: AnyBreadcrumbPassThroughOptions;
+        /**
+          * Separator between items.
+          * @default "/"
+         */
+        "separator"?: string;
+        /**
+          * Style class of the breadcrumb.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Button is an extension to the standard button element with icons and theming.
@@ -3593,6 +3945,63 @@ declare namespace LocalJSX {
           * @default "on"
          */
         "value"?: any;
+    }
+    /**
+     * ContextMenu opens a menu at the pointer position, usually on right click.
+     */
+    interface AnyContextmenu {
+        /**
+          * Inline style of the panel.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Disables the context menu.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Menu items.
+          * @default []
+         */
+        "items"?: MenuItem[];
+        /**
+          * Emitted after the context menu becomes hidden.
+         */
+        "onAOnHide"?: (event: AnyContextmenuCustomEvent<void>) => void;
+        /**
+          * Emitted when an item is selected.
+         */
+        "onAOnItemSelect"?: (event: AnyContextmenuCustomEvent<MenuItemCommandEvent>) => void;
+        /**
+          * Emitted after the context menu becomes visible.
+         */
+        "onAOnShow"?: (event: AnyContextmenuCustomEvent<void>) => void;
+        /**
+          * Pass Through options for the context menu sections.
+          * @default null
+         */
+        "pt"?: AnyContextMenuPassThroughOptions;
+        /**
+          * Style class of the panel.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Optional external trigger. Defaults to the host element.
+          * @default null
+         */
+        "target"?: HTMLElement;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -4683,6 +5092,99 @@ declare namespace LocalJSX {
         "virtualScroll"?: boolean;
     }
     /**
+     * Menu displays a vertical or horizontal list of commands and nested submenus.
+     */
+    interface AnyMenu {
+        /**
+          * Inline style of the menu.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the menu.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Menu items. Items can contain nested `items` for submenus.
+          * @default []
+         */
+        "items"?: MenuItem[];
+        /**
+          * Emitted when an item is selected.
+         */
+        "onAOnItemSelect"?: (event: AnyMenuCustomEvent<MenuItemCommandEvent>) => void;
+        /**
+          * Root menu orientation; submenus always open vertically.
+          * @default "vertical"
+         */
+        "orientation"?: "vertical" | "horizontal";
+        /**
+          * Pass Through options for the menu sections.
+          * @default null
+         */
+        "pt"?: AnyMenuPassThroughOptions;
+        /**
+          * Style class of the menu.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Menubar is a horizontal menu with nested submenus.
+     */
+    interface AnyMenubar {
+        /**
+          * Inline style of the menu.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the menubar.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Menu items. Items can contain nested `items` for submenus.
+          * @default []
+         */
+        "items"?: MenuItem[];
+        /**
+          * Emitted when an item is selected.
+         */
+        "onAOnItemSelect"?: (event: AnyMenubarCustomEvent<MenuItemCommandEvent>) => void;
+        /**
+          * Pass Through options forwarded to the menu sections.
+          * @default null
+         */
+        "pt"?: AnyMenubarPassThroughOptions;
+        /**
+          * Style class of the menu.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * MultiSelect is used to select multiple items from a collection.
      */
     interface AnyMultiselect {
@@ -5717,6 +6219,13 @@ declare namespace LocalJSX {
     interface AnyBadgeOverlayAttributes {
         "styleClass": string;
     }
+    interface AnyBreadcrumbAttributes {
+        "separator": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "ariaLabel": string;
+        "unstyled": boolean;
+    }
     interface AnyButtonAttributes {
         "type": "button" | "submit" | "reset";
         "label": string;
@@ -5749,6 +6258,12 @@ declare namespace LocalJSX {
         "readonly": boolean;
         "styleClass": string;
         "value": string;
+    }
+    interface AnyContextmenuAttributes {
+        "disabled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
     }
     interface AnyDialogAttributes {
         "visible": boolean;
@@ -5943,6 +6458,19 @@ declare namespace LocalJSX {
         "filterLocale": string;
         "emptyMessage": string;
         "emptyFilterMessage": string;
+    }
+    interface AnyMenuAttributes {
+        "orientation": "vertical" | "horizontal";
+        "anyStyle": string;
+        "styleClass": string;
+        "ariaLabel": string;
+        "unstyled": boolean;
+    }
+    interface AnyMenubarAttributes {
+        "anyStyle": string;
+        "styleClass": string;
+        "ariaLabel": string;
+        "unstyled": boolean;
     }
     interface AnyMultiselectAttributes {
         "anyStyle": string;
@@ -6341,8 +6869,10 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "any-badge": Omit<AnyBadge, keyof AnyBadgeAttributes> & { [K in keyof AnyBadge & keyof AnyBadgeAttributes]?: AnyBadge[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `attr:${K}`]?: AnyBadgeAttributes[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `prop:${K}`]?: AnyBadge[K] };
         "any-badge-overlay": Omit<AnyBadgeOverlay, keyof AnyBadgeOverlayAttributes> & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes]?: AnyBadgeOverlay[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `attr:${K}`]?: AnyBadgeOverlayAttributes[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `prop:${K}`]?: AnyBadgeOverlay[K] };
+        "any-breadcrumb": Omit<AnyBreadcrumb, keyof AnyBreadcrumbAttributes> & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes]?: AnyBreadcrumb[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `attr:${K}`]?: AnyBreadcrumbAttributes[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `prop:${K}`]?: AnyBreadcrumb[K] };
         "any-button": Omit<AnyButton, keyof AnyButtonAttributes> & { [K in keyof AnyButton & keyof AnyButtonAttributes]?: AnyButton[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `attr:${K}`]?: AnyButtonAttributes[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `prop:${K}`]?: AnyButton[K] };
         "any-checkbox": Omit<AnyCheckbox, keyof AnyCheckboxAttributes> & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes]?: AnyCheckbox[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `attr:${K}`]?: AnyCheckboxAttributes[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `prop:${K}`]?: AnyCheckbox[K] };
+        "any-contextmenu": Omit<AnyContextmenu, keyof AnyContextmenuAttributes> & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes]?: AnyContextmenu[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `attr:${K}`]?: AnyContextmenuAttributes[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `prop:${K}`]?: AnyContextmenu[K] };
         "any-dialog": Omit<AnyDialog, keyof AnyDialogAttributes> & { [K in keyof AnyDialog & keyof AnyDialogAttributes]?: AnyDialog[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `attr:${K}`]?: AnyDialogAttributes[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `prop:${K}`]?: AnyDialog[K] };
         "any-drawer": Omit<AnyDrawer, keyof AnyDrawerAttributes> & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes]?: AnyDrawer[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `attr:${K}`]?: AnyDrawerAttributes[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `prop:${K}`]?: AnyDrawer[K] };
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
@@ -6351,6 +6881,8 @@ declare namespace LocalJSX {
         "any-input-text": Omit<AnyInputText, keyof AnyInputTextAttributes> & { [K in keyof AnyInputText & keyof AnyInputTextAttributes]?: AnyInputText[K] } & { [K in keyof AnyInputText & keyof AnyInputTextAttributes as `attr:${K}`]?: AnyInputTextAttributes[K] } & { [K in keyof AnyInputText & keyof AnyInputTextAttributes as `prop:${K}`]?: AnyInputText[K] };
         "any-input-textarea": Omit<AnyInputTextarea, keyof AnyInputTextareaAttributes> & { [K in keyof AnyInputTextarea & keyof AnyInputTextareaAttributes]?: AnyInputTextarea[K] } & { [K in keyof AnyInputTextarea & keyof AnyInputTextareaAttributes as `attr:${K}`]?: AnyInputTextareaAttributes[K] } & { [K in keyof AnyInputTextarea & keyof AnyInputTextareaAttributes as `prop:${K}`]?: AnyInputTextarea[K] };
         "any-listbox": Omit<AnyListbox, keyof AnyListboxAttributes> & { [K in keyof AnyListbox & keyof AnyListboxAttributes]?: AnyListbox[K] } & { [K in keyof AnyListbox & keyof AnyListboxAttributes as `attr:${K}`]?: AnyListboxAttributes[K] } & { [K in keyof AnyListbox & keyof AnyListboxAttributes as `prop:${K}`]?: AnyListbox[K] };
+        "any-menu": Omit<AnyMenu, keyof AnyMenuAttributes> & { [K in keyof AnyMenu & keyof AnyMenuAttributes]?: AnyMenu[K] } & { [K in keyof AnyMenu & keyof AnyMenuAttributes as `attr:${K}`]?: AnyMenuAttributes[K] } & { [K in keyof AnyMenu & keyof AnyMenuAttributes as `prop:${K}`]?: AnyMenu[K] };
+        "any-menubar": Omit<AnyMenubar, keyof AnyMenubarAttributes> & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes]?: AnyMenubar[K] } & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes as `attr:${K}`]?: AnyMenubarAttributes[K] } & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes as `prop:${K}`]?: AnyMenubar[K] };
         "any-multiselect": Omit<AnyMultiselect, keyof AnyMultiselectAttributes> & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes]?: AnyMultiselect[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `attr:${K}`]?: AnyMultiselectAttributes[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `prop:${K}`]?: AnyMultiselect[K] };
         "any-overlay": Omit<AnyOverlay, keyof AnyOverlayAttributes> & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes]?: AnyOverlay[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `attr:${K}`]?: AnyOverlayAttributes[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `prop:${K}`]?: AnyOverlay[K] };
         "any-popover": Omit<AnyPopover, keyof AnyPopoverAttributes> & { [K in keyof AnyPopover & keyof AnyPopoverAttributes]?: AnyPopover[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `attr:${K}`]?: AnyPopoverAttributes[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `prop:${K}`]?: AnyPopover[K] };
@@ -6443,6 +6975,10 @@ declare module "@stencil/core" {
             "any-badge": LocalJSX.IntrinsicElements["any-badge"] & JSXBase.HTMLAttributes<HTMLAnyBadgeElement>;
             "any-badge-overlay": LocalJSX.IntrinsicElements["any-badge-overlay"] & JSXBase.HTMLAttributes<HTMLAnyBadgeOverlayElement>;
             /**
+             * Breadcrumb displays the current page location in a hierarchy.
+             */
+            "any-breadcrumb": LocalJSX.IntrinsicElements["any-breadcrumb"] & JSXBase.HTMLAttributes<HTMLAnyBreadcrumbElement>;
+            /**
              * Button is an extension to the standard button element with icons and theming.
              */
             "any-button": LocalJSX.IntrinsicElements["any-button"] & JSXBase.HTMLAttributes<HTMLAnyButtonElement>;
@@ -6450,6 +6986,10 @@ declare module "@stencil/core" {
              * Checkbox is an extension to the standard checkbox element with theming.
              */
             "any-checkbox": LocalJSX.IntrinsicElements["any-checkbox"] & JSXBase.HTMLAttributes<HTMLAnyCheckboxElement>;
+            /**
+             * ContextMenu opens a menu at the pointer position, usually on right click.
+             */
+            "any-contextmenu": LocalJSX.IntrinsicElements["any-contextmenu"] & JSXBase.HTMLAttributes<HTMLAnyContextmenuElement>;
             /**
              * Dialog is a modal or non-modal window positioned over the page.
              */
@@ -6486,6 +7026,14 @@ declare module "@stencil/core" {
              * ListBox is used to select one or more values from a list of items.
              */
             "any-listbox": LocalJSX.IntrinsicElements["any-listbox"] & JSXBase.HTMLAttributes<HTMLAnyListboxElement>;
+            /**
+             * Menu displays a vertical or horizontal list of commands and nested submenus.
+             */
+            "any-menu": LocalJSX.IntrinsicElements["any-menu"] & JSXBase.HTMLAttributes<HTMLAnyMenuElement>;
+            /**
+             * Menubar is a horizontal menu with nested submenus.
+             */
+            "any-menubar": LocalJSX.IntrinsicElements["any-menubar"] & JSXBase.HTMLAttributes<HTMLAnyMenubarElement>;
             /**
              * MultiSelect is used to select multiple items from a collection.
              */
