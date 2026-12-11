@@ -1,0 +1,76 @@
+# Accessibility contract
+
+This document defines the keyboard, focus and ARIA behaviour of the
+application-shell components added in 0.7.0.
+
+## Dialog / Drawer
+
+| Aspect | Contract |
+| --- | --- |
+| Role | `dialog` with `aria-modal="true"` when `modal` |
+| Name | `aria-label`, `aria-labelledby`, or the `header` prop |
+| Initial focus | first focusable element (or the panel) |
+| Focus trap | Tab and Shift+Tab cycle inside the panel |
+| Focus restore | the previously active element is focused on close |
+| Keyboard | Escape closes when `closeOnEscape` |
+| Pointer | outside pointer closes when `dismissableMask` |
+| Scroll | body scroll locked while modal + `blockScroll` |
+| Motion | animations are disabled under `prefers-reduced-motion` |
+
+## Tooltip
+
+| Aspect | Contract |
+| --- | --- |
+| Role | `tooltip` |
+| Trigger | hover, focus, or explicit `show()` |
+| Relationship | `aria-describedby` is set on the trigger while visible |
+| Keyboard | Escape hides the tooltip |
+| Motion | no animation dependency |
+
+## Popover
+
+| Aspect | Contract |
+| --- | --- |
+| Role | `dialog` |
+| Trigger | `aria-haspopup="dialog"`, `aria-controls`, `aria-expanded` |
+| Keyboard | Enter/Space toggles; Escape closes when `closeOnEscape` |
+| Pointer | outside pointer closes when `dismissable` |
+| Focus | focus remains on the trigger; interactive content is reachable with Tab |
+
+## Menu / Menubar / ContextMenu
+
+| Aspect | Contract |
+| --- | --- |
+| Roles | `menu`, `menuitem`, `separator` |
+| Submenus | `aria-haspopup="menu"`, `aria-expanded` |
+| Keyboard | ArrowUp/Down moves, ArrowRight opens, ArrowLeft closes, Home/End, Enter/Space selects, Escape closes |
+| ContextMenu | right click or Shift+F10; viewport-clamped panel |
+| Focus | the selected item remains in the roving focus order |
+| Disabled | `disabled` and `aria-disabled` on items |
+
+## Breadcrumb
+
+| Aspect | Contract |
+| --- | --- |
+| Navigation | `nav` with `aria-label` (default `Breadcrumb`) |
+| Structure | ordered list; the current item has `aria-current="page"` |
+| Keyboard | native links; non-link items use `role="link"` and Enter/Space |
+
+## Toast
+
+| Aspect | Contract |
+| --- | --- |
+| Region | `role="region"`, `aria-label="Notifications"`, `aria-live="polite"` |
+| Message | `role="status"`; errors use `role="alert"` |
+| Close | labelled close button |
+| Motion | animation disabled under `prefers-reduced-motion` |
+
+## Consumer responsibilities
+
+- Provide meaningful `aria-label`/`aria-labelledby` when content is custom.
+- Do not hide a focused overlay with `display:none` before focus is restored.
+- Keep interactive popover content reachable by Tab; the popover is not a
+  modal and does not trap focus.
+- Use `ToastManager` only with one mounted `<any-toast>` renderer.
+- RTL is supported through logical CSS (left/right positions map to the
+  document direction where possible); verify custom themes visually.

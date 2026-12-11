@@ -142,7 +142,12 @@ export class AnyTooltip {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
     });
-    this.trigger = this.target ?? this.element;
+    this.trigger =
+      this.target ??
+      this.element.querySelector<HTMLElement>(
+        'button, a[href], input, select, textarea, [tabindex]'
+      ) ??
+      this.element;
     if (this.panelElement) {
       this.overlay = new OverlayController({
         panel: this.panelElement,

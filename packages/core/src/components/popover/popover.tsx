@@ -305,7 +305,7 @@ export class AnyPopover {
           style={mergeStyles(this.anyStyle, panelPT.style)}
           hidden={!this.visible}
           role="dialog"
-          aria-label={this.ariaLabel}
+          aria-label={this.ariaLabel ?? "Popover"}
         >
           <div
             {...contentPT.attrs}
