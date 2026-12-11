@@ -32,6 +32,8 @@ import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 import { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
+import { ToastMessage } from "./utils/toast";
 import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
@@ -61,6 +63,8 @@ export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 export { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
+export { ToastMessage } from "./utils/toast";
 export { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 export { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export namespace Components {
@@ -1923,6 +1927,64 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
+     * Toast renders messages shown through the shared `toast` store.
+     */
+    interface AnyToast {
+        /**
+          * Inline style of the host.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the notification region.
+          * @default "Notifications"
+         */
+        "ariaLabel": string;
+        /**
+          * Base z-index of the toast host.
+          * @default 2000
+         */
+        "baseZIndex": number;
+        /**
+          * Removes all toasts.
+         */
+        "clear": () => Promise<void>;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Maximum width of each message.
+          * @default "24rem"
+         */
+        "maxWidth": string;
+        /**
+          * Screen position of the message stack.
+          * @default "top-right"
+         */
+        "position": | "top-right"
+    | "top-left"
+    | "top-center"
+    | "bottom-right"
+    | "bottom-left"
+    | "bottom-center";
+        /**
+          * Pass Through options for the toast sections.
+          * @default null
+         */
+        "pt"?: AnyToastPassThroughOptions;
+        /**
+          * Shows a toast and returns its id.
+         */
+        "show": (message: ToastMessage) => Promise<string>;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * Tooltip displays a short description while a trigger is hovered or focused.
      * The default slot is the trigger. The `content` slot can be used for rich
      * content; otherwise use the `content` prop.
@@ -3001,6 +3063,15 @@ declare global {
         prototype: HTMLAnyTabViewElement;
         new (): HTMLAnyTabViewElement;
     };
+    /**
+     * Toast renders messages shown through the shared `toast` store.
+     */
+    interface HTMLAnyToastElement extends Components.AnyToast, HTMLStencilElement {
+    }
+    var HTMLAnyToastElement: {
+        prototype: HTMLAnyToastElement;
+        new (): HTMLAnyToastElement;
+    };
     interface HTMLAnyTooltipElementEventMap {
         "aOnShow": void;
         "aOnHide": void;
@@ -3577,6 +3648,7 @@ declare global {
         "any-ripple-effect": HTMLAnyRippleEffectElement;
         "any-tab-panel": HTMLAnyTabPanelElement;
         "any-tab-view": HTMLAnyTabViewElement;
+        "any-toast": HTMLAnyToastElement;
         "any-tooltip": HTMLAnyTooltipElement;
         "any-virtual-scroller": HTMLAnyVirtualScrollerElement;
         "app-code": HTMLAppCodeElement;
@@ -5669,6 +5741,56 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
+     * Toast renders messages shown through the shared `toast` store.
+     */
+    interface AnyToast {
+        /**
+          * Inline style of the host.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the notification region.
+          * @default "Notifications"
+         */
+        "ariaLabel"?: string;
+        /**
+          * Base z-index of the toast host.
+          * @default 2000
+         */
+        "baseZIndex"?: number;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Maximum width of each message.
+          * @default "24rem"
+         */
+        "maxWidth"?: string;
+        /**
+          * Screen position of the message stack.
+          * @default "top-right"
+         */
+        "position"?: | "top-right"
+    | "top-left"
+    | "top-center"
+    | "bottom-right"
+    | "bottom-left"
+    | "bottom-center";
+        /**
+          * Pass Through options for the toast sections.
+          * @default null
+         */
+        "pt"?: AnyToastPassThroughOptions;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * Tooltip displays a short description while a trigger is hovered or focused.
      * The default slot is the trigger. The `content` slot can be used for rich
      * content; otherwise use the `content` prop.
@@ -6552,6 +6674,19 @@ declare namespace LocalJSX {
         "styleClass": string;
         "unstyled": boolean;
     }
+    interface AnyToastAttributes {
+        "position": | "top-right"
+    | "top-left"
+    | "top-center"
+    | "bottom-right"
+    | "bottom-left"
+    | "bottom-center";
+        "maxWidth": string;
+        "baseZIndex": number;
+        "ariaLabel": string;
+        "anyStyle": string;
+        "unstyled": boolean;
+    }
     interface AnyTooltipAttributes {
         "content": string;
         "position": "top" | "bottom" | "left" | "right";
@@ -6891,6 +7026,7 @@ declare namespace LocalJSX {
         "any-ripple-effect": Omit<AnyRippleEffect, keyof AnyRippleEffectAttributes> & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes]?: AnyRippleEffect[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `attr:${K}`]?: AnyRippleEffectAttributes[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `prop:${K}`]?: AnyRippleEffect[K] };
         "any-tab-panel": Omit<AnyTabPanel, keyof AnyTabPanelAttributes> & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes]?: AnyTabPanel[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `attr:${K}`]?: AnyTabPanelAttributes[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `prop:${K}`]?: AnyTabPanel[K] };
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
+        "any-toast": Omit<AnyToast, keyof AnyToastAttributes> & { [K in keyof AnyToast & keyof AnyToastAttributes]?: AnyToast[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `attr:${K}`]?: AnyToastAttributes[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `prop:${K}`]?: AnyToast[K] };
         "any-tooltip": Omit<AnyTooltip, keyof AnyTooltipAttributes> & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes]?: AnyTooltip[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `attr:${K}`]?: AnyTooltipAttributes[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `prop:${K}`]?: AnyTooltip[K] };
         "any-virtual-scroller": Omit<AnyVirtualScroller, keyof AnyVirtualScrollerAttributes> & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes]?: AnyVirtualScroller[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `attr:${K}`]?: AnyVirtualScrollerAttributes[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `prop:${K}`]?: AnyVirtualScroller[K] };
         "app-code": Omit<AppCode, keyof AppCodeAttributes> & { [K in keyof AppCode & keyof AppCodeAttributes]?: AppCode[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `attr:${K}`]?: AppCodeAttributes[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `prop:${K}`]?: AppCode[K] } & OneOf<"code", AppCode["code"], AppCodeAttributes["code"]> & OneOf<"selector", AppCode["selector"], AppCodeAttributes["selector"]>;
@@ -7052,6 +7188,10 @@ declare module "@stencil/core" {
             "any-ripple-effect": LocalJSX.IntrinsicElements["any-ripple-effect"] & JSXBase.HTMLAttributes<HTMLAnyRippleEffectElement>;
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
+            /**
+             * Toast renders messages shown through the shared `toast` store.
+             */
+            "any-toast": LocalJSX.IntrinsicElements["any-toast"] & JSXBase.HTMLAttributes<HTMLAnyToastElement>;
             /**
              * Tooltip displays a short description while a trigger is hovered or focused.
              * The default slot is the trigger. The `content` slot can be used for rich

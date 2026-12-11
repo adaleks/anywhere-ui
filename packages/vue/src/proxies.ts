@@ -578,6 +578,18 @@ export const AnyTabView: StencilVueComponent<JSX.AnyTabView> = /*@__PURE__*/ def
 ]);
 
 
+export const AnyToast: StencilVueComponent<JSX.AnyToast> = /*@__PURE__*/ defineContainer<JSX.AnyToast>('any-toast', undefined, [
+  'position',
+  'maxWidth',
+  'baseZIndex',
+  'ariaLabel',
+  'anyStyle',
+  'pt',
+  'unstyled',
+  'externalStyles'
+]);
+
+
 export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ defineContainer<JSX.AnyTooltip>('any-tooltip', undefined, [
   'content',
   'target',

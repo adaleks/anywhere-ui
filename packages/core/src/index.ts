@@ -9,4 +9,10 @@ export type {
 } from "./utils/pt";
 export type { AnywhereStyle } from "./utils/styles";
 export type { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
+export { toast, ToastManager } from "./utils/toast";
+export type {
+  ToastMessage,
+  ToastSeverity,
+  ToastListener,
+} from "./utils/toast";
 export * from "./interfaces";

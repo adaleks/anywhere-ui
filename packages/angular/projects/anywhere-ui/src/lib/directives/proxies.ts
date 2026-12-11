@@ -954,6 +954,30 @@ export declare interface AnyTabView extends Components.AnyTabView {}
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'externalStyles', 'maxWidth', 'position', 'pt', 'unstyled'],
+  methods: ['show', 'clear']
+})
+@Component({
+  selector: 'any-toast',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'externalStyles', 'maxWidth', 'position', 'pt', 'unstyled'],
+  standalone: false
+})
+export class AnyToast {
+  protected el: HTMLAnyToastElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyToast extends Components.AnyToast {}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'unstyled'],
   methods: ['show', 'hide']
 })
