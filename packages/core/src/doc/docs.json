@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T00:34:53",
+  "timestamp": "2026-12-11T01:08:24",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -14066,6 +14066,421 @@
       }
     },
     {
+      "filePath": "src/components/toast/toast.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-toast",
+      "readme": "# any-toast\n\n\n",
+      "docs": "Toast renders messages shown through the shared `toast` store.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "container - The message list."
+        },
+        {
+          "name": "part",
+          "text": "message - A message."
+        },
+        {
+          "name": "part",
+          "text": "icon - The severity marker."
+        },
+        {
+          "name": "part",
+          "text": "content - The text wrapper."
+        },
+        {
+          "name": "part",
+          "text": "summary - The summary line."
+        },
+        {
+          "name": "part",
+          "text": "detail - The detail line."
+        },
+        {
+          "name": "part",
+          "text": "closeButton - The close button."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the host.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label for the notification region.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Notifications\""
+            }
+          ],
+          "default": "\"Notifications\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "baseZIndex",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "base-z-index",
+          "reflectToAttr": false,
+          "docs": "Base z-index of the toast host.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "2000"
+            }
+          ],
+          "default": "2000",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "maxWidth",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "max-width",
+          "reflectToAttr": false,
+          "docs": "Maximum width of each message.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"24rem\""
+            }
+          ],
+          "default": "\"24rem\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "position",
+          "type": "\"bottom-center\" | \"bottom-left\" | \"bottom-right\" | \"top-center\" | \"top-left\" | \"top-right\"",
+          "complexType": {
+            "original": "| \"top-right\"\n    | \"top-left\"\n    | \"top-center\"\n    | \"bottom-right\"\n    | \"bottom-left\"\n    | \"bottom-center\"",
+            "resolved": "\"bottom-center\" | \"bottom-left\" | \"bottom-right\" | \"top-center\" | \"top-left\" | \"top-right\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "position",
+          "reflectToAttr": false,
+          "docs": "Screen position of the message stack.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"top-right\""
+            }
+          ],
+          "default": "\"top-right\"",
+          "values": [
+            {
+              "value": "bottom-center",
+              "type": "string"
+            },
+            {
+              "value": "bottom-left",
+              "type": "string"
+            },
+            {
+              "value": "bottom-right",
+              "type": "string"
+            },
+            {
+              "value": "top-center",
+              "type": "string"
+            },
+            {
+              "value": "top-left",
+              "type": "string"
+            },
+            {
+              "value": "top-right",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyToastPassThroughOptions",
+          "complexType": {
+            "original": "AnyToastPassThroughOptions",
+            "resolved": "AnyToastPassThroughOptions",
+            "references": {
+              "AnyToastPassThroughOptions": {
+                "location": "import",
+                "path": "./toast-pt",
+                "id": "src/components/toast/toast-pt.ts::AnyToastPassThroughOptions",
+                "referenceLocation": "AnyToastPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the toast sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyToastPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "clear",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "clear() => Promise<void>",
+          "parameters": [],
+          "docs": "Removes all toasts.",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "(message: ToastMessage) => Promise<string>",
+            "parameters": [
+              {
+                "name": "message",
+                "type": "ToastMessage",
+                "docs": ""
+              }
+            ],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "ToastMessage": {
+                "location": "import",
+                "path": "../../utils/toast",
+                "id": "src/utils/toast.ts::ToastMessage",
+                "referenceLocation": "ToastMessage"
+              }
+            },
+            "return": "Promise<string>"
+          },
+          "signature": "show(message: ToastMessage) => Promise<string>",
+          "parameters": [
+            {
+              "name": "message",
+              "type": "ToastMessage",
+              "docs": ""
+            }
+          ],
+          "docs": "Shows a toast and returns its id.",
+          "docsTags": []
+        }
+      ],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [
+        {
+          "name": "closeButton",
+          "docs": "The close button."
+        },
+        {
+          "name": "container",
+          "docs": "The message list."
+        },
+        {
+          "name": "content",
+          "docs": "The text wrapper."
+        },
+        {
+          "name": "detail",
+          "docs": "The detail line."
+        },
+        {
+          "name": "icon",
+          "docs": "The severity marker."
+        },
+        {
+          "name": "message",
+          "docs": "A message."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        },
+        {
+          "name": "summary",
+          "docs": "The summary line."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/tooltip/tooltip.tsx",
       "encapsulation": "shadow",
       "tag": "any-tooltip",
@@ -22595,6 +23010,16 @@
       "declaration": "export interface AnyTabViewPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The tab navigation list. */\n  nav?: PTSection;\n  /** A tab list item. */\n  tab?: PTSection;\n  /** The clickable tab link. */\n  navLink?: PTSection;\n  /** The tab title. */\n  title?: PTSection;\n  /** The panels container. */\n  panel?: PTSection;\n}",
       "docstring": "Pass Through options for the tab view.",
       "path": "src/components/tab-view/tab-view-pt.ts"
+    },
+    "src/components/toast/toast-pt.ts::AnyToastPassThroughOptions": {
+      "declaration": "export interface AnyToastPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Message list container. */\n  container?: PTSection;\n  /** A toast message. */\n  message?: PTSection;\n  /** Severity icon area. */\n  icon?: PTSection;\n  /** Text wrapper. */\n  content?: PTSection;\n  /** Summary line. */\n  summary?: PTSection;\n  /** Detail line. */\n  detail?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n}",
+      "docstring": "Pass Through options for the toast renderer.",
+      "path": "src/components/toast/toast-pt.ts"
+    },
+    "src/utils/toast.ts::ToastMessage": {
+      "declaration": "export interface ToastMessage {\n  /** Unique id; generated when omitted. */\n  id?: string;\n  severity?: ToastSeverity;\n  summary?: string;\n  detail?: string;\n  /** Auto-dismiss delay in milliseconds. `0` keeps the toast until closed. */\n  life?: number;\n  closable?: boolean;\n}",
+      "docstring": "",
+      "path": "src/utils/toast.ts"
     },
     "src/components/tooltip/tooltip-pt.ts::AnyTooltipPassThroughOptions": {
       "declaration": "export interface AnyTooltipPassThroughOptions extends PTOptions {\n  /** Host/trigger element. */\n  root?: PTSection;\n  /** Tooltip panel. */\n  panel?: PTSection;\n  /** Tooltip text content. */\n  content?: PTSection;\n}",

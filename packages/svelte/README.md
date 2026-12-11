@@ -66,7 +66,7 @@ Every wrapper supports:
 `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyInputSwitch`, `AnyCheckbox`,
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyTabView`,
 `AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyRippleEffect`, `AnyDialog`, `AnyDrawer`,
-`AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`.
+`AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`, `AnyToast`.
 
 ## Typing the raw custom elements
 

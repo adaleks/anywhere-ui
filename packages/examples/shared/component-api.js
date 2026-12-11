@@ -3315,6 +3315,88 @@ export const COMPONENT_API = {
     ],
     "events": []
   },
+  "any-toast": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "\"Notifications\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "baseZIndex",
+        "type": "number",
+        "default": "2000",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "maxWidth",
+        "type": "string",
+        "default": "\"24rem\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "position",
+        "type": "\"bottom-center\" | \"bottom-left\" | \"bottom-right\" | \"top-center\" | \"top-left\" | \"top-right\"",
+        "default": "\"top-right\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyToastPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyToastPassThroughOptions"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": []
+  },
   "any-tooltip": {
     "props": [
       {

@@ -24,3 +24,4 @@ export { default as AnyMenu } from "./components/AnyMenu.svelte";
 export { default as AnyMenubar } from "./components/AnyMenubar.svelte";
 export { default as AnyBreadcrumb } from "./components/AnyBreadcrumb.svelte";
 export { default as AnyContextmenu } from "./components/AnyContextmenu.svelte";
+export { default as AnyToast } from "./components/AnyToast.svelte";

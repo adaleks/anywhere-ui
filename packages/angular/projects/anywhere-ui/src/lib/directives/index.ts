@@ -26,6 +26,7 @@ export const DIRECTIVES = [
   d.AnyRippleEffect,
   d.AnyTabPanel,
   d.AnyTabView,
+  d.AnyToast,
   d.AnyTooltip,
   d.AnyVirtualScroller,
   d.AppCode,

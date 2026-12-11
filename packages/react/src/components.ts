@@ -34,6 +34,7 @@ import { AnyRadioGroup as AnyRadioGroupElement, defineCustomElement as defineAny
 import { AnyRippleEffect as AnyRippleEffectElement, defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
 import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
+import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 import { AppCode as AppCodeElement, defineCustomElement as defineAppCode } from '@anywhere-ui/core/dist/components/app-code.js';
@@ -529,6 +530,17 @@ export const AnyTabView: StencilReactComponent<AnyTabViewElement, AnyTabViewEven
     react: React,
     events: {} as AnyTabViewEvents,
     defineCustomElement: defineAnyTabView,
+});
+
+export type AnyToastEvents = NonNullable<unknown>;
+
+export const AnyToast: StencilReactComponent<AnyToastElement, AnyToastEvents, Components.AnyToast> = /*@__PURE__*/ createComponent<AnyToastElement, AnyToastEvents, Components.AnyToast>({
+    tagName: 'any-toast',
+    elementClass: AnyToastElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyToastEvents,
+    defineCustomElement: defineAnyToast,
 });
 
 export type AnyTooltipEvents = {
