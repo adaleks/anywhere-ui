@@ -11,6 +11,7 @@ import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
 import Paginator from "./views/Paginator/Paginator.js";
 import DataTable from "./views/DataTable/DataTable.js";
+import DatePicker from "./views/DatePicker/DatePicker.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";

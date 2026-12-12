@@ -33,7 +33,8 @@ const audited = [
 
 for (const [name, tag, path] of audited) {
   if (!app.includes(`path: "${path}"`)) problems.push(`${name}: missing route ${path}`);
-  if (!app.includes(`view: ${name}`)) problems.push(`${name}: missing view import ${name}`);
+  if (!app.includes(`import ${name} from`)) problems.push(`${name}: missing view import ${name}`);
+  if (!app.includes(`view: ${name}`)) problems.push(`${name}: missing route view ${name}`);
   if (!sidebar.includes(`href="/#${path}"`)) problems.push(`${name}: missing sidebar link`);
   for (const ext of [".js", ".html"]) {
     const view = `packages/core/src/app/views/${name}/${name}${ext}`;
