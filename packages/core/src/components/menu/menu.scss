@@ -94,6 +94,7 @@
 
 .any-menu-submenu {
   position: absolute;
+  animation: any-menu-submenu-in 0.12s ease-out;
   top: 0;
   left: calc(100% + 0.15rem);
   z-index: 20;
@@ -117,4 +118,64 @@
 
 .any-menu-separator + .any-menu-separator {
   display: none;
+}
+
+.any-menu-icon-text {
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+@keyframes any-menu-submenu-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-menu-submenu {
+    animation: none;
+  }
+}
+
+:host(.any-unstyled) .any-menu-list {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+:host(.any-unstyled) .any-menu-item {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+  font: inherit;
+}
+
+:host(.any-unstyled) .any-menu-item:hover,
+:host(.any-unstyled) .any-menu-item:focus-visible {
+  background: transparent;
+}
+
+:host(.any-unstyled) .any-menu-submenu {
+  box-shadow: none;
+}
+
+:host(.any-unstyled) .any-menu-separator {
+  margin: 0;
+  background: transparent;
+}
+
+:host(.any-unstyled) .any-menu-icon {
+  width: auto;
+}
+
+:host(.any-unstyled) .any-menu-submenu {
+  animation: none;
 }

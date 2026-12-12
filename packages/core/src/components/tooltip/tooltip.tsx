@@ -147,6 +147,9 @@ export class AnyTooltip {
       this.element.querySelector<HTMLElement>(
         'button, a[href], input, select, textarea, [tabindex]'
       ) ??
+      (Array.from(this.element.children).find(
+        (child) => (child as HTMLElement).slot !== "content"
+      ) as HTMLElement) ??
       this.element;
     if (this.panelElement) {
       this.overlay = new OverlayController({
@@ -154,7 +157,7 @@ export class AnyTooltip {
         anchor: this.trigger,
         portal: false,
         placement: this.position,
-        offset: 8,
+        offset: 4,
         autoFocus: false,
         focusTrap: false,
         scrollLock: false,

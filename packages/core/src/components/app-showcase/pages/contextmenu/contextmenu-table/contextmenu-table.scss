@@ -1,0 +1,30 @@
+.context-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+
+  th,
+  td {
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--surface-border, #334155);
+    text-align: left;
+  }
+
+  th {
+    color: var(--text-color-secondary);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  tr:focus-visible {
+    outline: 2px solid var(--primary-color, #8b5cf6);
+    outline-offset: -2px;
+  }
+}
+
+.context-state {
+  margin: 0.75rem 0 0;
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}

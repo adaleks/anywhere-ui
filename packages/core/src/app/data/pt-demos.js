@@ -112,6 +112,67 @@ export const PT_DEMOS = {
   "any-badge": {
     props: { value: "3", severity: "success" },
   },
+  "any-tooltip": {
+    html: `
+<any-tooltip content="Helpful text">
+  <button type="button" class="pt-demo-button">Hover me</button>
+</any-tooltip>
+`,
+    selector: "any-tooltip",
+    props: { content: "Helpful text", position: "top" },
+  },
+  "any-popover": {
+    html: `
+<any-popover>
+  <button type="button" class="pt-demo-button" slot="trigger">Open popover</button>
+  <p>Popover content</p>
+</any-popover>
+`,
+    selector: "any-popover",
+    props: { position: "bottom" },
+  },
+  "any-menu": {
+    html: `<any-menu></any-menu>`,
+    props: {
+      items: [
+        { label: "New file" },
+        { label: "Open recent", items: [{ label: "Project A" }] },
+        { separator: true },
+        { label: "Settings" },
+      ],
+    },
+  },
+  "any-menubar": {
+    html: `<any-menubar></any-menubar>`,
+    props: {
+      items: [
+        { label: "File", items: [{ label: "New" }, { label: "Open" }] },
+        { label: "Edit", items: [{ label: "Undo" }] },
+        { label: "Help" },
+      ],
+    },
+  },
+  "any-breadcrumb": {
+    html: `<any-breadcrumb></any-breadcrumb>`,
+    props: {
+      items: [
+        { label: "Home", url: "/" },
+        { label: "Components" },
+        { label: "Breadcrumb" },
+      ],
+    },
+  },
+  "any-contextmenu": {
+    html: `
+<any-contextmenu>
+  <div class="pt-demo-context" tabindex="0">Right click or Shift+F10</div>
+</any-contextmenu>
+`,
+    selector: "any-contextmenu",
+    props: {
+      items: [{ label: "Copy" }, { label: "Paste" }, { label: "Delete" }],
+    },
+  },
   "any-ripple-effect": {
     html: `
 <button class="pt-ripple-host" type="button">

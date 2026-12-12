@@ -66,6 +66,7 @@ test.describe("overlay foundation", () => {
         active: document.activeElement?.id,
         open: controller.isOpen,
         overflow: document.body.style.overflow,
+        htmlOverflow: document.documentElement.style.overflow,
         parent: panel.parentElement?.tagName,
         zIndex: panel.style.zIndex,
       };
@@ -74,6 +75,7 @@ test.describe("overlay foundation", () => {
     expect(result.active).toBe("first");
     expect(result.open).toBe(true);
     expect(result.overflow).toBe("hidden");
+    expect(result.htmlOverflow).toBe("hidden");
     expect(result.parent).toBe("BODY");
     expect(Number(result.zIndex)).toBeGreaterThan(1000);
 
@@ -83,11 +85,13 @@ test.describe("overlay foundation", () => {
       active: document.activeElement?.id,
       hidden: document.querySelector<HTMLElement>("#panel")!.hidden,
       overflow: document.body.style.overflow,
+      htmlOverflow: document.documentElement.style.overflow,
     }));
     expect(closed.open).toBe(false);
     expect(closed.active).toBe("trigger");
     expect(closed.hidden).toBe(true);
     expect(closed.overflow).toBe("");
+    expect(closed.htmlOverflow).toBe("");
   });
 
   test("closes on an outside pointer and keeps the anchor open", async ({

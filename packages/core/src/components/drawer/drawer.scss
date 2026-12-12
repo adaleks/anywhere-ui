@@ -5,7 +5,7 @@
   inset: 0;
   display: block;
   pointer-events: none;
-  z-index: 1000;
+  z-index: 1200;
 
   .any-drawer-mask {
     display: none;
@@ -161,7 +161,8 @@
 
 .any-drawer-content {
   min-height: 0;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   flex: 1 1 auto;
   padding: 1.1rem;
   color: var(--text-color);
@@ -233,4 +234,38 @@
     transition: none;
     transform: none;
   }
+}
+
+:host(.any-unstyled) .any-drawer-mask {
+  background: transparent;
+}
+
+:host(.any-unstyled) .any-drawer {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+:host(.any-unstyled) .any-drawer-header,
+:host(.any-unstyled) .any-drawer-footer {
+  padding: 0;
+  border: 0;
+}
+
+:host(.any-unstyled) .any-drawer-content {
+  padding: 0;
+}
+
+:host(.any-unstyled) .any-drawer-close {
+  width: auto;
+  height: auto;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+}
+
+:host(.any-unstyled.any-drawer-open) .any-drawer {
+  animation: none;
+  transition: none;
 }

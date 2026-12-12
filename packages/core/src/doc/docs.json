@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T01:08:24",
+  "timestamp": "2026-12-11T23:39:57",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -715,9 +715,23 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "breadcrumb-basic",
+        "breadcrumb-examples",
+        "breadcrumb-icons"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "breadcrumb-basic": [
+          "any-breadcrumb"
+        ],
+        "breadcrumb-examples": [
+          "any-breadcrumb"
+        ],
+        "breadcrumb-icons": [
+          "any-breadcrumb"
+        ]
+      }
     },
     {
       "filePath": "src/components/button/button.tsx",
@@ -1420,7 +1434,22 @@
         "button-sizes",
         "button-styles",
         "button-templating",
-        "tab-view-programmatic"
+        "dialog-basic",
+        "dialog-examples",
+        "dialog-positions",
+        "drawer-basic",
+        "drawer-examples",
+        "drawer-positions",
+        "popover-basic",
+        "popover-examples",
+        "popover-positions",
+        "tab-view-programmatic",
+        "toast-basic",
+        "toast-examples",
+        "toast-positions",
+        "tooltip-basic",
+        "tooltip-examples",
+        "tooltip-positions"
       ],
       "dependencies": [
         "any-badge",
@@ -1464,7 +1493,52 @@
         "button-templating": [
           "any-button"
         ],
+        "dialog-basic": [
+          "any-button"
+        ],
+        "dialog-examples": [
+          "any-button"
+        ],
+        "dialog-positions": [
+          "any-button"
+        ],
+        "drawer-basic": [
+          "any-button"
+        ],
+        "drawer-examples": [
+          "any-button"
+        ],
+        "drawer-positions": [
+          "any-button"
+        ],
+        "popover-basic": [
+          "any-button"
+        ],
+        "popover-examples": [
+          "any-button"
+        ],
+        "popover-positions": [
+          "any-button"
+        ],
         "tab-view-programmatic": [
+          "any-button"
+        ],
+        "toast-basic": [
+          "any-button"
+        ],
+        "toast-examples": [
+          "any-button"
+        ],
+        "toast-positions": [
+          "any-button"
+        ],
+        "tooltip-basic": [
+          "any-button"
+        ],
+        "tooltip-examples": [
+          "any-button"
+        ],
+        "tooltip-positions": [
           "any-button"
         ]
       }
@@ -2599,13 +2673,26 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "contextmenu-basic",
+        "contextmenu-examples",
+        "contextmenu-table"
+      ],
       "dependencies": [
         "any-menu"
       ],
       "dependencyGraph": {
         "any-contextmenu": [
           "any-menu"
+        ],
+        "contextmenu-basic": [
+          "any-contextmenu"
+        ],
+        "contextmenu-examples": [
+          "any-contextmenu"
+        ],
+        "contextmenu-table": [
+          "any-contextmenu"
         ]
       }
     },
@@ -3461,9 +3548,23 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "dialog-basic",
+        "dialog-examples",
+        "dialog-positions"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "dialog-basic": [
+          "any-dialog"
+        ],
+        "dialog-examples": [
+          "any-dialog"
+        ],
+        "dialog-positions": [
+          "any-dialog"
+        ]
+      }
     },
     {
       "filePath": "src/components/drawer/drawer.tsx",
@@ -4284,9 +4385,23 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "drawer-basic",
+        "drawer-examples",
+        "drawer-positions"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "drawer-basic": [
+          "any-drawer"
+        ],
+        "drawer-examples": [
+          "any-drawer"
+        ],
+        "drawer-positions": [
+          "any-drawer"
+        ]
+      }
     },
     {
       "filePath": "src/components/dropdown/dropdown.tsx",
@@ -8133,10 +8248,15 @@
       "dependents": [
         "any-input-number",
         "any-listbox",
+        "dialog-basic",
+        "dialog-examples",
+        "drawer-basic",
+        "drawer-examples",
         "input-text-basic",
         "input-text-disabled",
         "input-text-float-label",
-        "input-text-icons"
+        "input-text-icons",
+        "popover-examples"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -8144,6 +8264,18 @@
           "any-input-text"
         ],
         "any-listbox": [
+          "any-input-text"
+        ],
+        "dialog-basic": [
+          "any-input-text"
+        ],
+        "dialog-examples": [
+          "any-input-text"
+        ],
+        "drawer-basic": [
+          "any-input-text"
+        ],
+        "drawer-examples": [
           "any-input-text"
         ],
         "input-text-basic": [
@@ -8156,6 +8288,9 @@
           "any-input-text"
         ],
         "input-text-icons": [
+          "any-input-text"
+        ],
+        "popover-examples": [
           "any-input-text"
         ]
       }
@@ -10523,7 +10658,10 @@
       "states": [],
       "dependents": [
         "any-contextmenu",
-        "any-menubar"
+        "any-menubar",
+        "menu-basic",
+        "menu-examples",
+        "menu-nested"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -10531,6 +10669,15 @@
           "any-menu"
         ],
         "any-menubar": [
+          "any-menu"
+        ],
+        "menu-basic": [
+          "any-menu"
+        ],
+        "menu-examples": [
+          "any-menu"
+        ],
+        "menu-nested": [
           "any-menu"
         ]
       }
@@ -10805,13 +10952,26 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "menubar-basic",
+        "menubar-commands",
+        "menubar-examples"
+      ],
       "dependencies": [
         "any-menu"
       ],
       "dependencyGraph": {
         "any-menubar": [
           "any-menu"
+        ],
+        "menubar-basic": [
+          "any-menubar"
+        ],
+        "menubar-commands": [
+          "any-menubar"
+        ],
+        "menubar-examples": [
+          "any-menubar"
         ]
       }
     },
@@ -12763,9 +12923,23 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "popover-basic",
+        "popover-examples",
+        "popover-positions"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "popover-basic": [
+          "any-popover"
+        ],
+        "popover-examples": [
+          "any-popover"
+        ],
+        "popover-positions": [
+          "any-popover"
+        ]
+      }
     },
     {
       "filePath": "src/components/radio-button/radio-button.tsx",
@@ -14476,9 +14650,15 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "toast-positions"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "toast-positions": [
+          "any-toast"
+        ]
+      }
     },
     {
       "filePath": "src/components/tooltip/tooltip.tsx",
@@ -15020,9 +15200,23 @@
         }
       ],
       "states": [],
-      "dependents": [],
+      "dependents": [
+        "tooltip-basic",
+        "tooltip-examples",
+        "tooltip-positions"
+      ],
       "dependencies": [],
-      "dependencyGraph": {}
+      "dependencyGraph": {
+        "tooltip-basic": [
+          "any-tooltip"
+        ],
+        "tooltip-examples": [
+          "any-tooltip"
+        ],
+        "tooltip-positions": [
+          "any-tooltip"
+        ]
+      }
     },
     {
       "filePath": "src/components/virtual-scroller/virtual-scroller.tsx",
@@ -15875,6 +16069,9 @@
         "badge-numbers",
         "badge-positioned",
         "badge-sizes",
+        "breadcrumb-basic",
+        "breadcrumb-examples",
+        "breadcrumb-icons",
         "button-badges",
         "button-basic",
         "button-icon-styles",
@@ -15889,6 +16086,15 @@
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
+        "contextmenu-basic",
+        "contextmenu-examples",
+        "contextmenu-table",
+        "dialog-basic",
+        "dialog-examples",
+        "dialog-positions",
+        "drawer-basic",
+        "drawer-examples",
+        "drawer-positions",
         "dropdown-basic",
         "dropdown-disabled",
         "dropdown-filter",
@@ -15920,15 +16126,30 @@
         "listbox-multiple",
         "listbox-template",
         "listbox-virtual-scroll",
+        "menu-basic",
+        "menu-examples",
+        "menu-nested",
+        "menubar-basic",
+        "menubar-commands",
+        "menubar-examples",
         "ms-basic",
         "ms-template",
         "ms-virtual",
+        "popover-basic",
+        "popover-examples",
+        "popover-positions",
         "radio-button-basic",
         "radio-button-dynamic",
         "ripple-effect-basic",
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
+        "toast-basic",
+        "toast-examples",
+        "toast-positions",
+        "tooltip-basic",
+        "tooltip-examples",
+        "tooltip-positions",
         "vs-lazy",
         "vs-prepopulated"
       ],
@@ -15956,6 +16177,15 @@
           "app-code"
         ],
         "badge-sizes": [
+          "app-code"
+        ],
+        "breadcrumb-basic": [
+          "app-code"
+        ],
+        "breadcrumb-examples": [
+          "app-code"
+        ],
+        "breadcrumb-icons": [
           "app-code"
         ],
         "button-badges": [
@@ -15998,6 +16228,33 @@
           "app-code"
         ],
         "checkbox-readonly": [
+          "app-code"
+        ],
+        "contextmenu-basic": [
+          "app-code"
+        ],
+        "contextmenu-examples": [
+          "app-code"
+        ],
+        "contextmenu-table": [
+          "app-code"
+        ],
+        "dialog-basic": [
+          "app-code"
+        ],
+        "dialog-examples": [
+          "app-code"
+        ],
+        "dialog-positions": [
+          "app-code"
+        ],
+        "drawer-basic": [
+          "app-code"
+        ],
+        "drawer-examples": [
+          "app-code"
+        ],
+        "drawer-positions": [
           "app-code"
         ],
         "dropdown-basic": [
@@ -16093,6 +16350,24 @@
         "listbox-virtual-scroll": [
           "app-code"
         ],
+        "menu-basic": [
+          "app-code"
+        ],
+        "menu-examples": [
+          "app-code"
+        ],
+        "menu-nested": [
+          "app-code"
+        ],
+        "menubar-basic": [
+          "app-code"
+        ],
+        "menubar-commands": [
+          "app-code"
+        ],
+        "menubar-examples": [
+          "app-code"
+        ],
         "ms-basic": [
           "app-code"
         ],
@@ -16100,6 +16375,15 @@
           "app-code"
         ],
         "ms-virtual": [
+          "app-code"
+        ],
+        "popover-basic": [
+          "app-code"
+        ],
+        "popover-examples": [
+          "app-code"
+        ],
+        "popover-positions": [
           "app-code"
         ],
         "radio-button-basic": [
@@ -16118,6 +16402,24 @@
           "app-code"
         ],
         "tab-view-programmatic": [
+          "app-code"
+        ],
+        "toast-basic": [
+          "app-code"
+        ],
+        "toast-examples": [
+          "app-code"
+        ],
+        "toast-positions": [
+          "app-code"
+        ],
+        "tooltip-basic": [
+          "app-code"
+        ],
+        "tooltip-examples": [
+          "app-code"
+        ],
+        "tooltip-positions": [
           "app-code"
         ],
         "vs-lazy": [
@@ -17017,6 +17319,9 @@
         "badge-numbers",
         "badge-positioned",
         "badge-sizes",
+        "breadcrumb-basic",
+        "breadcrumb-examples",
+        "breadcrumb-icons",
         "button-badges",
         "button-basic",
         "button-icon-styles",
@@ -17031,6 +17336,15 @@
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
+        "contextmenu-basic",
+        "contextmenu-examples",
+        "contextmenu-table",
+        "dialog-basic",
+        "dialog-examples",
+        "dialog-positions",
+        "drawer-basic",
+        "drawer-examples",
+        "drawer-positions",
         "dropdown-basic",
         "dropdown-disabled",
         "dropdown-filter",
@@ -17062,15 +17376,30 @@
         "listbox-multiple",
         "listbox-template",
         "listbox-virtual-scroll",
+        "menu-basic",
+        "menu-examples",
+        "menu-nested",
+        "menubar-basic",
+        "menubar-commands",
+        "menubar-examples",
         "ms-basic",
         "ms-template",
         "ms-virtual",
+        "popover-basic",
+        "popover-examples",
+        "popover-positions",
         "radio-button-basic",
         "radio-button-dynamic",
         "ripple-effect-basic",
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
+        "toast-basic",
+        "toast-examples",
+        "toast-positions",
+        "tooltip-basic",
+        "tooltip-examples",
+        "tooltip-positions",
         "vs-lazy",
         "vs-prepopulated"
       ],
@@ -17089,6 +17418,15 @@
           "app-docsectiontext"
         ],
         "badge-sizes": [
+          "app-docsectiontext"
+        ],
+        "breadcrumb-basic": [
+          "app-docsectiontext"
+        ],
+        "breadcrumb-examples": [
+          "app-docsectiontext"
+        ],
+        "breadcrumb-icons": [
           "app-docsectiontext"
         ],
         "button-badges": [
@@ -17131,6 +17469,33 @@
           "app-docsectiontext"
         ],
         "checkbox-readonly": [
+          "app-docsectiontext"
+        ],
+        "contextmenu-basic": [
+          "app-docsectiontext"
+        ],
+        "contextmenu-examples": [
+          "app-docsectiontext"
+        ],
+        "contextmenu-table": [
+          "app-docsectiontext"
+        ],
+        "dialog-basic": [
+          "app-docsectiontext"
+        ],
+        "dialog-examples": [
+          "app-docsectiontext"
+        ],
+        "dialog-positions": [
+          "app-docsectiontext"
+        ],
+        "drawer-basic": [
+          "app-docsectiontext"
+        ],
+        "drawer-examples": [
+          "app-docsectiontext"
+        ],
+        "drawer-positions": [
           "app-docsectiontext"
         ],
         "dropdown-basic": [
@@ -17226,6 +17591,24 @@
         "listbox-virtual-scroll": [
           "app-docsectiontext"
         ],
+        "menu-basic": [
+          "app-docsectiontext"
+        ],
+        "menu-examples": [
+          "app-docsectiontext"
+        ],
+        "menu-nested": [
+          "app-docsectiontext"
+        ],
+        "menubar-basic": [
+          "app-docsectiontext"
+        ],
+        "menubar-commands": [
+          "app-docsectiontext"
+        ],
+        "menubar-examples": [
+          "app-docsectiontext"
+        ],
         "ms-basic": [
           "app-docsectiontext"
         ],
@@ -17233,6 +17616,15 @@
           "app-docsectiontext"
         ],
         "ms-virtual": [
+          "app-docsectiontext"
+        ],
+        "popover-basic": [
+          "app-docsectiontext"
+        ],
+        "popover-examples": [
+          "app-docsectiontext"
+        ],
+        "popover-positions": [
           "app-docsectiontext"
         ],
         "radio-button-basic": [
@@ -17253,6 +17645,24 @@
         "tab-view-programmatic": [
           "app-docsectiontext"
         ],
+        "toast-basic": [
+          "app-docsectiontext"
+        ],
+        "toast-examples": [
+          "app-docsectiontext"
+        ],
+        "toast-positions": [
+          "app-docsectiontext"
+        ],
+        "tooltip-basic": [
+          "app-docsectiontext"
+        ],
+        "tooltip-examples": [
+          "app-docsectiontext"
+        ],
+        "tooltip-positions": [
+          "app-docsectiontext"
+        ],
         "vs-lazy": [
           "app-docsectiontext"
         ],
@@ -17263,7 +17673,7 @@
     },
     {
       "filePath": "src/components/app-showcase/doc/app-pt-demo/app-pt-demo.tsx",
-      "encapsulation": "scoped",
+      "encapsulation": "none",
       "tag": "app-pt-demo",
       "readme": "# app-pt-demo\n\n\n",
       "docs": "Generic live Pass Through demo: component preview + section list with\npart highlighting.",
@@ -17847,6 +18257,147 @@
         "badge-sizes": [
           "app-docsectiontext",
           "any-badge",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/breadcrumb/breadcrumb-basic/breadcrumb-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "breadcrumb-basic",
+      "readme": "# breadcrumb-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-breadcrumb",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "breadcrumb-basic": [
+          "app-docsectiontext",
+          "any-breadcrumb",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/breadcrumb/breadcrumb-examples/breadcrumb-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "breadcrumb-examples",
+      "readme": "# breadcrumb-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"separator\""
+            }
+          ],
+          "default": "\"separator\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-breadcrumb",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "breadcrumb-examples": [
+          "app-docsectiontext",
+          "any-breadcrumb",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/breadcrumb/breadcrumb-icons/breadcrumb-icons.tsx",
+      "encapsulation": "scoped",
+      "tag": "breadcrumb-icons",
+      "readme": "# breadcrumb-icons\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-breadcrumb",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "breadcrumb-icons": [
+          "app-docsectiontext",
+          "any-breadcrumb",
           "app-code"
         ],
         "app-code": [
@@ -19136,6 +19687,458 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/contextmenu/contextmenu-basic/contextmenu-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "contextmenu-basic",
+      "readme": "# contextmenu-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-contextmenu",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "contextmenu-basic": [
+          "app-docsectiontext",
+          "any-contextmenu",
+          "app-code"
+        ],
+        "any-contextmenu": [
+          "any-menu"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/contextmenu/contextmenu-examples/contextmenu-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "contextmenu-examples",
+      "readme": "# contextmenu-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"nested\""
+            }
+          ],
+          "default": "\"nested\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-contextmenu",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "contextmenu-examples": [
+          "app-docsectiontext",
+          "any-contextmenu",
+          "app-code"
+        ],
+        "any-contextmenu": [
+          "any-menu"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/contextmenu/contextmenu-table/contextmenu-table.tsx",
+      "encapsulation": "scoped",
+      "tag": "contextmenu-table",
+      "readme": "# contextmenu-table\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-contextmenu",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "contextmenu-table": [
+          "app-docsectiontext",
+          "any-contextmenu",
+          "app-code"
+        ],
+        "any-contextmenu": [
+          "any-menu"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/dialog/dialog-basic/dialog-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "dialog-basic",
+      "readme": "# dialog-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-dialog",
+        "any-input-text",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "dialog-basic": [
+          "app-docsectiontext",
+          "any-button",
+          "any-dialog",
+          "any-input-text",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/dialog/dialog-examples/dialog-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "dialog-examples",
+      "readme": "# dialog-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"forms\""
+            }
+          ],
+          "default": "\"forms\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-dialog",
+        "any-input-text",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "dialog-examples": [
+          "app-docsectiontext",
+          "any-button",
+          "any-dialog",
+          "any-input-text",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/dialog/dialog-positions/dialog-positions.tsx",
+      "encapsulation": "scoped",
+      "tag": "dialog-positions",
+      "readme": "# dialog-positions\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-dialog",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "dialog-positions": [
+          "app-docsectiontext",
+          "any-button",
+          "any-dialog",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/drawer/drawer-basic/drawer-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "drawer-basic",
+      "readme": "# drawer-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-drawer",
+        "any-input-text",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "drawer-basic": [
+          "app-docsectiontext",
+          "any-button",
+          "any-drawer",
+          "any-input-text",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/drawer/drawer-examples/drawer-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "drawer-examples",
+      "readme": "# drawer-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"forms\""
+            }
+          ],
+          "default": "\"forms\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-drawer",
+        "any-input-text",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "drawer-examples": [
+          "app-docsectiontext",
+          "any-button",
+          "any-drawer",
+          "any-input-text",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/drawer/drawer-positions/drawer-positions.tsx",
+      "encapsulation": "scoped",
+      "tag": "drawer-positions",
+      "readme": "# drawer-positions\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-drawer",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "drawer-positions": [
+          "app-docsectiontext",
+          "any-button",
+          "any-drawer",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
         ]
       }
     },
@@ -21878,6 +22881,297 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/menu/menu-basic/menu-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "menu-basic",
+      "readme": "# menu-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-menu",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "menu-basic": [
+          "app-docsectiontext",
+          "any-menu",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/menu/menu-examples/menu-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "menu-examples",
+      "readme": "# menu-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"icons\""
+            }
+          ],
+          "default": "\"icons\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-menu",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "menu-examples": [
+          "app-docsectiontext",
+          "any-menu",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/menu/menu-nested/menu-nested.tsx",
+      "encapsulation": "scoped",
+      "tag": "menu-nested",
+      "readme": "# menu-nested\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-menu",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "menu-nested": [
+          "app-docsectiontext",
+          "any-menu",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/menubar/menubar-basic/menubar-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "menubar-basic",
+      "readme": "# menubar-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-menubar",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "menubar-basic": [
+          "app-docsectiontext",
+          "any-menubar",
+          "app-code"
+        ],
+        "any-menubar": [
+          "any-menu"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/menubar/menubar-commands/menubar-commands.tsx",
+      "encapsulation": "scoped",
+      "tag": "menubar-commands",
+      "readme": "# menubar-commands\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-menubar",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "menubar-commands": [
+          "app-docsectiontext",
+          "any-menubar",
+          "app-code"
+        ],
+        "any-menubar": [
+          "any-menu"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/menubar/menubar-examples/menubar-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "menubar-examples",
+      "readme": "# menubar-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"nested\""
+            }
+          ],
+          "default": "\"nested\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-menubar",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "menubar-examples": [
+          "app-docsectiontext",
+          "any-menubar",
+          "app-code"
+        ],
+        "any-menubar": [
+          "any-menu"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/multiselect/ms-basic/ms-basic.tsx",
       "encapsulation": "scoped",
       "tag": "ms-basic",
@@ -22161,6 +23455,155 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/popover/popover-basic/popover-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "popover-basic",
+      "readme": "# popover-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-popover",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "popover-basic": [
+          "app-docsectiontext",
+          "any-popover",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/popover/popover-examples/popover-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "popover-examples",
+      "readme": "# popover-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"form\""
+            }
+          ],
+          "default": "\"form\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-popover",
+        "any-button",
+        "any-input-text",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "popover-examples": [
+          "app-docsectiontext",
+          "any-popover",
+          "any-button",
+          "any-input-text",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/popover/popover-positions/popover-positions.tsx",
+      "encapsulation": "scoped",
+      "tag": "popover-positions",
+      "readme": "# popover-positions\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-popover",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "popover-positions": [
+          "app-docsectiontext",
+          "any-popover",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
         ]
       }
     },
@@ -22682,6 +24125,296 @@
           "any-ripple-effect"
         ],
         "any-tab-view": [
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/toast/toast-basic/toast-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "toast-basic",
+      "readme": "# toast-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "toast-basic": [
+          "app-docsectiontext",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/toast/toast-examples/toast-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "toast-examples",
+      "readme": "# toast-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"sticky\""
+            }
+          ],
+          "default": "\"sticky\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "toast-examples": [
+          "app-docsectiontext",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/toast/toast-positions/toast-positions.tsx",
+      "encapsulation": "scoped",
+      "tag": "toast-positions",
+      "readme": "# toast-positions\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-toast",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "toast-positions": [
+          "app-docsectiontext",
+          "any-button",
+          "any-toast",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tooltip/tooltip-basic/tooltip-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "tooltip-basic",
+      "readme": "# tooltip-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-tooltip",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tooltip-basic": [
+          "app-docsectiontext",
+          "any-tooltip",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tooltip/tooltip-examples/tooltip-examples.tsx",
+      "encapsulation": "scoped",
+      "tag": "tooltip-examples",
+      "readme": "# tooltip-examples\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"delays\""
+            }
+          ],
+          "default": "\"delays\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-tooltip",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tooltip-examples": [
+          "app-docsectiontext",
+          "any-tooltip",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tooltip/tooltip-positions/tooltip-positions.tsx",
+      "encapsulation": "scoped",
+      "tag": "tooltip-positions",
+      "readme": "# tooltip-positions\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-tooltip",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tooltip-positions": [
+          "app-docsectiontext",
+          "any-tooltip",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
           "any-ripple-effect"
         ],
         "app-code": [

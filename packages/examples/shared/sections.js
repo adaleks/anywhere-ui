@@ -222,7 +222,113 @@ export const SECTIONS = [
     events: ["aOnClick"],
     options: [{ key: "type", type: "select", value: "bounded", choices: ["bounded", "unbounded"] }],
   },
+    {
+    id: "dialog",
+    title: "Dialog",
+    tag: "any-dialog",
+    description: "Modal dialog with focus trap, Escape and focus restore.",
+    model: "none",
+    events: ["visibleChange"],
+    options: [{ key: "header", type: "text", value: "Edit profile" }, { key: "visible", type: "toggle", value: false }],
+  },
+  {
+    id: "drawer",
+    title: "Drawer",
+    tag: "any-drawer",
+    description: "Side panel with modal focus management and dismissal.",
+    model: "none",
+    events: ["visibleChange"],
+    options: [{ key: "header", type: "text", value: "Filters" }, { key: "position", type: "select", value: "right", choices: ["left", "right", "top", "bottom"] }],
+  },
+  {
+    id: "tooltip",
+    title: "Tooltip",
+    tag: "any-tooltip",
+    description: "Contextual help on hover or focus.",
+    model: "none",
+    events: [],
+    options: [{ key: "content", type: "text", value: "Helpful text" }, { key: "position", type: "select", value: "top", choices: ["top", "bottom", "left", "right"] }],
+  },
+  {
+    id: "popover",
+    title: "Popover",
+    tag: "any-popover",
+    description: "Click-driven anchored panel with outside dismissal.",
+    model: "none",
+    events: ["visibleChange"],
+    options: [{ key: "position", type: "select", value: "bottom", choices: ["top", "right", "bottom", "left"] }],
+  },
+  {
+    id: "menu",
+    title: "Menu",
+    tag: "any-menu",
+    description: "Nested command menu with keyboard navigation.",
+    model: "none",
+    events: ["aOnItemSelect"],
+    options: [{ key: "items", type: "json", value: [{ label: "New file" }, { label: "Open recent", items: [{ label: "Project A" }] }, { separator: true }, { label: "Settings" }] }],
+  },
+  {
+    id: "menubar",
+    title: "Menubar",
+    tag: "any-menubar",
+    description: "Horizontal application menubar with submenus.",
+    model: "none",
+    events: ["aOnItemSelect"],
+    options: [{ key: "items", type: "json", value: [{ label: "File", items: [{ label: "New" }, { label: "Open" }] }, { label: "Edit" }, { label: "Help" }] }],
+  },
+  {
+    id: "breadcrumb",
+    title: "Breadcrumb",
+    tag: "any-breadcrumb",
+    description: "Current location trail with current-page semantics.",
+    model: "none",
+    events: ["aOnItemSelect"],
+    options: [{ key: "items", type: "json", value: [{ label: "Home", url: "/" }, { label: "Components" }, { label: "Breadcrumb" }] }, { key: "separator", type: "text", value: "/" }],
+  },
+  {
+    id: "contextmenu",
+    title: "ContextMenu",
+    tag: "any-contextmenu",
+    description: "Menu opened at the pointer or with Shift+F10.",
+    model: "none",
+    events: ["aOnItemSelect"],
+    options: [{ key: "items", type: "json", value: [{ label: "Copy" }, { label: "Paste" }, { separator: true }, { label: "Delete" }] }],
+  },
+  {
+    id: "toast",
+    title: "Toast",
+    tag: "any-toast",
+    description: "Queued notifications from the shared toast store.",
+    model: "none",
+    events: [],
+    options: [{ key: "position", type: "select", value: "bottom-right", choices: ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"] }],
+  },
 ];
+
+export const SHELL_MARKUP = `
+<div class="shell-example">
+  <div class="shell-row">
+    <any-menu></any-menu>
+    <any-menubar></any-menubar>
+  </div>
+  <any-breadcrumb></any-breadcrumb>
+  <div class="shell-row">
+    <any-tooltip content="Helpful text"><button type="button" class="demo-button">Hover me</button></any-tooltip>
+    <any-popover>
+      <button slot="trigger" type="button" class="demo-button">Open popover</button>
+      <p>Popover content</p>
+    </any-popover>
+    <any-contextmenu><button type="button" class="demo-button">Right click me</button></any-contextmenu>
+  </div>
+  <div class="shell-row">
+    <button type="button" class="demo-button" data-shell-dialog>Open dialog</button>
+    <any-dialog header="Settings"><p>Dialog content</p></any-dialog>
+    <button type="button" class="demo-button" data-shell-drawer>Open drawer</button>
+    <any-drawer header="Filters"><p>Drawer content</p></any-drawer>
+  </div>
+  <button type="button" class="demo-button" data-shell-toast>Show toast</button>
+  <any-toast position="bottom-right"></any-toast>
+</div>`;
 
 export const FRAMEWORK_OPTIONS = [
   { label: "Angular", value: "angular" },

@@ -73,12 +73,18 @@ Type: `Promise<void>`
 
  - [any-contextmenu](../contextmenu)
  - [any-menubar](../menubar)
+ - [menu-basic](../app-showcase/pages/menu/menu-basic)
+ - [menu-examples](../app-showcase/pages/menu/menu-examples)
+ - [menu-nested](../app-showcase/pages/menu/menu-nested)
 
 ### Graph
 ```mermaid
 graph TD;
   any-contextmenu --> any-menu
   any-menubar --> any-menu
+  menu-basic --> any-menu
+  menu-examples --> any-menu
+  menu-nested --> any-menu
   style any-menu fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

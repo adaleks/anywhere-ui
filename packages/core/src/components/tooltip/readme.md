@@ -79,6 +79,23 @@ Type: `Promise<void>`
 | `"root"`    | The host element.    |
 
 
+## Dependencies
+
+### Used by
+
+ - [tooltip-basic](../app-showcase/pages/tooltip/tooltip-basic)
+ - [tooltip-examples](../app-showcase/pages/tooltip/tooltip-examples)
+ - [tooltip-positions](../app-showcase/pages/tooltip/tooltip-positions)
+
+### Graph
+```mermaid
+graph TD;
+  tooltip-basic --> any-tooltip
+  tooltip-examples --> any-tooltip
+  tooltip-positions --> any-tooltip
+  style any-tooltip fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

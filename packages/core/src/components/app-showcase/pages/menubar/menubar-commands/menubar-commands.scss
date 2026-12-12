@@ -1,0 +1,10 @@
+.menubar-commands {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.menubar-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}

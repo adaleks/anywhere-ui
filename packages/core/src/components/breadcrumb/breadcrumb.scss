@@ -65,3 +65,37 @@
   opacity: 0.7;
   user-select: none;
 }
+
+.any-breadcrumb-icon-text {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+:host(.any-unstyled) .any-breadcrumb-list {
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+:host(.any-unstyled) .any-breadcrumb-item {
+  gap: 0;
+}
+
+:host(.any-unstyled) .any-breadcrumb-link {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: inherit;
+}
+
+:host(.any-unstyled) .any-breadcrumb-item[aria-current="page"] .any-breadcrumb-link {
+  color: inherit;
+  font-weight: inherit;
+}
+
+:host(.any-unstyled) .any-breadcrumb-separator {
+  color: inherit;
+  opacity: 1;
+}

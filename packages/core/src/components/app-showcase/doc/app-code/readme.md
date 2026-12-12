@@ -28,6 +28,9 @@
  - [badge-numbers](../../pages/badge/badge-numbers)
  - [badge-positioned](../../pages/badge/badge-positioned)
  - [badge-sizes](../../pages/badge/badge-sizes)
+ - [breadcrumb-basic](../../pages/breadcrumb/breadcrumb-basic)
+ - [breadcrumb-examples](../../pages/breadcrumb/breadcrumb-examples)
+ - [breadcrumb-icons](../../pages/breadcrumb/breadcrumb-icons)
  - [button-badges](../../pages/button/button-badges)
  - [button-basic](../../pages/button/button-basic)
  - [button-icon-styles](../../pages/button/button-icon-styles)
@@ -42,6 +45,15 @@
  - [checkbox-label](../../pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
+ - [contextmenu-basic](../../pages/contextmenu/contextmenu-basic)
+ - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
+ - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
+ - [dialog-basic](../../pages/dialog/dialog-basic)
+ - [dialog-examples](../../pages/dialog/dialog-examples)
+ - [dialog-positions](../../pages/dialog/dialog-positions)
+ - [drawer-basic](../../pages/drawer/drawer-basic)
+ - [drawer-examples](../../pages/drawer/drawer-examples)
+ - [drawer-positions](../../pages/drawer/drawer-positions)
  - [dropdown-basic](../../pages/dropdown/dropdown-basic)
  - [dropdown-disabled](../../pages/dropdown/dropdown-disabled)
  - [dropdown-filter](../../pages/dropdown/dropdown-filter)
@@ -73,15 +85,30 @@
  - [listbox-multiple](../../pages/listbox/listbox-multiple)
  - [listbox-template](../../pages/listbox/listbox-template)
  - [listbox-virtual-scroll](../../pages/listbox/listbox-virtual-scroll)
+ - [menu-basic](../../pages/menu/menu-basic)
+ - [menu-examples](../../pages/menu/menu-examples)
+ - [menu-nested](../../pages/menu/menu-nested)
+ - [menubar-basic](../../pages/menubar/menubar-basic)
+ - [menubar-commands](../../pages/menubar/menubar-commands)
+ - [menubar-examples](../../pages/menubar/menubar-examples)
  - [ms-basic](../../pages/multiselect/ms-basic)
  - [ms-template](../../pages/multiselect/ms-template)
  - [ms-virtual](../../pages/multiselect/ms-virtual)
+ - [popover-basic](../../pages/popover/popover-basic)
+ - [popover-examples](../../pages/popover/popover-examples)
+ - [popover-positions](../../pages/popover/popover-positions)
  - [radio-button-basic](../../pages/radio-button/radio-button-basic)
  - [radio-button-dynamic](../../pages/radio-button/radio-button-dynamic)
  - [ripple-effect-basic](../../pages/ripple-effect/ripple-effect-basic)
  - [tab-view-basic](../../pages/tab-view/tab-view-basic)
  - [tab-view-disabled](../../pages/tab-view/tab-view-disabled)
  - [tab-view-programmatic](../../pages/tab-view/tab-view-programmatic)
+ - [toast-basic](../../pages/toast/toast-basic)
+ - [toast-examples](../../pages/toast/toast-examples)
+ - [toast-positions](../../pages/toast/toast-positions)
+ - [tooltip-basic](../../pages/tooltip/tooltip-basic)
+ - [tooltip-examples](../../pages/tooltip/tooltip-examples)
+ - [tooltip-positions](../../pages/tooltip/tooltip-positions)
  - [vs-lazy](../../pages/virtual-scroller/vs-lazy)
  - [vs-prepopulated](../../pages/virtual-scroller/vs-prepopulated)
 
@@ -100,6 +127,9 @@ graph TD;
   badge-numbers --> app-code
   badge-positioned --> app-code
   badge-sizes --> app-code
+  breadcrumb-basic --> app-code
+  breadcrumb-examples --> app-code
+  breadcrumb-icons --> app-code
   button-badges --> app-code
   button-basic --> app-code
   button-icon-styles --> app-code
@@ -114,6 +144,15 @@ graph TD;
   checkbox-label --> app-code
   checkbox-pt-demo --> app-code
   checkbox-readonly --> app-code
+  contextmenu-basic --> app-code
+  contextmenu-examples --> app-code
+  contextmenu-table --> app-code
+  dialog-basic --> app-code
+  dialog-examples --> app-code
+  dialog-positions --> app-code
+  drawer-basic --> app-code
+  drawer-examples --> app-code
+  drawer-positions --> app-code
   dropdown-basic --> app-code
   dropdown-disabled --> app-code
   dropdown-filter --> app-code
@@ -145,15 +184,30 @@ graph TD;
   listbox-multiple --> app-code
   listbox-template --> app-code
   listbox-virtual-scroll --> app-code
+  menu-basic --> app-code
+  menu-examples --> app-code
+  menu-nested --> app-code
+  menubar-basic --> app-code
+  menubar-commands --> app-code
+  menubar-examples --> app-code
   ms-basic --> app-code
   ms-template --> app-code
   ms-virtual --> app-code
+  popover-basic --> app-code
+  popover-examples --> app-code
+  popover-positions --> app-code
   radio-button-basic --> app-code
   radio-button-dynamic --> app-code
   ripple-effect-basic --> app-code
   tab-view-basic --> app-code
   tab-view-disabled --> app-code
   tab-view-programmatic --> app-code
+  toast-basic --> app-code
+  toast-examples --> app-code
+  toast-positions --> app-code
+  tooltip-basic --> app-code
+  tooltip-examples --> app-code
+  tooltip-positions --> app-code
   vs-lazy --> app-code
   vs-prepopulated --> app-code
   style app-code fill:#f9f,stroke:#333,stroke-width:4px

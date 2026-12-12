@@ -3150,4 +3150,9 @@ html.style-editorial h2 {
   --focusShadow: 0 0 0 0.25rem var(--focusOutlineColor);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 /*# sourceMappingURL=app.css.map */

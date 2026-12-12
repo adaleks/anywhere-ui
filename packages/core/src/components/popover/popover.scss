@@ -15,7 +15,8 @@
   min-width: 12rem;
   max-width: min(28rem, calc(100vw - 1rem));
   max-height: min(70vh, 32rem);
-  overflow: auto;
+  overflow: visible;
+  animation: any-popover-in 0.14s ease-out;
   color: var(--text-color);
   background: var(--surface-overlay, var(--surface-f));
   border: 1px solid var(--surface-border);
@@ -70,4 +71,41 @@
 
 .any-popover-content {
   padding: 0.9rem 1rem;
+}
+
+@keyframes any-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-popover {
+    animation: none;
+  }
+}
+
+:host(.any-unstyled) .any-popover {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:host(.any-unstyled) .any-popover::after {
+  display: none;
+}
+
+:host(.any-unstyled) .any-popover-content {
+  padding: 0;
+}
+
+:host(.any-unstyled) .any-popover {
+  animation: none;
 }

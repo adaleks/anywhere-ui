@@ -90,7 +90,22 @@ Type: `Promise<HTMLButtonElement>`
  - [button-sizes](../app-showcase/pages/button/button-sizes)
  - [button-styles](../app-showcase/pages/button/button-styles)
  - [button-templating](../app-showcase/pages/button/button-templating)
+ - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
+ - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
+ - [dialog-positions](../app-showcase/pages/dialog/dialog-positions)
+ - [drawer-basic](../app-showcase/pages/drawer/drawer-basic)
+ - [drawer-examples](../app-showcase/pages/drawer/drawer-examples)
+ - [drawer-positions](../app-showcase/pages/drawer/drawer-positions)
+ - [popover-basic](../app-showcase/pages/popover/popover-basic)
+ - [popover-examples](../app-showcase/pages/popover/popover-examples)
+ - [popover-positions](../app-showcase/pages/popover/popover-positions)
  - [tab-view-programmatic](../app-showcase/pages/tab-view/tab-view-programmatic)
+ - [toast-basic](../app-showcase/pages/toast/toast-basic)
+ - [toast-examples](../app-showcase/pages/toast/toast-examples)
+ - [toast-positions](../app-showcase/pages/toast/toast-positions)
+ - [tooltip-basic](../app-showcase/pages/tooltip/tooltip-basic)
+ - [tooltip-examples](../app-showcase/pages/tooltip/tooltip-examples)
+ - [tooltip-positions](../app-showcase/pages/tooltip/tooltip-positions)
 
 ### Depends on
 
@@ -113,7 +128,22 @@ graph TD;
   button-sizes --> any-button
   button-styles --> any-button
   button-templating --> any-button
+  dialog-basic --> any-button
+  dialog-examples --> any-button
+  dialog-positions --> any-button
+  drawer-basic --> any-button
+  drawer-examples --> any-button
+  drawer-positions --> any-button
+  popover-basic --> any-button
+  popover-examples --> any-button
+  popover-positions --> any-button
   tab-view-programmatic --> any-button
+  toast-basic --> any-button
+  toast-examples --> any-button
+  toast-positions --> any-button
+  tooltip-basic --> any-button
+  tooltip-examples --> any-button
+  tooltip-positions --> any-button
   style any-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

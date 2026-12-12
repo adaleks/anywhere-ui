@@ -79,6 +79,12 @@ Type: `Promise<void>`
 
 ## Dependencies
 
+### Used by
+
+ - [contextmenu-basic](../app-showcase/pages/contextmenu/contextmenu-basic)
+ - [contextmenu-examples](../app-showcase/pages/contextmenu/contextmenu-examples)
+ - [contextmenu-table](../app-showcase/pages/contextmenu/contextmenu-table)
+
 ### Depends on
 
 - [any-menu](../menu)
@@ -87,6 +93,9 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   any-contextmenu --> any-menu
+  contextmenu-basic --> any-contextmenu
+  contextmenu-examples --> any-contextmenu
+  contextmenu-table --> any-contextmenu
   style any-contextmenu fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

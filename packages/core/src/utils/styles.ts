@@ -9,12 +9,25 @@ const supportsConstructableStyleSheets = () =>
 
 const UNSTYLED_RESET = `
 :host(.any-unstyled) {
-  all: revert;
   box-sizing: border-box;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+  text-shadow: none;
 }
 
 :host(.any-unstyled) * {
-  all: revert;
+  box-sizing: border-box;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+  text-shadow: none;
 }
 `;
 

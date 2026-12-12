@@ -7,3 +7,7 @@
 any-menu {
   width: 100%;
 }
+
+:host(.any-unstyled) {
+  background: transparent;
+}

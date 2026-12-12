@@ -23,6 +23,7 @@ import {
   FRAMEWORK_OPTIONS,
   LANGUAGE_OPTIONS,
   SECTIONS,
+  SHELL_MARKUP,
   defaultConfig,
   defaultValues,
   formatOptionValue,
@@ -30,6 +31,8 @@ import {
   labelsOf,
   parseOptionValue,
 } from "./shared/sections.js";
+import { setupShellDemo } from "./shared/shell-demo.js";
+import { mountShellExample } from "./shared/shell-examples.js";
 import { APP_VERSION } from "./shared/version.js";
 
 const components: Record<string, any> = {
@@ -77,6 +80,8 @@ const onHashChange = () => {
   }
 };
 const sectionIndex = (section: any) => SECTIONS.indexOf(section);
+const shellMarkup = SHELL_MARKUP;
+const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast"];
 
 watchEffect(() => {
   document.documentElement.setAttribute("data-framework", "vue");
@@ -223,12 +228,12 @@ const logTab = (section: any) => {
         <div class="eyebrow">AnywhereUI × Vue</div>
         <h1>Every component.<br /><em>Vue native</em> feel.</h1>
         <p>
-          One playground for all 14 AnywhereUI components with the Vue bindings: every option is
+          One playground for all 23 AnywhereUI components with the Vue bindings: every option is
           live, every event is logged, and the same design language continues across the other
           frameworks.
         </p>
         <div class="hero-meta">
-          <span class="chip"><strong>14</strong> components</span>
+          <span class="chip"><strong>23</strong> components</span>
           <span class="chip">Vue <strong>3.5</strong></span>
           <span class="chip">@anywhere-ui/vue</span>
           <span class="chip">v{{ APP_VERSION }}</span>
@@ -304,6 +309,17 @@ const logTab = (section: any) => {
                 <AnyRippleEffect :type="config['ripple-effect'].type" />
               </div>
 
+              <div
+                v-else-if="shellIds.includes(section.id)"
+                class="shell-example-host"
+                :ref="(el) => mountShellExample(el, section.id, config[section.id])"
+              ></div>
+              <div
+                v-else-if="section.id === 'app-shell'"
+                class="shell-example-host"
+                :ref="(el) => setupShellDemo(el, config['app-shell'].items)"
+                v-html="shellMarkup"
+              ></div>
               <component
                 v-else-if="section.id === 'virtual-scroller'"
                 :is="components['virtual-scroller']"

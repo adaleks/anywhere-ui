@@ -1,0 +1,145 @@
+/**
+ * Mounts the interactive native example for each 0.7.0 component inside any
+ * framework playground. The host element is re-used so framework renderers only
+ * need a small ref/effect for the `mountShellExample` call.
+ */
+export function mountShellExample(host, id, config = {}) {
+  if (!host) return;
+  host.innerHTML = "";
+
+  const applyConfig = (element) => {
+    for (const [key, value] of Object.entries(config)) {
+      if (value === undefined) continue;
+      try {
+        element[key] = value;
+      } catch {
+        // readonly framework wrapper property
+      }
+    }
+  };
+
+  const button = (label, action) => {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.className = "demo-button";
+    element.textContent = label;
+    element.addEventListener("click", action);
+    host.appendChild(element);
+    return element;
+  };
+
+  switch (id) {
+    case "dialog": {
+      const dialog = document.createElement("any-dialog");
+      dialog.header = config.header || "Edit profile";
+      dialog.innerHTML = "<p>Dialog content uses the shared overlay controller.</p>";
+      host.appendChild(dialog);
+      button("Open dialog", () => (dialog.visible = true));
+      break;
+    }
+    case "drawer": {
+      const drawer = document.createElement("any-drawer");
+      drawer.header = config.header || "Filters";
+      drawer.position = config.position || "right";
+      drawer.innerHTML = "<p>Drawer content uses the same focus contract.</p>";
+      host.appendChild(drawer);
+      button("Open drawer", () => (drawer.visible = true));
+      break;
+    }
+    case "tooltip": {
+      const tooltip = document.createElement("any-tooltip");
+      tooltip.content = config.content || "Helpful text";
+      tooltip.position = config.position || "top";
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "demo-button";
+      trigger.textContent = "Hover or focus me";
+      tooltip.appendChild(trigger);
+      host.appendChild(tooltip);
+      break;
+    }
+    case "popover": {
+      const popover = document.createElement("any-popover");
+      popover.position = config.position || "bottom";
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "demo-button";
+      trigger.slot = "trigger";
+      trigger.textContent = "Open popover";
+      popover.appendChild(trigger);
+      const content = document.createElement("p");
+      content.textContent = "Popover content";
+      popover.appendChild(content);
+      host.appendChild(popover);
+      break;
+    }
+    case "menu": {
+      const menu = document.createElement("any-menu");
+      menu.items = config.items || [
+        { label: "New file" },
+        { label: "Open recent", items: [{ label: "Project A" }] },
+        { separator: true },
+        { label: "Settings" },
+      ];
+      host.appendChild(menu);
+      break;
+    }
+    case "menubar": {
+      const menubar = document.createElement("any-menubar");
+      menubar.items = config.items || [
+        { label: "File", items: [{ label: "New" }, { label: "Open" }] },
+        { label: "Edit" },
+        { label: "Help" },
+      ];
+      host.appendChild(menubar);
+      break;
+    }
+    case "breadcrumb": {
+      const breadcrumb = document.createElement("any-breadcrumb");
+      breadcrumb.items = config.items || [
+        { label: "Home", url: "/" },
+        { label: "Components" },
+        { label: "Breadcrumb" },
+      ];
+      breadcrumb.separator = config.separator || "/";
+      host.appendChild(breadcrumb);
+      break;
+    }
+    case "contextmenu": {
+      const contextmenu = document.createElement("any-contextmenu");
+      contextmenu.items = config.items || [
+        { label: "Copy" },
+        { label: "Paste" },
+        { separator: true },
+        { label: "Delete" },
+      ];
+      const target = document.createElement("div");
+      target.className = "context-target";
+      target.tabIndex = 0;
+      target.textContent = "Right click or press Shift+F10";
+      contextmenu.appendChild(target);
+      host.appendChild(contextmenu);
+      break;
+    }
+    case "toast": {
+      const toast = document.createElement("any-toast");
+      toast.position = config.position || "bottom-right";
+      host.appendChild(toast);
+      button("Show toast", () =>
+        toast.show({
+          severity: "success",
+          summary: "Saved",
+          detail: "Application-shell example",
+          life: 2500,
+        })
+      );
+      break;
+    }
+    default:
+      break;
+  }
+
+  for (const child of host.children) {
+    if (child.tagName.startsWith("ANY-")) applyConfig(child);
+  }
+}

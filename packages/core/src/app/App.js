@@ -20,6 +20,15 @@ import Badge from "./views/Badge/Badge.js";
 import RippleEffect from "./views/RippleEffect/RippleEffect.js";
 import RadioButton from "./views/RadioButton/RadioButton.js";
 import Multiselect from "./views/Multiselect/Multiselect.js";
+import Dialog from "./views/Dialog/Dialog.js";
+import Drawer from "./views/Drawer/Drawer.js";
+import Tooltip from "./views/Tooltip/Tooltip.js";
+import Popover from "./views/Popover/Popover.js";
+import Menu from "./views/Menu/Menu.js";
+import Menubar from "./views/Menubar/Menubar.js";
+import Breadcrumb from "./views/Breadcrumb/Breadcrumb.js";
+import ContextMenu from "./views/ContextMenu/ContextMenu.js";
+import Toast from "./views/Toast/Toast.js";
 
 // A cache to store HTML templates with expiration time
 const templateCache = {};
@@ -83,15 +92,19 @@ const updateMenuActiveState = (currentPath) => {
   // Only the sidebar navigation; the landing header has its own active-state
   // logic in router() (tagging every [data-link] used to mark all three items).
   const menuItems = document.querySelectorAll(".nav__link[data-link]");
+  const current = removeSecondPartOfUrl(location.hash.replace("#", ""));
   menuItems.forEach(function (item) {
     item.classList.remove("active");
     if (location.hash === "") {
       menuItems[0].classList.add("active");
-    } else if (
-      item.href.indexOf(removeSecondPartOfUrl(location.hash.replace("#", ""))) >
-      -1
-    ) {
-      item.classList.add("active");
+    } else {
+      const href = item.getAttribute("href") || "";
+      const linkPath = href.includes("#")
+        ? href.slice(href.indexOf("#") + 1)
+        : href;
+      if (linkPath === current) {
+        item.classList.add("active");
+      }
     }
   });
 };
@@ -193,6 +206,42 @@ const router = async () => {
     {
       path: "/multiselect",
       view: Multiselect,
+    },
+    {
+      path: "/dialog",
+      view: Dialog,
+    },
+    {
+      path: "/drawer",
+      view: Drawer,
+    },
+    {
+      path: "/tooltip",
+      view: Tooltip,
+    },
+    {
+      path: "/popover",
+      view: Popover,
+    },
+    {
+      path: "/menu",
+      view: Menu,
+    },
+    {
+      path: "/menubar",
+      view: Menubar,
+    },
+    {
+      path: "/breadcrumb",
+      view: Breadcrumb,
+    },
+    {
+      path: "/contextmenu",
+      view: ContextMenu,
+    },
+    {
+      path: "/toast",
+      view: Toast,
     },
   ];
 

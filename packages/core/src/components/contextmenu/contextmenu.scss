@@ -6,6 +6,7 @@
 
 .any-contextmenu-panel {
   position: fixed;
+  animation: any-contextmenu-in 0.12s ease-out;
   z-index: 1100;
   min-width: 11rem;
   max-width: min(24rem, calc(100vw - 1rem));
@@ -18,4 +19,32 @@
 
 any-menu {
   display: block;
+}
+
+@keyframes any-contextmenu-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-contextmenu-panel {
+    animation: none;
+  }
+}
+
+:host(.any-unstyled) .any-contextmenu-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:host(.any-unstyled) .any-contextmenu-panel {
+  animation: none;
 }

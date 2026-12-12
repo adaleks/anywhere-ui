@@ -89,6 +89,23 @@ Type: `Promise<void>`
 | `"trigger"` | The trigger wrapper. |
 
 
+## Dependencies
+
+### Used by
+
+ - [popover-basic](../app-showcase/pages/popover/popover-basic)
+ - [popover-examples](../app-showcase/pages/popover/popover-examples)
+ - [popover-positions](../app-showcase/pages/popover/popover-positions)
+
+### Graph
+```mermaid
+graph TD;
+  popover-basic --> any-popover
+  popover-examples --> any-popover
+  popover-positions --> any-popover
+  style any-popover fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

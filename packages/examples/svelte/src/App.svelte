@@ -23,6 +23,7 @@
     FRAMEWORK_OPTIONS,
     LANGUAGE_OPTIONS,
     SECTIONS,
+  SHELL_MARKUP,
     defaultConfig,
     defaultValues,
     formatOptionValue,
@@ -30,6 +31,8 @@
     labelsOf,
     parseOptionValue,
   } from "./shared/sections.js";
+  import { setupShellDemo } from "./shared/shell-demo.js";
+  import { mountShellExample } from "./shared/shell-examples.js";
   import { APP_VERSION } from "./shared/version.js";
 
   const components: Record<string, any> = {
@@ -62,6 +65,19 @@
       : SECTIONS[0].id;
   };
   let activeId = $state(initialSectionId());
+  let shellHost = $state<HTMLElement>();
+  const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast"];
+  const shellExample = (node: HTMLElement, params: any) => {
+    mountShellExample(node, params.id, params.config);
+    return {
+      update(next: any) {
+        mountShellExample(node, next.id, next.config);
+      },
+    };
+  };
+  $effect(() => {
+    if (shellHost) setupShellDemo(shellHost, config["app-shell"].items);
+  });
   const activeSection = $derived(
     SECTIONS.find((section) => section.id === activeId) ?? SECTIONS[0]
   );
@@ -212,12 +228,12 @@
       <div class="eyebrow">AnywhereUI × Svelte</div>
       <h1>Every component.<br /><em>Svelte native</em> feel.</h1>
       <p>
-        One playground for all 14 AnywhereUI components with the Svelte bindings: every option is
+        One playground for all 23 AnywhereUI components with the Svelte bindings: every option is
         live, every event is logged, and the same design language continues across the other
         frameworks.
       </p>
       <div class="hero-meta">
-        <span class="chip"><strong>14</strong> components</span>
+        <span class="chip"><strong>23</strong> components</span>
         <span class="chip">Svelte <strong>5</strong></span>
         <span class="chip">@anywhere-ui/svelte</span>
         <span class="chip">v{APP_VERSION}</span>
@@ -293,6 +309,10 @@
                 </div>
               {:else if section.id === "badge"}
                 <Comp {...config.badge} />
+              {:else if shellIds.includes(section.id)}
+                <div class="shell-example-host" use:shellExample={{ id: section.id, config: config[section.id] }}></div>
+              {:else if section.id === "app-shell"}
+                <div class="shell-example-host" bind:this={shellHost}>{@html SHELL_MARKUP}</div>
               {:else if section.id === "virtual-scroller"}
                 <any-virtual-scroller use:scrollerAction={config["virtual-scroller"]}>
                   <div slot="item">#=item.label#</div>

@@ -100,6 +100,23 @@ Type: `Promise<void>`
 | `"title"`       | The header title. |
 
 
+## Dependencies
+
+### Used by
+
+ - [drawer-basic](../app-showcase/pages/drawer/drawer-basic)
+ - [drawer-examples](../app-showcase/pages/drawer/drawer-examples)
+ - [drawer-positions](../app-showcase/pages/drawer/drawer-positions)
+
+### Graph
+```mermaid
+graph TD;
+  drawer-basic --> any-drawer
+  drawer-examples --> any-drawer
+  drawer-positions --> any-drawer
+  style any-drawer fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

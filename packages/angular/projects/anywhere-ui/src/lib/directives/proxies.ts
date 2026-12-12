@@ -1389,6 +1389,73 @@ export declare interface BadgeSizes extends Components.BadgeSizes {}
 
 
 @ProxyCmp({
+})
+@Component({
+  selector: 'breadcrumb-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class BreadcrumbBasic {
+  protected el: HTMLBreadcrumbBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface BreadcrumbBasic extends Components.BreadcrumbBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'breadcrumb-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class BreadcrumbExamples {
+  protected el: HTMLBreadcrumbExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface BreadcrumbExamples extends Components.BreadcrumbExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'breadcrumb-icons',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class BreadcrumbIcons {
+  protected el: HTMLBreadcrumbIconsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface BreadcrumbIcons extends Components.BreadcrumbIcons {}
+
+
+@ProxyCmp({
   inputs: ['textId', 'textTitle']
 })
 @Component({
@@ -1757,6 +1824,207 @@ export declare interface CheckboxReadonly extends Components.CheckboxReadonly {
 
   valueChange: EventEmitter<CheckboxReadonlyCustomEvent<boolean>>;
 }
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'contextmenu-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class ContextmenuBasic {
+  protected el: HTMLContextmenuBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ContextmenuBasic extends Components.ContextmenuBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'contextmenu-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class ContextmenuExamples {
+  protected el: HTMLContextmenuExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ContextmenuExamples extends Components.ContextmenuExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'contextmenu-table',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class ContextmenuTable {
+  protected el: HTMLContextmenuTableElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ContextmenuTable extends Components.ContextmenuTable {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'dialog-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class DialogBasic {
+  protected el: HTMLDialogBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DialogBasic extends Components.DialogBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'dialog-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class DialogExamples {
+  protected el: HTMLDialogExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DialogExamples extends Components.DialogExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'dialog-positions',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class DialogPositions {
+  protected el: HTMLDialogPositionsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DialogPositions extends Components.DialogPositions {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'drawer-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class DrawerBasic {
+  protected el: HTMLDrawerBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DrawerBasic extends Components.DrawerBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'drawer-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class DrawerExamples {
+  protected el: HTMLDrawerExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DrawerExamples extends Components.DrawerExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'drawer-positions',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class DrawerPositions {
+  protected el: HTMLDrawerPositionsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DrawerPositions extends Components.DrawerPositions {}
 
 
 @ProxyCmp({
@@ -2473,6 +2741,140 @@ export declare interface ListboxVirtualScroll extends Components.ListboxVirtualS
 
 
 @ProxyCmp({
+})
+@Component({
+  selector: 'menu-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class MenuBasic {
+  protected el: HTMLMenuBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface MenuBasic extends Components.MenuBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'menu-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class MenuExamples {
+  protected el: HTMLMenuExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface MenuExamples extends Components.MenuExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'menu-nested',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class MenuNested {
+  protected el: HTMLMenuNestedElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface MenuNested extends Components.MenuNested {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'menubar-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class MenubarBasic {
+  protected el: HTMLMenubarBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface MenubarBasic extends Components.MenubarBasic {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'menubar-commands',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class MenubarCommands {
+  protected el: HTMLMenubarCommandsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface MenubarCommands extends Components.MenubarCommands {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'menubar-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class MenubarExamples {
+  protected el: HTMLMenubarExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface MenubarExamples extends Components.MenubarExamples {}
+
+
+@ProxyCmp({
   inputs: ['textId', 'textTitle']
 })
 @Component({
@@ -2539,6 +2941,73 @@ export class MsVirtual {
 
 
 export declare interface MsVirtual extends Components.MsVirtual {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'popover-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class PopoverBasic {
+  protected el: HTMLPopoverBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PopoverBasic extends Components.PopoverBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'popover-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class PopoverExamples {
+  protected el: HTMLPopoverExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PopoverExamples extends Components.PopoverExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'popover-positions',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class PopoverPositions {
+  protected el: HTMLPopoverPositionsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PopoverPositions extends Components.PopoverPositions {}
 
 
 @ProxyCmp({
@@ -2677,6 +3146,140 @@ export class TabViewProgrammatic {
 
 
 export declare interface TabViewProgrammatic extends Components.TabViewProgrammatic {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'toast-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class ToastBasic {
+  protected el: HTMLToastBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ToastBasic extends Components.ToastBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'toast-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class ToastExamples {
+  protected el: HTMLToastExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ToastExamples extends Components.ToastExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'toast-positions',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class ToastPositions {
+  protected el: HTMLToastPositionsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ToastPositions extends Components.ToastPositions {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'tooltip-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class TooltipBasic {
+  protected el: HTMLTooltipBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TooltipBasic extends Components.TooltipBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId']
+})
+@Component({
+  selector: 'tooltip-examples',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId'],
+  standalone: false
+})
+export class TooltipExamples {
+  protected el: HTMLTooltipExamplesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TooltipExamples extends Components.TooltipExamples {}
+
+
+@ProxyCmp({
+})
+@Component({
+  selector: 'tooltip-positions',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [],
+  standalone: false
+})
+export class TooltipPositions {
+  protected el: HTMLTooltipPositionsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TooltipPositions extends Components.TooltipPositions {}
 
 
 @ProxyCmp({

@@ -11,6 +11,7 @@ test.describe("any-menu", () => {
         { label: "Open recent", items: [{ label: "Project A" }] },
       ];
     });
+    await expect(page.locator("any-menu button.any-menu-item")).toHaveCount(2);
   });
 
   test("opens a submenu and selects an item", async ({ page }) => {
@@ -40,7 +41,10 @@ test.describe("any-menu", () => {
   });
 
   test("supports arrow-key navigation and Escape", async ({ page }) => {
-    await page.locator("any-menu .any-menu-list").focus();
+    const list = page.locator("any-menu .any-menu-list");
+    await expect(list).toBeVisible();
+    await list.focus();
+    await page.waitForTimeout(100);
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowRight");
