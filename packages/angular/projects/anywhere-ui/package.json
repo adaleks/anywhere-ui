@@ -27,7 +27,7 @@
   "peerDependencies": {
     "@angular/common": ">=18.0.0",
     "@angular/core": ">=18.0.0",
-    "@anywhere-ui/core": "^0.6.0",
+    "@anywhere-ui/core": "^0.7.0",
     "@anywhere-ui/flex": "^1.0.2"
   },
   "buildnum": "0",

@@ -102,8 +102,7 @@ This also applies to small or generated changes (changelog refreshes, version bu
   the tag, commit `CHANGELOG.md` and `gh release create`.
 - Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
   version follow `@anywhere-ui/core`.
-- `0.6.0` is released (tag `v0.6.0`, all packages on npm `latest`). The next release is `0.7.0` —
-  do not publish it until the `0.7.0` milestone is done.
+- `0.7.0` is released (tag `v0.7.0`, all packages on npm `latest`). The next release is `0.8.0`.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
 
@@ -241,7 +240,7 @@ following. `npm run audit:showcase` enforces the static parts.
       all five framework playgrounds, covered by `test.examples`.
 - [ ] `unstyled` has a visible reset in the component SCSS (`:host(.any-unstyled)`).
 - [ ] Overlay z-index sits above the showcase topbar; top/edge overlays stay visible.
-- [ ] No horizontal page/content scroll in the demo, including Drawer content.
+- [ ] No horizontal page/content scroll at 320–768px, including Drawer content and docs tabs.
 - [ ] HTML and JavaScript code tabs are present where the demo uses an API/event.
 - [ ] Light and dark themes both look intentional; reduced-motion rules exist.
 - [ ] `npm run audit:showcase`, `npm run audit:examples`, `npm run test.examples`,
