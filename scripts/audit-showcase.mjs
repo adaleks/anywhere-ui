@@ -27,6 +27,7 @@ const audited = [
   ["ContextMenu", "any-contextmenu", "/contextmenu"],
   ["Toast", "any-toast", "/toast"],
   ["Paginator", "any-paginator", "/paginator"],
+  ["DataTable", "any-data-table", "/data-table"],
 ];
 
 for (const [name, tag, path] of audited) {
@@ -46,7 +47,7 @@ for (const [name, tag, path] of audited) {
   if (!SECTIONS.some((section) => section.tag === tag)) {
     problems.push(`${name}: missing examples section for ${tag}`);
   }
-  const pageDir = join(root, "packages/core/src/components/app-showcase/pages", name.toLowerCase());
+  const pageDir = join(root, "packages/core/src/components/app-showcase/pages", tag.replace(/^any-/, ""));
   if (!existsSync(pageDir) || !readdirSync(pageDir, { recursive: true }).some((file) => String(file).endsWith(".tsx"))) {
     problems.push(`${name}: missing showcase demo component`);
   }
@@ -82,7 +83,7 @@ for (const [name, tag, path] of audited) {
       );
     }
   }
-  const scss = `packages/core/src/components/${name.toLowerCase()}/${name.toLowerCase()}.scss`;
+  const scss = `packages/core/src/components/${tag.replace(/^any-/, "")}/${tag.replace(/^any-/, "")}.scss`;
   if (existsSync(join(root, scss)) && !read(scss).includes(":host(.any-unstyled)")) {
     problems.push(`${name}: missing unstyled reset in ${scss}`);
   }

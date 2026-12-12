@@ -166,6 +166,7 @@ export default function App() {
       case "menubar":
       case "breadcrumb":
       case "contextmenu":
+      case "data-table":
       case "paginator":
       case "toast":
         return (

@@ -12,6 +12,8 @@ import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcr
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
+import { DataTableColumn, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
@@ -45,6 +47,8 @@ export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcr
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
+export { DataTableColumn, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
@@ -393,6 +397,113 @@ export namespace Components {
           * @default undefined
          */
         "unstyled"?: boolean;
+    }
+    interface AnyDataTable {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Column definitions.
+          * @default []
+         */
+        "columns": DataTableColumn[];
+        /**
+          * Property used to identify rows for selection.
+          * @default null
+         */
+        "dataKey": string;
+        /**
+          * Message shown when there are no rows.
+          * @default "No records found."
+         */
+        "emptyMessage": string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Global filter applied to all columns.
+          * @default ""
+         */
+        "globalFilter": string;
+        /**
+          * Loading state.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Current page, 1-based.
+          * @default 1
+         */
+        "page": number;
+        /**
+          * Enables the paginator below the table.
+          * @default false
+         */
+        "paginator": boolean;
+        /**
+          * Pass Through options for the data table sections.
+          * @default null
+         */
+        "pt"?: AnyDataTablePassThroughOptions;
+        /**
+          * Rows per page when pagination is enabled.
+          * @default 10
+         */
+        "rows": number;
+        /**
+          * Max height of the scroll container when scrollable is enabled.
+          * @default "20rem"
+         */
+        "scrollViewportHeight": string;
+        /**
+          * Enables a fixed-height scroll container with a sticky header.
+          * @default false
+         */
+        "scrollable": boolean;
+        /**
+          * Selected rows.
+          * @default []
+         */
+        "selection": any[];
+        /**
+          * Enables single or multiple row selection.
+          * @default null
+         */
+        "selectionMode": "single" | "multiple";
+        /**
+          * Shows the current page report in the paginator.
+          * @default false
+         */
+        "showCurrentPageReport": boolean;
+        /**
+          * Field used for sorting.
+          * @default null
+         */
+        "sortField": string;
+        /**
+          * Sort direction: 1 ascending, -1 descending.
+          * @default 1
+         */
+        "sortOrder": 1 | -1;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Rows to render.
+          * @default []
+         */
+        "value": any[];
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -2429,6 +2540,38 @@ export namespace Components {
     }
     interface ContextmenuTable {
     }
+    interface DataTableBasic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableFiltering {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableLoading {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTablePagination {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableScrollable {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableSelection {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableSorting {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableTemplates {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DialogBasic {
     }
     interface DialogExamples {
@@ -2704,6 +2847,10 @@ export interface AnyContextmenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyContextmenuElement;
 }
+export interface AnyDataTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyDataTableElement;
+}
 export interface AnyDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyDialogElement;
@@ -2905,6 +3052,30 @@ declare global {
     var HTMLAnyContextmenuElement: {
         prototype: HTMLAnyContextmenuElement;
         new (): HTMLAnyContextmenuElement;
+    };
+    interface HTMLAnyDataTableElementEventMap {
+        "sortChange": DataTableSortEvent;
+        "rowSelectionChange": DataTableSelectionEvent;
+        "pageChange": {
+    page: number;
+    rows: number;
+    first: number;
+    pageCount: number;
+  };
+    }
+    interface HTMLAnyDataTableElement extends Components.AnyDataTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyDataTableElementEventMap>(type: K, listener: (this: HTMLAnyDataTableElement, ev: AnyDataTableCustomEvent<HTMLAnyDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyDataTableElementEventMap>(type: K, listener: (this: HTMLAnyDataTableElement, ev: AnyDataTableCustomEvent<HTMLAnyDataTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyDataTableElement: {
+        prototype: HTMLAnyDataTableElement;
+        new (): HTMLAnyDataTableElement;
     };
     interface HTMLAnyDialogElementEventMap {
         "visibleChange": boolean;
@@ -3619,6 +3790,54 @@ declare global {
         prototype: HTMLContextmenuTableElement;
         new (): HTMLContextmenuTableElement;
     };
+    interface HTMLDataTableBasicElement extends Components.DataTableBasic, HTMLStencilElement {
+    }
+    var HTMLDataTableBasicElement: {
+        prototype: HTMLDataTableBasicElement;
+        new (): HTMLDataTableBasicElement;
+    };
+    interface HTMLDataTableFilteringElement extends Components.DataTableFiltering, HTMLStencilElement {
+    }
+    var HTMLDataTableFilteringElement: {
+        prototype: HTMLDataTableFilteringElement;
+        new (): HTMLDataTableFilteringElement;
+    };
+    interface HTMLDataTableLoadingElement extends Components.DataTableLoading, HTMLStencilElement {
+    }
+    var HTMLDataTableLoadingElement: {
+        prototype: HTMLDataTableLoadingElement;
+        new (): HTMLDataTableLoadingElement;
+    };
+    interface HTMLDataTablePaginationElement extends Components.DataTablePagination, HTMLStencilElement {
+    }
+    var HTMLDataTablePaginationElement: {
+        prototype: HTMLDataTablePaginationElement;
+        new (): HTMLDataTablePaginationElement;
+    };
+    interface HTMLDataTableScrollableElement extends Components.DataTableScrollable, HTMLStencilElement {
+    }
+    var HTMLDataTableScrollableElement: {
+        prototype: HTMLDataTableScrollableElement;
+        new (): HTMLDataTableScrollableElement;
+    };
+    interface HTMLDataTableSelectionElement extends Components.DataTableSelection, HTMLStencilElement {
+    }
+    var HTMLDataTableSelectionElement: {
+        prototype: HTMLDataTableSelectionElement;
+        new (): HTMLDataTableSelectionElement;
+    };
+    interface HTMLDataTableSortingElement extends Components.DataTableSorting, HTMLStencilElement {
+    }
+    var HTMLDataTableSortingElement: {
+        prototype: HTMLDataTableSortingElement;
+        new (): HTMLDataTableSortingElement;
+    };
+    interface HTMLDataTableTemplatesElement extends Components.DataTableTemplates, HTMLStencilElement {
+    }
+    var HTMLDataTableTemplatesElement: {
+        prototype: HTMLDataTableTemplatesElement;
+        new (): HTMLDataTableTemplatesElement;
+    };
     interface HTMLDialogBasicElement extends Components.DialogBasic, HTMLStencilElement {
     }
     var HTMLDialogBasicElement: {
@@ -4034,6 +4253,7 @@ declare global {
         "any-button": HTMLAnyButtonElement;
         "any-checkbox": HTMLAnyCheckboxElement;
         "any-contextmenu": HTMLAnyContextmenuElement;
+        "any-data-table": HTMLAnyDataTableElement;
         "any-dialog": HTMLAnyDialogElement;
         "any-drawer": HTMLAnyDrawerElement;
         "any-dropdown": HTMLAnyDropdownElement;
@@ -4090,6 +4310,14 @@ declare global {
         "contextmenu-basic": HTMLContextmenuBasicElement;
         "contextmenu-examples": HTMLContextmenuExamplesElement;
         "contextmenu-table": HTMLContextmenuTableElement;
+        "data-table-basic": HTMLDataTableBasicElement;
+        "data-table-filtering": HTMLDataTableFilteringElement;
+        "data-table-loading": HTMLDataTableLoadingElement;
+        "data-table-pagination": HTMLDataTablePaginationElement;
+        "data-table-scrollable": HTMLDataTableScrollableElement;
+        "data-table-selection": HTMLDataTableSelectionElement;
+        "data-table-sorting": HTMLDataTableSortingElement;
+        "data-table-templates": HTMLDataTableTemplatesElement;
         "dialog-basic": HTMLDialogBasicElement;
         "dialog-examples": HTMLDialogExamplesElement;
         "dialog-positions": HTMLDialogPositionsElement;
@@ -4511,6 +4739,130 @@ declare namespace LocalJSX {
           * @default undefined
          */
         "unstyled"?: boolean;
+    }
+    interface AnyDataTable {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Column definitions.
+          * @default []
+         */
+        "columns"?: DataTableColumn[];
+        /**
+          * Property used to identify rows for selection.
+          * @default null
+         */
+        "dataKey"?: string;
+        /**
+          * Message shown when there are no rows.
+          * @default "No records found."
+         */
+        "emptyMessage"?: string;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Global filter applied to all columns.
+          * @default ""
+         */
+        "globalFilter"?: string;
+        /**
+          * Loading state.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Emitted when the page changes.
+         */
+        "onPageChange"?: (event: AnyDataTableCustomEvent<{
+    page: number;
+    rows: number;
+    first: number;
+    pageCount: number;
+  }>) => void;
+        /**
+          * Emitted when row selection changes.
+         */
+        "onRowSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableSelectionEvent>) => void;
+        /**
+          * Emitted when sorting changes.
+         */
+        "onSortChange"?: (event: AnyDataTableCustomEvent<DataTableSortEvent>) => void;
+        /**
+          * Current page, 1-based.
+          * @default 1
+         */
+        "page"?: number;
+        /**
+          * Enables the paginator below the table.
+          * @default false
+         */
+        "paginator"?: boolean;
+        /**
+          * Pass Through options for the data table sections.
+          * @default null
+         */
+        "pt"?: AnyDataTablePassThroughOptions;
+        /**
+          * Rows per page when pagination is enabled.
+          * @default 10
+         */
+        "rows"?: number;
+        /**
+          * Max height of the scroll container when scrollable is enabled.
+          * @default "20rem"
+         */
+        "scrollViewportHeight"?: string;
+        /**
+          * Enables a fixed-height scroll container with a sticky header.
+          * @default false
+         */
+        "scrollable"?: boolean;
+        /**
+          * Selected rows.
+          * @default []
+         */
+        "selection"?: any[];
+        /**
+          * Enables single or multiple row selection.
+          * @default null
+         */
+        "selectionMode"?: "single" | "multiple";
+        /**
+          * Shows the current page report in the paginator.
+          * @default false
+         */
+        "showCurrentPageReport"?: boolean;
+        /**
+          * Field used for sorting.
+          * @default null
+         */
+        "sortField"?: string;
+        /**
+          * Sort direction: 1 ascending, -1 descending.
+          * @default 1
+         */
+        "sortOrder"?: 1 | -1;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Rows to render.
+          * @default []
+         */
+        "value"?: any[];
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -6699,6 +7051,38 @@ declare namespace LocalJSX {
     }
     interface ContextmenuTable {
     }
+    interface DataTableBasic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableFiltering {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableLoading {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTablePagination {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableScrollable {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableSelection {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableSorting {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableTemplates {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DialogBasic {
     }
     interface DialogExamples {
@@ -7011,6 +7395,24 @@ declare namespace LocalJSX {
     }
     interface AnyContextmenuAttributes {
         "disabled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
+    interface AnyDataTableAttributes {
+        "rows": number;
+        "page": number;
+        "paginator": boolean;
+        "showCurrentPageReport": boolean;
+        "selectionMode": "single" | "multiple";
+        "dataKey": string;
+        "globalFilter": string;
+        "sortField": string;
+        "sortOrder": 1 | -1;
+        "loading": boolean;
+        "scrollable": boolean;
+        "scrollViewportHeight": string;
+        "emptyMessage": string;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -7480,6 +7882,38 @@ declare namespace LocalJSX {
     interface ContextmenuExamplesAttributes {
         "textId": string;
     }
+    interface DataTableBasicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableFilteringAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableLoadingAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTablePaginationAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableScrollableAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableSelectionAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableSortingAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableTemplatesAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DialogExamplesAttributes {
         "textId": string;
     }
@@ -7697,6 +8131,7 @@ declare namespace LocalJSX {
         "any-button": Omit<AnyButton, keyof AnyButtonAttributes> & { [K in keyof AnyButton & keyof AnyButtonAttributes]?: AnyButton[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `attr:${K}`]?: AnyButtonAttributes[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `prop:${K}`]?: AnyButton[K] };
         "any-checkbox": Omit<AnyCheckbox, keyof AnyCheckboxAttributes> & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes]?: AnyCheckbox[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `attr:${K}`]?: AnyCheckboxAttributes[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `prop:${K}`]?: AnyCheckbox[K] };
         "any-contextmenu": Omit<AnyContextmenu, keyof AnyContextmenuAttributes> & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes]?: AnyContextmenu[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `attr:${K}`]?: AnyContextmenuAttributes[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `prop:${K}`]?: AnyContextmenu[K] };
+        "any-data-table": Omit<AnyDataTable, keyof AnyDataTableAttributes> & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes]?: AnyDataTable[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `attr:${K}`]?: AnyDataTableAttributes[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `prop:${K}`]?: AnyDataTable[K] };
         "any-dialog": Omit<AnyDialog, keyof AnyDialogAttributes> & { [K in keyof AnyDialog & keyof AnyDialogAttributes]?: AnyDialog[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `attr:${K}`]?: AnyDialogAttributes[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `prop:${K}`]?: AnyDialog[K] };
         "any-drawer": Omit<AnyDrawer, keyof AnyDrawerAttributes> & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes]?: AnyDrawer[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `attr:${K}`]?: AnyDrawerAttributes[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `prop:${K}`]?: AnyDrawer[K] };
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
@@ -7753,6 +8188,14 @@ declare namespace LocalJSX {
         "contextmenu-basic": ContextmenuBasic;
         "contextmenu-examples": Omit<ContextmenuExamples, keyof ContextmenuExamplesAttributes> & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes]?: ContextmenuExamples[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `attr:${K}`]?: ContextmenuExamplesAttributes[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `prop:${K}`]?: ContextmenuExamples[K] };
         "contextmenu-table": ContextmenuTable;
+        "data-table-basic": Omit<DataTableBasic, keyof DataTableBasicAttributes> & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes]?: DataTableBasic[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `attr:${K}`]?: DataTableBasicAttributes[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `prop:${K}`]?: DataTableBasic[K] };
+        "data-table-filtering": Omit<DataTableFiltering, keyof DataTableFilteringAttributes> & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes]?: DataTableFiltering[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `attr:${K}`]?: DataTableFilteringAttributes[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `prop:${K}`]?: DataTableFiltering[K] };
+        "data-table-loading": Omit<DataTableLoading, keyof DataTableLoadingAttributes> & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes]?: DataTableLoading[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `attr:${K}`]?: DataTableLoadingAttributes[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `prop:${K}`]?: DataTableLoading[K] };
+        "data-table-pagination": Omit<DataTablePagination, keyof DataTablePaginationAttributes> & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes]?: DataTablePagination[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `attr:${K}`]?: DataTablePaginationAttributes[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `prop:${K}`]?: DataTablePagination[K] };
+        "data-table-scrollable": Omit<DataTableScrollable, keyof DataTableScrollableAttributes> & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes]?: DataTableScrollable[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `attr:${K}`]?: DataTableScrollableAttributes[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `prop:${K}`]?: DataTableScrollable[K] };
+        "data-table-selection": Omit<DataTableSelection, keyof DataTableSelectionAttributes> & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes]?: DataTableSelection[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `attr:${K}`]?: DataTableSelectionAttributes[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `prop:${K}`]?: DataTableSelection[K] };
+        "data-table-sorting": Omit<DataTableSorting, keyof DataTableSortingAttributes> & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes]?: DataTableSorting[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `attr:${K}`]?: DataTableSortingAttributes[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `prop:${K}`]?: DataTableSorting[K] };
+        "data-table-templates": Omit<DataTableTemplates, keyof DataTableTemplatesAttributes> & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes]?: DataTableTemplates[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `attr:${K}`]?: DataTableTemplatesAttributes[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `prop:${K}`]?: DataTableTemplates[K] };
         "dialog-basic": DialogBasic;
         "dialog-examples": Omit<DialogExamples, keyof DialogExamplesAttributes> & { [K in keyof DialogExamples & keyof DialogExamplesAttributes]?: DialogExamples[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `attr:${K}`]?: DialogExamplesAttributes[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `prop:${K}`]?: DialogExamples[K] };
         "dialog-positions": DialogPositions;
@@ -7848,6 +8291,7 @@ declare module "@stencil/core" {
              * ContextMenu opens a menu at the pointer position, usually on right click.
              */
             "any-contextmenu": LocalJSX.IntrinsicElements["any-contextmenu"] & JSXBase.HTMLAttributes<HTMLAnyContextmenuElement>;
+            "any-data-table": LocalJSX.IntrinsicElements["any-data-table"] & JSXBase.HTMLAttributes<HTMLAnyDataTableElement>;
             /**
              * Dialog is a modal or non-modal window positioned over the page.
              */
@@ -7966,6 +8410,14 @@ declare module "@stencil/core" {
             "contextmenu-basic": LocalJSX.IntrinsicElements["contextmenu-basic"] & JSXBase.HTMLAttributes<HTMLContextmenuBasicElement>;
             "contextmenu-examples": LocalJSX.IntrinsicElements["contextmenu-examples"] & JSXBase.HTMLAttributes<HTMLContextmenuExamplesElement>;
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
+            "data-table-basic": LocalJSX.IntrinsicElements["data-table-basic"] & JSXBase.HTMLAttributes<HTMLDataTableBasicElement>;
+            "data-table-filtering": LocalJSX.IntrinsicElements["data-table-filtering"] & JSXBase.HTMLAttributes<HTMLDataTableFilteringElement>;
+            "data-table-loading": LocalJSX.IntrinsicElements["data-table-loading"] & JSXBase.HTMLAttributes<HTMLDataTableLoadingElement>;
+            "data-table-pagination": LocalJSX.IntrinsicElements["data-table-pagination"] & JSXBase.HTMLAttributes<HTMLDataTablePaginationElement>;
+            "data-table-scrollable": LocalJSX.IntrinsicElements["data-table-scrollable"] & JSXBase.HTMLAttributes<HTMLDataTableScrollableElement>;
+            "data-table-selection": LocalJSX.IntrinsicElements["data-table-selection"] & JSXBase.HTMLAttributes<HTMLDataTableSelectionElement>;
+            "data-table-sorting": LocalJSX.IntrinsicElements["data-table-sorting"] & JSXBase.HTMLAttributes<HTMLDataTableSortingElement>;
+            "data-table-templates": LocalJSX.IntrinsicElements["data-table-templates"] & JSXBase.HTMLAttributes<HTMLDataTableTemplatesElement>;
             "dialog-basic": LocalJSX.IntrinsicElements["dialog-basic"] & JSXBase.HTMLAttributes<HTMLDialogBasicElement>;
             "dialog-examples": LocalJSX.IntrinsicElements["dialog-examples"] & JSXBase.HTMLAttributes<HTMLDialogExamplesElement>;
             "dialog-positions": LocalJSX.IntrinsicElements["dialog-positions"] & JSXBase.HTMLAttributes<HTMLDialogPositionsElement>;

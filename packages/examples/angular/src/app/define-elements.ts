@@ -25,6 +25,7 @@ import { defineCustomElement as defineTabPanel } from "@anywhere-ui/core/dist/co
 import { defineCustomElement as defineTabView } from "@anywhere-ui/core/dist/components/any-tab-view.js";
 import { defineCustomElement as defineVirtualScroller } from "@anywhere-ui/core/dist/components/any-virtual-scroller.js";
 import { defineCustomElement as definePaginator } from "@anywhere-ui/core/dist/components/any-paginator.js";
+import { defineCustomElement as defineDataTable } from "@anywhere-ui/core/dist/components/any-data-table.js";
 
 defineBadgeOverlay();
 defineBadge();
@@ -44,6 +45,7 @@ defineTabPanel();
 defineTabView();
 defineVirtualScroller();
 definePaginator();
+defineDataTable();
 defineBreadcrumb();
 defineContextmenu();
 defineDialog();

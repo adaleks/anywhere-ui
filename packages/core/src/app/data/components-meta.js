@@ -84,6 +84,13 @@ export const COMPONENTS = [
     description: "Page navigation with page links, row selection and reports.",
   },
   {
+    name: "DataTable",
+    path: "/data-table",
+    category: "Data",
+    icon: "fa-solid:table",
+    description: "Sortable, filterable rows with selection and pagination.",
+  },
+  {
     name: "TabView",
     path: "/tab-view",
     category: "Panel",

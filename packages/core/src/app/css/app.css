@@ -1100,6 +1100,69 @@ pre[class*=language-] code {
   width: 100%;
 }
 
+.any-data-table-demo-filter {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-card);
+  color: var(--text-color);
+}
+
+.any-data-table-demo-filter::part(input) {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-card);
+  color: var(--text-color);
+}
+
+.any-data-table-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.any-data-table-demo-actions button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-card);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.any-data-table-demo-state {
+  margin: 1rem 0 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.any-data-table-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.any-data-table-status-active {
+  background: color-mix(in srgb, var(--green-500, #22c55e) 16%, transparent);
+  color: var(--green-700, #15803d);
+}
+
+.any-data-table-status-away {
+  background: color-mix(in srgb, var(--orange-500, #f97316) 16%, transparent);
+  color: var(--orange-700, #c2410c);
+}
+
 @media screen and (max-width: 960px) {
   app-docsection-nav {
     display: none !important;

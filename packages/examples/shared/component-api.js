@@ -571,6 +571,206 @@ export const COMPONENT_API = {
       "aOnShow"
     ]
   },
+  "any-data-table": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "columns",
+        "type": "DataTableColumn[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "DataTableColumn[]"
+        ]
+      },
+      {
+        "name": "dataKey",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "emptyMessage",
+        "type": "string",
+        "default": "\"No records found.\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "globalFilter",
+        "type": "string",
+        "default": "\"\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "default": "1",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "paginator",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyDataTablePassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyDataTablePassThroughOptions"
+        ]
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "10",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "scrollViewportHeight",
+        "type": "string",
+        "default": "\"20rem\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "scrollable",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "selection",
+        "type": "any[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "any[]"
+        ]
+      },
+      {
+        "name": "selectionMode",
+        "type": "\"multiple\" | \"single\"",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "showCurrentPageReport",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "sortField",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "sortOrder",
+        "type": "-1 | 1",
+        "default": "1",
+        "optional": false,
+        "values": [
+          "number",
+          "number"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "any[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "any[]"
+        ]
+      }
+    ],
+    "events": [
+      "pageChange",
+      "rowSelectionChange",
+      "sortChange"
+    ]
+  },
   "any-dialog": {
     "props": [
       {

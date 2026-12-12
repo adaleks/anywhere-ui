@@ -48,6 +48,14 @@
  - [contextmenu-basic](../../pages/contextmenu/contextmenu-basic)
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
+ - [data-table-basic](../../pages/data-table/data-table-basic)
+ - [data-table-filtering](../../pages/data-table/data-table-filtering)
+ - [data-table-loading](../../pages/data-table/data-table-loading)
+ - [data-table-pagination](../../pages/data-table/data-table-pagination)
+ - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
+ - [data-table-selection](../../pages/data-table/data-table-selection)
+ - [data-table-sorting](../../pages/data-table/data-table-sorting)
+ - [data-table-templates](../../pages/data-table/data-table-templates)
  - [dialog-basic](../../pages/dialog/dialog-basic)
  - [dialog-examples](../../pages/dialog/dialog-examples)
  - [dialog-positions](../../pages/dialog/dialog-positions)
@@ -152,6 +160,14 @@ graph TD;
   contextmenu-basic --> app-code
   contextmenu-examples --> app-code
   contextmenu-table --> app-code
+  data-table-basic --> app-code
+  data-table-filtering --> app-code
+  data-table-loading --> app-code
+  data-table-pagination --> app-code
+  data-table-scrollable --> app-code
+  data-table-selection --> app-code
+  data-table-sorting --> app-code
+  data-table-templates --> app-code
   dialog-basic --> app-code
   dialog-examples --> app-code
   dialog-positions --> app-code

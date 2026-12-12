@@ -16,6 +16,7 @@ import { AnyBreadcrumb as AnyBreadcrumbElement, defineCustomElement as defineAny
 import { AnyButton as AnyButtonElement, defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
 import { AnyCheckbox as AnyCheckboxElement, defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
 import { AnyContextmenu as AnyContextmenuElement, defineCustomElement as defineAnyContextmenu } from '@anywhere-ui/core/dist/components/any-contextmenu.js';
+import { AnyDataTable as AnyDataTableElement, defineCustomElement as defineAnyDataTable } from '@anywhere-ui/core/dist/components/any-data-table.js';
 import { AnyDialog as AnyDialogElement, defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/components/any-dialog.js';
 import { AnyDrawer as AnyDrawerElement, defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement, defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
@@ -72,6 +73,14 @@ import { CheckboxReadonly as CheckboxReadonlyElement, defineCustomElement as def
 import { ContextmenuBasic as ContextmenuBasicElement, defineCustomElement as defineContextmenuBasic } from '@anywhere-ui/core/dist/components/contextmenu-basic.js';
 import { ContextmenuExamples as ContextmenuExamplesElement, defineCustomElement as defineContextmenuExamples } from '@anywhere-ui/core/dist/components/contextmenu-examples.js';
 import { ContextmenuTable as ContextmenuTableElement, defineCustomElement as defineContextmenuTable } from '@anywhere-ui/core/dist/components/contextmenu-table.js';
+import { DataTableBasic as DataTableBasicElement, defineCustomElement as defineDataTableBasic } from '@anywhere-ui/core/dist/components/data-table-basic.js';
+import { DataTableFiltering as DataTableFilteringElement, defineCustomElement as defineDataTableFiltering } from '@anywhere-ui/core/dist/components/data-table-filtering.js';
+import { DataTableLoading as DataTableLoadingElement, defineCustomElement as defineDataTableLoading } from '@anywhere-ui/core/dist/components/data-table-loading.js';
+import { DataTablePagination as DataTablePaginationElement, defineCustomElement as defineDataTablePagination } from '@anywhere-ui/core/dist/components/data-table-pagination.js';
+import { DataTableScrollable as DataTableScrollableElement, defineCustomElement as defineDataTableScrollable } from '@anywhere-ui/core/dist/components/data-table-scrollable.js';
+import { DataTableSelection as DataTableSelectionElement, defineCustomElement as defineDataTableSelection } from '@anywhere-ui/core/dist/components/data-table-selection.js';
+import { DataTableSorting as DataTableSortingElement, defineCustomElement as defineDataTableSorting } from '@anywhere-ui/core/dist/components/data-table-sorting.js';
+import { DataTableTemplates as DataTableTemplatesElement, defineCustomElement as defineDataTableTemplates } from '@anywhere-ui/core/dist/components/data-table-templates.js';
 import { DialogBasic as DialogBasicElement, defineCustomElement as defineDialogBasic } from '@anywhere-ui/core/dist/components/dialog-basic.js';
 import { DialogExamples as DialogExamplesElement, defineCustomElement as defineDialogExamples } from '@anywhere-ui/core/dist/components/dialog-examples.js';
 import { DialogPositions as DialogPositionsElement, defineCustomElement as defineDialogPositions } from '@anywhere-ui/core/dist/components/dialog-positions.js';
@@ -140,7 +149,7 @@ import { TooltipExamples as TooltipExamplesElement, defineCustomElement as defin
 import { TooltipPositions as TooltipPositionsElement, defineCustomElement as defineTooltipPositions } from '@anywhere-ui/core/dist/components/tooltip-positions.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -235,6 +244,25 @@ export const AnyContextmenu: StencilReactComponent<AnyContextmenuElement, AnyCon
       onAOnHide: 'aOnHide'
     } as AnyContextmenuEvents,
     defineCustomElement: defineAnyContextmenu,
+});
+
+export type AnyDataTableEvents = {
+  onSortChange: EventName<AnyDataTableCustomEvent<DataTableSortEvent>>,
+  onRowSelectionChange: EventName<AnyDataTableCustomEvent<DataTableSelectionEvent>>,
+  onPageChange: EventName<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>
+};
+
+export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable> = /*@__PURE__*/ createComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable>({
+    tagName: 'any-data-table',
+    elementClass: AnyDataTableElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onSortChange: 'sortChange',
+      onRowSelectionChange: 'rowSelectionChange',
+      onPageChange: 'pageChange'
+    } as AnyDataTableEvents,
+    defineCustomElement: defineAnyDataTable,
 });
 
 export type AnyDialogEvents = {
@@ -1031,6 +1059,94 @@ export const ContextmenuTable: StencilReactComponent<ContextmenuTableElement, Co
     react: React,
     events: {} as ContextmenuTableEvents,
     defineCustomElement: defineContextmenuTable,
+});
+
+export type DataTableBasicEvents = NonNullable<unknown>;
+
+export const DataTableBasic: StencilReactComponent<DataTableBasicElement, DataTableBasicEvents, Components.DataTableBasic> = /*@__PURE__*/ createComponent<DataTableBasicElement, DataTableBasicEvents, Components.DataTableBasic>({
+    tagName: 'data-table-basic',
+    elementClass: DataTableBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableBasicEvents,
+    defineCustomElement: defineDataTableBasic,
+});
+
+export type DataTableFilteringEvents = NonNullable<unknown>;
+
+export const DataTableFiltering: StencilReactComponent<DataTableFilteringElement, DataTableFilteringEvents, Components.DataTableFiltering> = /*@__PURE__*/ createComponent<DataTableFilteringElement, DataTableFilteringEvents, Components.DataTableFiltering>({
+    tagName: 'data-table-filtering',
+    elementClass: DataTableFilteringElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableFilteringEvents,
+    defineCustomElement: defineDataTableFiltering,
+});
+
+export type DataTableLoadingEvents = NonNullable<unknown>;
+
+export const DataTableLoading: StencilReactComponent<DataTableLoadingElement, DataTableLoadingEvents, Components.DataTableLoading> = /*@__PURE__*/ createComponent<DataTableLoadingElement, DataTableLoadingEvents, Components.DataTableLoading>({
+    tagName: 'data-table-loading',
+    elementClass: DataTableLoadingElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableLoadingEvents,
+    defineCustomElement: defineDataTableLoading,
+});
+
+export type DataTablePaginationEvents = NonNullable<unknown>;
+
+export const DataTablePagination: StencilReactComponent<DataTablePaginationElement, DataTablePaginationEvents, Components.DataTablePagination> = /*@__PURE__*/ createComponent<DataTablePaginationElement, DataTablePaginationEvents, Components.DataTablePagination>({
+    tagName: 'data-table-pagination',
+    elementClass: DataTablePaginationElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTablePaginationEvents,
+    defineCustomElement: defineDataTablePagination,
+});
+
+export type DataTableScrollableEvents = NonNullable<unknown>;
+
+export const DataTableScrollable: StencilReactComponent<DataTableScrollableElement, DataTableScrollableEvents, Components.DataTableScrollable> = /*@__PURE__*/ createComponent<DataTableScrollableElement, DataTableScrollableEvents, Components.DataTableScrollable>({
+    tagName: 'data-table-scrollable',
+    elementClass: DataTableScrollableElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableScrollableEvents,
+    defineCustomElement: defineDataTableScrollable,
+});
+
+export type DataTableSelectionEvents = NonNullable<unknown>;
+
+export const DataTableSelection: StencilReactComponent<DataTableSelectionElement, DataTableSelectionEvents, Components.DataTableSelection> = /*@__PURE__*/ createComponent<DataTableSelectionElement, DataTableSelectionEvents, Components.DataTableSelection>({
+    tagName: 'data-table-selection',
+    elementClass: DataTableSelectionElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableSelectionEvents,
+    defineCustomElement: defineDataTableSelection,
+});
+
+export type DataTableSortingEvents = NonNullable<unknown>;
+
+export const DataTableSorting: StencilReactComponent<DataTableSortingElement, DataTableSortingEvents, Components.DataTableSorting> = /*@__PURE__*/ createComponent<DataTableSortingElement, DataTableSortingEvents, Components.DataTableSorting>({
+    tagName: 'data-table-sorting',
+    elementClass: DataTableSortingElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableSortingEvents,
+    defineCustomElement: defineDataTableSorting,
+});
+
+export type DataTableTemplatesEvents = NonNullable<unknown>;
+
+export const DataTableTemplates: StencilReactComponent<DataTableTemplatesElement, DataTableTemplatesEvents, Components.DataTableTemplates> = /*@__PURE__*/ createComponent<DataTableTemplatesElement, DataTableTemplatesEvents, Components.DataTableTemplates>({
+    tagName: 'data-table-templates',
+    elementClass: DataTableTemplatesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableTemplatesEvents,
+    defineCustomElement: defineDataTableTemplates,
 });
 
 export type DialogBasicEvents = NonNullable<unknown>;

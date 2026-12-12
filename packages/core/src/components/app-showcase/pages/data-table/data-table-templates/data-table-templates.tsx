@@ -1,0 +1,63 @@
+import { Component, Host, Prop, h } from "@stencil/core";
+import { SIMPLE_COLUMNS, DEMO_ROWS } from "../demo-data";
+
+@Component({
+  tag: "data-table-templates",
+  shadow: false,
+  scoped: true,
+})
+export class DataTableTemplates {
+  @Prop() textId: string;
+  @Prop() textTitle: string;
+
+  public code: any = {
+    basic: `<any-data-table [columns]="columns" [value]="rows"></any-data-table>`,
+    html: `<any-data-table
+  [columns]="columns"
+  [value]="rows"
+></any-data-table>`,
+    javascript: `const table = document.querySelector("any-data-table");
+table.columns = [
+  { field: "name", header: "Name", body: (row) => \`<strong>\${row.name}</strong>\` },
+  { field: "role", header: "Role" },
+  { field: "status", header: "Status", body: (row) => \`<span class="status">\${row.status}</span>\` },
+];`,
+  };
+
+  private columns = [
+    { ...SIMPLE_COLUMNS[0], body: (row: any) => <strong>{row.name}</strong> },
+    { ...SIMPLE_COLUMNS[1] },
+    {
+      ...SIMPLE_COLUMNS[2],
+      body: (row: any) => (
+        <span
+          class={`any-data-table-status any-data-table-status-${row.status.toLowerCase()}`}
+        >
+          {row.status}
+        </span>
+      ),
+    },
+  ];
+
+  render() {
+    return (
+      <Host>
+        <section class="py-4">
+          <app-docsectiontext textTitle={this.textTitle} textId={this.textId}>
+            <p>
+              Use a column body function when a field needs custom content such
+              as an icon, avatar, link or status chip.
+            </p>
+          </app-docsectiontext>
+          <div class="full-card">
+            <any-data-table
+              columns={this.columns}
+              value={DEMO_ROWS}
+            ></any-data-table>
+          </div>
+          <app-code code={this.code} selector="data-table-templates"></app-code>
+        </section>
+      </Host>
+    );
+  }
+}

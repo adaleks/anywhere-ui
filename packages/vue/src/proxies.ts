@@ -116,6 +116,38 @@ export const AnyContextmenu: StencilVueComponent<JSX.AnyContextmenu> = /*@__PURE
 ]);
 
 
+export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/ defineContainer<JSX.AnyDataTable>('any-data-table', undefined, [
+  'value',
+  'columns',
+  'rows',
+  'page',
+  'paginator',
+  'showCurrentPageReport',
+  'selectionMode',
+  'selection',
+  'dataKey',
+  'globalFilter',
+  'sortField',
+  'sortOrder',
+  'loading',
+  'scrollable',
+  'scrollViewportHeight',
+  'emptyMessage',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'sortChange',
+  'rowSelectionChange',
+  'pageChange'
+], [
+  'sortChange',
+  'rowSelectionChange',
+  'pageChange'
+]);
+
+
 export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defineContainer<JSX.AnyDialog>('any-dialog', undefined, [
   'visible',
   'header',
@@ -895,6 +927,54 @@ export const ContextmenuExamples: StencilVueComponent<JSX.ContextmenuExamples> =
 
 
 export const ContextmenuTable: StencilVueComponent<JSX.ContextmenuTable> = /*@__PURE__*/ defineContainer<JSX.ContextmenuTable>('contextmenu-table', undefined);
+
+
+export const DataTableBasic: StencilVueComponent<JSX.DataTableBasic> = /*@__PURE__*/ defineContainer<JSX.DataTableBasic>('data-table-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableFiltering: StencilVueComponent<JSX.DataTableFiltering> = /*@__PURE__*/ defineContainer<JSX.DataTableFiltering>('data-table-filtering', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableLoading: StencilVueComponent<JSX.DataTableLoading> = /*@__PURE__*/ defineContainer<JSX.DataTableLoading>('data-table-loading', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTablePagination: StencilVueComponent<JSX.DataTablePagination> = /*@__PURE__*/ defineContainer<JSX.DataTablePagination>('data-table-pagination', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableScrollable: StencilVueComponent<JSX.DataTableScrollable> = /*@__PURE__*/ defineContainer<JSX.DataTableScrollable>('data-table-scrollable', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableSelection: StencilVueComponent<JSX.DataTableSelection> = /*@__PURE__*/ defineContainer<JSX.DataTableSelection>('data-table-selection', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableSorting: StencilVueComponent<JSX.DataTableSorting> = /*@__PURE__*/ defineContainer<JSX.DataTableSorting>('data-table-sorting', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableTemplates: StencilVueComponent<JSX.DataTableTemplates> = /*@__PURE__*/ defineContainer<JSX.DataTableTemplates>('data-table-templates', undefined, [
+  'textId',
+  'textTitle'
+]);
 
 
 export const DialogBasic: StencilVueComponent<JSX.DialogBasic> = /*@__PURE__*/ defineContainer<JSX.DialogBasic>('dialog-basic', undefined);
