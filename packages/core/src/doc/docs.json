@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T21:14:43",
+  "timestamp": "2026-12-12T22:57:00",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -2221,6 +2221,7 @@
       ],
       "states": [],
       "dependents": [
+        "any-data-table",
         "any-listbox",
         "checkbox-basic",
         "checkbox-disabled",
@@ -2232,6 +2233,9 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-data-table": [
+          "any-checkbox"
+        ],
         "any-listbox": [
           "any-checkbox"
         ],
@@ -2693,6 +2697,759 @@
         ],
         "contextmenu-table": [
           "any-contextmenu"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/data-table/data-table.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-data-table",
+      "readme": "# any-data-table\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "columns",
+          "type": "DataTableColumn[]",
+          "complexType": {
+            "original": "DataTableColumn[]",
+            "resolved": "DataTableColumn[]",
+            "references": {
+              "DataTableColumn": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableColumn"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Column definitions.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "DataTableColumn[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dataKey",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-key",
+          "reflectToAttr": false,
+          "docs": "Property used to identify rows for selection.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "empty-message",
+          "reflectToAttr": false,
+          "docs": "Message shown when there are no rows.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No records found.\""
+            }
+          ],
+          "default": "\"No records found.\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "globalFilter",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "global-filter",
+          "reflectToAttr": false,
+          "docs": "Global filter applied to all columns.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"\""
+            }
+          ],
+          "default": "\"\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "loading",
+          "reflectToAttr": false,
+          "docs": "Loading state.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "page",
+          "reflectToAttr": false,
+          "docs": "Current page, 1-based.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "1"
+            }
+          ],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "paginator",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "paginator",
+          "reflectToAttr": false,
+          "docs": "Enables the paginator below the table.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyDataTablePassThroughOptions",
+          "complexType": {
+            "original": "AnyDataTablePassThroughOptions",
+            "resolved": "AnyDataTablePassThroughOptions",
+            "references": {
+              "AnyDataTablePassThroughOptions": {
+                "location": "import",
+                "path": "./data-table-pt",
+                "id": "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions",
+                "referenceLocation": "AnyDataTablePassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the data table sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyDataTablePassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "rows",
+          "reflectToAttr": false,
+          "docs": "Rows per page when pagination is enabled.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "10"
+            }
+          ],
+          "default": "10",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "scrollViewportHeight",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "scroll-viewport-height",
+          "reflectToAttr": false,
+          "docs": "Max height of the scroll container when scrollable is enabled.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"20rem\""
+            }
+          ],
+          "default": "\"20rem\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "scrollable",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "scrollable",
+          "reflectToAttr": false,
+          "docs": "Enables a fixed-height scroll container with a sticky header.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selection",
+          "type": "any[]",
+          "complexType": {
+            "original": "any[]",
+            "resolved": "any[]",
+            "references": {}
+          },
+          "mutable": true,
+          "reflectToAttr": false,
+          "docs": "Selected rows.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "any[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selectionMode",
+          "type": "\"multiple\" | \"single\"",
+          "complexType": {
+            "original": "\"single\" | \"multiple\"",
+            "resolved": "\"multiple\" | \"single\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "selection-mode",
+          "reflectToAttr": false,
+          "docs": "Enables single or multiple row selection.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "value": "multiple",
+              "type": "string"
+            },
+            {
+              "value": "single",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showCurrentPageReport",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-current-page-report",
+          "reflectToAttr": false,
+          "docs": "Shows the current page report in the paginator.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "sortField",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "sort-field",
+          "reflectToAttr": false,
+          "docs": "Field used for sorting.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "sortOrder",
+          "type": "-1 | 1",
+          "complexType": {
+            "original": "1 | -1",
+            "resolved": "-1 | 1",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "sort-order",
+          "reflectToAttr": false,
+          "docs": "Sort direction: 1 ascending, -1 descending.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "1"
+            }
+          ],
+          "default": "1",
+          "values": [
+            {
+              "value": "-1",
+              "type": "number"
+            },
+            {
+              "value": "1",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "any[]",
+          "complexType": {
+            "original": "any[]",
+            "resolved": "any[]",
+            "references": {}
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Rows to render.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "any[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "pageChange",
+          "detail": "{ page: number; rows: number; first: number; pageCount: number; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{\n    page: number;\n    rows: number;\n    first: number;\n    pageCount: number;\n  }",
+            "resolved": "{ page: number; rows: number; first: number; pageCount: number; }",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when the page changes.",
+          "docsTags": []
+        },
+        {
+          "event": "rowSelectionChange",
+          "detail": "DataTableSelectionEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableSelectionEvent",
+            "resolved": "DataTableSelectionEvent",
+            "references": {
+              "DataTableSelectionEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableSelectionEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when row selection changes.",
+          "docsTags": []
+        },
+        {
+          "event": "sortChange",
+          "detail": "DataTableSortEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableSortEvent",
+            "resolved": "DataTableSortEvent",
+            "references": {
+              "DataTableSortEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableSortEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when sorting changes.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "data-table-basic",
+        "data-table-filtering",
+        "data-table-loading",
+        "data-table-pagination",
+        "data-table-scrollable",
+        "data-table-selection",
+        "data-table-sorting",
+        "data-table-templates"
+      ],
+      "dependencies": [
+        "any-input-text",
+        "any-checkbox",
+        "any-paginator"
+      ],
+      "dependencyGraph": {
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "data-table-basic": [
+          "any-data-table"
+        ],
+        "data-table-filtering": [
+          "any-data-table"
+        ],
+        "data-table-loading": [
+          "any-data-table"
+        ],
+        "data-table-pagination": [
+          "any-data-table"
+        ],
+        "data-table-scrollable": [
+          "any-data-table"
+        ],
+        "data-table-selection": [
+          "any-data-table"
+        ],
+        "data-table-sorting": [
+          "any-data-table"
+        ],
+        "data-table-templates": [
+          "any-data-table"
         ]
       }
     },
@@ -8246,8 +9003,10 @@
       ],
       "states": [],
       "dependents": [
+        "any-data-table",
         "any-input-number",
         "any-listbox",
+        "data-table-filtering",
         "dialog-basic",
         "dialog-examples",
         "drawer-basic",
@@ -8260,10 +9019,16 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-data-table": [
+          "any-input-text"
+        ],
         "any-input-number": [
           "any-input-text"
         ],
         "any-listbox": [
+          "any-input-text"
+        ],
+        "data-table-filtering": [
           "any-input-text"
         ],
         "dialog-basic": [
@@ -12814,6 +13579,7 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "any-data-table",
         "paginator-basic",
         "paginator-controlled",
         "paginator-disabled",
@@ -12822,6 +13588,9 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-data-table": [
+          "any-paginator"
+        ],
         "paginator-basic": [
           "any-paginator"
         ],
@@ -16599,6 +17368,14 @@
         "contextmenu-basic",
         "contextmenu-examples",
         "contextmenu-table",
+        "data-table-basic",
+        "data-table-filtering",
+        "data-table-loading",
+        "data-table-pagination",
+        "data-table-scrollable",
+        "data-table-selection",
+        "data-table-sorting",
+        "data-table-templates",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions",
@@ -16752,6 +17529,30 @@
           "app-code"
         ],
         "contextmenu-table": [
+          "app-code"
+        ],
+        "data-table-basic": [
+          "app-code"
+        ],
+        "data-table-filtering": [
+          "app-code"
+        ],
+        "data-table-loading": [
+          "app-code"
+        ],
+        "data-table-pagination": [
+          "app-code"
+        ],
+        "data-table-scrollable": [
+          "app-code"
+        ],
+        "data-table-selection": [
+          "app-code"
+        ],
+        "data-table-sorting": [
+          "app-code"
+        ],
+        "data-table-templates": [
           "app-code"
         ],
         "dialog-basic": [
@@ -17869,6 +18670,14 @@
         "contextmenu-basic",
         "contextmenu-examples",
         "contextmenu-table",
+        "data-table-basic",
+        "data-table-filtering",
+        "data-table-loading",
+        "data-table-pagination",
+        "data-table-scrollable",
+        "data-table-selection",
+        "data-table-sorting",
+        "data-table-templates",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions",
@@ -18013,6 +18822,30 @@
           "app-docsectiontext"
         ],
         "contextmenu-table": [
+          "app-docsectiontext"
+        ],
+        "data-table-basic": [
+          "app-docsectiontext"
+        ],
+        "data-table-filtering": [
+          "app-docsectiontext"
+        ],
+        "data-table-loading": [
+          "app-docsectiontext"
+        ],
+        "data-table-pagination": [
+          "app-docsectiontext"
+        ],
+        "data-table-scrollable": [
+          "app-docsectiontext"
+        ],
+        "data-table-selection": [
+          "app-docsectiontext"
+        ],
+        "data-table-sorting": [
+          "app-docsectiontext"
+        ],
+        "data-table-templates": [
           "app-docsectiontext"
         ],
         "dialog-basic": [
@@ -20380,6 +21213,720 @@
         ],
         "any-contextmenu": [
           "any-menu"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-basic/data-table-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-basic",
+      "readme": "# data-table-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-basic": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-filtering/data-table-filtering.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-filtering",
+      "readme": "# data-table-filtering\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-input-text",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-filtering": [
+          "app-docsectiontext",
+          "any-input-text",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-loading/data-table-loading.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-loading",
+      "readme": "# data-table-loading\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-loading": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-pagination/data-table-pagination.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-pagination",
+      "readme": "# data-table-pagination\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-pagination": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-scrollable/data-table-scrollable.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-scrollable",
+      "readme": "# data-table-scrollable\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-scrollable": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-selection/data-table-selection.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-selection",
+      "readme": "# data-table-selection\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-selection": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-sorting/data-table-sorting.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-sorting",
+      "readme": "# data-table-sorting\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-sorting": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-templates/data-table-templates.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-templates",
+      "readme": "# data-table-templates\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-templates": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-text",
+          "any-checkbox",
+          "any-paginator"
         ],
         "app-code": [
           "any-button"
@@ -25574,15 +27121,35 @@
     }
   ],
   "typeLibrary": {
-    "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions": {
-      "declaration": "export interface AnyPaginatorPassThroughOptions extends PTOptions {\n  /** The paginator host. */\n  root?: PTSection;\n  /** The paginator content container. */\n  container?: PTSection;\n  /** The first-page button. */\n  first?: PTSection;\n  /** The previous-page button. */\n  previous?: PTSection;\n  /** The page-number list. */\n  pages?: PTSection;\n  /** A page-number button. */\n  page?: PTSection;\n  /** The active page-number button. */\n  current?: PTSection;\n  /** The next-page button. */\n  next?: PTSection;\n  /** The last-page button. */\n  last?: PTSection;\n  /** The rows-per-page container. */\n  rowsPerPage?: PTSection;\n  /** The rows-per-page select. */\n  rowsPerPageDropdown?: PTSection;\n  /** The current-page report. */\n  report?: PTSection;\n}",
-      "docstring": "Pass Through options for the paginator.",
-      "path": "src/components/paginator/paginator-pt.ts"
+    "src/components/data-table/data-table.tsx::DataTableColumn": {
+      "declaration": "export interface DataTableColumn {\n  field?: string;\n  header: string;\n  sortable?: boolean;\n  filter?: boolean;\n  width?: string;\n  align?: \"left\" | \"center\" | \"right\";\n  body?: (row: any, column: DataTableColumn) => any;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions": {
+      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** Column filter input. */\n  filter?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The selection cell/checkbox. */\n  selection?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
+      "docstring": "Pass Through options for the data table.",
+      "path": "src/components/data-table/data-table-pt.ts"
     },
     "src/utils/styles.ts::AnywhereStyle": {
       "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
       "docstring": "",
       "path": "src/utils/styles.ts"
+    },
+    "src/components/data-table/data-table.tsx::DataTableSortEvent": {
+      "declaration": "export interface DataTableSortEvent {\n  field: string;\n  order: 1 | -1;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table.tsx::DataTableSelectionEvent": {
+      "declaration": "export interface DataTableSelectionEvent {\n  selection: any[];\n  row?: any;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions": {
+      "declaration": "export interface AnyPaginatorPassThroughOptions extends PTOptions {\n  /** The paginator host. */\n  root?: PTSection;\n  /** The paginator content container. */\n  container?: PTSection;\n  /** The first-page button. */\n  first?: PTSection;\n  /** The previous-page button. */\n  previous?: PTSection;\n  /** The page-number list. */\n  pages?: PTSection;\n  /** A page-number button. */\n  page?: PTSection;\n  /** The active page-number button. */\n  current?: PTSection;\n  /** The next-page button. */\n  next?: PTSection;\n  /** The last-page button. */\n  last?: PTSection;\n  /** The rows-per-page container. */\n  rowsPerPage?: PTSection;\n  /** The rows-per-page select. */\n  rowsPerPageDropdown?: PTSection;\n  /** The current-page report. */\n  report?: PTSection;\n}",
+      "docstring": "Pass Through options for the paginator.",
+      "path": "src/components/paginator/paginator-pt.ts"
     },
     "src/components/paginator/paginator.tsx::PaginatorPageChangeEvent": {
       "declaration": "export interface PaginatorPageChangeEvent {\n  /** Current page, 1-based. */\n  page: number;\n  /** Zero-based index of the first record. */\n  first: number;\n  /** Number of rows per page. */\n  rows: number;\n  /** Total number of pages. */\n  pageCount: number;\n}",

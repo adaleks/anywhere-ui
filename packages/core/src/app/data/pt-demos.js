@@ -182,6 +182,19 @@ export const PT_DEMOS = {
 `,
     selector: "any-ripple-effect",
   },
+  "any-data-table": {
+    html: `<any-data-table></any-data-table>`,
+    props: {
+      columns: [
+        { field: "name", header: "Name", sortable: true },
+        { field: "role", header: "Role" },
+      ],
+      value: [
+        { name: "Ada", role: "Engineer" },
+        { name: "Grace", role: "Admiral" },
+      ],
+    },
+  },
   "any-paginator": {
     html: `<any-paginator></any-paginator>`,
     props: {

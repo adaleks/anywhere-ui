@@ -37,6 +37,7 @@
 
 ### Used by
 
+ - [any-data-table](../data-table)
  - [paginator-basic](../app-showcase/pages/paginator/paginator-basic)
  - [paginator-controlled](../app-showcase/pages/paginator/paginator-controlled)
  - [paginator-disabled](../app-showcase/pages/paginator/paginator-disabled)
@@ -46,6 +47,7 @@
 ### Graph
 ```mermaid
 graph TD;
+  any-data-table --> any-paginator
   paginator-basic --> any-paginator
   paginator-controlled --> any-paginator
   paginator-disabled --> any-paginator

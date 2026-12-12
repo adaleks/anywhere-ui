@@ -106,8 +106,10 @@ The input element, or null if not found.
 
 ### Used by
 
+ - [any-data-table](../data-table)
  - [any-input-number](../input-number)
  - [any-listbox](../listbox)
+ - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
  - [drawer-basic](../app-showcase/pages/drawer/drawer-basic)
@@ -121,8 +123,10 @@ The input element, or null if not found.
 ### Graph
 ```mermaid
 graph TD;
+  any-data-table --> any-input-text
   any-input-number --> any-input-text
   any-listbox --> any-input-text
+  data-table-filtering --> any-input-text
   dialog-basic --> any-input-text
   dialog-examples --> any-input-text
   drawer-basic --> any-input-text

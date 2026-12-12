@@ -121,6 +121,24 @@ export function mountShellExample(host, id, config = {}) {
       host.appendChild(contextmenu);
       break;
     }
+    case "data-table": {
+      const table = document.createElement("any-data-table");
+      table.columns = config.columns || [
+        { field: "name", header: "Name", sortable: true, filter: true },
+        { field: "role", header: "Role" },
+      ];
+      table.value = config.value || [
+        { name: "Ada", role: "Engineer" },
+        { name: "Grace", role: "Admiral" },
+        { name: "Linus", role: "Engineer" },
+      ];
+      table.selectionMode = config.selectionMode || "multiple";
+      table.dataKey = config.dataKey || "name";
+      table.paginator = config.paginator ?? true;
+      table.showCurrentPageReport = config.showCurrentPageReport ?? true;
+      host.appendChild(table);
+      break;
+    }
     case "paginator": {
       const paginator = document.createElement("any-paginator");
       paginator.totalRecords = config.totalRecords ?? 42;

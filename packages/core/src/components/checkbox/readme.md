@@ -93,6 +93,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [any-data-table](../data-table)
  - [any-listbox](../listbox)
  - [checkbox-basic](../app-showcase/pages/checkbox/checkbox-basic)
  - [checkbox-disabled](../app-showcase/pages/checkbox/checkbox-disabled)
@@ -105,6 +106,7 @@ Type: `Promise<void>`
 ### Graph
 ```mermaid
 graph TD;
+  any-data-table --> any-checkbox
   any-listbox --> any-checkbox
   checkbox-basic --> any-checkbox
   checkbox-disabled --> any-checkbox

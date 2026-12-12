@@ -1,0 +1,29 @@
+import AbstractView from "../AbstractView.js";
+
+export default class extends AbstractView {
+  constructor(params) {
+    super(params);
+    this.setTitle("DataTable");
+  }
+
+  executeScript() {
+    this.appDoc = document.querySelector("#app-doc");
+    this.appDoc.apiDocs = ["any-data-table"];
+    this.appDoc.docs = [
+      { id: "basic", label: "Basic", component: "data-table-basic" },
+      { id: "sorting", label: "Sorting", component: "data-table-sorting" },
+      { id: "filtering", label: "Filtering", component: "data-table-filtering" },
+      { id: "selection", label: "Selection", component: "data-table-selection" },
+      { id: "pagination", label: "Pagination", component: "data-table-pagination" },
+      { id: "templates", label: "Templates", component: "data-table-templates" },
+      { id: "scrollable", label: "Scrollable", component: "data-table-scrollable" },
+      { id: "loading", label: "Loading and empty", component: "data-table-loading" },
+    ];
+  }
+
+  async getHtml() {
+    return fetch("app/views/DataTable/DataTable.html").then((data) => {
+      return data.text();
+    });
+  }
+}

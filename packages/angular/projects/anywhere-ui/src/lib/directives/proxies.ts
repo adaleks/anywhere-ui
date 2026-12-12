@@ -217,6 +217,50 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'globalFilter', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selection', 'selectionMode', 'showCurrentPageReport', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value']
+})
+@Component({
+  selector: 'any-data-table',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'globalFilter', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selection', 'selectionMode', 'showCurrentPageReport', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
+  outputs: ['sortChange', 'rowSelectionChange', 'pageChange'],
+  standalone: false
+})
+export class AnyDataTable {
+  protected el: HTMLAnyDataTableElement;
+  @Output() sortChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSortEvent>>();
+  @Output() rowSelectionChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSelectionEvent>>();
+  @Output() pageChange = new EventEmitter<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyDataTableCustomEvent } from '@anywhere-ui/core';
+import type { DataTableSortEvent as IAnyDataTableDataTableSortEvent } from '@anywhere-ui/core';
+import type { DataTableSelectionEvent as IAnyDataTableDataTableSelectionEvent } from '@anywhere-ui/core';
+
+export declare interface AnyDataTable extends Components.AnyDataTable {
+  /**
+   * Emitted when sorting changes.
+   */
+  sortChange: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSortEvent>>;
+  /**
+   * Emitted when row selection changes.
+   */
+  rowSelectionChange: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSelectionEvent>>;
+  /**
+   * Emitted when the page changes.
+   */
+  pageChange: EventEmitter<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
   methods: ['open', 'close', 'toggle']
 })
@@ -1924,6 +1968,190 @@ export class ContextmenuTable {
 
 
 export declare interface ContextmenuTable extends Components.ContextmenuTable {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableBasic {
+  protected el: HTMLDataTableBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableBasic extends Components.DataTableBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-filtering',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableFiltering {
+  protected el: HTMLDataTableFilteringElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableFiltering extends Components.DataTableFiltering {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-loading',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableLoading {
+  protected el: HTMLDataTableLoadingElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableLoading extends Components.DataTableLoading {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-pagination',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTablePagination {
+  protected el: HTMLDataTablePaginationElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTablePagination extends Components.DataTablePagination {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-scrollable',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableScrollable {
+  protected el: HTMLDataTableScrollableElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableScrollable extends Components.DataTableScrollable {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-selection',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableSelection {
+  protected el: HTMLDataTableSelectionElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableSelection extends Components.DataTableSelection {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-sorting',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableSorting {
+  protected el: HTMLDataTableSortingElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableSorting extends Components.DataTableSorting {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-templates',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableTemplates {
+  protected el: HTMLDataTableTemplatesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableTemplates extends Components.DataTableTemplates {}
 
 
 @ProxyCmp({

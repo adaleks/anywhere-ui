@@ -54,6 +54,14 @@
  - [contextmenu-basic](../../pages/contextmenu/contextmenu-basic)
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
+ - [data-table-basic](../../pages/data-table/data-table-basic)
+ - [data-table-filtering](../../pages/data-table/data-table-filtering)
+ - [data-table-loading](../../pages/data-table/data-table-loading)
+ - [data-table-pagination](../../pages/data-table/data-table-pagination)
+ - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
+ - [data-table-selection](../../pages/data-table/data-table-selection)
+ - [data-table-sorting](../../pages/data-table/data-table-sorting)
+ - [data-table-templates](../../pages/data-table/data-table-templates)
  - [dialog-basic](../../pages/dialog/dialog-basic)
  - [dialog-examples](../../pages/dialog/dialog-examples)
  - [dialog-positions](../../pages/dialog/dialog-positions)
@@ -151,6 +159,14 @@ graph TD;
   contextmenu-basic --> app-docsectiontext
   contextmenu-examples --> app-docsectiontext
   contextmenu-table --> app-docsectiontext
+  data-table-basic --> app-docsectiontext
+  data-table-filtering --> app-docsectiontext
+  data-table-loading --> app-docsectiontext
+  data-table-pagination --> app-docsectiontext
+  data-table-scrollable --> app-docsectiontext
+  data-table-selection --> app-docsectiontext
+  data-table-sorting --> app-docsectiontext
+  data-table-templates --> app-docsectiontext
   dialog-basic --> app-docsectiontext
   dialog-examples --> app-docsectiontext
   dialog-positions --> app-docsectiontext

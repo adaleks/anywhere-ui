@@ -66,7 +66,7 @@
   };
   let activeId = $state(initialSectionId());
   let shellHost = $state<HTMLElement>();
-  const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator"];
+  const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator", "data-table"];
   const shellExample = (node: HTMLElement, params: any) => {
     mountShellExample(node, params.id, params.config);
     return {
