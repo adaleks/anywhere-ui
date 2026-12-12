@@ -1,95 +1,70 @@
 # @anywhere-ui/vue
 
-AnywhereUI integration for Vue 3 apps.
+Vue 3 bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). The plugin registers every Web Component as a Vue component and adds typed props, `v-model` and event handling.
 
-@anywhere-ui/vue combines the core AnywhereUI experience with the tooling and APIs that are tailored to Vue 3 Developers.
+## Documentation
 
-## AnywhereUI Web Components for Vue 3
+- [Component showcase and API docs](https://adaleks.github.io/anywhere-ui-showcase-production/)
+- [Interactive Vue examples](https://adaleks.github.io/anywhere-ui-examples-production/vue/)
 
-These are AnywhereUI Web Components specifically build for Vue 3.
+## Install
 
-## Style
-
-The css dependencies should be imported in `main.js` or if use typescript `main.ts` file
-
-```ts
-import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+```bash
+npm install @anywhere-ui/vue @anywhere-ui/core
 ```
 
-## Usage
-
-Add this package to your project:
-
-```shell
-npm install @anywhere-ui/vue
-```
-
-Or:
-
-```shell
-yarn add @anywhere-ui/vue
-```
-
-Edit the `main.js` or if use typescript `main.ts` file like this:
+## Setup
 
 ```ts
 import { createApp } from "vue";
+import { AnywhereUIVue } from "@anywhere-ui/vue";
+import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
 import App from "./App.vue";
-import { AnywhereUIVue } from "@anywhere-ui/vue";
 
-const app = createApp(rootComponent)
-  .use(AnywhereUIVue as any)
-  .use(router);
+const app = createApp(App);
 
-router.isReady().then(() => {
-  app.mount("#app");
-});
+app.use(AnywhereUIVue as any);
+app.mount("#app");
 ```
 
-Import the component(s) you want to use:
+The plugin accepts the global AnywhereUI config as a second argument:
 
 ```ts
-import { AnyCheckbox } from "@anywhere-ui/vue";
-```
-
-Use it in your template as any Vue component:
-
-```tsx
-<AnyCheckbox checked="true" label="Vue"></AnyCheckbox>
-```
-
-## Config
-
-AnywhereUI Config provides a way to change the properties of components globally across an app. It can set the ripple effect, app mode, animations, and more.
-
-### Global Config
-
-To override the initial AnywhereUI config for the app, provide your config object as an additional parameter when installing the `AnywhereUIVue` plugin:
-
-```ts
-import { AnywhereUIVue } from "@anywhere-ui/vue";
-
-createApp(App).use(AnywhereUIVueVue as any, {
+app.use(AnywhereUIVue as any, {
   rippleEffect: false,
 });
 ```
 
-## Config Options
+| Config         | Type    | Default | Description                               |
+| -------------- | ------- | ------- | ----------------------------------------- |
+| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components. |
 
-Below is a list of config options that AnywhereUI uses.
+## Usage
 
-| Config       | Type    | Default | Description                                     |
-| ------------ | ------- | ------- | ----------------------------------------------- |
-| rippleEffect | boolean | true    | If `true` adds ripple effect to the components. |
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { AnyButton, AnyCheckbox, AnyInputText } from "@anywhere-ui/vue";
 
-## Build
+const name = ref("");
+const accepted = ref(false);
+</script>
 
-```bash
-npm run build
+<template>
+  <AnyInputText v-model="name" label="Name" />
+  <AnyCheckbox
+    :checked="accepted"
+    label="Accept terms"
+    @value-change="accepted = $event.detail"
+  />
+  <AnyButton label="Save" @a-on-click="save" />
+</template>
 ```
 
-## How to release a new version
+## Events
 
-- Build the core package
-- Run build on this package
-- Publish
+Bind custom events with Vue's `@` syntax, for example `@a-on-click`, `@value-change`, `@visible-change` and `@a-on-item-select`.
+
+## License
+
+MIT © [Adaleks Technology](https://github.com/adaleks)

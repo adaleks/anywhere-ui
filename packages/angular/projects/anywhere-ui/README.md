@@ -1,94 +1,85 @@
 # @anywhere-ui/angular
 
-AnywhereUI integration for Angular apps.
+Angular bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). The package wraps every Web Component as an Angular component and adds typed inputs, outputs and `ngModel` support.
 
-@anywhere-ui/angular combines the core AnywhereUI experience with the tooling and APIs that are tailored to Angular Developers.
+## Documentation
 
-## Angular
-
-Angular has a pretty good story for integration with web components but there are a few issues with the developer experience. If you want to know what the story is without the bindings go here: https://stenciljs.com/docs/angular.
-
-With bindings the web components get wrapped in an Angular component and then immediately become available as Angular Components. Some of the advantages of doing this are that you get types for your components and you also get the ability to use ngmodel on inputs. Your developers then consuming your web components from Angular applications import an actual Angular Library and to them it feels as though they are interacting with Angular components.
+- [Component showcase and API docs](https://adaleks.github.io/anywhere-ui-showcase-production/)
+- [Interactive Angular examples](https://adaleks.github.io/anywhere-ui-examples-production/angular/)
 
 ## Install
 
 ```bash
-npm install @anywhere-ui/angular
+npm install @anywhere-ui/angular @anywhere-ui/core
 ```
 
-## Style
+Angular 18 or newer is supported.
 
-The css dependencies should be added in `angular.json` file
+## Styles
+
+Add the core stylesheet to the `styles` array in `angular.json`:
 
 ```json
 {
-  ...
-
   "build": {
-    ...
-
     "options": {
       "styles": [
-          "./node_modules/@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css"
-      ],
+        "node_modules/@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css"
+      ]
     }
   },
-  ...
-
   "test": {
     "styles": [
-        "./node_modules/@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css"
-    ],
+      "node_modules/@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css"
+    ]
   }
-
-  ...
-
 }
 ```
 
 ## Usage
 
 ```ts
-import { AnywhereUiModule } from '@anywhere-ui/angular';
+import { BrowserModule } from "@angular/platform-browser";
+import { NgModule } from "@angular/core";
+import { AnywhereUiModule } from "@anywhere-ui/angular";
+
+import { AppComponent } from "./app.component";
 
 @NgModule({
-  ...
-  imports: [
-    AnywhereUiModule.forRoot(),
-  ],
-  ...
+  declarations: [AppComponent],
+  imports: [BrowserModule, AnywhereUiModule.forRoot()],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
 ```
 
-## Config
+```html
+<any-button label="Save" (aOnClick)="save()"></any-button>
+<any-checkbox label="Accept terms" [(ngModel)]="accepted"></any-checkbox>
+```
 
-AnywhereUI Config provides a way to change the properties of components globally across an app. It can set the ripple effect, app mode, animations, and more.
+## Global config
 
-### Global Config
-
-To override the initial AnywhereUI config for the app, provide a config in `AnywhereUiModule.forRoot` in the `app.module.ts` file.
+`AnywhereUiModule.forRoot()` accepts the global AnywhereUI config:
 
 ```ts
-import { AnywhereUiModule } from '@anywhere-ui/angular';
+import { AnywhereUiModule } from "@anywhere-ui/angular";
 
 @NgModule({
-  ...
   imports: [
     BrowserModule,
     AnywhereUiModule.forRoot({
       rippleEffect: false,
     }),
-    AppRoutingModule
   ],
-  ...
 })
+export class AppModule {}
 ```
 
-## Config Options
+| Config         | Type    | Default | Description                                     |
+| -------------- | ------- | ------- | ----------------------------------------------- |
+| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components.       |
 
-Below is a list of config options that AnywhereUI uses.
+## License
 
-| Config       | Type    | Default | Description                                     |
-| ------------ | ------- | ------- | ----------------------------------------------- |
-| rippleEffect | boolean | true    | If `true` adds ripple effect to the components. |
+MIT © [Adaleks Technology](https://github.com/adaleks)
