@@ -197,3 +197,115 @@
         }
     }
 }
+@media screen and (max-width: 640px) {
+    .layout-topbar {
+        width: 100%;
+        box-sizing: border-box;
+        margin-left: 0;
+        padding: 0 0.75rem;
+
+        .landing-topbar-actions {
+            gap: 0.25rem;
+            margin-left: auto;
+        }
+
+        .menu-button {
+            margin-left: 0;
+        }
+
+        .buyMeACoffee {
+            display: none;
+        }
+    }
+
+    .doc-component,
+    .doc-component-top,
+    .doc-tabpanels,
+    .doc-tabpanel,
+    .doc-main {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .doc-component-top {
+        width: 100%;
+        margin: 0 0 1.25rem 0;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .doc-tabmenu {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        padding-bottom: 0.25rem;
+
+        li {
+            flex: 0 0 auto;
+
+            button {
+                min-width: 0;
+                padding: 0.7rem 0.55rem;
+                font-size: 0.78rem;
+                letter-spacing: 0.04em;
+                white-space: nowrap;
+            }
+        }
+    }
+
+    .doc-component .doc-component-top .doc-tabmenu li button {
+        min-width: 0;
+        padding: 0.7rem 0.55rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+    }
+    .app-demoactions {
+        margin-left: 0;
+    }
+
+    .doc-hero {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .doc-chips {
+        flex-wrap: wrap;
+    }
+
+    .pt-reference__table-wrap,
+    .doc-section table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .doc-section-code pre,
+    .doc-section-code code {
+        max-width: 100%;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .doc-section-code code {
+        overflow-x: hidden;
+    }
+}
+@media screen and (max-width: 960px) {
+    .layout-topbar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .layout-topbar .buyMeACoffee {
+        display: none;
+    }
+
+    .layout-topbar .landing-github {
+        display: none;
+    }
+}

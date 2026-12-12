@@ -108,3 +108,39 @@
     font-size: 11px;
   }
 }
+@media screen and (max-width: 640px) {
+  :host {
+    .doc-component .doc-component-top {
+      width: 100%;
+      margin: 0 0 1.25rem 0;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .doc-tabmenu {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      padding-bottom: 0.25rem;
+
+      li {
+        flex: 0 0 auto;
+
+        button {
+          min-width: 0;
+          padding: 0.7rem 0.55rem;
+          font-size: 0.78rem;
+          letter-spacing: 0.04em;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    .app-demoactions {
+      margin: 0;
+    }
+  }
+}
