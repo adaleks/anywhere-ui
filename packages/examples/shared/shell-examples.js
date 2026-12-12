@@ -121,6 +121,15 @@ export function mountShellExample(host, id, config = {}) {
       host.appendChild(contextmenu);
       break;
     }
+    case "date-picker": {
+      const picker = document.createElement("any-date-picker");
+      picker.value = config.value ? new Date(config.value) : new Date(2024, 5, 10);
+      picker.selectionMode = config.selectionMode || "single";
+      picker.placeholder = config.placeholder || "Select a date";
+      picker.showButtonBar = config.showButtonBar ?? true;
+      host.appendChild(picker);
+      break;
+    }
     case "data-table": {
       const table = document.createElement("any-data-table");
       table.columns = config.columns || [

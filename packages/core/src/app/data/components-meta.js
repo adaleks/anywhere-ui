@@ -35,6 +35,13 @@ export const COMPONENTS = [
     description: "Multi line text input with auto resize and float labels.",
   },
   {
+    name: "DatePicker",
+    path: "/date-picker",
+    category: "Form",
+    icon: "fa-solid:calendar-alt",
+    description: "Calendar date and range selection with limits and locales.",
+  },
+  {
     name: "InputNumber",
     path: "/input-number",
     category: "Form",

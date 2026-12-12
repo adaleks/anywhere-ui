@@ -148,6 +148,33 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
 ]);
 
 
+export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__*/ defineContainer<JSX.AnyDatePicker>('any-date-picker', undefined, [
+  'value',
+  'selectionMode',
+  'placeholder',
+  'disabled',
+  'readonly',
+  'minDate',
+  'maxDate',
+  'disabledDates',
+  'locale',
+  'firstDayOfWeek',
+  'showButtonBar',
+  'inputId',
+  'ariaLabel',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'valueChange',
+  'visibleChange'
+], [
+  'valueChange',
+  'visibleChange'
+]);
+
+
 export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defineContainer<JSX.AnyDialog>('any-dialog', undefined, [
   'visible',
   'header',
@@ -972,6 +999,42 @@ export const DataTableSorting: StencilVueComponent<JSX.DataTableSorting> = /*@__
 
 
 export const DataTableTemplates: StencilVueComponent<JSX.DataTableTemplates> = /*@__PURE__*/ defineContainer<JSX.DataTableTemplates>('data-table-templates', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerBasic: StencilVueComponent<JSX.DatePickerBasic> = /*@__PURE__*/ defineContainer<JSX.DatePickerBasic>('date-picker-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerDisabled: StencilVueComponent<JSX.DatePickerDisabled> = /*@__PURE__*/ defineContainer<JSX.DatePickerDisabled>('date-picker-disabled', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerFooter: StencilVueComponent<JSX.DatePickerFooter> = /*@__PURE__*/ defineContainer<JSX.DatePickerFooter>('date-picker-footer', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerLocale: StencilVueComponent<JSX.DatePickerLocale> = /*@__PURE__*/ defineContainer<JSX.DatePickerLocale>('date-picker-locale', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerMinmax: StencilVueComponent<JSX.DatePickerMinmax> = /*@__PURE__*/ defineContainer<JSX.DatePickerMinmax>('date-picker-minmax', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerRange: StencilVueComponent<JSX.DatePickerRange> = /*@__PURE__*/ defineContainer<JSX.DatePickerRange>('date-picker-range', undefined, [
   'textId',
   'textTitle'
 ]);

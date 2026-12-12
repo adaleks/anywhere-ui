@@ -17,6 +17,7 @@ import { AnyButton as AnyButtonElement, defineCustomElement as defineAnyButton }
 import { AnyCheckbox as AnyCheckboxElement, defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
 import { AnyContextmenu as AnyContextmenuElement, defineCustomElement as defineAnyContextmenu } from '@anywhere-ui/core/dist/components/any-contextmenu.js';
 import { AnyDataTable as AnyDataTableElement, defineCustomElement as defineAnyDataTable } from '@anywhere-ui/core/dist/components/any-data-table.js';
+import { AnyDatePicker as AnyDatePickerElement, defineCustomElement as defineAnyDatePicker } from '@anywhere-ui/core/dist/components/any-date-picker.js';
 import { AnyDialog as AnyDialogElement, defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/components/any-dialog.js';
 import { AnyDrawer as AnyDrawerElement, defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement, defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
@@ -81,6 +82,12 @@ import { DataTableScrollable as DataTableScrollableElement, defineCustomElement 
 import { DataTableSelection as DataTableSelectionElement, defineCustomElement as defineDataTableSelection } from '@anywhere-ui/core/dist/components/data-table-selection.js';
 import { DataTableSorting as DataTableSortingElement, defineCustomElement as defineDataTableSorting } from '@anywhere-ui/core/dist/components/data-table-sorting.js';
 import { DataTableTemplates as DataTableTemplatesElement, defineCustomElement as defineDataTableTemplates } from '@anywhere-ui/core/dist/components/data-table-templates.js';
+import { DatePickerBasic as DatePickerBasicElement, defineCustomElement as defineDatePickerBasic } from '@anywhere-ui/core/dist/components/date-picker-basic.js';
+import { DatePickerDisabled as DatePickerDisabledElement, defineCustomElement as defineDatePickerDisabled } from '@anywhere-ui/core/dist/components/date-picker-disabled.js';
+import { DatePickerFooter as DatePickerFooterElement, defineCustomElement as defineDatePickerFooter } from '@anywhere-ui/core/dist/components/date-picker-footer.js';
+import { DatePickerLocale as DatePickerLocaleElement, defineCustomElement as defineDatePickerLocale } from '@anywhere-ui/core/dist/components/date-picker-locale.js';
+import { DatePickerMinmax as DatePickerMinmaxElement, defineCustomElement as defineDatePickerMinmax } from '@anywhere-ui/core/dist/components/date-picker-minmax.js';
+import { DatePickerRange as DatePickerRangeElement, defineCustomElement as defineDatePickerRange } from '@anywhere-ui/core/dist/components/date-picker-range.js';
 import { DialogBasic as DialogBasicElement, defineCustomElement as defineDialogBasic } from '@anywhere-ui/core/dist/components/dialog-basic.js';
 import { DialogExamples as DialogExamplesElement, defineCustomElement as defineDialogExamples } from '@anywhere-ui/core/dist/components/dialog-examples.js';
 import { DialogPositions as DialogPositionsElement, defineCustomElement as defineDialogPositions } from '@anywhere-ui/core/dist/components/dialog-positions.js';
@@ -149,7 +156,7 @@ import { TooltipExamples as TooltipExamplesElement, defineCustomElement as defin
 import { TooltipPositions as TooltipPositionsElement, defineCustomElement as defineTooltipPositions } from '@anywhere-ui/core/dist/components/tooltip-positions.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -263,6 +270,23 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
       onPageChange: 'pageChange'
     } as AnyDataTableEvents,
     defineCustomElement: defineAnyDataTable,
+});
+
+export type AnyDatePickerEvents = {
+  onValueChange: EventName<AnyDatePickerCustomEvent<Date | Date[] | null>>,
+  onVisibleChange: EventName<AnyDatePickerCustomEvent<boolean>>
+};
+
+export const AnyDatePicker: StencilReactComponent<AnyDatePickerElement, AnyDatePickerEvents, Components.AnyDatePicker> = /*@__PURE__*/ createComponent<AnyDatePickerElement, AnyDatePickerEvents, Components.AnyDatePicker>({
+    tagName: 'any-date-picker',
+    elementClass: AnyDatePickerElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onValueChange: 'valueChange',
+      onVisibleChange: 'visibleChange'
+    } as AnyDatePickerEvents,
+    defineCustomElement: defineAnyDatePicker,
 });
 
 export type AnyDialogEvents = {
@@ -1147,6 +1171,72 @@ export const DataTableTemplates: StencilReactComponent<DataTableTemplatesElement
     react: React,
     events: {} as DataTableTemplatesEvents,
     defineCustomElement: defineDataTableTemplates,
+});
+
+export type DatePickerBasicEvents = NonNullable<unknown>;
+
+export const DatePickerBasic: StencilReactComponent<DatePickerBasicElement, DatePickerBasicEvents, Components.DatePickerBasic> = /*@__PURE__*/ createComponent<DatePickerBasicElement, DatePickerBasicEvents, Components.DatePickerBasic>({
+    tagName: 'date-picker-basic',
+    elementClass: DatePickerBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DatePickerBasicEvents,
+    defineCustomElement: defineDatePickerBasic,
+});
+
+export type DatePickerDisabledEvents = NonNullable<unknown>;
+
+export const DatePickerDisabled: StencilReactComponent<DatePickerDisabledElement, DatePickerDisabledEvents, Components.DatePickerDisabled> = /*@__PURE__*/ createComponent<DatePickerDisabledElement, DatePickerDisabledEvents, Components.DatePickerDisabled>({
+    tagName: 'date-picker-disabled',
+    elementClass: DatePickerDisabledElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DatePickerDisabledEvents,
+    defineCustomElement: defineDatePickerDisabled,
+});
+
+export type DatePickerFooterEvents = NonNullable<unknown>;
+
+export const DatePickerFooter: StencilReactComponent<DatePickerFooterElement, DatePickerFooterEvents, Components.DatePickerFooter> = /*@__PURE__*/ createComponent<DatePickerFooterElement, DatePickerFooterEvents, Components.DatePickerFooter>({
+    tagName: 'date-picker-footer',
+    elementClass: DatePickerFooterElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DatePickerFooterEvents,
+    defineCustomElement: defineDatePickerFooter,
+});
+
+export type DatePickerLocaleEvents = NonNullable<unknown>;
+
+export const DatePickerLocale: StencilReactComponent<DatePickerLocaleElement, DatePickerLocaleEvents, Components.DatePickerLocale> = /*@__PURE__*/ createComponent<DatePickerLocaleElement, DatePickerLocaleEvents, Components.DatePickerLocale>({
+    tagName: 'date-picker-locale',
+    elementClass: DatePickerLocaleElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DatePickerLocaleEvents,
+    defineCustomElement: defineDatePickerLocale,
+});
+
+export type DatePickerMinmaxEvents = NonNullable<unknown>;
+
+export const DatePickerMinmax: StencilReactComponent<DatePickerMinmaxElement, DatePickerMinmaxEvents, Components.DatePickerMinmax> = /*@__PURE__*/ createComponent<DatePickerMinmaxElement, DatePickerMinmaxEvents, Components.DatePickerMinmax>({
+    tagName: 'date-picker-minmax',
+    elementClass: DatePickerMinmaxElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DatePickerMinmaxEvents,
+    defineCustomElement: defineDatePickerMinmax,
+});
+
+export type DatePickerRangeEvents = NonNullable<unknown>;
+
+export const DatePickerRange: StencilReactComponent<DatePickerRangeElement, DatePickerRangeEvents, Components.DatePickerRange> = /*@__PURE__*/ createComponent<DatePickerRangeElement, DatePickerRangeEvents, Components.DatePickerRange>({
+    tagName: 'date-picker-range',
+    elementClass: DatePickerRangeElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DatePickerRangeEvents,
+    defineCustomElement: defineDatePickerRange,
 });
 
 export type DialogBasicEvents = NonNullable<unknown>;

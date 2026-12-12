@@ -26,6 +26,7 @@ import { defineCustomElement as defineTabView } from "@anywhere-ui/core/dist/com
 import { defineCustomElement as defineVirtualScroller } from "@anywhere-ui/core/dist/components/any-virtual-scroller.js";
 import { defineCustomElement as definePaginator } from "@anywhere-ui/core/dist/components/any-paginator.js";
 import { defineCustomElement as defineDataTable } from "@anywhere-ui/core/dist/components/any-data-table.js";
+import { defineCustomElement as defineDatePicker } from "@anywhere-ui/core/dist/components/any-date-picker.js";
 
 defineBadgeOverlay();
 defineBadge();
@@ -46,6 +47,7 @@ defineTabView();
 defineVirtualScroller();
 definePaginator();
 defineDataTable();
+defineDatePicker();
 defineBreadcrumb();
 defineContextmenu();
 defineDialog();

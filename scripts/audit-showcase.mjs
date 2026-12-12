@@ -28,6 +28,7 @@ const audited = [
   ["Toast", "any-toast", "/toast"],
   ["Paginator", "any-paginator", "/paginator"],
   ["DataTable", "any-data-table", "/data-table"],
+  ["DatePicker", "any-date-picker", "/date-picker"],
 ];
 
 for (const [name, tag, path] of audited) {

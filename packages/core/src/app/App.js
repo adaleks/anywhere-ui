@@ -186,6 +186,10 @@ const router = async () => {
       view: InputNumber,
     },
     {
+      path: "/date-picker",
+      view: DatePicker,
+    },
+    {
       path: "/input-switch",
       view: InputSwitch,
     },
