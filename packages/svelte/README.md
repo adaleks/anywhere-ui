@@ -3,6 +3,11 @@
 Svelte 5 bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui), with wrapper components
 for every web component.
 
+## Documentation
+
+- [Component showcase and API docs](https://adaleks.github.io/anywhere-ui-showcase-production/)
+- [Interactive Svelte examples](https://adaleks.github.io/anywhere-ui-examples-production/svelte/)
+
 ## Install
 
 ```bash

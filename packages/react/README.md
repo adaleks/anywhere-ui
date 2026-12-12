@@ -1,79 +1,84 @@
-# React
+# @anywhere-ui/react
 
-React has a difficult story with web components. Their documentation shows the simplest possible example but more than likely you will want to pass more than strings to your component. If you want to know what the story is without the bindings go here: https://stenciljs.com/docs/react.
+React 18/19 bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). The wrappers pass objects, arrays and functions as properties and expose typed event props.
 
-With bindings the web components get wrapped in a React component and then immediately become available as React Components. Some of the advantages of doing this are that you get types for your components. One of the main issues with React is that react does not propertly pass properties to web components. Out of the box React can only pass strings and numbers to components and it cannot listen to custom events. With the bindings the components appear as though they are React components and all properties get passed correctly including functions, objects, and arrays. The bindings also account for custom events by creating a prop called ‘on’. These allow React developers to interact with the web components as though they are React components.
+## Documentation
 
-## AnywhereUI components for React
+- [Component showcase and API docs](https://adaleks.github.io/anywhere-ui-showcase-production/)
+- [Interactive React examples](https://adaleks.github.io/anywhere-ui-examples-production/react/)
 
-These are AnyehereUI Web Components specifically build for React.
+## Install
 
-## Style
-
-The css dependencies should be imported in `index.js` file
-
-```js
-import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
-```
-
-## Usage
-
-Add this package to your project:
-
-```shell
+```bash
 npm install @anywhere-ui/react
 ```
 
-Or:
+## Setup
 
-```shell
-yarn add @anywhere-ui/react
-```
+Register the custom elements and load the core styles before rendering the app:
 
-Import the component(s) you want to use:
-
-```js
-import { AnyCheckbox } from "@anywhere-ui/react";
-```
-
-Use it in your JSX as any React component:
-
-```html
-<AnyCheckbox checked="true" label="React"></AnyCheckbox>
-```
-
-## Config
-
-AnywhereUI Config provides a way to change the properties of components globally across an app. It can set the ripple effect, app mode, animations, and more.
-
-### Global Config
-
-To override the initial AnywhereUI config for the app, provide a config in `setupAnywhereUIReact` method in the `App.js` file.
-
-```js
+```tsx
+import React from "react";
+import { createRoot } from "react-dom/client";
 import { setupAnywhereUIReact } from "@anywhere-ui/react";
+import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+import App from "./App";
 
+setupAnywhereUIReact();
+
+createRoot(document.getElementById("root")!).render(<App />);
+```
+
+`setupAnywhereUIReact()` also accepts the global AnywhereUI config:
+
+```tsx
 setupAnywhereUIReact({
-  rippleEffect: true,
+  rippleEffect: false,
 });
 ```
 
-## Config Options
+| Config         | Type    | Default | Description                               |
+| -------------- | ------- | ------- | ----------------------------------------- |
+| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components. |
 
-Below is a list of config options that AnywhereUI uses.
+## Usage
 
-| Config       | Type    | Default | Description                                     |
-| ------------ | ------- | ------- | ----------------------------------------------- |
-| rippleEffect | boolean | true    | If `true` adds ripple effect to the components. |
+```tsx
+import { AnyButton, AnyCheckbox, AnyInputText } from "@anywhere-ui/react";
 
-## Build
+export function Form() {
+  const [name, setName] = React.useState("");
+  const [accepted, setAccepted] = React.useState(false);
 
-```bash
-npm run build
+  return (
+    <>
+      <AnyInputText
+        label="Name"
+        value={name}
+        onValueChange={(event) => setName(event.detail)}
+      />
+      <AnyCheckbox
+        label="Accept terms"
+        checked={accepted}
+        onValueChange={(event) => setAccepted(event.detail)}
+      />
+      <AnyButton label="Save" onAOnClick={() => save(name, accepted)} />
+    </>
+  );
+}
 ```
 
-## How to release a new version
+## Events
 
-- Build the core package
-- Run build on this package
-- Publish
+Custom events are exposed as `on<EventName>` props, for example:
+
+- `onAOnClick`
+- `onValueChange`
+- `onVisibleChange`
+- `onAOnItemSelect`
+
+The event payload is available on `event.detail`.
+
+## License
+
+MIT © [Adaleks Technology](https://github.com/adaleks)

@@ -30,7 +30,7 @@
   "bugs": {
     "url": "https://github.com/adaleks/anywhere-ui/issues"
   },
-  "homepage": "https://adaleks.github.io/anywhere-ui-showcase",
+  "homepage": "https://adaleks.github.io/anywhere-ui-showcase-production",
   "files": [
     "dist/",
     "loader/"

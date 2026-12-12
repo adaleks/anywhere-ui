@@ -2,6 +2,11 @@
   "name": "@anywhere-ui/svelte",
   "version": "0.7.0",
   "description": "AnywhereUI integration for Svelte apps.",
+  "homepage": "https://github.com/adaleks/anywhere-ui/tree/main/packages/svelte#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adaleks/anywhere-ui.git"
+  },
   "license": "MIT",
   "type": "module",
   "svelte": "./dist/index.js",
