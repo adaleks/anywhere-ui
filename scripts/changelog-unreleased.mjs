@@ -182,12 +182,21 @@ if (!changelog.startsWith(header)) {
 
 const rest = changelog.slice(header.length).replace(/^\n+/, "");
 const unreleasedRe = /^## \[Unreleased\][\s\S]*?(?=\n## \[|$)/;
+const releaseHeading = `## [v${next.title}]`;
+const cleanedRest = rest
+  .split(/(?=^## \[)/m)
+  .filter((part) => !part.startsWith(releaseHeading))
+  .join("")
+  .replace(/^\n+/, "");
 
 let nextText;
-if (unreleasedRe.test(rest)) {
-  nextText = rest.replace(unreleasedRe, section.replace(/\n---\n$/, "\n"));
+if (unreleasedRe.test(cleanedRest)) {
+  nextText = cleanedRest.replace(
+    unreleasedRe,
+    section.replace(/\n---\n$/, "\n")
+  );
 } else {
-  nextText = `${section}\n${rest}`;
+  nextText = `${section}\n${cleanedRest}`;
 }
 
 fs.writeFileSync(
