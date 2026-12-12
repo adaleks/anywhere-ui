@@ -28,6 +28,7 @@ import { AnyMenu as AnyMenuElement, defineCustomElement as defineAnyMenu } from 
 import { AnyMenubar as AnyMenubarElement, defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/components/any-menubar.js';
 import { AnyMultiselect as AnyMultiselectElement, defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { AnyOverlay as AnyOverlayElement, defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
+import { AnyPaginator as AnyPaginatorElement, defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
 import { AnyPopover as AnyPopoverElement, defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { AnyRadioButton as AnyRadioButtonElement, defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { AnyRadioGroup as AnyRadioGroupElement, defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
@@ -117,6 +118,11 @@ import { MenubarExamples as MenubarExamplesElement, defineCustomElement as defin
 import { MsBasic as MsBasicElement, defineCustomElement as defineMsBasic } from '@anywhere-ui/core/dist/components/ms-basic.js';
 import { MsTemplate as MsTemplateElement, defineCustomElement as defineMsTemplate } from '@anywhere-ui/core/dist/components/ms-template.js';
 import { MsVirtual as MsVirtualElement, defineCustomElement as defineMsVirtual } from '@anywhere-ui/core/dist/components/ms-virtual.js';
+import { PaginatorBasic as PaginatorBasicElement, defineCustomElement as definePaginatorBasic } from '@anywhere-ui/core/dist/components/paginator-basic.js';
+import { PaginatorControlled as PaginatorControlledElement, defineCustomElement as definePaginatorControlled } from '@anywhere-ui/core/dist/components/paginator-controlled.js';
+import { PaginatorDisabled as PaginatorDisabledElement, defineCustomElement as definePaginatorDisabled } from '@anywhere-ui/core/dist/components/paginator-disabled.js';
+import { PaginatorReport as PaginatorReportElement, defineCustomElement as definePaginatorReport } from '@anywhere-ui/core/dist/components/paginator-report.js';
+import { PaginatorRows as PaginatorRowsElement, defineCustomElement as definePaginatorRows } from '@anywhere-ui/core/dist/components/paginator-rows.js';
 import { PopoverBasic as PopoverBasicElement, defineCustomElement as definePopoverBasic } from '@anywhere-ui/core/dist/components/popover-basic.js';
 import { PopoverExamples as PopoverExamplesElement, defineCustomElement as definePopoverExamples } from '@anywhere-ui/core/dist/components/popover-examples.js';
 import { PopoverPositions as PopoverPositionsElement, defineCustomElement as definePopoverPositions } from '@anywhere-ui/core/dist/components/popover-positions.js';
@@ -134,7 +140,7 @@ import { TooltipExamples as TooltipExamplesElement, defineCustomElement as defin
 import { TooltipPositions as TooltipPositionsElement, defineCustomElement as defineTooltipPositions } from '@anywhere-ui/core/dist/components/tooltip-positions.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -471,6 +477,21 @@ export const AnyOverlay: StencilReactComponent<AnyOverlayElement, AnyOverlayEven
       onAOnHideStart: 'aOnHideStart'
     } as AnyOverlayEvents,
     defineCustomElement: defineAnyOverlay,
+});
+
+export type AnyPaginatorEvents = {
+  onPageChange: EventName<AnyPaginatorCustomEvent<PaginatorPageChangeEvent>>
+};
+
+export const AnyPaginator: StencilReactComponent<AnyPaginatorElement, AnyPaginatorEvents, Components.AnyPaginator> = /*@__PURE__*/ createComponent<AnyPaginatorElement, AnyPaginatorEvents, Components.AnyPaginator>({
+    tagName: 'any-paginator',
+    elementClass: AnyPaginatorElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onPageChange: 'pageChange'
+    } as AnyPaginatorEvents,
+    defineCustomElement: defineAnyPaginator,
 });
 
 export type AnyPopoverEvents = {
@@ -1516,6 +1537,61 @@ export const MsVirtual: StencilReactComponent<MsVirtualElement, MsVirtualEvents,
     react: React,
     events: {} as MsVirtualEvents,
     defineCustomElement: defineMsVirtual,
+});
+
+export type PaginatorBasicEvents = NonNullable<unknown>;
+
+export const PaginatorBasic: StencilReactComponent<PaginatorBasicElement, PaginatorBasicEvents, Components.PaginatorBasic> = /*@__PURE__*/ createComponent<PaginatorBasicElement, PaginatorBasicEvents, Components.PaginatorBasic>({
+    tagName: 'paginator-basic',
+    elementClass: PaginatorBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PaginatorBasicEvents,
+    defineCustomElement: definePaginatorBasic,
+});
+
+export type PaginatorControlledEvents = NonNullable<unknown>;
+
+export const PaginatorControlled: StencilReactComponent<PaginatorControlledElement, PaginatorControlledEvents, Components.PaginatorControlled> = /*@__PURE__*/ createComponent<PaginatorControlledElement, PaginatorControlledEvents, Components.PaginatorControlled>({
+    tagName: 'paginator-controlled',
+    elementClass: PaginatorControlledElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PaginatorControlledEvents,
+    defineCustomElement: definePaginatorControlled,
+});
+
+export type PaginatorDisabledEvents = NonNullable<unknown>;
+
+export const PaginatorDisabled: StencilReactComponent<PaginatorDisabledElement, PaginatorDisabledEvents, Components.PaginatorDisabled> = /*@__PURE__*/ createComponent<PaginatorDisabledElement, PaginatorDisabledEvents, Components.PaginatorDisabled>({
+    tagName: 'paginator-disabled',
+    elementClass: PaginatorDisabledElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PaginatorDisabledEvents,
+    defineCustomElement: definePaginatorDisabled,
+});
+
+export type PaginatorReportEvents = NonNullable<unknown>;
+
+export const PaginatorReport: StencilReactComponent<PaginatorReportElement, PaginatorReportEvents, Components.PaginatorReport> = /*@__PURE__*/ createComponent<PaginatorReportElement, PaginatorReportEvents, Components.PaginatorReport>({
+    tagName: 'paginator-report',
+    elementClass: PaginatorReportElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PaginatorReportEvents,
+    defineCustomElement: definePaginatorReport,
+});
+
+export type PaginatorRowsEvents = NonNullable<unknown>;
+
+export const PaginatorRows: StencilReactComponent<PaginatorRowsElement, PaginatorRowsEvents, Components.PaginatorRows> = /*@__PURE__*/ createComponent<PaginatorRowsElement, PaginatorRowsEvents, Components.PaginatorRows>({
+    tagName: 'paginator-rows',
+    elementClass: PaginatorRowsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as PaginatorRowsEvents,
+    defineCustomElement: definePaginatorRows,
 });
 
 export type PopoverBasicEvents = NonNullable<unknown>;

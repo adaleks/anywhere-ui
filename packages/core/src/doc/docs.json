@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T18:07:52",
+  "timestamp": "2026-12-12T21:14:43",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -12330,6 +12330,516 @@
       }
     },
     {
+      "filePath": "src/components/paginator/paginator.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-paginator",
+      "readme": "# any-paginator\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "currentPageReportTemplate",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "current-page-report-template",
+          "reflectToAttr": false,
+          "docs": "Report template. Supports {first}, {last}, {totalRecords} and {page}.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"{first} to {last} of {totalRecords}\""
+            }
+          ],
+          "default": "\"{first} to {last} of {totalRecords}\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables all paginator controls.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "maxPageLinks",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "max-page-links",
+          "reflectToAttr": false,
+          "docs": "Maximum number of numbered page buttons to render.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "5"
+            }
+          ],
+          "default": "5",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "page",
+          "reflectToAttr": false,
+          "docs": "Current page, starting at 1.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "1"
+            }
+          ],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyPaginatorPassThroughOptions",
+          "complexType": {
+            "original": "AnyPaginatorPassThroughOptions",
+            "resolved": "AnyPaginatorPassThroughOptions",
+            "references": {
+              "AnyPaginatorPassThroughOptions": {
+                "location": "import",
+                "path": "./paginator-pt",
+                "id": "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions",
+                "referenceLocation": "AnyPaginatorPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the paginator sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyPaginatorPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "rows",
+          "reflectToAttr": false,
+          "docs": "Number of rows per page.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "10"
+            }
+          ],
+          "default": "10",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "rowsPerPageOptions",
+          "type": "number[]",
+          "complexType": {
+            "original": "number[]",
+            "resolved": "number[]",
+            "references": {}
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Available rows-per-page values.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[10, 20, 50]"
+            }
+          ],
+          "default": "[10, 20, 50]",
+          "values": [
+            {
+              "type": "number[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showCurrentPageReport",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-current-page-report",
+          "reflectToAttr": false,
+          "docs": "Shows the \"1 to 10 of 100\" report.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showPageLinks",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-page-links",
+          "reflectToAttr": false,
+          "docs": "Shows the numbered page buttons.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showRowsPerPage",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-rows-per-page",
+          "reflectToAttr": false,
+          "docs": "Shows the rows-per-page selector.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "totalRecords",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "total-records",
+          "reflectToAttr": false,
+          "docs": "Total number of records.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "pageChange",
+          "detail": "PaginatorPageChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "PaginatorPageChangeEvent",
+            "resolved": "PaginatorPageChangeEvent",
+            "references": {
+              "PaginatorPageChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/paginator/paginator.tsx",
+                "id": "src/components/paginator/paginator.tsx::PaginatorPageChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when the page or rows-per-page value changes.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "paginator-basic",
+        "paginator-controlled",
+        "paginator-disabled",
+        "paginator-report",
+        "paginator-rows"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "paginator-basic": [
+          "any-paginator"
+        ],
+        "paginator-controlled": [
+          "any-paginator"
+        ],
+        "paginator-disabled": [
+          "any-paginator"
+        ],
+        "paginator-report": [
+          "any-paginator"
+        ],
+        "paginator-rows": [
+          "any-paginator"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/popover/popover.tsx",
       "encapsulation": "shadow",
       "tag": "any-popover",
@@ -16135,6 +16645,11 @@
         "ms-basic",
         "ms-template",
         "ms-virtual",
+        "paginator-basic",
+        "paginator-controlled",
+        "paginator-disabled",
+        "paginator-report",
+        "paginator-rows",
         "popover-basic",
         "popover-examples",
         "popover-positions",
@@ -16375,6 +16890,21 @@
           "app-code"
         ],
         "ms-virtual": [
+          "app-code"
+        ],
+        "paginator-basic": [
+          "app-code"
+        ],
+        "paginator-controlled": [
+          "app-code"
+        ],
+        "paginator-disabled": [
+          "app-code"
+        ],
+        "paginator-report": [
+          "app-code"
+        ],
+        "paginator-rows": [
           "app-code"
         ],
         "popover-basic": [
@@ -17385,6 +17915,11 @@
         "ms-basic",
         "ms-template",
         "ms-virtual",
+        "paginator-basic",
+        "paginator-controlled",
+        "paginator-disabled",
+        "paginator-report",
+        "paginator-rows",
         "popover-basic",
         "popover-examples",
         "popover-positions",
@@ -17616,6 +18151,21 @@
           "app-docsectiontext"
         ],
         "ms-virtual": [
+          "app-docsectiontext"
+        ],
+        "paginator-basic": [
+          "app-docsectiontext"
+        ],
+        "paginator-controlled": [
+          "app-docsectiontext"
+        ],
+        "paginator-disabled": [
+          "app-docsectiontext"
+        ],
+        "paginator-report": [
+          "app-docsectiontext"
+        ],
+        "paginator-rows": [
           "app-docsectiontext"
         ],
         "popover-basic": [
@@ -23459,6 +24009,426 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/paginator/paginator-basic/paginator-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "paginator-basic",
+      "readme": "# paginator-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-paginator",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "paginator-basic": [
+          "app-docsectiontext",
+          "any-paginator",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/paginator/paginator-controlled/paginator-controlled.tsx",
+      "encapsulation": "scoped",
+      "tag": "paginator-controlled",
+      "readme": "# paginator-controlled\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-paginator",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "paginator-controlled": [
+          "app-docsectiontext",
+          "any-paginator",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/paginator/paginator-disabled/paginator-disabled.tsx",
+      "encapsulation": "scoped",
+      "tag": "paginator-disabled",
+      "readme": "# paginator-disabled\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-paginator",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "paginator-disabled": [
+          "app-docsectiontext",
+          "any-paginator",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/paginator/paginator-report/paginator-report.tsx",
+      "encapsulation": "scoped",
+      "tag": "paginator-report",
+      "readme": "# paginator-report\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-paginator",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "paginator-report": [
+          "app-docsectiontext",
+          "any-paginator",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/paginator/paginator-rows/paginator-rows.tsx",
+      "encapsulation": "scoped",
+      "tag": "paginator-rows",
+      "readme": "# paginator-rows\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-paginator",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "paginator-rows": [
+          "app-docsectiontext",
+          "any-paginator",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/popover/popover-basic/popover-basic.tsx",
       "encapsulation": "scoped",
       "tag": "popover-basic",
@@ -24604,15 +25574,25 @@
     }
   ],
   "typeLibrary": {
-    "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
-      "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n}",
-      "docstring": "Pass Through options for the badge.",
-      "path": "src/components/badge/badge-pt.ts"
+    "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions": {
+      "declaration": "export interface AnyPaginatorPassThroughOptions extends PTOptions {\n  /** The paginator host. */\n  root?: PTSection;\n  /** The paginator content container. */\n  container?: PTSection;\n  /** The first-page button. */\n  first?: PTSection;\n  /** The previous-page button. */\n  previous?: PTSection;\n  /** The page-number list. */\n  pages?: PTSection;\n  /** A page-number button. */\n  page?: PTSection;\n  /** The active page-number button. */\n  current?: PTSection;\n  /** The next-page button. */\n  next?: PTSection;\n  /** The last-page button. */\n  last?: PTSection;\n  /** The rows-per-page container. */\n  rowsPerPage?: PTSection;\n  /** The rows-per-page select. */\n  rowsPerPageDropdown?: PTSection;\n  /** The current-page report. */\n  report?: PTSection;\n}",
+      "docstring": "Pass Through options for the paginator.",
+      "path": "src/components/paginator/paginator-pt.ts"
     },
     "src/utils/styles.ts::AnywhereStyle": {
       "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
       "docstring": "",
       "path": "src/utils/styles.ts"
+    },
+    "src/components/paginator/paginator.tsx::PaginatorPageChangeEvent": {
+      "declaration": "export interface PaginatorPageChangeEvent {\n  /** Current page, 1-based. */\n  page: number;\n  /** Zero-based index of the first record. */\n  first: number;\n  /** Number of rows per page. */\n  rows: number;\n  /** Total number of pages. */\n  pageCount: number;\n}",
+      "docstring": "Emitted when the page or rows-per-page value changes.",
+      "path": "src/components/paginator/paginator.tsx"
+    },
+    "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
+      "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n}",
+      "docstring": "Pass Through options for the badge.",
+      "path": "src/components/badge/badge-pt.ts"
     },
     "src/utils/menu-model.ts::MenuItem": {
       "declaration": "export interface MenuItem {\n  /** Visible label. */\n  label?: string;\n  /** Optional icon class or Iconify key. */\n  icon?: string;\n  /** Navigation URL. The component emits a select event and leaves navigation to the app. */\n  url?: string;\n  /** Link target when the app handles `url`. */\n  target?: string;\n  /** Prevents interaction with the item. */\n  disabled?: boolean;\n  /** Renders a separator instead of an item. */\n  separator?: boolean;\n  /** Hides the item. */\n  visible?: boolean;\n  /** Nested items; submenus are supported by Menu, Menubar and ContextMenu. */\n  items?: MenuItem[];\n  /** Called after the item is selected. */\n  command?: (event: MenuItemCommandEvent) => void;\n}",

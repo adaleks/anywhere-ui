@@ -100,6 +100,11 @@
  - [ms-basic](../../pages/multiselect/ms-basic)
  - [ms-template](../../pages/multiselect/ms-template)
  - [ms-virtual](../../pages/multiselect/ms-virtual)
+ - [paginator-basic](../../pages/paginator/paginator-basic)
+ - [paginator-controlled](../../pages/paginator/paginator-controlled)
+ - [paginator-disabled](../../pages/paginator/paginator-disabled)
+ - [paginator-report](../../pages/paginator/paginator-report)
+ - [paginator-rows](../../pages/paginator/paginator-rows)
  - [popover-basic](../../pages/popover/popover-basic)
  - [popover-examples](../../pages/popover/popover-examples)
  - [popover-positions](../../pages/popover/popover-positions)
@@ -192,6 +197,11 @@ graph TD;
   ms-basic --> app-docsectiontext
   ms-template --> app-docsectiontext
   ms-virtual --> app-docsectiontext
+  paginator-basic --> app-docsectiontext
+  paginator-controlled --> app-docsectiontext
+  paginator-disabled --> app-docsectiontext
+  paginator-report --> app-docsectiontext
+  paginator-rows --> app-docsectiontext
   popover-basic --> app-docsectiontext
   popover-examples --> app-docsectiontext
   popover-positions --> app-docsectiontext

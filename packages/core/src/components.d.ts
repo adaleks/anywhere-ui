@@ -25,6 +25,8 @@ import { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
+import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
 import { OverlayPlacement } from "./utils/overlay";
 import { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
@@ -56,6 +58,8 @@ export { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
+export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
 export { OverlayPlacement } from "./utils/overlay";
 export { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
@@ -1678,6 +1682,83 @@ export namespace Components {
          */
         "visible": boolean;
     }
+    interface AnyPaginator {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Report template. Supports {first}, {last}, {totalRecords} and {page}.
+          * @default "{first} to {last} of {totalRecords}"
+         */
+        "currentPageReportTemplate": string;
+        /**
+          * Disables all paginator controls.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Maximum number of numbered page buttons to render.
+          * @default 5
+         */
+        "maxPageLinks": number;
+        /**
+          * Current page, starting at 1.
+          * @default 1
+         */
+        "page": number;
+        /**
+          * Pass Through options for the paginator sections.
+          * @default null
+         */
+        "pt"?: AnyPaginatorPassThroughOptions;
+        /**
+          * Number of rows per page.
+          * @default 10
+         */
+        "rows": number;
+        /**
+          * Available rows-per-page values.
+          * @default [10, 20, 50]
+         */
+        "rowsPerPageOptions": number[];
+        /**
+          * Shows the "1 to 10 of 100" report.
+          * @default false
+         */
+        "showCurrentPageReport": boolean;
+        /**
+          * Shows the numbered page buttons.
+          * @default true
+         */
+        "showPageLinks": boolean;
+        /**
+          * Shows the rows-per-page selector.
+          * @default true
+         */
+        "showRowsPerPage": boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Total number of records.
+          * @default 0
+         */
+        "totalRecords": number;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     /**
      * Popover displays interactive content anchored to a trigger.
      * Use a `trigger` slot or the `target` prop. The default slot is the content.
@@ -2524,6 +2605,26 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface PaginatorBasic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorControlled {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorDisabled {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorReport {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorRows {
+        "textId": string;
+        "textTitle": string;
+    }
     interface PopoverBasic {
     }
     interface PopoverExamples {
@@ -2650,6 +2751,10 @@ export interface AnyMultiselectCustomEvent<T> extends CustomEvent<T> {
 export interface AnyOverlayCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyOverlayElement;
+}
+export interface AnyPaginatorCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyPaginatorElement;
 }
 export interface AnyPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -3072,6 +3177,23 @@ declare global {
     var HTMLAnyOverlayElement: {
         prototype: HTMLAnyOverlayElement;
         new (): HTMLAnyOverlayElement;
+    };
+    interface HTMLAnyPaginatorElementEventMap {
+        "pageChange": PaginatorPageChangeEvent;
+    }
+    interface HTMLAnyPaginatorElement extends Components.AnyPaginator, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyPaginatorElementEventMap>(type: K, listener: (this: HTMLAnyPaginatorElement, ev: AnyPaginatorCustomEvent<HTMLAnyPaginatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyPaginatorElementEventMap>(type: K, listener: (this: HTMLAnyPaginatorElement, ev: AnyPaginatorCustomEvent<HTMLAnyPaginatorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyPaginatorElement: {
+        prototype: HTMLAnyPaginatorElement;
+        new (): HTMLAnyPaginatorElement;
     };
     interface HTMLAnyPopoverElementEventMap {
         "visibleChange": boolean;
@@ -3773,6 +3895,36 @@ declare global {
         prototype: HTMLMsVirtualElement;
         new (): HTMLMsVirtualElement;
     };
+    interface HTMLPaginatorBasicElement extends Components.PaginatorBasic, HTMLStencilElement {
+    }
+    var HTMLPaginatorBasicElement: {
+        prototype: HTMLPaginatorBasicElement;
+        new (): HTMLPaginatorBasicElement;
+    };
+    interface HTMLPaginatorControlledElement extends Components.PaginatorControlled, HTMLStencilElement {
+    }
+    var HTMLPaginatorControlledElement: {
+        prototype: HTMLPaginatorControlledElement;
+        new (): HTMLPaginatorControlledElement;
+    };
+    interface HTMLPaginatorDisabledElement extends Components.PaginatorDisabled, HTMLStencilElement {
+    }
+    var HTMLPaginatorDisabledElement: {
+        prototype: HTMLPaginatorDisabledElement;
+        new (): HTMLPaginatorDisabledElement;
+    };
+    interface HTMLPaginatorReportElement extends Components.PaginatorReport, HTMLStencilElement {
+    }
+    var HTMLPaginatorReportElement: {
+        prototype: HTMLPaginatorReportElement;
+        new (): HTMLPaginatorReportElement;
+    };
+    interface HTMLPaginatorRowsElement extends Components.PaginatorRows, HTMLStencilElement {
+    }
+    var HTMLPaginatorRowsElement: {
+        prototype: HTMLPaginatorRowsElement;
+        new (): HTMLPaginatorRowsElement;
+    };
     interface HTMLPopoverBasicElement extends Components.PopoverBasic, HTMLStencilElement {
     }
     var HTMLPopoverBasicElement: {
@@ -3894,6 +4046,7 @@ declare global {
         "any-menubar": HTMLAnyMenubarElement;
         "any-multiselect": HTMLAnyMultiselectElement;
         "any-overlay": HTMLAnyOverlayElement;
+        "any-paginator": HTMLAnyPaginatorElement;
         "any-popover": HTMLAnyPopoverElement;
         "any-radio-button": HTMLAnyRadioButtonElement;
         "any-radio-group": HTMLAnyRadioGroupElement;
@@ -3983,6 +4136,11 @@ declare global {
         "ms-basic": HTMLMsBasicElement;
         "ms-template": HTMLMsTemplateElement;
         "ms-virtual": HTMLMsVirtualElement;
+        "paginator-basic": HTMLPaginatorBasicElement;
+        "paginator-controlled": HTMLPaginatorControlledElement;
+        "paginator-disabled": HTMLPaginatorDisabledElement;
+        "paginator-report": HTMLPaginatorReportElement;
+        "paginator-rows": HTMLPaginatorRowsElement;
         "popover-basic": HTMLPopoverBasicElement;
         "popover-examples": HTMLPopoverExamplesElement;
         "popover-positions": HTMLPopoverPositionsElement;
@@ -5759,6 +5917,87 @@ declare namespace LocalJSX {
          */
         "visible"?: boolean;
     }
+    interface AnyPaginator {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Report template. Supports {first}, {last}, {totalRecords} and {page}.
+          * @default "{first} to {last} of {totalRecords}"
+         */
+        "currentPageReportTemplate"?: string;
+        /**
+          * Disables all paginator controls.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Maximum number of numbered page buttons to render.
+          * @default 5
+         */
+        "maxPageLinks"?: number;
+        /**
+          * Emitted when the page or rows-per-page value changes.
+         */
+        "onPageChange"?: (event: AnyPaginatorCustomEvent<PaginatorPageChangeEvent>) => void;
+        /**
+          * Current page, starting at 1.
+          * @default 1
+         */
+        "page"?: number;
+        /**
+          * Pass Through options for the paginator sections.
+          * @default null
+         */
+        "pt"?: AnyPaginatorPassThroughOptions;
+        /**
+          * Number of rows per page.
+          * @default 10
+         */
+        "rows"?: number;
+        /**
+          * Available rows-per-page values.
+          * @default [10, 20, 50]
+         */
+        "rowsPerPageOptions"?: number[];
+        /**
+          * Shows the "1 to 10 of 100" report.
+          * @default false
+         */
+        "showCurrentPageReport"?: boolean;
+        /**
+          * Shows the numbered page buttons.
+          * @default true
+         */
+        "showPageLinks"?: boolean;
+        /**
+          * Shows the rows-per-page selector.
+          * @default true
+         */
+        "showRowsPerPage"?: boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Total number of records.
+          * @default 0
+         */
+        "totalRecords"?: number;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     /**
      * Popover displays interactive content anchored to a trigger.
      * Use a `trigger` slot or the `target` prop. The default slot is the content.
@@ -6636,6 +6875,26 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface PaginatorBasic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface PaginatorControlled {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface PaginatorDisabled {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface PaginatorReport {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface PaginatorRows {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface PopoverBasic {
     }
     interface PopoverExamples {
@@ -6998,6 +7257,20 @@ declare namespace LocalJSX {
         "hideAnimation": string;
         "visible": boolean;
     }
+    interface AnyPaginatorAttributes {
+        "page": number;
+        "rows": number;
+        "totalRecords": number;
+        "showRowsPerPage": boolean;
+        "showPageLinks": boolean;
+        "maxPageLinks": number;
+        "showCurrentPageReport": boolean;
+        "currentPageReportTemplate": string;
+        "disabled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
     interface AnyPopoverAttributes {
         "visible": boolean;
         "position": OverlayPlacement;
@@ -7355,6 +7628,26 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface PaginatorBasicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorControlledAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorDisabledAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorReportAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PaginatorRowsAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface PopoverExamplesAttributes {
         "textId": string;
     }
@@ -7416,6 +7709,7 @@ declare namespace LocalJSX {
         "any-menubar": Omit<AnyMenubar, keyof AnyMenubarAttributes> & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes]?: AnyMenubar[K] } & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes as `attr:${K}`]?: AnyMenubarAttributes[K] } & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes as `prop:${K}`]?: AnyMenubar[K] };
         "any-multiselect": Omit<AnyMultiselect, keyof AnyMultiselectAttributes> & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes]?: AnyMultiselect[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `attr:${K}`]?: AnyMultiselectAttributes[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `prop:${K}`]?: AnyMultiselect[K] };
         "any-overlay": Omit<AnyOverlay, keyof AnyOverlayAttributes> & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes]?: AnyOverlay[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `attr:${K}`]?: AnyOverlayAttributes[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `prop:${K}`]?: AnyOverlay[K] };
+        "any-paginator": Omit<AnyPaginator, keyof AnyPaginatorAttributes> & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes]?: AnyPaginator[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `attr:${K}`]?: AnyPaginatorAttributes[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `prop:${K}`]?: AnyPaginator[K] };
         "any-popover": Omit<AnyPopover, keyof AnyPopoverAttributes> & { [K in keyof AnyPopover & keyof AnyPopoverAttributes]?: AnyPopover[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `attr:${K}`]?: AnyPopoverAttributes[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `prop:${K}`]?: AnyPopover[K] };
         "any-radio-button": Omit<AnyRadioButton, keyof AnyRadioButtonAttributes> & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes]?: AnyRadioButton[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `attr:${K}`]?: AnyRadioButtonAttributes[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `prop:${K}`]?: AnyRadioButton[K] };
         "any-radio-group": Omit<AnyRadioGroup, keyof AnyRadioGroupAttributes> & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes]?: AnyRadioGroup[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `attr:${K}`]?: AnyRadioGroupAttributes[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `prop:${K}`]?: AnyRadioGroup[K] };
@@ -7505,6 +7799,11 @@ declare namespace LocalJSX {
         "ms-basic": Omit<MsBasic, keyof MsBasicAttributes> & { [K in keyof MsBasic & keyof MsBasicAttributes]?: MsBasic[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `attr:${K}`]?: MsBasicAttributes[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `prop:${K}`]?: MsBasic[K] };
         "ms-template": Omit<MsTemplate, keyof MsTemplateAttributes> & { [K in keyof MsTemplate & keyof MsTemplateAttributes]?: MsTemplate[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `attr:${K}`]?: MsTemplateAttributes[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `prop:${K}`]?: MsTemplate[K] };
         "ms-virtual": Omit<MsVirtual, keyof MsVirtualAttributes> & { [K in keyof MsVirtual & keyof MsVirtualAttributes]?: MsVirtual[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `attr:${K}`]?: MsVirtualAttributes[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `prop:${K}`]?: MsVirtual[K] };
+        "paginator-basic": Omit<PaginatorBasic, keyof PaginatorBasicAttributes> & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes]?: PaginatorBasic[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `attr:${K}`]?: PaginatorBasicAttributes[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `prop:${K}`]?: PaginatorBasic[K] };
+        "paginator-controlled": Omit<PaginatorControlled, keyof PaginatorControlledAttributes> & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes]?: PaginatorControlled[K] } & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes as `attr:${K}`]?: PaginatorControlledAttributes[K] } & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes as `prop:${K}`]?: PaginatorControlled[K] };
+        "paginator-disabled": Omit<PaginatorDisabled, keyof PaginatorDisabledAttributes> & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes]?: PaginatorDisabled[K] } & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes as `attr:${K}`]?: PaginatorDisabledAttributes[K] } & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes as `prop:${K}`]?: PaginatorDisabled[K] };
+        "paginator-report": Omit<PaginatorReport, keyof PaginatorReportAttributes> & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes]?: PaginatorReport[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `attr:${K}`]?: PaginatorReportAttributes[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `prop:${K}`]?: PaginatorReport[K] };
+        "paginator-rows": Omit<PaginatorRows, keyof PaginatorRowsAttributes> & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes]?: PaginatorRows[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `attr:${K}`]?: PaginatorRowsAttributes[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `prop:${K}`]?: PaginatorRows[K] };
         "popover-basic": PopoverBasic;
         "popover-examples": Omit<PopoverExamples, keyof PopoverExamplesAttributes> & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes]?: PopoverExamples[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `attr:${K}`]?: PopoverExamplesAttributes[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `prop:${K}`]?: PopoverExamples[K] };
         "popover-positions": PopoverPositions;
@@ -7598,6 +7897,7 @@ declare module "@stencil/core" {
              */
             "any-multiselect": LocalJSX.IntrinsicElements["any-multiselect"] & JSXBase.HTMLAttributes<HTMLAnyMultiselectElement>;
             "any-overlay": LocalJSX.IntrinsicElements["any-overlay"] & JSXBase.HTMLAttributes<HTMLAnyOverlayElement>;
+            "any-paginator": LocalJSX.IntrinsicElements["any-paginator"] & JSXBase.HTMLAttributes<HTMLAnyPaginatorElement>;
             /**
              * Popover displays interactive content anchored to a trigger.
              * Use a `trigger` slot or the `target` prop. The default slot is the content.
@@ -7712,6 +8012,11 @@ declare module "@stencil/core" {
             "ms-basic": LocalJSX.IntrinsicElements["ms-basic"] & JSXBase.HTMLAttributes<HTMLMsBasicElement>;
             "ms-template": LocalJSX.IntrinsicElements["ms-template"] & JSXBase.HTMLAttributes<HTMLMsTemplateElement>;
             "ms-virtual": LocalJSX.IntrinsicElements["ms-virtual"] & JSXBase.HTMLAttributes<HTMLMsVirtualElement>;
+            "paginator-basic": LocalJSX.IntrinsicElements["paginator-basic"] & JSXBase.HTMLAttributes<HTMLPaginatorBasicElement>;
+            "paginator-controlled": LocalJSX.IntrinsicElements["paginator-controlled"] & JSXBase.HTMLAttributes<HTMLPaginatorControlledElement>;
+            "paginator-disabled": LocalJSX.IntrinsicElements["paginator-disabled"] & JSXBase.HTMLAttributes<HTMLPaginatorDisabledElement>;
+            "paginator-report": LocalJSX.IntrinsicElements["paginator-report"] & JSXBase.HTMLAttributes<HTMLPaginatorReportElement>;
+            "paginator-rows": LocalJSX.IntrinsicElements["paginator-rows"] & JSXBase.HTMLAttributes<HTMLPaginatorRowsElement>;
             "popover-basic": LocalJSX.IntrinsicElements["popover-basic"] & JSXBase.HTMLAttributes<HTMLPopoverBasicElement>;
             "popover-examples": LocalJSX.IntrinsicElements["popover-examples"] & JSXBase.HTMLAttributes<HTMLPopoverExamplesElement>;
             "popover-positions": LocalJSX.IntrinsicElements["popover-positions"] & JSXBase.HTMLAttributes<HTMLPopoverPositionsElement>;

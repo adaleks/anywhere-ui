@@ -9,6 +9,7 @@ import PassThrough from "./views/PassThrough/PassThrough.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
+import Paginator from "./views/Paginator/Paginator.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";
@@ -162,6 +163,10 @@ const router = async () => {
     {
       path: "/virtual-scroller",
       view: VirtualScroller,
+    },
+    {
+      path: "/paginator",
+      view: Paginator,
     },
     {
       path: "/input-text",

@@ -766,6 +766,39 @@ export declare interface AnyOverlay extends Components.AnyOverlay {
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'currentPageReportTemplate', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pt', 'rows', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled']
+})
+@Component({
+  selector: 'any-paginator',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'currentPageReportTemplate', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pt', 'rows', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled'],
+  outputs: ['pageChange'],
+  standalone: false
+})
+export class AnyPaginator {
+  protected el: HTMLAnyPaginatorElement;
+  @Output() pageChange = new EventEmitter<AnyPaginatorCustomEvent<IAnyPaginatorPaginatorPageChangeEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyPaginatorCustomEvent } from '@anywhere-ui/core';
+import type { PaginatorPageChangeEvent as IAnyPaginatorPaginatorPageChangeEvent } from '@anywhere-ui/core';
+
+export declare interface AnyPaginator extends Components.AnyPaginator {
+  /**
+   * Emitted when the page or rows-per-page value changes.
+   */
+  pageChange: EventEmitter<AnyPaginatorCustomEvent<IAnyPaginatorPaginatorPageChangeEvent>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'dismissable', 'externalStyles', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
   methods: ['show', 'close', 'toggle']
 })
@@ -2941,6 +2974,121 @@ export class MsVirtual {
 
 
 export declare interface MsVirtual extends Components.MsVirtual {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'paginator-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class PaginatorBasic {
+  protected el: HTMLPaginatorBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PaginatorBasic extends Components.PaginatorBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'paginator-controlled',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class PaginatorControlled {
+  protected el: HTMLPaginatorControlledElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PaginatorControlled extends Components.PaginatorControlled {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'paginator-disabled',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class PaginatorDisabled {
+  protected el: HTMLPaginatorDisabledElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PaginatorDisabled extends Components.PaginatorDisabled {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'paginator-report',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class PaginatorReport {
+  protected el: HTMLPaginatorReportElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PaginatorReport extends Components.PaginatorReport {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'paginator-rows',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class PaginatorRows {
+  protected el: HTMLPaginatorRowsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface PaginatorRows extends Components.PaginatorRows {}
 
 
 @ProxyCmp({
