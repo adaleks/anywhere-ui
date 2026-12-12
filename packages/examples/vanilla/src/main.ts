@@ -126,7 +126,7 @@ const applyProps = (section: any, component: any, stateLine?: HTMLElement) => {
 };
 
 const createPreview = (section: any, stateLine: HTMLElement) => {
-  if (["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast"].includes(section.id)) {
+  if (["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator"].includes(section.id)) {
     const host = document.createElement("div");
     host.className = "shell-example-host";
     mountShellExample(host, section.id, config[section.id]);

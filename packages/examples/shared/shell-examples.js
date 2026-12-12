@@ -121,6 +121,14 @@ export function mountShellExample(host, id, config = {}) {
       host.appendChild(contextmenu);
       break;
     }
+    case "paginator": {
+      const paginator = document.createElement("any-paginator");
+      paginator.totalRecords = config.totalRecords ?? 42;
+      paginator.rows = config.rows ?? 10;
+      paginator.showCurrentPageReport = config.showCurrentPageReport ?? true;
+      host.appendChild(paginator);
+      break;
+    }
     case "toast": {
       const toast = document.createElement("any-toast");
       toast.position = config.position || "bottom-right";

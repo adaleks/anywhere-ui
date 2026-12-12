@@ -492,6 +492,28 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
 'value', 'valueChange', undefined);
 
 
+export const AnyPaginator: StencilVueComponent<JSX.AnyPaginator> = /*@__PURE__*/ defineContainer<JSX.AnyPaginator>('any-paginator', undefined, [
+  'page',
+  'rows',
+  'totalRecords',
+  'rowsPerPageOptions',
+  'showRowsPerPage',
+  'showPageLinks',
+  'maxPageLinks',
+  'showCurrentPageReport',
+  'currentPageReportTemplate',
+  'disabled',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'pageChange'
+], [
+  'pageChange'
+]);
+
+
 export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ defineContainer<JSX.AnyPopover>('any-popover', undefined, [
   'visible',
   'target',
@@ -1118,6 +1140,36 @@ export const MsTemplate: StencilVueComponent<JSX.MsTemplate> = /*@__PURE__*/ def
 
 
 export const MsVirtual: StencilVueComponent<JSX.MsVirtual> = /*@__PURE__*/ defineContainer<JSX.MsVirtual>('ms-virtual', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const PaginatorBasic: StencilVueComponent<JSX.PaginatorBasic> = /*@__PURE__*/ defineContainer<JSX.PaginatorBasic>('paginator-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const PaginatorControlled: StencilVueComponent<JSX.PaginatorControlled> = /*@__PURE__*/ defineContainer<JSX.PaginatorControlled>('paginator-controlled', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const PaginatorDisabled: StencilVueComponent<JSX.PaginatorDisabled> = /*@__PURE__*/ defineContainer<JSX.PaginatorDisabled>('paginator-disabled', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const PaginatorReport: StencilVueComponent<JSX.PaginatorReport> = /*@__PURE__*/ defineContainer<JSX.PaginatorReport>('paginator-report', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const PaginatorRows: StencilVueComponent<JSX.PaginatorRows> = /*@__PURE__*/ defineContainer<JSX.PaginatorRows>('paginator-rows', undefined, [
   'textId',
   'textTitle'
 ]);

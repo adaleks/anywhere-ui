@@ -2876,6 +2876,148 @@ export const COMPONENT_API = {
       "aOnShowStart"
     ]
   },
+  "any-paginator": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "currentPageReportTemplate",
+        "type": "string",
+        "default": "\"{first} to {last} of {totalRecords}\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "maxPageLinks",
+        "type": "number",
+        "default": "5",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "page",
+        "type": "number",
+        "default": "1",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyPaginatorPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyPaginatorPassThroughOptions"
+        ]
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "10",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "rowsPerPageOptions",
+        "type": "number[]",
+        "default": "[10, 20, 50]",
+        "optional": false,
+        "values": [
+          "number[]"
+        ]
+      },
+      {
+        "name": "showCurrentPageReport",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "showPageLinks",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "showRowsPerPage",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "totalRecords",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "pageChange"
+    ]
+  },
   "any-popover": {
     "props": [
       {

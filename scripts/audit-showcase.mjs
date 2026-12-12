@@ -16,7 +16,7 @@ const sidebar = read("packages/core/src/index.html");
 const docs = JSON.parse(read("packages/core/src/doc/docs.json"));
 const problems = [];
 
-const shell = [
+const audited = [
   ["Dialog", "any-dialog", "/dialog"],
   ["Drawer", "any-drawer", "/drawer"],
   ["Tooltip", "any-tooltip", "/tooltip"],
@@ -26,9 +26,10 @@ const shell = [
   ["Breadcrumb", "any-breadcrumb", "/breadcrumb"],
   ["ContextMenu", "any-contextmenu", "/contextmenu"],
   ["Toast", "any-toast", "/toast"],
+  ["Paginator", "any-paginator", "/paginator"],
 ];
 
-for (const [name, tag, path] of shell) {
+for (const [name, tag, path] of audited) {
   if (!app.includes(`path: "${path}"`)) problems.push(`${name}: missing route ${path}`);
   if (!app.includes(`view: ${name}`)) problems.push(`${name}: missing view import ${name}`);
   if (!sidebar.includes(`href="/#${path}"`)) problems.push(`${name}: missing sidebar link`);
@@ -66,6 +67,20 @@ for (const [name, tag, path] of shell) {
         `${name}: ${file} needs basic, html and javascript code examples`
       );
     }
+    const hasTitle = /textTitle=/.test(source) && /textId=/.test(source);
+    const hasDescription =
+      /<app-docsectiontext[\s\S]*?<p>[\s\S]*?[A-Za-z][\s\S]*?<\/p>/.test(
+        source
+      );
+    if (
+      !source.includes("<app-docsectiontext") ||
+      !hasTitle ||
+      !hasDescription
+    ) {
+      problems.push(
+        `${name}: ${file} needs a section title and a non-empty description`
+      );
+    }
   }
   const scss = `packages/core/src/components/${name.toLowerCase()}/${name.toLowerCase()}.scss`;
   if (existsSync(join(root, scss)) && !read(scss).includes(":host(.any-unstyled)")) {
@@ -90,5 +105,5 @@ if (problems.length) {
 }
 
 console.log(
-  `[showcase] OK: ${COMPONENTS.length} components, ${SECTIONS.length} example sections, ${shell.length} shell pages`
+  `[showcase] OK: ${COMPONENTS.length} components, ${SECTIONS.length} example sections, ${audited.length} audited pages`
 );

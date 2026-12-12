@@ -182,4 +182,14 @@ export const PT_DEMOS = {
 `,
     selector: "any-ripple-effect",
   },
+  "any-paginator": {
+    html: `<any-paginator></any-paginator>`,
+    props: {
+      totalRecords: 42,
+      rows: 10,
+      page: 2,
+      showCurrentPageReport: true,
+    },
+  },
 };
+

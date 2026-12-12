@@ -24,6 +24,7 @@ import { defineCustomElement as defineRippleEffect } from "@anywhere-ui/core/dis
 import { defineCustomElement as defineTabPanel } from "@anywhere-ui/core/dist/components/any-tab-panel.js";
 import { defineCustomElement as defineTabView } from "@anywhere-ui/core/dist/components/any-tab-view.js";
 import { defineCustomElement as defineVirtualScroller } from "@anywhere-ui/core/dist/components/any-virtual-scroller.js";
+import { defineCustomElement as definePaginator } from "@anywhere-ui/core/dist/components/any-paginator.js";
 
 defineBadgeOverlay();
 defineBadge();
@@ -42,6 +43,7 @@ defineRippleEffect();
 defineTabPanel();
 defineTabView();
 defineVirtualScroller();
+definePaginator();
 defineBreadcrumb();
 defineContextmenu();
 defineDialog();

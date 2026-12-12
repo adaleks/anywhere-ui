@@ -77,6 +77,13 @@ export const COMPONENTS = [
     description: "Render very large lists efficiently, with lazy pages.",
   },
   {
+    name: "Paginator",
+    path: "/paginator",
+    category: "Data",
+    icon: "fa-solid:list-ol",
+    description: "Page navigation with page links, row selection and reports.",
+  },
+  {
     name: "TabView",
     path: "/tab-view",
     category: "Panel",
