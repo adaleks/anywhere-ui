@@ -78,6 +78,7 @@ test.describe("application-shell accessibility", () => {
         { label: "Open recent", items: [{ label: "Project" }] },
       ];
     });
+    await expect(page.locator("any-menu button.any-menu-item")).toHaveCount(2);
 
     const list = page.locator("any-menu .any-menu-list");
     await expect(list).toHaveAttribute("role", "menu");
