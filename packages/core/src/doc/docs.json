@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T23:39:59",
+  "timestamp": "2026-12-13T09:18:40",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -2223,6 +2223,7 @@
       "dependents": [
         "any-data-table",
         "any-listbox",
+        "any-tree",
         "checkbox-basic",
         "checkbox-disabled",
         "checkbox-dynamic",
@@ -2237,6 +2238,9 @@
           "any-checkbox"
         ],
         "any-listbox": [
+          "any-checkbox"
+        ],
+        "any-tree": [
           "any-checkbox"
         ],
         "checkbox-basic": [
@@ -17149,6 +17153,479 @@
       }
     },
     {
+      "filePath": "src/components/tree/tree.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-tree",
+      "readme": "# any-tree\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "checkbox",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "checkbox",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "empty-message",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No nodes\""
+            }
+          ],
+          "default": "\"No nodes\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "expandedKeys",
+          "type": "any[]",
+          "complexType": {
+            "original": "any[]",
+            "resolved": "any[]",
+            "references": {}
+          },
+          "mutable": true,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "any[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "nodes",
+          "type": "TreeNode[]",
+          "complexType": {
+            "original": "TreeNode[]",
+            "resolved": "TreeNode[]",
+            "references": {
+              "TreeNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
+                "id": "src/components/tree/tree.tsx::TreeNode"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "TreeNode[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyTreePassThroughOptions",
+          "complexType": {
+            "original": "AnyTreePassThroughOptions",
+            "resolved": "AnyTreePassThroughOptions",
+            "references": {
+              "AnyTreePassThroughOptions": {
+                "location": "import",
+                "path": "./tree-pt",
+                "id": "src/components/tree/tree-pt.ts::AnyTreePassThroughOptions",
+                "referenceLocation": "AnyTreePassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyTreePassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selectedKeys",
+          "type": "any[]",
+          "complexType": {
+            "original": "any[]",
+            "resolved": "any[]",
+            "references": {}
+          },
+          "mutable": true,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "any[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selectionMode",
+          "type": "\"multiple\" | \"single\"",
+          "complexType": {
+            "original": "\"single\" | \"multiple\"",
+            "resolved": "\"multiple\" | \"single\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "selection-mode",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "value": "multiple",
+              "type": "string"
+            },
+            {
+              "value": "single",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "nodeExpand",
+          "detail": "{ node: TreeNode; expanded: boolean; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ node: TreeNode; expanded: boolean }",
+            "resolved": "{ node: TreeNode; expanded: boolean; }",
+            "references": {
+              "TreeNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
+                "id": "src/components/tree/tree.tsx::TreeNode"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "nodeSelect",
+          "detail": "{ node: TreeNode; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ node: TreeNode }",
+            "resolved": "{ node: TreeNode; }",
+            "references": {
+              "TreeNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
+                "id": "src/components/tree/tree.tsx::TreeNode"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "treeSelectionChange",
+          "detail": "{ keys: any[]; node?: TreeNode; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ keys: any[]; node?: TreeNode }",
+            "resolved": "{ keys: any[]; node?: TreeNode; }",
+            "references": {
+              "TreeNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
+                "id": "src/components/tree/tree.tsx::TreeNode"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "tree-basic",
+        "tree-checkbox",
+        "tree-disabled",
+        "tree-selection"
+      ],
+      "dependencies": [
+        "any-checkbox"
+      ],
+      "dependencyGraph": {
+        "any-tree": [
+          "any-checkbox"
+        ],
+        "tree-basic": [
+          "any-tree"
+        ],
+        "tree-checkbox": [
+          "any-tree"
+        ],
+        "tree-disabled": [
+          "any-tree"
+        ],
+        "tree-selection": [
+          "any-tree"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/virtual-scroller/virtual-scroller.tsx",
       "encapsulation": "scoped",
       "tag": "any-virtual-scroller",
@@ -18099,6 +18576,10 @@
         "tooltip-basic",
         "tooltip-examples",
         "tooltip-positions",
+        "tree-basic",
+        "tree-checkbox",
+        "tree-disabled",
+        "tree-selection",
         "vs-lazy",
         "vs-prepopulated"
       ],
@@ -18426,6 +18907,18 @@
           "app-code"
         ],
         "tooltip-positions": [
+          "app-code"
+        ],
+        "tree-basic": [
+          "app-code"
+        ],
+        "tree-checkbox": [
+          "app-code"
+        ],
+        "tree-disabled": [
+          "app-code"
+        ],
+        "tree-selection": [
           "app-code"
         ],
         "vs-lazy": [
@@ -19425,6 +19918,10 @@
         "tooltip-basic",
         "tooltip-examples",
         "tooltip-positions",
+        "tree-basic",
+        "tree-checkbox",
+        "tree-disabled",
+        "tree-selection",
         "vs-lazy",
         "vs-prepopulated"
       ],
@@ -19743,6 +20240,18 @@
           "app-docsectiontext"
         ],
         "tooltip-positions": [
+          "app-docsectiontext"
+        ],
+        "tree-basic": [
+          "app-docsectiontext"
+        ],
+        "tree-checkbox": [
+          "app-docsectiontext"
+        ],
+        "tree-disabled": [
+          "app-docsectiontext"
+        ],
+        "tree-selection": [
           "app-docsectiontext"
         ],
         "vs-lazy": [
@@ -22640,6 +23149,7 @@
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-basic/date-picker-basic.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-basic",
+      "readme": "# date-picker-basic\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -22723,6 +23233,7 @@
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-disabled/date-picker-disabled.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-disabled",
+      "readme": "# date-picker-disabled\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -22806,6 +23317,7 @@
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-footer/date-picker-footer.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-footer",
+      "readme": "# date-picker-footer\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -22889,6 +23401,7 @@
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-locale/date-picker-locale.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-locale",
+      "readme": "# date-picker-locale\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -22972,6 +23485,7 @@
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-minmax/date-picker-minmax.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-minmax",
+      "readme": "# date-picker-minmax\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -23055,6 +23569,7 @@
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-range/date-picker-range.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-range",
+      "readme": "# date-picker-range\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -28137,6 +28652,354 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/tree/tree-basic/tree-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "tree-basic",
+      "readme": "# tree-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-tree",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tree-basic": [
+          "app-docsectiontext",
+          "any-tree",
+          "app-code"
+        ],
+        "any-tree": [
+          "any-checkbox"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tree/tree-checkbox/tree-checkbox.tsx",
+      "encapsulation": "scoped",
+      "tag": "tree-checkbox",
+      "readme": "# tree-checkbox\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-tree",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tree-checkbox": [
+          "app-docsectiontext",
+          "any-tree",
+          "app-code"
+        ],
+        "any-tree": [
+          "any-checkbox"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tree/tree-disabled/tree-disabled.tsx",
+      "encapsulation": "scoped",
+      "tag": "tree-disabled",
+      "readme": "# tree-disabled\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-tree",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tree-disabled": [
+          "app-docsectiontext",
+          "any-tree",
+          "app-code"
+        ],
+        "any-tree": [
+          "any-checkbox"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tree/tree-selection/tree-selection.tsx",
+      "encapsulation": "scoped",
+      "tag": "tree-selection",
+      "readme": "# tree-selection\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-tree",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tree-selection": [
+          "app-docsectiontext",
+          "any-tree",
+          "app-code"
+        ],
+        "any-tree": [
+          "any-checkbox"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/virtual-scroller/vs-lazy/vs-lazy.tsx",
       "encapsulation": "scoped",
       "tag": "vs-lazy",
@@ -28352,6 +29215,16 @@
       "declaration": "export interface PaginatorPageChangeEvent {\n  /** Current page, 1-based. */\n  page: number;\n  /** Zero-based index of the first record. */\n  first: number;\n  /** Number of rows per page. */\n  rows: number;\n  /** Total number of pages. */\n  pageCount: number;\n}",
       "docstring": "Emitted when the page or rows-per-page value changes.",
       "path": "src/components/paginator/paginator.tsx"
+    },
+    "src/components/tree/tree.tsx::TreeNode": {
+      "declaration": "export interface TreeNode {\n  key?: string | number;\n  label: string;\n  icon?: string;\n  children?: TreeNode[];\n  disabled?: boolean;\n  leaf?: boolean;\n}",
+      "docstring": "",
+      "path": "src/components/tree/tree.tsx"
+    },
+    "src/components/tree/tree-pt.ts::AnyTreePassThroughOptions": {
+      "declaration": "export interface AnyTreePassThroughOptions extends PTOptions {\n  root?: PTSection;\n  tree?: PTSection;\n  node?: PTSection;\n  nodeContent?: PTSection;\n  toggle?: PTSection;\n  label?: PTSection;\n  checkbox?: PTSection;\n  group?: PTSection;\n  loading?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/tree/tree-pt.ts"
     },
     "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
       "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n}",

@@ -39,6 +39,7 @@ import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabP
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
+import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 import { AppCode as AppCodeElement, defineCustomElement as defineAppCode } from '@anywhere-ui/core/dist/components/app-code.js';
 import { AppConfig as AppConfigElement, defineCustomElement as defineAppConfig } from '@anywhere-ui/core/dist/components/app-config.js';
@@ -154,9 +155,13 @@ import { ToastPositions as ToastPositionsElement, defineCustomElement as defineT
 import { TooltipBasic as TooltipBasicElement, defineCustomElement as defineTooltipBasic } from '@anywhere-ui/core/dist/components/tooltip-basic.js';
 import { TooltipExamples as TooltipExamplesElement, defineCustomElement as defineTooltipExamples } from '@anywhere-ui/core/dist/components/tooltip-examples.js';
 import { TooltipPositions as TooltipPositionsElement, defineCustomElement as defineTooltipPositions } from '@anywhere-ui/core/dist/components/tooltip-positions.js';
+import { TreeBasic as TreeBasicElement, defineCustomElement as defineTreeBasic } from '@anywhere-ui/core/dist/components/tree-basic.js';
+import { TreeCheckbox as TreeCheckboxElement, defineCustomElement as defineTreeCheckbox } from '@anywhere-ui/core/dist/components/tree-checkbox.js';
+import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeDisabled } from '@anywhere-ui/core/dist/components/tree-disabled.js';
+import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -658,6 +663,25 @@ export const AnyTooltip: StencilReactComponent<AnyTooltipElement, AnyTooltipEven
       onAOnHide: 'aOnHide'
     } as AnyTooltipEvents,
     defineCustomElement: defineAnyTooltip,
+});
+
+export type AnyTreeEvents = {
+  onNodeSelect: EventName<AnyTreeCustomEvent<{ node: TreeNode }>>,
+  onNodeExpand: EventName<AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>>,
+  onTreeSelectionChange: EventName<AnyTreeCustomEvent<{ keys: any[]; node?: TreeNode }>>
+};
+
+export const AnyTree: StencilReactComponent<AnyTreeElement, AnyTreeEvents, Components.AnyTree> = /*@__PURE__*/ createComponent<AnyTreeElement, AnyTreeEvents, Components.AnyTree>({
+    tagName: 'any-tree',
+    elementClass: AnyTreeElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onNodeSelect: 'nodeSelect',
+      onNodeExpand: 'nodeExpand',
+      onTreeSelectionChange: 'treeSelectionChange'
+    } as AnyTreeEvents,
+    defineCustomElement: defineAnyTree,
 });
 
 export type AnyVirtualScrollerEvents = {
@@ -1963,6 +1987,50 @@ export const TooltipPositions: StencilReactComponent<TooltipPositionsElement, To
     react: React,
     events: {} as TooltipPositionsEvents,
     defineCustomElement: defineTooltipPositions,
+});
+
+export type TreeBasicEvents = NonNullable<unknown>;
+
+export const TreeBasic: StencilReactComponent<TreeBasicElement, TreeBasicEvents, Components.TreeBasic> = /*@__PURE__*/ createComponent<TreeBasicElement, TreeBasicEvents, Components.TreeBasic>({
+    tagName: 'tree-basic',
+    elementClass: TreeBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TreeBasicEvents,
+    defineCustomElement: defineTreeBasic,
+});
+
+export type TreeCheckboxEvents = NonNullable<unknown>;
+
+export const TreeCheckbox: StencilReactComponent<TreeCheckboxElement, TreeCheckboxEvents, Components.TreeCheckbox> = /*@__PURE__*/ createComponent<TreeCheckboxElement, TreeCheckboxEvents, Components.TreeCheckbox>({
+    tagName: 'tree-checkbox',
+    elementClass: TreeCheckboxElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TreeCheckboxEvents,
+    defineCustomElement: defineTreeCheckbox,
+});
+
+export type TreeDisabledEvents = NonNullable<unknown>;
+
+export const TreeDisabled: StencilReactComponent<TreeDisabledElement, TreeDisabledEvents, Components.TreeDisabled> = /*@__PURE__*/ createComponent<TreeDisabledElement, TreeDisabledEvents, Components.TreeDisabled>({
+    tagName: 'tree-disabled',
+    elementClass: TreeDisabledElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TreeDisabledEvents,
+    defineCustomElement: defineTreeDisabled,
+});
+
+export type TreeSelectionEvents = NonNullable<unknown>;
+
+export const TreeSelection: StencilReactComponent<TreeSelectionElement, TreeSelectionEvents, Components.TreeSelection> = /*@__PURE__*/ createComponent<TreeSelectionElement, TreeSelectionEvents, Components.TreeSelection>({
+    tagName: 'tree-selection',
+    elementClass: TreeSelectionElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TreeSelectionEvents,
+    defineCustomElement: defineTreeSelection,
 });
 
 export type VsLazyEvents = NonNullable<unknown>;

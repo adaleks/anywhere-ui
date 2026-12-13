@@ -1130,6 +1130,43 @@ export declare interface AnyTooltip extends Components.AnyTooltip {
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'checkbox', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-tree',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'checkbox', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled'],
+  outputs: ['nodeSelect', 'nodeExpand', 'treeSelectionChange'],
+  standalone: false
+})
+export class AnyTree {
+  protected el: HTMLAnyTreeElement;
+  @Output() nodeSelect = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>();
+  @Output() nodeExpand = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>();
+  @Output() treeSelectionChange = new EventEmitter<AnyTreeCustomEvent<{ keys: any[]; node?: IAnyTreeTreeNode }>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyTreeCustomEvent } from '@anywhere-ui/core';
+import type { TreeNode as IAnyTreeTreeNode } from '@anywhere-ui/core';
+
+export declare interface AnyTree extends Components.AnyTree {
+
+  nodeSelect: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>;
+
+  nodeExpand: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>;
+
+  treeSelectionChange: EventEmitter<AnyTreeCustomEvent<{ keys: any[]; node?: IAnyTreeTreeNode }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled']
 })
 @Component({
@@ -3831,6 +3868,98 @@ export class TooltipPositions {
 
 
 export declare interface TooltipPositions extends Components.TooltipPositions {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'tree-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class TreeBasic {
+  protected el: HTMLTreeBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TreeBasic extends Components.TreeBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'tree-checkbox',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class TreeCheckbox {
+  protected el: HTMLTreeCheckboxElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TreeCheckbox extends Components.TreeCheckbox {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'tree-disabled',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class TreeDisabled {
+  protected el: HTMLTreeDisabledElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TreeDisabled extends Components.TreeDisabled {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'tree-selection',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class TreeSelection {
+  protected el: HTMLTreeSelectionElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TreeSelection extends Components.TreeSelection {}
 
 
 @ProxyCmp({

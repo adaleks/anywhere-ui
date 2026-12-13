@@ -4042,6 +4042,124 @@ export const COMPONENT_API = {
       "aOnShow"
     ]
   },
+  "any-tree": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "checkbox",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "emptyMessage",
+        "type": "string",
+        "default": "\"No nodes\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "expandedKeys",
+        "type": "any[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "any[]"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "nodes",
+        "type": "TreeNode[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "TreeNode[]"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyTreePassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyTreePassThroughOptions"
+        ]
+      },
+      {
+        "name": "selectedKeys",
+        "type": "any[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "any[]"
+        ]
+      },
+      {
+        "name": "selectionMode",
+        "type": "\"multiple\" | \"single\"",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "nodeExpand",
+      "nodeSelect",
+      "treeSelectionChange"
+    ]
+  },
   "any-virtual-scroller": {
     "props": [
       {

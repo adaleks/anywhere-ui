@@ -86,6 +86,17 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "header", description: "Header region" },
     { name: "footer", description: "Footer region" },
   ],
+  "any-tree": [
+    { name: "root", description: "Tree host" },
+    { name: "tree", description: "Tree list" },
+    { name: "node", description: "Tree node" },
+    { name: "nodeContent", description: "Node content row" },
+    { name: "toggle", description: "Expand/collapse button" },
+    { name: "label", description: "Node label" },
+    { name: "checkbox", description: "Node checkbox" },
+    { name: "group", description: "Nested children group" },
+    { name: "loading", description: "Empty/loading state" },
+  ],
   "any-date-picker": [
     { name: "root", description: "Date picker host" },
     { name: "input", description: "Text input" },

@@ -29,6 +29,7 @@ const audited = [
   ["Paginator", "any-paginator", "/paginator"],
   ["DataTable", "any-data-table", "/data-table"],
   ["DatePicker", "any-date-picker", "/date-picker"],
+  ["Tree", "any-tree", "/tree"],
 ];
 
 for (const [name, tag, path] of audited) {

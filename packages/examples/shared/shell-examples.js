@@ -121,6 +121,17 @@ export function mountShellExample(host, id, config = {}) {
       host.appendChild(contextmenu);
       break;
     }
+    case "tree": {
+      const tree = document.createElement("any-tree");
+      tree.nodes = config.nodes || [
+        { key: "src", label: "src", children: [{ key: "app", label: "app" }] },
+        { key: "readme", label: "README.md" },
+      ];
+      tree.selectionMode = config.selectionMode || "single";
+      tree.checkbox = config.checkbox ?? false;
+      host.appendChild(tree);
+      break;
+    }
     case "date-picker": {
       const picker = document.createElement("any-date-picker");
       picker.value = config.value ? new Date(config.value) : new Date(2024, 5, 10);
