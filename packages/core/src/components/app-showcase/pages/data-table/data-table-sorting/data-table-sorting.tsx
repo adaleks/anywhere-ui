@@ -13,19 +13,30 @@ export class DataTableSorting {
   @State() order: 1 | -1 = 1;
 
   public code: any = {
-    basic: `<any-data-table [columns]="columns" [value]="rows" sortField="name"></any-data-table>`,
-    html: `<any-data-table
-  [columns]="columns"
-  [value]="rows"
-  sortField="name"
-  [sortOrder]="1"
-  (aOnSortChange)="onSort($event)"
-></any-data-table>`,
-    javascript: `const table = document.querySelector("any-data-table");
+    basic: `<any-data-table></any-data-table>`,
+    html: `<div class="full-card">
+  <any-data-table></any-data-table>
+</div>`,
+    javascript: `const columns = [
+  { field: "name", header: "Name", sortable: true },
+  { field: "role", header: "Role", sortable: true },
+  { field: "status", header: "Status" },
+];
+const rows = [
+  { name: "Ada Lovelace", role: "Engineer", status: "Active" },
+  { name: "Grace Hopper", role: "Admiral", status: "Active" },
+  { name: "Linus Torvalds", role: "Engineer", status: "Away" },
+  { name: "Margaret Hamilton", role: "Scientist", status: "Active" },
+];
+
+const table = document.querySelector("any-data-table");
+table.columns = columns;
+table.value = rows;
 table.sortField = "name";
 table.sortOrder = 1;
+
 table.addEventListener("sortChange", (event) => {
-  console.log(event.detail.field, event.detail.order);
+  console.log("sort", event.detail.field, event.detail.order);
 });`,
   };
 

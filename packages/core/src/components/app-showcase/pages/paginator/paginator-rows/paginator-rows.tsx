@@ -13,17 +13,17 @@ export class PaginatorRows {
   @State() rows = 5;
 
   public code: any = {
-    basic: `<any-paginator totalRecords="100" rows="5" rowsPerPageOptions={[5, 10, 20]}></any-paginator>`,
-    html: `<any-paginator
-  totalRecords="100"
-  [rows]="rows"
-  [rowsPerPageOptions]="[5, 10, 20]"
-  (aOnPageChange)="onPageChange($event)"
-></any-paginator>`,
+    basic: `<any-paginator total-records="100" rows="5"></any-paginator>`,
+    html: `<div class="full-card">
+  <any-paginator total-records="100" rows="5"></any-paginator>
+</div>`,
     javascript: `const paginator = document.querySelector("any-paginator");
+paginator.totalRecords = 100;
+paginator.rows = 5;
 paginator.rowsPerPageOptions = [5, 10, 20];
+
 paginator.addEventListener("pageChange", (event) => {
-  console.log(event.detail.rows, event.detail.page);
+  console.log("rows", event.detail.rows, "page", event.detail.page);
 });`,
   };
 

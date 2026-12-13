@@ -10,14 +10,18 @@ export class DatePickerMinMax {
   @Prop() textTitle: string;
 
   public code: any = {
-    basic: `<any-date-picker minDate="2024-06-05" maxDate="2024-06-20"></any-date-picker>`,
-    html: `<any-date-picker
-  [minDate]="minDate"
-  [maxDate]="maxDate"
-></any-date-picker>`,
+    basic: `<any-date-picker></any-date-picker>`,
+    html: `<div class="full-card">
+  <any-date-picker></any-date-picker>
+</div>`,
     javascript: `const picker = document.querySelector("any-date-picker");
 picker.minDate = new Date(2024, 5, 5);
-picker.maxDate = new Date(2024, 5, 20);`,
+picker.maxDate = new Date(2024, 5, 20);
+picker.value = new Date(2024, 5, 10);
+
+picker.addEventListener("valueChange", (event) => {
+  console.log("valid date", event.detail);
+});`,
   };
 
   render() {

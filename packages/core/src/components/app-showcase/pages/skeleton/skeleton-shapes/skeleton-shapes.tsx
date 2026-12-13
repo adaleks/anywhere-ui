@@ -6,10 +6,15 @@ export class SkeletonShapes {
   @Prop() textTitle: string;
   public code: any = {
     basic: `<any-skeleton shape="circle" width="3rem"></any-skeleton>`,
-    html: `<any-skeleton shape="circle" width="3rem"></any-skeleton>`,
-    javascript: `const skeleton = document.querySelector("any-skeleton");
-skeleton.width = "12rem";
-skeleton.height = "1rem";`,
+    html: `<div class="full-card">
+  <any-skeleton shape="circle" width="3rem"></any-skeleton>
+</div>`,
+    javascript: `const skeletons = document.querySelectorAll("any-skeleton");
+skeletons[0].shape = "circle";
+skeletons[0].width = "3rem";
+skeletons[1].width = "12rem";
+skeletons[2].shape = "text";
+skeletons[2].width = "18rem";`,
   };
   render() {
     return (

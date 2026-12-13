@@ -10,13 +10,14 @@ export class ProgressBarAnimated {
 
   public code: any = {
     basic: `<any-progress-bar value="45" striped animated label="Deploying"></any-progress-bar>`,
-    html: `<any-progress-bar
-  [value]="value"
-  striped
-  animated
-  label="Deploying"
-></any-progress-bar>`,
+    html: `<div class="full-card">
+  <any-progress-bar value="45" striped animated label="Deploying"></any-progress-bar>
+</div>`,
     javascript: `const bar = document.querySelector("any-progress-bar");
+bar.striped = true;
+bar.animated = true;
+bar.label = "Deploying";
+
 let value = 0;
 const timer = setInterval(() => {
   value = Math.min(100, value + 5);

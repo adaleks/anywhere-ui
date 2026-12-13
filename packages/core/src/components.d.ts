@@ -33,12 +33,10 @@ import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator
 import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
 import { OverlayPlacement } from "./utils/overlay";
 import { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
-import { AnyProgressBarPassThroughOptions } from "./components/progress-bar/progress-bar-pt";
 import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 import { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
-import { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 import { ToastMessage } from "./utils/toast";
@@ -74,12 +72,10 @@ export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator
 export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
 export { OverlayPlacement } from "./utils/overlay";
 export { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
-export { AnyProgressBarPassThroughOptions } from "./components/progress-bar/progress-bar-pt";
 export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 export { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
-export { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 export { ToastMessage } from "./utils/toast";
@@ -2187,73 +2183,6 @@ export namespace Components {
          */
         "visible": boolean;
     }
-    interface AnyProgressBar {
-        /**
-          * Animates the stripes.
-          * @default false
-         */
-        "animated": boolean;
-        /**
-          * @default null
-         */
-        "anyStyle": any;
-        /**
-          * @default null
-         */
-        "externalStyles"?: AnywhereStyle[];
-        /**
-          * Optional label above the bar.
-          * @default null
-         */
-        "label": string;
-        /**
-          * Maximum value.
-          * @default 100
-         */
-        "max": number;
-        /**
-          * Determinate or indeterminate.
-          * @default "determinate"
-         */
-        "mode": "determinate" | "indeterminate";
-        /**
-          * @default null
-         */
-        "pt"?: AnyProgressBarPassThroughOptions;
-        /**
-          * Respect the OS reduced-motion preference.
-          * @default false
-         */
-        "respectReducedMotion": boolean;
-        /**
-          * Shows the numeric value.
-          * @default true
-         */
-        "showValue": boolean;
-        /**
-          * Adds diagonal stripes to the fill.
-          * @default false
-         */
-        "striped": boolean;
-        /**
-          * @default null
-         */
-        "styleClass": string;
-        /**
-          * Unit suffix.
-          * @default "%"
-         */
-        "unit": string;
-        /**
-          * @default undefined
-         */
-        "unstyled"?: boolean;
-        /**
-          * Current value.
-          * @default 0
-         */
-        "value": number;
-    }
     interface AnyRadioButton {
         /**
           * Inline style of the component.
@@ -2374,58 +2303,6 @@ export namespace Components {
           * @default undefined
          */
         "unstyled"?: boolean;
-    }
-    interface AnySkeleton {
-        /**
-          * Animation style.
-          * @default "shimmer"
-         */
-        "animation": "pulse" | "wave" | "shimmer" | "none";
-        /**
-          * @default null
-         */
-        "anyStyle": any;
-        /**
-          * Border radius override.
-          * @default null
-         */
-        "borderRadius": string;
-        /**
-          * @default null
-         */
-        "externalStyles"?: AnywhereStyle[];
-        /**
-          * Height of the skeleton.
-          * @default "1rem"
-         */
-        "height": string;
-        /**
-          * @default null
-         */
-        "pt"?: AnySkeletonPassThroughOptions;
-        /**
-          * Respect the OS reduced-motion preference.
-          * @default false
-         */
-        "respectReducedMotion": boolean;
-        /**
-          * Shape of the skeleton.
-          * @default "rectangle"
-         */
-        "shape": "rectangle" | "circle" | "text";
-        /**
-          * @default null
-         */
-        "styleClass": string;
-        /**
-          * @default undefined
-         */
-        "unstyled"?: boolean;
-        /**
-          * Width of the skeleton.
-          * @default "100%"
-         */
-        "width": string;
     }
     interface AnyTabPanel {
         /**
@@ -3226,26 +3103,6 @@ export namespace Components {
     }
     interface PopoverPositions {
     }
-    interface ProgressBarAnimated {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarBasic {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarCustom {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarIndeterminate {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarLabel {
-        "textId": string;
-        "textTitle": string;
-    }
     interface RadioButtonBasic {
         "textId": string;
         "textTitle": string;
@@ -3255,22 +3112,6 @@ export namespace Components {
         "textTitle": string;
     }
     interface RippleEffectBasic {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonAnimation {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonBasic {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonShapes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonSizes {
         "textId": string;
         "textTitle": string;
     }
@@ -3989,12 +3830,6 @@ declare global {
         prototype: HTMLAnyPopoverElement;
         new (): HTMLAnyPopoverElement;
     };
-    interface HTMLAnyProgressBarElement extends Components.AnyProgressBar, HTMLStencilElement {
-    }
-    var HTMLAnyProgressBarElement: {
-        prototype: HTMLAnyProgressBarElement;
-        new (): HTMLAnyProgressBarElement;
-    };
     interface HTMLAnyRadioButtonElementEventMap {
         "aOnSelect": any;
         "aOnFocus": any;
@@ -4039,12 +3874,6 @@ declare global {
     var HTMLAnyRippleEffectElement: {
         prototype: HTMLAnyRippleEffectElement;
         new (): HTMLAnyRippleEffectElement;
-    };
-    interface HTMLAnySkeletonElement extends Components.AnySkeleton, HTMLStencilElement {
-    }
-    var HTMLAnySkeletonElement: {
-        prototype: HTMLAnySkeletonElement;
-        new (): HTMLAnySkeletonElement;
     };
     interface HTMLAnyTabPanelElement extends Components.AnyTabPanel, HTMLStencilElement {
     }
@@ -4853,36 +4682,6 @@ declare global {
         prototype: HTMLPopoverPositionsElement;
         new (): HTMLPopoverPositionsElement;
     };
-    interface HTMLProgressBarAnimatedElement extends Components.ProgressBarAnimated, HTMLStencilElement {
-    }
-    var HTMLProgressBarAnimatedElement: {
-        prototype: HTMLProgressBarAnimatedElement;
-        new (): HTMLProgressBarAnimatedElement;
-    };
-    interface HTMLProgressBarBasicElement extends Components.ProgressBarBasic, HTMLStencilElement {
-    }
-    var HTMLProgressBarBasicElement: {
-        prototype: HTMLProgressBarBasicElement;
-        new (): HTMLProgressBarBasicElement;
-    };
-    interface HTMLProgressBarCustomElement extends Components.ProgressBarCustom, HTMLStencilElement {
-    }
-    var HTMLProgressBarCustomElement: {
-        prototype: HTMLProgressBarCustomElement;
-        new (): HTMLProgressBarCustomElement;
-    };
-    interface HTMLProgressBarIndeterminateElement extends Components.ProgressBarIndeterminate, HTMLStencilElement {
-    }
-    var HTMLProgressBarIndeterminateElement: {
-        prototype: HTMLProgressBarIndeterminateElement;
-        new (): HTMLProgressBarIndeterminateElement;
-    };
-    interface HTMLProgressBarLabelElement extends Components.ProgressBarLabel, HTMLStencilElement {
-    }
-    var HTMLProgressBarLabelElement: {
-        prototype: HTMLProgressBarLabelElement;
-        new (): HTMLProgressBarLabelElement;
-    };
     interface HTMLRadioButtonBasicElement extends Components.RadioButtonBasic, HTMLStencilElement {
     }
     var HTMLRadioButtonBasicElement: {
@@ -4900,30 +4699,6 @@ declare global {
     var HTMLRippleEffectBasicElement: {
         prototype: HTMLRippleEffectBasicElement;
         new (): HTMLRippleEffectBasicElement;
-    };
-    interface HTMLSkeletonAnimationElement extends Components.SkeletonAnimation, HTMLStencilElement {
-    }
-    var HTMLSkeletonAnimationElement: {
-        prototype: HTMLSkeletonAnimationElement;
-        new (): HTMLSkeletonAnimationElement;
-    };
-    interface HTMLSkeletonBasicElement extends Components.SkeletonBasic, HTMLStencilElement {
-    }
-    var HTMLSkeletonBasicElement: {
-        prototype: HTMLSkeletonBasicElement;
-        new (): HTMLSkeletonBasicElement;
-    };
-    interface HTMLSkeletonShapesElement extends Components.SkeletonShapes, HTMLStencilElement {
-    }
-    var HTMLSkeletonShapesElement: {
-        prototype: HTMLSkeletonShapesElement;
-        new (): HTMLSkeletonShapesElement;
-    };
-    interface HTMLSkeletonSizesElement extends Components.SkeletonSizes, HTMLStencilElement {
-    }
-    var HTMLSkeletonSizesElement: {
-        prototype: HTMLSkeletonSizesElement;
-        new (): HTMLSkeletonSizesElement;
     };
     interface HTMLTabViewBasicElement extends Components.TabViewBasic, HTMLStencilElement {
     }
@@ -5045,11 +4820,9 @@ declare global {
         "any-overlay": HTMLAnyOverlayElement;
         "any-paginator": HTMLAnyPaginatorElement;
         "any-popover": HTMLAnyPopoverElement;
-        "any-progress-bar": HTMLAnyProgressBarElement;
         "any-radio-button": HTMLAnyRadioButtonElement;
         "any-radio-group": HTMLAnyRadioGroupElement;
         "any-ripple-effect": HTMLAnyRippleEffectElement;
-        "any-skeleton": HTMLAnySkeletonElement;
         "any-tab-panel": HTMLAnyTabPanelElement;
         "any-tab-view": HTMLAnyTabViewElement;
         "any-toast": HTMLAnyToastElement;
@@ -5162,18 +4935,9 @@ declare global {
         "popover-basic": HTMLPopoverBasicElement;
         "popover-examples": HTMLPopoverExamplesElement;
         "popover-positions": HTMLPopoverPositionsElement;
-        "progress-bar-animated": HTMLProgressBarAnimatedElement;
-        "progress-bar-basic": HTMLProgressBarBasicElement;
-        "progress-bar-custom": HTMLProgressBarCustomElement;
-        "progress-bar-indeterminate": HTMLProgressBarIndeterminateElement;
-        "progress-bar-label": HTMLProgressBarLabelElement;
         "radio-button-basic": HTMLRadioButtonBasicElement;
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
-        "skeleton-animation": HTMLSkeletonAnimationElement;
-        "skeleton-basic": HTMLSkeletonBasicElement;
-        "skeleton-shapes": HTMLSkeletonShapesElement;
-        "skeleton-sizes": HTMLSkeletonSizesElement;
         "tab-view-basic": HTMLTabViewBasicElement;
         "tab-view-disabled": HTMLTabViewDisabledElement;
         "tab-view-programmatic": HTMLTabViewProgrammaticElement;
@@ -7466,73 +7230,6 @@ declare namespace LocalJSX {
          */
         "visible"?: boolean;
     }
-    interface AnyProgressBar {
-        /**
-          * Animates the stripes.
-          * @default false
-         */
-        "animated"?: boolean;
-        /**
-          * @default null
-         */
-        "anyStyle"?: any;
-        /**
-          * @default null
-         */
-        "externalStyles"?: AnywhereStyle[];
-        /**
-          * Optional label above the bar.
-          * @default null
-         */
-        "label"?: string;
-        /**
-          * Maximum value.
-          * @default 100
-         */
-        "max"?: number;
-        /**
-          * Determinate or indeterminate.
-          * @default "determinate"
-         */
-        "mode"?: "determinate" | "indeterminate";
-        /**
-          * @default null
-         */
-        "pt"?: AnyProgressBarPassThroughOptions;
-        /**
-          * Respect the OS reduced-motion preference.
-          * @default false
-         */
-        "respectReducedMotion"?: boolean;
-        /**
-          * Shows the numeric value.
-          * @default true
-         */
-        "showValue"?: boolean;
-        /**
-          * Adds diagonal stripes to the fill.
-          * @default false
-         */
-        "striped"?: boolean;
-        /**
-          * @default null
-         */
-        "styleClass"?: string;
-        /**
-          * Unit suffix.
-          * @default "%"
-         */
-        "unit"?: string;
-        /**
-          * @default undefined
-         */
-        "unstyled"?: boolean;
-        /**
-          * Current value.
-          * @default 0
-         */
-        "value"?: number;
-    }
     interface AnyRadioButton {
         /**
           * Inline style of the component.
@@ -7665,58 +7362,6 @@ declare namespace LocalJSX {
           * @default undefined
          */
         "unstyled"?: boolean;
-    }
-    interface AnySkeleton {
-        /**
-          * Animation style.
-          * @default "shimmer"
-         */
-        "animation"?: "pulse" | "wave" | "shimmer" | "none";
-        /**
-          * @default null
-         */
-        "anyStyle"?: any;
-        /**
-          * Border radius override.
-          * @default null
-         */
-        "borderRadius"?: string;
-        /**
-          * @default null
-         */
-        "externalStyles"?: AnywhereStyle[];
-        /**
-          * Height of the skeleton.
-          * @default "1rem"
-         */
-        "height"?: string;
-        /**
-          * @default null
-         */
-        "pt"?: AnySkeletonPassThroughOptions;
-        /**
-          * Respect the OS reduced-motion preference.
-          * @default false
-         */
-        "respectReducedMotion"?: boolean;
-        /**
-          * Shape of the skeleton.
-          * @default "rectangle"
-         */
-        "shape"?: "rectangle" | "circle" | "text";
-        /**
-          * @default null
-         */
-        "styleClass"?: string;
-        /**
-          * @default undefined
-         */
-        "unstyled"?: boolean;
-        /**
-          * Width of the skeleton.
-          * @default "100%"
-         */
-        "width"?: string;
     }
     interface AnyTabPanel {
         /**
@@ -8539,26 +8184,6 @@ declare namespace LocalJSX {
     }
     interface PopoverPositions {
     }
-    interface ProgressBarAnimated {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface ProgressBarBasic {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface ProgressBarCustom {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface ProgressBarIndeterminate {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface ProgressBarLabel {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
     interface RadioButtonBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -8568,22 +8193,6 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface RippleEffectBasic {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface SkeletonAnimation {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface SkeletonBasic {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface SkeletonShapes {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface SkeletonSizes {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -9047,20 +8656,6 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "unstyled": boolean;
     }
-    interface AnyProgressBarAttributes {
-        "value": number;
-        "max": number;
-        "mode": "determinate" | "indeterminate";
-        "showValue": boolean;
-        "label": string;
-        "unit": string;
-        "respectReducedMotion": boolean;
-        "striped": boolean;
-        "animated": boolean;
-        "anyStyle": string;
-        "styleClass": string;
-        "unstyled": boolean;
-    }
     interface AnyRadioButtonAttributes {
         "value": string;
         "inputId": string;
@@ -9082,17 +8677,6 @@ declare namespace LocalJSX {
     interface AnyRippleEffectAttributes {
         "type": "bounded" | "unbounded";
         "anyStyle": string;
-        "unstyled": boolean;
-    }
-    interface AnySkeletonAttributes {
-        "width": string;
-        "height": string;
-        "shape": "rectangle" | "circle" | "text";
-        "animation": "pulse" | "wave" | "shimmer" | "none";
-        "respectReducedMotion": boolean;
-        "borderRadius": string;
-        "anyStyle": string;
-        "styleClass": string;
         "unstyled": boolean;
     }
     interface AnyTabPanelAttributes {
@@ -9522,26 +9106,6 @@ declare namespace LocalJSX {
     interface PopoverExamplesAttributes {
         "textId": string;
     }
-    interface ProgressBarAnimatedAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarBasicAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarCustomAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarIndeterminateAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface ProgressBarLabelAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
     interface RadioButtonBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -9551,22 +9115,6 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface RippleEffectBasicAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonAnimationAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonBasicAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonShapesAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface SkeletonSizesAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -9643,11 +9191,9 @@ declare namespace LocalJSX {
         "any-overlay": Omit<AnyOverlay, keyof AnyOverlayAttributes> & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes]?: AnyOverlay[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `attr:${K}`]?: AnyOverlayAttributes[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `prop:${K}`]?: AnyOverlay[K] };
         "any-paginator": Omit<AnyPaginator, keyof AnyPaginatorAttributes> & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes]?: AnyPaginator[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `attr:${K}`]?: AnyPaginatorAttributes[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `prop:${K}`]?: AnyPaginator[K] };
         "any-popover": Omit<AnyPopover, keyof AnyPopoverAttributes> & { [K in keyof AnyPopover & keyof AnyPopoverAttributes]?: AnyPopover[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `attr:${K}`]?: AnyPopoverAttributes[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `prop:${K}`]?: AnyPopover[K] };
-        "any-progress-bar": Omit<AnyProgressBar, keyof AnyProgressBarAttributes> & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes]?: AnyProgressBar[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `attr:${K}`]?: AnyProgressBarAttributes[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `prop:${K}`]?: AnyProgressBar[K] };
         "any-radio-button": Omit<AnyRadioButton, keyof AnyRadioButtonAttributes> & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes]?: AnyRadioButton[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `attr:${K}`]?: AnyRadioButtonAttributes[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `prop:${K}`]?: AnyRadioButton[K] };
         "any-radio-group": Omit<AnyRadioGroup, keyof AnyRadioGroupAttributes> & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes]?: AnyRadioGroup[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `attr:${K}`]?: AnyRadioGroupAttributes[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `prop:${K}`]?: AnyRadioGroup[K] };
         "any-ripple-effect": Omit<AnyRippleEffect, keyof AnyRippleEffectAttributes> & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes]?: AnyRippleEffect[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `attr:${K}`]?: AnyRippleEffectAttributes[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `prop:${K}`]?: AnyRippleEffect[K] };
-        "any-skeleton": Omit<AnySkeleton, keyof AnySkeletonAttributes> & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes]?: AnySkeleton[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `attr:${K}`]?: AnySkeletonAttributes[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `prop:${K}`]?: AnySkeleton[K] };
         "any-tab-panel": Omit<AnyTabPanel, keyof AnyTabPanelAttributes> & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes]?: AnyTabPanel[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `attr:${K}`]?: AnyTabPanelAttributes[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `prop:${K}`]?: AnyTabPanel[K] };
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
         "any-toast": Omit<AnyToast, keyof AnyToastAttributes> & { [K in keyof AnyToast & keyof AnyToastAttributes]?: AnyToast[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `attr:${K}`]?: AnyToastAttributes[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `prop:${K}`]?: AnyToast[K] };
@@ -9760,18 +9306,9 @@ declare namespace LocalJSX {
         "popover-basic": PopoverBasic;
         "popover-examples": Omit<PopoverExamples, keyof PopoverExamplesAttributes> & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes]?: PopoverExamples[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `attr:${K}`]?: PopoverExamplesAttributes[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `prop:${K}`]?: PopoverExamples[K] };
         "popover-positions": PopoverPositions;
-        "progress-bar-animated": Omit<ProgressBarAnimated, keyof ProgressBarAnimatedAttributes> & { [K in keyof ProgressBarAnimated & keyof ProgressBarAnimatedAttributes]?: ProgressBarAnimated[K] } & { [K in keyof ProgressBarAnimated & keyof ProgressBarAnimatedAttributes as `attr:${K}`]?: ProgressBarAnimatedAttributes[K] } & { [K in keyof ProgressBarAnimated & keyof ProgressBarAnimatedAttributes as `prop:${K}`]?: ProgressBarAnimated[K] };
-        "progress-bar-basic": Omit<ProgressBarBasic, keyof ProgressBarBasicAttributes> & { [K in keyof ProgressBarBasic & keyof ProgressBarBasicAttributes]?: ProgressBarBasic[K] } & { [K in keyof ProgressBarBasic & keyof ProgressBarBasicAttributes as `attr:${K}`]?: ProgressBarBasicAttributes[K] } & { [K in keyof ProgressBarBasic & keyof ProgressBarBasicAttributes as `prop:${K}`]?: ProgressBarBasic[K] };
-        "progress-bar-custom": Omit<ProgressBarCustom, keyof ProgressBarCustomAttributes> & { [K in keyof ProgressBarCustom & keyof ProgressBarCustomAttributes]?: ProgressBarCustom[K] } & { [K in keyof ProgressBarCustom & keyof ProgressBarCustomAttributes as `attr:${K}`]?: ProgressBarCustomAttributes[K] } & { [K in keyof ProgressBarCustom & keyof ProgressBarCustomAttributes as `prop:${K}`]?: ProgressBarCustom[K] };
-        "progress-bar-indeterminate": Omit<ProgressBarIndeterminate, keyof ProgressBarIndeterminateAttributes> & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes]?: ProgressBarIndeterminate[K] } & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes as `attr:${K}`]?: ProgressBarIndeterminateAttributes[K] } & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes as `prop:${K}`]?: ProgressBarIndeterminate[K] };
-        "progress-bar-label": Omit<ProgressBarLabel, keyof ProgressBarLabelAttributes> & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes]?: ProgressBarLabel[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `attr:${K}`]?: ProgressBarLabelAttributes[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `prop:${K}`]?: ProgressBarLabel[K] };
         "radio-button-basic": Omit<RadioButtonBasic, keyof RadioButtonBasicAttributes> & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes]?: RadioButtonBasic[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `attr:${K}`]?: RadioButtonBasicAttributes[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `prop:${K}`]?: RadioButtonBasic[K] };
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
-        "skeleton-animation": Omit<SkeletonAnimation, keyof SkeletonAnimationAttributes> & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes]?: SkeletonAnimation[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `attr:${K}`]?: SkeletonAnimationAttributes[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `prop:${K}`]?: SkeletonAnimation[K] };
-        "skeleton-basic": Omit<SkeletonBasic, keyof SkeletonBasicAttributes> & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes]?: SkeletonBasic[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `attr:${K}`]?: SkeletonBasicAttributes[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `prop:${K}`]?: SkeletonBasic[K] };
-        "skeleton-shapes": Omit<SkeletonShapes, keyof SkeletonShapesAttributes> & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes]?: SkeletonShapes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `attr:${K}`]?: SkeletonShapesAttributes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `prop:${K}`]?: SkeletonShapes[K] };
-        "skeleton-sizes": Omit<SkeletonSizes, keyof SkeletonSizesAttributes> & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes]?: SkeletonSizes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `attr:${K}`]?: SkeletonSizesAttributes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `prop:${K}`]?: SkeletonSizes[K] };
         "tab-view-basic": Omit<TabViewBasic, keyof TabViewBasicAttributes> & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes]?: TabViewBasic[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `attr:${K}`]?: TabViewBasicAttributes[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `prop:${K}`]?: TabViewBasic[K] };
         "tab-view-disabled": Omit<TabViewDisabled, keyof TabViewDisabledAttributes> & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes]?: TabViewDisabled[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `attr:${K}`]?: TabViewDisabledAttributes[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `prop:${K}`]?: TabViewDisabled[K] };
         "tab-view-programmatic": Omit<TabViewProgrammatic, keyof TabViewProgrammaticAttributes> & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes]?: TabViewProgrammatic[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `attr:${K}`]?: TabViewProgrammaticAttributes[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `prop:${K}`]?: TabViewProgrammatic[K] };
@@ -9878,14 +9415,12 @@ declare module "@stencil/core" {
              * Use a `trigger` slot or the `target` prop. The default slot is the content.
              */
             "any-popover": LocalJSX.IntrinsicElements["any-popover"] & JSXBase.HTMLAttributes<HTMLAnyPopoverElement>;
-            "any-progress-bar": LocalJSX.IntrinsicElements["any-progress-bar"] & JSXBase.HTMLAttributes<HTMLAnyProgressBarElement>;
             "any-radio-button": LocalJSX.IntrinsicElements["any-radio-button"] & JSXBase.HTMLAttributes<HTMLAnyRadioButtonElement>;
             "any-radio-group": LocalJSX.IntrinsicElements["any-radio-group"] & JSXBase.HTMLAttributes<HTMLAnyRadioGroupElement>;
             /**
              * RippleEffect adds an ink ripple to its parent element.
              */
             "any-ripple-effect": LocalJSX.IntrinsicElements["any-ripple-effect"] & JSXBase.HTMLAttributes<HTMLAnyRippleEffectElement>;
-            "any-skeleton": LocalJSX.IntrinsicElements["any-skeleton"] & JSXBase.HTMLAttributes<HTMLAnySkeletonElement>;
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
             /**
@@ -10016,18 +9551,9 @@ declare module "@stencil/core" {
             "popover-basic": LocalJSX.IntrinsicElements["popover-basic"] & JSXBase.HTMLAttributes<HTMLPopoverBasicElement>;
             "popover-examples": LocalJSX.IntrinsicElements["popover-examples"] & JSXBase.HTMLAttributes<HTMLPopoverExamplesElement>;
             "popover-positions": LocalJSX.IntrinsicElements["popover-positions"] & JSXBase.HTMLAttributes<HTMLPopoverPositionsElement>;
-            "progress-bar-animated": LocalJSX.IntrinsicElements["progress-bar-animated"] & JSXBase.HTMLAttributes<HTMLProgressBarAnimatedElement>;
-            "progress-bar-basic": LocalJSX.IntrinsicElements["progress-bar-basic"] & JSXBase.HTMLAttributes<HTMLProgressBarBasicElement>;
-            "progress-bar-custom": LocalJSX.IntrinsicElements["progress-bar-custom"] & JSXBase.HTMLAttributes<HTMLProgressBarCustomElement>;
-            "progress-bar-indeterminate": LocalJSX.IntrinsicElements["progress-bar-indeterminate"] & JSXBase.HTMLAttributes<HTMLProgressBarIndeterminateElement>;
-            "progress-bar-label": LocalJSX.IntrinsicElements["progress-bar-label"] & JSXBase.HTMLAttributes<HTMLProgressBarLabelElement>;
             "radio-button-basic": LocalJSX.IntrinsicElements["radio-button-basic"] & JSXBase.HTMLAttributes<HTMLRadioButtonBasicElement>;
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
-            "skeleton-animation": LocalJSX.IntrinsicElements["skeleton-animation"] & JSXBase.HTMLAttributes<HTMLSkeletonAnimationElement>;
-            "skeleton-basic": LocalJSX.IntrinsicElements["skeleton-basic"] & JSXBase.HTMLAttributes<HTMLSkeletonBasicElement>;
-            "skeleton-shapes": LocalJSX.IntrinsicElements["skeleton-shapes"] & JSXBase.HTMLAttributes<HTMLSkeletonShapesElement>;
-            "skeleton-sizes": LocalJSX.IntrinsicElements["skeleton-sizes"] & JSXBase.HTMLAttributes<HTMLSkeletonSizesElement>;
             "tab-view-basic": LocalJSX.IntrinsicElements["tab-view-basic"] & JSXBase.HTMLAttributes<HTMLTabViewBasicElement>;
             "tab-view-disabled": LocalJSX.IntrinsicElements["tab-view-disabled"] & JSXBase.HTMLAttributes<HTMLTabViewDisabledElement>;
             "tab-view-programmatic": LocalJSX.IntrinsicElements["tab-view-programmatic"] & JSXBase.HTMLAttributes<HTMLTabViewProgrammaticElement>;

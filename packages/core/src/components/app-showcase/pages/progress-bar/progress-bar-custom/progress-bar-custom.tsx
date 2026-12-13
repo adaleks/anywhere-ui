@@ -6,9 +6,13 @@ export class ProgressBarCustom {
   @Prop() textTitle: string;
   public code: any = {
     basic: `<any-progress-bar value="3" max="8" unit=" of 8"></any-progress-bar>`,
-    html: `<any-progress-bar value="3" max="8" unit=" of 8"></any-progress-bar>`,
+    html: `<div class="full-card">
+  <any-progress-bar value="3" max="8" unit=" of 8"></any-progress-bar>
+</div>`,
     javascript: `const progress = document.querySelector("any-progress-bar");
-progress.value = 65;`,
+progress.value = 3;
+progress.max = 8;
+progress.unit = " of 8";`,
   };
   render() {
     return (

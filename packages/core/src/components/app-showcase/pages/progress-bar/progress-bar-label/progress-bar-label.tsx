@@ -6,9 +6,13 @@ export class ProgressBarLabel {
   @Prop() textTitle: string;
   public code: any = {
     basic: `<any-progress-bar value="40" label="Uploading"></any-progress-bar>`,
-    html: `<any-progress-bar value="40" label="Uploading"></any-progress-bar>`,
+    html: `<div class="full-card">
+  <any-progress-bar value="40" label="Uploading"></any-progress-bar>
+</div>`,
     javascript: `const progress = document.querySelector("any-progress-bar");
-progress.value = 65;`,
+progress.value = 40;
+progress.label = "Uploading";
+progress.showValue = true;`,
   };
   render() {
     return (

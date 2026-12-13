@@ -6,18 +6,32 @@ export class ConfirmDialogLabels {
   @Prop() textTitle: string;
   @State() visible = false;
   public code: any = {
-    basic: `<any-confirm-dialog header="Discard changes?" message="Your unsaved edits will be lost." acceptLabel="Discard"></any-confirm-dialog>`,
-    html: `<any-confirm-dialog
-  [visible]="visible"
-  header="Discard changes?"
-  message="Your unsaved edits will be lost."
-  acceptLabel="Discard"
-  (aOnAccept)="remove()"
-></any-confirm-dialog>`,
+    basic: `<any-confirm-dialog header="Discard changes?" acceptLabel="Discard" rejectLabel="Keep editing"></any-confirm-dialog>`,
+    html: `<div class="full-card">
+  <any-button label="Open confirm dialog"></any-button>
+  <any-confirm-dialog
+    header="Discard changes?"
+    message="Your unsaved edits will be lost."
+    acceptLabel="Discard"
+    rejectLabel="Keep editing"
+  ></any-confirm-dialog>
+</div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
-dialog.visible = true;
-dialog.addEventListener("accept", () => remove());
-dialog.addEventListener("reject", () => console.log("cancelled"));`,
+const trigger = document.querySelector(".full-card any-button");
+
+trigger.addEventListener("click", () => {
+  dialog.visible = true;
+});
+
+dialog.addEventListener("accept", () => {
+  console.log("confirmed");
+  dialog.visible = false;
+});
+
+dialog.addEventListener("reject", () => {
+  console.log("rejected");
+  dialog.visible = false;
+});`,
   };
   render() {
     return (

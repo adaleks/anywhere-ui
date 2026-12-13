@@ -5,11 +5,14 @@ export class SkeletonSizes {
   @Prop() textId: string;
   @Prop() textTitle: string;
   public code: any = {
-    basic: `<any-skeleton width="80%" height="2rem" borderRadius="12px"></any-skeleton>`,
-    html: `<any-skeleton width="80%" height="2rem" borderRadius="12px"></any-skeleton>`,
+    basic: `<any-skeleton width="80%" height="2rem" border-radius="12px"></any-skeleton>`,
+    html: `<div class="full-card">
+  <any-skeleton width="80%" height="2rem" border-radius="12px"></any-skeleton>
+</div>`,
     javascript: `const skeleton = document.querySelector("any-skeleton");
-skeleton.width = "12rem";
-skeleton.height = "1rem";`,
+skeleton.width = "80%";
+skeleton.height = "2rem";
+skeleton.borderRadius = "12px";`,
   };
   render() {
     return (

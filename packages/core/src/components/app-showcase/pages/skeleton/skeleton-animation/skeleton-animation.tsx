@@ -5,11 +5,15 @@ export class SkeletonAnimation {
   @Prop() textId: string;
   @Prop() textTitle: string;
   public code: any = {
-    basic: `<any-skeleton animation="wave"></any-skeleton>`,
-    html: `<any-skeleton animation="wave"></any-skeleton>`,
-    javascript: `const skeleton = document.querySelector("any-skeleton");
-skeleton.width = "12rem";
-skeleton.height = "1rem";`,
+    basic: `<any-skeleton animation="shimmer"></any-skeleton>`,
+    html: `<div class="full-card">
+  <any-skeleton animation="shimmer"></any-skeleton>
+</div>`,
+    javascript: `const skeletons = document.querySelectorAll("any-skeleton");
+skeletons[0].animation = "shimmer";
+skeletons[1].animation = "wave";
+skeletons[2].animation = "pulse";
+skeletons[3].animation = "none";`,
   };
   render() {
     return (

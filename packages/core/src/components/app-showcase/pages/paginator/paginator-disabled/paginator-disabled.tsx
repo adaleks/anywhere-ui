@@ -10,9 +10,13 @@ export class PaginatorDisabled {
   @Prop() textId: string;
   @Prop() textTitle: string;
   public code: any = {
-    basic: `<any-paginator totalRecords="42" rows="10" disabled></any-paginator>`,
-    html: `<any-paginator totalRecords="42" rows="10" disabled></any-paginator>`,
+    basic: `<any-paginator total-records="42" rows="10" disabled></any-paginator>`,
+    html: `<div class="full-card">
+  <any-paginator total-records="42" rows="10" disabled></any-paginator>
+</div>`,
     javascript: `const paginator = document.querySelector("any-paginator");
+paginator.totalRecords = 42;
+paginator.rows = 10;
 paginator.disabled = true;`,
   };
 

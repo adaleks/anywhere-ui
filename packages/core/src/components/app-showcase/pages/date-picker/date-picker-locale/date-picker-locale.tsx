@@ -10,15 +10,14 @@ export class DatePickerLocale {
   @Prop() textTitle: string;
 
   public code: any = {
-    basic: `<any-date-picker locale="de-DE" firstDayOfWeek="1"></any-date-picker>`,
-    html: `<any-date-picker
-  locale="de-DE"
-  firstDayOfWeek="1"
-  value="2024-06-10"
-></any-date-picker>`,
+    basic: `<any-date-picker locale="de-DE" first-day-of-week="1"></any-date-picker>`,
+    html: `<div class="full-card">
+  <any-date-picker locale="de-DE" first-day-of-week="1"></any-date-picker>
+</div>`,
     javascript: `const picker = document.querySelector("any-date-picker");
 picker.locale = "de-DE";
-picker.firstDayOfWeek = 1;`,
+picker.firstDayOfWeek = 1;
+picker.value = new Date(2024, 5, 10);`,
   };
 
   render() {

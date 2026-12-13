@@ -12,16 +12,20 @@ export class PaginatorReport {
   @State() page = 2;
 
   public code: any = {
-    basic: `<any-paginator totalRecords="87" rows="10" showCurrentPageReport></any-paginator>`,
-    html: `<any-paginator
-  totalRecords="87"
-  rows="10"
-  showCurrentPageReport
-  currentPageReportTemplate="{first}–{last} of {totalRecords}"
-></any-paginator>`,
+    basic: `<any-paginator total-records="87" rows="10" show-current-page-report></any-paginator>`,
+    html: `<div class="full-card">
+  <any-paginator total-records="87" rows="10" show-current-page-report></any-paginator>
+</div>`,
     javascript: `const paginator = document.querySelector("any-paginator");
+paginator.totalRecords = 87;
+paginator.rows = 10;
+paginator.page = 2;
 paginator.showCurrentPageReport = true;
-paginator.currentPageReportTemplate = "{first}–{last} of {totalRecords}";`,
+paginator.currentPageReportTemplate = "{first}–{last} of {totalRecords}";
+
+paginator.addEventListener("pageChange", (event) => {
+  console.log(event.detail);
+});`,
   };
 
   render() {
