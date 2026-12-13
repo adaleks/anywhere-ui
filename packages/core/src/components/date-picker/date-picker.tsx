@@ -12,6 +12,7 @@ import {
 import { config } from "../../global/config";
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
+import { OverlayController } from "../../utils/overlay";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDatePickerPassThroughOptions } from "./date-picker-pt";
 
@@ -109,6 +110,8 @@ export class DatePicker {
   @State() private viewMode: "days" | "months" | "years" = "days";
 
   private isUnstyled = false;
+  private overlay?: OverlayController;
+  private panelElement?: HTMLElement;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -121,10 +124,33 @@ export class DatePicker {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
     });
+    if (this.panelElement) {
+      this.overlay = new OverlayController({
+        panel: this.panelElement,
+        anchor: this.element.shadowRoot?.querySelector<HTMLElement>(".any-date-picker-input"),
+        portal: false,
+        placement: "bottom-start",
+        offset: 6,
+        autoFocus: false,
+        focusTrap: false,
+        scrollLock: false,
+        restoreFocus: false,
+        dismissOnOutsideClick: true,
+        dismissOnEscape: true,
+        onOpen: () => {
+          this.visible = true;
+          this.visibleChange.emit(true);
+        },
+        onClose: () => {
+          this.visible = false;
+          this.visibleChange.emit(false);
+        },
+      });
+    }
   }
 
   disconnectedCallback() {
-    this.removeDocumentListener();
+    this.overlay?.destroy();
   }
 
   @Watch("unstyled")
@@ -148,29 +174,12 @@ export class DatePicker {
     if (start) this.viewDate = start;
   }
 
-  private onDocumentPointerDown = (event: PointerEvent) => {
-    if (!this.visible) return;
-    if (!event.composedPath().includes(this.element)) {
-      this.close();
-    }
-  };
-
-  private addDocumentListener() {
-    document.addEventListener("pointerdown", this.onDocumentPointerDown);
-  }
-
-  private removeDocumentListener() {
-    document.removeEventListener("pointerdown", this.onDocumentPointerDown);
-  }
-
   /** Opens the calendar. */
   async show() {
     if (this.disabled || this.readonly || this.visible) return;
-    this.visible = true;
     this.viewMode = "days";
     this.hoverDate = null;
-    this.addDocumentListener();
-    this.visibleChange.emit(true);
+    this.overlay?.open();
   }
 
   /** Closes the calendar. */
@@ -181,8 +190,7 @@ export class DatePicker {
   /** Toggles the calendar. */
   async toggle() {
     if (this.disabled || this.readonly) return;
-    if (this.visible) this.close();
-    else await this.show();
+    this.overlay?.toggle();
   }
 
   /** Clears the selected value. */
@@ -194,10 +202,7 @@ export class DatePicker {
   }
 
   private close() {
-    if (!this.visible) return;
-    this.visible = false;
-    this.removeDocumentListener();
-    this.visibleChange.emit(false);
+    this.overlay?.close();
   }
 
   private rangeValue(): Date[] {
@@ -472,9 +477,10 @@ export class DatePicker {
           </button>
         </div>
 
-        {this.visible && (
-          <div
-            {...panelPT.attrs}
+        <div
+          ref={(element) => (this.panelElement = element)}
+          hidden={!this.visible}
+          {...panelPT.attrs}
             part={classNames("panel", panelPT.part)}
             class={classNames("any-date-picker-panel", panelPT.class)}
             role="dialog"
@@ -659,8 +665,7 @@ export class DatePicker {
                 </button>
               </div>
             )}
-          </div>
-        )}
+        </div>
       </Host>
     );
   }
