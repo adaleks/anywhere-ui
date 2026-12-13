@@ -35,7 +35,17 @@ export class MsTemplate {
   </any-multiselect>
 </div>`,
 
-    javascript: ``,
+    javascript: `const multiselect = document.querySelector("any-multiselect");
+multiselect.options = [
+  { label: "New York", value: "ny" },
+  { label: "Rome", value: "rome" },
+  { label: "London", value: "london" },
+];
+multiselect.value = ["ny", "rome"];
+
+multiselect.addEventListener("valueChange", (event) => {
+  console.log("selected", event.detail.value);
+});`,
   };
   @Element() element: HTMLElement;
 

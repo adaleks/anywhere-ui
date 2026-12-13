@@ -13,8 +13,7 @@ export class ConfirmDialogBasic {
     header="Delete project"
     message="This cannot be undone."
     acceptLabel="Delete"
-    rejectLabel="Cancel"
-  ></any-confirm-dialog>
+    rejectLabel="Cancel"></any-confirm-dialog>
 </div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
 const trigger = document.querySelector(".full-card any-button");

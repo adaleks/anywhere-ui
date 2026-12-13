@@ -22,8 +22,7 @@ export class MsVirtual {
     style="min-width: 15rem; width: 18rem"
     show-clear="true"
     show-toggle-all="false"
-    virtual-scroll="true"
-  >
+    virtual-scroll="true">
     <div slot="item">#=item.label#</div>
     <div slot="selectedItem">#=item.value#</div>
   </any-multiselect>

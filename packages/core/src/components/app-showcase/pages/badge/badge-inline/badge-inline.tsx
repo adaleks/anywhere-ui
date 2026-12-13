@@ -22,7 +22,9 @@ export class BadgeInline {
     style-class="any-button-warning" badge-class="any-badge-danger"></any-button>
 </div>`,
 
-    javascript: ``,
+    javascript: `const buttons = document.querySelectorAll("any-button");
+buttons[0].badge = "9";
+buttons[0].addEventListener("aOnClick", () => console.log("unread", buttons[0].badge));`,
   };
 
   render() {

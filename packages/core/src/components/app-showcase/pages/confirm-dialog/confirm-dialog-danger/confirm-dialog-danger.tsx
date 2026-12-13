@@ -14,8 +14,7 @@ export class ConfirmDialogDanger {
     message="This permanently deletes the workspace and all files."
     acceptLabel="Delete workspace"
     rejectLabel="Keep"
-    severity="danger"
-  ></any-confirm-dialog>
+    severity="danger"></any-confirm-dialog>
 </div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
 const trigger = document.querySelector(".full-card any-button");

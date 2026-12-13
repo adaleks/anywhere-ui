@@ -22,7 +22,12 @@ export class BadgeSizes {
   <any-badge value="6" severity="success" size="xlarge"></any-badge>
 </div>`,
 
-    javascript: ``,
+    javascript: `const badges = document.querySelectorAll("any-badge");
+badges[0].value = 2;
+badges[1].value = 4;
+badges[1].size = "large";
+badges[2].value = 6;
+badges[2].size = "xlarge";`,
   };
 
   render() {

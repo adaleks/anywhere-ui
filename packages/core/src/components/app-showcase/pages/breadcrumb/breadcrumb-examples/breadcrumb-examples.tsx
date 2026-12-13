@@ -74,10 +74,20 @@ export class BreadcrumbExamples {
           </div>
           <app-code
             code={{
-              basic: `<any-breadcrumb [items]="items"></any-breadcrumb>`,
-              html: `<any-breadcrumb [items]="items" separator="›"></any-breadcrumb>`,
+              basic: `<any-breadcrumb></any-breadcrumb>`,
+              html: `<div class="full-card">
+  <any-breadcrumb separator="›"></any-breadcrumb>
+</div>`,
               javascript: `const breadcrumb = document.querySelector("any-breadcrumb");
-breadcrumb.addEventListener("aOnItemSelect", (event) => console.log(event.detail.item.label));`,
+breadcrumb.items = [
+  { label: "Home", url: "/" },
+  { label: "Components" },
+  { label: "Breadcrumb" },
+];
+
+breadcrumb.addEventListener("aOnItemSelect", (event) => {
+  console.log("selected", event.detail.item.label);
+});`,
             }}
             selector="breadcrumb-examples"
           ></app-code>

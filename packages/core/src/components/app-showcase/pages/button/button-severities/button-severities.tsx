@@ -41,7 +41,8 @@ export class ButtonSeverities {
   </div>
 </div>`,
 
-    javascript: ``,
+    javascript: `const buttons = document.querySelectorAll("any-button");
+buttons.forEach((button) => button.addEventListener("aOnClick", () => console.log("label", button.label)));`,
   };
 
   render() {

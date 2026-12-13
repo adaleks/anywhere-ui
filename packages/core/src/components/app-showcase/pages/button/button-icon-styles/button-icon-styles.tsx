@@ -21,7 +21,8 @@ export class ButtonIconStyles {
   <any-button icon="fa-solid:times" style-class="any-button-rounded any-button-outlined any-button-danger"></any-button>
 </div>`,
 
-    javascript: ``,
+    javascript: `const buttons = document.querySelectorAll("any-button");
+buttons.forEach((button) => button.addEventListener("aOnClick", () => console.log("icon", button.icon)));`,
   };
 
   render() {

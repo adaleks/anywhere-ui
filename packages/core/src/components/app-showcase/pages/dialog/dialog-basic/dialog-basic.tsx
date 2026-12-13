@@ -10,7 +10,7 @@ export class DialogBasic {
   @State() visible = false;
 
   public code: any = {
-    basic: `<any-dialog header="Settings" [visible]="true"></any-dialog>`,
+    basic: `<any-dialog header="Settings"></any-dialog>`,
     html: `<any-dialog header="Edit profile" [(visible)]="visible">
   <div class="dialog-field">
                   <label class="dialog-field-label">Name</label>
@@ -18,12 +18,12 @@ export class DialogBasic {
                 </div>
   <p>Changes are saved when you close the dialog.</p>
   <div slot="footer">
-    <any-button label="Cancel" (aOnClick)="visible = false"></any-button>
-    <any-button label="Save" (aOnClick)="visible = false"></any-button>
+    <any-button label="Cancel"></any-button>
+    <any-button label="Save"></any-button>
   </div>
 </any-dialog>
 
-<any-button label="Edit profile" (aOnClick)="visible = true"></any-button>`,
+<any-button label="Edit profile"></any-button>`,
     javascript: `const dialog = document.querySelector("any-dialog");
 
 dialog.visible = true;

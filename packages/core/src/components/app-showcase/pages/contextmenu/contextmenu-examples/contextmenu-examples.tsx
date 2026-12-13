@@ -76,10 +76,23 @@ export class ContextmenuExamples {
           </div>
           <app-code
             code={{
-              basic: `<any-contextmenu [items]="items"><button>Right click</button></any-contextmenu>`,
-              html: `<any-contextmenu [items]="items">…</any-contextmenu>`,
+              basic: `<any-contextmenu><button>Right click</button></any-contextmenu>`,
+              html: `<div class="full-card">
+  <any-contextmenu>
+    <button>Right click me</button>
+  </any-contextmenu>
+</div>`,
               javascript: `const contextmenu = document.querySelector("any-contextmenu");
-contextmenu.addEventListener("aOnItemSelect", (event) => console.log(event.detail.item.label));`,
+contextmenu.items = [
+  { label: "Copy", icon: "fa-solid:copy" },
+  { label: "Rename", icon: "fa-solid:pen" },
+  { separator: true },
+  { label: "Delete", icon: "fa-solid:trash" },
+];
+
+contextmenu.addEventListener("aOnItemSelect", (event) => {
+  console.log("action", event.detail.item.label);
+});`,
             }}
             selector="contextmenu-examples"
           ></app-code>

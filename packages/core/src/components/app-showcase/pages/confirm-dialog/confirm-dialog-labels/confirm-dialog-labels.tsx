@@ -13,8 +13,7 @@ export class ConfirmDialogLabels {
     header="Discard changes?"
     message="Your unsaved edits will be lost."
     acceptLabel="Discard"
-    rejectLabel="Keep editing"
-  ></any-confirm-dialog>
+    rejectLabel="Keep editing"></any-confirm-dialog>
 </div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
 const trigger = document.querySelector(".full-card any-button");

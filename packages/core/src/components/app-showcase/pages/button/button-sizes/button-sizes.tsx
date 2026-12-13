@@ -22,7 +22,8 @@ export class ButtonSizes {
   <any-button label="Large" icon="fa-solid:check" style-class="any-button-lg"></any-button>
 </div>`,
 
-    javascript: ``,
+    javascript: `const buttons = document.querySelectorAll("any-button");
+buttons.forEach((button) => button.addEventListener("aOnClick", () => console.log("class", button.styleClass)));`,
   };
 
   render() {

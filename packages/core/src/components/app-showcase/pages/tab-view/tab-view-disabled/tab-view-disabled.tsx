@@ -25,7 +25,9 @@ export class TabViewDisabled {
   </any-tab-view>
 </div>`,
 
-    javascript: ``,
+    javascript: `const tabs = document.querySelector("any-tab-view");
+tabs.activeIndex = 0;
+tabs.querySelectorAll("any-tab-panel")[1].disabled = true;`,
   };
 
   render() {

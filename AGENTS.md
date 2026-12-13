@@ -243,7 +243,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] No horizontal page/content scroll at 320–768px, including Drawer content and docs tabs.
 - [ ] HTML and JavaScript code tabs are present where the demo uses an API/event.
 - [ ] Light and dark themes both look intentional; reduced-motion rules exist.
-- [ ] `npm run audit:showcase`, `npm run audit:examples`, `npm run test.examples`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:examples`, `npm run test.examples`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 

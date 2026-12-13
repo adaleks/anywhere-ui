@@ -66,8 +66,7 @@ checkbox.pt = {
     basic: `
 <any-checkbox
   id="checkboxPt"
-  label="Pass through checkbox"
-></any-checkbox>
+  label="Pass through checkbox"></any-checkbox>
 `,
 
     html: `

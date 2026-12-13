@@ -32,7 +32,9 @@ export class RadioButtonBasic {
   </any-radio-group>
 </div>`,
 
-    javascript: ``,
+    javascript: `const group = document.querySelector("any-radio-group");
+group.value = "New York";
+group.addEventListener("valueChange", (event) => console.log("city", event.detail.value));`,
   };
 
   render() {

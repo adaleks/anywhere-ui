@@ -28,7 +28,8 @@ export class ButtonBasic {
   <any-button label="Submit" icon="fa-solid:check" icon-pos="right"></any-button>
 </div>`,
 
-    javascript: ``,
+    javascript: `const buttons = document.querySelectorAll("any-button");
+buttons.forEach((button) => button.addEventListener("aOnClick", () => console.log("clicked", button.label)));`,
   };
 
   render() {

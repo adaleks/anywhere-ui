@@ -20,8 +20,8 @@ export class ContextMenuTable {
   private readonly rows = ["Ada Lovelace", "Grace Hopper", "Margaret Hamilton"];
 
   public code: any = {
-    basic: `<any-contextmenu [items]="items"><button>Right click</button></any-contextmenu>`,
-    html: `<any-contextmenu [items]="items" (aOnItemSelect)="onAction($event)">
+    basic: `<any-contextmenu><button>Right click</button></any-contextmenu>`,
+    html: `<any-contextmenu>
   <table class="context-table">…</table>
 </any-contextmenu>`,
     javascript: `const contextmenu = document.querySelector("any-contextmenu");\ncontextmenu.addEventListener("aOnItemSelect", (event) => {\n  console.log(event.detail.item.label);\n});`,

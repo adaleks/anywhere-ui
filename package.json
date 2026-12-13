@@ -33,6 +33,7 @@
     "sync:examples": "node scripts/sync-example-shared.mjs",
     "audit:examples": "node scripts/audit-example-api.mjs",
     "audit:showcase": "node scripts/audit-showcase.mjs",
+    "audit:demo-code": "node scripts/audit-demo-code.mjs",
     "test.examples": "node scripts/test-examples-interactions.mjs"
   },
   "devDependencies": {

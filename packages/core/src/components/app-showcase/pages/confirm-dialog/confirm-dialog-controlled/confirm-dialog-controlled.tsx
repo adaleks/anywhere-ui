@@ -13,8 +13,7 @@ export class ConfirmDialogControlled {
     header="Publish release?"
     message="The release will be visible to everyone."
     acceptLabel="Publish"
-    rejectLabel="Not yet"
-  ></any-confirm-dialog>
+    rejectLabel="Not yet"></any-confirm-dialog>
 </div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
 const trigger = document.querySelector(".full-card any-button");

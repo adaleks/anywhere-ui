@@ -18,16 +18,14 @@ export class InputTextIcons {
     <any-input-text id="inputTextIconsLeft">
         <i slot="iconLeft"
           class="iconify"
-          data-icon="fa-solid:search"
-        ></i>
+          data-icon="fa-solid:search"></i>
     </any-input-text>
 </span>
 <span>
     <any-input-text id="inputTextIconsRight">
         <i slot="iconRight"
             class="iconify"
-            data-icon="fa-solid:spinner"
-        ></i>
+            data-icon="fa-solid:spinner"></i>
     </any-input-text>
 </span>
 
@@ -40,16 +38,14 @@ export class InputTextIcons {
         <any-input-text id="inputTextIconsLeft">
             <i slot="iconLeft"
                class="iconify"
-               data-icon="fa-solid:search"
-            ></i>
+               data-icon="fa-solid:search"></i>
         </any-input-text>
     </span>
     <span>
         <any-input-text id="inputTextIconsRight">
             <i slot="iconRight"
                class="iconify"
-               data-icon="fa-solid:spinner"
-            ></i>
+               data-icon="fa-solid:spinner"></i>
         </any-input-text>
     </span>
 </div>

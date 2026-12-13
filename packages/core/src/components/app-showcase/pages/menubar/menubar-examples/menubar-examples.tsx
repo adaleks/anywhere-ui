@@ -64,9 +64,18 @@ export class MenubarExamples {
           <app-code
             code={{
               basic: `<any-menubar></any-menubar>`,
-              html: `<div class="full-card"><any-menubar></any-menubar></div>`,
+              html: `<div class="full-card">
+  <any-menubar></any-menubar>
+</div>`,
               javascript: `const menubar = document.querySelector("any-menubar");
-menubar.addEventListener("aOnItemSelect", (event) => console.log(event.detail.item.label));`,
+menubar.items = [
+  { label: "File", items: [{ label: "New" }, { label: "Open" }] },
+  { label: "View", items: [{ label: "Zoom in" }, { label: "Zoom out" }] },
+];
+
+menubar.addEventListener("aOnItemSelect", (event) => {
+  console.log("command", event.detail.item.label);
+});`,
             }}
             selector="menubar-examples"
           ></app-code>

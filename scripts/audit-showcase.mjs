@@ -81,7 +81,15 @@ for (const [name, tag, path] of audited) {
     }
     const basicExample = source.match(/basic:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";
     const htmlExample = source.match(/html:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";
-    if (basicExample && htmlExample && basicExample === htmlExample) {
+    const jsExample = source.match(/javascript:\s*`([\s\S]*?)`,\s*\r?\n  \};/)?.[1]?.trim() || "";
+    if (
+      jsExample &&
+      (jsExample.length < 60 ||
+        (!/document\.(querySelector|querySelectorAll|getElementById|getElementsByName)/.test(jsExample) &&
+          !/from "@anywhere-ui\/core"/.test(jsExample)))
+    ) {
+      problems.push(`${name}: ${file} JavaScript example needs real data and a DOM lookup`);
+    }    if (basicExample && htmlExample && basicExample === htmlExample) {
       problems.push(`${name}: ${file} basic and html code examples must differ`);
     }    const strictDemoTags = new Set([
       "any-paginator",
