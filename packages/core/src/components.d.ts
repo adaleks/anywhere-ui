@@ -5,8 +5,9 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
+import { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 import { AnywhereStyle } from "./utils/styles";
+import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
@@ -43,8 +44,9 @@ import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { TreeNode } from "./components/tree/tree";
 import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
-export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
+export { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 export { AnywhereStyle } from "./utils/styles";
+export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
@@ -82,6 +84,94 @@ export { TreeNode } from "./components/tree/tree";
 export { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 export { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export namespace Components {
+    interface AccordionBasic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AccordionCollapsible {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AccordionDisabled {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AccordionMultiple {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AnyAccordion {
+        /**
+          * @default 0
+         */
+        "activeIndex": number;
+        /**
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * @default true
+         */
+        "collapsible": boolean;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default false
+         */
+        "multiple": boolean;
+        /**
+          * @default null
+         */
+        "pt"?: AnyAccordionPassThroughOptions;
+        /**
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    interface AnyAccordionPanel {
+        /**
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default ""
+         */
+        "header": string;
+        /**
+          * @default null
+         */
+        "pt"?: AnyAccordionPassThroughOptions;
+        /**
+          * @default false
+         */
+        "selected": boolean;
+        /**
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     /**
      * Badge is a small status indicator for another element.
      */
@@ -3019,6 +3109,10 @@ export namespace Components {
         "textTitle": string;
     }
 }
+export interface AnyAccordionPanelCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyAccordionPanelElement;
+}
 export interface AnyBreadcrumbCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyBreadcrumbElement;
@@ -3148,6 +3242,53 @@ export interface CheckboxReadonlyCustomEvent<T> extends CustomEvent<T> {
     target: HTMLCheckboxReadonlyElement;
 }
 declare global {
+    interface HTMLAccordionBasicElement extends Components.AccordionBasic, HTMLStencilElement {
+    }
+    var HTMLAccordionBasicElement: {
+        prototype: HTMLAccordionBasicElement;
+        new (): HTMLAccordionBasicElement;
+    };
+    interface HTMLAccordionCollapsibleElement extends Components.AccordionCollapsible, HTMLStencilElement {
+    }
+    var HTMLAccordionCollapsibleElement: {
+        prototype: HTMLAccordionCollapsibleElement;
+        new (): HTMLAccordionCollapsibleElement;
+    };
+    interface HTMLAccordionDisabledElement extends Components.AccordionDisabled, HTMLStencilElement {
+    }
+    var HTMLAccordionDisabledElement: {
+        prototype: HTMLAccordionDisabledElement;
+        new (): HTMLAccordionDisabledElement;
+    };
+    interface HTMLAccordionMultipleElement extends Components.AccordionMultiple, HTMLStencilElement {
+    }
+    var HTMLAccordionMultipleElement: {
+        prototype: HTMLAccordionMultipleElement;
+        new (): HTMLAccordionMultipleElement;
+    };
+    interface HTMLAnyAccordionElement extends Components.AnyAccordion, HTMLStencilElement {
+    }
+    var HTMLAnyAccordionElement: {
+        prototype: HTMLAnyAccordionElement;
+        new (): HTMLAnyAccordionElement;
+    };
+    interface HTMLAnyAccordionPanelElementEventMap {
+        "aOnToggle": { panel: HTMLElement };
+    }
+    interface HTMLAnyAccordionPanelElement extends Components.AnyAccordionPanel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyAccordionPanelElementEventMap>(type: K, listener: (this: HTMLAnyAccordionPanelElement, ev: AnyAccordionPanelCustomEvent<HTMLAnyAccordionPanelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyAccordionPanelElementEventMap>(type: K, listener: (this: HTMLAnyAccordionPanelElement, ev: AnyAccordionPanelCustomEvent<HTMLAnyAccordionPanelElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyAccordionPanelElement: {
+        prototype: HTMLAnyAccordionPanelElement;
+        new (): HTMLAnyAccordionPanelElement;
+    };
     /**
      * Badge is a small status indicator for another element.
      */
@@ -4540,6 +4681,12 @@ declare global {
         new (): HTMLVsPrepopulatedElement;
     };
     interface HTMLElementTagNameMap {
+        "accordion-basic": HTMLAccordionBasicElement;
+        "accordion-collapsible": HTMLAccordionCollapsibleElement;
+        "accordion-disabled": HTMLAccordionDisabledElement;
+        "accordion-multiple": HTMLAccordionMultipleElement;
+        "any-accordion": HTMLAnyAccordionElement;
+        "any-accordion-panel": HTMLAnyAccordionPanelElement;
         "any-badge": HTMLAnyBadgeElement;
         "any-badge-overlay": HTMLAnyBadgeOverlayElement;
         "any-breadcrumb": HTMLAnyBreadcrumbElement;
@@ -4696,6 +4843,95 @@ declare global {
 declare namespace LocalJSX {
     type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
 
+    interface AccordionBasic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface AccordionCollapsible {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface AccordionDisabled {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface AccordionMultiple {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface AnyAccordion {
+        /**
+          * @default 0
+         */
+        "activeIndex"?: number;
+        /**
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * @default true
+         */
+        "collapsible"?: boolean;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default false
+         */
+        "multiple"?: boolean;
+        /**
+          * @default null
+         */
+        "pt"?: AnyAccordionPassThroughOptions;
+        /**
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    interface AnyAccordionPanel {
+        /**
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default ""
+         */
+        "header"?: string;
+        "onAOnToggle"?: (event: AnyAccordionPanelCustomEvent<{ panel: HTMLElement }>) => void;
+        /**
+          * @default null
+         */
+        "pt"?: AnyAccordionPassThroughOptions;
+        /**
+          * @default false
+         */
+        "selected"?: boolean;
+        /**
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     /**
      * Badge is a small status indicator for another element.
      */
@@ -7840,6 +8076,39 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
 
+    interface AccordionBasicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AccordionCollapsibleAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AccordionDisabledAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AccordionMultipleAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AnyAccordionAttributes {
+        "multiple": boolean;
+        "collapsible": boolean;
+        "disabled": boolean;
+        "activeIndex": number;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
+    interface AnyAccordionPanelAttributes {
+        "header": string;
+        "disabled": boolean;
+        "selected": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
     interface AnyBadgeAttributes {
         "styleClass": string;
         "anyStyle": string;
@@ -8689,6 +8958,12 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
+        "accordion-basic": Omit<AccordionBasic, keyof AccordionBasicAttributes> & { [K in keyof AccordionBasic & keyof AccordionBasicAttributes]?: AccordionBasic[K] } & { [K in keyof AccordionBasic & keyof AccordionBasicAttributes as `attr:${K}`]?: AccordionBasicAttributes[K] } & { [K in keyof AccordionBasic & keyof AccordionBasicAttributes as `prop:${K}`]?: AccordionBasic[K] };
+        "accordion-collapsible": Omit<AccordionCollapsible, keyof AccordionCollapsibleAttributes> & { [K in keyof AccordionCollapsible & keyof AccordionCollapsibleAttributes]?: AccordionCollapsible[K] } & { [K in keyof AccordionCollapsible & keyof AccordionCollapsibleAttributes as `attr:${K}`]?: AccordionCollapsibleAttributes[K] } & { [K in keyof AccordionCollapsible & keyof AccordionCollapsibleAttributes as `prop:${K}`]?: AccordionCollapsible[K] };
+        "accordion-disabled": Omit<AccordionDisabled, keyof AccordionDisabledAttributes> & { [K in keyof AccordionDisabled & keyof AccordionDisabledAttributes]?: AccordionDisabled[K] } & { [K in keyof AccordionDisabled & keyof AccordionDisabledAttributes as `attr:${K}`]?: AccordionDisabledAttributes[K] } & { [K in keyof AccordionDisabled & keyof AccordionDisabledAttributes as `prop:${K}`]?: AccordionDisabled[K] };
+        "accordion-multiple": Omit<AccordionMultiple, keyof AccordionMultipleAttributes> & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes]?: AccordionMultiple[K] } & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes as `attr:${K}`]?: AccordionMultipleAttributes[K] } & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes as `prop:${K}`]?: AccordionMultiple[K] };
+        "any-accordion": Omit<AnyAccordion, keyof AnyAccordionAttributes> & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes]?: AnyAccordion[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `attr:${K}`]?: AnyAccordionAttributes[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `prop:${K}`]?: AnyAccordion[K] };
+        "any-accordion-panel": Omit<AnyAccordionPanel, keyof AnyAccordionPanelAttributes> & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes]?: AnyAccordionPanel[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `attr:${K}`]?: AnyAccordionPanelAttributes[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `prop:${K}`]?: AnyAccordionPanel[K] };
         "any-badge": Omit<AnyBadge, keyof AnyBadgeAttributes> & { [K in keyof AnyBadge & keyof AnyBadgeAttributes]?: AnyBadge[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `attr:${K}`]?: AnyBadgeAttributes[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `prop:${K}`]?: AnyBadge[K] };
         "any-badge-overlay": Omit<AnyBadgeOverlay, keyof AnyBadgeOverlayAttributes> & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes]?: AnyBadgeOverlay[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `attr:${K}`]?: AnyBadgeOverlayAttributes[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `prop:${K}`]?: AnyBadgeOverlay[K] };
         "any-breadcrumb": Omit<AnyBreadcrumb, keyof AnyBreadcrumbAttributes> & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes]?: AnyBreadcrumb[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `attr:${K}`]?: AnyBreadcrumbAttributes[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `prop:${K}`]?: AnyBreadcrumb[K] };
@@ -8846,6 +9121,12 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "accordion-basic": LocalJSX.IntrinsicElements["accordion-basic"] & JSXBase.HTMLAttributes<HTMLAccordionBasicElement>;
+            "accordion-collapsible": LocalJSX.IntrinsicElements["accordion-collapsible"] & JSXBase.HTMLAttributes<HTMLAccordionCollapsibleElement>;
+            "accordion-disabled": LocalJSX.IntrinsicElements["accordion-disabled"] & JSXBase.HTMLAttributes<HTMLAccordionDisabledElement>;
+            "accordion-multiple": LocalJSX.IntrinsicElements["accordion-multiple"] & JSXBase.HTMLAttributes<HTMLAccordionMultipleElement>;
+            "any-accordion": LocalJSX.IntrinsicElements["any-accordion"] & JSXBase.HTMLAttributes<HTMLAnyAccordionElement>;
+            "any-accordion-panel": LocalJSX.IntrinsicElements["any-accordion-panel"] & JSXBase.HTMLAttributes<HTMLAnyAccordionPanelElement>;
             /**
              * Badge is a small status indicator for another element.
              */

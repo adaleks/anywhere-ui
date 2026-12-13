@@ -1,0 +1,10 @@
+:host { display: block; }
+.any-accordion-panel { border-bottom: 1px solid var(--surface-border); }
+.any-accordion-header { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0.8rem 1rem; border: 0; background: transparent; color: var(--text-color); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.any-accordion-header:hover { background: var(--surface-hover); }
+.any-accordion-header:disabled { opacity: 0.5; cursor: default; }
+.any-accordion-icon { color: var(--text-color-secondary); font-size: 1.1rem; }
+.any-accordion-content { padding: 0 1rem 0.9rem; color: var(--text-color); }
+.any-accordion-content[hidden] { display: none; }
+:host(.any-unstyled) .any-accordion-panel { border: 0; }
+:host(.any-unstyled) .any-accordion-header:hover { background: transparent; }

@@ -8,6 +8,151 @@ import { Components } from '@anywhere-ui/core';
 
 
 @ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'accordion-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class AccordionBasic {
+  protected el: HTMLAccordionBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AccordionBasic extends Components.AccordionBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'accordion-collapsible',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class AccordionCollapsible {
+  protected el: HTMLAccordionCollapsibleElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AccordionCollapsible extends Components.AccordionCollapsible {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'accordion-disabled',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class AccordionDisabled {
+  protected el: HTMLAccordionDisabledElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AccordionDisabled extends Components.AccordionDisabled {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'accordion-multiple',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class AccordionMultiple {
+  protected el: HTMLAccordionMultipleElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AccordionMultiple extends Components.AccordionMultiple {}
+
+
+@ProxyCmp({
+  inputs: ['activeIndex', 'anyStyle', 'collapsible', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-accordion',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['activeIndex', 'anyStyle', 'collapsible', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled'],
+  standalone: false
+})
+export class AnyAccordion {
+  protected el: HTMLAnyAccordionElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyAccordion extends Components.AnyAccordion {}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-accordion-panel',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled'],
+  outputs: ['aOnToggle'],
+  standalone: false
+})
+export class AnyAccordionPanel {
+  protected el: HTMLAnyAccordionPanelElement;
+  @Output() aOnToggle = new EventEmitter<AnyAccordionPanelCustomEvent<{ panel: HTMLElement }>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyAccordionPanelCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyAccordionPanel extends Components.AnyAccordionPanel {
+
+  aOnToggle: EventEmitter<AnyAccordionPanelCustomEvent<{ panel: HTMLElement }>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
 })
 @Component({

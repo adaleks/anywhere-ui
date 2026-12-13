@@ -201,6 +201,7 @@ export const SECTIONS = [
       { key: "disableSecond", type: "toggle", value: false },
     ],
   },
+  { id: "accordion", title: "Accordion", tag: "any-accordion", description: "Collapsible panels.", model: "none", events: ["aOnToggle"], options: [{ key: "multiple", type: "toggle", value: false }, { key: "collapsible", type: "toggle", value: true }, { key: "disabled", type: "toggle", value: false }, { key: "activeIndex", type: "number", value: 0, min: -1, max: 6 }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   {
     id: "tree",
     title: "Tree",

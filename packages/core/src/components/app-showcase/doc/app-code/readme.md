@@ -23,6 +23,10 @@
 
 ### Used by
 
+ - [accordion-basic](../../pages/accordion/accordion-basic)
+ - [accordion-collapsible](../../pages/accordion/accordion-collapsible)
+ - [accordion-disabled](../../pages/accordion/accordion-disabled)
+ - [accordion-multiple](../../pages/accordion/accordion-multiple)
  - [app-pt-demo](../app-pt-demo)
  - [badge-inline](../../pages/badge/badge-inline)
  - [badge-numbers](../../pages/badge/badge-numbers)
@@ -145,6 +149,10 @@ graph TD;
   app-code --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect
+  accordion-basic --> app-code
+  accordion-collapsible --> app-code
+  accordion-disabled --> app-code
+  accordion-multiple --> app-code
   app-pt-demo --> app-code
   badge-inline --> app-code
   badge-numbers --> app-code

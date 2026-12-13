@@ -31,6 +31,7 @@ const audited = [
   ["DataTable", "any-data-table", "/data-table"],
   ["DatePicker", "any-date-picker", "/date-picker"],
   ["Tree", "any-tree", "/tree"],
+  ["Accordion", "any-accordion", "/accordion"],
 ];
 
 for (const [name, tag, path] of audited) {
