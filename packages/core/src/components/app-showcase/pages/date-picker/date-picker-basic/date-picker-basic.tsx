@@ -11,15 +11,15 @@ export class DatePickerBasic {
   @State() value: Date = new Date(2024, 5, 10);
 
   public code: any = {
-    basic: `<any-date-picker value="2024-06-10"></any-date-picker>`,
-    html: `<any-date-picker
-  [value]="value"
-  (aOnValueChange)="value = $event.detail"
-></any-date-picker>`,
+    basic: `<any-date-picker></any-date-picker>`,
+    html: `<div class="full-card">
+  <any-date-picker></any-date-picker>
+</div>`,
     javascript: `const picker = document.querySelector("any-date-picker");
 picker.value = new Date(2024, 5, 10);
+
 picker.addEventListener("valueChange", (event) => {
-  console.log(event.detail);
+  console.log("selected", event.detail);
 });`,
   };
 

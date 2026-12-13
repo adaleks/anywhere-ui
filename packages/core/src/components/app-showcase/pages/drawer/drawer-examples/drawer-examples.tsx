@@ -11,7 +11,7 @@ export class DrawerExamples {
   @State() visible = false;
 
   public code: any = {
-    basic: `<any-drawer header="Filters" [visible]="true"></any-drawer>`,
+    basic: `<any-drawer header="Filters"></any-drawer>`,
     html: `<any-drawer header="Edit profile" [(visible)]="visible">
   <div class="field">
     <label>Name</label>

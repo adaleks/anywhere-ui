@@ -28,7 +28,12 @@ export class BadgeNumbers {
   <any-badge value="3" severity="danger"></any-badge>
 </div>`,
 
-    javascript: ``,
+    javascript: `const badges = document.querySelectorAll("any-badge");
+badges[0].value = 2;
+badges[1].value = 15;
+badges[1].severity = "secondary";
+badges[2].value = 8;
+badges[2].severity = "success";`,
   };
 
   render() {

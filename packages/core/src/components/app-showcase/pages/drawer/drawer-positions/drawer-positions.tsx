@@ -11,8 +11,8 @@ export class DrawerPositions {
   @State() position: "left" | "right" | "top" | "bottom" = "right";
 
   public code: any = {
-    basic: `<any-drawer header="Filters" [visible]="true"></any-drawer>`,
-    html: `<any-drawer header="Position" [position]="position" [(visible)]="visible">
+    basic: `<any-drawer header="Filters"></any-drawer>`,
+    html: `<any-drawer header="Position" [(visible)]="visible">
   <p>Drawers slide in from any edge.</p>
 </any-drawer>`,
     javascript: `const drawer = document.querySelector("any-drawer");\ndrawer.open();`,

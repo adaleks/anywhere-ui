@@ -12,10 +12,32 @@ export class TreeBasic {
   @Prop() textTitle: string;
 
   public code: any = {
-    basic: `<any-tree [nodes]="nodes"></any-tree>`,
-    html: `<any-tree [nodes]="nodes"></any-tree>`,
-    javascript: `const tree = document.querySelector("any-tree");
-tree.nodes = nodes;`,
+    basic: `<any-tree></any-tree>`,
+    html: `<div class="full-card">
+  <any-tree></any-tree>
+</div>`,
+    javascript: `const nodes = [
+  { key: "src", label: "src", children: [
+    { key: "app", label: "app" },
+    { key: "components", label: "components" },
+  ] },
+  { key: "docs", label: "docs", children: [
+    { key: "readme", label: "README.md" },
+  ] },
+  { key: "package", label: "package.json" },
+];
+
+const tree = document.querySelector("any-tree");
+tree.nodes = nodes;
+tree.selectionMode = "single";
+tree.expandedKeys = ["src"];
+
+tree.addEventListener("nodeSelect", (event) => {
+  console.log("selected", event.detail.node.key);
+});
+tree.addEventListener("nodeExpand", (event) => {
+  console.log("expanded", event.detail.node.key, event.detail.expanded);
+});`,
   };
 
   render() {

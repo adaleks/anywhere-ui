@@ -10,7 +10,7 @@ import { toast } from "../../../../../utils/toast";
 export class ToastBasic {
   public code: any = {
     basic: `<any-toast></any-toast>`,
-    html: `<any-toast></any-toast>`,
+    html: `<div class="full-card"><any-toast></any-toast></div>`,
     javascript: `import { toast } from "@anywhere-ui/core";
 
 toast.show({

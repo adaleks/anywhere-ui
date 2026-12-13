@@ -12,10 +12,23 @@ export class TreeDisabled {
   @Prop() textTitle: string;
 
   public code: any = {
-    basic: `<any-tree [nodes]="nodes" [disabled]="false"></any-tree>`,
-    html: `<any-tree [nodes]="nodes"></any-tree>`,
-    javascript: `const tree = document.querySelector("any-tree");
-tree.nodes = nodes;`,
+    basic: `<any-tree></any-tree>`,
+    html: `<div class="full-card">
+  <any-tree></any-tree>
+</div>`,
+    javascript: `const nodes = [
+  { key: "src", label: "src", children: [{ key: "app", label: "app" }] },
+  { key: "generated", label: "generated (disabled)", disabled: true },
+  { key: "readme", label: "README.md" },
+];
+
+const tree = document.querySelector("any-tree");
+tree.nodes = nodes;
+tree.selectionMode = "single";
+
+tree.addEventListener("nodeSelect", (event) => {
+  console.log("selected", event.detail.node.key);
+});`,
   };
 
   render() {

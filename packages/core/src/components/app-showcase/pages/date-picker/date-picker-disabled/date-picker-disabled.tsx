@@ -13,12 +13,16 @@ export class DatePickerDisabled {
     date.getDay() === 0 || date.getDay() === 6;
 
   public code: any = {
-    basic: `<any-date-picker [disabledDates]="isWeekend"></any-date-picker>`,
-    html: `<any-date-picker
-  [disabledDates]="isWeekend"
-></any-date-picker>`,
+    basic: `<any-date-picker></any-date-picker>`,
+    html: `<div class="full-card">
+  <any-date-picker></any-date-picker>
+</div>`,
     javascript: `const picker = document.querySelector("any-date-picker");
-picker.disabledDates = (date) => date.getDay() === 0 || date.getDay() === 6;`,
+picker.disabledDates = (date) => date.getDay() === 0 || date.getDay() === 6;
+
+picker.addEventListener("valueChange", (event) => {
+  console.log("weekday", event.detail);
+});`,
   };
 
   render() {

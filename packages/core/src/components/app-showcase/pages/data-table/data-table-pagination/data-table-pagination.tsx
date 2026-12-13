@@ -13,24 +13,32 @@ export class DataTablePagination {
   @State() rows = 2;
 
   public code: any = {
-    basic: `<any-data-table
-  [columns]="columns"
-  [value]="rows"
-  paginator
-  [rows]="2"
-></any-data-table>`,
-    html: `<any-data-table
-  [columns]="columns"
-  [value]="rows"
-  paginator
-  [rows]="2"
-  [(page)]="page"
-  showCurrentPageReport
-></any-data-table>`,
-    javascript: `const table = document.querySelector("any-data-table");
+    basic: `<any-data-table paginator rows="2"></any-data-table>`,
+    html: `<div class="full-card">
+  <any-data-table paginator rows="2"></any-data-table>
+</div>`,
+    javascript: `const columns = [
+  { field: "name", header: "Name" },
+  { field: "role", header: "Role" },
+  { field: "status", header: "Status" },
+];
+const rows = [
+  { name: "Ada Lovelace", role: "Engineer", status: "Active" },
+  { name: "Grace Hopper", role: "Admiral", status: "Active" },
+  { name: "Linus Torvalds", role: "Engineer", status: "Away" },
+  { name: "Margaret Hamilton", role: "Scientist", status: "Active" },
+];
+
+const table = document.querySelector("any-data-table");
+table.columns = columns;
+table.value = rows;
 table.paginator = true;
 table.rows = 2;
-table.showCurrentPageReport = true;`,
+table.page = 1;
+
+table.addEventListener("pageChange", (event) => {
+  console.log("page", event.detail.page, "rows", event.detail.rows);
+});`,
   };
 
   render() {

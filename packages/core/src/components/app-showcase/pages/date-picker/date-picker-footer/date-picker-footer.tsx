@@ -11,15 +11,17 @@ export class DatePickerFooter {
   @State() value: Date = new Date(2024, 5, 10);
 
   public code: any = {
-    basic: `<any-date-picker showButtonBar></any-date-picker>`,
-    html: `<any-date-picker
-  showButtonBar
-  [value]="value"
-  (aOnValueChange)="value = $event.detail"
-></any-date-picker>`,
+    basic: `<any-date-picker show-button-bar></any-date-picker>`,
+    html: `<div class="full-card">
+  <any-date-picker show-button-bar></any-date-picker>
+</div>`,
     javascript: `const picker = document.querySelector("any-date-picker");
 picker.showButtonBar = true;
-picker.value = new Date(2024, 5, 10);`,
+picker.value = new Date(2024, 5, 10);
+
+picker.addEventListener("visibleChange", (event) => {
+  console.log("calendar visible", event.detail);
+});`,
   };
 
   render() {

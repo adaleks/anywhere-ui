@@ -11,16 +11,16 @@ export class DrawerBasic {
   @State() position: "left" | "right" = "right";
 
   public code: any = {
-    basic: `<any-drawer header="Filters" [visible]="true"></any-drawer>`,
+    basic: `<any-drawer header="Filters"></any-drawer>`,
     html: `<any-drawer header="Filters" position="right" [(visible)]="visible">
   <p>Drawer content</p>
   <div slot="footer">
-    <any-button label="Cancel" (aOnClick)="visible = false"></any-button>
-    <any-button label="Apply" (aOnClick)="visible = false"></any-button>
+    <any-button label="Cancel"></any-button>
+    <any-button label="Apply"></any-button>
   </div>
 </any-drawer>
 
-<any-button label="Open filters" (aOnClick)="visible = true"></any-button>`,
+<any-button label="Open filters"></any-button>`,
     javascript: `const drawer = document.querySelector("any-drawer");
 
 drawer.visible = true;

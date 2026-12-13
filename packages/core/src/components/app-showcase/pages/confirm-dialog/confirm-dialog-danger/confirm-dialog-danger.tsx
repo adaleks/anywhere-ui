@@ -6,20 +6,32 @@ export class ConfirmDialogDanger {
   @Prop() textTitle: string;
   @State() visible = false;
   public code: any = {
-    basic: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace and all files."
-              severity="danger" acceptLabel="Delete workspace"></any-confirm-dialog>`,
-    html: `<any-confirm-dialog
-  [visible]="visible"
-  header="Delete workspace"
-  message="This permanently deletes the workspace and all files."
-              severity="danger"
-  acceptLabel="Delete workspace"
-  (aOnAccept)="remove()"
-></any-confirm-dialog>`,
+    basic: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete workspace" severity="danger"></any-confirm-dialog>`,
+    html: `<div class="full-card">
+  <any-button label="Open confirm dialog"></any-button>
+  <any-confirm-dialog
+    header="Delete workspace"
+    message="This permanently deletes the workspace and all files."
+    acceptLabel="Delete workspace"
+    rejectLabel="Keep"
+    severity="danger"></any-confirm-dialog>
+</div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
-dialog.visible = true;
-dialog.addEventListener("accept", () => remove());
-dialog.addEventListener("reject", () => console.log("cancelled"));`,
+const trigger = document.querySelector(".full-card any-button");
+
+trigger.addEventListener("click", () => {
+  dialog.visible = true;
+});
+
+dialog.addEventListener("accept", () => {
+  console.log("confirmed");
+  dialog.visible = false;
+});
+
+dialog.addEventListener("reject", () => {
+  console.log("rejected");
+  dialog.visible = false;
+});`,
   };
   render() {
     return (

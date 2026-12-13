@@ -26,7 +26,8 @@ export class TabViewBasic {
   </any-tab-view>
 </div>`,
 
-    javascript: ``,
+    javascript: `const tabs = document.querySelector("any-tab-view");
+tabs.activeIndex = 1;`,
   };
 
   render() {

@@ -11,15 +11,17 @@ export class DatePickerRange {
   @State() value: Date[] = [new Date(2024, 5, 10), new Date(2024, 5, 18)];
 
   public code: any = {
-    basic: `<any-date-picker selectionMode="range"></any-date-picker>`,
-    html: `<any-date-picker
-  selectionMode="range"
-  [value]="range"
-  (aOnValueChange)="range = $event.detail"
-></any-date-picker>`,
+    basic: `<any-date-picker selection-mode="range"></any-date-picker>`,
+    html: `<div class="full-card">
+  <any-date-picker selection-mode="range"></any-date-picker>
+</div>`,
     javascript: `const picker = document.querySelector("any-date-picker");
 picker.selectionMode = "range";
-picker.value = [new Date(2024, 5, 10), new Date(2024, 5, 18)];`,
+picker.value = [new Date(2024, 5, 10), new Date(2024, 5, 18)];
+
+picker.addEventListener("valueChange", (event) => {
+  console.log("range", event.detail);
+});`,
   };
 
   render() {

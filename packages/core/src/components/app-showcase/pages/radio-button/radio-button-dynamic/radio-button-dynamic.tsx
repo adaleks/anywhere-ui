@@ -31,7 +31,9 @@ export class RadioButtonDynamic {
   </any-radio-group>
 </div>`,
 
-    javascript: ``,
+    javascript: `const group = document.querySelector("any-radio-group");
+group.value = "losangeles";
+group.addEventListener("valueChange", (event) => console.log("value", event.detail.value));`,
   };
 
   render() {

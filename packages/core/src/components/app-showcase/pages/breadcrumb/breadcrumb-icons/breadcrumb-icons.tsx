@@ -15,8 +15,8 @@ export class BreadcrumbIcons {
   ];
 
   public code: any = {
-    basic: `<any-breadcrumb [items]="items"></any-breadcrumb>`,
-    html: `<any-breadcrumb [items]="items" separator="›"></any-breadcrumb>`,
+    basic: `<any-breadcrumb></any-breadcrumb>`,
+    html: `<any-breadcrumb separator="›"></any-breadcrumb>`,
     javascript: `const breadcrumb = document.querySelector("any-breadcrumb");\nbreadcrumb.addEventListener("aOnItemSelect", (event) => {\n  console.log(event.detail.item.label);\n});`,
   };
 

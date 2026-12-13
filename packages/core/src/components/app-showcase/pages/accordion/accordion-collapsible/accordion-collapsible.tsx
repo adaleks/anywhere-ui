@@ -5,13 +5,21 @@ export class AccordionCollapsible {
   @Prop() textId: string;
   @Prop() textTitle: string;
   public code: any = {
-    basic: `<any-accordion><any-accordion-panel header="Header 1">Content 1</any-accordion-panel><any-accordion-panel header="Header 2">Content 2</any-accordion-panel></any-accordion>`,
-    html: `<any-accordion>
-  <any-accordion-panel header="Header 1">Content 1</any-accordion-panel>
-  <any-accordion-panel header="Header 2">Content 2</any-accordion-panel>
-</any-accordion>`,
+    basic: `<any-accordion><any-accordion-panel header="Header 1">Content 1</any-accordion-panel></any-accordion>`,
+    html: `<div class="full-card">
+  <any-accordion>
+  <any-accordion-panel header="Header 1">Content for the first panel.</any-accordion-panel>
+  <any-accordion-panel header="Header 2">Content for the second panel.</any-accordion-panel>
+  <any-accordion-panel header="Header 3">Content for the third panel.</any-accordion-panel>
+  </any-accordion>
+</div>`,
     javascript: `const accordion = document.querySelector("any-accordion");
-accordion.addEventListener("aOnToggle", (event) => console.log(event.detail));`,
+
+accordion.addEventListener("aOnToggle", (event) => {
+  console.log("active panel", event.detail.panel.header);
+});
+accordion.collapsible = true;
+accordion.activeIndex = 1;`,
   };
   render() {
     return (

@@ -28,7 +28,8 @@ export class BadgePositioned {
   </any-badge-overlay>
 </div>`,
 
-    javascript: ``,
+    javascript: `const overlays = document.querySelectorAll("any-badge-overlay");
+overlays.forEach((overlay) => (overlay.querySelector("any-badge").value = 3));`,
   };
 
   render() {

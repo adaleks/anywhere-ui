@@ -12,17 +12,20 @@ export class PaginatorControlled {
   @State() page = 1;
 
   public code: any = {
-    basic: `<any-paginator totalRecords="60" rows="10" [page]="page"></any-paginator>`,
-    html: `<any-paginator
-  totalRecords="60"
-  rows="10"
-  [page]="page"
-  (aOnPageChange)="page = $event.detail.page"
-></any-paginator>`,
+    basic: `<any-paginator total-records="60" rows="10"></any-paginator>`,
+    html: `<div class="full-card">
+  <any-paginator total-records="60" rows="10"></any-paginator>
+</div>`,
     javascript: `const paginator = document.querySelector("any-paginator");
-paginator.page = 3;
+let page = 1;
+
+paginator.totalRecords = 60;
+paginator.rows = 10;
+paginator.page = page;
+
 paginator.addEventListener("pageChange", (event) => {
   page = event.detail.page;
+  console.log("controlled page", page);
 });`,
   };
 

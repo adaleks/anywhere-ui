@@ -6,9 +6,12 @@ export class SkeletonBasic {
   @Prop() textTitle: string;
   public code: any = {
     basic: `<any-skeleton></any-skeleton>`,
-    html: `<any-skeleton></any-skeleton>`,
+    html: `<div class="full-card">
+  <any-skeleton></any-skeleton>
+</div>`,
     javascript: `const skeleton = document.querySelector("any-skeleton");
-skeleton.width = "12rem";
+skeleton.animation = "shimmer";
+skeleton.width = "100%";
 skeleton.height = "1rem";`,
   };
   render() {

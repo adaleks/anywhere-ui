@@ -11,7 +11,7 @@ export class DialogExamples {
   @State() visible = false;
 
   public code: any = {
-    basic: `<any-dialog header="Settings" [visible]="true"></any-dialog>`,
+    basic: `<any-dialog header="Settings"></any-dialog>`,
     html: `<any-dialog header="Profile" [(visible)]="visible">
   <div class="field">
     <label>Name</label>

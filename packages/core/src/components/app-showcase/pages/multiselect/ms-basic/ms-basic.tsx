@@ -19,8 +19,7 @@ export class MsBasic {
   <any-multiselect
     style="min-width: 15rem; width: 18rem"
     show-clear="true"
-    option-label="value.country"
-  ></any-multiselect>
+    option-label="value.country"></any-multiselect>
 </div>`,
 
     javascript: `const multiselect = document.querySelector("any-multiselect");

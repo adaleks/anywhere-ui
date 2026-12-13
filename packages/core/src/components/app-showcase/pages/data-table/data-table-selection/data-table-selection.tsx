@@ -12,24 +12,30 @@ export class DataTableSelection {
   @State() selection: any[] = [];
 
   public code: any = {
-    basic: `<any-data-table
-  [columns]="columns"
-  [value]="rows"
-  selectionMode="multiple"
-  dataKey="name"
-></any-data-table>`,
-    html: `<any-data-table
-  [columns]="columns"
-  [value]="rows"
-  selectionMode="multiple"
-  dataKey="name"
-  [(selection)]="selection"
-></any-data-table>`,
-    javascript: `const table = document.querySelector("any-data-table");
+    basic: `<any-data-table selection-mode="multiple" data-key="name"></any-data-table>`,
+    html: `<div class="full-card">
+  <any-data-table selection-mode="multiple" data-key="name"></any-data-table>
+</div>`,
+    javascript: `const columns = [
+  { field: "name", header: "Name" },
+  { field: "role", header: "Role" },
+  { field: "status", header: "Status" },
+];
+const rows = [
+  { name: "Ada Lovelace", role: "Engineer", status: "Active" },
+  { name: "Grace Hopper", role: "Admiral", status: "Active" },
+  { name: "Linus Torvalds", role: "Engineer", status: "Away" },
+  { name: "Margaret Hamilton", role: "Scientist", status: "Active" },
+];
+
+const table = document.querySelector("any-data-table");
+table.columns = columns;
+table.value = rows;
 table.selectionMode = "multiple";
 table.dataKey = "name";
+
 table.addEventListener("rowSelectionChange", (event) => {
-  console.log(event.detail.selection);
+  console.log("selected rows", event.detail.selection);
 });`,
   };
 

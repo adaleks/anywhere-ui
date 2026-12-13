@@ -18,8 +18,8 @@ export class ContextMenuBasic {
   ];
 
   public code: any = {
-    basic: `<any-contextmenu [items]="items"><button>Right click</button></any-contextmenu>`,
-    html: `<any-contextmenu [items]="items" (aOnItemSelect)="selected = $event.detail.item.label">
+    basic: `<any-contextmenu><button>Right click</button></any-contextmenu>`,
+    html: `<any-contextmenu>
   <div class="context-area">Right click or press Shift+F10</div>
 </any-contextmenu>`,
     javascript: `const contextmenu = document.querySelector("any-contextmenu");

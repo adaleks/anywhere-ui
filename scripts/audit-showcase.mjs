@@ -79,7 +79,41 @@ for (const [name, tag, path] of audited) {
         `${name}: ${file} needs basic, html and javascript code examples`
       );
     }
-    const hasTitle = /textTitle=/.test(source) && /textId=/.test(source);
+    const basicExample = source.match(/basic:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";
+    const htmlExample = source.match(/html:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";
+    const jsExample = source.match(/javascript:\s*`([\s\S]*?)`,\s*\r?\n  \};/)?.[1]?.trim() || "";
+    if (
+      jsExample &&
+      (jsExample.length < 60 ||
+        (!/document\.(querySelector|querySelectorAll|getElementById|getElementsByName)/.test(jsExample) &&
+          !/from "@anywhere-ui\/core"/.test(jsExample)))
+    ) {
+      problems.push(`${name}: ${file} JavaScript example needs real data and a DOM lookup`);
+    }    if (basicExample && htmlExample && basicExample === htmlExample) {
+      problems.push(`${name}: ${file} basic and html code examples must differ`);
+    }    const strictDemoTags = new Set([
+      "any-paginator",
+      "any-data-table",
+      "any-date-picker",
+      "any-tree",
+      "any-accordion",
+      "any-confirm-dialog",
+      "any-skeleton",
+      "any-progress-bar",
+    ]);
+    if (strictDemoTags.has(tag)) {
+      const js = source.match(/javascript:\s*`([\s\S]*?)`,\s*\n  \};/)?.[1]?.trim() || "";
+      const html = source.match(/html:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";      const basic = source.match(/basic:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";
+      if (!basic || basic === html || basic.length >= html.length) {
+        problems.push(`${name}: ${file} needs a short basic and a fuller html example`);
+      }
+      if (js.length < 60 || !/document\.(querySelector|getElementById)/.test(js)) {
+        problems.push(`${name}: ${file} needs a real JavaScript example with a DOM lookup`);
+      }
+      if (/\[[a-zA-Z]+\]=|\(aOn[A-Z]/.test(html)) {
+        problems.push(`${name}: ${file} HTML example contains framework-only bindings`);
+      }
+    }    const hasTitle = /textTitle=/.test(source) && /textId=/.test(source);
     const hasDescription =
       /<app-docsectiontext[\s\S]*?<p>[\s\S]*?[A-Za-z][\s\S]*?<\/p>/.test(
         source

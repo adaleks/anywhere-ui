@@ -7,17 +7,30 @@ export class ConfirmDialogBasic {
   @State() visible = false;
   public code: any = {
     basic: `<any-confirm-dialog header="Delete project" message="This cannot be undone." acceptLabel="Delete"></any-confirm-dialog>`,
-    html: `<any-confirm-dialog
-  [visible]="visible"
-  header="Delete project"
-  message="This cannot be undone."
-  acceptLabel="Delete"
-  (aOnAccept)="remove()"
-></any-confirm-dialog>`,
+    html: `<div class="full-card">
+  <any-button label="Open confirm dialog"></any-button>
+  <any-confirm-dialog
+    header="Delete project"
+    message="This cannot be undone."
+    acceptLabel="Delete"
+    rejectLabel="Cancel"></any-confirm-dialog>
+</div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
-dialog.visible = true;
-dialog.addEventListener("accept", () => remove());
-dialog.addEventListener("reject", () => console.log("cancelled"));`,
+const trigger = document.querySelector(".full-card any-button");
+
+trigger.addEventListener("click", () => {
+  dialog.visible = true;
+});
+
+dialog.addEventListener("accept", () => {
+  console.log("confirmed");
+  dialog.visible = false;
+});
+
+dialog.addEventListener("reject", () => {
+  console.log("rejected");
+  dialog.visible = false;
+});`,
   };
   render() {
     return (

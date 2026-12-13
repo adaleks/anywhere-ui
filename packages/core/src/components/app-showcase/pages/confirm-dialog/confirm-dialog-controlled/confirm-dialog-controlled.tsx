@@ -6,18 +6,31 @@ export class ConfirmDialogControlled {
   @Prop() textTitle: string;
   @State() visible = false;
   public code: any = {
-    basic: `<any-confirm-dialog header="Publish release?" message="The release will be visible to everyone." acceptLabel="Publish"></any-confirm-dialog>`,
-    html: `<any-confirm-dialog
-  [visible]="visible"
-  header="Publish release?"
-  message="The release will be visible to everyone."
-  acceptLabel="Publish"
-  (aOnAccept)="remove()"
-></any-confirm-dialog>`,
+    basic: `<any-confirm-dialog header="Publish release?" acceptLabel="Publish" rejectLabel="Not yet"></any-confirm-dialog>`,
+    html: `<div class="full-card">
+  <any-button label="Open confirm dialog"></any-button>
+  <any-confirm-dialog
+    header="Publish release?"
+    message="The release will be visible to everyone."
+    acceptLabel="Publish"
+    rejectLabel="Not yet"></any-confirm-dialog>
+</div>`,
     javascript: `const dialog = document.querySelector("any-confirm-dialog");
-dialog.visible = true;
-dialog.addEventListener("accept", () => remove());
-dialog.addEventListener("reject", () => console.log("cancelled"));`,
+const trigger = document.querySelector(".full-card any-button");
+
+trigger.addEventListener("click", () => {
+  dialog.visible = true;
+});
+
+dialog.addEventListener("accept", () => {
+  console.log("confirmed");
+  dialog.visible = false;
+});
+
+dialog.addEventListener("reject", () => {
+  console.log("rejected");
+  dialog.visible = false;
+});`,
   };
   render() {
     return (

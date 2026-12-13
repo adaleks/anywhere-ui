@@ -17,8 +17,10 @@ export class MenubarBasic {
   ];
 
   public code: any = {
-    basic: `<any-menubar [items]="items"></any-menubar>`,
-    html: `<any-menubar [items]="items" (aOnItemSelect)="selected = $event.detail.item.label"></any-menubar>`,
+    basic: `<any-menubar></any-menubar>`,
+    html: `<div class="full-card">
+  <any-menubar></any-menubar>
+</div>`,
     javascript: `const menubar = document.querySelector("any-menubar");
 
 menubar.addEventListener("aOnItemSelect", (event) => {

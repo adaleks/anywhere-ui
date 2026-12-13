@@ -12,11 +12,31 @@ export class TreeCheckbox {
   @State() keys = ["components"];
 
   public code: any = {
-    basic: `<any-tree [nodes]="nodes" checkbox selectionMode="multiple"></any-tree>`,
-    html: `<any-tree [nodes]="nodes" checkbox selectionMode="multiple"></any-tree>`,
-    javascript: `const tree = document.querySelector("any-tree");
+    basic: `<any-tree checkbox selection-mode="multiple"></any-tree>`,
+    html: `<div class="full-card">
+  <any-tree checkbox selection-mode="multiple"></any-tree>
+</div>`,
+    javascript: `const nodes = [
+  { key: "src", label: "src", children: [
+    { key: "app", label: "app" },
+    { key: "components", label: "components" },
+  ] },
+  { key: "docs", label: "docs", children: [
+    { key: "readme", label: "README.md" },
+  ] },
+  { key: "package", label: "package.json" },
+];
+
+const tree = document.querySelector("any-tree");
+tree.nodes = nodes;
 tree.checkbox = true;
-tree.selectionMode = "multiple";`,
+tree.selectionMode = "multiple";
+tree.selectedKeys = ["components"];
+tree.expandedKeys = ["src"];
+
+tree.addEventListener("treeSelectionChange", (event) => {
+  console.log("checked keys", event.detail.keys);
+});`,
   };
 
   render() {

@@ -12,15 +12,28 @@ export class DataTableFiltering {
   @State() filter = "";
 
   public code: any = {
-    basic: `<any-data-table [columns]="columns" [value]="rows" globalFilter="engineer"></any-data-table>`,
-    html: `<any-data-table
-  [columns]="columns"
-  [value]="rows"
-  [globalFilter]="filter"
-></any-data-table>`,
-    javascript: `const table = document.querySelector("any-data-table");
+    basic: `<any-data-table></any-data-table>`,
+    html: `<div class="full-card">
+  <any-data-table></any-data-table>
+</div>`,
+    javascript: `const columns = [
+  { field: "name", header: "Name", filter: true },
+  { field: "role", header: "Role", filter: true },
+  { field: "status", header: "Status" },
+];
+const rows = [
+  { name: "Ada Lovelace", role: "Engineer", status: "Active" },
+  { name: "Grace Hopper", role: "Admiral", status: "Active" },
+  { name: "Linus Torvalds", role: "Engineer", status: "Away" },
+  { name: "Margaret Hamilton", role: "Scientist", status: "Active" },
+];
+
+const table = document.querySelector("any-data-table");
+table.columns = columns;
+table.value = rows;
 table.globalFilter = "engineer";
-// Each column can also be filtered from its header input.`,
+
+// The header filter inputs update their columns automatically.`,
   };
 
   render() {

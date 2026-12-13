@@ -12,11 +12,31 @@ export class TreeSelection {
   @State() keys = ["app"];
 
   public code: any = {
-    basic: `<any-tree [nodes]="nodes" selectionMode="multiple" [(selectedKeys)]="keys"></any-tree>`,
-    html: `<any-tree [nodes]="nodes" selectionMode="multiple" [(selectedKeys)]="keys"></any-tree>`,
-    javascript: `const tree = document.querySelector("any-tree");
+    basic: `<any-tree selection-mode="multiple"></any-tree>`,
+    html: `<div class="full-card">
+  <any-tree selection-mode="multiple"></any-tree>
+</div>`,
+    javascript: `const nodes = [
+  { key: "src", label: "src", children: [
+    { key: "app", label: "app" },
+    { key: "components", label: "components" },
+  ] },
+  { key: "docs", label: "docs", children: [
+    { key: "readme", label: "README.md" },
+  ] },
+  { key: "package", label: "package.json" },
+];
+
+const tree = document.querySelector("any-tree");
+tree.nodes = nodes;
 tree.selectionMode = "multiple";
-tree.selectedKeys = ["app"];`,
+tree.selectedKeys = ["app"];
+tree.expandedKeys = ["src", "docs"];
+
+tree.addEventListener("treeSelectionChange", (event) => {
+  console.log("selection", event.detail.keys);
+  console.log("last node", event.detail.node?.label);
+});`,
   };
 
   render() {

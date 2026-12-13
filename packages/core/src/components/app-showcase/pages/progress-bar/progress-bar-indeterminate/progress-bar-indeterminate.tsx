@@ -6,9 +6,12 @@ export class ProgressBarIndeterminate {
   @Prop() textTitle: string;
   public code: any = {
     basic: `<any-progress-bar mode="indeterminate"></any-progress-bar>`,
-    html: `<any-progress-bar mode="indeterminate"></any-progress-bar>`,
+    html: `<div class="full-card">
+  <any-progress-bar mode="indeterminate"></any-progress-bar>
+</div>`,
     javascript: `const progress = document.querySelector("any-progress-bar");
-progress.value = 65;`,
+progress.mode = "indeterminate";
+progress.label = "Loading";`,
   };
   render() {
     return (

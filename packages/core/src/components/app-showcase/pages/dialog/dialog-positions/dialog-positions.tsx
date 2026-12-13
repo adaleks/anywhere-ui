@@ -11,8 +11,8 @@ export class DialogPositions {
   @State() position: "top" | "center" | "bottom" = "center";
 
   public code: any = {
-    basic: `<any-dialog header="Settings" [visible]="true"></any-dialog>`,
-    html: `<any-dialog header="Position" [position]="position" [(visible)]="visible">
+    basic: `<any-dialog header="Settings"></any-dialog>`,
+    html: `<any-dialog header="Position" [(visible)]="visible">
   <p>The dialog can sit at the top, center or bottom of the viewport.</p>
 </any-dialog>`,
     javascript: `const dialog = document.querySelector("any-dialog");\ndialog.open();`,

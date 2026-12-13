@@ -35,8 +35,10 @@ export class MenuNested {
   ];
 
   public code: any = {
-    basic: `<any-menu [items]="items"></any-menu>`,
-    html: `<any-menu [items]="items" (aOnItemSelect)="selected = $event.detail.item.label"></any-menu>`,
+    basic: `<any-menu></any-menu>`,
+    html: `<div class="full-card">
+  <any-menu></any-menu>
+</div>`,
     javascript: `const menu = document.querySelector("any-menu");\nmenu.addEventListener("aOnItemSelect", (event) => {\n  console.log(event.detail.item.label);\n});`,
   };
 

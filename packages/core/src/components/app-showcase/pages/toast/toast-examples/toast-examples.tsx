@@ -79,9 +79,22 @@ export class ToastExamples {
           <app-code
             code={{
               basic: `<any-toast></any-toast>`,
-              html: `toast.show({ severity: "info", summary: "Saved", life: 0 });`,
-              javascript: `const toast = document.querySelector("any-toast");
-toast.show({ severity: "info", summary: "Saved", life: 0 });`,
+              html: `<any-toast position="bottom-right"></any-toast>`,
+              javascript: `import { toast } from "@anywhere-ui/core";
+
+toast.show({
+  severity: "success",
+  summary: "Saved",
+  detail: "Your changes were saved.",
+  life: 3000,
+});
+
+toast.show({
+  severity: "error",
+  summary: "Upload failed",
+  detail: "Try again in a moment.",
+  life: 5000,
+});`,
             }}
             selector="toast-examples"
           ></app-code>

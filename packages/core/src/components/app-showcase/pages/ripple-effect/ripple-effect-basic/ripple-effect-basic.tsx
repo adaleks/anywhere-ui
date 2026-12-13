@@ -36,7 +36,8 @@ export class RippleEffectBasic {
   </div>
 </div>`,
 
-    javascript: ``,
+    javascript: `const effects = document.querySelectorAll("any-ripple-effect");
+effects.forEach((effect) => (effect.type = "bounded"));`,
   };
 
   render() {
