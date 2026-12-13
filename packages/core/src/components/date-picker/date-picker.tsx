@@ -136,6 +136,12 @@ export class DatePicker {
     });
   }
 
+  @Watch("disabled")
+  @Watch("readonly")
+  protected disabledChanged() {
+    if (this.disabled || this.readonly) this.close();
+  }
+
   @Watch("value")
   valueChanged() {
     const start = this.rangeValue()[0];
@@ -174,6 +180,7 @@ export class DatePicker {
 
   /** Toggles the calendar. */
   async toggle() {
+    if (this.disabled || this.readonly) return;
     if (this.visible) this.close();
     else await this.show();
   }
@@ -211,6 +218,7 @@ export class DatePicker {
   }
 
   private selectDate(date: Date) {
+    if (this.disabled || this.readonly) return;
     if (this.isDisabledDate(date)) return;
     const day = startOfDay(date);
     if (this.selectionMode === "single") {
@@ -239,6 +247,7 @@ export class DatePicker {
   }
 
   private selectToday() {
+    if (this.disabled || this.readonly) return;
     this.selectDate(new Date());
   }
 

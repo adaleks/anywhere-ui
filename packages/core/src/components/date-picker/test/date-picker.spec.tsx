@@ -82,4 +82,16 @@ describe("any-date-picker", () => {
     await waitForChanges();
     expect(root.shadowRoot.querySelector<HTMLInputElement>(".any-date-picker-input").value).toBe("");
   });
+
+
+  it("does not open or select while disabled", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-date-picker></any-date-picker>"
+    );
+    await setProps({ disabled: true, value: new Date(2024, 5, 10) });
+    await waitForChanges();
+    root.shadowRoot.querySelector<HTMLInputElement>(".any-date-picker-input").click();
+    await waitForChanges();
+    expect(root.shadowRoot.querySelector(".any-date-picker-panel")).toBeNull();
+  });
 });

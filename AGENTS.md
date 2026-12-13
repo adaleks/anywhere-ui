@@ -245,3 +245,15 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] Light and dark themes both look intentional; reduced-motion rules exist.
 - [ ] `npm run audit:showcase`, `npm run audit:examples`, `npm run test.examples`,
       `npm test` and the affected Playwright tests pass.
+## Component polish rules
+
+These are mandatory for every new component and showcase section:
+
+- **Disabled means disabled end-to-end.** A disabled component must block opening, selection, keyboard activation, clearing and API calls from every entry point. Add a regression test for it.
+- **Reuse the package primitives.** Do not use native inputs, checkboxes, selects or buttons when an `any-*` component exists. Use `any-input-text`, `any-checkbox`, `any-dropdown`, `any-button`, etc.
+- **Reuse the overlay foundation.** Popovers, date pickers, selects and menus must use the shared `OverlayController`/`overlayStack` (portal, placement, outside click, Escape, focus restore, z-index and scroll lock). Do not create ad-hoc absolute/fixed panels.
+- **Demo JavaScript must be executable.** Every `javascript` code tab needs the actual data, DOM lookup and event/API call needed to reproduce the example, like the older Dropdown/Checkbox demos. No `...` placeholders or empty strings for audited components.
+- **Pass Through demos need real data.** A PT demo with an empty tag (`<any-tree></any-tree>`) is not acceptable; seed nodes, items, columns or rows so the preview shows the component.
+- **Every demo needs a heading and description.** The showcase audit enforces `app-docsectiontext` with a title and non-empty text.
+- **State must be controlled and visible.** Selection, dates, filters, pagination and expansion should have a visible state line or event output in the demo.
+- **Test the disabled, empty, loading, mobile and keyboard paths**, not only the happy path.
