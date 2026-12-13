@@ -25,7 +25,7 @@ dialog.addEventListener("reject", () => console.log("cancelled"));`,
         <section class="py-4">
           <app-docsectiontext textTitle={this.textTitle} textId={this.textId}><p>Controlled visibility and event-driven actions.</p></app-docsectiontext>
           <div class="full-card">
-            <any-button label="Open confirm dialog" onClick={() => (this.visible = true)}></any-button>
+            <any-button label="Open publish dialog" onClick={() => (this.visible = true)}></any-button>
             <any-confirm-dialog
               visible={this.visible}
               header="Publish release?"

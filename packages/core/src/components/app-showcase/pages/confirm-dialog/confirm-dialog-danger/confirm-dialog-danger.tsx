@@ -6,11 +6,13 @@ export class ConfirmDialogDanger {
   @Prop() textTitle: string;
   @State() visible = false;
   public code: any = {
-    basic: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace and all files." acceptLabel="Delete workspace"></any-confirm-dialog>`,
+    basic: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace and all files."
+              severity="danger" acceptLabel="Delete workspace"></any-confirm-dialog>`,
     html: `<any-confirm-dialog
   [visible]="visible"
   header="Delete workspace"
   message="This permanently deletes the workspace and all files."
+              severity="danger"
   acceptLabel="Delete workspace"
   (aOnAccept)="remove()"
 ></any-confirm-dialog>`,
@@ -25,11 +27,12 @@ dialog.addEventListener("reject", () => console.log("cancelled"));`,
         <section class="py-4">
           <app-docsectiontext textTitle={this.textTitle} textId={this.textId}><p>Uses the danger variant for destructive actions.</p></app-docsectiontext>
           <div class="full-card">
-            <any-button label="Open confirm dialog" onClick={() => (this.visible = true)}></any-button>
+            <any-button label="Open danger dialog" onClick={() => (this.visible = true)}></any-button>
             <any-confirm-dialog
               visible={this.visible}
               header="Delete workspace"
               message="This permanently deletes the workspace and all files."
+              severity="danger"
               acceptLabel="Delete workspace"
               onVisibleChange={(event) => (this.visible = event.detail)}
               onAccept={() => (this.visible = false)}
