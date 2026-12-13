@@ -28,6 +28,8 @@ export class RippleEffect {
 
   private mouseDownListener: any;
 
+  private focusListener: any;
+
   private useRippleEffect: boolean = true;
 
   @Element() element: HTMLElement;
