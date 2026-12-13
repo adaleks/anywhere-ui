@@ -28,7 +28,7 @@
     "@angular/common": ">=18.0.0",
     "@angular/core": ">=18.0.0",
     "@anywhere-ui/core": "^0.7.0",
-    "@anywhere-ui/flex": "^1.0.2"
+    "@anywhere-ui/flex": "^1.6.0"
   },
   "buildnum": "0",
   "module": "./fesm2022/anywhere-ui.mjs",
