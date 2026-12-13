@@ -166,6 +166,7 @@ export default function App() {
       case "menubar":
       case "breadcrumb":
       case "contextmenu":
+      case "confirm-dialog":
       case "accordion":
       case "tree":
       case "date-picker":

@@ -32,6 +32,7 @@ const audited = [
   ["DatePicker", "any-date-picker", "/date-picker"],
   ["Tree", "any-tree", "/tree"],
   ["Accordion", "any-accordion", "/accordion"],
+  ["ConfirmDialog", "any-confirm-dialog", "/confirm-dialog"],
 ];
 
 for (const [name, tag, path] of audited) {

@@ -1,0 +1,21 @@
+:host {
+  display: contents;
+}
+.any-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.any-confirm-danger::part(any-button) {
+  background: var(--red-500, #ef4444);
+  border-color: var(--red-500, #ef4444);
+  color: #fff;
+}
+
+:host(.any-unstyled) .any-confirm-actions {
+  gap: 0.75rem;
+}

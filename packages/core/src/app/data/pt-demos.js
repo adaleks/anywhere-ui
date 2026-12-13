@@ -195,6 +195,10 @@ export const PT_DEMOS = {
 `,
     selector: "any-ripple-effect",
   },
+  "any-confirm-dialog": {
+    html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
+    props: { visible: true },
+  },
   "any-accordion": {
     html: `<any-accordion><any-accordion-panel header="One">First panel</any-accordion-panel><any-accordion-panel header="Two">Second panel</any-accordion-panel></any-accordion>`,
   },

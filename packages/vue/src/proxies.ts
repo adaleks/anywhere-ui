@@ -97,6 +97,7 @@ export const AnyButton: StencilVueComponent<JSX.AnyButton> = /*@__PURE__*/ defin
   'type',
   'label',
   'disabled',
+  'ripple',
   'styleClass',
   'icon',
   'iconPos',
@@ -147,6 +148,26 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'aOnBlur'
 ],
 'checked', 'valueChange', undefined);
+
+
+export const AnyConfirmDialog: StencilVueComponent<JSX.AnyConfirmDialog> = /*@__PURE__*/ defineContainer<JSX.AnyConfirmDialog>('any-confirm-dialog', undefined, [
+  'visible',
+  'header',
+  'message',
+  'acceptLabel',
+  'rejectLabel',
+  'severity',
+  'unstyled',
+  'externalStyles',
+  'pt',
+  'accept',
+  'reject',
+  'visibleChange'
+], [
+  'accept',
+  'reject',
+  'visibleChange'
+]);
 
 
 export const AnyContextmenu: StencilVueComponent<JSX.AnyContextmenu> = /*@__PURE__*/ defineContainer<JSX.AnyContextmenu>('any-contextmenu', undefined, [
@@ -1017,6 +1038,30 @@ export const CheckboxReadonly: StencilVueComponent<JSX.CheckboxReadonly> = /*@__
   'valueChange'
 ], [
   'valueChange'
+]);
+
+
+export const ConfirmDialogBasic: StencilVueComponent<JSX.ConfirmDialogBasic> = /*@__PURE__*/ defineContainer<JSX.ConfirmDialogBasic>('confirm-dialog-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const ConfirmDialogControlled: StencilVueComponent<JSX.ConfirmDialogControlled> = /*@__PURE__*/ defineContainer<JSX.ConfirmDialogControlled>('confirm-dialog-controlled', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const ConfirmDialogDanger: StencilVueComponent<JSX.ConfirmDialogDanger> = /*@__PURE__*/ defineContainer<JSX.ConfirmDialogDanger>('confirm-dialog-danger', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const ConfirmDialogLabels: StencilVueComponent<JSX.ConfirmDialogLabels> = /*@__PURE__*/ defineContainer<JSX.ConfirmDialogLabels>('confirm-dialog-labels', undefined, [
+  'textId',
+  'textTitle'
 ]);
 
 

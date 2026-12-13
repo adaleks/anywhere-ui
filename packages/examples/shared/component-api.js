@@ -467,6 +467,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "ripple",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "styleClass",
         "type": "string",
         "default": "null",
@@ -653,6 +662,97 @@ export const COMPONENT_API = {
       "aOnBlur",
       "aOnFocus",
       "valueChange"
+    ]
+  },
+  "any-confirm-dialog": {
+    "props": [
+      {
+        "name": "acceptLabel",
+        "type": "string",
+        "default": "\"Accept\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": "\"Confirm\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "default": "\"Are you sure?\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "any",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "rejectLabel",
+        "type": "string",
+        "default": "\"Cancel\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "severity",
+        "type": "\"danger\" | \"primary\"",
+        "default": "\"primary\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "accept",
+      "reject",
+      "visibleChange"
     ]
   },
   "any-contextmenu": {

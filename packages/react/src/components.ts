@@ -21,6 +21,7 @@ import { AnyBadgeOverlay as AnyBadgeOverlayElement, defineCustomElement as defin
 import { AnyBreadcrumb as AnyBreadcrumbElement, defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
 import { AnyButton as AnyButtonElement, defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
 import { AnyCheckbox as AnyCheckboxElement, defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
+import { AnyConfirmDialog as AnyConfirmDialogElement, defineCustomElement as defineAnyConfirmDialog } from '@anywhere-ui/core/dist/components/any-confirm-dialog.js';
 import { AnyContextmenu as AnyContextmenuElement, defineCustomElement as defineAnyContextmenu } from '@anywhere-ui/core/dist/components/any-contextmenu.js';
 import { AnyDataTable as AnyDataTableElement, defineCustomElement as defineAnyDataTable } from '@anywhere-ui/core/dist/components/any-data-table.js';
 import { AnyDatePicker as AnyDatePickerElement, defineCustomElement as defineAnyDatePicker } from '@anywhere-ui/core/dist/components/any-date-picker.js';
@@ -78,6 +79,10 @@ import { CheckboxGroup as CheckboxGroupElement, defineCustomElement as defineChe
 import { CheckboxLabel as CheckboxLabelElement, defineCustomElement as defineCheckboxLabel } from '@anywhere-ui/core/dist/components/checkbox-label.js';
 import { CheckboxPtDemo as CheckboxPtDemoElement, defineCustomElement as defineCheckboxPtDemo } from '@anywhere-ui/core/dist/components/checkbox-pt-demo.js';
 import { CheckboxReadonly as CheckboxReadonlyElement, defineCustomElement as defineCheckboxReadonly } from '@anywhere-ui/core/dist/components/checkbox-readonly.js';
+import { ConfirmDialogBasic as ConfirmDialogBasicElement, defineCustomElement as defineConfirmDialogBasic } from '@anywhere-ui/core/dist/components/confirm-dialog-basic.js';
+import { ConfirmDialogControlled as ConfirmDialogControlledElement, defineCustomElement as defineConfirmDialogControlled } from '@anywhere-ui/core/dist/components/confirm-dialog-controlled.js';
+import { ConfirmDialogDanger as ConfirmDialogDangerElement, defineCustomElement as defineConfirmDialogDanger } from '@anywhere-ui/core/dist/components/confirm-dialog-danger.js';
+import { ConfirmDialogLabels as ConfirmDialogLabelsElement, defineCustomElement as defineConfirmDialogLabels } from '@anywhere-ui/core/dist/components/confirm-dialog-labels.js';
 import { ContextmenuBasic as ContextmenuBasicElement, defineCustomElement as defineContextmenuBasic } from '@anywhere-ui/core/dist/components/contextmenu-basic.js';
 import { ContextmenuExamples as ContextmenuExamplesElement, defineCustomElement as defineContextmenuExamples } from '@anywhere-ui/core/dist/components/contextmenu-examples.js';
 import { ContextmenuTable as ContextmenuTableElement, defineCustomElement as defineContextmenuTable } from '@anywhere-ui/core/dist/components/contextmenu-table.js';
@@ -167,7 +172,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -313,6 +318,25 @@ export const AnyCheckbox: StencilReactComponent<AnyCheckboxElement, AnyCheckboxE
       onAOnBlur: 'aOnBlur'
     } as AnyCheckboxEvents,
     defineCustomElement: defineAnyCheckbox,
+});
+
+export type AnyConfirmDialogEvents = {
+  onAccept: EventName<AnyConfirmDialogCustomEvent<void>>,
+  onReject: EventName<AnyConfirmDialogCustomEvent<void>>,
+  onVisibleChange: EventName<AnyConfirmDialogCustomEvent<boolean>>
+};
+
+export const AnyConfirmDialog: StencilReactComponent<AnyConfirmDialogElement, AnyConfirmDialogEvents, Components.AnyConfirmDialog> = /*@__PURE__*/ createComponent<AnyConfirmDialogElement, AnyConfirmDialogEvents, Components.AnyConfirmDialog>({
+    tagName: 'any-confirm-dialog',
+    elementClass: AnyConfirmDialogElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAccept: 'accept',
+      onReject: 'reject',
+      onVisibleChange: 'visibleChange'
+    } as AnyConfirmDialogEvents,
+    defineCustomElement: defineAnyConfirmDialog,
 });
 
 export type AnyContextmenuEvents = {
@@ -1150,6 +1174,50 @@ export const CheckboxReadonly: StencilReactComponent<CheckboxReadonlyElement, Ch
       onValueChange: 'valueChange'
     } as CheckboxReadonlyEvents,
     defineCustomElement: defineCheckboxReadonly,
+});
+
+export type ConfirmDialogBasicEvents = NonNullable<unknown>;
+
+export const ConfirmDialogBasic: StencilReactComponent<ConfirmDialogBasicElement, ConfirmDialogBasicEvents, Components.ConfirmDialogBasic> = /*@__PURE__*/ createComponent<ConfirmDialogBasicElement, ConfirmDialogBasicEvents, Components.ConfirmDialogBasic>({
+    tagName: 'confirm-dialog-basic',
+    elementClass: ConfirmDialogBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ConfirmDialogBasicEvents,
+    defineCustomElement: defineConfirmDialogBasic,
+});
+
+export type ConfirmDialogControlledEvents = NonNullable<unknown>;
+
+export const ConfirmDialogControlled: StencilReactComponent<ConfirmDialogControlledElement, ConfirmDialogControlledEvents, Components.ConfirmDialogControlled> = /*@__PURE__*/ createComponent<ConfirmDialogControlledElement, ConfirmDialogControlledEvents, Components.ConfirmDialogControlled>({
+    tagName: 'confirm-dialog-controlled',
+    elementClass: ConfirmDialogControlledElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ConfirmDialogControlledEvents,
+    defineCustomElement: defineConfirmDialogControlled,
+});
+
+export type ConfirmDialogDangerEvents = NonNullable<unknown>;
+
+export const ConfirmDialogDanger: StencilReactComponent<ConfirmDialogDangerElement, ConfirmDialogDangerEvents, Components.ConfirmDialogDanger> = /*@__PURE__*/ createComponent<ConfirmDialogDangerElement, ConfirmDialogDangerEvents, Components.ConfirmDialogDanger>({
+    tagName: 'confirm-dialog-danger',
+    elementClass: ConfirmDialogDangerElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ConfirmDialogDangerEvents,
+    defineCustomElement: defineConfirmDialogDanger,
+});
+
+export type ConfirmDialogLabelsEvents = NonNullable<unknown>;
+
+export const ConfirmDialogLabels: StencilReactComponent<ConfirmDialogLabelsElement, ConfirmDialogLabelsEvents, Components.ConfirmDialogLabels> = /*@__PURE__*/ createComponent<ConfirmDialogLabelsElement, ConfirmDialogLabelsEvents, Components.ConfirmDialogLabels>({
+    tagName: 'confirm-dialog-labels',
+    elementClass: ConfirmDialogLabelsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ConfirmDialogLabelsEvents,
+    defineCustomElement: defineConfirmDialogLabels,
 });
 
 export type ContextmenuBasicEvents = NonNullable<unknown>;

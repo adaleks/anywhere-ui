@@ -337,6 +337,11 @@ export namespace Components {
          */
         "pt"?: AnyButtonPassThroughOptions;
         /**
+          * Enables the ripple ink effect on click.
+          * @default true
+         */
+        "ripple": boolean;
+        /**
           * Style class of the element.
           * @default null
          */
@@ -440,6 +445,44 @@ export namespace Components {
           * @default "on"
          */
         "value": any;
+    }
+    interface AnyConfirmDialog {
+        /**
+          * @default "Accept"
+         */
+        "acceptLabel": string;
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default "Confirm"
+         */
+        "header": string;
+        /**
+          * @default "Are you sure?"
+         */
+        "message": string;
+        /**
+          * @default null
+         */
+        "pt"?: any;
+        /**
+          * @default "Cancel"
+         */
+        "rejectLabel": string;
+        /**
+          * @default "primary"
+         */
+        "severity": "primary" | "danger";
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * @default false
+         */
+        "visible": boolean;
     }
     /**
      * ContextMenu opens a menu at the pointer position, usually on right click.
@@ -2768,6 +2811,22 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ConfirmDialogBasic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ConfirmDialogControlled {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ConfirmDialogDanger {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ConfirmDialogLabels {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ContextmenuBasic {
     }
     interface ContextmenuExamples {
@@ -3125,6 +3184,10 @@ export interface AnyCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyCheckboxElement;
 }
+export interface AnyConfirmDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyConfirmDialogElement;
+}
 export interface AnyContextmenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyContextmenuElement;
@@ -3367,6 +3430,25 @@ declare global {
     var HTMLAnyCheckboxElement: {
         prototype: HTMLAnyCheckboxElement;
         new (): HTMLAnyCheckboxElement;
+    };
+    interface HTMLAnyConfirmDialogElementEventMap {
+        "accept": void;
+        "reject": void;
+        "visibleChange": boolean;
+    }
+    interface HTMLAnyConfirmDialogElement extends Components.AnyConfirmDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyConfirmDialogElementEventMap>(type: K, listener: (this: HTMLAnyConfirmDialogElement, ev: AnyConfirmDialogCustomEvent<HTMLAnyConfirmDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyConfirmDialogElementEventMap>(type: K, listener: (this: HTMLAnyConfirmDialogElement, ev: AnyConfirmDialogCustomEvent<HTMLAnyConfirmDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyConfirmDialogElement: {
+        prototype: HTMLAnyConfirmDialogElement;
+        new (): HTMLAnyConfirmDialogElement;
     };
     interface HTMLAnyContextmenuElementEventMap {
         "aOnItemSelect": MenuItemCommandEvent;
@@ -4146,6 +4228,30 @@ declare global {
         prototype: HTMLCheckboxReadonlyElement;
         new (): HTMLCheckboxReadonlyElement;
     };
+    interface HTMLConfirmDialogBasicElement extends Components.ConfirmDialogBasic, HTMLStencilElement {
+    }
+    var HTMLConfirmDialogBasicElement: {
+        prototype: HTMLConfirmDialogBasicElement;
+        new (): HTMLConfirmDialogBasicElement;
+    };
+    interface HTMLConfirmDialogControlledElement extends Components.ConfirmDialogControlled, HTMLStencilElement {
+    }
+    var HTMLConfirmDialogControlledElement: {
+        prototype: HTMLConfirmDialogControlledElement;
+        new (): HTMLConfirmDialogControlledElement;
+    };
+    interface HTMLConfirmDialogDangerElement extends Components.ConfirmDialogDanger, HTMLStencilElement {
+    }
+    var HTMLConfirmDialogDangerElement: {
+        prototype: HTMLConfirmDialogDangerElement;
+        new (): HTMLConfirmDialogDangerElement;
+    };
+    interface HTMLConfirmDialogLabelsElement extends Components.ConfirmDialogLabels, HTMLStencilElement {
+    }
+    var HTMLConfirmDialogLabelsElement: {
+        prototype: HTMLConfirmDialogLabelsElement;
+        new (): HTMLConfirmDialogLabelsElement;
+    };
     interface HTMLContextmenuBasicElement extends Components.ContextmenuBasic, HTMLStencilElement {
     }
     var HTMLContextmenuBasicElement: {
@@ -4692,6 +4798,7 @@ declare global {
         "any-breadcrumb": HTMLAnyBreadcrumbElement;
         "any-button": HTMLAnyButtonElement;
         "any-checkbox": HTMLAnyCheckboxElement;
+        "any-confirm-dialog": HTMLAnyConfirmDialogElement;
         "any-contextmenu": HTMLAnyContextmenuElement;
         "any-data-table": HTMLAnyDataTableElement;
         "any-date-picker": HTMLAnyDatePickerElement;
@@ -4749,6 +4856,10 @@ declare global {
         "checkbox-label": HTMLCheckboxLabelElement;
         "checkbox-pt-demo": HTMLCheckboxPtDemoElement;
         "checkbox-readonly": HTMLCheckboxReadonlyElement;
+        "confirm-dialog-basic": HTMLConfirmDialogBasicElement;
+        "confirm-dialog-controlled": HTMLConfirmDialogControlledElement;
+        "confirm-dialog-danger": HTMLConfirmDialogDangerElement;
+        "confirm-dialog-labels": HTMLConfirmDialogLabelsElement;
         "contextmenu-basic": HTMLContextmenuBasicElement;
         "contextmenu-examples": HTMLContextmenuExamplesElement;
         "contextmenu-table": HTMLContextmenuTableElement;
@@ -5112,6 +5223,11 @@ declare namespace LocalJSX {
          */
         "pt"?: AnyButtonPassThroughOptions;
         /**
+          * Enables the ripple ink effect on click.
+          * @default true
+         */
+        "ripple"?: boolean;
+        /**
           * Style class of the element.
           * @default null
          */
@@ -5223,6 +5339,47 @@ declare namespace LocalJSX {
           * @default "on"
          */
         "value"?: any;
+    }
+    interface AnyConfirmDialog {
+        /**
+          * @default "Accept"
+         */
+        "acceptLabel"?: string;
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default "Confirm"
+         */
+        "header"?: string;
+        /**
+          * @default "Are you sure?"
+         */
+        "message"?: string;
+        "onAccept"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
+        "onReject"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
+        "onVisibleChange"?: (event: AnyConfirmDialogCustomEvent<boolean>) => void;
+        /**
+          * @default null
+         */
+        "pt"?: any;
+        /**
+          * @default "Cancel"
+         */
+        "rejectLabel"?: string;
+        /**
+          * @default "primary"
+         */
+        "severity"?: "primary" | "danger";
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * @default false
+         */
+        "visible"?: boolean;
     }
     /**
      * ContextMenu opens a menu at the pointer position, usually on right click.
@@ -7735,6 +7892,22 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ConfirmDialogBasic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface ConfirmDialogControlled {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface ConfirmDialogDanger {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface ConfirmDialogLabels {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ContextmenuBasic {
     }
     interface ContextmenuExamples {
@@ -8131,6 +8304,7 @@ declare namespace LocalJSX {
         "type": "button" | "submit" | "reset";
         "label": string;
         "disabled": boolean;
+        "ripple": boolean;
         "styleClass": string;
         "icon": string;
         "iconPos": "left" | "right" | "top" | "bottom";
@@ -8159,6 +8333,16 @@ declare namespace LocalJSX {
         "readonly": boolean;
         "styleClass": string;
         "value": string;
+    }
+    interface AnyConfirmDialogAttributes {
+        "visible": boolean;
+        "header": string;
+        "message": string;
+        "acceptLabel": string;
+        "rejectLabel": string;
+        "severity": "primary" | "danger";
+        "unstyled": boolean;
+        "pt": string;
     }
     interface AnyContextmenuAttributes {
         "disabled": boolean;
@@ -8672,6 +8856,22 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ConfirmDialogBasicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ConfirmDialogControlledAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ConfirmDialogDangerAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ConfirmDialogLabelsAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ContextmenuExamplesAttributes {
         "textId": string;
     }
@@ -8969,6 +9169,7 @@ declare namespace LocalJSX {
         "any-breadcrumb": Omit<AnyBreadcrumb, keyof AnyBreadcrumbAttributes> & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes]?: AnyBreadcrumb[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `attr:${K}`]?: AnyBreadcrumbAttributes[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `prop:${K}`]?: AnyBreadcrumb[K] };
         "any-button": Omit<AnyButton, keyof AnyButtonAttributes> & { [K in keyof AnyButton & keyof AnyButtonAttributes]?: AnyButton[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `attr:${K}`]?: AnyButtonAttributes[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `prop:${K}`]?: AnyButton[K] };
         "any-checkbox": Omit<AnyCheckbox, keyof AnyCheckboxAttributes> & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes]?: AnyCheckbox[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `attr:${K}`]?: AnyCheckboxAttributes[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `prop:${K}`]?: AnyCheckbox[K] };
+        "any-confirm-dialog": Omit<AnyConfirmDialog, keyof AnyConfirmDialogAttributes> & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes]?: AnyConfirmDialog[K] } & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes as `attr:${K}`]?: AnyConfirmDialogAttributes[K] } & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes as `prop:${K}`]?: AnyConfirmDialog[K] };
         "any-contextmenu": Omit<AnyContextmenu, keyof AnyContextmenuAttributes> & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes]?: AnyContextmenu[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `attr:${K}`]?: AnyContextmenuAttributes[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `prop:${K}`]?: AnyContextmenu[K] };
         "any-data-table": Omit<AnyDataTable, keyof AnyDataTableAttributes> & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes]?: AnyDataTable[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `attr:${K}`]?: AnyDataTableAttributes[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `prop:${K}`]?: AnyDataTable[K] };
         "any-date-picker": Omit<AnyDatePicker, keyof AnyDatePickerAttributes> & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes]?: AnyDatePicker[K] } & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes as `attr:${K}`]?: AnyDatePickerAttributes[K] } & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes as `prop:${K}`]?: AnyDatePicker[K] };
@@ -9026,6 +9227,10 @@ declare namespace LocalJSX {
         "checkbox-label": Omit<CheckboxLabel, keyof CheckboxLabelAttributes> & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes]?: CheckboxLabel[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `attr:${K}`]?: CheckboxLabelAttributes[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `prop:${K}`]?: CheckboxLabel[K] };
         "checkbox-pt-demo": Omit<CheckboxPtDemo, keyof CheckboxPtDemoAttributes> & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes]?: CheckboxPtDemo[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `attr:${K}`]?: CheckboxPtDemoAttributes[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `prop:${K}`]?: CheckboxPtDemo[K] };
         "checkbox-readonly": Omit<CheckboxReadonly, keyof CheckboxReadonlyAttributes> & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes]?: CheckboxReadonly[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `attr:${K}`]?: CheckboxReadonlyAttributes[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `prop:${K}`]?: CheckboxReadonly[K] };
+        "confirm-dialog-basic": Omit<ConfirmDialogBasic, keyof ConfirmDialogBasicAttributes> & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes]?: ConfirmDialogBasic[K] } & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes as `attr:${K}`]?: ConfirmDialogBasicAttributes[K] } & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes as `prop:${K}`]?: ConfirmDialogBasic[K] };
+        "confirm-dialog-controlled": Omit<ConfirmDialogControlled, keyof ConfirmDialogControlledAttributes> & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes]?: ConfirmDialogControlled[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `attr:${K}`]?: ConfirmDialogControlledAttributes[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `prop:${K}`]?: ConfirmDialogControlled[K] };
+        "confirm-dialog-danger": Omit<ConfirmDialogDanger, keyof ConfirmDialogDangerAttributes> & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes]?: ConfirmDialogDanger[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `attr:${K}`]?: ConfirmDialogDangerAttributes[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `prop:${K}`]?: ConfirmDialogDanger[K] };
+        "confirm-dialog-labels": Omit<ConfirmDialogLabels, keyof ConfirmDialogLabelsAttributes> & { [K in keyof ConfirmDialogLabels & keyof ConfirmDialogLabelsAttributes]?: ConfirmDialogLabels[K] } & { [K in keyof ConfirmDialogLabels & keyof ConfirmDialogLabelsAttributes as `attr:${K}`]?: ConfirmDialogLabelsAttributes[K] } & { [K in keyof ConfirmDialogLabels & keyof ConfirmDialogLabelsAttributes as `prop:${K}`]?: ConfirmDialogLabels[K] };
         "contextmenu-basic": ContextmenuBasic;
         "contextmenu-examples": Omit<ContextmenuExamples, keyof ContextmenuExamplesAttributes> & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes]?: ContextmenuExamples[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `attr:${K}`]?: ContextmenuExamplesAttributes[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `prop:${K}`]?: ContextmenuExamples[K] };
         "contextmenu-table": ContextmenuTable;
@@ -9144,6 +9349,7 @@ declare module "@stencil/core" {
              * Checkbox is an extension to the standard checkbox element with theming.
              */
             "any-checkbox": LocalJSX.IntrinsicElements["any-checkbox"] & JSXBase.HTMLAttributes<HTMLAnyCheckboxElement>;
+            "any-confirm-dialog": LocalJSX.IntrinsicElements["any-confirm-dialog"] & JSXBase.HTMLAttributes<HTMLAnyConfirmDialogElement>;
             /**
              * ContextMenu opens a menu at the pointer position, usually on right click.
              */
@@ -9266,6 +9472,10 @@ declare module "@stencil/core" {
             "checkbox-label": LocalJSX.IntrinsicElements["checkbox-label"] & JSXBase.HTMLAttributes<HTMLCheckboxLabelElement>;
             "checkbox-pt-demo": LocalJSX.IntrinsicElements["checkbox-pt-demo"] & JSXBase.HTMLAttributes<HTMLCheckboxPtDemoElement>;
             "checkbox-readonly": LocalJSX.IntrinsicElements["checkbox-readonly"] & JSXBase.HTMLAttributes<HTMLCheckboxReadonlyElement>;
+            "confirm-dialog-basic": LocalJSX.IntrinsicElements["confirm-dialog-basic"] & JSXBase.HTMLAttributes<HTMLConfirmDialogBasicElement>;
+            "confirm-dialog-controlled": LocalJSX.IntrinsicElements["confirm-dialog-controlled"] & JSXBase.HTMLAttributes<HTMLConfirmDialogControlledElement>;
+            "confirm-dialog-danger": LocalJSX.IntrinsicElements["confirm-dialog-danger"] & JSXBase.HTMLAttributes<HTMLConfirmDialogDangerElement>;
+            "confirm-dialog-labels": LocalJSX.IntrinsicElements["confirm-dialog-labels"] & JSXBase.HTMLAttributes<HTMLConfirmDialogLabelsElement>;
             "contextmenu-basic": LocalJSX.IntrinsicElements["contextmenu-basic"] & JSXBase.HTMLAttributes<HTMLContextmenuBasicElement>;
             "contextmenu-examples": LocalJSX.IntrinsicElements["contextmenu-examples"] & JSXBase.HTMLAttributes<HTMLContextmenuExamplesElement>;
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;

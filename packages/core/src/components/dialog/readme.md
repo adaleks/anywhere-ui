@@ -106,6 +106,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [any-confirm-dialog](../confirm-dialog)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
  - [dialog-positions](../app-showcase/pages/dialog/dialog-positions)
@@ -113,6 +114,7 @@ Type: `Promise<void>`
 ### Graph
 ```mermaid
 graph TD;
+  any-confirm-dialog --> any-dialog
   dialog-basic --> any-dialog
   dialog-examples --> any-dialog
   dialog-positions --> any-dialog

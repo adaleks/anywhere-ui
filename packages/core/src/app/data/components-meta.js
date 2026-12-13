@@ -91,6 +91,13 @@ export const COMPONENTS = [
     description: "Page navigation with page links, row selection and reports.",
   },
   {
+    name: "ConfirmDialog",
+    path: "/confirm-dialog",
+    category: "Overlay",
+    icon: "fa-solid:check",
+    description: "Confirmation flow built on the shared Dialog overlay.",
+  },
+  {
     name: "Accordion",
     path: "/accordion",
     category: "Panel",

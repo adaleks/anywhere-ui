@@ -64,6 +64,9 @@ export class AnyButton {
    */
   @Prop() disabled: boolean = false;
 
+  /** Enables the ripple ink effect on click. */
+  @Prop() ripple: boolean = true;
+
   /**
    * Style class of the element.
    */

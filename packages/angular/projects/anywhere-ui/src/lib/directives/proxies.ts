@@ -232,7 +232,7 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'styleClass', 'type', 'unstyled'],
+  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
   methods: ['getButtonRef']
 })
 @Component({
@@ -240,7 +240,7 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'styleClass', 'type', 'unstyled'],
+  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
   outputs: ['aOnClick', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -314,6 +314,42 @@ export declare interface AnyCheckbox extends Components.AnyCheckbox {
    * Emitted when the toggle loses focus.
    */
   aOnBlur: EventEmitter<AnyCheckboxCustomEvent<any>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['acceptLabel', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible']
+})
+@Component({
+  selector: 'any-confirm-dialog',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['acceptLabel', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible'],
+  outputs: ['accept', 'reject', 'visibleChange'],
+  standalone: false
+})
+export class AnyConfirmDialog {
+  protected el: HTMLAnyConfirmDialogElement;
+  @Output() accept = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
+  @Output() reject = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
+  @Output() visibleChange = new EventEmitter<AnyConfirmDialogCustomEvent<boolean>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyConfirmDialogCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
+
+  accept: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
+
+  reject: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
+
+  visibleChange: EventEmitter<AnyConfirmDialogCustomEvent<boolean>>;
 }
 
 
@@ -2120,6 +2156,98 @@ export declare interface CheckboxReadonly extends Components.CheckboxReadonly {
 
   valueChange: EventEmitter<CheckboxReadonlyCustomEvent<boolean>>;
 }
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'confirm-dialog-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ConfirmDialogBasic {
+  protected el: HTMLConfirmDialogBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ConfirmDialogBasic extends Components.ConfirmDialogBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'confirm-dialog-controlled',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ConfirmDialogControlled {
+  protected el: HTMLConfirmDialogControlledElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ConfirmDialogControlled extends Components.ConfirmDialogControlled {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'confirm-dialog-danger',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ConfirmDialogDanger {
+  protected el: HTMLConfirmDialogDangerElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ConfirmDialogDanger extends Components.ConfirmDialogDanger {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'confirm-dialog-labels',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ConfirmDialogLabels {
+  protected el: HTMLConfirmDialogLabelsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ConfirmDialogLabels extends Components.ConfirmDialogLabels {}
 
 
 @ProxyCmp({
