@@ -105,6 +105,8 @@ export class DatePicker {
   @State() private visible = false;
   @State() private viewDate = new Date();
   @State() private pendingStart: Date | null = null;
+  @State() private hoverDate: Date | null = null;
+  @State() private viewMode: "days" | "months" | "years" = "days";
 
   private isUnstyled = false;
 
@@ -159,6 +161,8 @@ export class DatePicker {
   async show() {
     if (this.disabled || this.readonly || this.visible) return;
     this.visible = true;
+    this.viewMode = "days";
+    this.hoverDate = null;
     this.addDocumentListener();
     this.visibleChange.emit(true);
   }
@@ -177,6 +181,7 @@ export class DatePicker {
   /** Clears the selected value. */
   async clear() {
     this.pendingStart = null;
+    this.hoverDate = null;
     this.value = this.selectionMode === "range" ? [] : null;
     this.valueChange.emit(this.value);
   }
@@ -253,6 +258,69 @@ export class DatePicker {
     );
   }
 
+  private goPrev() {
+    if (this.viewMode === "years") {
+      this.viewDate = new Date(
+        this.viewDate.getFullYear() - 10,
+        this.viewDate.getMonth(),
+        1
+      );
+    } else if (this.viewMode === "months") {
+      this.goYear(-1);
+    } else {
+      this.goMonth(-1);
+    }
+  }
+
+  private goNext() {
+    if (this.viewMode === "years") {
+      this.viewDate = new Date(
+        this.viewDate.getFullYear() + 10,
+        this.viewDate.getMonth(),
+        1
+      );
+    } else if (this.viewMode === "months") {
+      this.goYear(1);
+    } else {
+      this.goMonth(1);
+    }
+  }
+
+  private titleLabel(): string {
+    if (this.viewMode === "months") {
+      return String(this.viewDate.getFullYear());
+    }
+    if (this.viewMode === "years") {
+      const start = Math.floor(this.viewDate.getFullYear() / 10) * 10;
+      return `${start} – ${start + 9}`;
+    }
+    return this.monthYearLabel();
+  }
+
+  private cycleView() {
+    this.viewMode =
+      this.viewMode === "days"
+        ? "months"
+        : this.viewMode === "months"
+          ? "years"
+          : "days";
+  }
+
+  private chooseMonth(month: number) {
+    this.viewDate = new Date(this.viewDate.getFullYear(), month, 1);
+    this.viewMode = "days";
+  }
+
+  private chooseYear(year: number) {
+    this.viewDate = new Date(year, this.viewDate.getMonth(), 1);
+    this.viewMode = "months";
+  }
+
+  private years(): number[] {
+    const start = Math.floor(this.viewDate.getFullYear() / 10) * 10;
+    return Array.from({ length: 12 }, (_, index) => start - 1 + index);
+  }
+
   private monthYearLabel(): string {
     return new Intl.DateTimeFormat(this.locale, {
       month: "long",
@@ -306,11 +374,14 @@ export class DatePicker {
 
   private isInRange(date: Date): boolean {
     const values = this.rangeValue();
-    return (
-      values.length === 2 &&
-      date > values[0] &&
-      date < values[1]
-    );
+    const start =
+      values.length === 2 ? values[0] : this.pendingStart;
+    const end =
+      values.length === 2 ? values[1] : this.pendingStart ? this.hoverDate : null;
+    if (!start || !end) return false;
+    const first = start <= end ? start : end;
+    const last = start <= end ? end : start;
+    return date > first && date < last;
   }
 
   private section(name: string, state: Record<string, unknown> = {}) {
@@ -410,53 +481,37 @@ export class DatePicker {
                 {...navPT.attrs}
                 type="button"
                 class="any-date-picker-nav"
-                aria-label="Previous year"
-                onClick={() => this.goYear(-1)}
-              >
-                «
-              </button>
-              <button
-                {...navPT.attrs}
-                type="button"
-                class="any-date-picker-nav"
-                aria-label="Previous month"
-                onClick={() => this.goMonth(-1)}
+                aria-label={this.viewMode === "years" ? "Previous decade" : this.viewMode === "months" ? "Previous year" : "Previous month"}
+                onClick={() => this.goPrev()}
               >
                 ‹
               </button>
-              <span
-                {...titlePT.attrs}
-                part={classNames("title", titlePT.part)}
+              <button
+                type="button"
                 class={classNames("any-date-picker-title", titlePT.class)}
-                aria-live="polite"
+                aria-label="Choose month and year"
+                onClick={() => this.cycleView()}
               >
-                {this.monthYearLabel()}
-              </span>
+                {this.titleLabel()}
+              </button>
               <button
                 {...navPT.attrs}
                 type="button"
                 class="any-date-picker-nav"
-                aria-label="Next month"
-                onClick={() => this.goMonth(1)}
+                aria-label={this.viewMode === "years" ? "Next decade" : this.viewMode === "months" ? "Next year" : "Next month"}
+                onClick={() => this.goNext()}
               >
                 ›
               </button>
-              <button
-                {...navPT.attrs}
-                type="button"
-                class="any-date-picker-nav"
-                aria-label="Next year"
-                onClick={() => this.goYear(1)}
-              >
-                »
-              </button>
             </div>
 
-            <table
+            {this.viewMode === "days" && (
+              <table
               {...tablePT.attrs}
               part={classNames("table", tablePT.part)}
               class={classNames("any-date-picker-table", tablePT.class)}
               role="grid"
+              onMouseLeave={() => (this.hoverDate = null)}
             >
               <thead>
                 <tr>
@@ -511,6 +566,15 @@ export class DatePicker {
                               disabled={this.isDisabledDate(date)}
                               aria-label={this.formatDate(date)}
                               aria-selected={`${selected}`}
+                              onMouseEnter={() => {
+                                if (
+                                  this.selectionMode === "range" &&
+                                  this.pendingStart &&
+                                  this.rangeValue().length < 2
+                                ) {
+                                  this.hoverDate = date;
+                                }
+                              }}
                               onClick={() => this.selectDate(date)}
                             >
                               {date.getDate()}
@@ -522,6 +586,45 @@ export class DatePicker {
                 ))}
               </tbody>
             </table>
+            )}
+
+            {this.viewMode === "months" && (
+              <div class="any-date-picker-grid any-date-picker-months">
+                {Array.from({ length: 12 }, (_, month) => (
+                  <button
+                    type="button"
+                    class={classNames(
+                      "any-date-picker-grid-item",
+                      month === this.viewDate.getMonth() &&
+                        "any-date-picker-grid-item-active"
+                    )}
+                    onClick={() => this.chooseMonth(month)}
+                  >
+                    {new Intl.DateTimeFormat(this.locale, {
+                      month: "short",
+                    }).format(new Date(2024, month, 1))}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {this.viewMode === "years" && (
+              <div class="any-date-picker-grid any-date-picker-years">
+                {this.years().map((year) => (
+                  <button
+                    type="button"
+                    class={classNames(
+                      "any-date-picker-grid-item",
+                      year === this.viewDate.getFullYear() &&
+                        "any-date-picker-grid-item-active"
+                    )}
+                    onClick={() => this.chooseYear(year)}
+                  >
+                    {year}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {this.showButtonBar && (
               <div

@@ -66,6 +66,7 @@
     background: var(--surface-overlay, var(--surface-card));
     color: var(--text-color);
     box-shadow: 0 10px 28px rgb(0 0 0 / 18%);
+    animation: any-date-picker-in 0.14s ease-out;
   }
 
   .any-date-picker-header {
@@ -78,10 +79,20 @@
   .any-date-picker-title {
     flex: 1;
     min-width: 0;
-    padding: 0 0.3rem;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-radius: var(--border-radius);
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
     font-weight: 600;
     text-align: center;
     white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .any-date-picker-title:hover {
+    background: var(--surface-hover);
   }
 
   .any-date-picker-nav {
@@ -163,9 +174,48 @@
     border-radius: 0;
   }
 
+  .any-date-picker-day-range:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--primary-color) 26%, transparent);
+  }
+
   .any-date-picker-day:disabled {
     opacity: 0.35;
     cursor: default;
+  }
+
+  .any-date-picker-grid {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.25rem 0;
+  }
+
+  .any-date-picker-months {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .any-date-picker-years {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .any-date-picker-grid-item {
+    min-height: 2.25rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--border-radius);
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .any-date-picker-grid-item:hover {
+    background: var(--surface-hover);
+  }
+
+  .any-date-picker-grid-item-active {
+    background: var(--primary-color);
+    color: var(--primary-color-text, #fff);
   }
 
   .any-date-picker-footer {
@@ -220,7 +270,66 @@
     text-decoration: underline;
   }
 
+  .any-date-picker-grid-item-active {
+    background: transparent;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .any-date-picker-grid {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.25rem 0;
+  }
+
+  .any-date-picker-months {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .any-date-picker-years {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .any-date-picker-grid-item {
+    min-height: 2.25rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: var(--border-radius);
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .any-date-picker-grid-item:hover {
+    background: var(--surface-hover);
+  }
+
+  .any-date-picker-grid-item-active {
+    background: var(--primary-color);
+    color: var(--primary-color-text, #fff);
+  }
+
   .any-date-picker-footer {
     border: 0;
+  }
+}
+
+@keyframes any-date-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-date-picker-panel {
+    animation: none;
   }
 }

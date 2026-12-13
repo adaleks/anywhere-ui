@@ -66,4 +66,25 @@ test.describe("any-date-picker", () => {
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(390);
   });
-});
+
+  test("switches month and year from the title and previews a range", async ({ page }) => {
+    await setup(page, { selectionMode: "range" });
+    const picker = page.locator("any-date-picker");
+
+    await picker.locator(".any-date-picker-input").click();
+    await picker.locator(".any-date-picker-title").click();
+    await expect(picker.locator(".any-date-picker-months")).toBeVisible();
+    await picker.locator(".any-date-picker-grid-item").filter({ hasText: "Mar" }).click();
+    await expect(picker.locator(".any-date-picker-title")).toContainText("March 2024");
+
+    await picker.locator(".any-date-picker-title").click();
+    await picker.locator(".any-date-picker-title").click();
+    await expect(picker.locator(".any-date-picker-years")).toBeVisible();
+    await picker.locator(".any-date-picker-grid-item").filter({ hasText: "2025" }).click();
+    await expect(picker.locator(".any-date-picker-months")).toBeVisible();
+    await picker.locator(".any-date-picker-grid-item").filter({ hasText: "Jan" }).click();
+
+    await picker.locator(".any-date-picker-day").filter({ hasText: /^12$/ }).first().click();
+    await picker.locator(".any-date-picker-day").filter({ hasText: /^18$/ }).first().hover();
+    await expect(picker.locator(".any-date-picker-day-range").first()).toBeVisible();
+  });});
