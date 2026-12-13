@@ -69,7 +69,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (!this.demo && ["any-dialog", "any-drawer", "any-toast"].includes(this.tag)) {
+    if ((!this.demo || this.tag === "any-confirm-dialog") && ["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog"].includes(this.tag)) {
       this.previewHost.innerHTML = this.mockMarkup(this.tag);
       this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
       return;
@@ -92,6 +92,27 @@ export class AppPtDemo {
   }
 
   private mockMarkup(tag: string) {
+    if (tag === "any-confirm-dialog") {
+      return `
+        <div class="pt-mock pt-mock-dialog" data-pt-section="root">
+          <div class="pt-mock__mask" data-pt-section="mask"></div>
+          <div class="pt-mock__wrapper">
+            <div class="pt-mock__panel" data-pt-section="dialog">
+              <div class="pt-mock__header" data-pt-section="header">
+                <strong>Delete workspace</strong>
+                <button type="button">×</button>
+              </div>
+              <div class="pt-mock__content">
+                <p>This permanently deletes the workspace and all files.</p>
+              </div>
+              <div class="pt-mock__footer" data-pt-section="actions">
+                <span class="pt-mock__button" data-pt-section="reject">Keep</span>
+                <span class="pt-mock__button pt-mock__button--primary" data-pt-section="accept">Delete</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
     if (tag === "any-toast") {
       return `
         <div class="pt-mock pt-mock-toast" data-pt-section="root">

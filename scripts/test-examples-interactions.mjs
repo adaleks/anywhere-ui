@@ -194,7 +194,9 @@ try {
           .catch(() => undefined);
         const component = page.locator(`#${id} ${section.tag}`);
         const visibilityTarget =
-          id === "ripple-effect"
+          id === "confirm-dialog"
+            ? page.locator(`#${id} .demo-button`).first()
+            : id === "ripple-effect"
             ? page.locator(`#${id} .ripple-host`)
             : component;
         if (!(await visibilityTarget.isVisible())) {
@@ -202,7 +204,7 @@ try {
           continue;
         }
         const box = await component.boundingBox();
-        if (id !== "ripple-effect" && (!box || box.width < 2 || box.height < 2)) {
+        if (id !== "ripple-effect" && id !== "confirm-dialog" && (!box || box.width < 2 || box.height < 2)) {
           fail(`${framework}/#${id}: ${section.tag} has no layout box`);
           continue;
         }

@@ -86,6 +86,13 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "header", description: "Header region" },
     { name: "footer", description: "Footer region" },
   ],
+  "any-confirm-dialog": [
+    { name: "root", description: "Confirm dialog host" },
+    { name: "dialog", description: "Underlying dialog" },
+    { name: "actions", description: "Footer actions" },
+    { name: "accept", description: "Accept button" },
+    { name: "reject", description: "Reject button" },
+  ],
   "any-accordion": [
     { name: "root", description: "Accordion host" },
     { name: "panel", description: "Accordion panel" },

@@ -14,6 +14,7 @@ import DataTable from "./views/DataTable/DataTable.js";
 import DatePicker from "./views/DatePicker/DatePicker.js";
 import Tree from "./views/Tree/Tree.js";
 import Accordion from "./views/Accordion/Accordion.js";
+import ConfirmDialog from "./views/ConfirmDialog/ConfirmDialog.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";
@@ -183,6 +184,10 @@ const router = async () => {
     {
       path: "/accordion",
       view: Accordion,
+    },
+    {
+      path: "/confirm-dialog",
+      view: ConfirmDialog,
     },
     {
       path: "/input-text",

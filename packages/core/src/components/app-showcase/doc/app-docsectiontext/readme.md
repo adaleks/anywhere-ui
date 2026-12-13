@@ -55,6 +55,10 @@
  - [checkbox-label](../../pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
+ - [confirm-dialog-basic](../../pages/confirm-dialog/confirm-dialog-basic)
+ - [confirm-dialog-controlled](../../pages/confirm-dialog/confirm-dialog-controlled)
+ - [confirm-dialog-danger](../../pages/confirm-dialog/confirm-dialog-danger)
+ - [confirm-dialog-labels](../../pages/confirm-dialog/confirm-dialog-labels)
  - [contextmenu-basic](../../pages/contextmenu/contextmenu-basic)
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
@@ -174,6 +178,10 @@ graph TD;
   checkbox-label --> app-docsectiontext
   checkbox-pt-demo --> app-docsectiontext
   checkbox-readonly --> app-docsectiontext
+  confirm-dialog-basic --> app-docsectiontext
+  confirm-dialog-controlled --> app-docsectiontext
+  confirm-dialog-danger --> app-docsectiontext
+  confirm-dialog-labels --> app-docsectiontext
   contextmenu-basic --> app-docsectiontext
   contextmenu-examples --> app-docsectiontext
   contextmenu-table --> app-docsectiontext

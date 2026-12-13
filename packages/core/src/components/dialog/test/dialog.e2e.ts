@@ -48,4 +48,26 @@ test.describe("any-dialog", () => {
       /any-dialog-open/
     );
   });
-});
+
+  test("clears button ripples when the dialog closes", async ({ page }) => {
+    await page.setContent(`
+      <any-dialog visible header="Settings">
+        <div slot="footer"><any-button label="Cancel"></any-button></div>
+      </any-dialog>
+    `);
+    await expect(page.locator("any-dialog")).toHaveClass(/hydrated/);
+    await expect(page.locator("any-dialog any-button")).toHaveClass(/hydrated/);
+    await page.evaluate(() => {
+      const button = document.querySelector("any-dialog any-button") as any;
+      const ripple = button.shadowRoot.querySelector("any-ripple-effect");
+      ripple.shadowRoot.querySelector(".any-ink").classList.add("any-ink-active");
+      (document.querySelector("any-dialog") as any).visible = false;
+    });
+    await page.waitForTimeout(50);
+    const active = await page.evaluate(() => {
+      const button = document.querySelector("any-dialog any-button") as any;
+      const ripple = button.shadowRoot.querySelector("any-ripple-effect");
+      return ripple.shadowRoot.querySelectorAll(".any-ink-active").length;
+    });
+    expect(active).toBe(0);
+  });});

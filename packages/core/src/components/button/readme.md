@@ -27,6 +27,7 @@ Button is an extension to the standard button element with icons and theming.
 | `loadingIcon`           | `loading-icon`             | Icon to display in loading state.                                                                                 | `string`                                 | `"fa-solid:spinner"` |
 | `loadingIconStyleClass` | `loading-icon-style-class` | Style class of the icon element                                                                                   | `string`                                 | `"any-spin"`         |
 | `pt`                    | --                         | Pass Through options for the button sections.                                                                     | `AnyButtonPassThroughOptions`            | `null`               |
+| `ripple`                | `ripple`                   | Enables the ripple ink effect on click.                                                                           | `boolean`                                | `true`               |
 | `styleClass`            | `style-class`              | Style class of the element.                                                                                       | `string`                                 | `null`               |
 | `type`                  | `type`                     | Type of the button.                                                                                               | `"button" \| "reset" \| "submit"`        | `"button"`           |
 | `unstyled`              | `unstyled`                 | Removes the default styles. Falls back to the global `unstyled` config.                                           | `boolean`                                | `undefined`          |
@@ -50,6 +51,16 @@ Button is an extension to the standard button element with icons and theming.
 #### Returns
 
 Type: `Promise<HTMLButtonElement>`
+
+
+
+### `resetRipple() => Promise<void>`
+
+Clears any in-flight ripple animation.
+
+#### Returns
+
+Type: `Promise<void>`
 
 
 
@@ -79,6 +90,7 @@ Type: `Promise<HTMLButtonElement>`
 
 ### Used by
 
+ - [any-confirm-dialog](../confirm-dialog)
  - [any-input-number](../input-number)
  - [app-code](../app-showcase/doc/app-code)
  - [app-doc](../app-showcase/doc/app-doc)
@@ -90,6 +102,10 @@ Type: `Promise<HTMLButtonElement>`
  - [button-sizes](../app-showcase/pages/button/button-sizes)
  - [button-styles](../app-showcase/pages/button/button-styles)
  - [button-templating](../app-showcase/pages/button/button-templating)
+ - [confirm-dialog-basic](../app-showcase/pages/confirm-dialog/confirm-dialog-basic)
+ - [confirm-dialog-controlled](../app-showcase/pages/confirm-dialog/confirm-dialog-controlled)
+ - [confirm-dialog-danger](../app-showcase/pages/confirm-dialog/confirm-dialog-danger)
+ - [confirm-dialog-labels](../app-showcase/pages/confirm-dialog/confirm-dialog-labels)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
  - [dialog-positions](../app-showcase/pages/dialog/dialog-positions)
@@ -117,6 +133,7 @@ Type: `Promise<HTMLButtonElement>`
 graph TD;
   any-button --> any-badge
   any-button --> any-ripple-effect
+  any-confirm-dialog --> any-button
   any-input-number --> any-button
   app-code --> any-button
   app-doc --> any-button
@@ -128,6 +145,10 @@ graph TD;
   button-sizes --> any-button
   button-styles --> any-button
   button-templating --> any-button
+  confirm-dialog-basic --> any-button
+  confirm-dialog-controlled --> any-button
+  confirm-dialog-danger --> any-button
+  confirm-dialog-labels --> any-button
   dialog-basic --> any-button
   dialog-examples --> any-button
   dialog-positions --> any-button

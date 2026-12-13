@@ -121,6 +121,14 @@ export function mountShellExample(host, id, config = {}) {
       host.appendChild(contextmenu);
       break;
     }
+    case "confirm-dialog": {
+      const dialog = document.createElement("any-confirm-dialog");
+      dialog.header = config.header || "Delete project";
+      dialog.message = config.message || "This cannot be undone.";
+      host.appendChild(dialog);
+      button("Open confirmation", () => (dialog.visible = true));
+      break;
+    }
     case "accordion": {
       const accordion = document.createElement("any-accordion");
       accordion.innerHTML = `<any-accordion-panel header="One">First panel</any-accordion-panel><any-accordion-panel header="Two">Second panel</any-accordion-panel>`;

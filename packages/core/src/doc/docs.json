@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T14:35:12",
+  "timestamp": "2026-12-13T19:09:35",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -10,6 +10,7 @@
       "filePath": "src/components/app-showcase/pages/accordion/accordion-basic/accordion-basic.tsx",
       "encapsulation": "scoped",
       "tag": "accordion-basic",
+      "readme": "# accordion-basic\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -95,6 +96,7 @@
       "filePath": "src/components/app-showcase/pages/accordion/accordion-collapsible/accordion-collapsible.tsx",
       "encapsulation": "scoped",
       "tag": "accordion-collapsible",
+      "readme": "# accordion-collapsible\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -180,6 +182,7 @@
       "filePath": "src/components/app-showcase/pages/accordion/accordion-disabled/accordion-disabled.tsx",
       "encapsulation": "scoped",
       "tag": "accordion-disabled",
+      "readme": "# accordion-disabled\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -265,6 +268,7 @@
       "filePath": "src/components/app-showcase/pages/accordion/accordion-multiple/accordion-multiple.tsx",
       "encapsulation": "scoped",
       "tag": "accordion-multiple",
+      "readme": "# accordion-multiple\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -2182,6 +2186,35 @@
           "setter": false
         },
         {
+          "name": "ripple",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "ripple",
+          "reflectToAttr": false,
+          "docs": "Enables the ripple ink effect on click.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "styleClass",
           "type": "string",
           "complexType": {
@@ -2304,6 +2337,28 @@
           "parameters": [],
           "docs": "",
           "docsTags": []
+        },
+        {
+          "name": "resetRipple",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "resetRipple() => Promise<void>",
+          "parameters": [],
+          "docs": "Clears any in-flight ripple animation.",
+          "docsTags": []
         }
       ],
       "events": [
@@ -2394,6 +2449,7 @@
       ],
       "states": [],
       "dependents": [
+        "any-confirm-dialog",
         "any-input-number",
         "app-code",
         "app-doc",
@@ -2405,6 +2461,10 @@
         "button-sizes",
         "button-styles",
         "button-templating",
+        "confirm-dialog-basic",
+        "confirm-dialog-controlled",
+        "confirm-dialog-danger",
+        "confirm-dialog-labels",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions",
@@ -2430,6 +2490,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-confirm-dialog": [
+          "any-button"
         ],
         "any-input-number": [
           "any-button"
@@ -2462,6 +2525,18 @@
           "any-button"
         ],
         "button-templating": [
+          "any-button"
+        ],
+        "confirm-dialog-basic": [
+          "any-button"
+        ],
+        "confirm-dialog-controlled": [
+          "any-button"
+        ],
+        "confirm-dialog-danger": [
+          "any-button"
+        ],
+        "confirm-dialog-labels": [
           "any-button"
         ],
         "dialog-basic": [
@@ -3234,6 +3309,371 @@
         ],
         "checkbox-readonly": [
           "any-checkbox"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/confirm-dialog/confirm-dialog.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-confirm-dialog",
+      "readme": "# any-confirm-dialog\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "acceptLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "accept-label",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Accept\""
+            }
+          ],
+          "default": "\"Accept\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Confirm\""
+            }
+          ],
+          "default": "\"Confirm\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "message",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Are you sure?\""
+            }
+          ],
+          "default": "\"Are you sure?\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "pt",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "rejectLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "reject-label",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Cancel\""
+            }
+          ],
+          "default": "\"Cancel\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "severity",
+          "type": "\"danger\" | \"primary\"",
+          "complexType": {
+            "original": "\"primary\" | \"danger\"",
+            "resolved": "\"danger\" | \"primary\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "severity",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"primary\""
+            }
+          ],
+          "default": "\"primary\"",
+          "values": [
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "primary",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "visible",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "accept",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "reject",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "",
+          "docsTags": []
+        },
+        {
+          "event": "visibleChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "confirm-dialog-basic",
+        "confirm-dialog-controlled",
+        "confirm-dialog-danger",
+        "confirm-dialog-labels"
+      ],
+      "dependencies": [
+        "any-dialog",
+        "any-button"
+      ],
+      "dependencyGraph": {
+        "any-confirm-dialog": [
+          "any-dialog",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "confirm-dialog-basic": [
+          "any-confirm-dialog"
+        ],
+        "confirm-dialog-controlled": [
+          "any-confirm-dialog"
+        ],
+        "confirm-dialog-danger": [
+          "any-confirm-dialog"
+        ],
+        "confirm-dialog-labels": [
+          "any-confirm-dialog"
         ]
       }
     },
@@ -5932,12 +6372,16 @@
       ],
       "states": [],
       "dependents": [
+        "any-confirm-dialog",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-confirm-dialog": [
+          "any-dialog"
+        ],
         "dialog-basic": [
           "any-dialog"
         ],
@@ -19468,6 +19912,10 @@
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
+        "confirm-dialog-basic",
+        "confirm-dialog-controlled",
+        "confirm-dialog-danger",
+        "confirm-dialog-labels",
         "contextmenu-basic",
         "contextmenu-examples",
         "contextmenu-table",
@@ -19645,6 +20093,18 @@
           "app-code"
         ],
         "checkbox-readonly": [
+          "app-code"
+        ],
+        "confirm-dialog-basic": [
+          "app-code"
+        ],
+        "confirm-dialog-controlled": [
+          "app-code"
+        ],
+        "confirm-dialog-danger": [
+          "app-code"
+        ],
+        "confirm-dialog-labels": [
           "app-code"
         ],
         "contextmenu-basic": [
@@ -20826,6 +21286,10 @@
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
+        "confirm-dialog-basic",
+        "confirm-dialog-controlled",
+        "confirm-dialog-danger",
+        "confirm-dialog-labels",
         "contextmenu-basic",
         "contextmenu-examples",
         "contextmenu-table",
@@ -20994,6 +21458,18 @@
           "app-docsectiontext"
         ],
         "checkbox-readonly": [
+          "app-docsectiontext"
+        ],
+        "confirm-dialog-basic": [
+          "app-docsectiontext"
+        ],
+        "confirm-dialog-controlled": [
+          "app-docsectiontext"
+        ],
+        "confirm-dialog-danger": [
+          "app-docsectiontext"
+        ],
+        "confirm-dialog-labels": [
           "app-docsectiontext"
         ],
         "contextmenu-basic": [
@@ -23281,6 +23757,366 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/confirm-dialog/confirm-dialog-basic/confirm-dialog-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "confirm-dialog-basic",
+      "readme": "# confirm-dialog-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-confirm-dialog",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "confirm-dialog-basic": [
+          "app-docsectiontext",
+          "any-button",
+          "any-confirm-dialog",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-confirm-dialog": [
+          "any-dialog",
+          "any-button"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/confirm-dialog/confirm-dialog-controlled/confirm-dialog-controlled.tsx",
+      "encapsulation": "scoped",
+      "tag": "confirm-dialog-controlled",
+      "readme": "# confirm-dialog-controlled\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-confirm-dialog",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "confirm-dialog-controlled": [
+          "app-docsectiontext",
+          "any-button",
+          "any-confirm-dialog",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-confirm-dialog": [
+          "any-dialog",
+          "any-button"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/confirm-dialog/confirm-dialog-danger/confirm-dialog-danger.tsx",
+      "encapsulation": "scoped",
+      "tag": "confirm-dialog-danger",
+      "readme": "# confirm-dialog-danger\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-confirm-dialog",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "confirm-dialog-danger": [
+          "app-docsectiontext",
+          "any-button",
+          "any-confirm-dialog",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-confirm-dialog": [
+          "any-dialog",
+          "any-button"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/confirm-dialog/confirm-dialog-labels/confirm-dialog-labels.tsx",
+      "encapsulation": "scoped",
+      "tag": "confirm-dialog-labels",
+      "readme": "# confirm-dialog-labels\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-confirm-dialog",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "confirm-dialog-labels": [
+          "app-docsectiontext",
+          "any-button",
+          "any-confirm-dialog",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-confirm-dialog": [
+          "any-dialog",
+          "any-button"
+        ],
+        "app-code": [
+          "any-button"
         ]
       }
     },

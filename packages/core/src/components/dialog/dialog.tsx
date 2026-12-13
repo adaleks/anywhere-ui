@@ -202,6 +202,7 @@ export class AnyDialog {
             this.visible = false;
             this.visibleChange.emit(false);
           }
+          this.resetButtonRipples();
           this.aOnHide.emit();
         },
       });
@@ -224,7 +225,14 @@ export class AnyDialog {
       if (this.modal) this.focusFirst();
     } else {
       this.overlay.close();
+      this.resetButtonRipples();
     }
+  }
+
+  private resetButtonRipples() {
+    this.element.querySelectorAll("any-button").forEach((button: any) => {
+      button.resetRipple?.();
+    });
   }
 
   @Watch("unstyled")

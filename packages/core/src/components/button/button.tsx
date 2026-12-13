@@ -64,6 +64,9 @@ export class AnyButton {
    */
   @Prop() disabled: boolean = false;
 
+  /** Enables the ripple ink effect on click. */
+  @Prop() ripple: boolean = true;
+
   /**
    * Style class of the element.
    */
@@ -223,6 +226,16 @@ export class AnyButton {
         height: this.iconHeight,
       }
     );
+  }
+
+  /** Clears any in-flight ripple animation. */
+  @Method()
+  async resetRipple(): Promise<void> {
+    const ripple = this.element.shadowRoot.querySelector("any-ripple-effect") as any;
+    ripple?.reset?.();
+    ripple?.shadowRoot
+      ?.querySelector(".any-ink")
+      ?.classList.remove("any-ink-active");
   }
 
   private handleClick = (ev: Event) => {

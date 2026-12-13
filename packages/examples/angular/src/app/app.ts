@@ -70,7 +70,7 @@ export class App implements OnInit, AfterViewInit {
   ];
 
   shellMarkup: any;
-  shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator", "data-table", "date-picker", "tree", "accordion"];
+  shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator", "data-table", "date-picker", "tree", "accordion", "confirm-dialog"];
   constructor(private readonly cdr: ChangeDetectorRef, private readonly sanitizer: DomSanitizer) {
     this.shellMarkup = this.sanitizer.bypassSecurityTrustHtml(SHELL_MARKUP);
     for (const section of SECTIONS) {
