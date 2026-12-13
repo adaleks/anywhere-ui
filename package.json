@@ -34,6 +34,8 @@
     "audit:examples": "node scripts/audit-example-api.mjs",
     "audit:showcase": "node scripts/audit-showcase.mjs",
     "audit:demo-code": "node scripts/audit-demo-code.mjs",
+    "audit:pt": "node scripts/audit-pt.mjs",
+    "test:pt": "node scripts/test-pt-previews.mjs",
     "test.examples": "node scripts/test-examples-interactions.mjs"
   },
   "devDependencies": {

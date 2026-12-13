@@ -243,7 +243,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] No horizontal page/content scroll at 320–768px, including Drawer content and docs tabs.
 - [ ] HTML and JavaScript code tabs are present where the demo uses an API/event.
 - [ ] Light and dark themes both look intentional; reduced-motion rules exist.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:examples`, `npm run test.examples`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 
@@ -254,6 +254,7 @@ These are mandatory for every new component and showcase section:
 - **Reuse the overlay foundation.** Popovers, date pickers, selects and menus must use the shared `OverlayController`/`overlayStack` (portal, placement, outside click, Escape, focus restore, z-index and scroll lock). Do not create ad-hoc absolute/fixed panels.
 - **Basic and HTML tabs are different artifacts.** `basic` is the minimal copy-paste tag; `html` is the full surrounding example with wrapper, real attributes and content. They must never be identical.
 - **Demo JavaScript must be executable.** Every `javascript` code tab needs the actual data, DOM lookup and event/API call needed to reproduce the example, like the older Dropdown/Checkbox demos. No `...` placeholders or empty strings for audited components.
+- **PT previews must be non-empty.** Overlay components use inline mock previews; `audit:pt` and `test:pt` guard every Pass Through page.
 - **Pass Through demos need real data.** A PT demo with an empty tag (`<any-tree></any-tree>`) is not acceptable; seed nodes, items, columns or rows so the preview shows the component.
 - **Every demo needs a heading and description.** The showcase audit enforces `app-docsectiontext` with a title and non-empty text.
 - **State must be controlled and visible.** Selection, dates, filters, pagination and expansion should have a visible state line or event output in the demo.

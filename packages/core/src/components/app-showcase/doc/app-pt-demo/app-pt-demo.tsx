@@ -69,7 +69,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if ((!this.demo || this.tag === "any-confirm-dialog") && ["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip"].includes(this.tag)) {
       this.previewHost.innerHTML = this.mockMarkup(this.tag);
       this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
       return;
@@ -110,6 +110,20 @@ export class AppPtDemo {
                 <span class="pt-mock__button pt-mock__button--primary" data-pt-section="accept">Delete</span>
               </div>
             </div>
+          </div>
+        </div>`;
+    }
+    if (tag === "any-popover" || tag === "any-tooltip") {
+      const tooltip = tag === "any-tooltip";
+      return `
+        <div class="pt-mock pt-mock-popover" data-pt-section="root">
+          ${tooltip ? "" : '<span class="pt-mock__button" data-pt-section="trigger">Hover me</span>'}
+          <div class="pt-mock__panel" data-pt-section="panel">
+            <div class="pt-mock__content" data-pt-section="content">
+              <strong>${tooltip ? "Tooltip title" : "Popover content"}</strong>
+              <p>${tooltip ? "Short helper text." : "Build any panel from this content slot."}</p>
+            </div>
+            ${tooltip ? "" : '<span class="pt-mock__arrow" data-pt-section="arrow"></span>'}
           </div>
         </div>`;
     }
