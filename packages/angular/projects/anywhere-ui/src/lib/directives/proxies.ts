@@ -1104,6 +1104,29 @@ export declare interface AnyPopover extends Components.AnyPopover {
 
 
 @ProxyCmp({
+  inputs: ['animated', 'anyStyle', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value']
+})
+@Component({
+  selector: 'any-progress-bar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['animated', 'anyStyle', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value'],
+  standalone: false
+})
+export class AnyProgressBar {
+  protected el: HTMLAnyProgressBarElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyProgressBar extends Components.AnyProgressBar {}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'styleClass', 'unstyled', 'value'],
   methods: ['setFocus']
 })
@@ -1200,6 +1223,29 @@ export class AnyRippleEffect {
 
 
 export declare interface AnyRippleEffect extends Components.AnyRippleEffect {}
+
+
+@ProxyCmp({
+  inputs: ['animation', 'anyStyle', 'borderRadius', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width']
+})
+@Component({
+  selector: 'any-skeleton',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['animation', 'anyStyle', 'borderRadius', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width'],
+  standalone: false
+})
+export class AnySkeleton {
+  protected el: HTMLAnySkeletonElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnySkeleton extends Components.AnySkeleton {}
 
 
 @ProxyCmp({
@@ -3875,6 +3921,121 @@ export declare interface PopoverPositions extends Components.PopoverPositions {}
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'progress-bar-animated',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ProgressBarAnimated {
+  protected el: HTMLProgressBarAnimatedElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ProgressBarAnimated extends Components.ProgressBarAnimated {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'progress-bar-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ProgressBarBasic {
+  protected el: HTMLProgressBarBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ProgressBarBasic extends Components.ProgressBarBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'progress-bar-custom',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ProgressBarCustom {
+  protected el: HTMLProgressBarCustomElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ProgressBarCustom extends Components.ProgressBarCustom {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'progress-bar-indeterminate',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ProgressBarIndeterminate {
+  protected el: HTMLProgressBarIndeterminateElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ProgressBarIndeterminate extends Components.ProgressBarIndeterminate {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'progress-bar-label',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ProgressBarLabel {
+  protected el: HTMLProgressBarLabelElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ProgressBarLabel extends Components.ProgressBarLabel {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'radio-button-basic',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -3938,6 +4099,98 @@ export class RippleEffectBasic {
 
 
 export declare interface RippleEffectBasic extends Components.RippleEffectBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'skeleton-animation',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class SkeletonAnimation {
+  protected el: HTMLSkeletonAnimationElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SkeletonAnimation extends Components.SkeletonAnimation {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'skeleton-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class SkeletonBasic {
+  protected el: HTMLSkeletonBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SkeletonBasic extends Components.SkeletonBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'skeleton-shapes',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class SkeletonShapes {
+  protected el: HTMLSkeletonShapesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SkeletonShapes extends Components.SkeletonShapes {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'skeleton-sizes',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class SkeletonSizes {
+  protected el: HTMLSkeletonSizesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SkeletonSizes extends Components.SkeletonSizes {}
 
 
 @ProxyCmp({

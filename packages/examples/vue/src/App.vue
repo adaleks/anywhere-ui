@@ -81,7 +81,7 @@ const onHashChange = () => {
 };
 const sectionIndex = (section: any) => SECTIONS.indexOf(section);
 const shellMarkup = SHELL_MARKUP;
-const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator", "data-table", "date-picker", "tree", "accordion", "confirm-dialog"];
+const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator", "data-table", "date-picker", "tree", "accordion", "confirm-dialog", "skeleton", "progress-bar"];
 
 watchEffect(() => {
   document.documentElement.setAttribute("data-framework", "vue");

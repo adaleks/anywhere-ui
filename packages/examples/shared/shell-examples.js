@@ -121,6 +121,23 @@ export function mountShellExample(host, id, config = {}) {
       host.appendChild(contextmenu);
       break;
     }
+    case "skeleton": {
+      const skeleton = document.createElement("any-skeleton");
+      skeleton.width = config.width || "18rem";
+      skeleton.height = config.height || "1rem";
+      skeleton.shape = config.shape || "rectangle";
+      host.appendChild(skeleton);
+      break;
+    }
+    case "progress-bar": {
+      const progress = document.createElement("any-progress-bar");
+      progress.value = config.value ?? 65;
+      progress.max = config.max ?? 100;
+      progress.mode = config.mode || "determinate";
+      progress.label = config.label || "Uploading";
+      host.appendChild(progress);
+      break;
+    }
     case "confirm-dialog": {
       const dialog = document.createElement("any-confirm-dialog");
       dialog.header = config.header || "Delete project";

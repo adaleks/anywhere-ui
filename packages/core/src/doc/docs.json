@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T19:09:35",
+  "timestamp": "2026-12-13T20:51:51",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -2465,6 +2465,7 @@
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
         "confirm-dialog-labels",
+        "data-table-loading",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions",
@@ -2474,6 +2475,7 @@
         "popover-basic",
         "popover-examples",
         "popover-positions",
+        "progress-bar-animated",
         "tab-view-programmatic",
         "toast-basic",
         "toast-examples",
@@ -2539,6 +2541,9 @@
         "confirm-dialog-labels": [
           "any-button"
         ],
+        "data-table-loading": [
+          "any-button"
+        ],
         "dialog-basic": [
           "any-button"
         ],
@@ -2564,6 +2569,9 @@
           "any-button"
         ],
         "popover-positions": [
+          "any-button"
+        ],
+        "progress-bar-animated": [
           "any-button"
         ],
         "tab-view-programmatic": [
@@ -16291,6 +16299,472 @@
       }
     },
     {
+      "filePath": "src/components/progress-bar/progress-bar.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-progress-bar",
+      "readme": "# any-progress-bar\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "animated",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "animated",
+          "reflectToAttr": false,
+          "docs": "Animates the stripes.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Optional label above the bar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "max",
+          "reflectToAttr": false,
+          "docs": "Maximum value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "100"
+            }
+          ],
+          "default": "100",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "mode",
+          "type": "\"determinate\" | \"indeterminate\"",
+          "complexType": {
+            "original": "\"determinate\" | \"indeterminate\"",
+            "resolved": "\"determinate\" | \"indeterminate\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "mode",
+          "reflectToAttr": false,
+          "docs": "Determinate or indeterminate.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"determinate\""
+            }
+          ],
+          "default": "\"determinate\"",
+          "values": [
+            {
+              "value": "determinate",
+              "type": "string"
+            },
+            {
+              "value": "indeterminate",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyProgressBarPassThroughOptions",
+          "complexType": {
+            "original": "AnyProgressBarPassThroughOptions",
+            "resolved": "AnyProgressBarPassThroughOptions",
+            "references": {
+              "AnyProgressBarPassThroughOptions": {
+                "location": "import",
+                "path": "./progress-bar-pt",
+                "id": "src/components/progress-bar/progress-bar-pt.ts::AnyProgressBarPassThroughOptions",
+                "referenceLocation": "AnyProgressBarPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyProgressBarPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "respectReducedMotion",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "respect-reduced-motion",
+          "reflectToAttr": false,
+          "docs": "Respect the OS reduced-motion preference.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-value",
+          "reflectToAttr": false,
+          "docs": "Shows the numeric value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "striped",
+          "reflectToAttr": false,
+          "docs": "Adds diagonal stripes to the fill.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unit",
+          "reflectToAttr": false,
+          "docs": "Unit suffix.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"%\""
+            }
+          ],
+          "default": "\"%\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Current value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "progress-bar-animated",
+        "progress-bar-basic",
+        "progress-bar-custom",
+        "progress-bar-indeterminate",
+        "progress-bar-label"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "progress-bar-animated": [
+          "any-progress-bar"
+        ],
+        "progress-bar-basic": [
+          "any-progress-bar"
+        ],
+        "progress-bar-custom": [
+          "any-progress-bar"
+        ],
+        "progress-bar-indeterminate": [
+          "any-progress-bar"
+        ],
+        "progress-bar-label": [
+          "any-progress-bar"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/radio-button/radio-button.tsx",
       "encapsulation": "shadow",
       "tag": "any-radio-button",
@@ -17227,6 +17701,402 @@
         ],
         "ripple-effect-basic": [
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/skeleton/skeleton.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-skeleton",
+      "readme": "# any-skeleton\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "animation",
+          "type": "\"none\" | \"pulse\" | \"shimmer\" | \"wave\"",
+          "complexType": {
+            "original": "\"pulse\" | \"wave\" | \"shimmer\" | \"none\"",
+            "resolved": "\"none\" | \"pulse\" | \"shimmer\" | \"wave\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "animation",
+          "reflectToAttr": false,
+          "docs": "Animation style.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"shimmer\""
+            }
+          ],
+          "default": "\"shimmer\"",
+          "values": [
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "pulse",
+              "type": "string"
+            },
+            {
+              "value": "shimmer",
+              "type": "string"
+            },
+            {
+              "value": "wave",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "borderRadius",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "border-radius",
+          "reflectToAttr": false,
+          "docs": "Border radius override.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "height",
+          "reflectToAttr": false,
+          "docs": "Height of the skeleton.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"1rem\""
+            }
+          ],
+          "default": "\"1rem\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnySkeletonPassThroughOptions",
+          "complexType": {
+            "original": "AnySkeletonPassThroughOptions",
+            "resolved": "AnySkeletonPassThroughOptions",
+            "references": {
+              "AnySkeletonPassThroughOptions": {
+                "location": "import",
+                "path": "./skeleton-pt",
+                "id": "src/components/skeleton/skeleton-pt.ts::AnySkeletonPassThroughOptions",
+                "referenceLocation": "AnySkeletonPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnySkeletonPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "respectReducedMotion",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "respect-reduced-motion",
+          "reflectToAttr": false,
+          "docs": "Respect the OS reduced-motion preference.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"rectangle\" | \"text\"",
+          "complexType": {
+            "original": "\"rectangle\" | \"circle\" | \"text\"",
+            "resolved": "\"circle\" | \"rectangle\" | \"text\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "shape",
+          "reflectToAttr": false,
+          "docs": "Shape of the skeleton.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"rectangle\""
+            }
+          ],
+          "default": "\"rectangle\"",
+          "values": [
+            {
+              "value": "circle",
+              "type": "string"
+            },
+            {
+              "value": "rectangle",
+              "type": "string"
+            },
+            {
+              "value": "text",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "width",
+          "reflectToAttr": false,
+          "docs": "Width of the skeleton.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"100%\""
+            }
+          ],
+          "default": "\"100%\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "data-table-loading",
+        "skeleton-animation",
+        "skeleton-basic",
+        "skeleton-shapes",
+        "skeleton-sizes"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "data-table-loading": [
+          "any-skeleton"
+        ],
+        "skeleton-animation": [
+          "any-skeleton"
+        ],
+        "skeleton-basic": [
+          "any-skeleton"
+        ],
+        "skeleton-shapes": [
+          "any-skeleton"
+        ],
+        "skeleton-sizes": [
+          "any-skeleton"
         ]
       }
     },
@@ -19987,9 +20857,18 @@
         "popover-basic",
         "popover-examples",
         "popover-positions",
+        "progress-bar-animated",
+        "progress-bar-basic",
+        "progress-bar-custom",
+        "progress-bar-indeterminate",
+        "progress-bar-label",
         "radio-button-basic",
         "radio-button-dynamic",
         "ripple-effect-basic",
+        "skeleton-animation",
+        "skeleton-basic",
+        "skeleton-shapes",
+        "skeleton-sizes",
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
@@ -20320,6 +21199,21 @@
         "popover-positions": [
           "app-code"
         ],
+        "progress-bar-animated": [
+          "app-code"
+        ],
+        "progress-bar-basic": [
+          "app-code"
+        ],
+        "progress-bar-custom": [
+          "app-code"
+        ],
+        "progress-bar-indeterminate": [
+          "app-code"
+        ],
+        "progress-bar-label": [
+          "app-code"
+        ],
         "radio-button-basic": [
           "app-code"
         ],
@@ -20327,6 +21221,18 @@
           "app-code"
         ],
         "ripple-effect-basic": [
+          "app-code"
+        ],
+        "skeleton-animation": [
+          "app-code"
+        ],
+        "skeleton-basic": [
+          "app-code"
+        ],
+        "skeleton-shapes": [
+          "app-code"
+        ],
+        "skeleton-sizes": [
           "app-code"
         ],
         "tab-view-basic": [
@@ -21361,9 +22267,18 @@
         "popover-basic",
         "popover-examples",
         "popover-positions",
+        "progress-bar-animated",
+        "progress-bar-basic",
+        "progress-bar-custom",
+        "progress-bar-indeterminate",
+        "progress-bar-label",
         "radio-button-basic",
         "radio-button-dynamic",
         "ripple-effect-basic",
+        "skeleton-animation",
+        "skeleton-basic",
+        "skeleton-shapes",
+        "skeleton-sizes",
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
@@ -21685,6 +22600,21 @@
         "popover-positions": [
           "app-docsectiontext"
         ],
+        "progress-bar-animated": [
+          "app-docsectiontext"
+        ],
+        "progress-bar-basic": [
+          "app-docsectiontext"
+        ],
+        "progress-bar-custom": [
+          "app-docsectiontext"
+        ],
+        "progress-bar-indeterminate": [
+          "app-docsectiontext"
+        ],
+        "progress-bar-label": [
+          "app-docsectiontext"
+        ],
         "radio-button-basic": [
           "app-docsectiontext"
         ],
@@ -21692,6 +22622,18 @@
           "app-docsectiontext"
         ],
         "ripple-effect-basic": [
+          "app-docsectiontext"
+        ],
+        "skeleton-animation": [
+          "app-docsectiontext"
+        ],
+        "skeleton-basic": [
+          "app-docsectiontext"
+        ],
+        "skeleton-shapes": [
+          "app-docsectiontext"
+        ],
+        "skeleton-sizes": [
           "app-docsectiontext"
         ],
         "tab-view-basic": [
@@ -24516,14 +25458,22 @@
       "dependents": [],
       "dependencies": [
         "app-docsectiontext",
+        "any-button",
+        "any-skeleton",
         "any-data-table",
         "app-code"
       ],
       "dependencyGraph": {
         "data-table-loading": [
           "app-docsectiontext",
+          "any-button",
+          "any-skeleton",
           "any-data-table",
           "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
         ],
         "any-data-table": [
           "any-input-text",
@@ -24532,10 +25482,6 @@
         ],
         "app-code": [
           "any-button"
-        ],
-        "any-button": [
-          "any-badge",
-          "any-ripple-effect"
         ]
       }
     },
@@ -29676,6 +30622,428 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/progress-bar/progress-bar-animated/progress-bar-animated.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-bar-animated",
+      "readme": "# progress-bar-animated\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-progress-bar",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "progress-bar-animated": [
+          "app-docsectiontext",
+          "any-progress-bar",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/progress-bar/progress-bar-basic/progress-bar-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-bar-basic",
+      "readme": "# progress-bar-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-progress-bar",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "progress-bar-basic": [
+          "app-docsectiontext",
+          "any-progress-bar",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/progress-bar/progress-bar-custom/progress-bar-custom.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-bar-custom",
+      "readme": "# progress-bar-custom\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-progress-bar",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "progress-bar-custom": [
+          "app-docsectiontext",
+          "any-progress-bar",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/progress-bar/progress-bar-indeterminate/progress-bar-indeterminate.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-bar-indeterminate",
+      "readme": "# progress-bar-indeterminate\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-progress-bar",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "progress-bar-indeterminate": [
+          "app-docsectiontext",
+          "any-progress-bar",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/progress-bar/progress-bar-label/progress-bar-label.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-bar-label",
+      "readme": "# progress-bar-label\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-progress-bar",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "progress-bar-label": [
+          "app-docsectiontext",
+          "any-progress-bar",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/radio-button/radio-button-basic/radio-button-basic.tsx",
       "encapsulation": "scoped",
       "tag": "radio-button-basic",
@@ -29920,6 +31288,342 @@
         "ripple-effect-basic": [
           "app-docsectiontext",
           "any-ripple-effect",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/skeleton/skeleton-animation/skeleton-animation.tsx",
+      "encapsulation": "scoped",
+      "tag": "skeleton-animation",
+      "readme": "# skeleton-animation\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-skeleton",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "skeleton-animation": [
+          "app-docsectiontext",
+          "any-skeleton",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/skeleton/skeleton-basic/skeleton-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "skeleton-basic",
+      "readme": "# skeleton-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-skeleton",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "skeleton-basic": [
+          "app-docsectiontext",
+          "any-skeleton",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/skeleton/skeleton-shapes/skeleton-shapes.tsx",
+      "encapsulation": "scoped",
+      "tag": "skeleton-shapes",
+      "readme": "# skeleton-shapes\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-skeleton",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "skeleton-shapes": [
+          "app-docsectiontext",
+          "any-skeleton",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/skeleton/skeleton-sizes/skeleton-sizes.tsx",
+      "encapsulation": "scoped",
+      "tag": "skeleton-sizes",
+      "readme": "# skeleton-sizes\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-skeleton",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "skeleton-sizes": [
+          "app-docsectiontext",
+          "any-skeleton",
           "app-code"
         ],
         "app-code": [
@@ -31185,6 +32889,11 @@
       "docstring": "Pass Through options for the popover.",
       "path": "src/components/popover/popover-pt.ts"
     },
+    "src/components/progress-bar/progress-bar-pt.ts::AnyProgressBarPassThroughOptions": {
+      "declaration": "export interface AnyProgressBarPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  track?: PTSection;\n  value?: PTSection;\n  label?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/progress-bar/progress-bar-pt.ts"
+    },
     "src/components/radio-button/radio-button-pt.ts::AnyRadioButtonPassThroughOptions": {
       "declaration": "export interface AnyRadioButtonPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native radio input. */\n  input?: PTSection;\n  /** The visual radio box. */\n  box?: PTSection;\n  /** The inner radio icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
       "docstring": "Pass Through options for the radio button.",
@@ -31204,6 +32913,11 @@
       "declaration": "export interface AnyRippleEffectPassThroughOptions extends PTOptions {\n  /** The ripple host. */\n  root?: PTSection;\n  /** The ink element. */\n  ink?: PTSection;\n}",
       "docstring": "Pass Through options for the ripple effect.",
       "path": "src/components/ripple-effect/ripple-effect-pt.ts"
+    },
+    "src/components/skeleton/skeleton-pt.ts::AnySkeletonPassThroughOptions": {
+      "declaration": "export interface AnySkeletonPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  shape?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/skeleton/skeleton-pt.ts"
     },
     "src/components/tab-view/tab-view-pt.ts::AnyTabViewPassThroughOptions": {
       "declaration": "export interface AnyTabViewPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The tab navigation list. */\n  nav?: PTSection;\n  /** A tab list item. */\n  tab?: PTSection;\n  /** The clickable tab link. */\n  navLink?: PTSection;\n  /** The tab title. */\n  title?: PTSection;\n  /** The panels container. */\n  panel?: PTSection;\n}",

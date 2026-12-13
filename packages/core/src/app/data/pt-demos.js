@@ -195,6 +195,12 @@ export const PT_DEMOS = {
 `,
     selector: "any-ripple-effect",
   },
+  "any-skeleton": {
+    html: `<any-skeleton width="18rem" height="1rem"></any-skeleton>`,
+  },
+  "any-progress-bar": {
+    html: `<any-progress-bar value="65" label="Uploading"></any-progress-bar>`,
+  },
   "any-confirm-dialog": {
     html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
     props: { visible: true },

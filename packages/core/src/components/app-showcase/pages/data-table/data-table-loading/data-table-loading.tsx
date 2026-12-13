@@ -37,13 +37,22 @@ table.emptyMessage = "Nothing here yet.";`,
           </app-docsectiontext>
           <div class="full-card">
             <div class="any-data-table-demo-actions">
-              <button type="button" onClick={() => (this.loading = !this.loading)}>
-                {this.loading ? "Stop loading" : "Load"}
-              </button>
-              <button type="button" onClick={() => (this.empty = !this.empty)}>
-                {this.empty ? "Restore rows" : "Show empty"}
-              </button>
+              <any-button
+                label={this.loading ? "Stop loading" : "Load"}
+                onClick={() => (this.loading = !this.loading)}
+              ></any-button>
+              <any-button
+                label={this.empty ? "Restore rows" : "Show empty"}
+                onClick={() => (this.empty = !this.empty)}
+              ></any-button>
             </div>
+            {this.loading && (
+              <div class="flex flex-column gap-2 mb-3">
+                <any-skeleton height="1rem" width="70%"></any-skeleton>
+                <any-skeleton height="1rem" width="85%"></any-skeleton>
+                <any-skeleton height="1rem" width="60%"></any-skeleton>
+              </div>
+            )}
             <any-data-table
               columns={SIMPLE_COLUMNS}
               value={this.empty ? [] : DEMO_ROWS}

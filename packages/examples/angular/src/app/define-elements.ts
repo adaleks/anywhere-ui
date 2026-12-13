@@ -30,6 +30,8 @@ import { defineCustomElement as defineDatePicker } from "@anywhere-ui/core/dist/
 import { defineCustomElement as defineTree } from "@anywhere-ui/core/dist/components/any-tree.js";
 import { defineCustomElement as defineAccordion } from "@anywhere-ui/core/dist/components/any-accordion.js";
 import { defineCustomElement as defineConfirmDialog } from "@anywhere-ui/core/dist/components/any-confirm-dialog.js";
+import { defineCustomElement as defineSkeleton } from "@anywhere-ui/core/dist/components/any-skeleton.js";
+import { defineCustomElement as defineProgressBar } from "@anywhere-ui/core/dist/components/any-progress-bar.js";
 
 defineBadgeOverlay();
 defineBadge();
@@ -54,6 +56,8 @@ defineDatePicker();
 defineTree();
 defineAccordion();
 defineConfirmDialog();
+defineSkeleton();
+defineProgressBar();
 defineBreadcrumb();
 defineContextmenu();
 defineDialog();

@@ -98,6 +98,20 @@ export const COMPONENTS = [
     description: "Confirmation flow built on the shared Dialog overlay.",
   },
   {
+    name: "Skeleton",
+    path: "/skeleton",
+    category: "Misc",
+    icon: "fa-solid:align-left",
+    description: "Lightweight loading placeholders.",
+  },
+  {
+    name: "ProgressBar",
+    path: "/progress-bar",
+    category: "Misc",
+    icon: "fa-solid:tasks",
+    description: "Determinate and indeterminate progress feedback.",
+  },
+  {
     name: "Accordion",
     path: "/accordion",
     category: "Panel",

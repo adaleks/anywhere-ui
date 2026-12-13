@@ -39,9 +39,11 @@ import { AnyMultiselect as AnyMultiselectElement, defineCustomElement as defineA
 import { AnyOverlay as AnyOverlayElement, defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
 import { AnyPaginator as AnyPaginatorElement, defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
 import { AnyPopover as AnyPopoverElement, defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
+import { AnyProgressBar as AnyProgressBarElement, defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
 import { AnyRadioButton as AnyRadioButtonElement, defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { AnyRadioGroup as AnyRadioGroupElement, defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
 import { AnyRippleEffect as AnyRippleEffectElement, defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
+import { AnySkeleton as AnySkeletonElement, defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
 import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
@@ -154,9 +156,18 @@ import { PaginatorRows as PaginatorRowsElement, defineCustomElement as definePag
 import { PopoverBasic as PopoverBasicElement, defineCustomElement as definePopoverBasic } from '@anywhere-ui/core/dist/components/popover-basic.js';
 import { PopoverExamples as PopoverExamplesElement, defineCustomElement as definePopoverExamples } from '@anywhere-ui/core/dist/components/popover-examples.js';
 import { PopoverPositions as PopoverPositionsElement, defineCustomElement as definePopoverPositions } from '@anywhere-ui/core/dist/components/popover-positions.js';
+import { ProgressBarAnimated as ProgressBarAnimatedElement, defineCustomElement as defineProgressBarAnimated } from '@anywhere-ui/core/dist/components/progress-bar-animated.js';
+import { ProgressBarBasic as ProgressBarBasicElement, defineCustomElement as defineProgressBarBasic } from '@anywhere-ui/core/dist/components/progress-bar-basic.js';
+import { ProgressBarCustom as ProgressBarCustomElement, defineCustomElement as defineProgressBarCustom } from '@anywhere-ui/core/dist/components/progress-bar-custom.js';
+import { ProgressBarIndeterminate as ProgressBarIndeterminateElement, defineCustomElement as defineProgressBarIndeterminate } from '@anywhere-ui/core/dist/components/progress-bar-indeterminate.js';
+import { ProgressBarLabel as ProgressBarLabelElement, defineCustomElement as defineProgressBarLabel } from '@anywhere-ui/core/dist/components/progress-bar-label.js';
 import { RadioButtonBasic as RadioButtonBasicElement, defineCustomElement as defineRadioButtonBasic } from '@anywhere-ui/core/dist/components/radio-button-basic.js';
 import { RadioButtonDynamic as RadioButtonDynamicElement, defineCustomElement as defineRadioButtonDynamic } from '@anywhere-ui/core/dist/components/radio-button-dynamic.js';
 import { RippleEffectBasic as RippleEffectBasicElement, defineCustomElement as defineRippleEffectBasic } from '@anywhere-ui/core/dist/components/ripple-effect-basic.js';
+import { SkeletonAnimation as SkeletonAnimationElement, defineCustomElement as defineSkeletonAnimation } from '@anywhere-ui/core/dist/components/skeleton-animation.js';
+import { SkeletonBasic as SkeletonBasicElement, defineCustomElement as defineSkeletonBasic } from '@anywhere-ui/core/dist/components/skeleton-basic.js';
+import { SkeletonShapes as SkeletonShapesElement, defineCustomElement as defineSkeletonShapes } from '@anywhere-ui/core/dist/components/skeleton-shapes.js';
+import { SkeletonSizes as SkeletonSizesElement, defineCustomElement as defineSkeletonSizes } from '@anywhere-ui/core/dist/components/skeleton-sizes.js';
 import { TabViewBasic as TabViewBasicElement, defineCustomElement as defineTabViewBasic } from '@anywhere-ui/core/dist/components/tab-view-basic.js';
 import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defineTabViewDisabled } from '@anywhere-ui/core/dist/components/tab-view-disabled.js';
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
@@ -670,6 +681,17 @@ export const AnyPopover: StencilReactComponent<AnyPopoverElement, AnyPopoverEven
     defineCustomElement: defineAnyPopover,
 });
 
+export type AnyProgressBarEvents = NonNullable<unknown>;
+
+export const AnyProgressBar: StencilReactComponent<AnyProgressBarElement, AnyProgressBarEvents, Components.AnyProgressBar> = /*@__PURE__*/ createComponent<AnyProgressBarElement, AnyProgressBarEvents, Components.AnyProgressBar>({
+    tagName: 'any-progress-bar',
+    elementClass: AnyProgressBarElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyProgressBarEvents,
+    defineCustomElement: defineAnyProgressBar,
+});
+
 export type AnyRadioButtonEvents = {
   onAOnSelect: EventName<AnyRadioButtonCustomEvent<any>>,
   onAOnFocus: EventName<AnyRadioButtonCustomEvent<any>>,
@@ -713,6 +735,17 @@ export const AnyRippleEffect: StencilReactComponent<AnyRippleEffectElement, AnyR
     react: React,
     events: {} as AnyRippleEffectEvents,
     defineCustomElement: defineAnyRippleEffect,
+});
+
+export type AnySkeletonEvents = NonNullable<unknown>;
+
+export const AnySkeleton: StencilReactComponent<AnySkeletonElement, AnySkeletonEvents, Components.AnySkeleton> = /*@__PURE__*/ createComponent<AnySkeletonElement, AnySkeletonEvents, Components.AnySkeleton>({
+    tagName: 'any-skeleton',
+    elementClass: AnySkeletonElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnySkeletonEvents,
+    defineCustomElement: defineAnySkeleton,
 });
 
 export type AnyTabPanelEvents = NonNullable<unknown>;
@@ -2001,6 +2034,61 @@ export const PopoverPositions: StencilReactComponent<PopoverPositionsElement, Po
     defineCustomElement: definePopoverPositions,
 });
 
+export type ProgressBarAnimatedEvents = NonNullable<unknown>;
+
+export const ProgressBarAnimated: StencilReactComponent<ProgressBarAnimatedElement, ProgressBarAnimatedEvents, Components.ProgressBarAnimated> = /*@__PURE__*/ createComponent<ProgressBarAnimatedElement, ProgressBarAnimatedEvents, Components.ProgressBarAnimated>({
+    tagName: 'progress-bar-animated',
+    elementClass: ProgressBarAnimatedElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ProgressBarAnimatedEvents,
+    defineCustomElement: defineProgressBarAnimated,
+});
+
+export type ProgressBarBasicEvents = NonNullable<unknown>;
+
+export const ProgressBarBasic: StencilReactComponent<ProgressBarBasicElement, ProgressBarBasicEvents, Components.ProgressBarBasic> = /*@__PURE__*/ createComponent<ProgressBarBasicElement, ProgressBarBasicEvents, Components.ProgressBarBasic>({
+    tagName: 'progress-bar-basic',
+    elementClass: ProgressBarBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ProgressBarBasicEvents,
+    defineCustomElement: defineProgressBarBasic,
+});
+
+export type ProgressBarCustomEvents = NonNullable<unknown>;
+
+export const ProgressBarCustom: StencilReactComponent<ProgressBarCustomElement, ProgressBarCustomEvents, Components.ProgressBarCustom> = /*@__PURE__*/ createComponent<ProgressBarCustomElement, ProgressBarCustomEvents, Components.ProgressBarCustom>({
+    tagName: 'progress-bar-custom',
+    elementClass: ProgressBarCustomElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ProgressBarCustomEvents,
+    defineCustomElement: defineProgressBarCustom,
+});
+
+export type ProgressBarIndeterminateEvents = NonNullable<unknown>;
+
+export const ProgressBarIndeterminate: StencilReactComponent<ProgressBarIndeterminateElement, ProgressBarIndeterminateEvents, Components.ProgressBarIndeterminate> = /*@__PURE__*/ createComponent<ProgressBarIndeterminateElement, ProgressBarIndeterminateEvents, Components.ProgressBarIndeterminate>({
+    tagName: 'progress-bar-indeterminate',
+    elementClass: ProgressBarIndeterminateElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ProgressBarIndeterminateEvents,
+    defineCustomElement: defineProgressBarIndeterminate,
+});
+
+export type ProgressBarLabelEvents = NonNullable<unknown>;
+
+export const ProgressBarLabel: StencilReactComponent<ProgressBarLabelElement, ProgressBarLabelEvents, Components.ProgressBarLabel> = /*@__PURE__*/ createComponent<ProgressBarLabelElement, ProgressBarLabelEvents, Components.ProgressBarLabel>({
+    tagName: 'progress-bar-label',
+    elementClass: ProgressBarLabelElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ProgressBarLabelEvents,
+    defineCustomElement: defineProgressBarLabel,
+});
+
 export type RadioButtonBasicEvents = NonNullable<unknown>;
 
 export const RadioButtonBasic: StencilReactComponent<RadioButtonBasicElement, RadioButtonBasicEvents, Components.RadioButtonBasic> = /*@__PURE__*/ createComponent<RadioButtonBasicElement, RadioButtonBasicEvents, Components.RadioButtonBasic>({
@@ -2032,6 +2120,50 @@ export const RippleEffectBasic: StencilReactComponent<RippleEffectBasicElement, 
     react: React,
     events: {} as RippleEffectBasicEvents,
     defineCustomElement: defineRippleEffectBasic,
+});
+
+export type SkeletonAnimationEvents = NonNullable<unknown>;
+
+export const SkeletonAnimation: StencilReactComponent<SkeletonAnimationElement, SkeletonAnimationEvents, Components.SkeletonAnimation> = /*@__PURE__*/ createComponent<SkeletonAnimationElement, SkeletonAnimationEvents, Components.SkeletonAnimation>({
+    tagName: 'skeleton-animation',
+    elementClass: SkeletonAnimationElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as SkeletonAnimationEvents,
+    defineCustomElement: defineSkeletonAnimation,
+});
+
+export type SkeletonBasicEvents = NonNullable<unknown>;
+
+export const SkeletonBasic: StencilReactComponent<SkeletonBasicElement, SkeletonBasicEvents, Components.SkeletonBasic> = /*@__PURE__*/ createComponent<SkeletonBasicElement, SkeletonBasicEvents, Components.SkeletonBasic>({
+    tagName: 'skeleton-basic',
+    elementClass: SkeletonBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as SkeletonBasicEvents,
+    defineCustomElement: defineSkeletonBasic,
+});
+
+export type SkeletonShapesEvents = NonNullable<unknown>;
+
+export const SkeletonShapes: StencilReactComponent<SkeletonShapesElement, SkeletonShapesEvents, Components.SkeletonShapes> = /*@__PURE__*/ createComponent<SkeletonShapesElement, SkeletonShapesEvents, Components.SkeletonShapes>({
+    tagName: 'skeleton-shapes',
+    elementClass: SkeletonShapesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as SkeletonShapesEvents,
+    defineCustomElement: defineSkeletonShapes,
+});
+
+export type SkeletonSizesEvents = NonNullable<unknown>;
+
+export const SkeletonSizes: StencilReactComponent<SkeletonSizesElement, SkeletonSizesEvents, Components.SkeletonSizes> = /*@__PURE__*/ createComponent<SkeletonSizesElement, SkeletonSizesEvents, Components.SkeletonSizes>({
+    tagName: 'skeleton-sizes',
+    elementClass: SkeletonSizesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as SkeletonSizesEvents,
+    defineCustomElement: defineSkeletonSizes,
 });
 
 export type TabViewBasicEvents = NonNullable<unknown>;

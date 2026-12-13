@@ -130,9 +130,18 @@
  - [popover-basic](../../pages/popover/popover-basic)
  - [popover-examples](../../pages/popover/popover-examples)
  - [popover-positions](../../pages/popover/popover-positions)
+ - [progress-bar-animated](../../pages/progress-bar/progress-bar-animated)
+ - [progress-bar-basic](../../pages/progress-bar/progress-bar-basic)
+ - [progress-bar-custom](../../pages/progress-bar/progress-bar-custom)
+ - [progress-bar-indeterminate](../../pages/progress-bar/progress-bar-indeterminate)
+ - [progress-bar-label](../../pages/progress-bar/progress-bar-label)
  - [radio-button-basic](../../pages/radio-button/radio-button-basic)
  - [radio-button-dynamic](../../pages/radio-button/radio-button-dynamic)
  - [ripple-effect-basic](../../pages/ripple-effect/ripple-effect-basic)
+ - [skeleton-animation](../../pages/skeleton/skeleton-animation)
+ - [skeleton-basic](../../pages/skeleton/skeleton-basic)
+ - [skeleton-shapes](../../pages/skeleton/skeleton-shapes)
+ - [skeleton-sizes](../../pages/skeleton/skeleton-sizes)
  - [tab-view-basic](../../pages/tab-view/tab-view-basic)
  - [tab-view-disabled](../../pages/tab-view/tab-view-disabled)
  - [tab-view-programmatic](../../pages/tab-view/tab-view-programmatic)
@@ -253,9 +262,18 @@ graph TD;
   popover-basic --> app-docsectiontext
   popover-examples --> app-docsectiontext
   popover-positions --> app-docsectiontext
+  progress-bar-animated --> app-docsectiontext
+  progress-bar-basic --> app-docsectiontext
+  progress-bar-custom --> app-docsectiontext
+  progress-bar-indeterminate --> app-docsectiontext
+  progress-bar-label --> app-docsectiontext
   radio-button-basic --> app-docsectiontext
   radio-button-dynamic --> app-docsectiontext
   ripple-effect-basic --> app-docsectiontext
+  skeleton-animation --> app-docsectiontext
+  skeleton-basic --> app-docsectiontext
+  skeleton-shapes --> app-docsectiontext
+  skeleton-sizes --> app-docsectiontext
   tab-view-basic --> app-docsectiontext
   tab-view-disabled --> app-docsectiontext
   tab-view-programmatic --> app-docsectiontext

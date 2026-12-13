@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.any-skeleton {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(90deg, var(--surface-border, #e5e7eb), color-mix(in srgb, var(--primary-color, #6366f1) 6%, var(--surface-border, #e5e7eb)));
+  border-radius: var(--border-radius, 6px);
+}
+
+.any-skeleton-circle {
+  border-radius: 50%;
+}
+
+.any-skeleton-text {
+  border-radius: 0.25rem;
+}
+
+.any-skeleton-pulse {
+  animation: any-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.any-skeleton-wave::after,
+.any-skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--surface-card, #fff) 65%, transparent),
+    transparent
+  );
+  animation: any-skeleton-wave 1.4s infinite;
+}
+
+.any-skeleton-shimmer::after {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--primary-color, #6366f1) 38%, transparent) 50%,
+    transparent 80%
+  );
+  animation: any-skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes any-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes any-skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes any-skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+:host(.any-unstyled) .any-skeleton {
+  background: transparent;
+  border: 1px dashed currentColor;
+  animation: none;
+}
+
+:host(.any-unstyled) .any-skeleton-wave::after,
+:host(.any-unstyled) .any-skeleton-shimmer::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.any-respect-motion) .any-skeleton-pulse,
+  :host(.any-respect-motion) .any-skeleton-wave::after,
+  :host(.any-respect-motion) .any-skeleton-shimmer::after {
+    animation: none;
+  }
+}
