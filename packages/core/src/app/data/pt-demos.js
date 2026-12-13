@@ -182,6 +182,10 @@ export const PT_DEMOS = {
 `,
     selector: "any-ripple-effect",
   },
+  "any-date-picker": {
+    html: `<any-date-picker></any-date-picker>`,
+    props: { value: new Date(2024, 5, 10) },
+  },
   "any-data-table": {
     html: `<any-data-table></any-data-table>`,
     props: {

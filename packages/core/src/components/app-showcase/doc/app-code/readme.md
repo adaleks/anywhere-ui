@@ -56,6 +56,12 @@
  - [data-table-selection](../../pages/data-table/data-table-selection)
  - [data-table-sorting](../../pages/data-table/data-table-sorting)
  - [data-table-templates](../../pages/data-table/data-table-templates)
+ - [date-picker-basic](../../pages/date-picker/date-picker-basic)
+ - [date-picker-disabled](../../pages/date-picker/date-picker-disabled)
+ - [date-picker-footer](../../pages/date-picker/date-picker-footer)
+ - [date-picker-locale](../../pages/date-picker/date-picker-locale)
+ - [date-picker-minmax](../../pages/date-picker/date-picker-minmax)
+ - [date-picker-range](../../pages/date-picker/date-picker-range)
  - [dialog-basic](../../pages/dialog/dialog-basic)
  - [dialog-examples](../../pages/dialog/dialog-examples)
  - [dialog-positions](../../pages/dialog/dialog-positions)
@@ -168,6 +174,12 @@ graph TD;
   data-table-selection --> app-code
   data-table-sorting --> app-code
   data-table-templates --> app-code
+  date-picker-basic --> app-code
+  date-picker-disabled --> app-code
+  date-picker-footer --> app-code
+  date-picker-locale --> app-code
+  date-picker-minmax --> app-code
+  date-picker-range --> app-code
   dialog-basic --> app-code
   dialog-examples --> app-code
   dialog-positions --> app-code

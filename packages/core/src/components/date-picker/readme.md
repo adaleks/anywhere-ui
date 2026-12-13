@@ -1,0 +1,65 @@
+# any-date-picker
+
+
+
+<!-- Auto Generated Below -->
+
+
+## Properties
+
+| Property         | Attribute           | Description                                                             | Type                              | Default                                                           |
+| ---------------- | ------------------- | ----------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------- |
+| `anyStyle`       | `any-style`         | Inline style of the component.                                          | `any`                             | `null`                                                            |
+| `ariaLabel`      | `aria-label`        | Accessible label for the input.                                         | `string`                          | `"Choose a date"`                                                 |
+| `disabled`       | `disabled`          | Disables the date picker.                                               | `boolean`                         | `false`                                                           |
+| `disabledDates`  | --                  | Optional predicate for dates that cannot be selected.                   | `(date: Date) => boolean`         | `null`                                                            |
+| `externalStyles` | --                  | External styles adopted into this component's shadow root.              | `AnywhereStyle[]`                 | `null`                                                            |
+| `firstDayOfWeek` | `first-day-of-week` | First day of the week: 0 is Sunday, 1 is Monday.                        | `number`                          | `0`                                                               |
+| `inputId`        | `input-id`          | Input id used by an optional external label.                            | `string`                          | `` `any-date-picker-${Math.random().toString(36).slice(2, 9)}` `` |
+| `locale`         | `locale`            | BCP 47 locale used for month, weekday and date labels.                  | `string`                          | `undefined`                                                       |
+| `maxDate`        | `max-date`          | Latest selectable date.                                                 | `Date \| string`                  | `null`                                                            |
+| `minDate`        | `min-date`          | Earliest selectable date.                                               | `Date \| string`                  | `null`                                                            |
+| `placeholder`    | `placeholder`       | Input placeholder.                                                      | `string`                          | `"Select a date"`                                                 |
+| `pt`             | --                  | Pass Through options for the date picker sections.                      | `AnyDatePickerPassThroughOptions` | `null`                                                            |
+| `readonly`       | `readonly`          | Makes the input read-only and prevents opening.                         | `boolean`                         | `false`                                                           |
+| `selectionMode`  | `selection-mode`    | Single date or date range selection.                                    | `"range" \| "single"`             | `"single"`                                                        |
+| `showButtonBar`  | `show-button-bar`   | Shows the Today and Clear footer actions.                               | `boolean`                         | `true`                                                            |
+| `styleClass`     | `style-class`       | Style class of the component.                                           | `string`                          | `null`                                                            |
+| `unstyled`       | `unstyled`          | Removes the default styles. Falls back to the global `unstyled` config. | `boolean`                         | `undefined`                                                       |
+| `value`          | `value`             | Selected date, or an array of two dates in range mode.                  | `Date \| Date[] \| string`        | `null`                                                            |
+
+
+## Events
+
+| Event           | Description                                      | Type                          |
+| --------------- | ------------------------------------------------ | ----------------------------- |
+| `valueChange`   | Emitted when the selected date or range changes. | `CustomEvent<Date \| Date[]>` |
+| `visibleChange` | Emitted when the calendar opens or closes.       | `CustomEvent<boolean>`        |
+
+
+## Dependencies
+
+### Used by
+
+ - [date-picker-basic](../app-showcase/pages/date-picker/date-picker-basic)
+ - [date-picker-disabled](../app-showcase/pages/date-picker/date-picker-disabled)
+ - [date-picker-footer](../app-showcase/pages/date-picker/date-picker-footer)
+ - [date-picker-locale](../app-showcase/pages/date-picker/date-picker-locale)
+ - [date-picker-minmax](../app-showcase/pages/date-picker/date-picker-minmax)
+ - [date-picker-range](../app-showcase/pages/date-picker/date-picker-range)
+
+### Graph
+```mermaid
+graph TD;
+  date-picker-basic --> any-date-picker
+  date-picker-disabled --> any-date-picker
+  date-picker-footer --> any-date-picker
+  date-picker-locale --> any-date-picker
+  date-picker-minmax --> any-date-picker
+  date-picker-range --> any-date-picker
+  style any-date-picker fill:#f9f,stroke:#333,stroke-width:4px
+```
+
+----------------------------------------------
+
+*Built with love by **AdaleksTech!***

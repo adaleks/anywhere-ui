@@ -261,6 +261,43 @@ export declare interface AnyDataTable extends Components.AnyDataTable {
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value']
+})
+@Component({
+  selector: 'any-date-picker',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value'],
+  outputs: ['valueChange', 'visibleChange'],
+  standalone: false
+})
+export class AnyDatePicker {
+  protected el: HTMLAnyDatePickerElement;
+  @Output() valueChange = new EventEmitter<AnyDatePickerCustomEvent<Date | Date[] | null>>();
+  @Output() visibleChange = new EventEmitter<AnyDatePickerCustomEvent<boolean>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyDatePickerCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyDatePicker extends Components.AnyDatePicker {
+  /**
+   * Emitted when the selected date or range changes.
+   */
+  valueChange: EventEmitter<AnyDatePickerCustomEvent<Date | Date[] | null>>;
+  /**
+   * Emitted when the calendar opens or closes.
+   */
+  visibleChange: EventEmitter<AnyDatePickerCustomEvent<boolean>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
   methods: ['open', 'close', 'toggle']
 })
@@ -2152,6 +2189,144 @@ export class DataTableTemplates {
 
 
 export declare interface DataTableTemplates extends Components.DataTableTemplates {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'date-picker-basic',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DatePickerBasic {
+  protected el: HTMLDatePickerBasicElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DatePickerBasic extends Components.DatePickerBasic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'date-picker-disabled',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DatePickerDisabled {
+  protected el: HTMLDatePickerDisabledElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DatePickerDisabled extends Components.DatePickerDisabled {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'date-picker-footer',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DatePickerFooter {
+  protected el: HTMLDatePickerFooterElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DatePickerFooter extends Components.DatePickerFooter {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'date-picker-locale',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DatePickerLocale {
+  protected el: HTMLDatePickerLocaleElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DatePickerLocale extends Components.DatePickerLocale {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'date-picker-minmax',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DatePickerMinmax {
+  protected el: HTMLDatePickerMinmaxElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DatePickerMinmax extends Components.DatePickerMinmax {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'date-picker-range',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DatePickerRange {
+  protected el: HTMLDatePickerRangeElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DatePickerRange extends Components.DatePickerRange {}
 
 
 @ProxyCmp({

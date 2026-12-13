@@ -14,6 +14,7 @@ import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 import { DataTableColumn, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
+import { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
@@ -49,6 +50,7 @@ export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 export { DataTableColumn, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
+export { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
@@ -504,6 +506,98 @@ export namespace Components {
           * @default []
          */
         "value": any[];
+    }
+    interface AnyDatePicker {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label for the input.
+          * @default "Choose a date"
+         */
+        "ariaLabel": string;
+        /**
+          * Disables the date picker.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Optional predicate for dates that cannot be selected.
+          * @default null
+         */
+        "disabledDates": (date: Date) => boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * First day of the week: 0 is Sunday, 1 is Monday.
+          * @default 0
+         */
+        "firstDayOfWeek": number;
+        /**
+          * Input id used by an optional external label.
+          * @default `any-date-picker-${Math.random().toString(36).slice(2, 9)}`
+         */
+        "inputId": string;
+        /**
+          * BCP 47 locale used for month, weekday and date labels.
+          * @default undefined
+         */
+        "locale": string;
+        /**
+          * Latest selectable date.
+          * @default null
+         */
+        "maxDate": Date | string | null;
+        /**
+          * Earliest selectable date.
+          * @default null
+         */
+        "minDate": Date | string | null;
+        /**
+          * Input placeholder.
+          * @default "Select a date"
+         */
+        "placeholder": string;
+        /**
+          * Pass Through options for the date picker sections.
+          * @default null
+         */
+        "pt"?: AnyDatePickerPassThroughOptions;
+        /**
+          * Makes the input read-only and prevents opening.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Single date or date range selection.
+          * @default "single"
+         */
+        "selectionMode": "single" | "range";
+        /**
+          * Shows the Today and Clear footer actions.
+          * @default true
+         */
+        "showButtonBar": boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Selected date, or an array of two dates in range mode.
+          * @default null
+         */
+        "value": Date | Date[] | string | null;
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -2572,6 +2666,30 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DatePickerBasic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerDisabled {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerFooter {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerLocale {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerMinmax {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerRange {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DialogBasic {
     }
     interface DialogExamples {
@@ -2851,6 +2969,10 @@ export interface AnyDataTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyDataTableElement;
 }
+export interface AnyDatePickerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyDatePickerElement;
+}
 export interface AnyDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyDialogElement;
@@ -3076,6 +3198,24 @@ declare global {
     var HTMLAnyDataTableElement: {
         prototype: HTMLAnyDataTableElement;
         new (): HTMLAnyDataTableElement;
+    };
+    interface HTMLAnyDatePickerElementEventMap {
+        "valueChange": Date | Date[] | null;
+        "visibleChange": boolean;
+    }
+    interface HTMLAnyDatePickerElement extends Components.AnyDatePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyDatePickerElementEventMap>(type: K, listener: (this: HTMLAnyDatePickerElement, ev: AnyDatePickerCustomEvent<HTMLAnyDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyDatePickerElementEventMap>(type: K, listener: (this: HTMLAnyDatePickerElement, ev: AnyDatePickerCustomEvent<HTMLAnyDatePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyDatePickerElement: {
+        prototype: HTMLAnyDatePickerElement;
+        new (): HTMLAnyDatePickerElement;
     };
     interface HTMLAnyDialogElementEventMap {
         "visibleChange": boolean;
@@ -3838,6 +3978,42 @@ declare global {
         prototype: HTMLDataTableTemplatesElement;
         new (): HTMLDataTableTemplatesElement;
     };
+    interface HTMLDatePickerBasicElement extends Components.DatePickerBasic, HTMLStencilElement {
+    }
+    var HTMLDatePickerBasicElement: {
+        prototype: HTMLDatePickerBasicElement;
+        new (): HTMLDatePickerBasicElement;
+    };
+    interface HTMLDatePickerDisabledElement extends Components.DatePickerDisabled, HTMLStencilElement {
+    }
+    var HTMLDatePickerDisabledElement: {
+        prototype: HTMLDatePickerDisabledElement;
+        new (): HTMLDatePickerDisabledElement;
+    };
+    interface HTMLDatePickerFooterElement extends Components.DatePickerFooter, HTMLStencilElement {
+    }
+    var HTMLDatePickerFooterElement: {
+        prototype: HTMLDatePickerFooterElement;
+        new (): HTMLDatePickerFooterElement;
+    };
+    interface HTMLDatePickerLocaleElement extends Components.DatePickerLocale, HTMLStencilElement {
+    }
+    var HTMLDatePickerLocaleElement: {
+        prototype: HTMLDatePickerLocaleElement;
+        new (): HTMLDatePickerLocaleElement;
+    };
+    interface HTMLDatePickerMinmaxElement extends Components.DatePickerMinmax, HTMLStencilElement {
+    }
+    var HTMLDatePickerMinmaxElement: {
+        prototype: HTMLDatePickerMinmaxElement;
+        new (): HTMLDatePickerMinmaxElement;
+    };
+    interface HTMLDatePickerRangeElement extends Components.DatePickerRange, HTMLStencilElement {
+    }
+    var HTMLDatePickerRangeElement: {
+        prototype: HTMLDatePickerRangeElement;
+        new (): HTMLDatePickerRangeElement;
+    };
     interface HTMLDialogBasicElement extends Components.DialogBasic, HTMLStencilElement {
     }
     var HTMLDialogBasicElement: {
@@ -4254,6 +4430,7 @@ declare global {
         "any-checkbox": HTMLAnyCheckboxElement;
         "any-contextmenu": HTMLAnyContextmenuElement;
         "any-data-table": HTMLAnyDataTableElement;
+        "any-date-picker": HTMLAnyDatePickerElement;
         "any-dialog": HTMLAnyDialogElement;
         "any-drawer": HTMLAnyDrawerElement;
         "any-dropdown": HTMLAnyDropdownElement;
@@ -4318,6 +4495,12 @@ declare global {
         "data-table-selection": HTMLDataTableSelectionElement;
         "data-table-sorting": HTMLDataTableSortingElement;
         "data-table-templates": HTMLDataTableTemplatesElement;
+        "date-picker-basic": HTMLDatePickerBasicElement;
+        "date-picker-disabled": HTMLDatePickerDisabledElement;
+        "date-picker-footer": HTMLDatePickerFooterElement;
+        "date-picker-locale": HTMLDatePickerLocaleElement;
+        "date-picker-minmax": HTMLDatePickerMinmaxElement;
+        "date-picker-range": HTMLDatePickerRangeElement;
         "dialog-basic": HTMLDialogBasicElement;
         "dialog-examples": HTMLDialogExamplesElement;
         "dialog-positions": HTMLDialogPositionsElement;
@@ -4863,6 +5046,106 @@ declare namespace LocalJSX {
           * @default []
          */
         "value"?: any[];
+    }
+    interface AnyDatePicker {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label for the input.
+          * @default "Choose a date"
+         */
+        "ariaLabel"?: string;
+        /**
+          * Disables the date picker.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Optional predicate for dates that cannot be selected.
+          * @default null
+         */
+        "disabledDates"?: (date: Date) => boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * First day of the week: 0 is Sunday, 1 is Monday.
+          * @default 0
+         */
+        "firstDayOfWeek"?: number;
+        /**
+          * Input id used by an optional external label.
+          * @default `any-date-picker-${Math.random().toString(36).slice(2, 9)}`
+         */
+        "inputId"?: string;
+        /**
+          * BCP 47 locale used for month, weekday and date labels.
+          * @default undefined
+         */
+        "locale"?: string;
+        /**
+          * Latest selectable date.
+          * @default null
+         */
+        "maxDate"?: Date | string | null;
+        /**
+          * Earliest selectable date.
+          * @default null
+         */
+        "minDate"?: Date | string | null;
+        /**
+          * Emitted when the selected date or range changes.
+         */
+        "onValueChange"?: (event: AnyDatePickerCustomEvent<Date | Date[] | null>) => void;
+        /**
+          * Emitted when the calendar opens or closes.
+         */
+        "onVisibleChange"?: (event: AnyDatePickerCustomEvent<boolean>) => void;
+        /**
+          * Input placeholder.
+          * @default "Select a date"
+         */
+        "placeholder"?: string;
+        /**
+          * Pass Through options for the date picker sections.
+          * @default null
+         */
+        "pt"?: AnyDatePickerPassThroughOptions;
+        /**
+          * Makes the input read-only and prevents opening.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Single date or date range selection.
+          * @default "single"
+         */
+        "selectionMode"?: "single" | "range";
+        /**
+          * Shows the Today and Clear footer actions.
+          * @default true
+         */
+        "showButtonBar"?: boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Selected date, or an array of two dates in range mode.
+          * @default null
+         */
+        "value"?: Date | Date[] | string | null;
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -7083,6 +7366,30 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DatePickerBasic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DatePickerDisabled {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DatePickerFooter {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DatePickerLocale {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DatePickerMinmax {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DatePickerRange {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DialogBasic {
     }
     interface DialogExamples {
@@ -7413,6 +7720,23 @@ declare namespace LocalJSX {
         "scrollable": boolean;
         "scrollViewportHeight": string;
         "emptyMessage": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
+    interface AnyDatePickerAttributes {
+        "value": Date | Date[] | string | null;
+        "selectionMode": "single" | "range";
+        "placeholder": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "minDate": Date | string | null;
+        "maxDate": Date | string | null;
+        "locale": string;
+        "firstDayOfWeek": number;
+        "showButtonBar": boolean;
+        "inputId": string;
+        "ariaLabel": string;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -7914,6 +8238,30 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DatePickerBasicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerDisabledAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerFooterAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerLocaleAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerMinmaxAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DatePickerRangeAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DialogExamplesAttributes {
         "textId": string;
     }
@@ -8132,6 +8480,7 @@ declare namespace LocalJSX {
         "any-checkbox": Omit<AnyCheckbox, keyof AnyCheckboxAttributes> & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes]?: AnyCheckbox[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `attr:${K}`]?: AnyCheckboxAttributes[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `prop:${K}`]?: AnyCheckbox[K] };
         "any-contextmenu": Omit<AnyContextmenu, keyof AnyContextmenuAttributes> & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes]?: AnyContextmenu[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `attr:${K}`]?: AnyContextmenuAttributes[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `prop:${K}`]?: AnyContextmenu[K] };
         "any-data-table": Omit<AnyDataTable, keyof AnyDataTableAttributes> & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes]?: AnyDataTable[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `attr:${K}`]?: AnyDataTableAttributes[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `prop:${K}`]?: AnyDataTable[K] };
+        "any-date-picker": Omit<AnyDatePicker, keyof AnyDatePickerAttributes> & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes]?: AnyDatePicker[K] } & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes as `attr:${K}`]?: AnyDatePickerAttributes[K] } & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes as `prop:${K}`]?: AnyDatePicker[K] };
         "any-dialog": Omit<AnyDialog, keyof AnyDialogAttributes> & { [K in keyof AnyDialog & keyof AnyDialogAttributes]?: AnyDialog[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `attr:${K}`]?: AnyDialogAttributes[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `prop:${K}`]?: AnyDialog[K] };
         "any-drawer": Omit<AnyDrawer, keyof AnyDrawerAttributes> & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes]?: AnyDrawer[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `attr:${K}`]?: AnyDrawerAttributes[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `prop:${K}`]?: AnyDrawer[K] };
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
@@ -8196,6 +8545,12 @@ declare namespace LocalJSX {
         "data-table-selection": Omit<DataTableSelection, keyof DataTableSelectionAttributes> & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes]?: DataTableSelection[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `attr:${K}`]?: DataTableSelectionAttributes[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `prop:${K}`]?: DataTableSelection[K] };
         "data-table-sorting": Omit<DataTableSorting, keyof DataTableSortingAttributes> & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes]?: DataTableSorting[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `attr:${K}`]?: DataTableSortingAttributes[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `prop:${K}`]?: DataTableSorting[K] };
         "data-table-templates": Omit<DataTableTemplates, keyof DataTableTemplatesAttributes> & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes]?: DataTableTemplates[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `attr:${K}`]?: DataTableTemplatesAttributes[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `prop:${K}`]?: DataTableTemplates[K] };
+        "date-picker-basic": Omit<DatePickerBasic, keyof DatePickerBasicAttributes> & { [K in keyof DatePickerBasic & keyof DatePickerBasicAttributes]?: DatePickerBasic[K] } & { [K in keyof DatePickerBasic & keyof DatePickerBasicAttributes as `attr:${K}`]?: DatePickerBasicAttributes[K] } & { [K in keyof DatePickerBasic & keyof DatePickerBasicAttributes as `prop:${K}`]?: DatePickerBasic[K] };
+        "date-picker-disabled": Omit<DatePickerDisabled, keyof DatePickerDisabledAttributes> & { [K in keyof DatePickerDisabled & keyof DatePickerDisabledAttributes]?: DatePickerDisabled[K] } & { [K in keyof DatePickerDisabled & keyof DatePickerDisabledAttributes as `attr:${K}`]?: DatePickerDisabledAttributes[K] } & { [K in keyof DatePickerDisabled & keyof DatePickerDisabledAttributes as `prop:${K}`]?: DatePickerDisabled[K] };
+        "date-picker-footer": Omit<DatePickerFooter, keyof DatePickerFooterAttributes> & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes]?: DatePickerFooter[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `attr:${K}`]?: DatePickerFooterAttributes[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `prop:${K}`]?: DatePickerFooter[K] };
+        "date-picker-locale": Omit<DatePickerLocale, keyof DatePickerLocaleAttributes> & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes]?: DatePickerLocale[K] } & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes as `attr:${K}`]?: DatePickerLocaleAttributes[K] } & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes as `prop:${K}`]?: DatePickerLocale[K] };
+        "date-picker-minmax": Omit<DatePickerMinmax, keyof DatePickerMinmaxAttributes> & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes]?: DatePickerMinmax[K] } & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes as `attr:${K}`]?: DatePickerMinmaxAttributes[K] } & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes as `prop:${K}`]?: DatePickerMinmax[K] };
+        "date-picker-range": Omit<DatePickerRange, keyof DatePickerRangeAttributes> & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes]?: DatePickerRange[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `attr:${K}`]?: DatePickerRangeAttributes[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `prop:${K}`]?: DatePickerRange[K] };
         "dialog-basic": DialogBasic;
         "dialog-examples": Omit<DialogExamples, keyof DialogExamplesAttributes> & { [K in keyof DialogExamples & keyof DialogExamplesAttributes]?: DialogExamples[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `attr:${K}`]?: DialogExamplesAttributes[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `prop:${K}`]?: DialogExamples[K] };
         "dialog-positions": DialogPositions;
@@ -8292,6 +8647,7 @@ declare module "@stencil/core" {
              */
             "any-contextmenu": LocalJSX.IntrinsicElements["any-contextmenu"] & JSXBase.HTMLAttributes<HTMLAnyContextmenuElement>;
             "any-data-table": LocalJSX.IntrinsicElements["any-data-table"] & JSXBase.HTMLAttributes<HTMLAnyDataTableElement>;
+            "any-date-picker": LocalJSX.IntrinsicElements["any-date-picker"] & JSXBase.HTMLAttributes<HTMLAnyDatePickerElement>;
             /**
              * Dialog is a modal or non-modal window positioned over the page.
              */
@@ -8418,6 +8774,12 @@ declare module "@stencil/core" {
             "data-table-selection": LocalJSX.IntrinsicElements["data-table-selection"] & JSXBase.HTMLAttributes<HTMLDataTableSelectionElement>;
             "data-table-sorting": LocalJSX.IntrinsicElements["data-table-sorting"] & JSXBase.HTMLAttributes<HTMLDataTableSortingElement>;
             "data-table-templates": LocalJSX.IntrinsicElements["data-table-templates"] & JSXBase.HTMLAttributes<HTMLDataTableTemplatesElement>;
+            "date-picker-basic": LocalJSX.IntrinsicElements["date-picker-basic"] & JSXBase.HTMLAttributes<HTMLDatePickerBasicElement>;
+            "date-picker-disabled": LocalJSX.IntrinsicElements["date-picker-disabled"] & JSXBase.HTMLAttributes<HTMLDatePickerDisabledElement>;
+            "date-picker-footer": LocalJSX.IntrinsicElements["date-picker-footer"] & JSXBase.HTMLAttributes<HTMLDatePickerFooterElement>;
+            "date-picker-locale": LocalJSX.IntrinsicElements["date-picker-locale"] & JSXBase.HTMLAttributes<HTMLDatePickerLocaleElement>;
+            "date-picker-minmax": LocalJSX.IntrinsicElements["date-picker-minmax"] & JSXBase.HTMLAttributes<HTMLDatePickerMinmaxElement>;
+            "date-picker-range": LocalJSX.IntrinsicElements["date-picker-range"] & JSXBase.HTMLAttributes<HTMLDatePickerRangeElement>;
             "dialog-basic": LocalJSX.IntrinsicElements["dialog-basic"] & JSXBase.HTMLAttributes<HTMLDialogBasicElement>;
             "dialog-examples": LocalJSX.IntrinsicElements["dialog-examples"] & JSXBase.HTMLAttributes<HTMLDialogExamplesElement>;
             "dialog-positions": LocalJSX.IntrinsicElements["dialog-positions"] & JSXBase.HTMLAttributes<HTMLDialogPositionsElement>;

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T22:57:00",
+  "timestamp": "2026-12-12T23:39:59",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3450,6 +3450,657 @@
         ],
         "data-table-templates": [
           "any-data-table"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/date-picker/date-picker.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-date-picker",
+      "readme": "# any-date-picker\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label for the input.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Choose a date\""
+            }
+          ],
+          "default": "\"Choose a date\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the date picker.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabledDates",
+          "type": "(date: Date) => boolean",
+          "complexType": {
+            "original": "(date: Date) => boolean",
+            "resolved": "(date: Date) => boolean",
+            "references": {
+              "Date": {
+                "location": "global",
+                "id": "global::Date"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Optional predicate for dates that cannot be selected.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "(date: Date) => boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "firstDayOfWeek",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "first-day-of-week",
+          "reflectToAttr": false,
+          "docs": "First day of the week: 0 is Sunday, 1 is Monday.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "input-id",
+          "reflectToAttr": false,
+          "docs": "Input id used by an optional external label.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "`any-date-picker-${Math.random().toString(36).slice(2, 9)}`"
+            }
+          ],
+          "default": "`any-date-picker-${Math.random().toString(36).slice(2, 9)}`",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "locale",
+          "reflectToAttr": false,
+          "docs": "BCP 47 locale used for month, weekday and date labels.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "maxDate",
+          "type": "Date | string",
+          "complexType": {
+            "original": "Date | string | null",
+            "resolved": "Date | string",
+            "references": {
+              "Date": {
+                "location": "global",
+                "id": "global::Date"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "max-date",
+          "reflectToAttr": false,
+          "docs": "Latest selectable date.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "Date"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "minDate",
+          "type": "Date | string",
+          "complexType": {
+            "original": "Date | string | null",
+            "resolved": "Date | string",
+            "references": {
+              "Date": {
+                "location": "global",
+                "id": "global::Date"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "min-date",
+          "reflectToAttr": false,
+          "docs": "Earliest selectable date.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "Date"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "placeholder",
+          "reflectToAttr": false,
+          "docs": "Input placeholder.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Select a date\""
+            }
+          ],
+          "default": "\"Select a date\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyDatePickerPassThroughOptions",
+          "complexType": {
+            "original": "AnyDatePickerPassThroughOptions",
+            "resolved": "AnyDatePickerPassThroughOptions",
+            "references": {
+              "AnyDatePickerPassThroughOptions": {
+                "location": "import",
+                "path": "./date-picker-pt",
+                "id": "src/components/date-picker/date-picker-pt.ts::AnyDatePickerPassThroughOptions",
+                "referenceLocation": "AnyDatePickerPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the date picker sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyDatePickerPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Makes the input read-only and prevents opening.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selectionMode",
+          "type": "\"range\" | \"single\"",
+          "complexType": {
+            "original": "\"single\" | \"range\"",
+            "resolved": "\"range\" | \"single\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "selection-mode",
+          "reflectToAttr": false,
+          "docs": "Single date or date range selection.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"single\""
+            }
+          ],
+          "default": "\"single\"",
+          "values": [
+            {
+              "value": "range",
+              "type": "string"
+            },
+            {
+              "value": "single",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showButtonBar",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-button-bar",
+          "reflectToAttr": false,
+          "docs": "Shows the Today and Clear footer actions.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "Date | Date[] | string",
+          "complexType": {
+            "original": "Date | Date[] | string | null",
+            "resolved": "Date | Date[] | string",
+            "references": {
+              "Date": {
+                "location": "global",
+                "id": "global::Date"
+              }
+            }
+          },
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Selected date, or an array of two dates in range mode.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "Date"
+            },
+            {
+              "type": "Date[]"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "valueChange",
+          "detail": "Date | Date[]",
+          "bubbles": true,
+          "complexType": {
+            "original": "Date | Date[] | null",
+            "resolved": "Date | Date[]",
+            "references": {
+              "Date": {
+                "location": "global",
+                "id": "global::Date"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when the selected date or range changes.",
+          "docsTags": []
+        },
+        {
+          "event": "visibleChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when the calendar opens or closes.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "date-picker-basic",
+        "date-picker-disabled",
+        "date-picker-footer",
+        "date-picker-locale",
+        "date-picker-minmax",
+        "date-picker-range"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "date-picker-basic": [
+          "any-date-picker"
+        ],
+        "date-picker-disabled": [
+          "any-date-picker"
+        ],
+        "date-picker-footer": [
+          "any-date-picker"
+        ],
+        "date-picker-locale": [
+          "any-date-picker"
+        ],
+        "date-picker-minmax": [
+          "any-date-picker"
+        ],
+        "date-picker-range": [
+          "any-date-picker"
         ]
       }
     },
@@ -17376,6 +18027,12 @@
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates",
+        "date-picker-basic",
+        "date-picker-disabled",
+        "date-picker-footer",
+        "date-picker-locale",
+        "date-picker-minmax",
+        "date-picker-range",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions",
@@ -17553,6 +18210,24 @@
           "app-code"
         ],
         "data-table-templates": [
+          "app-code"
+        ],
+        "date-picker-basic": [
+          "app-code"
+        ],
+        "date-picker-disabled": [
+          "app-code"
+        ],
+        "date-picker-footer": [
+          "app-code"
+        ],
+        "date-picker-locale": [
+          "app-code"
+        ],
+        "date-picker-minmax": [
+          "app-code"
+        ],
+        "date-picker-range": [
           "app-code"
         ],
         "dialog-basic": [
@@ -18678,6 +19353,12 @@
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates",
+        "date-picker-basic",
+        "date-picker-disabled",
+        "date-picker-footer",
+        "date-picker-locale",
+        "date-picker-minmax",
+        "date-picker-range",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions",
@@ -18846,6 +19527,24 @@
           "app-docsectiontext"
         ],
         "data-table-templates": [
+          "app-docsectiontext"
+        ],
+        "date-picker-basic": [
+          "app-docsectiontext"
+        ],
+        "date-picker-disabled": [
+          "app-docsectiontext"
+        ],
+        "date-picker-footer": [
+          "app-docsectiontext"
+        ],
+        "date-picker-locale": [
+          "app-docsectiontext"
+        ],
+        "date-picker-minmax": [
+          "app-docsectiontext"
+        ],
+        "date-picker-range": [
           "app-docsectiontext"
         ],
         "dialog-basic": [
@@ -21927,6 +22626,504 @@
           "any-input-text",
           "any-checkbox",
           "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-basic/date-picker-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-basic",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-date-picker",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "date-picker-basic": [
+          "app-docsectiontext",
+          "any-date-picker",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-disabled/date-picker-disabled.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-disabled",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-date-picker",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "date-picker-disabled": [
+          "app-docsectiontext",
+          "any-date-picker",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-footer/date-picker-footer.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-footer",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-date-picker",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "date-picker-footer": [
+          "app-docsectiontext",
+          "any-date-picker",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-locale/date-picker-locale.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-locale",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-date-picker",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "date-picker-locale": [
+          "app-docsectiontext",
+          "any-date-picker",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-minmax/date-picker-minmax.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-minmax",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-date-picker",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "date-picker-minmax": [
+          "app-docsectiontext",
+          "any-date-picker",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-range/date-picker-range.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-range",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-date-picker",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "date-picker-range": [
+          "app-docsectiontext",
+          "any-date-picker",
+          "app-code"
         ],
         "app-code": [
           "any-button"
@@ -27190,6 +28387,11 @@
       "declaration": "export interface AnyContextMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Overlay panel. */\n  panel?: PTSection;\n}",
       "docstring": "Pass Through options for the context menu.",
       "path": "src/components/contextmenu/contextmenu-pt.ts"
+    },
+    "src/components/date-picker/date-picker-pt.ts::AnyDatePickerPassThroughOptions": {
+      "declaration": "export interface AnyDatePickerPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The calendar panel. */\n  panel?: PTSection;\n  /** The panel header. */\n  header?: PTSection;\n  /** The month/year title. */\n  title?: PTSection;\n  /** Previous/next navigation buttons. */\n  navButton?: PTSection;\n  /** The calendar table. */\n  table?: PTSection;\n  /** A weekday label. */\n  weekday?: PTSection;\n  /** A day cell. */\n  day?: PTSection;\n  /** A selected day. */\n  daySelected?: PTSection;\n  /** A day inside the selected range. */\n  dayRange?: PTSection;\n  /** The footer with today/clear actions. */\n  footer?: PTSection;\n  /** The today button. */\n  todayButton?: PTSection;\n  /** The clear button. */\n  clearButton?: PTSection;\n}",
+      "docstring": "Pass Through options for the date picker.",
+      "path": "src/components/date-picker/date-picker-pt.ts"
     },
     "src/components/dialog/dialog-pt.ts::AnyDialogPassThroughOptions": {
       "declaration": "export interface AnyDialogPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel wrapper. */\n  wrapper?: PTSection;\n  /** Dialog panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n}",

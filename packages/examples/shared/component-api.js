@@ -771,6 +771,181 @@ export const COMPONENT_API = {
       "sortChange"
     ]
   },
+  "any-date-picker": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "\"Choose a date\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "disabledDates",
+        "type": "(date: Date) => boolean",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(date: Date) => boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "firstDayOfWeek",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "default": "`any-date-picker-${Math.random().toString(36).slice(2, 9)}`",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "undefined",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "maxDate",
+        "type": "Date | string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "Date",
+          "string"
+        ]
+      },
+      {
+        "name": "minDate",
+        "type": "Date | string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "Date",
+          "string"
+        ]
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Select a date\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyDatePickerPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyDatePickerPassThroughOptions"
+        ]
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "selectionMode",
+        "type": "\"range\" | \"single\"",
+        "default": "\"single\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "showButtonBar",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "Date | Date[] | string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "Date",
+          "Date[]",
+          "string"
+        ]
+      }
+    ],
+    "events": [
+      "valueChange",
+      "visibleChange"
+    ]
+  },
   "any-dialog": {
     "props": [
       {
