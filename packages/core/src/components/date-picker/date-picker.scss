@@ -55,10 +55,6 @@
   }
 
   .any-date-picker-panel {
-    position: absolute;
-    top: calc(100% + 0.35rem);
-    left: 0;
-    z-index: 1000;
     width: 19rem;
     padding: 0.75rem;
     border: 1px solid var(--surface-border);

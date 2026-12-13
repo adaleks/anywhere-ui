@@ -87,4 +87,12 @@ test.describe("any-date-picker", () => {
     await picker.locator(".any-date-picker-day").filter({ hasText: /^12$/ }).first().click();
     await picker.locator(".any-date-picker-day").filter({ hasText: /^18$/ }).first().hover();
     await expect(picker.locator(".any-date-picker-day-range").first()).toBeVisible();
+  });
+  test("closes on an outside click", async ({ page }) => {
+    await setup(page);
+    const picker = page.locator("any-date-picker");
+    await picker.locator(".any-date-picker-input").click();
+    await expect(picker.locator(".any-date-picker-panel")).toBeVisible();
+    await page.mouse.click(10, 10);
+    await expect(picker.locator(".any-date-picker-panel")).toBeHidden();
   });});
