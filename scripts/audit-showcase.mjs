@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { COMPONENTS } from "../packages/core/src/app/data/components-meta.js";
 import { SECTIONS } from "../packages/examples/shared/sections.js";
 import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
+import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -46,6 +47,9 @@ for (const [name, tag, path] of audited) {
   }
   if (!(PASS_THROUGH_SECTIONS[tag] || []).length) {
     problems.push(`${name}: missing Pass Through sections`);
+  }
+  if (!PT_DEMOS[tag]) {
+    problems.push(`${name}: missing Pass Through demo data`);
   }
   if (!SECTIONS.some((section) => section.tag === tag)) {
     problems.push(`${name}: missing examples section for ${tag}`);

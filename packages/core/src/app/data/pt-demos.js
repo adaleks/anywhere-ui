@@ -6,6 +6,19 @@
  * `selector` picks a nested target when the demo needs a wrapper.
  */
 export const PT_DEMOS = {
+  "any-dialog": {
+    html: `<any-dialog header="Settings" visible><p>Dialog content</p></any-dialog>`,
+    props: { visible: true },
+  },
+  "any-drawer": {
+    html: `<any-drawer header="Filters" position="right" visible><p>Drawer content</p></any-drawer>`,
+    props: { visible: true },
+  },
+  "any-toast": {
+    html: `<any-toast position="bottom-right"></any-toast>`,
+    props: { position: "bottom-right" },
+  },
+
   "any-button": {
     props: { label: "Save changes", icon: "fa-solid:check" },
   },
@@ -181,6 +194,16 @@ export const PT_DEMOS = {
 </button>
 `,
     selector: "any-ripple-effect",
+  },
+  "any-tree": {
+    html: `<any-tree></any-tree>`,
+    props: {
+      nodes: [
+        { key: "src", label: "src", children: [{ key: "app", label: "app" }] },
+        { key: "readme", label: "README.md" },
+      ],
+      selectionMode: "single",
+    },
   },
   "any-date-picker": {
     html: `<any-date-picker></any-date-picker>`,
