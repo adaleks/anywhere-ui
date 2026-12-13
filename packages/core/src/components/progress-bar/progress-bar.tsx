@@ -1,0 +1,120 @@
+import { Component, Element, Host, Prop, h } from "@stencil/core";
+import { config } from "../../global/config";
+import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
+import type { AnyProgressBarPassThroughOptions } from "./progress-bar-pt";
+
+@Component({ tag: "any-progress-bar", styleUrl: "progress-bar.scss", shadow: true })
+export class ProgressBar {
+  @Element() element: HTMLElement;
+
+  /** Current value. */
+  @Prop() value: number = 0;
+  /** Maximum value. */
+  @Prop() max: number = 100;
+  /** Determinate or indeterminate. */
+  @Prop() mode: "determinate" | "indeterminate" = "determinate";
+  /** Shows the numeric value. */
+  @Prop() showValue: boolean = true;
+  /** Optional label above the bar. */
+  @Prop() label: string = null;
+  /** Unit suffix. */
+  @Prop() unit: string = "%";
+  /** Respect the OS reduced-motion preference. */
+  @Prop() respectReducedMotion: boolean = false;
+
+  /** Adds diagonal stripes to the fill. */
+  @Prop() striped: boolean = false;
+  /** Animates the stripes. */
+  @Prop() animated: boolean = false;
+  @Prop() anyStyle: any = null;
+  @Prop() styleClass: string = null;
+  @Prop() pt?: AnyProgressBarPassThroughOptions = null;
+  @Prop() unstyled?: boolean = undefined;
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  private isUnstyled = false;
+
+  componentWillLoad() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
+  componentDidLoad() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  private percent(): number {
+    if (!this.max) return 0;
+    return Math.min(100, Math.max(0, (this.value / this.max) * 100));
+  }
+
+  render() {
+    const globalPT = config.get("pt", {});
+    const context = {
+      props: this,
+      state: { value: this.value, max: this.max, mode: this.mode },
+      instance: this,
+    };
+    const rootPT = splitPT(getPT("progress-bar", "root", this.pt, context, globalPT));
+    const trackPT = splitPT(getPT("progress-bar", "track", this.pt, context, globalPT));
+    const valuePT = splitPT(getPT("progress-bar", "value", this.pt, context, globalPT));
+    const labelPT = splitPT(getPT("progress-bar", "label", this.pt, context, globalPT));
+    const percent = this.percent();
+    return (
+      <Host
+        {...rootPT.attrs}
+        part={classNames("root", rootPT.part)}
+        class={classNames(
+          "any-element",
+          "any-component",
+          this.isUnstyled && "any-unstyled",
+          this.respectReducedMotion && "any-respect-motion",
+          rootPT.class,
+          this.styleClass
+        )}
+        style={mergeStyles(rootPT.style, this.anyStyle)}
+      >
+        {(this.label || (this.showValue && this.mode === "determinate")) && (
+          <div class="any-progress-header">
+            <span {...labelPT.attrs} class={classNames("any-progress-label", labelPT.class)}>
+              {this.label}
+            </span>
+            {this.showValue && this.mode === "determinate" && (
+              <span class="any-progress-value-text">
+                {Math.round(percent)}
+                {this.unit}
+              </span>
+            )}
+          </div>
+        )}
+        <div
+          {...trackPT.attrs}
+          part={classNames("track", trackPT.part)}
+          class={classNames(
+            "any-progress-track",
+            `any-progress-${this.mode}`,
+            this.striped && "any-progress-striped",
+            this.animated && "any-progress-animated",
+            trackPT.class
+          )}
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={this.max}
+          aria-valuenow={this.mode === "determinate" ? this.value : undefined}
+          aria-label={this.label || "Progress"}
+        >
+          <div
+            {...valuePT.attrs}
+            part={classNames("value", valuePT.part)}
+            class={classNames("any-progress-value", valuePT.class)}
+            style={this.mode === "determinate" ? { width: `${percent}%` } : undefined}
+          ></div>
+        </div>
+      </Host>
+    );
+  }
+}

@@ -3786,6 +3786,138 @@ export const COMPONENT_API = {
       "visibleChange"
     ]
   },
+  "any-progress-bar": {
+    "props": [
+      {
+        "name": "animated",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "mode",
+        "type": "\"determinate\" | \"indeterminate\"",
+        "default": "\"determinate\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyProgressBarPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyProgressBarPassThroughOptions"
+        ]
+      },
+      {
+        "name": "respectReducedMotion",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "striped",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "default": "\"%\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      }
+    ],
+    "events": []
+  },
   "any-radio-button": {
     "props": [
       {
@@ -4001,6 +4133,115 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "boolean"
+        ]
+      }
+    ],
+    "events": []
+  },
+  "any-skeleton": {
+    "props": [
+      {
+        "name": "animation",
+        "type": "\"none\" | \"pulse\" | \"shimmer\" | \"wave\"",
+        "default": "\"shimmer\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "borderRadius",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "height",
+        "type": "string",
+        "default": "\"1rem\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnySkeletonPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnySkeletonPassThroughOptions"
+        ]
+      },
+      {
+        "name": "respectReducedMotion",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "shape",
+        "type": "\"circle\" | \"rectangle\" | \"text\"",
+        "default": "\"rectangle\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "width",
+        "type": "string",
+        "default": "\"100%\"",
+        "optional": false,
+        "values": [
+          "string"
         ]
       }
     ],

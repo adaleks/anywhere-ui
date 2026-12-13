@@ -106,6 +106,7 @@ Type: `Promise<void>`
  - [confirm-dialog-controlled](../app-showcase/pages/confirm-dialog/confirm-dialog-controlled)
  - [confirm-dialog-danger](../app-showcase/pages/confirm-dialog/confirm-dialog-danger)
  - [confirm-dialog-labels](../app-showcase/pages/confirm-dialog/confirm-dialog-labels)
+ - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
  - [dialog-positions](../app-showcase/pages/dialog/dialog-positions)
@@ -115,6 +116,7 @@ Type: `Promise<void>`
  - [popover-basic](../app-showcase/pages/popover/popover-basic)
  - [popover-examples](../app-showcase/pages/popover/popover-examples)
  - [popover-positions](../app-showcase/pages/popover/popover-positions)
+ - [progress-bar-animated](../app-showcase/pages/progress-bar/progress-bar-animated)
  - [tab-view-programmatic](../app-showcase/pages/tab-view/tab-view-programmatic)
  - [toast-basic](../app-showcase/pages/toast/toast-basic)
  - [toast-examples](../app-showcase/pages/toast/toast-examples)
@@ -149,6 +151,7 @@ graph TD;
   confirm-dialog-controlled --> any-button
   confirm-dialog-danger --> any-button
   confirm-dialog-labels --> any-button
+  data-table-loading --> any-button
   dialog-basic --> any-button
   dialog-examples --> any-button
   dialog-positions --> any-button
@@ -158,6 +161,7 @@ graph TD;
   popover-basic --> any-button
   popover-examples --> any-button
   popover-positions --> any-button
+  progress-bar-animated --> any-button
   tab-view-programmatic --> any-button
   toast-basic --> any-button
   toast-examples --> any-button

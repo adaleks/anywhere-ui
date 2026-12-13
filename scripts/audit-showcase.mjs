@@ -33,6 +33,8 @@ const audited = [
   ["Tree", "any-tree", "/tree"],
   ["Accordion", "any-accordion", "/accordion"],
   ["ConfirmDialog", "any-confirm-dialog", "/confirm-dialog"],
+  ["Skeleton", "any-skeleton", "/skeleton"],
+  ["ProgressBar", "any-progress-bar", "/progress-bar"],
 ];
 
 for (const [name, tag, path] of audited) {

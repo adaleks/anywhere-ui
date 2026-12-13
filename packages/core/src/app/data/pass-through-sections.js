@@ -86,6 +86,16 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "header", description: "Header region" },
     { name: "footer", description: "Footer region" },
   ],
+  "any-skeleton": [
+    { name: "root", description: "Skeleton host" },
+    { name: "shape", description: "Skeleton shape" },
+  ],
+  "any-progress-bar": [
+    { name: "root", description: "Progress bar host" },
+    { name: "track", description: "Progress track" },
+    { name: "value", description: "Progress fill" },
+    { name: "label", description: "Progress label" },
+  ],
   "any-confirm-dialog": [
     { name: "root", description: "Confirm dialog host" },
     { name: "dialog", description: "Underlying dialog" },

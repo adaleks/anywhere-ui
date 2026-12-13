@@ -669,6 +669,24 @@ export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ def
 ]);
 
 
+export const AnyProgressBar: StencilVueComponent<JSX.AnyProgressBar> = /*@__PURE__*/ defineContainer<JSX.AnyProgressBar>('any-progress-bar', undefined, [
+  'value',
+  'max',
+  'mode',
+  'showValue',
+  'label',
+  'unit',
+  'respectReducedMotion',
+  'striped',
+  'animated',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles'
+]);
+
+
 export const AnyRadioButton: StencilVueComponent<JSX.AnyRadioButton, JSX.AnyRadioButton["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyRadioButton, JSX.AnyRadioButton["value"]>('any-radio-button', undefined, [
   'value',
   'inputId',
@@ -709,6 +727,21 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
 export const AnyRippleEffect: StencilVueComponent<JSX.AnyRippleEffect> = /*@__PURE__*/ defineContainer<JSX.AnyRippleEffect>('any-ripple-effect', undefined, [
   'type',
   'anyStyle',
+  'pt',
+  'unstyled',
+  'externalStyles'
+]);
+
+
+export const AnySkeleton: StencilVueComponent<JSX.AnySkeleton> = /*@__PURE__*/ defineContainer<JSX.AnySkeleton>('any-skeleton', undefined, [
+  'width',
+  'height',
+  'shape',
+  'animation',
+  'respectReducedMotion',
+  'borderRadius',
+  'anyStyle',
+  'styleClass',
   'pt',
   'unstyled',
   'externalStyles'
@@ -1449,6 +1482,36 @@ export const PopoverExamples: StencilVueComponent<JSX.PopoverExamples> = /*@__PU
 export const PopoverPositions: StencilVueComponent<JSX.PopoverPositions> = /*@__PURE__*/ defineContainer<JSX.PopoverPositions>('popover-positions', undefined);
 
 
+export const ProgressBarAnimated: StencilVueComponent<JSX.ProgressBarAnimated> = /*@__PURE__*/ defineContainer<JSX.ProgressBarAnimated>('progress-bar-animated', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const ProgressBarBasic: StencilVueComponent<JSX.ProgressBarBasic> = /*@__PURE__*/ defineContainer<JSX.ProgressBarBasic>('progress-bar-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const ProgressBarCustom: StencilVueComponent<JSX.ProgressBarCustom> = /*@__PURE__*/ defineContainer<JSX.ProgressBarCustom>('progress-bar-custom', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const ProgressBarIndeterminate: StencilVueComponent<JSX.ProgressBarIndeterminate> = /*@__PURE__*/ defineContainer<JSX.ProgressBarIndeterminate>('progress-bar-indeterminate', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const ProgressBarLabel: StencilVueComponent<JSX.ProgressBarLabel> = /*@__PURE__*/ defineContainer<JSX.ProgressBarLabel>('progress-bar-label', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const RadioButtonBasic: StencilVueComponent<JSX.RadioButtonBasic> = /*@__PURE__*/ defineContainer<JSX.RadioButtonBasic>('radio-button-basic', undefined, [
   'textId',
   'textTitle'
@@ -1462,6 +1525,30 @@ export const RadioButtonDynamic: StencilVueComponent<JSX.RadioButtonDynamic> = /
 
 
 export const RippleEffectBasic: StencilVueComponent<JSX.RippleEffectBasic> = /*@__PURE__*/ defineContainer<JSX.RippleEffectBasic>('ripple-effect-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const SkeletonAnimation: StencilVueComponent<JSX.SkeletonAnimation> = /*@__PURE__*/ defineContainer<JSX.SkeletonAnimation>('skeleton-animation', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const SkeletonBasic: StencilVueComponent<JSX.SkeletonBasic> = /*@__PURE__*/ defineContainer<JSX.SkeletonBasic>('skeleton-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const SkeletonShapes: StencilVueComponent<JSX.SkeletonShapes> = /*@__PURE__*/ defineContainer<JSX.SkeletonShapes>('skeleton-shapes', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const SkeletonSizes: StencilVueComponent<JSX.SkeletonSizes> = /*@__PURE__*/ defineContainer<JSX.SkeletonSizes>('skeleton-sizes', undefined, [
   'textId',
   'textTitle'
 ]);

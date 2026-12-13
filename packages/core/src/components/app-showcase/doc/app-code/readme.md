@@ -124,9 +124,18 @@
  - [popover-basic](../../pages/popover/popover-basic)
  - [popover-examples](../../pages/popover/popover-examples)
  - [popover-positions](../../pages/popover/popover-positions)
+ - [progress-bar-animated](../../pages/progress-bar/progress-bar-animated)
+ - [progress-bar-basic](../../pages/progress-bar/progress-bar-basic)
+ - [progress-bar-custom](../../pages/progress-bar/progress-bar-custom)
+ - [progress-bar-indeterminate](../../pages/progress-bar/progress-bar-indeterminate)
+ - [progress-bar-label](../../pages/progress-bar/progress-bar-label)
  - [radio-button-basic](../../pages/radio-button/radio-button-basic)
  - [radio-button-dynamic](../../pages/radio-button/radio-button-dynamic)
  - [ripple-effect-basic](../../pages/ripple-effect/ripple-effect-basic)
+ - [skeleton-animation](../../pages/skeleton/skeleton-animation)
+ - [skeleton-basic](../../pages/skeleton/skeleton-basic)
+ - [skeleton-shapes](../../pages/skeleton/skeleton-shapes)
+ - [skeleton-sizes](../../pages/skeleton/skeleton-sizes)
  - [tab-view-basic](../../pages/tab-view/tab-view-basic)
  - [tab-view-disabled](../../pages/tab-view/tab-view-disabled)
  - [tab-view-programmatic](../../pages/tab-view/tab-view-programmatic)
@@ -254,9 +263,18 @@ graph TD;
   popover-basic --> app-code
   popover-examples --> app-code
   popover-positions --> app-code
+  progress-bar-animated --> app-code
+  progress-bar-basic --> app-code
+  progress-bar-custom --> app-code
+  progress-bar-indeterminate --> app-code
+  progress-bar-label --> app-code
   radio-button-basic --> app-code
   radio-button-dynamic --> app-code
   ripple-effect-basic --> app-code
+  skeleton-animation --> app-code
+  skeleton-basic --> app-code
+  skeleton-shapes --> app-code
+  skeleton-sizes --> app-code
   tab-view-basic --> app-code
   tab-view-disabled --> app-code
   tab-view-programmatic --> app-code
