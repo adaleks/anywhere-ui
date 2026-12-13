@@ -31,6 +31,7 @@ export const DIRECTIVES = [
   d.AnyTabView,
   d.AnyToast,
   d.AnyTooltip,
+  d.AnyTree,
   d.AnyVirtualScroller,
   d.AppCode,
   d.AppConfig,
@@ -146,6 +147,10 @@ export const DIRECTIVES = [
   d.TooltipBasic,
   d.TooltipExamples,
   d.TooltipPositions,
+  d.TreeBasic,
+  d.TreeCheckbox,
+  d.TreeDisabled,
+  d.TreeSelection,
   d.VsLazy,
   d.VsPrepopulated
 ];

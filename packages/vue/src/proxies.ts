@@ -693,6 +693,29 @@ export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ def
 ]);
 
 
+export const AnyTree: StencilVueComponent<JSX.AnyTree> = /*@__PURE__*/ defineContainer<JSX.AnyTree>('any-tree', undefined, [
+  'nodes',
+  'selectionMode',
+  'checkbox',
+  'expandedKeys',
+  'selectedKeys',
+  'disabled',
+  'emptyMessage',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'nodeSelect',
+  'nodeExpand',
+  'treeSelectionChange'
+], [
+  'nodeSelect',
+  'nodeExpand',
+  'treeSelectionChange'
+]);
+
+
 export const AnyVirtualScroller: StencilVueComponent<JSX.AnyVirtualScroller> = /*@__PURE__*/ defineContainer<JSX.AnyVirtualScroller>('any-virtual-scroller', undefined, [
   'items',
   'scrollerHeight',
@@ -1385,6 +1408,30 @@ export const TooltipExamples: StencilVueComponent<JSX.TooltipExamples> = /*@__PU
 
 
 export const TooltipPositions: StencilVueComponent<JSX.TooltipPositions> = /*@__PURE__*/ defineContainer<JSX.TooltipPositions>('tooltip-positions', undefined);
+
+
+export const TreeBasic: StencilVueComponent<JSX.TreeBasic> = /*@__PURE__*/ defineContainer<JSX.TreeBasic>('tree-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const TreeCheckbox: StencilVueComponent<JSX.TreeCheckbox> = /*@__PURE__*/ defineContainer<JSX.TreeCheckbox>('tree-checkbox', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const TreeDisabled: StencilVueComponent<JSX.TreeDisabled> = /*@__PURE__*/ defineContainer<JSX.TreeDisabled>('tree-disabled', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const TreeSelection: StencilVueComponent<JSX.TreeSelection> = /*@__PURE__*/ defineContainer<JSX.TreeSelection>('tree-selection', undefined, [
+  'textId',
+  'textTitle'
+]);
 
 
 export const VsLazy: StencilVueComponent<JSX.VsLazy> = /*@__PURE__*/ defineContainer<JSX.VsLazy>('vs-lazy', undefined, [

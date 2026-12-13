@@ -128,6 +128,10 @@
  - [tooltip-basic](../../pages/tooltip/tooltip-basic)
  - [tooltip-examples](../../pages/tooltip/tooltip-examples)
  - [tooltip-positions](../../pages/tooltip/tooltip-positions)
+ - [tree-basic](../../pages/tree/tree-basic)
+ - [tree-checkbox](../../pages/tree/tree-checkbox)
+ - [tree-disabled](../../pages/tree/tree-disabled)
+ - [tree-selection](../../pages/tree/tree-selection)
  - [vs-lazy](../../pages/virtual-scroller/vs-lazy)
  - [vs-prepopulated](../../pages/virtual-scroller/vs-prepopulated)
 
@@ -246,6 +250,10 @@ graph TD;
   tooltip-basic --> app-code
   tooltip-examples --> app-code
   tooltip-positions --> app-code
+  tree-basic --> app-code
+  tree-checkbox --> app-code
+  tree-disabled --> app-code
+  tree-selection --> app-code
   vs-lazy --> app-code
   vs-prepopulated --> app-code
   style app-code fill:#f9f,stroke:#333,stroke-width:4px

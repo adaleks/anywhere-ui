@@ -27,6 +27,7 @@ import { defineCustomElement as defineVirtualScroller } from "@anywhere-ui/core/
 import { defineCustomElement as definePaginator } from "@anywhere-ui/core/dist/components/any-paginator.js";
 import { defineCustomElement as defineDataTable } from "@anywhere-ui/core/dist/components/any-data-table.js";
 import { defineCustomElement as defineDatePicker } from "@anywhere-ui/core/dist/components/any-date-picker.js";
+import { defineCustomElement as defineTree } from "@anywhere-ui/core/dist/components/any-tree.js";
 
 defineBadgeOverlay();
 defineBadge();
@@ -48,6 +49,7 @@ defineVirtualScroller();
 definePaginator();
 defineDataTable();
 defineDatePicker();
+defineTree();
 defineBreadcrumb();
 defineContextmenu();
 defineDialog();

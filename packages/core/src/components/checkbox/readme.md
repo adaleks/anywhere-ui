@@ -95,6 +95,7 @@ Type: `Promise<void>`
 
  - [any-data-table](../data-table)
  - [any-listbox](../listbox)
+ - [any-tree](../tree)
  - [checkbox-basic](../app-showcase/pages/checkbox/checkbox-basic)
  - [checkbox-disabled](../app-showcase/pages/checkbox/checkbox-disabled)
  - [checkbox-dynamic](../app-showcase/pages/checkbox/checkbox-dynamic)
@@ -108,6 +109,7 @@ Type: `Promise<void>`
 graph TD;
   any-data-table --> any-checkbox
   any-listbox --> any-checkbox
+  any-tree --> any-checkbox
   checkbox-basic --> any-checkbox
   checkbox-disabled --> any-checkbox
   checkbox-dynamic --> any-checkbox

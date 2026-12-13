@@ -40,6 +40,8 @@ import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt"
 import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 import { ToastMessage } from "./utils/toast";
 import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
+import { TreeNode } from "./components/tree/tree";
+import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { AnywhereStyle } from "./utils/styles";
@@ -76,6 +78,8 @@ export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt"
 export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 export { ToastMessage } from "./utils/toast";
 export { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
+export { TreeNode } from "./components/tree/tree";
+export { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 export { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export namespace Components {
     /**
@@ -2350,6 +2354,56 @@ export namespace Components {
          */
         "unstyled"?: boolean;
     }
+    interface AnyTree {
+        /**
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * @default false
+         */
+        "checkbox": boolean;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default "No nodes"
+         */
+        "emptyMessage": string;
+        /**
+          * @default []
+         */
+        "expandedKeys": any[];
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default []
+         */
+        "nodes": TreeNode[];
+        /**
+          * @default null
+         */
+        "pt"?: AnyTreePassThroughOptions;
+        /**
+          * @default []
+         */
+        "selectedKeys": any[];
+        /**
+          * @default null
+         */
+        "selectionMode": "single" | "multiple";
+        /**
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
      */
@@ -2940,6 +2994,22 @@ export namespace Components {
     }
     interface TooltipPositions {
     }
+    interface TreeBasic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeCheckbox {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeDisabled {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeSelection {
+        "textId": string;
+        "textTitle": string;
+    }
     interface VsLazy {
         "textId": string;
         "textTitle": string;
@@ -3040,6 +3110,10 @@ export interface AnyRadioGroupCustomEvent<T> extends CustomEvent<T> {
 export interface AnyTooltipCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyTooltipElement;
+}
+export interface AnyTreeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyTreeElement;
 }
 export interface AnyVirtualScrollerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -3617,6 +3691,25 @@ declare global {
     var HTMLAnyTooltipElement: {
         prototype: HTMLAnyTooltipElement;
         new (): HTMLAnyTooltipElement;
+    };
+    interface HTMLAnyTreeElementEventMap {
+        "nodeSelect": { node: TreeNode };
+        "nodeExpand": { node: TreeNode; expanded: boolean };
+        "treeSelectionChange": { keys: any[]; node?: TreeNode };
+    }
+    interface HTMLAnyTreeElement extends Components.AnyTree, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyTreeElementEventMap>(type: K, listener: (this: HTMLAnyTreeElement, ev: AnyTreeCustomEvent<HTMLAnyTreeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyTreeElementEventMap>(type: K, listener: (this: HTMLAnyTreeElement, ev: AnyTreeCustomEvent<HTMLAnyTreeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyTreeElement: {
+        prototype: HTMLAnyTreeElement;
+        new (): HTMLAnyTreeElement;
     };
     interface HTMLAnyVirtualScrollerElementEventMap {
         "scrollingProgress": any;
@@ -4410,6 +4503,30 @@ declare global {
         prototype: HTMLTooltipPositionsElement;
         new (): HTMLTooltipPositionsElement;
     };
+    interface HTMLTreeBasicElement extends Components.TreeBasic, HTMLStencilElement {
+    }
+    var HTMLTreeBasicElement: {
+        prototype: HTMLTreeBasicElement;
+        new (): HTMLTreeBasicElement;
+    };
+    interface HTMLTreeCheckboxElement extends Components.TreeCheckbox, HTMLStencilElement {
+    }
+    var HTMLTreeCheckboxElement: {
+        prototype: HTMLTreeCheckboxElement;
+        new (): HTMLTreeCheckboxElement;
+    };
+    interface HTMLTreeDisabledElement extends Components.TreeDisabled, HTMLStencilElement {
+    }
+    var HTMLTreeDisabledElement: {
+        prototype: HTMLTreeDisabledElement;
+        new (): HTMLTreeDisabledElement;
+    };
+    interface HTMLTreeSelectionElement extends Components.TreeSelection, HTMLStencilElement {
+    }
+    var HTMLTreeSelectionElement: {
+        prototype: HTMLTreeSelectionElement;
+        new (): HTMLTreeSelectionElement;
+    };
     interface HTMLVsLazyElement extends Components.VsLazy, HTMLStencilElement {
     }
     var HTMLVsLazyElement: {
@@ -4452,6 +4569,7 @@ declare global {
         "any-tab-view": HTMLAnyTabViewElement;
         "any-toast": HTMLAnyToastElement;
         "any-tooltip": HTMLAnyTooltipElement;
+        "any-tree": HTMLAnyTreeElement;
         "any-virtual-scroller": HTMLAnyVirtualScrollerElement;
         "app-code": HTMLAppCodeElement;
         "app-config": HTMLAppConfigElement;
@@ -4567,6 +4685,10 @@ declare global {
         "tooltip-basic": HTMLTooltipBasicElement;
         "tooltip-examples": HTMLTooltipExamplesElement;
         "tooltip-positions": HTMLTooltipPositionsElement;
+        "tree-basic": HTMLTreeBasicElement;
+        "tree-checkbox": HTMLTreeCheckboxElement;
+        "tree-disabled": HTMLTreeDisabledElement;
+        "tree-selection": HTMLTreeSelectionElement;
         "vs-lazy": HTMLVsLazyElement;
         "vs-prepopulated": HTMLVsPrepopulatedElement;
     }
@@ -7023,6 +7145,59 @@ declare namespace LocalJSX {
          */
         "unstyled"?: boolean;
     }
+    interface AnyTree {
+        /**
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * @default false
+         */
+        "checkbox"?: boolean;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default "No nodes"
+         */
+        "emptyMessage"?: string;
+        /**
+          * @default []
+         */
+        "expandedKeys"?: any[];
+        /**
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * @default []
+         */
+        "nodes"?: TreeNode[];
+        "onNodeExpand"?: (event: AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>) => void;
+        "onNodeSelect"?: (event: AnyTreeCustomEvent<{ node: TreeNode }>) => void;
+        "onTreeSelectionChange"?: (event: AnyTreeCustomEvent<{ keys: any[]; node?: TreeNode }>) => void;
+        /**
+          * @default null
+         */
+        "pt"?: AnyTreePassThroughOptions;
+        /**
+          * @default []
+         */
+        "selectedKeys"?: any[];
+        /**
+          * @default null
+         */
+        "selectionMode"?: "single" | "multiple";
+        /**
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
      */
@@ -7640,6 +7815,22 @@ declare namespace LocalJSX {
     }
     interface TooltipPositions {
     }
+    interface TreeBasic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface TreeCheckbox {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface TreeDisabled {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface TreeSelection {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface VsLazy {
         "textId"?: string;
         "textTitle"?: string;
@@ -8067,6 +8258,15 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "unstyled": boolean;
     }
+    interface AnyTreeAttributes {
+        "selectionMode": "single" | "multiple";
+        "checkbox": boolean;
+        "disabled": boolean;
+        "emptyMessage": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
     interface AnyVirtualScrollerAttributes {
         "scrollerHeight": string;
         "itemSize": number;
@@ -8463,6 +8663,22 @@ declare namespace LocalJSX {
     interface TooltipExamplesAttributes {
         "textId": string;
     }
+    interface TreeBasicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeCheckboxAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeDisabledAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeSelectionAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface VsLazyAttributes {
         "textId": string;
         "textTitle": string;
@@ -8502,6 +8718,7 @@ declare namespace LocalJSX {
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
         "any-toast": Omit<AnyToast, keyof AnyToastAttributes> & { [K in keyof AnyToast & keyof AnyToastAttributes]?: AnyToast[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `attr:${K}`]?: AnyToastAttributes[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `prop:${K}`]?: AnyToast[K] };
         "any-tooltip": Omit<AnyTooltip, keyof AnyTooltipAttributes> & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes]?: AnyTooltip[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `attr:${K}`]?: AnyTooltipAttributes[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `prop:${K}`]?: AnyTooltip[K] };
+        "any-tree": Omit<AnyTree, keyof AnyTreeAttributes> & { [K in keyof AnyTree & keyof AnyTreeAttributes]?: AnyTree[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `attr:${K}`]?: AnyTreeAttributes[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `prop:${K}`]?: AnyTree[K] };
         "any-virtual-scroller": Omit<AnyVirtualScroller, keyof AnyVirtualScrollerAttributes> & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes]?: AnyVirtualScroller[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `attr:${K}`]?: AnyVirtualScrollerAttributes[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `prop:${K}`]?: AnyVirtualScroller[K] };
         "app-code": Omit<AppCode, keyof AppCodeAttributes> & { [K in keyof AppCode & keyof AppCodeAttributes]?: AppCode[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `attr:${K}`]?: AppCodeAttributes[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `prop:${K}`]?: AppCode[K] } & OneOf<"code", AppCode["code"], AppCodeAttributes["code"]> & OneOf<"selector", AppCode["selector"], AppCodeAttributes["selector"]>;
         "app-config": AppConfig;
@@ -8617,6 +8834,10 @@ declare namespace LocalJSX {
         "tooltip-basic": TooltipBasic;
         "tooltip-examples": Omit<TooltipExamples, keyof TooltipExamplesAttributes> & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes]?: TooltipExamples[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `attr:${K}`]?: TooltipExamplesAttributes[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `prop:${K}`]?: TooltipExamples[K] };
         "tooltip-positions": TooltipPositions;
+        "tree-basic": Omit<TreeBasic, keyof TreeBasicAttributes> & { [K in keyof TreeBasic & keyof TreeBasicAttributes]?: TreeBasic[K] } & { [K in keyof TreeBasic & keyof TreeBasicAttributes as `attr:${K}`]?: TreeBasicAttributes[K] } & { [K in keyof TreeBasic & keyof TreeBasicAttributes as `prop:${K}`]?: TreeBasic[K] };
+        "tree-checkbox": Omit<TreeCheckbox, keyof TreeCheckboxAttributes> & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes]?: TreeCheckbox[K] } & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes as `attr:${K}`]?: TreeCheckboxAttributes[K] } & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes as `prop:${K}`]?: TreeCheckbox[K] };
+        "tree-disabled": Omit<TreeDisabled, keyof TreeDisabledAttributes> & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes]?: TreeDisabled[K] } & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes as `attr:${K}`]?: TreeDisabledAttributes[K] } & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes as `prop:${K}`]?: TreeDisabled[K] };
+        "tree-selection": Omit<TreeSelection, keyof TreeSelectionAttributes> & { [K in keyof TreeSelection & keyof TreeSelectionAttributes]?: TreeSelection[K] } & { [K in keyof TreeSelection & keyof TreeSelectionAttributes as `attr:${K}`]?: TreeSelectionAttributes[K] } & { [K in keyof TreeSelection & keyof TreeSelectionAttributes as `prop:${K}`]?: TreeSelection[K] };
         "vs-lazy": Omit<VsLazy, keyof VsLazyAttributes> & { [K in keyof VsLazy & keyof VsLazyAttributes]?: VsLazy[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `attr:${K}`]?: VsLazyAttributes[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `prop:${K}`]?: VsLazy[K] };
         "vs-prepopulated": Omit<VsPrepopulated, keyof VsPrepopulatedAttributes> & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes]?: VsPrepopulated[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `attr:${K}`]?: VsPrepopulatedAttributes[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `prop:${K}`]?: VsPrepopulated[K] };
     }
@@ -8721,6 +8942,7 @@ declare module "@stencil/core" {
              * content; otherwise use the `content` prop.
              */
             "any-tooltip": LocalJSX.IntrinsicElements["any-tooltip"] & JSXBase.HTMLAttributes<HTMLAnyTooltipElement>;
+            "any-tree": LocalJSX.IntrinsicElements["any-tree"] & JSXBase.HTMLAttributes<HTMLAnyTreeElement>;
             /**
              * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
              */
@@ -8846,6 +9068,10 @@ declare module "@stencil/core" {
             "tooltip-basic": LocalJSX.IntrinsicElements["tooltip-basic"] & JSXBase.HTMLAttributes<HTMLTooltipBasicElement>;
             "tooltip-examples": LocalJSX.IntrinsicElements["tooltip-examples"] & JSXBase.HTMLAttributes<HTMLTooltipExamplesElement>;
             "tooltip-positions": LocalJSX.IntrinsicElements["tooltip-positions"] & JSXBase.HTMLAttributes<HTMLTooltipPositionsElement>;
+            "tree-basic": LocalJSX.IntrinsicElements["tree-basic"] & JSXBase.HTMLAttributes<HTMLTreeBasicElement>;
+            "tree-checkbox": LocalJSX.IntrinsicElements["tree-checkbox"] & JSXBase.HTMLAttributes<HTMLTreeCheckboxElement>;
+            "tree-disabled": LocalJSX.IntrinsicElements["tree-disabled"] & JSXBase.HTMLAttributes<HTMLTreeDisabledElement>;
+            "tree-selection": LocalJSX.IntrinsicElements["tree-selection"] & JSXBase.HTMLAttributes<HTMLTreeSelectionElement>;
             "vs-lazy": LocalJSX.IntrinsicElements["vs-lazy"] & JSXBase.HTMLAttributes<HTMLVsLazyElement>;
             "vs-prepopulated": LocalJSX.IntrinsicElements["vs-prepopulated"] & JSXBase.HTMLAttributes<HTMLVsPrepopulatedElement>;
         }

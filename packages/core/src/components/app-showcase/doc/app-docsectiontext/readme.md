@@ -134,6 +134,10 @@
  - [tooltip-basic](../../pages/tooltip/tooltip-basic)
  - [tooltip-examples](../../pages/tooltip/tooltip-examples)
  - [tooltip-positions](../../pages/tooltip/tooltip-positions)
+ - [tree-basic](../../pages/tree/tree-basic)
+ - [tree-checkbox](../../pages/tree/tree-checkbox)
+ - [tree-disabled](../../pages/tree/tree-disabled)
+ - [tree-selection](../../pages/tree/tree-selection)
  - [vs-lazy](../../pages/virtual-scroller/vs-lazy)
  - [vs-prepopulated](../../pages/virtual-scroller/vs-prepopulated)
 
@@ -245,6 +249,10 @@ graph TD;
   tooltip-basic --> app-docsectiontext
   tooltip-examples --> app-docsectiontext
   tooltip-positions --> app-docsectiontext
+  tree-basic --> app-docsectiontext
+  tree-checkbox --> app-docsectiontext
+  tree-disabled --> app-docsectiontext
+  tree-selection --> app-docsectiontext
   vs-lazy --> app-docsectiontext
   vs-prepopulated --> app-docsectiontext
   style app-docsectiontext fill:#f9f,stroke:#333,stroke-width:4px

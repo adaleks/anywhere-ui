@@ -91,6 +91,13 @@ export const COMPONENTS = [
     description: "Page navigation with page links, row selection and reports.",
   },
   {
+    name: "Tree",
+    path: "/tree",
+    category: "Data",
+    icon: "fa-solid:grip-lines",
+    description: "Hierarchical nodes with expand, collapse and selection.",
+  },
+  {
     name: "DataTable",
     path: "/data-table",
     category: "Data",
