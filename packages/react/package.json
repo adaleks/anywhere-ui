@@ -56,7 +56,7 @@
   "buildnum": "0",
   "dependencies": {
     "@anywhere-ui/core": "^0.7.0",
-    "@anywhere-ui/flex": "^1.0.2",
+    "@anywhere-ui/flex": "^1.6.0",
     "@stencil/react-output-target": "^1.8.1"
   }
 }
