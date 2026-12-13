@@ -337,6 +337,10 @@ export namespace Components {
          */
         "pt"?: AnyButtonPassThroughOptions;
         /**
+          * Clears any in-flight ripple animation.
+         */
+        "resetRipple": () => Promise<void>;
+        /**
           * Enables the ripple ink effect on click.
           * @default true
          */

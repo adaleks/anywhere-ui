@@ -54,6 +54,16 @@ Type: `Promise<HTMLButtonElement>`
 
 
 
+### `resetRipple() => Promise<void>`
+
+Clears any in-flight ripple animation.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
 
 ## Slots
 

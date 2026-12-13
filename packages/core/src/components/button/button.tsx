@@ -228,6 +228,16 @@ export class AnyButton {
     );
   }
 
+  /** Clears any in-flight ripple animation. */
+  @Method()
+  async resetRipple(): Promise<void> {
+    const ripple = this.element.shadowRoot.querySelector("any-ripple-effect") as any;
+    ripple?.reset?.();
+    ripple?.shadowRoot
+      ?.querySelector(".any-ink")
+      ?.classList.remove("any-ink-active");
+  }
+
   private handleClick = (ev: Event) => {
     if (this.type !== "button") {
       if (hasShadowDom(this.element)) {

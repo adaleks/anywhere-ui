@@ -30,6 +30,10 @@ export class RippleEffect {
 
   private focusListener: any;
 
+  private blurListener: any;
+
+  private clickListener: any;
+
   private useRippleEffect: boolean = true;
 
   @Element() element: HTMLElement;

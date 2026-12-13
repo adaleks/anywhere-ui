@@ -233,7 +233,7 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
 
 @ProxyCmp({
   inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
-  methods: ['getButtonRef']
+  methods: ['getButtonRef', 'resetRipple']
 })
 @Component({
   selector: 'any-button',
