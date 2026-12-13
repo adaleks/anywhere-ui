@@ -28,6 +28,7 @@ import { defineCustomElement as definePaginator } from "@anywhere-ui/core/dist/c
 import { defineCustomElement as defineDataTable } from "@anywhere-ui/core/dist/components/any-data-table.js";
 import { defineCustomElement as defineDatePicker } from "@anywhere-ui/core/dist/components/any-date-picker.js";
 import { defineCustomElement as defineTree } from "@anywhere-ui/core/dist/components/any-tree.js";
+import { defineCustomElement as defineAccordion } from "@anywhere-ui/core/dist/components/any-accordion.js";
 
 defineBadgeOverlay();
 defineBadge();
@@ -50,6 +51,7 @@ definePaginator();
 defineDataTable();
 defineDatePicker();
 defineTree();
+defineAccordion();
 defineBreadcrumb();
 defineContextmenu();
 defineDialog();

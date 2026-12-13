@@ -1,11 +1,982 @@
 {
-  "timestamp": "2026-12-13T13:54:14",
+  "timestamp": "2026-12-13T14:35:12",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
     "typescriptVersion": "5.8.3"
   },
   "components": [
+    {
+      "filePath": "src/components/app-showcase/pages/accordion/accordion-basic/accordion-basic.tsx",
+      "encapsulation": "scoped",
+      "tag": "accordion-basic",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-accordion",
+        "any-accordion-panel",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "accordion-basic": [
+          "app-docsectiontext",
+          "any-accordion",
+          "any-accordion-panel",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/accordion/accordion-collapsible/accordion-collapsible.tsx",
+      "encapsulation": "scoped",
+      "tag": "accordion-collapsible",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-accordion",
+        "any-accordion-panel",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "accordion-collapsible": [
+          "app-docsectiontext",
+          "any-accordion",
+          "any-accordion-panel",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/accordion/accordion-disabled/accordion-disabled.tsx",
+      "encapsulation": "scoped",
+      "tag": "accordion-disabled",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-accordion",
+        "any-accordion-panel",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "accordion-disabled": [
+          "app-docsectiontext",
+          "any-accordion",
+          "any-accordion-panel",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/accordion/accordion-multiple/accordion-multiple.tsx",
+      "encapsulation": "scoped",
+      "tag": "accordion-multiple",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-accordion",
+        "any-accordion-panel",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "accordion-multiple": [
+          "app-docsectiontext",
+          "any-accordion",
+          "any-accordion-panel",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/accordion/accordion.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-accordion",
+      "readme": "# any-accordion-panel\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "activeIndex",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "active-index",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "collapsible",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "multiple",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyAccordionPassThroughOptions",
+          "complexType": {
+            "original": "AnyAccordionPassThroughOptions",
+            "resolved": "AnyAccordionPassThroughOptions",
+            "references": {
+              "AnyAccordionPassThroughOptions": {
+                "location": "import",
+                "path": "./accordion-pt",
+                "id": "src/components/accordion/accordion-pt.ts::AnyAccordionPassThroughOptions",
+                "referenceLocation": "AnyAccordionPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyAccordionPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [
+        {
+          "event": "aOnToggle",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The default slot"
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "accordion-basic",
+        "accordion-collapsible",
+        "accordion-disabled",
+        "accordion-multiple"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "accordion-basic": [
+          "any-accordion"
+        ],
+        "accordion-collapsible": [
+          "any-accordion"
+        ],
+        "accordion-disabled": [
+          "any-accordion"
+        ],
+        "accordion-multiple": [
+          "any-accordion"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/accordion/accordion-panel.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-accordion-panel",
+      "readme": "# any-accordion-panel\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"\""
+            }
+          ],
+          "default": "\"\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyAccordionPassThroughOptions",
+          "complexType": {
+            "original": "AnyAccordionPassThroughOptions",
+            "resolved": "AnyAccordionPassThroughOptions",
+            "references": {
+              "AnyAccordionPassThroughOptions": {
+                "location": "import",
+                "path": "./accordion-pt",
+                "id": "src/components/accordion/accordion-pt.ts::AnyAccordionPassThroughOptions",
+                "referenceLocation": "AnyAccordionPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyAccordionPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "selected",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "aOnToggle",
+          "detail": "{ panel: HTMLElement; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ panel: HTMLElement }",
+            "resolved": "{ panel: HTMLElement; }",
+            "references": {
+              "HTMLElement": {
+                "location": "global",
+                "id": "global::HTMLElement"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The default slot"
+        }
+      ],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "accordion-basic",
+        "accordion-collapsible",
+        "accordion-disabled",
+        "accordion-multiple"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "accordion-basic": [
+          "any-accordion-panel"
+        ],
+        "accordion-collapsible": [
+          "any-accordion-panel"
+        ],
+        "accordion-disabled": [
+          "any-accordion-panel"
+        ],
+        "accordion-multiple": [
+          "any-accordion-panel"
+        ]
+      }
+    },
     {
       "filePath": "src/components/badge/badge.tsx",
       "encapsulation": "shadow",
@@ -18471,6 +19442,10 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "accordion-basic",
+        "accordion-collapsible",
+        "accordion-disabled",
+        "accordion-multiple",
         "app-pt-demo",
         "badge-inline",
         "badge-numbers",
@@ -18593,6 +19568,18 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "accordion-basic": [
+          "app-code"
+        ],
+        "accordion-collapsible": [
+          "app-code"
+        ],
+        "accordion-disabled": [
+          "app-code"
+        ],
+        "accordion-multiple": [
+          "app-code"
         ],
         "app-pt-demo": [
           "app-code"
@@ -19813,6 +20800,10 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "accordion-basic",
+        "accordion-collapsible",
+        "accordion-disabled",
+        "accordion-multiple",
         "app-docapitable",
         "badge-inline",
         "badge-numbers",
@@ -19927,6 +20918,18 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "accordion-basic": [
+          "app-docsectiontext"
+        ],
+        "accordion-collapsible": [
+          "app-docsectiontext"
+        ],
+        "accordion-disabled": [
+          "app-docsectiontext"
+        ],
+        "accordion-multiple": [
+          "app-docsectiontext"
+        ],
         "app-docapitable": [
           "app-docsectiontext"
         ],
@@ -29225,6 +30228,11 @@
       "declaration": "export interface AnyTreePassThroughOptions extends PTOptions {\n  root?: PTSection;\n  tree?: PTSection;\n  node?: PTSection;\n  nodeContent?: PTSection;\n  toggle?: PTSection;\n  label?: PTSection;\n  checkbox?: PTSection;\n  group?: PTSection;\n  loading?: PTSection;\n}",
       "docstring": "",
       "path": "src/components/tree/tree-pt.ts"
+    },
+    "src/components/accordion/accordion-pt.ts::AnyAccordionPassThroughOptions": {
+      "declaration": "export interface AnyAccordionPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  panel?: PTSection;\n  header?: PTSection;\n  title?: PTSection;\n  toggleIcon?: PTSection;\n  content?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/accordion/accordion-pt.ts"
     },
     "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
       "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n}",

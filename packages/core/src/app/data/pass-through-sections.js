@@ -86,6 +86,14 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "header", description: "Header region" },
     { name: "footer", description: "Footer region" },
   ],
+  "any-accordion": [
+    { name: "root", description: "Accordion host" },
+    { name: "panel", description: "Accordion panel" },
+    { name: "header", description: "Panel header" },
+    { name: "title", description: "Panel title" },
+    { name: "toggleIcon", description: "Expand indicator" },
+    { name: "content", description: "Panel content" },
+  ],
   "any-tree": [
     { name: "root", description: "Tree host" },
     { name: "tree", description: "Tree list" },

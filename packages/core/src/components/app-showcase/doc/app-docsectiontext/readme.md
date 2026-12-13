@@ -29,6 +29,10 @@
 
 ### Used by
 
+ - [accordion-basic](../../pages/accordion/accordion-basic)
+ - [accordion-collapsible](../../pages/accordion/accordion-collapsible)
+ - [accordion-disabled](../../pages/accordion/accordion-disabled)
+ - [accordion-multiple](../../pages/accordion/accordion-multiple)
  - [app-docapitable](../app-docapitable)
  - [badge-inline](../../pages/badge/badge-inline)
  - [badge-numbers](../../pages/badge/badge-numbers)
@@ -144,6 +148,10 @@
 ### Graph
 ```mermaid
 graph TD;
+  accordion-basic --> app-docsectiontext
+  accordion-collapsible --> app-docsectiontext
+  accordion-disabled --> app-docsectiontext
+  accordion-multiple --> app-docsectiontext
   app-docapitable --> app-docsectiontext
   badge-inline --> app-docsectiontext
   badge-numbers --> app-docsectiontext

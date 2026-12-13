@@ -195,6 +195,9 @@ export const PT_DEMOS = {
 `,
     selector: "any-ripple-effect",
   },
+  "any-accordion": {
+    html: `<any-accordion><any-accordion-panel header="One">First panel</any-accordion-panel><any-accordion-panel header="Two">Second panel</any-accordion-panel></any-accordion>`,
+  },
   "any-tree": {
     html: `<any-tree></any-tree>`,
     props: {

@@ -91,6 +91,13 @@ export const COMPONENTS = [
     description: "Page navigation with page links, row selection and reports.",
   },
   {
+    name: "Accordion",
+    path: "/accordion",
+    category: "Panel",
+    icon: "fa-solid:bars",
+    description: "Collapsible panels with single or multiple open sections.",
+  },
+  {
     name: "Tree",
     path: "/tree",
     category: "Data",

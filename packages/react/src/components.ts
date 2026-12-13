@@ -10,6 +10,12 @@
 import React from 'react';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import type { Components } from '@anywhere-ui/core/dist/components';
+import { AccordionBasic as AccordionBasicElement, defineCustomElement as defineAccordionBasic } from '@anywhere-ui/core/dist/components/accordion-basic.js';
+import { AccordionCollapsible as AccordionCollapsibleElement, defineCustomElement as defineAccordionCollapsible } from '@anywhere-ui/core/dist/components/accordion-collapsible.js';
+import { AccordionDisabled as AccordionDisabledElement, defineCustomElement as defineAccordionDisabled } from '@anywhere-ui/core/dist/components/accordion-disabled.js';
+import { AccordionMultiple as AccordionMultipleElement, defineCustomElement as defineAccordionMultiple } from '@anywhere-ui/core/dist/components/accordion-multiple.js';
+import { AnyAccordion as AnyAccordionElement, defineCustomElement as defineAnyAccordion } from '@anywhere-ui/core/dist/components/any-accordion.js';
+import { AnyAccordionPanel as AnyAccordionPanelElement, defineCustomElement as defineAnyAccordionPanel } from '@anywhere-ui/core/dist/components/any-accordion-panel.js';
 import { AnyBadge as AnyBadgeElement, defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/components/any-badge.js';
 import { AnyBadgeOverlay as AnyBadgeOverlayElement, defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { AnyBreadcrumb as AnyBreadcrumbElement, defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
@@ -161,8 +167,78 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
+
+export type AccordionBasicEvents = NonNullable<unknown>;
+
+export const AccordionBasic: StencilReactComponent<AccordionBasicElement, AccordionBasicEvents, Components.AccordionBasic> = /*@__PURE__*/ createComponent<AccordionBasicElement, AccordionBasicEvents, Components.AccordionBasic>({
+    tagName: 'accordion-basic',
+    elementClass: AccordionBasicElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AccordionBasicEvents,
+    defineCustomElement: defineAccordionBasic,
+});
+
+export type AccordionCollapsibleEvents = NonNullable<unknown>;
+
+export const AccordionCollapsible: StencilReactComponent<AccordionCollapsibleElement, AccordionCollapsibleEvents, Components.AccordionCollapsible> = /*@__PURE__*/ createComponent<AccordionCollapsibleElement, AccordionCollapsibleEvents, Components.AccordionCollapsible>({
+    tagName: 'accordion-collapsible',
+    elementClass: AccordionCollapsibleElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AccordionCollapsibleEvents,
+    defineCustomElement: defineAccordionCollapsible,
+});
+
+export type AccordionDisabledEvents = NonNullable<unknown>;
+
+export const AccordionDisabled: StencilReactComponent<AccordionDisabledElement, AccordionDisabledEvents, Components.AccordionDisabled> = /*@__PURE__*/ createComponent<AccordionDisabledElement, AccordionDisabledEvents, Components.AccordionDisabled>({
+    tagName: 'accordion-disabled',
+    elementClass: AccordionDisabledElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AccordionDisabledEvents,
+    defineCustomElement: defineAccordionDisabled,
+});
+
+export type AccordionMultipleEvents = NonNullable<unknown>;
+
+export const AccordionMultiple: StencilReactComponent<AccordionMultipleElement, AccordionMultipleEvents, Components.AccordionMultiple> = /*@__PURE__*/ createComponent<AccordionMultipleElement, AccordionMultipleEvents, Components.AccordionMultiple>({
+    tagName: 'accordion-multiple',
+    elementClass: AccordionMultipleElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AccordionMultipleEvents,
+    defineCustomElement: defineAccordionMultiple,
+});
+
+export type AnyAccordionEvents = NonNullable<unknown>;
+
+export const AnyAccordion: StencilReactComponent<AnyAccordionElement, AnyAccordionEvents, Components.AnyAccordion> = /*@__PURE__*/ createComponent<AnyAccordionElement, AnyAccordionEvents, Components.AnyAccordion>({
+    tagName: 'any-accordion',
+    elementClass: AnyAccordionElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyAccordionEvents,
+    defineCustomElement: defineAnyAccordion,
+});
+
+export type AnyAccordionPanelEvents = {
+  onAOnToggle: EventName<AnyAccordionPanelCustomEvent<{ panel: HTMLElement }>>
+};
+
+export const AnyAccordionPanel: StencilReactComponent<AnyAccordionPanelElement, AnyAccordionPanelEvents, Components.AnyAccordionPanel> = /*@__PURE__*/ createComponent<AnyAccordionPanelElement, AnyAccordionPanelEvents, Components.AnyAccordionPanel>({
+    tagName: 'any-accordion-panel',
+    elementClass: AnyAccordionPanelElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnToggle: 'aOnToggle'
+    } as AnyAccordionPanelEvents,
+    defineCustomElement: defineAnyAccordionPanel,
+});
 
 export type AnyBadgeEvents = NonNullable<unknown>;
 

@@ -121,6 +121,12 @@ export function mountShellExample(host, id, config = {}) {
       host.appendChild(contextmenu);
       break;
     }
+    case "accordion": {
+      const accordion = document.createElement("any-accordion");
+      accordion.innerHTML = `<any-accordion-panel header="One">First panel</any-accordion-panel><any-accordion-panel header="Two">Second panel</any-accordion-panel>`;
+      host.appendChild(accordion);
+      break;
+    }
     case "tree": {
       const tree = document.createElement("any-tree");
       tree.nodes = config.nodes || [

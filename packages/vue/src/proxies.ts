@@ -9,6 +9,58 @@ import type { JSX } from '@anywhere-ui/core';
 
 
 
+export const AccordionBasic: StencilVueComponent<JSX.AccordionBasic> = /*@__PURE__*/ defineContainer<JSX.AccordionBasic>('accordion-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const AccordionCollapsible: StencilVueComponent<JSX.AccordionCollapsible> = /*@__PURE__*/ defineContainer<JSX.AccordionCollapsible>('accordion-collapsible', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const AccordionDisabled: StencilVueComponent<JSX.AccordionDisabled> = /*@__PURE__*/ defineContainer<JSX.AccordionDisabled>('accordion-disabled', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const AccordionMultiple: StencilVueComponent<JSX.AccordionMultiple> = /*@__PURE__*/ defineContainer<JSX.AccordionMultiple>('accordion-multiple', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const AnyAccordion: StencilVueComponent<JSX.AnyAccordion> = /*@__PURE__*/ defineContainer<JSX.AnyAccordion>('any-accordion', undefined, [
+  'multiple',
+  'collapsible',
+  'disabled',
+  'activeIndex',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles'
+]);
+
+
+export const AnyAccordionPanel: StencilVueComponent<JSX.AnyAccordionPanel> = /*@__PURE__*/ defineContainer<JSX.AnyAccordionPanel>('any-accordion-panel', undefined, [
+  'header',
+  'disabled',
+  'selected',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnToggle'
+], [
+  'aOnToggle'
+]);
+
+
 export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineContainer<JSX.AnyBadge>('any-badge', undefined, [
   'styleClass',
   'anyStyle',

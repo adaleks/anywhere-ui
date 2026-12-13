@@ -2,6 +2,12 @@
 import * as d from './proxies';
 
 export const DIRECTIVES = [
+  d.AccordionBasic,
+  d.AccordionCollapsible,
+  d.AccordionDisabled,
+  d.AccordionMultiple,
+  d.AnyAccordion,
+  d.AnyAccordionPanel,
   d.AnyBadge,
   d.AnyBadgeOverlay,
   d.AnyBreadcrumb,
