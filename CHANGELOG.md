@@ -1,5 +1,21 @@
 # Changelog
 
+## [v0.8.0](https://github.com/adaleks/anywhere-ui/tree/v0.8.0) (14/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Add Paginator component [#197](https://github.com/adaleks/anywhere-ui/issues/197)
+- Add DataTable component [#198](https://github.com/adaleks/anywhere-ui/issues/198)
+- Add DatePicker component [#199](https://github.com/adaleks/anywhere-ui/issues/199)
+- Add Tree component [#200](https://github.com/adaleks/anywhere-ui/issues/200)
+- Add Accordion and AccordionPanel components [#201](https://github.com/adaleks/anywhere-ui/issues/201)
+- Add ConfirmDialog component [#202](https://github.com/adaleks/anywhere-ui/issues/202)
+- Add Skeleton and ProgressBar loading components [#203](https://github.com/adaleks/anywhere-ui/issues/203)
+- Polish: executable demo code and shared overlay behavior [#210](https://github.com/adaleks/anywhere-ui/issues/210)
+- Integrate @anywhere-ui/flex 1.6.0 [#213](https://github.com/adaleks/anywhere-ui/issues/213)
+
+---
+
 ## [v0.7.0](https://github.com/adaleks/anywhere-ui/tree/v0.7.0) (12/12/2026)
 
  **Implemented New Features and Enhancements:**
