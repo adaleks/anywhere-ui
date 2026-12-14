@@ -3207,6 +3207,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface FormValidationDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputNumberButtons {
         "textId": string;
         "textTitle": string;
@@ -4742,6 +4746,12 @@ declare global {
         prototype: HTMLDropdownVirtualScrollElement;
         new (): HTMLDropdownVirtualScrollElement;
     };
+    interface HTMLFormValidationDemoElement extends Components.FormValidationDemo, HTMLStencilElement {
+    }
+    var HTMLFormValidationDemoElement: {
+        prototype: HTMLFormValidationDemoElement;
+        new (): HTMLFormValidationDemoElement;
+    };
     interface HTMLInputNumberButtonsElement extends Components.InputNumberButtons, HTMLStencilElement {
     }
     var HTMLInputNumberButtonsElement: {
@@ -5266,6 +5276,7 @@ declare global {
         "dropdown-filter": HTMLDropdownFilterElement;
         "dropdown-template": HTMLDropdownTemplateElement;
         "dropdown-virtual-scroll": HTMLDropdownVirtualScrollElement;
+        "form-validation-demo": HTMLFormValidationDemoElement;
         "input-number-buttons": HTMLInputNumberButtonsElement;
         "input-number-currency": HTMLInputNumberCurrencyElement;
         "input-number-disabled": HTMLInputNumberDisabledElement;
@@ -8651,6 +8662,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface FormValidationDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface InputNumberButtons {
         "textId"?: string;
         "textTitle"?: string;
@@ -9683,6 +9698,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface FormValidationDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputNumberButtonsAttributes {
         "textId": string;
         "textTitle": string;
@@ -10023,6 +10042,7 @@ declare namespace LocalJSX {
         "dropdown-filter": Omit<DropdownFilter, keyof DropdownFilterAttributes> & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes]?: DropdownFilter[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `attr:${K}`]?: DropdownFilterAttributes[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `prop:${K}`]?: DropdownFilter[K] };
         "dropdown-template": Omit<DropdownTemplate, keyof DropdownTemplateAttributes> & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes]?: DropdownTemplate[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `attr:${K}`]?: DropdownTemplateAttributes[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `prop:${K}`]?: DropdownTemplate[K] };
         "dropdown-virtual-scroll": Omit<DropdownVirtualScroll, keyof DropdownVirtualScrollAttributes> & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes]?: DropdownVirtualScroll[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `attr:${K}`]?: DropdownVirtualScrollAttributes[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `prop:${K}`]?: DropdownVirtualScroll[K] };
+        "form-validation-demo": Omit<FormValidationDemo, keyof FormValidationDemoAttributes> & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes]?: FormValidationDemo[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `attr:${K}`]?: FormValidationDemoAttributes[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `prop:${K}`]?: FormValidationDemo[K] };
         "input-number-buttons": Omit<InputNumberButtons, keyof InputNumberButtonsAttributes> & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes]?: InputNumberButtons[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `attr:${K}`]?: InputNumberButtonsAttributes[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `prop:${K}`]?: InputNumberButtons[K] };
         "input-number-currency": Omit<InputNumberCurrency, keyof InputNumberCurrencyAttributes> & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes]?: InputNumberCurrency[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `attr:${K}`]?: InputNumberCurrencyAttributes[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `prop:${K}`]?: InputNumberCurrency[K] };
         "input-number-disabled": Omit<InputNumberDisabled, keyof InputNumberDisabledAttributes> & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes]?: InputNumberDisabled[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `attr:${K}`]?: InputNumberDisabledAttributes[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `prop:${K}`]?: InputNumberDisabled[K] };
@@ -10279,6 +10299,7 @@ declare module "@stencil/core" {
             "dropdown-filter": LocalJSX.IntrinsicElements["dropdown-filter"] & JSXBase.HTMLAttributes<HTMLDropdownFilterElement>;
             "dropdown-template": LocalJSX.IntrinsicElements["dropdown-template"] & JSXBase.HTMLAttributes<HTMLDropdownTemplateElement>;
             "dropdown-virtual-scroll": LocalJSX.IntrinsicElements["dropdown-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLDropdownVirtualScrollElement>;
+            "form-validation-demo": LocalJSX.IntrinsicElements["form-validation-demo"] & JSXBase.HTMLAttributes<HTMLFormValidationDemoElement>;
             "input-number-buttons": LocalJSX.IntrinsicElements["input-number-buttons"] & JSXBase.HTMLAttributes<HTMLInputNumberButtonsElement>;
             "input-number-currency": LocalJSX.IntrinsicElements["input-number-currency"] & JSXBase.HTMLAttributes<HTMLInputNumberCurrencyElement>;
             "input-number-disabled": LocalJSX.IntrinsicElements["input-number-disabled"] & JSXBase.HTMLAttributes<HTMLInputNumberDisabledElement>;

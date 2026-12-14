@@ -2940,6 +2940,29 @@ export declare interface DropdownVirtualScroll extends Components.DropdownVirtua
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'form-validation-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class FormValidationDemo {
+  protected el: HTMLFormValidationDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface FormValidationDemo extends Components.FormValidationDemo {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'input-number-buttons',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',

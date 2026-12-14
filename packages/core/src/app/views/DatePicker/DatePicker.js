@@ -16,6 +16,11 @@ export default class extends AbstractView {
       { id: "disabled", label: "Disabled dates", component: "date-picker-disabled" },
       { id: "locale", label: "Locale", component: "date-picker-locale" },
       { id: "footer", label: "Footer actions", component: "date-picker-footer" },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

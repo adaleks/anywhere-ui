@@ -30,6 +30,11 @@ export default class extends AbstractView {
         label: "Disabled",
         component: "input-textarea-disabled",
       },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

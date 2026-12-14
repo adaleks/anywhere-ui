@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T23:19:26",
+  "timestamp": "2026-12-14T23:36:38",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -21692,6 +21692,7 @@
         "dropdown-filter",
         "dropdown-template",
         "dropdown-virtual-scroll",
+        "form-validation-demo",
         "input-number-buttons",
         "input-number-currency",
         "input-number-disabled",
@@ -21946,6 +21947,9 @@
           "app-code"
         ],
         "dropdown-virtual-scroll": [
+          "app-code"
+        ],
+        "form-validation-demo": [
           "app-code"
         ],
         "input-number-buttons": [
@@ -23102,6 +23106,7 @@
         "dropdown-filter",
         "dropdown-template",
         "dropdown-virtual-scroll",
+        "form-validation-demo",
         "input-number-buttons",
         "input-number-currency",
         "input-number-disabled",
@@ -23347,6 +23352,9 @@
           "app-docsectiontext"
         ],
         "dropdown-virtual-scroll": [
+          "app-docsectiontext"
+        ],
+        "form-validation-demo": [
           "app-docsectiontext"
         ],
         "input-number-buttons": [
@@ -28097,6 +28105,87 @@
           "any-ripple-effect",
           "any-input-text",
           "any-virtual-scroller"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/form-validation-demo/form-validation-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "form-validation-demo",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "form-validation-demo": [
+          "app-docsectiontext",
+          "app-code"
         ],
         "app-code": [
           "any-button"

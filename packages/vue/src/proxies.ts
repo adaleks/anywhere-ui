@@ -1273,6 +1273,12 @@ export const DropdownVirtualScroll: StencilVueComponent<JSX.DropdownVirtualScrol
 ]);
 
 
+export const FormValidationDemo: StencilVueComponent<JSX.FormValidationDemo> = /*@__PURE__*/ defineContainer<JSX.FormValidationDemo>('form-validation-demo', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const InputNumberButtons: StencilVueComponent<JSX.InputNumberButtons> = /*@__PURE__*/ defineContainer<JSX.InputNumberButtons>('input-number-buttons', undefined, [
   'textId',
   'textTitle'

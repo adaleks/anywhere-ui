@@ -37,6 +37,11 @@ export default class extends AbstractView {
         label: "Disabled",
         component: "dropdown-disabled",
       },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

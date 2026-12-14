@@ -105,6 +105,7 @@ export const DIRECTIVES = [
   d.DropdownFilter,
   d.DropdownTemplate,
   d.DropdownVirtualScroll,
+  d.FormValidationDemo,
   d.InputNumberButtons,
   d.InputNumberCurrency,
   d.InputNumberDisabled,
