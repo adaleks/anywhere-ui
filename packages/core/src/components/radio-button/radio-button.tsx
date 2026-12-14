@@ -112,6 +112,15 @@ export class RadioButton {
    */
   @Prop() name: string = this.inputId;
 
+  /** When present, the radio button is required. */
+  @Prop() required: boolean = false;
+
+  /** Marks the radio button as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the radio button. */
+  @Prop() helperText: string;
+
   /**
    * Index of the element in tabbing order
    */
@@ -253,6 +262,7 @@ export class RadioButton {
             style={mergeStyles(this.anyStyle, rootPT.style)}
             class={classNames(
               "any-radiobutton any-component",
+              this.invalid && "any-invalid",
               this.styleClass,
               checked && "any-radiobutton-checked",
               focused && "any-radiobutton-focused",
@@ -274,6 +284,9 @@ export class RadioButton {
                 disabled={disabled}
                 value={this.value}
                 aria-checked={`${checked}`}
+                required={this.required}
+                aria-invalid={this.invalid ? "true" : undefined}
+                aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
                 tabindex={this.anyTabIndex}
                 onFocus={(e) => {
                   this.onFocus(e);
@@ -328,6 +341,14 @@ export class RadioButton {
             {this.label}
           </label>
         </div>
+        {this.helperText && (
+          <small
+            id={`-helper`}
+            class={classNames("any-radiobutton-helper", this.invalid && "any-invalid-helper")}
+          >
+            {this.helperText}
+          </small>
+        )}
       </Host>
     );
   }

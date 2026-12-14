@@ -42,4 +42,21 @@ describe("any-input-text", () => {
 
     expect(root.classList.contains("any-unstyled")).toBe(true);
   });
+
+  it("wires invalid state and helper text to the native input", async () => {
+    const { root, setProps } = await render("<any-input-text></any-input-text>");
+    await setProps({
+      invalid: true,
+      helperText: "Email is required",
+    });
+
+    const input = root.querySelector("input") as HTMLInputElement;
+    const helper = root.querySelector(`#${input.id}-helper`);
+
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(input.getAttribute("aria-describedby")).toBe(helper.id);
+    expect(input.classList.contains("any-invalid")).toBe(true);
+    expect(helper.textContent).toBe("Email is required");
+    expect(helper.classList.contains("any-invalid-helper")).toBe(true);
+  });
 });

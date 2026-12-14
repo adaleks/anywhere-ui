@@ -995,3 +995,40 @@
   align-self: stretch;
   margin: 0.15rem 0.25rem;
 }
+.pt-mock-helper {
+  display: block;
+  flex-basis: 100%;
+  margin-top: 0.35rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.pt-demo__preview .pt-mock-number,
+.pt-demo__preview .pt-mock-check,
+.pt-demo__preview .pt-mock-radio,
+.pt-demo__preview .pt-mock-switch {
+  flex-wrap: wrap;
+}
+.pt-mock-contextmenu {
+  width: auto;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.pt-mock-contextmenu__panel {
+  min-width: 11rem;
+  padding: 0.35rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.pt-mock-contextmenu__item {
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.3rem;
+  color: var(--textColor);
+}

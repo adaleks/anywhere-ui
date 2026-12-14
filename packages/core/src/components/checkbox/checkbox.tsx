@@ -111,6 +111,15 @@ export class AnyCheckbox {
    */
   @Prop() name: string = this.inputId;
 
+  /** When present, the checkbox is required. */
+  @Prop() required: boolean = false;
+
+  /** Marks the checkbox as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the checkbox. */
+  @Prop() helperText: string;
+
   /**
    * When present, it specifies that the component cannot be edited.
    */
@@ -321,6 +330,7 @@ export class AnyCheckbox {
             class={
               "any-checkbox any-component" +
               (this.styleClass ? " " + this.styleClass : "") +
+              (this.invalid ? " any-invalid" : "") +
               (checked ? " any-checkbox-checked" : "") +
               (this.focused ? " any-checkbox-focused" : "") +
               (disabled ? " any-checkbox-disabled" : "")
@@ -337,6 +347,9 @@ export class AnyCheckbox {
                 disabled={disabled}
                 value={this.value}
                 aria-checked={`${checked}`}
+                required={this.required}
+                aria-invalid={this.invalid ? "true" : undefined}
+                aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
                 tabindex={this.anyTabIndex}
                 part={classNames("input", inputPart)}
                 class={inputClass}
@@ -405,6 +418,14 @@ export class AnyCheckbox {
             </label>
           )}
         </div>
+        {this.helperText && (
+          <small
+            id={`${this.inputId}-helper`}
+            class={classNames("any-checkbox-helper", this.invalid && "any-invalid-helper")}
+          >
+            {this.helperText}
+          </small>
+        )}
       </Host>
     );
   }

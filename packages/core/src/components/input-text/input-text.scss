@@ -144,3 +144,17 @@
 :host(.any-unstyled) * {
   all: revert;
 }
+
+.any-inputtext.any-invalid {
+  border-color: var(--error-color, #dc3545);
+}
+.any-input-text-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+.any-input-text-helper.any-invalid-helper {
+  color: var(--error-color, #dc3545);
+}

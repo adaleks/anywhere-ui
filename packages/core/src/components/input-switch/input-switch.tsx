@@ -53,6 +53,15 @@ export class InputSwitch {
    */
   @Prop() name: string = this.inputId;
 
+  /** When present, the switch is required. */
+  @Prop() required: boolean = false;
+
+  /** Marks the switch as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the switch. */
+  @Prop() helperText: string;
+
   /**
    * If `true`, the input-switch is selected.
    */
@@ -232,6 +241,7 @@ export class InputSwitch {
             part={classNames("root", rootPT.part)}
             class={classNames(
               "any-inputswitch any-component",
+              this.invalid && "any-invalid",
               checked && "any-inputswitch-checked",
               this.focused && "any-focus",
               disabled && "any-disabled",
@@ -261,6 +271,9 @@ export class InputSwitch {
                 disabled={this.disabled}
                 value={this.value}
                 aria-checked={`${checked}`}
+                required={this.required}
+                aria-invalid={this.invalid ? "true" : undefined}
+                aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
                 onFocus={() => {
                   this.onFocus();
                 }}
@@ -282,6 +295,14 @@ export class InputSwitch {
               style={sliderPT.style}
             ></span>
           </div>
+          {this.helperText && (
+            <small
+              id={`-helper`}
+              class={classNames("any-inputswitch-helper", this.invalid && "any-invalid-helper")}
+            >
+              {this.helperText}
+            </small>
+          )}
         </div>
       </Host>
     );

@@ -71,6 +71,15 @@ export class InputTextarea {
    */
   @Prop() readonly: boolean = false;
 
+  /** When present, it specifies that the textarea is required. */
+  @Prop() required: boolean = false;
+
+  /** Marks the textarea as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the textarea. */
+  @Prop() helperText: string;
+
   /**
    * Default text to display when no value in input textarea
    */
@@ -331,10 +340,14 @@ export class InputTextarea {
                 "any-inputtextarea any-inputtext any-component any-corner-all",
                 this.autoResize && "any-inputtextarea-resizable",
                 this.value && "any-filled",
+                this.invalid && "any-invalid",
                 textareaPT.class
               )}
               style={textareaPT.style}
               aria-labelledby={this.label ? labelId : null}
+              aria-invalid={this.invalid ? "true" : undefined}
+              aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+              required={this.required}
               ref={(el) => (this.nativeInput = el)}
               autoCapitalize={this.autocapitalize}
               // autoFocus={this.autofocus}
@@ -372,6 +385,14 @@ export class InputTextarea {
               </label>
             )}
           </div>
+          {this.helperText && (
+            <small
+              id={`${this.inputId}-helper`}
+              class={classNames("any-input-textarea-helper", this.invalid && "any-invalid-helper")}
+            >
+              {this.helperText}
+            </small>
+          )}
         </div>
       </Host>
     );

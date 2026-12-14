@@ -18,17 +18,20 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "input", description: "Native input" },
     { name: "iconLeft", description: "Left icon wrapper" },
     { name: "iconRight", description: "Right icon wrapper" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-input-textarea": [
     { name: "root", description: "Component root" },
     { name: "wrapper", description: "Textarea and label wrapper" },
     { name: "label", description: "Label element" },
     { name: "textarea", description: "Native textarea" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-input-switch": [
     { name: "root", description: "Component root" },
     { name: "input", description: "Native checkbox input" },
     { name: "slider", description: "Visual slider" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-checkbox": [
     { name: "root", description: "Component root" },
@@ -36,6 +39,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "box", description: "Visual checkbox box" },
     { name: "icon", description: "Check icon" },
     { name: "label", description: "Label element" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-radio-button": [
     { name: "root", description: "Component root" },
@@ -43,6 +47,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "box", description: "Visual radio box" },
     { name: "icon", description: "Radio icon" },
     { name: "label", description: "Label element" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-radio-group": [{ name: "root", description: "Radio group host" }],
   "any-dropdown": [
@@ -50,6 +55,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Selected value label" },
     { name: "trigger", description: "Trigger container" },
     { name: "panel", description: "Overlay panel" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-listbox": [
     { name: "root", description: "Component root" },
@@ -64,12 +70,14 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Selected values label" },
     { name: "trigger", description: "Trigger container" },
     { name: "panel", description: "Overlay panel" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-input-number": [
     { name: "root", description: "Component root" },
     { name: "buttonGroup", description: "Stacked button group" },
     { name: "upButton", description: "Increment button wrapper" },
     { name: "downButton", description: "Decrement button wrapper" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-tab-view": [
     { name: "root", description: "Component root" },
@@ -137,6 +145,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "footer", description: "Footer actions container" },
     { name: "todayButton", description: "Today action" },
     { name: "clearButton", description: "Clear action" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-data-table": [
     { name: "root", description: "Table host" },

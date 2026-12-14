@@ -82,3 +82,22 @@
     margin-left: 0.5rem;
   }
 }
+
+.any-checkbox.any-invalid .any-checkbox-box {
+  border-color: var(--error-color, #dc3545);
+}
+.any-checkbox-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+.any-checkbox-helper.any-invalid-helper {
+  color: var(--error-color, #dc3545);
+}
+
+:host {
+  flex-direction: column;
+  align-items: flex-start;
+}

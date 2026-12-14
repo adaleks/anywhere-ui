@@ -13,11 +13,14 @@
 | `anyTabIndex`     | `any-tab-index`     | Index of the element in tabbing order                                     | `number`                           | `0`                                |
 | `disabled`        | `disabled`          | When present, it specifies that the element should be disabled.           | `boolean`                          | `false`                            |
 | `externalStyles`  | --                  | External styles adopted into this component's shadow root.                | `AnywhereStyle[]`                  | `null`                             |
+| `helperText`      | `helper-text`       | Helper or error message shown below the radio button.                     | `string`                           | `undefined`                        |
 | `inputId`         | `input-id`          | Identifier of the focus input to match a label defined for the component. | `string`                           | `` `any-rb-${radiobuttonIds++}` `` |
+| `invalid`         | `invalid`           | Marks the radio button as invalid and styles the helper text as an error. | `boolean`                          | `false`                            |
 | `label`           | `label`             | Label of the radiobutton.                                                 | `string`                           | `null`                             |
 | `labelStyleClass` | `label-style-class` | Style class of the label.                                                 | `string`                           | `null`                             |
 | `name`            | `name`              | The name of the control, which is submitted with the form data.           | `string`                           | `this.inputId`                     |
 | `pt`              | --                  | Pass Through options for the radio button sections.                       | `AnyRadioButtonPassThroughOptions` | `null`                             |
+| `required`        | `required`          | When present, the radio button is required.                               | `boolean`                          | `false`                            |
 | `styleClass`      | `style-class`       | Style class of the component.                                             | `any`                              | `null`                             |
 | `unstyled`        | `unstyled`          | Removes the default styles. Falls back to the global `unstyled` config.   | `boolean`                          | `undefined`                        |
 | `value`           | `value`             | the value of the radio.                                                   | `any`                              | `undefined`                        |

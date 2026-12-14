@@ -57,6 +57,15 @@ export class DatePicker {
   /** Makes the input read-only and prevents opening. */
   @Prop() readonly: boolean = false;
 
+  /** When present, the date picker is required. */
+  @Prop() required: boolean = false;
+
+  /** Marks the field as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the input. */
+  @Prop() helperText: string;
+
   /** Earliest selectable date. */
   @Prop() minDate: Date | string | null = null;
 
@@ -440,7 +449,7 @@ export class DatePicker {
             {...inputPT.attrs}
             id={this.inputId}
             part={classNames("input", inputPT.part)}
-            class={classNames("any-date-picker-input any-inputtext any-corner-all", inputPT.class)}
+            class={classNames("any-date-picker-input any-inputtext any-corner-all", this.invalid && "any-invalid", inputPT.class)}
             type="text"
             readonly
             value={this.formatValue()}
@@ -449,6 +458,9 @@ export class DatePicker {
             aria-label={this.ariaLabel}
             aria-haspopup="dialog"
             aria-expanded={`${this.visible}`}
+            aria-invalid={this.invalid ? "true" : undefined}
+            aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+            required={this.required}
             onClick={() => this.toggle()}
             onKeyDown={(event) => {
               if (event.key === "Escape") this.close();
@@ -472,6 +484,14 @@ export class DatePicker {
             </svg>
           </button>
         </div>
+        {this.helperText && (
+          <small
+            id={`${this.inputId}-helper`}
+            class={classNames("any-date-picker-helper", this.invalid && "any-invalid-helper")}
+          >
+            {this.helperText}
+          </small>
+        )}
 
         <any-overlay
           target={this.element}
