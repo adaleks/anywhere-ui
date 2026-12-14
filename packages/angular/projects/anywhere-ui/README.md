@@ -76,9 +76,27 @@ import { AnywhereUiModule } from "@anywhere-ui/angular";
 export class AppModule {}
 ```
 
-| Config         | Type    | Default | Description                                     |
-| -------------- | ------- | ------- | ----------------------------------------------- |
-| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components.       |
+| Config         | Type    | Default | Description                                             |
+| -------------- | ------- | ------- | ------------------------------------------------------- |
+| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components.               |
+| `unstyled`     | boolean | `false` | Disables component styling so you can supply your own.  |
+| `pt`           | object  | —       | Global Pass Through options keyed by component section. |
+
+## Overlays
+
+Dropdown and MultiSelect expose a controlled `isOpened` input and `open()` / `close()` methods.
+DatePicker uses `visible` and emits `visibleChange`:
+
+```html
+<any-dropdown [isOpened]="frameworkOpen" placeholder="Select a framework"></any-dropdown>
+<any-date-picker
+  [visible]="dateOpen"
+  (visibleChange)="dateOpen = $event.detail"
+></any-date-picker>
+```
+
+`showAnimation` and `hideAnimation` accept the shared animation names (default
+`fadeScaleIn` / `fadeScaleOut`).
 
 ## License
 
