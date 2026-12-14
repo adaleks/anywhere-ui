@@ -148,3 +148,850 @@
     width: 85%;
   }
 }
+/* PT anatomy mocks: overlays stay open so every section is visible at once. */
+.pt-mock-select,
+.pt-mock-listbox {
+  max-width: 22rem;
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pt-mock-select__control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: var(--inputBorder);
+  border-radius: var(--borderRadius);
+  background: var(--inputBgColor);
+  color: var(--textColor);
+}
+
+.pt-mock-select__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.pt-mock-select__chip {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  font-size: 0.8rem;
+}
+
+.pt-mock-select__trigger {
+  color: var(--inputIconColor, var(--text-color-secondary));
+}
+
+.pt-mock-select__panel,
+.pt-mock-listbox {
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.pt-mock-select__header,
+.pt-mock-listbox__header {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--text-color-secondary);
+  font-size: 0.78rem;
+}
+
+.pt-mock-select__option,
+.pt-mock-listbox__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.35rem;
+  color: var(--textColor);
+}
+
+.pt-mock-select__option--active,
+.pt-mock-listbox__item--active {
+  background: var(--primaryColor);
+  color: var(--primaryColorText, #fff);
+}
+
+.pt-mock-select__check {
+  width: 1rem;
+  height: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 0.2rem;
+  font-size: 0.7rem;
+}
+
+.pt-mock-listbox__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pt-mock-listbox__filter {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  border: var(--inputBorder);
+  border-radius: var(--borderRadius);
+  background: var(--inputBgColor);
+}
+
+.pt-mock-listbox__all {
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+}
+
+.pt-mock-listbox__group {
+  padding: 0.55rem 0.6rem 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pt-mock-listbox__empty {
+  padding: 0.6rem;
+  border-top: 1px solid var(--surface-border);
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}
+
+.pt-mock-accordion {
+  max-width: 44rem;
+  min-height: 0;
+  background: transparent;
+}
+
+.pt-mock-accordion__panel {
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.pt-mock-accordion__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.25rem;
+  color: var(--textColor);
+  font-weight: 600;
+}
+
+.pt-mock-accordion__icon {
+  color: var(--text-color-secondary);
+  font-size: 1.1rem;
+}
+
+.pt-mock-accordion__content {
+  padding: 0 0.25rem 0.75rem;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-tabview {
+  max-width: none;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-tabview__nav {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.pt-mock-tabview__tab {
+  padding: 0.65rem 0.9rem;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-tabview__tab--active {
+  color: var(--primaryColor);
+  border-bottom: 2px solid var(--primaryColor);
+}
+
+.pt-mock-tabview__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pt-mock-tabview__panel {
+  padding: 0.85rem 0.25rem;
+  color: var(--textColor);
+}
+.pt-mock-button,
+.pt-mock-input,
+.pt-mock-progress,
+.pt-mock-scroller,
+.pt-mock-breadcrumb,
+.pt-mock-tree,
+.pt-mock-datatable,
+.pt-mock-menu,
+.pt-mock-menubar {
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-button {
+  width: auto;
+  max-width: none;
+  padding: 0.6rem 1rem;
+  border-radius: var(--borderRadius);
+  background: var(--primaryColor);
+  color: var(--primaryColorText, #fff);
+}
+
+.pt-mock-button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pt-mock-button__badge {
+  min-width: 1.2rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--primaryColorText, #fff);
+  color: var(--primaryColor);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pt-mock-input {
+  max-width: 22rem;
+}
+
+.pt-mock-input__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pt-mock-input__label {
+  color: var(--textColor);
+  font-weight: 600;
+}
+
+.pt-mock-input__control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--inputPadding);
+  border: var(--inputBorder);
+  border-radius: var(--borderRadius);
+  background: var(--inputBgColor);
+}
+
+.pt-mock-input__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--textColor);
+  font: inherit;
+}
+
+.pt-mock-input__icon {
+  color: var(--inputIconColor, var(--text-color-secondary));
+}
+
+.pt-mock-progress {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pt-mock-progress__label {
+  color: var(--textColor);
+}
+
+.pt-mock-progress__track {
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-hover);
+}
+
+.pt-mock-progress__value {
+  width: 62%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primaryColor);
+}
+
+.pt-mock-scroller {
+  width: 100%;
+  max-width: none;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+}
+
+.pt-mock-scroller__header,
+.pt-mock-scroller__footer {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--textColor);
+  font-weight: 600;
+}
+
+.pt-mock-scroller__footer {
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 0;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-scroller__scroller {
+  height: 9rem;
+  overflow: auto;
+}
+
+.pt-mock-scroller__row {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.pt-mock-breadcrumb {
+  max-width: none;
+}
+
+.pt-mock-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-mock-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pt-mock-breadcrumb__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--primaryColor);
+}
+
+.pt-mock-breadcrumb__separator {
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-tree {
+  width: 100%;
+  max-width: none;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+}
+
+.pt-mock-tree__tree {
+  padding: 0.5rem;
+}
+
+.pt-mock-tree__content {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.25rem;
+}
+
+.pt-mock-tree__toggle {
+  border: 0;
+  background: transparent;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-tree__checkbox,
+.pt-mock-datatable__selection {
+  display: inline-flex;
+  width: 1.05rem;
+  height: 1.05rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.2rem;
+  color: var(--primaryColor);
+  font-size: 0.72rem;
+}
+
+.pt-mock-tree__group {
+  margin-left: 1.3rem;
+  border-left: 1px solid var(--surface-border);
+  padding-left: 0.4rem;
+}
+
+.pt-mock-tree__loading {
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  border-top: 1px solid var(--surface-border);
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}
+
+.pt-mock-datatable {
+  width: 100%;
+  max-width: none;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+}
+
+.pt-mock-datatable__header,
+.pt-mock-datatable__row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.pt-mock-datatable__header {
+  background: var(--surface-b);
+  font-weight: 600;
+}
+
+.pt-mock-datatable__cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.pt-mock-datatable__filter {
+  padding: 0.15rem 0.4rem;
+  border: var(--inputBorder);
+  border-radius: 0.25rem;
+  background: var(--inputBgColor);
+  color: var(--text-color-secondary);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.pt-mock-datatable__state {
+  padding: 0.5rem 0.75rem;
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}
+
+.pt-mock-datatable__paginator {
+  padding: 0.6rem 0.75rem;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-menu,
+.pt-mock-menubar {
+  max-width: 18rem;
+}
+
+.pt-mock-menubar {
+  max-width: 30rem;
+}
+
+.pt-mock-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.4rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+}
+
+.pt-mock-menubar .pt-mock-menu__list {
+  flex-direction: row;
+}
+
+.pt-mock-menu__item {
+  position: relative;
+}
+
+.pt-mock-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.35rem;
+  color: var(--textColor);
+}
+
+.pt-mock-menu__icon {
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-menu__arrow {
+  margin-left: auto;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-menu__separator {
+  height: 1px;
+  margin: 0.25rem 0;
+  background: var(--surface-border);
+}
+
+.pt-mock-menu__submenu {
+  display: flex;
+  flex-direction: column;
+  margin: 0.15rem 0 0 1rem;
+  padding: 0.25rem;
+  border-left: 2px solid var(--surface-border);
+  background: var(--surface-a);
+}
+.pt-mock-datepicker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100%, 22rem);
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-datepicker__input {
+  padding: var(--inputPadding);
+  border: var(--inputBorder);
+  border-radius: var(--borderRadius);
+  background: var(--inputBgColor);
+  color: var(--textColor);
+  display: flex;
+  justify-content: space-between;
+}
+
+.pt-mock-datepicker__panel {
+  padding: 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.pt-mock-datepicker__header {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.pt-mock-datepicker__nav {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--borderRadius);
+  background: transparent;
+  color: var(--textColor);
+}
+
+.pt-mock-datepicker__title {
+  flex: 1;
+  text-align: center;
+  color: var(--textColor);
+  font-weight: 600;
+}
+
+.pt-mock-datepicker__table {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.pt-mock-datepicker__weekday {
+  padding: 0.35rem 0;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+}
+
+.pt-mock-datepicker__day {
+  padding: 0.45rem 0;
+  border-radius: 0.35rem;
+  color: var(--textColor);
+  font-size: 0.82rem;
+}
+
+.pt-mock-datepicker__day--range {
+  background: color-mix(in srgb, var(--primaryColor) 18%, transparent);
+}
+
+.pt-mock-datepicker__day--selected {
+  background: var(--primaryColor);
+  color: var(--primaryColorText, #fff);
+  font-weight: 700;
+}
+
+.pt-mock-datepicker__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.pt-mock-datepicker__footer button {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  color: var(--primaryColor);
+}
+.pt-mock-textarea {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-textarea__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pt-mock-textarea__label {
+  color: var(--textColor);
+  font-weight: 600;
+}
+
+.pt-mock-textarea__field {
+  width: 100%;
+  min-height: 6.5rem;
+  box-sizing: border-box;
+  padding: var(--inputPadding);
+  border: var(--inputBorder);
+  border-radius: var(--borderRadius);
+  background: var(--inputBgColor);
+  color: var(--textColor);
+  font: inherit;
+  resize: vertical;
+}
+.pt-mock-number {
+  display: flex;
+  width: min(100%, 16rem);
+  max-width: none;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-number__field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: var(--inputPadding);
+  border: var(--inputBorder);
+  border-radius: var(--borderRadius) 0 0 var(--borderRadius);
+  background: var(--inputBgColor);
+  color: var(--textColor);
+}
+
+.pt-mock-number__buttons {
+  display: flex;
+  flex-direction: column;
+  border: var(--inputBorder);
+  border-left: 0;
+  border-radius: 0 var(--borderRadius) var(--borderRadius) 0;
+  overflow: hidden;
+}
+
+.pt-mock-number__button {
+  flex: 1;
+  min-width: 2rem;
+  border: 0;
+  background: var(--surface-a);
+  color: var(--textColor);
+  font-size: 0.65rem;
+}
+
+.pt-mock-check,
+.pt-mock-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  position: relative;
+}
+
+.pt-mock-check__native,
+.pt-mock-radio__native {
+  position: absolute;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  opacity: 0;
+}
+
+.pt-mock-check__box,
+.pt-mock-radio__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid var(--primaryColor);
+  border-radius: 0.25rem;
+  background: var(--primaryColor);
+  color: var(--primaryColorText, #fff);
+  font-size: 0.8rem;
+}
+
+.pt-mock-radio__box {
+  border-radius: 50%;
+}
+
+.pt-mock-radio__icon {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pt-mock-check__label,
+.pt-mock-radio__label {
+  color: var(--textColor);
+}
+.pt-mock-skeleton,
+.pt-mock-ripple,
+.pt-mock-switch {
+  min-height: 0;
+  max-width: none;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.pt-mock-skeleton {
+  width: 100%;
+}
+
+.pt-mock-skeleton__shape {
+  width: 100%;
+  height: 1.25rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(90deg, var(--surface-hover), var(--surface-border), var(--surface-hover));
+  background-size: 200% 100%;
+  animation: pt-skeleton-shimmer 1.4s linear infinite;
+}
+
+@keyframes pt-skeleton-shimmer {
+  to { background-position: -200% 0; }
+}
+
+.pt-mock-ripple {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.pt-mock-ripple__host {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.4rem;
+  background: var(--primaryColor);
+  color: var(--primaryColorText, #fff);
+  overflow: hidden;
+}
+
+.pt-mock-ripple__ink {
+  position: absolute;
+  left: calc(50% - 0.5rem);
+  top: calc(50% + 1rem);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primaryColor) 35%, transparent);
+  border: 2px solid var(--primaryColor);
+}
+
+.pt-mock-switch {
+  position: relative;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 1.5rem;
+}
+
+.pt-mock-switch__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.pt-mock-switch__slider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.15rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--primaryColor);
+}
+
+.pt-mock-switch__knob {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--primaryColorText, #fff);
+}
+.pt-mock__arrow {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0 0 0 1rem;
+  border-right: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+  background: var(--surface-a);
+  transform: rotate(45deg);
+}
+
+.pt-mock-menubar .pt-mock-menu__separator {
+  width: 1px;
+  height: auto;
+  align-self: stretch;
+  margin: 0.15rem 0.25rem;
+}

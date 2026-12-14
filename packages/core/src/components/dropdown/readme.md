@@ -24,6 +24,7 @@ Dropdown, also known as Select, is used to choose an item from a collection of o
 | `filter`            | `filter`              | When specified, displays a filter input at header.                                             | `boolean`                       | `false`                         |
 | `hideAnimation`     | `hide-animation`      | Transition options of the hide animation.                                                      | `string`                        | `"fadeScaleOut"`                |
 | `inputId`           | `input-id`            | Identifier of the focus input to match a label defined for the component.                      | `string`                        | `` `any-dd-${dropdownIds++}` `` |
+| `isOpened`          | `is-opened`           | Controls overlay visibility.                                                                   | `boolean`                       | `false`                         |
 | `name`              | `name`                | Name of the dropdown input.                                                                    | `string`                        | `this.inputId`                  |
 | `optionLabel`       | `option-label`        | Name of the label field of an option                                                           | `string`                        | `"label"`                       |
 | `optionValue`       | `option-value`        | Name of the value field of an option.                                                          | `string`                        | `"value"`                       |
@@ -51,6 +52,29 @@ Dropdown, also known as Select, is used to choose an item from a collection of o
 | `aOnPanelShow`      | Callback to invoke when dropdown overlay gets visible.        | `CustomEvent<any>` |
 | `aOnPanelShowStart` | Callback to invoke when dropdown overlay before gets visible. | `CustomEvent<any>` |
 | `valueChange`       | Callback to invoke when value of dropdown changes.            | `CustomEvent<any>` |
+
+
+## Methods
+
+### `close() => Promise<void>`
+
+Closes the overlay.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `open() => Promise<void>`
+
+Opens the overlay.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
 
 
 ## Slots

@@ -10,6 +10,7 @@ import {
   Watch,
   Listen,
   Host,
+  Method,
 } from "@stencil/core";
 import _ from "lodash";
 import Iconify from "@iconify/iconify";
@@ -63,7 +64,9 @@ export class AnyDropdown {
 
   private isUnstyled = false;
 
-  @State() isOpened: boolean = false;
+  /** Controls overlay visibility. */
+  @Prop({ mutable: true }) isOpened: boolean = false;
+  private openedAt = 0;
 
   /**
    * An array of objects to display as the available options.
@@ -273,6 +276,10 @@ export class AnyDropdown {
     this.handleClickOutside(e);
   }
 
+  @Watch("isOpened")
+  isOpenedChanged(opened: boolean) {
+    if (opened) this.openedAt = Date.now();
+  }
   @Watch("unstyled")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -282,7 +289,20 @@ export class AnyDropdown {
     });
   }
 
+  /** Opens the overlay. */
+  @Method()
+  async open(): Promise<void> {
+    if (this.disabled || this.readonly) return;
+    this.isOpened = true;
+  }
+
+  /** Closes the overlay. */
+  @Method()
+  async close(): Promise<void> {
+    this.isOpened = false;
+  }
   componentDidLoad() {
+    if (this.isOpened) this.openedAt = Date.now();
     this.dropdownWrapper = this.element.shadowRoot.querySelector(
       ".any-dropdown"
     ) as HTMLElement;
@@ -383,6 +403,7 @@ export class AnyDropdown {
   }
 
   handleClickOutside = (event: MouseEvent) => {
+    if (Date.now() - this.openedAt < 250) return;
     const overlayElement = this.element.shadowRoot
       .querySelector("any-overlay")
       ?.shadowRoot.querySelector(".any-overlay");

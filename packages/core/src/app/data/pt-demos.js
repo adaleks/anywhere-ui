@@ -58,21 +58,11 @@ export const PT_DEMOS = {
     props: { value: 42, showButtons: true },
   },
   "any-dropdown": {
-    props: {
-      placeholder: "Select a framework",
-      optionLabel: "label",
-      optionValue: "value",
-      value: "react",
-      options: [
-        { label: "React", value: "react" },
-        { label: "Vue", value: "vue" },
-        { label: "Angular", value: "angular" },
-        { label: "Svelte", value: "svelte" },
-      ],
-    },
+    html: `<any-dropdown is-opened></any-dropdown>`,
   },
   "any-listbox": {
     props: {
+      filter: true,
       optionLabel: "label",
       optionValue: "value",
       value: "react",
@@ -85,18 +75,7 @@ export const PT_DEMOS = {
     },
   },
   "any-multiselect": {
-    props: {
-      placeholder: "Select frameworks",
-      optionLabel: "label",
-      optionValue: "value",
-      value: ["react", "vue"],
-      options: [
-        { label: "React", value: "react" },
-        { label: "Vue", value: "vue" },
-        { label: "Angular", value: "angular" },
-        { label: "Svelte", value: "svelte" },
-      ],
-    },
+    html: `<any-multiselect is-opened></any-multiselect>`,
   },
   "any-tab-view": {
     html: `

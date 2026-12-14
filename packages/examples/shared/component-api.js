@@ -1714,6 +1714,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "isOpened",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "name",
         "type": "string",
         "default": "this.inputId",
@@ -3312,6 +3321,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "isOpened",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {

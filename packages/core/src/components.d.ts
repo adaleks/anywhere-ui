@@ -1018,6 +1018,10 @@ export namespace Components {
          */
         "clearIcon"?: string;
         /**
+          * Closes the overlay.
+         */
+        "close": () => Promise<void>;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -1048,10 +1052,19 @@ export namespace Components {
          */
         "inputId": string;
         /**
+          * Controls overlay visibility.
+          * @default false
+         */
+        "isOpened": boolean;
+        /**
           * Name of the dropdown input.
           * @default this.inputId
          */
         "name": string;
+        /**
+          * Opens the overlay.
+         */
+        "open": () => Promise<void>;
         /**
           * Name of the label field of an option
           * @default "label"
@@ -1886,6 +1899,10 @@ export namespace Components {
          */
         "clearIcon"?: string;
         /**
+          * Closes the overlay.
+         */
+        "close": () => Promise<void>;
+        /**
           * A property to uniquely identify a value in options
           * @default null
          */
@@ -1931,10 +1948,19 @@ export namespace Components {
          */
         "inputId": string;
         /**
+          * Controls overlay visibility.
+          * @default false
+         */
+        "isOpened": boolean;
+        /**
           * Name of the dropdown input.
           * @default this.inputId
          */
         "name": string;
+        /**
+          * Opens the overlay.
+         */
+        "open": () => Promise<void>;
         /**
           * Name of the options field of an option group.
           * @default "items"
@@ -6211,6 +6237,11 @@ declare namespace LocalJSX {
          */
         "inputId"?: string;
         /**
+          * Controls overlay visibility.
+          * @default false
+         */
+        "isOpened"?: boolean;
+        /**
           * Name of the dropdown input.
           * @default this.inputId
          */
@@ -7162,6 +7193,11 @@ declare namespace LocalJSX {
           * @default `any-ms-${multiselectIds++}`
          */
         "inputId"?: string;
+        /**
+          * Controls overlay visibility.
+          * @default false
+         */
+        "isOpened"?: boolean;
         /**
           * Name of the dropdown input.
           * @default this.inputId
@@ -8833,6 +8869,7 @@ declare namespace LocalJSX {
         "unstyled": boolean;
     }
     interface AnyDropdownAttributes {
+        "isOpened": boolean;
         "optionLabel": string;
         "inputId": string;
         "name": string;
@@ -8999,6 +9036,7 @@ declare namespace LocalJSX {
         "unstyled": boolean;
     }
     interface AnyMultiselectAttributes {
+        "isOpened": boolean;
         "anyStyle": string;
         "unstyled": boolean;
         "anyTabIndex": number;
