@@ -17,6 +17,7 @@
  * Flags:
  *   --release   render a "## [vX.Y.Z](tree/vX.Y.Z) (dd/mm/yyyy)" section
  *               (version taken from the open milestone title)
+ *   --milestone X.Y.Z  use this open milestone instead of the highest open one
  *   --dry-run   print the generated section instead of writing CHANGELOG.md
  *
  * A token is read from GITHUB_TOKEN / GREN_GITHUB_TOKEN, or from `gh auth token`.
@@ -31,6 +32,8 @@ const grenrcPath = path.join(root, ".grenrc.json");
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const release = args.includes("--release");
+const milestoneIndex = args.indexOf("--milestone");
+const requestedMilestone = milestoneIndex >= 0 ? args[milestoneIndex + 1] : null;
 
 const grenrc = JSON.parse(fs.readFileSync(grenrcPath, "utf8"));
 const { username, repo } = grenrc;
@@ -93,9 +96,11 @@ function compareVersions(a, b) {
 const milestones = await api(
   `/repos/${username}/${repo}/milestones?state=open&per_page=100`
 );
-const next = milestones
-  .filter((m) => /^\d+\.\d+\.\d+$/.test(m.title))
-  .sort((a, b) => compareVersions(b.title, a.title))[0];
+const next = requestedMilestone
+  ? milestones.find((m) => m.title === requestedMilestone)
+  : milestones
+      .filter((m) => /^\d+\.\d+\.\d+$/.test(m.title))
+      .sort((a, b) => compareVersions(b.title, a.title))[0];
 
 if (!next) {
   if (release) {

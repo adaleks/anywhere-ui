@@ -1,6 +1,6 @@
 {
   "name": "@anywhere-ui/angular",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "license": "MIT",
   "keywords": [
     "anywhere-ui",
@@ -27,7 +27,7 @@
   "peerDependencies": {
     "@angular/common": ">=22.0.0",
     "@angular/core": ">=22.0.0",
-    "@anywhere-ui/core": "^0.7.0",
+    "@anywhere-ui/core": "^0.8.0",
     "@anywhere-ui/flex": "^1.6.0"
   },
   "buildnum": "0",
