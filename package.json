@@ -37,6 +37,7 @@
     "audit:pt": "node scripts/audit-pt.mjs",
     "audit:inputs": "node scripts/audit-input-tokens.mjs",
     "audit:packages": "node scripts/audit-packages.mjs",
+    "audit:svelte": "node scripts/audit-svelte-parity.mjs",
     "test:pt": "node scripts/test-pt-previews.mjs",
     "test.examples": "node scripts/test-examples-interactions.mjs"
   },

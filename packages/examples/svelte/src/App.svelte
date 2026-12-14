@@ -17,6 +17,15 @@
     AnyTabPanel,
     AnyTabView,
     AnyVirtualScroller,
+    AnyDatePicker,
+    AnyAccordion,
+    AnyAccordionPanel,
+    AnyTree,
+    AnyDataTable,
+    AnyPaginator,
+    AnyProgressBar,
+    AnySkeleton,
+    AnyConfirmDialog,
   } from "@anywhere-ui/svelte";
   import {
     CITY_OPTIONS,
@@ -49,6 +58,14 @@
     "tab-view": AnyTabView,
     "virtual-scroller": AnyVirtualScroller,
     badge: AnyBadge,
+    "date-picker": AnyDatePicker,
+    accordion: AnyAccordion,
+    tree: AnyTree,
+    "data-table": AnyDataTable,
+    paginator: AnyPaginator,
+    skeleton: AnySkeleton,
+    "progress-bar": AnyProgressBar,
+    "confirm-dialog": AnyConfirmDialog,
   };
 
   type LogEntry = { time: string; name: string; detail: string };
@@ -66,7 +83,7 @@
   };
   let activeId = $state(initialSectionId());
   let shellHost = $state<HTMLElement>();
-  const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator", "data-table", "date-picker", "tree", "accordion", "confirm-dialog", "skeleton", "progress-bar"];
+  const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast"];
   const shellExample = (node: HTMLElement, params: any) => {
     mountShellExample(node, params.id, params.config);
     return {
@@ -228,12 +245,12 @@
       <div class="eyebrow">AnywhereUI × Svelte</div>
       <h1>Every component.<br /><em>Svelte native</em> feel.</h1>
       <p>
-        One playground for all 23 AnywhereUI components with the Svelte bindings: every option is
+        One playground for all 31 AnywhereUI components with the Svelte bindings: every option is
         live, every event is logged, and the same design language continues across the other
         frameworks.
       </p>
       <div class="hero-meta">
-        <span class="chip"><strong>23</strong> components</span>
+        <span class="chip"><strong>31</strong> components</span>
         <span class="chip">Svelte <strong>5</strong></span>
         <span class="chip">@anywhere-ui/svelte</span>
         <span class="chip">v{APP_VERSION}</span>
@@ -309,6 +326,67 @@
                 </div>
               {:else if section.id === "badge"}
                 <Comp {...config.badge} />
+              {:else if section.id === "date-picker"}
+                <AnyDatePicker
+                  {...propsFor(section)}
+                  onValueChange={(event) => handleValue(section, event)}
+                  onVisibleChange={(event) => append(section.id, "visibleChange", event.detail)}
+                />
+              {:else if section.id === "tree"}
+                <AnyTree
+                  {...propsFor(section)}
+                  onNodeSelect={(event) => append(section.id, "nodeSelect", event.detail)}
+                  onNodeExpand={(event) => append(section.id, "nodeExpand", event.detail)}
+                  onTreeSelectionChange={(event) => append(section.id, "treeSelectionChange", event.detail)}
+                />
+              {:else if section.id === "data-table"}
+                <AnyDataTable
+                  {...propsFor(section)}
+                  onSortChange={(event) => append(section.id, "sortChange", event.detail)}
+                  onRowSelectionChange={(event) => append(section.id, "rowSelectionChange", event.detail)}
+                  onPageChange={(event) => append(section.id, "pageChange", event.detail)}
+                />
+              {:else if section.id === "paginator"}
+                <AnyPaginator
+                  {...propsFor(section)}
+                  onPageChange={(event) => append(section.id, "pageChange", event.detail)}
+                />
+              {:else if section.id === "accordion"}
+                <AnyAccordion
+                  {...propsFor(section)}
+                  onAOnToggle={(event) => append(section.id, "aOnToggle", event.detail)}
+                >
+                  <AnyAccordionPanel header="First panel">The first panel content.</AnyAccordionPanel>
+                  <AnyAccordionPanel header="Second panel">The second panel content.</AnyAccordionPanel>
+                  <AnyAccordionPanel header="Third panel">The third panel content.</AnyAccordionPanel>
+                </AnyAccordion>
+              {:else if section.id === "confirm-dialog"}
+                <button
+                  class="demo-button"
+                  type="button"
+                  onclick={() => {
+                    config = {
+                      ...config,
+                      "confirm-dialog": { ...config["confirm-dialog"], visible: true },
+                    };
+                    append(section.id, "visibleChange", true);
+                  }}>Open confirm</button>
+                <AnyConfirmDialog
+                  {...propsFor(section)}
+                  onAccept={(event) => append(section.id, "accept", event.detail)}
+                  onReject={(event) => append(section.id, "reject", event.detail)}
+                  onVisibleChange={(event) => {
+                    append(section.id, "visibleChange", event.detail);
+                    config = {
+                      ...config,
+                      "confirm-dialog": { ...config["confirm-dialog"], visible: event.detail },
+                    };
+                  }}
+                />
+              {:else if section.id === "skeleton"}
+                <AnySkeleton {...propsFor(section)} />
+              {:else if section.id === "progress-bar"}
+                <AnyProgressBar {...propsFor(section)} />
               {:else if shellIds.includes(section.id)}
                 <div class="shell-example-host" use:shellExample={{ id: section.id, config: config[section.id] }}></div>
               {:else if section.id === "app-shell"}

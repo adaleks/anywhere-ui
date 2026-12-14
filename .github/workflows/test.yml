@@ -84,6 +84,9 @@ jobs:
       - name: Audit example API coverage
         run: npm run audit:examples
 
+      - name: Audit Svelte wrapper parity
+        run: npm run audit:svelte
+
       - name: Build framework examples
         run: npm run build.examples.site
 
