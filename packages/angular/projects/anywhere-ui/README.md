@@ -13,7 +13,7 @@ Angular bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). The p
 npm install @anywhere-ui/angular @anywhere-ui/core
 ```
 
-Angular 18 or newer is supported.
+Angular 22 or newer is supported.
 
 ## Styles
 
