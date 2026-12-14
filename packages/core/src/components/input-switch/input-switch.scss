@@ -92,3 +92,17 @@
   //   border-color: #f44336;
   // }
 }
+
+.any-inputswitch.any-invalid .any-inputswitch-slider {
+  box-shadow: 0 0 0 1px var(--error-color, #dc3545);
+}
+.any-inputswitch-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+.any-inputswitch-helper.any-invalid-helper {
+  color: var(--error-color, #dc3545);
+}

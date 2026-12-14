@@ -275,7 +275,7 @@ export declare interface AnyButton extends Components.AnyButton {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   methods: ['inputFocus']
 })
 @Component({
@@ -283,7 +283,7 @@ export declare interface AnyButton extends Components.AnyButton {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -442,14 +442,14 @@ export declare interface AnyDataTable extends Components.AnyDataTable {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value', 'visible']
+  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value', 'visible']
 })
 @Component({
   selector: 'any-date-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value', 'visible'],
+  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value', 'visible'],
   outputs: ['valueChange', 'visibleChange'],
   standalone: false
 })
@@ -565,7 +565,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
   methods: ['open', 'close']
 })
 @Component({
@@ -573,7 +573,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
   standalone: false
 })
@@ -633,14 +633,14 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
 
 
 @ProxyCmp({
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'disabled', 'floatLabel', 'format', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value']
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'disabled', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value']
 })
 @Component({
   selector: 'any-input-number',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'disabled', 'floatLabel', 'format', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'disabled', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
   outputs: ['aOnInput', 'aOnFocus', 'aOnBlur', 'aOnKeyDown', 'valueChange'],
   standalone: false
 })
@@ -685,14 +685,14 @@ export declare interface AnyInputNumber extends Components.AnyInputNumber {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'externalStyles', 'falseValue', 'inputId', 'name', 'pt', 'readonly', 'styleClass', 'trueValue', 'unstyled']
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled']
 })
 @Component({
   selector: 'any-input-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'externalStyles', 'falseValue', 'inputId', 'name', 'pt', 'readonly', 'styleClass', 'trueValue', 'unstyled'],
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -727,7 +727,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 
 
 @ProxyCmp({
-  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   methods: ['getInputRef']
 })
 @Component({
@@ -735,7 +735,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   outputs: ['valueChange'],
   standalone: false
 })
@@ -760,7 +760,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
 
 
 @ProxyCmp({
-  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'inputId', 'inputWrapperClass', 'label', 'name', 'placeholder', 'pt', 'readonly', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
+  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   methods: ['setFocus', 'getInputElement']
 })
 @Component({
@@ -768,7 +768,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'inputId', 'inputWrapperClass', 'label', 'name', 'placeholder', 'pt', 'readonly', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
+  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   outputs: ['aOnBlur', 'aOnFocus', 'aOnResize', 'aOnInput', 'valueChange'],
   standalone: false
 })
@@ -915,7 +915,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   methods: ['open', 'close']
 })
 @Component({
@@ -923,7 +923,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
   standalone: false
 })
@@ -1129,7 +1129,7 @@ export declare interface AnyProgressBar extends Components.AnyProgressBar {}
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'required', 'styleClass', 'unstyled', 'value'],
   methods: ['setFocus']
 })
 @Component({
@@ -1137,7 +1137,7 @@ export declare interface AnyProgressBar extends Components.AnyProgressBar {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'inputId', 'label', 'labelStyleClass', 'name', 'pt', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'required', 'styleClass', 'unstyled', 'value'],
   outputs: ['aOnSelect', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -2934,6 +2934,29 @@ export class DropdownVirtualScroll {
 
 
 export declare interface DropdownVirtualScroll extends Components.DropdownVirtualScroll {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'form-validation-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class FormValidationDemo {
+  protected el: HTMLFormValidationDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface FormValidationDemo extends Components.FormValidationDemo {}
 
 
 @ProxyCmp({

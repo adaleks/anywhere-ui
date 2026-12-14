@@ -81,6 +81,7 @@
  - [dropdown-filter](../../pages/dropdown/dropdown-filter)
  - [dropdown-template](../../pages/dropdown/dropdown-template)
  - [dropdown-virtual-scroll](../../pages/dropdown/dropdown-virtual-scroll)
+ - [form-validation-demo](../../pages/form-validation-demo)
  - [input-number-buttons](../../pages/input-number/input-number-buttons)
  - [input-number-currency](../../pages/input-number/input-number-currency)
  - [input-number-disabled](../../pages/input-number/input-number-disabled)
@@ -220,6 +221,7 @@ graph TD;
   dropdown-filter --> app-code
   dropdown-template --> app-code
   dropdown-virtual-scroll --> app-code
+  form-validation-demo --> app-code
   input-number-buttons --> app-code
   input-number-currency --> app-code
   input-number-disabled --> app-code

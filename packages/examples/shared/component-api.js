@@ -577,12 +577,30 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-cb-${checkboxIds++}`",
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -623,6 +641,15 @@ export const COMPONENT_API = {
       },
       {
         "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -1093,12 +1120,30 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-date-picker-${Math.random().toString(36).slice(2, 9)}`",
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -1150,6 +1195,15 @@ export const COMPONENT_API = {
       },
       {
         "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -1696,6 +1750,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "hideAnimation",
         "type": "string",
         "default": "\"fadeScaleOut\"",
@@ -1711,6 +1774,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -1787,6 +1859,15 @@ export const COMPONENT_API = {
       },
       {
         "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -2000,6 +2081,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "incrementButtonClass",
         "type": "string",
         "default": null,
@@ -2051,6 +2141,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -2319,12 +2418,30 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-isw-${inputSwitchIds++}`",
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -2347,6 +2464,15 @@ export const COMPONENT_API = {
       },
       {
         "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -2445,6 +2571,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "inputClass",
         "type": "string",
         "default": "null",
@@ -2487,6 +2622,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -2650,6 +2794,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-input-textarea-${textareaIds++}`",
@@ -2665,6 +2818,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -2705,6 +2867,15 @@ export const COMPONENT_API = {
       },
       {
         "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -3306,6 +3477,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "hideAnimation",
         "type": "string",
         "default": "\"fadeScaleOut\"",
@@ -3321,6 +3501,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -3406,6 +3595,15 @@ export const COMPONENT_API = {
       },
       {
         "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -3984,12 +4182,30 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-rb-${radiobuttonIds++}`",
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -4026,6 +4242,15 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "AnyRadioButtonPassThroughOptions"
+        ]
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {

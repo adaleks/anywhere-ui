@@ -113,6 +113,7 @@ import { DropdownDisabled as DropdownDisabledElement, defineCustomElement as def
 import { DropdownFilter as DropdownFilterElement, defineCustomElement as defineDropdownFilter } from '@anywhere-ui/core/dist/components/dropdown-filter.js';
 import { DropdownTemplate as DropdownTemplateElement, defineCustomElement as defineDropdownTemplate } from '@anywhere-ui/core/dist/components/dropdown-template.js';
 import { DropdownVirtualScroll as DropdownVirtualScrollElement, defineCustomElement as defineDropdownVirtualScroll } from '@anywhere-ui/core/dist/components/dropdown-virtual-scroll.js';
+import { FormValidationDemo as FormValidationDemoElement, defineCustomElement as defineFormValidationDemo } from '@anywhere-ui/core/dist/components/form-validation-demo.js';
 import { InputNumberButtons as InputNumberButtonsElement, defineCustomElement as defineInputNumberButtons } from '@anywhere-ui/core/dist/components/input-number-buttons.js';
 import { InputNumberCurrency as InputNumberCurrencyElement, defineCustomElement as defineInputNumberCurrency } from '@anywhere-ui/core/dist/components/input-number-currency.js';
 import { InputNumberDisabled as InputNumberDisabledElement, defineCustomElement as defineInputNumberDisabled } from '@anywhere-ui/core/dist/components/input-number-disabled.js';
@@ -1559,6 +1560,17 @@ export const DropdownVirtualScroll: StencilReactComponent<DropdownVirtualScrollE
     react: React,
     events: {} as DropdownVirtualScrollEvents,
     defineCustomElement: defineDropdownVirtualScroll,
+});
+
+export type FormValidationDemoEvents = NonNullable<unknown>;
+
+export const FormValidationDemo: StencilReactComponent<FormValidationDemoElement, FormValidationDemoEvents, Components.FormValidationDemo> = /*@__PURE__*/ createComponent<FormValidationDemoElement, FormValidationDemoEvents, Components.FormValidationDemo>({
+    tagName: 'form-validation-demo',
+    elementClass: FormValidationDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as FormValidationDemoEvents,
+    defineCustomElement: defineFormValidationDemo,
 });
 
 export type InputNumberButtonsEvents = NonNullable<unknown>;

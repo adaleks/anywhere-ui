@@ -25,6 +25,11 @@ export default class extends AbstractView {
         label: "Virtual Scroll",
         component: "ms-virtual",
       },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

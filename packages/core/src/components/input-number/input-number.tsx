@@ -127,6 +127,12 @@ export class InputNumber {
    */
   @Prop() required: boolean;
 
+  /** Marks the input as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the input. */
+  @Prop() helperText: string;
+
   /**
    * Used to define a string that autocomplete attribute the current element.
    */

@@ -40,6 +40,11 @@ export default class extends AbstractView {
         label: "Dynamic",
         component: "checkbox-dynamic",
       },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

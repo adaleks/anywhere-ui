@@ -152,6 +152,12 @@ export class AnyInputText {
    */
   @Prop() required: boolean;
 
+  /** Marks the input as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the input. */
+  @Prop() helperText: string;
+
   /**
    * Used to define a string that autocomplete attribute the current element.
    */
@@ -301,11 +307,14 @@ export class AnyInputText {
                 tabindex={this.anyTabIndex}
                 title={this.aTitle}
                 aria-required={this.anyAriaRequired}
+                aria-invalid={this.invalid ? "true" : undefined}
+                aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
                 required={this.required}
                 autocomplete={this.autocomplete}
                 class={classNames(
                   "any-component any-inputtext any-corner-all",
                   this.value && "any-filled",
+                  this.invalid && "any-invalid",
                   this.inputClass,
                   inputPT.class
                 )}
@@ -338,6 +347,14 @@ export class AnyInputText {
               <slot name="iconRight" />
             </i>
           </div>
+          {this.helperText && (
+            <small
+              id={`${this.inputId}-helper`}
+              class={classNames("any-input-text-helper", this.invalid && "any-invalid-helper")}
+            >
+              {this.helperText}
+            </small>
+          )}
         </div>
       </Host>
     );

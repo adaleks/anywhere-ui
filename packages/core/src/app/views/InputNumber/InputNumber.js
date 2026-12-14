@@ -50,6 +50,11 @@ export default class extends AbstractView {
         label: "Disabled",
         component: "input-number-disabled",
       },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

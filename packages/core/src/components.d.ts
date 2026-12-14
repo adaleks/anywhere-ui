@@ -405,6 +405,10 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Helper or error message shown below the checkbox.
+         */
+        "helperText": string;
+        /**
           * Focuses on the checkbox element.
          */
         "inputFocus": () => Promise<void>;
@@ -413,6 +417,11 @@ export namespace Components {
           * @default `any-cb-${checkboxIds++}`
          */
         "inputId": string;
+        /**
+          * Marks the checkbox as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Label of the checkbox.
           * @default null
@@ -438,6 +447,11 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * When present, the checkbox is required.
+          * @default false
+         */
+        "required": boolean;
         /**
           * Style class of the component.
           * @default null
@@ -684,10 +698,19 @@ export namespace Components {
          */
         "firstDayOfWeek": number;
         /**
+          * Helper or error message shown below the input.
+         */
+        "helperText": string;
+        /**
           * Input id used by an optional external label.
           * @default `any-date-picker-${Math.random().toString(36).slice(2, 9)}`
          */
         "inputId": string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * BCP 47 locale used for month, weekday and date labels.
           * @default undefined
@@ -718,6 +741,11 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * When present, the date picker is required.
+          * @default false
+         */
+        "required": boolean;
         /**
           * Single date or date range selection.
           * @default "single"
@@ -1042,6 +1070,10 @@ export namespace Components {
          */
         "filter": boolean;
         /**
+          * Helper or error message shown below the dropdown.
+         */
+        "helperText": string;
+        /**
           * Transition options of the hide animation.
           * @default "fadeScaleOut"
          */
@@ -1051,6 +1083,11 @@ export namespace Components {
           * @default `any-dd-${dropdownIds++}`
          */
         "inputId": string;
+        /**
+          * Marks the dropdown as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Controls overlay visibility.
           * @default false
@@ -1100,6 +1137,11 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * When present, the dropdown is required.
+          * @default false
+         */
+        "required": boolean;
         /**
           * Keyframe name the show animation.
           * @default "fadeScaleIn"
@@ -1204,6 +1246,10 @@ export namespace Components {
          */
         "format": boolean;
         /**
+          * Helper or error message shown below the input.
+         */
+        "helperText": string;
+        /**
           * Style class of the increment button.
          */
         "incrementButtonClass": string;
@@ -1230,6 +1276,11 @@ export namespace Components {
           * @default null
          */
         "inputWrapperClass": string;
+        /**
+          * Marks the input as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Label of the component
           * @default null
@@ -1365,10 +1416,19 @@ export namespace Components {
          */
         "falseValue": any;
         /**
+          * Helper or error message shown below the switch.
+         */
+        "helperText": string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-isw-${inputSwitchIds++}`
          */
         "inputId": string;
+        /**
+          * Marks the switch as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Name of the checkbox group.
           * @default this.inputId
@@ -1384,6 +1444,11 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * When present, the switch is required.
+          * @default false
+         */
+        "required": boolean;
         /**
           * Style class of the component.
           * @default null
@@ -1438,6 +1503,10 @@ export namespace Components {
          */
         "getInputRef": () => Promise<HTMLInputElement | null>;
         /**
+          * Helper or error message shown below the input.
+         */
+        "helperText": string;
+        /**
           * Inline style of the element
           * @default null
          */
@@ -1462,6 +1531,11 @@ export namespace Components {
           * @default null
          */
         "inputWrapperClass": string;
+        /**
+          * Marks the input as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Label of the input text
           * @default null
@@ -1553,6 +1627,10 @@ export namespace Components {
          */
         "getInputElement": () => Promise<HTMLTextAreaElement>;
         /**
+          * Helper or error message shown below the textarea.
+         */
+        "helperText": string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-input-textarea-${textareaIds++}`
          */
@@ -1562,6 +1640,11 @@ export namespace Components {
           * @default null
          */
         "inputWrapperClass": string;
+        /**
+          * Marks the textarea as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Label of the input text
           * @default null
@@ -1587,6 +1670,11 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * When present, it specifies that the textarea is required.
+          * @default false
+         */
+        "required": boolean;
         /**
           * The number of visible text lines for the control.
          */
@@ -1938,6 +2026,10 @@ export namespace Components {
          */
         "group": boolean;
         /**
+          * Helper or error message shown below the multiselect.
+         */
+        "helperText": string;
+        /**
           * Transition options for the hide animation.
           * @default "fadeScaleOut"
          */
@@ -1947,6 +2039,11 @@ export namespace Components {
           * @default `any-ms-${multiselectIds++}`
          */
         "inputId": string;
+        /**
+          * Marks the multiselect as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Controls overlay visibility.
           * @default false
@@ -2001,6 +2098,11 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * When present, the multiselect is required.
+          * @default false
+         */
+        "required": boolean;
         /**
           * Keyframe name for the show animation.
           * @default "fadeScaleIn"
@@ -2307,10 +2409,19 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Helper or error message shown below the radio button.
+         */
+        "helperText": string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-rb-${radiobuttonIds++}`
          */
         "inputId": string;
+        /**
+          * Marks the radio button as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Label of the radiobutton.
           * @default null
@@ -2331,6 +2442,11 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyRadioButtonPassThroughOptions;
+        /**
+          * When present, the radio button is required.
+          * @default false
+         */
+        "required": boolean;
         /**
           * Applies focus.
          */
@@ -3088,6 +3204,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface DropdownVirtualScroll {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface FormValidationDemo {
         "textId": string;
         "textTitle": string;
     }
@@ -4626,6 +4746,12 @@ declare global {
         prototype: HTMLDropdownVirtualScrollElement;
         new (): HTMLDropdownVirtualScrollElement;
     };
+    interface HTMLFormValidationDemoElement extends Components.FormValidationDemo, HTMLStencilElement {
+    }
+    var HTMLFormValidationDemoElement: {
+        prototype: HTMLFormValidationDemoElement;
+        new (): HTMLFormValidationDemoElement;
+    };
     interface HTMLInputNumberButtonsElement extends Components.InputNumberButtons, HTMLStencilElement {
     }
     var HTMLInputNumberButtonsElement: {
@@ -5150,6 +5276,7 @@ declare global {
         "dropdown-filter": HTMLDropdownFilterElement;
         "dropdown-template": HTMLDropdownTemplateElement;
         "dropdown-virtual-scroll": HTMLDropdownVirtualScrollElement;
+        "form-validation-demo": HTMLFormValidationDemoElement;
         "input-number-buttons": HTMLInputNumberButtonsElement;
         "input-number-currency": HTMLInputNumberCurrencyElement;
         "input-number-disabled": HTMLInputNumberDisabledElement;
@@ -5554,10 +5681,19 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Helper or error message shown below the checkbox.
+         */
+        "helperText"?: string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-cb-${checkboxIds++}`
          */
         "inputId"?: string;
+        /**
+          * Marks the checkbox as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Label of the checkbox.
           * @default null
@@ -5595,6 +5731,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * When present, the checkbox is required.
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Style class of the component.
           * @default null
@@ -5865,10 +6006,19 @@ declare namespace LocalJSX {
          */
         "firstDayOfWeek"?: number;
         /**
+          * Helper or error message shown below the input.
+         */
+        "helperText"?: string;
+        /**
           * Input id used by an optional external label.
           * @default `any-date-picker-${Math.random().toString(36).slice(2, 9)}`
          */
         "inputId"?: string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * BCP 47 locale used for month, weekday and date labels.
           * @default undefined
@@ -5907,6 +6057,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * When present, the date picker is required.
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Single date or date range selection.
           * @default "single"
@@ -6227,6 +6382,10 @@ declare namespace LocalJSX {
          */
         "filter"?: boolean;
         /**
+          * Helper or error message shown below the dropdown.
+         */
+        "helperText"?: string;
+        /**
           * Transition options of the hide animation.
           * @default "fadeScaleOut"
          */
@@ -6236,6 +6395,11 @@ declare namespace LocalJSX {
           * @default `any-dd-${dropdownIds++}`
          */
         "inputId"?: string;
+        /**
+          * Marks the dropdown as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Controls overlay visibility.
           * @default false
@@ -6313,6 +6477,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * When present, the dropdown is required.
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Keyframe name the show animation.
           * @default "fadeScaleIn"
@@ -6417,6 +6586,10 @@ declare namespace LocalJSX {
          */
         "format"?: boolean;
         /**
+          * Helper or error message shown below the input.
+         */
+        "helperText"?: string;
+        /**
           * Style class of the increment button.
          */
         "incrementButtonClass"?: string;
@@ -6443,6 +6616,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "inputWrapperClass"?: string;
+        /**
+          * Marks the input as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Label of the component
           * @default null
@@ -6598,10 +6776,19 @@ declare namespace LocalJSX {
          */
         "falseValue"?: any;
         /**
+          * Helper or error message shown below the switch.
+         */
+        "helperText"?: string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-isw-${inputSwitchIds++}`
          */
         "inputId"?: string;
+        /**
+          * Marks the switch as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Name of the checkbox group.
           * @default this.inputId
@@ -6629,6 +6816,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * When present, the switch is required.
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Style class of the component.
           * @default null
@@ -6677,6 +6869,10 @@ declare namespace LocalJSX {
          */
         "floatLabel"?: boolean;
         /**
+          * Helper or error message shown below the input.
+         */
+        "helperText"?: string;
+        /**
           * Inline style of the element
           * @default null
          */
@@ -6701,6 +6897,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "inputWrapperClass"?: string;
+        /**
+          * Marks the input as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Label of the input text
           * @default null
@@ -6792,6 +6993,10 @@ declare namespace LocalJSX {
          */
         "floatLabel"?: boolean;
         /**
+          * Helper or error message shown below the textarea.
+         */
+        "helperText"?: string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-input-textarea-${textareaIds++}`
          */
@@ -6801,6 +7006,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "inputWrapperClass"?: string;
+        /**
+          * Marks the textarea as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Label of the input text
           * @default null
@@ -6846,6 +7056,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * When present, it specifies that the textarea is required.
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * The number of visible text lines for the control.
          */
@@ -7184,6 +7399,10 @@ declare namespace LocalJSX {
          */
         "group"?: boolean;
         /**
+          * Helper or error message shown below the multiselect.
+         */
+        "helperText"?: string;
+        /**
           * Transition options for the hide animation.
           * @default "fadeScaleOut"
          */
@@ -7193,6 +7412,11 @@ declare namespace LocalJSX {
           * @default `any-ms-${multiselectIds++}`
          */
         "inputId"?: string;
+        /**
+          * Marks the multiselect as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Controls overlay visibility.
           * @default false
@@ -7275,6 +7499,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * When present, the multiselect is required.
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Keyframe name for the show animation.
           * @default "fadeScaleIn"
@@ -7601,10 +7830,19 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Helper or error message shown below the radio button.
+         */
+        "helperText"?: string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-rb-${radiobuttonIds++}`
          */
         "inputId"?: string;
+        /**
+          * Marks the radio button as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Label of the radiobutton.
           * @default null
@@ -7637,6 +7875,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "pt"?: AnyRadioButtonPassThroughOptions;
+        /**
+          * When present, the radio button is required.
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Style class of the component.
           * @default null
@@ -8419,6 +8662,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface FormValidationDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface InputNumberButtons {
         "textId"?: string;
         "textTitle"?: string;
@@ -8771,6 +9018,9 @@ declare namespace LocalJSX {
         "labelStyleClass": string;
         "unstyled": boolean;
         "name": string;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "readonly": boolean;
         "styleClass": string;
         "value": string;
@@ -8815,6 +9065,9 @@ declare namespace LocalJSX {
         "placeholder": string;
         "disabled": boolean;
         "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "minDate": Date | string | null;
         "maxDate": Date | string | null;
         "locale": string;
@@ -8890,6 +9143,9 @@ declare namespace LocalJSX {
         "value": string;
         "disabled": boolean;
         "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "virtualScroll": boolean;
     }
     interface AnyInputNumberAttributes {
@@ -8910,6 +9166,8 @@ declare namespace LocalJSX {
         "anyAriaRequired": boolean;
         "name": string;
         "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "autocomplete": string;
         "min": number;
         "max": number;
@@ -8939,6 +9197,9 @@ declare namespace LocalJSX {
     interface AnyInputSwitchAttributes {
         "inputId": string;
         "name": string;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "checked": boolean;
         "anyStyle": string;
         "styleClass": string;
@@ -8972,6 +9233,8 @@ declare namespace LocalJSX {
         "aTitle": string;
         "anyAriaRequired": boolean;
         "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "autocomplete": string;
     }
     interface AnyInputTextareaAttributes {
@@ -8981,6 +9244,9 @@ declare namespace LocalJSX {
         "autoResize": boolean;
         "disabled": boolean;
         "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "placeholder": string;
         "spellcheck": boolean;
         "floatLabel": boolean;
@@ -9056,6 +9322,9 @@ declare namespace LocalJSX {
         "optionValue": string;
         "panelScrollHeight": string;
         "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "virtualScroll": boolean;
         "showAnimation": string;
         "hideAnimation": string;
@@ -9120,6 +9389,9 @@ declare namespace LocalJSX {
         "unstyled": boolean;
         "disabled": boolean;
         "name": string;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "anyTabIndex": number;
     }
     interface AnyRadioGroupAttributes {
@@ -9423,6 +9695,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface DropdownVirtualScrollAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface FormValidationDemoAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -9766,6 +10042,7 @@ declare namespace LocalJSX {
         "dropdown-filter": Omit<DropdownFilter, keyof DropdownFilterAttributes> & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes]?: DropdownFilter[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `attr:${K}`]?: DropdownFilterAttributes[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `prop:${K}`]?: DropdownFilter[K] };
         "dropdown-template": Omit<DropdownTemplate, keyof DropdownTemplateAttributes> & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes]?: DropdownTemplate[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `attr:${K}`]?: DropdownTemplateAttributes[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `prop:${K}`]?: DropdownTemplate[K] };
         "dropdown-virtual-scroll": Omit<DropdownVirtualScroll, keyof DropdownVirtualScrollAttributes> & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes]?: DropdownVirtualScroll[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `attr:${K}`]?: DropdownVirtualScrollAttributes[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `prop:${K}`]?: DropdownVirtualScroll[K] };
+        "form-validation-demo": Omit<FormValidationDemo, keyof FormValidationDemoAttributes> & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes]?: FormValidationDemo[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `attr:${K}`]?: FormValidationDemoAttributes[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `prop:${K}`]?: FormValidationDemo[K] };
         "input-number-buttons": Omit<InputNumberButtons, keyof InputNumberButtonsAttributes> & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes]?: InputNumberButtons[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `attr:${K}`]?: InputNumberButtonsAttributes[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `prop:${K}`]?: InputNumberButtons[K] };
         "input-number-currency": Omit<InputNumberCurrency, keyof InputNumberCurrencyAttributes> & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes]?: InputNumberCurrency[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `attr:${K}`]?: InputNumberCurrencyAttributes[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `prop:${K}`]?: InputNumberCurrency[K] };
         "input-number-disabled": Omit<InputNumberDisabled, keyof InputNumberDisabledAttributes> & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes]?: InputNumberDisabled[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `attr:${K}`]?: InputNumberDisabledAttributes[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `prop:${K}`]?: InputNumberDisabled[K] };
@@ -10022,6 +10299,7 @@ declare module "@stencil/core" {
             "dropdown-filter": LocalJSX.IntrinsicElements["dropdown-filter"] & JSXBase.HTMLAttributes<HTMLDropdownFilterElement>;
             "dropdown-template": LocalJSX.IntrinsicElements["dropdown-template"] & JSXBase.HTMLAttributes<HTMLDropdownTemplateElement>;
             "dropdown-virtual-scroll": LocalJSX.IntrinsicElements["dropdown-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLDropdownVirtualScrollElement>;
+            "form-validation-demo": LocalJSX.IntrinsicElements["form-validation-demo"] & JSXBase.HTMLAttributes<HTMLFormValidationDemoElement>;
             "input-number-buttons": LocalJSX.IntrinsicElements["input-number-buttons"] & JSXBase.HTMLAttributes<HTMLInputNumberButtonsElement>;
             "input-number-currency": LocalJSX.IntrinsicElements["input-number-currency"] & JSXBase.HTMLAttributes<HTMLInputNumberCurrencyElement>;
             "input-number-disabled": LocalJSX.IntrinsicElements["input-number-disabled"] & JSXBase.HTMLAttributes<HTMLInputNumberDisabledElement>;

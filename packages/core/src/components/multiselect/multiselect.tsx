@@ -179,6 +179,15 @@ export class AnyMultiselect {
    */
   @Prop() readonly: boolean = false;
 
+  /** When present, the multiselect is required. */
+  @Prop() required: boolean = false;
+
+  /** Marks the multiselect as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the multiselect. */
+  @Prop() helperText: string;
+
   /**
    * When present, list virtual scroller is enabled
    */
@@ -600,6 +609,7 @@ export class AnyMultiselect {
           part={classNames("root", rootPT.part)}
           class={classNames(
             "any-component any-multiselect any-corner-all",
+            this.invalid && "any-invalid",
             disabled && "any-disabled",
             focus && "any-focus",
             rootPT.class
@@ -614,6 +624,9 @@ export class AnyMultiselect {
               tabindex={this.anyTabIndex}
               id={this.inputId}
               name={name}
+              required={this.required}
+              aria-invalid={this.invalid ? "true" : undefined}
+              aria-describedby={this.helperText ? `-helper` : undefined}
               onFocus={(e) => {
                 this.onFocusCallback(e);
               }}
@@ -702,6 +715,14 @@ export class AnyMultiselect {
             </any-listbox>
           </any-overlay>
         </div>
+        {this.helperText && (
+          <small
+            id={`-helper`}
+            class={classNames("any-multiselect-helper", this.invalid && "any-invalid-helper")}
+          >
+            {this.helperText}
+          </small>
+        )}
       </Host>
     );
   }

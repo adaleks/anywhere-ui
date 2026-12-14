@@ -183,6 +183,15 @@ export class AnyDropdown {
    */
   @Prop() readonly: boolean = false;
 
+  /** When present, the dropdown is required. */
+  @Prop() required: boolean = false;
+
+  /** Marks the dropdown as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the dropdown. */
+  @Prop() helperText: string;
+
   /**
    * When present, list virtual scroller is enabled.
    */
@@ -538,6 +547,7 @@ export class AnyDropdown {
           style={mergeStyles(this.anyStyle, rootPT.style)}
           class={classNames(
             "any-component any-dropdown any-corner-all",
+            this.invalid && "any-invalid",
             disabled && "any-disabled",
             rootPT.class
           )}
@@ -588,6 +598,9 @@ export class AnyDropdown {
               tabindex={this.anyTabIndex}
               id={this.inputId}
               name={name}
+              required={this.required}
+              aria-invalid={this.invalid ? "true" : undefined}
+              aria-describedby={this.helperText ? `-helper` : undefined}
               onFocus={(e) => {
                 this.onFocusCallback(e);
               }}
@@ -656,6 +669,14 @@ export class AnyDropdown {
             </any-listbox>
           </any-overlay>
         </div>
+        {this.helperText && (
+          <small
+            id={`-helper`}
+            class={classNames("any-dropdown-helper", this.invalid && "any-invalid-helper")}
+          >
+            {this.helperText}
+          </small>
+        )}
       </Host>
     );
   }

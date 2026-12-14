@@ -20,6 +20,11 @@ export default class extends AbstractView {
         label: "Preselection & Disabled",
         component: "radio-button-dynamic",
       },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

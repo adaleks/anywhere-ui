@@ -136,6 +136,9 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'unstyled',
   'externalStyles',
   'name',
+  'required',
+  'invalid',
+  'helperText',
   'readonly',
   'styleClass',
   'value',
@@ -227,6 +230,9 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__
   'placeholder',
   'disabled',
   'readonly',
+  'required',
+  'invalid',
+  'helperText',
   'minDate',
   'maxDate',
   'disabledDates',
@@ -337,6 +343,9 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'value',
   'disabled',
   'readonly',
+  'required',
+  'invalid',
+  'helperText',
   'virtualScroll',
   'valueChange',
   'aOnPanelShow',
@@ -377,6 +386,8 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
   'anyAriaRequired',
   'name',
   'required',
+  'invalid',
+  'helperText',
   'autocomplete',
   'min',
   'max',
@@ -421,6 +432,9 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
 export const AnyInputSwitch: StencilVueComponent<JSX.AnyInputSwitch, JSX.AnyInputSwitch["checked"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputSwitch, JSX.AnyInputSwitch["checked"]>('any-input-switch', undefined, [
   'inputId',
   'name',
+  'required',
+  'invalid',
+  'helperText',
   'checked',
   'anyStyle',
   'styleClass',
@@ -467,6 +481,8 @@ export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputTex
   'aTitle',
   'anyAriaRequired',
   'required',
+  'invalid',
+  'helperText',
   'autocomplete',
   'valueChange'
 ], [
@@ -482,6 +498,9 @@ export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.Any
   'autoResize',
   'disabled',
   'readonly',
+  'required',
+  'invalid',
+  'helperText',
   'placeholder',
   'spellcheck',
   'floatLabel',
@@ -600,6 +619,9 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
   'optionValue',
   'panelScrollHeight',
   'readonly',
+  'required',
+  'invalid',
+  'helperText',
   'virtualScroll',
   'showAnimation',
   'hideAnimation',
@@ -702,6 +724,9 @@ export const AnyRadioButton: StencilVueComponent<JSX.AnyRadioButton, JSX.AnyRadi
   'externalStyles',
   'disabled',
   'name',
+  'required',
+  'invalid',
+  'helperText',
   'anyTabIndex',
   'aOnSelect',
   'aOnFocus',
@@ -1243,6 +1268,12 @@ export const DropdownTemplate: StencilVueComponent<JSX.DropdownTemplate> = /*@__
 
 
 export const DropdownVirtualScroll: StencilVueComponent<JSX.DropdownVirtualScroll> = /*@__PURE__*/ defineContainer<JSX.DropdownVirtualScroll>('dropdown-virtual-scroll', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const FormValidationDemo: StencilVueComponent<JSX.FormValidationDemo> = /*@__PURE__*/ defineContainer<JSX.FormValidationDemo>('form-validation-demo', undefined, [
   'textId',
   'textTitle'
 ]);

@@ -73,7 +73,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-date-picker", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb"].includes(this.tag)) {
       this.previewHost.innerHTML = this.mockMarkup(this.tag);
       this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
       return;
@@ -158,6 +158,16 @@ export class AppPtDemo {
           </div>
         </div>`;
     }
+    if (tag === "any-contextmenu") {
+      return `
+        <div class="pt-mock pt-mock-contextmenu" data-pt-section="root">
+          <div class="pt-mock-contextmenu__panel" data-pt-section="panel">
+            <div class="pt-mock-contextmenu__item">Copy</div>
+            <div class="pt-mock-contextmenu__item">Paste</div>
+            <div class="pt-mock-contextmenu__item">Delete</div>
+          </div>
+        </div>`;
+    }
     if (tag === "any-date-picker") {
       return `
         <div class="pt-mock pt-mock-datepicker" data-pt-section="root">
@@ -193,6 +203,7 @@ export class AppPtDemo {
               <button type="button" data-pt-section="clearButton">Clear</button>
             </div>
           </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-button") {
@@ -226,6 +237,7 @@ export class AppPtDemo {
           <span class="pt-mock-switch__slider" data-pt-section="slider">
             <span class="pt-mock-switch__knob"></span>
           </span>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-input-number") {
@@ -236,6 +248,7 @@ export class AppPtDemo {
             <button type="button" class="pt-mock-number__button" data-pt-section="upButton">▲</button>
             <button type="button" class="pt-mock-number__button" data-pt-section="downButton">▼</button>
           </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-checkbox") {
@@ -246,6 +259,7 @@ export class AppPtDemo {
             <span class="pt-mock-check__icon" data-pt-section="icon">✓</span>
           </span>
           <span class="pt-mock-check__label" data-pt-section="label">Accept terms</span>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-radio-button") {
@@ -256,6 +270,7 @@ export class AppPtDemo {
             <span class="pt-mock-radio__icon" data-pt-section="icon"></span>
           </span>
           <span class="pt-mock-radio__label" data-pt-section="label">Option one</span>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-input-textarea") {
@@ -265,6 +280,7 @@ export class AppPtDemo {
             <span class="pt-mock-textarea__label" data-pt-section="label">Description</span>
             <textarea class="pt-mock-textarea__field" data-pt-section="textarea" rows="4" readonly>A short project description.</textarea>
           </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-input-text") {
@@ -278,6 +294,7 @@ export class AppPtDemo {
               <span class="pt-mock-input__icon" data-pt-section="iconRight">✓</span>
             </div>
           </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-virtual-scroller") {
@@ -417,6 +434,7 @@ export class AppPtDemo {
             <div class="pt-mock-select__option">Angular</div>
             <div class="pt-mock-select__option">Svelte</div>
           </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-multiselect") {
@@ -436,6 +454,7 @@ export class AppPtDemo {
             <div class="pt-mock-select__option"><span class="pt-mock-select__check"></span> Angular</div>
             <div class="pt-mock-select__option"><span class="pt-mock-select__check"></span> Svelte</div>
           </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-listbox") {

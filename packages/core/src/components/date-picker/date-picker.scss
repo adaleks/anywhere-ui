@@ -317,3 +317,17 @@
     animation: none;
   }
 }
+
+.any-date-picker-input.any-invalid {
+  border-color: var(--error-color, #dc3545);
+}
+.any-date-picker-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+.any-date-picker-helper.any-invalid-helper {
+  color: var(--error-color, #dc3545);
+}
