@@ -743,6 +743,11 @@ export namespace Components {
           * @default null
          */
         "value": Date | Date[] | string | null;
+        /**
+          * Controls calendar visibility.
+          * @default false
+         */
+        "visible": boolean;
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -1034,7 +1039,7 @@ export namespace Components {
         "filter": boolean;
         /**
           * Transition options of the hide animation.
-          * @default "growUp"
+          * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
         /**
@@ -1084,7 +1089,7 @@ export namespace Components {
         "readonly": boolean;
         /**
           * Keyframe name the show animation.
-          * @default "growDown"
+          * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
         /**
@@ -1917,7 +1922,7 @@ export namespace Components {
         "group": boolean;
         /**
           * Transition options for the hide animation.
-          * @default "growUp"
+          * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
         /**
@@ -1972,7 +1977,7 @@ export namespace Components {
         "readonly": boolean;
         /**
           * Keyframe name for the show animation.
-          * @default "growDown"
+          * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
         /**
@@ -2014,12 +2019,12 @@ export namespace Components {
         "baseZIndex"?: string;
         /**
           * Transition options for the hide animation.
-          * @default "growUp"
+          * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
         /**
           * Keyframe name for the show animation.
-          * @default "growDown"
+          * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
         /**
@@ -5901,6 +5906,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "value"?: Date | Date[] | string | null;
+        /**
+          * Controls calendar visibility.
+          * @default false
+         */
+        "visible"?: boolean;
     }
     /**
      * Dialog is a modal or non-modal window positioned over the page.
@@ -6192,7 +6202,7 @@ declare namespace LocalJSX {
         "filter"?: boolean;
         /**
           * Transition options of the hide animation.
-          * @default "growUp"
+          * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
         /**
@@ -6274,7 +6284,7 @@ declare namespace LocalJSX {
         "readonly"?: boolean;
         /**
           * Keyframe name the show animation.
-          * @default "growDown"
+          * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
         /**
@@ -7144,7 +7154,7 @@ declare namespace LocalJSX {
         "group"?: boolean;
         /**
           * Transition options for the hide animation.
-          * @default "growUp"
+          * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
         /**
@@ -7231,7 +7241,7 @@ declare namespace LocalJSX {
         "readonly"?: boolean;
         /**
           * Keyframe name for the show animation.
-          * @default "growDown"
+          * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
         /**
@@ -7273,7 +7283,7 @@ declare namespace LocalJSX {
         "baseZIndex"?: string;
         /**
           * Transition options for the hide animation.
-          * @default "growUp"
+          * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
         /**
@@ -7294,7 +7304,7 @@ declare namespace LocalJSX {
         "onAOnShowStart"?: (event: AnyOverlayCustomEvent<any>) => void;
         /**
           * Keyframe name for the show animation.
-          * @default "growDown"
+          * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
         /**
@@ -8779,6 +8789,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "visible": boolean;
     }
     interface AnyDialogAttributes {
         "visible": boolean;

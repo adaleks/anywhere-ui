@@ -240,6 +240,7 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__
   'pt',
   'unstyled',
   'externalStyles',
+  'visible',
   'valueChange',
   'visibleChange'
 ], [

@@ -184,12 +184,12 @@ export class AnyMultiselect {
   /**
    * Keyframe name for the show animation.
    */
-  @Prop() showAnimation?: string = "growDown";
+  @Prop() showAnimation?: string = "fadeScaleIn";
 
   /**
    * Transition options for the hide animation.
    */
-  @Prop() hideAnimation?: string = "growUp";
+  @Prop() hideAnimation?: string = "fadeScaleOut";
 
   /**
    * Value of the dropdown list

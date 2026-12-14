@@ -35,6 +35,7 @@
     "audit:showcase": "node scripts/audit-showcase.mjs",
     "audit:demo-code": "node scripts/audit-demo-code.mjs",
     "audit:pt": "node scripts/audit-pt.mjs",
+    "audit:inputs": "node scripts/audit-input-tokens.mjs",
     "test:pt": "node scripts/test-pt-previews.mjs",
     "test.examples": "node scripts/test-examples-interactions.mjs"
   },

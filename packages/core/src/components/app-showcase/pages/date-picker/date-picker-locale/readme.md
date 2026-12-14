@@ -27,6 +27,7 @@ graph TD;
   date-picker-locale --> app-docsectiontext
   date-picker-locale --> any-date-picker
   date-picker-locale --> app-code
+  any-date-picker --> any-overlay
   app-code --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect

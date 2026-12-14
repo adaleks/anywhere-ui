@@ -21,13 +21,13 @@ describe("any-date-picker", () => {
       .querySelector<HTMLInputElement>(".any-date-picker-input")
       .click();
     await waitForChanges();
-    expect(root.shadowRoot.querySelector<HTMLElement>(".any-date-picker-panel").hidden).toBe(false);
+    expect(root.shadowRoot.querySelector(".any-date-picker-panel")).not.toBeNull();
 
     dayButton(root, 15).click();
     await waitForChanges();
 
     expect(events.at(-1).getDate()).toBe(15);
-    expect(root.shadowRoot.querySelector<HTMLElement>(".any-date-picker-panel").hidden).toBe(true);
+    expect(root.shadowRoot.querySelector(".any-date-picker-input").getAttribute("aria-expanded")).toBe("false");
   });
 
   it("selects a range", async () => {
@@ -92,6 +92,6 @@ describe("any-date-picker", () => {
     await waitForChanges();
     root.shadowRoot.querySelector<HTMLInputElement>(".any-date-picker-input").click();
     await waitForChanges();
-    expect(root.shadowRoot.querySelector<HTMLElement>(".any-date-picker-panel").hidden).toBe(true);
+    expect(root.shadowRoot.querySelector(".any-date-picker-input").getAttribute("aria-expanded")).toBe("false");
   });
 });

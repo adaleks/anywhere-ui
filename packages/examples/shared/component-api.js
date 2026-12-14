@@ -1204,6 +1204,15 @@ export const COMPONENT_API = {
           "Date[]",
           "string"
         ]
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
       }
     ],
     "events": [
@@ -1689,7 +1698,7 @@ export const COMPONENT_API = {
       {
         "name": "hideAnimation",
         "type": "string",
-        "default": "\"growUp\"",
+        "default": "\"fadeScaleOut\"",
         "optional": true,
         "values": [
           "string"
@@ -1779,7 +1788,7 @@ export const COMPONENT_API = {
       {
         "name": "showAnimation",
         "type": "string",
-        "default": "\"growDown\"",
+        "default": "\"fadeScaleIn\"",
         "optional": true,
         "values": [
           "string"
@@ -3290,7 +3299,7 @@ export const COMPONENT_API = {
       {
         "name": "hideAnimation",
         "type": "string",
-        "default": "\"growUp\"",
+        "default": "\"fadeScaleOut\"",
         "optional": true,
         "values": [
           "string"
@@ -3389,7 +3398,7 @@ export const COMPONENT_API = {
       {
         "name": "showAnimation",
         "type": "string",
-        "default": "\"growDown\"",
+        "default": "\"fadeScaleIn\"",
         "optional": true,
         "values": [
           "string"
@@ -3475,7 +3484,7 @@ export const COMPONENT_API = {
       {
         "name": "hideAnimation",
         "type": "string",
-        "default": "\"growUp\"",
+        "default": "\"fadeScaleOut\"",
         "optional": true,
         "values": [
           "string"
@@ -3484,7 +3493,7 @@ export const COMPONENT_API = {
       {
         "name": "showAnimation",
         "type": "string",
-        "default": "\"growDown\"",
+        "default": "\"fadeScaleIn\"",
         "optional": true,
         "values": [
           "string"

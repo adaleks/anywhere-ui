@@ -137,7 +137,7 @@
     }
     .any-multiselect-trigger {
       background: transparent;
-      color: #6c757d;
+      color: var(--text-color-secondary);
       width: 2.357rem;
       border-top-right-radius: 3px;
       border-bottom-right-radius: 3px;
@@ -158,8 +158,8 @@
   .any-multiselect.any-multiselect-chip {
     .any-multiselect-token {
       padding: 0.25rem 0.75rem;
-      background: #007bff;
-      color: #ffffff;
+      background: var(--primary-color);
+      color: var(--primary-color-text);
       border-radius: var(--borderRadius);
       margin-right: 0.5rem;
       .any-multiselect-token-icon {
@@ -176,15 +176,15 @@
   }
   .any-multiselect-panel {
     background: var(--inputOverlayBg);
-    color: #212529;
+    color: var(--text-color);
     border: 1px solid rgba(0, 0, 0, 0.15);
     border-radius: var(--borderRadius);
     box-shadow: none;
     .any-multiselect-header {
       padding: 0.75rem 1.5rem;
-      border-bottom: 1px solid #dee2e6;
-      color: #212529;
-      background: #efefef;
+      border-bottom: 1px solid var(--surface-border);
+      color: var(--text-color);
+      background: var(--surface-section);
       margin: 0;
       // border-toany-right-radius: var(--borderRadius);
       // border-toany-left-radius: var(--borderRadius);
@@ -194,7 +194,7 @@
         }
         .any-multiselect-filter-icon {
           right: 0.75rem;
-          color: #495057;
+          color: var(--text-color-secondary);
         }
       }
       .any-checkbox {
@@ -204,14 +204,14 @@
         margin-left: 0.5rem;
         width: 2rem;
         height: 2rem;
-        color: #6c757d;
+        color: var(--text-color-secondary);
         border: 0 none;
         background: transparent;
         border-radius: 50%;
         transition: box-shadow 0.15s;
         &:enabled {
           &:hover {
-            color: #495057;
+            color: var(--text-color-secondary);
             border-color: transparent;
             background: transparent;
           }
@@ -229,15 +229,15 @@
         margin: 0;
         padding: 0.5rem 1.5rem;
         border: 0 none;
-        color: #212529;
+        color: var(--text-color);
         background: transparent;
         transition: box-shadow 0.15s;
         border-radius: 0;
         &:not(.any-highlight) {
           &:not(.any-disabled) {
             &:hover {
-              color: #212529;
-              background: #e9ecef;
+              color: var(--text-color);
+              background: var(--surface-hover);
             }
           }
         }
@@ -251,38 +251,38 @@
         }
       }
       .any-multiselect-item.any-highlight {
-        color: #ffffff;
-        background: #007bff;
+        color: var(--primary-color-text);
+        background: var(--primary-color);
       }
       .any-multiselect-item-group {
         margin: 0;
         padding: 0.75rem 1rem;
-        color: #212529;
-        background: #ffffff;
+        color: var(--text-color);
+        background: var(--primary-color-text);
         font-weight: 600;
       }
       .any-multiselect-empty-message {
         padding: 0.5rem 1.5rem;
-        color: #212529;
+        color: var(--text-color);
         background: transparent;
       }
     }
   }
   any-multiselect.ng-dirty.ng-invalid {
     > .any-multiselect {
-      border-color: #dc3545;
+      border-color: var(--error-color, #dc3545);
     }
   }
   .any-input-filled {
     .any-multiselect {
-      background: #efefef;
+      background: var(--surface-section);
       &:not(.any-disabled) {
         &:hover {
-          background-color: #efefef;
+          background-color: var(--surface-section);
         }
       }
       &:not(.any-disabled).any-focus {
-        background-color: #efefef;
+        background-color: var(--surface-section);
       }
     }
   }
@@ -291,7 +291,7 @@
       padding-right: 1.75rem;
     }
     .any-multiselect-clear-icon {
-      color: #495057;
+      color: var(--text-color-secondary);
       right: 2.357rem;
     }
   }
