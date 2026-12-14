@@ -44,6 +44,15 @@ for (const [name, dir] of packages) {
   }
 }
 
+const rootReadme = readFileSync("README.md", "utf8");
+for (const term of ["Svelte", "31 components", "any-overlay", "DatePicker", "DataTable", "Pass Through"]) {
+  if (!rootReadme.includes(term)) problems.push(`root README must mention "${term}"`);
+}
+for (const asset of ["assets/readme/showcase-light.png", "assets/readme/showcase-dark.png", "assets/readme/docs-dark.png"]) {
+  if (!rootReadme.includes(asset)) problems.push(`root README is missing screenshot reference ${asset}`);
+  if (!existsSync(asset)) problems.push(`root README screenshot does not exist: ${asset}`);
+}
+
 const exampleReadme = readFileSync("packages/examples/README.md", "utf8");
 if (!exampleReadme.includes("27 components")) problems.push("examples: README component count is stale");
 if (exampleReadme.includes("14 components")) problems.push("examples: README still says 14 components");
