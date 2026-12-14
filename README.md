@@ -8,7 +8,7 @@
 **Rich Web Components. Any Framework.**
 
 AnywhereUI is a set of customizable [Web Components](https://www.webcomponents.org/introduction)
-built with [Stencil](https://stenciljs.com/), with thin bindings for Angular, React and Vue.
+built with [Stencil](https://stenciljs.com/), with thin bindings for Angular, React, Vue and Svelte.
 Style it once with CSS variables and use it everywhere — no framework lock-in.
 
 <picture>
@@ -25,11 +25,14 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 
 ## Features
 
-- Framework agnostic Web Components — use them in Angular, React, Vue or plain HTML
-- Rich components: dropdowns, listbox, multiselect, virtual scroller, tab view and more
+- Framework agnostic Web Components — use them in Angular, React, Vue, Svelte or plain HTML
+- 31 components: DatePicker, DataTable, Tree, Accordion, TabView, Dropdown, MultiSelect, overlays, navigation and more
+- Shared `any-overlay` engine with automatic positioning, flip and selectable open/close animations
+- Inputs themed through shared `--input*` tokens in light and dark mode
 - Theming through CSS variables and shadow parts: 8 color themes, light and dark modes
+- Pass Through (`pt`) and fully unstyled modes
 - Accessible, keyboard friendly and written in TypeScript
-- Small bindings for Angular, React and Vue on top of the same core
+- Small bindings for Angular, React, Vue and Svelte on top of the same core
 
 ## Packages
 
@@ -110,6 +113,26 @@ createApp(App).use(AnywhereUIVue).mount("#app");
 <any-button label="Hello"></any-button>
 ```
 
+### Svelte
+
+```bash
+npm i @anywhere-ui/core @anywhere-ui/svelte
+```
+
+```ts
+// main.ts
+import { setupAnywhereUISvelte } from "@anywhere-ui/svelte";
+
+setupAnywhereUISvelte();
+```
+
+```svelte
+<script lang="ts">
+  import { AnyButton } from "@anywhere-ui/svelte";
+</script>
+
+<AnyButton label="Hello" />
+```
 ## Theming
 
 Components consume the theme through CSS variables, so you can override just what you need:
@@ -130,8 +153,11 @@ or the theme sources in [`packages/core/src/themes`](packages/core/src/themes).
 
 ## Components
 
-`Checkbox` · `Dropdown` · `InputSwitch` · `InputText` · `InputTextarea` · `InputNumber` · `Listbox` ·
-`MultiSelect` · `RadioButton` · `Button` · `VirtualScroller` · `TabView` · `Badge` · `RippleEffect`
+`Checkbox` · `Dropdown` · `InputSwitch` · `InputText` · `InputTextarea` · `InputNumber` ·
+`DatePicker` · `Listbox` · `MultiSelect` · `RadioButton` · `Button` · `VirtualScroller` ·
+`Paginator` · `ConfirmDialog` · `Skeleton` · `ProgressBar` · `Accordion` · `Tree` ·
+`DataTable` · `TabView` · `Badge` · `RippleEffect` · `Dialog` · `Drawer` · `Tooltip` ·
+`Popover` · `Menu` · `Menubar` · `Breadcrumb` · `ContextMenu` · `Toast`
 
 Every component is documented with live examples, an API table, events, CSS custom properties and
 shadow parts:
