@@ -35,9 +35,11 @@ app.use(AnywhereUIVue as any, {
 });
 ```
 
-| Config         | Type    | Default | Description                               |
-| -------------- | ------- | ------- | ----------------------------------------- |
-| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components. |
+| Config         | Type    | Default | Description                                             |
+| -------------- | ------- | ------- | ------------------------------------------------------- |
+| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components.               |
+| `unstyled`     | boolean | `false` | Disables component styling so you can supply your own.  |
+| `pt`           | object  | —       | Global Pass Through options keyed by component section. |
 
 ## Usage
 
@@ -60,6 +62,28 @@ const accepted = ref(false);
   <AnyButton label="Save" @a-on-click="save" />
 </template>
 ```
+
+## Overlays
+
+Dropdown and MultiSelect expose a controlled `isOpened` prop and `open()` / `close()` methods.
+DatePicker uses `visible` with `visibleChange`:
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const open = ref(false);
+const dateOpen = ref(false);
+</script>
+
+<template>
+  <AnyDropdown :is-opened="open" placeholder="Select a framework" />
+  <AnyDatePicker :visible="dateOpen" @visible-change="dateOpen = $event.detail" />
+</template>
+```
+
+`showAnimation` and `hideAnimation` accept the shared animation names (default
+`fadeScaleIn` / `fadeScaleOut`).
 
 ## Events
 

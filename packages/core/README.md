@@ -24,8 +24,11 @@ npm install @anywhere-ui/core
 ## Features
 
 - Small, lazily loaded Web Components with no framework runtime
-- Form, data, overlay, message and navigation components
-- Accessible overlays with focus trapping, Escape dismissal and scroll locking
+- 31 production components: forms, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation and messages
+- Shared overlay engine with automatic positioning, flip and open/close animations
+- Controlled overlays with `isOpened`/`visible` state plus `open()` and `close()` methods
+- Inputs themed through `--inputBgColor`, `--inputBorder`, `--inputPadding`, `--inputFocusBorderColor` and `--inputIconColor`
+- Accessible overlays with focus handling, Escape dismissal and scroll locking
 - Theming through CSS variables
 - Light and dark themes, RTL and reduced-motion support
 - Pass Through (`pt`) and fully unstyled modes
@@ -69,6 +72,91 @@ import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
 defineCustomElements();
 ```
 
+## Overlays
+
+Dropdown, MultiSelect and DatePicker use the shared `any-overlay` component for positioning,
+width, outside clicks, Escape handling and animation. Popovers, tooltips, dialogs, drawers and
+overlays use the common overlay foundation.
+
+`showAnimation` and `hideAnimation` accept any of:
+
+| Animation     | Values                                                        |
+| ------------- | ------------------------------------------------------------- |
+| Fade / scale  | `fadeScaleIn`, `fadeScaleOut` (default)                       |
+| Fade          | `fadeIn`, `fadeOut`                                           |
+| Grow          | `growDown`, `growUp`                                          |
+| Rotate        | `rotateYDown`, `rotateYUp`                                    |
+| Slide + fade  | `slideDownFadeIn`, `slideDownFadeOut`, `slideUpFadeIn`, `slideUpFadeOut` |
+
+```html
+<any-dropdown
+  show-animation="slideDownFadeIn"
+  hide-animation="slideDownFadeOut"
+></any-dropdown>
+```
+
+### Controlled overlays
+
+Dropdown and MultiSelect expose a controlled `isOpened` property and `open()` / `close()` methods:
+
+```html
+<any-dropdown id="framework" placeholder="Select a framework"></any-dropdown>
+
+<script>
+  const dropdown = document.querySelector("#framework");
+  await dropdown.open();
+  await dropdown.close();
+</script>
+```
+
+DatePicker uses `visible` and emits `visibleChange`:
+
+```html
+<any-date-picker selection-mode="range"></any-date-picker>
+
+<script>
+  const picker = document.querySelector("any-date-picker");
+  picker.addEventListener("visibleChange", (event) => {
+    console.log("calendar open:", event.detail);
+  });
+</script>
+```
+
+DatePicker supports single and range selection, min/max dates, disabled dates, locale and
+first-day-of-week settings.
+
+## Global configuration
+
+Use `setupConfig` before rendering to configure ripple effects, global unstyled mode and global
+Pass Through options:
+
+```ts
+import { setupConfig } from "@anywhere-ui/core";
+
+setupConfig({
+  rippleEffect: true,
+  unstyled: false,
+  // pt: global Pass Through options keyed by component and section,
+});
+```
+
+## Pass Through and unstyled
+
+Every component supports `pt` overrides per section and an `unstyled` property. The same options can
+be set globally through `setupConfig({ unstyled: true, pt: { ... } })`, or per element:
+
+```html
+<any-button id="save" unstyled label="Save"></any-button>
+
+<script>
+  const button = document.querySelector("#save");
+  button.pt = { root: { class: "my-button" } };
+</script>
+```
+
+See the [Pass Through documentation](https://adaleks.github.io/anywhere-ui-showcase-production/#/pass-through)
+for the section list of each component.
+
 ## Framework bindings
 
 The core package works with plain HTML and JavaScript. These packages add typed wrappers and framework-specific event/property handling:
@@ -85,6 +173,23 @@ The core package works with plain HTML and JavaScript. These packages add typed 
 - GitHub: [@gjovanovicst](https://github.com/gjovanovicst)
 - Organization: [Adaleks Technology](https://github.com/adaleks)
 - LinkedIn: [goran-jovanović](https://www.linkedin.com/in/goran-jovanovi%C4%87-11a51456)
+
+## Development
+
+```bash
+npm install
+npm start                 # showcase on http://127.0.0.1:3333
+npm run build             # core + framework bindings
+npm test                  # unit tests
+npm run test:e2e          # browser tests
+npm run audit:showcase
+npm run audit:pt
+npm run audit:inputs
+npm run audit:packages
+```
+
+Pass Through previews are anatomy mockups: each section is rendered visibly at once and verified by
+`test:pt`, including exact hover highlighting.
 
 ## Contributing
 

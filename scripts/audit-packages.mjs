@@ -8,6 +8,13 @@ const packages = [
   ["angular", "packages/angular/projects/anywhere-ui"],
 ];
 const problems = [];
+const required = {
+  core: ["showAnimation", "hideAnimation", "setupConfig", "isOpened", "fadeScaleIn"],
+  react: ["unstyled", "isOpened", "showAnimation"],
+  vue: ["unstyled", "isOpened", "showAnimation"],
+  angular: ["unstyled", "isOpened", "Angular 22"],
+  svelte: ["showAnimation", "isOpened"],
+};
 
 for (const [name, dir] of packages) {
   const pkgPath = `${dir}/package.json`;
@@ -32,7 +39,14 @@ for (const [name, dir] of packages) {
   for (const stale of ["AnywhereUIVueVue", "rootComponent", "WEB Components"]) {
     if (readme.includes(stale)) problems.push(`${name}: README contains stale text "${stale}"`);
   }
+  for (const term of required[name] ?? []) {
+    if (!readme.includes(term)) problems.push(`${name}: README must document "${term}"`);
+  }
 }
+
+const exampleReadme = readFileSync("packages/examples/README.md", "utf8");
+if (!exampleReadme.includes("27 components")) problems.push("examples: README component count is stale");
+if (exampleReadme.includes("14 components")) problems.push("examples: README still says 14 components");
 
 const core = JSON.parse(readFileSync("packages/core/package.json", "utf8"));
 if (core.homepage !== "https://adaleks.github.io/anywhere-ui-showcase-production") {

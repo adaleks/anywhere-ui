@@ -37,9 +37,11 @@ setupAnywhereUIReact({
 });
 ```
 
-| Config         | Type    | Default | Description                               |
-| -------------- | ------- | ------- | ----------------------------------------- |
-| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components. |
+| Config         | Type    | Default | Description                                             |
+| -------------- | ------- | ------- | ------------------------------------------------------- |
+| `rippleEffect` | boolean | `true`  | Adds the ripple effect to the components.               |
+| `unstyled`     | boolean | `false` | Disables component styling so you can supply your own.  |
+| `pt`           | object  | —       | Global Pass Through options keyed by component section. |
 
 ## Usage
 
@@ -67,6 +69,26 @@ export function Form() {
   );
 }
 ```
+
+## Overlays
+
+Dropdown and MultiSelect expose a controlled `isOpened` prop. DatePicker uses `visible` and
+`onVisibleChange`:
+
+```tsx
+const [open, setOpen] = React.useState(false);
+const [dateOpen, setDateOpen] = React.useState(false);
+
+<AnyDropdown isOpened={open} placeholder="Select a framework" />
+<AnyDatePicker
+  visible={dateOpen}
+  onVisibleChange={(event) => setDateOpen(event.detail)}
+/>
+```
+
+The wrappers also forward the core `open()` and `close()` methods through component refs.
+`showAnimation` and `hideAnimation` accept the shared animation names (default
+`fadeScaleIn` / `fadeScaleOut`).
 
 ## Events
 

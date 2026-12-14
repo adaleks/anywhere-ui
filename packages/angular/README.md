@@ -1,29 +1,34 @@
 # AnywhereUI - Angular
 
-Angular has a pretty good story for integration with web components but there are a few issues with the developer experience. If you want to know what the story is without the bindings go here: https://stenciljs.com/docs/angular.
+Angular bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). The package wraps the Web
+Components as Angular components with typed inputs, outputs and `ngModel` support.
 
-With bindings the web components get wrapped in an Angular component and then immediately become available as Angular Components. Some of the advantages of doing this are that you get types for your components and you also get the ability to use ngmodel on inputs. Your developers then consuming your web components from Angular applications import an actual Angular Library and to them it feels as though they are interacting with Angular components.
+The npm package documentation lives in
+[`projects/anywhere-ui/README.md`](./projects/anywhere-ui/README.md). It covers installation, styles,
+`AnywhereUiModule`, global configuration and controlled overlays for Angular 22+.
 
 ## Build
 
-Run:
+From the repository root:
 
 ```bash
-ng build anywhere-ui
+npm run build.framework-bindings
 ```
 
-to build the project. The build artifacts will be stored in the `dist/` directory.
+or from this workspace:
 
-## How to release a new version
+```bash
+npm -w @anywhere-ui/angular run build
+```
 
-- Build the core package
-- Run build on this package
-- After building your library with `ng build anywhere-ui`, go to the dist folder `cd dist/anywhere-ui` and run `npm publish`.
+The build artifacts are written to `projects/anywhere-ui/dist/` and the Angular library is copied to
+`dist/anywhere-ui/`.
 
-## Running unit tests
+## Documentation
 
-Run `ng test anywhere-ui` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- [Component showcase and API docs](https://adaleks.github.io/anywhere-ui-showcase-production/)
+- [Interactive Angular examples](https://adaleks.github.io/anywhere-ui-examples-production/angular/)
 
-## Further help
+## License
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+MIT © [Adaleks Technology](https://github.com/adaleks)
