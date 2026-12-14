@@ -243,7 +243,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] No horizontal page/content scroll at 320–768px, including Drawer content and docs tabs.
 - [ ] HTML and JavaScript code tabs are present where the demo uses an API/event.
 - [ ] Light and dark themes both look intentional; reduced-motion rules exist.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 
@@ -251,7 +251,11 @@ These are mandatory for every new component and showcase section:
 
 - **Disabled means disabled end-to-end.** A disabled component must block opening, selection, keyboard activation, clearing and API calls from every entry point. Add a regression test for it.
 - **Reuse the package primitives.** Do not use native inputs, checkboxes, selects or buttons when an `any-*` component exists. Use `any-input-text`, `any-checkbox`, `any-dropdown`, `any-button`, etc.
-- **Reuse the overlay foundation.** Popovers, date pickers, selects and menus must use the shared `OverlayController`/`overlayStack` (portal, placement, outside click, Escape, focus restore, z-index and scroll lock). Do not create ad-hoc absolute/fixed panels.
+- **Form controls use the shared input skin.** Inputs, selects and dropdown labels must use `any-inputtext` and the `--inputBgColor`, `--inputBorder`, `--inputPadding`, `--inputFocusBorderColor` and `--inputIconColor` tokens. No hardcoded light-theme colors; `audit:inputs` guards this.
+- **Anchored overlays use `any-overlay`.** Dropdown, MultiSelect, DatePicker and future anchored selects must render `any-overlay` with `showAnimation`/`hideAnimation` instead of custom panels. The default is `fadeScaleIn` / `fadeScaleOut`; grow, rotate, fade and slide variants are supported.
+- **Interactive PT previews open by default.** Use `PT_DEMOS` props or `setup` to open the component after hydration (for example DatePicker `visible: true`), so the preview is not empty.
+- **Form demos are centered and compact.** Demo inputs use the same width as Dropdown/MultiSelect and sit centered in the showcase card.
+- **Modal overlays use `OverlayController`.** Dialog, Drawer and other modal surfaces use `OverlayController`/`overlayStack` for portal, focus, Escape and scroll lock. Anchored dropdown-style panels use `any-overlay`.
 - **Basic and HTML tabs are different artifacts.** `basic` is the minimal copy-paste tag; `html` is the full surrounding example with wrapper, real attributes and content. They must never be identical.
 - **Demo JavaScript must be executable.** Every `javascript` code tab needs the actual data, DOM lookup and event/API call needed to reproduce the example, like the older Dropdown/Checkbox demos. No `...` placeholders or empty strings for audited components.
 - **PT previews must be non-empty.** Overlay components use inline mock previews; `audit:pt` and `test:pt` guard every Pass Through page.

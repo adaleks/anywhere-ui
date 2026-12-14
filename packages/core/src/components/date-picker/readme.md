@@ -27,6 +27,7 @@
 | `styleClass`     | `style-class`       | Style class of the component.                                           | `string`                          | `null`                                                            |
 | `unstyled`       | `unstyled`          | Removes the default styles. Falls back to the global `unstyled` config. | `boolean`                         | `undefined`                                                       |
 | `value`          | `value`             | Selected date, or an array of two dates in range mode.                  | `Date \| Date[] \| string`        | `null`                                                            |
+| `visible`        | `visible`           | Controls calendar visibility.                                           | `boolean`                         | `false`                                                           |
 
 
 ## Events
@@ -48,9 +49,14 @@
  - [date-picker-minmax](../app-showcase/pages/date-picker/date-picker-minmax)
  - [date-picker-range](../app-showcase/pages/date-picker/date-picker-range)
 
+### Depends on
+
+- [any-overlay](../overlay)
+
 ### Graph
 ```mermaid
 graph TD;
+  any-date-picker --> any-overlay
   date-picker-basic --> any-date-picker
   date-picker-disabled --> any-date-picker
   date-picker-footer --> any-date-picker

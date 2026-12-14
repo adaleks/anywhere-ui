@@ -27,6 +27,7 @@ graph TD;
   date-picker-minmax --> app-docsectiontext
   date-picker-minmax --> any-date-picker
   date-picker-minmax --> app-code
+  any-date-picker --> any-overlay
   app-code --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect

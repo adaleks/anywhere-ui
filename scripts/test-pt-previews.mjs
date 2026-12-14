@@ -28,6 +28,14 @@ for (const component of COMPONENTS) {
   if (state.html < 20 || state.height < 10 || state.rows === 0) {
     problems.push(`${component.name}: blank PT preview (${JSON.stringify(state)})`);
   }
+  if (component.name === "DatePicker") {
+    const open = await page.evaluate(() => {
+      const host = document.querySelector(".pt-demo__preview any-date-picker");
+      const panel = host?.shadowRoot?.querySelector(".any-date-picker-panel");
+      return !!panel && panel.getBoundingClientRect().height > 10;
+    });
+    if (!open) problems.push("DatePicker: PT calendar is not open by default");
+  }
 }
 
 await browser.close();

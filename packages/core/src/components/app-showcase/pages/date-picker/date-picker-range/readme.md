@@ -27,6 +27,7 @@ graph TD;
   date-picker-range --> app-docsectiontext
   date-picker-range --> any-date-picker
   date-picker-range --> app-code
+  any-date-picker --> any-overlay
   app-code --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect

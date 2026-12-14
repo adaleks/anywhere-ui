@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T22:12:32",
+  "timestamp": "2026-12-14T00:39:18",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -5454,6 +5454,35 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "visible",
+          "reflectToAttr": false,
+          "docs": "Controls calendar visibility.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [],
@@ -5505,8 +5534,13 @@
         "date-picker-minmax",
         "date-picker-range"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "any-overlay"
+      ],
       "dependencyGraph": {
+        "any-date-picker": [
+          "any-overlay"
+        ],
         "date-picker-basic": [
           "any-date-picker"
         ],
@@ -7542,10 +7576,10 @@
           "docsTags": [
             {
               "name": "default",
-              "text": "\"growUp\""
+              "text": "\"fadeScaleOut\""
             }
           ],
-          "default": "\"growUp\"",
+          "default": "\"fadeScaleOut\"",
           "values": [
             {
               "type": "string"
@@ -7837,10 +7871,10 @@
           "docsTags": [
             {
               "name": "default",
-              "text": "\"growDown\""
+              "text": "\"fadeScaleIn\""
             }
           ],
-          "default": "\"growDown\"",
+          "default": "\"fadeScaleIn\"",
           "values": [
             {
               "type": "string"
@@ -14176,10 +14210,10 @@
           "docsTags": [
             {
               "name": "default",
-              "text": "\"growUp\""
+              "text": "\"fadeScaleOut\""
             }
           ],
-          "default": "\"growUp\"",
+          "default": "\"fadeScaleOut\"",
           "values": [
             {
               "type": "string"
@@ -14500,10 +14534,10 @@
           "docsTags": [
             {
               "name": "default",
-              "text": "\"growDown\""
+              "text": "\"fadeScaleIn\""
             }
           ],
-          "default": "\"growDown\"",
+          "default": "\"fadeScaleIn\"",
           "values": [
             {
               "type": "string"
@@ -14980,10 +15014,10 @@
           "docsTags": [
             {
               "name": "default",
-              "text": "\"growUp\""
+              "text": "\"fadeScaleOut\""
             }
           ],
-          "default": "\"growUp\"",
+          "default": "\"fadeScaleOut\"",
           "values": [
             {
               "type": "string"
@@ -15009,10 +15043,10 @@
           "docsTags": [
             {
               "name": "default",
-              "text": "\"growDown\""
+              "text": "\"fadeScaleIn\""
             }
           ],
-          "default": "\"growDown\"",
+          "default": "\"fadeScaleIn\"",
           "values": [
             {
               "type": "string"
@@ -15159,11 +15193,15 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "any-date-picker",
         "any-dropdown",
         "any-multiselect"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-date-picker": [
+          "any-overlay"
+        ],
         "any-dropdown": [
           "any-overlay"
         ],
@@ -26005,6 +26043,9 @@
           "any-date-picker",
           "app-code"
         ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
         "app-code": [
           "any-button"
         ],
@@ -26088,6 +26129,9 @@
           "app-docsectiontext",
           "any-date-picker",
           "app-code"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "app-code": [
           "any-button"
@@ -26173,6 +26217,9 @@
           "any-date-picker",
           "app-code"
         ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
         "app-code": [
           "any-button"
         ],
@@ -26256,6 +26303,9 @@
           "app-docsectiontext",
           "any-date-picker",
           "app-code"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "app-code": [
           "any-button"
@@ -26341,6 +26391,9 @@
           "any-date-picker",
           "app-code"
         ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
         "app-code": [
           "any-button"
         ],
@@ -26424,6 +26477,9 @@
           "app-docsectiontext",
           "any-date-picker",
           "app-code"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "app-code": [
           "any-button"

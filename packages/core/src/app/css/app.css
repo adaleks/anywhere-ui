@@ -1163,6 +1163,28 @@ pre[class*=language-] code {
   color: var(--orange-700, #c2410c);
 }
 
+any-date-picker {
+  width: 18rem;
+  max-width: 100%;
+}
+
+ms-basic .full-card,
+ms-template .full-card,
+ms-virtual .full-card {
+  display: flex;
+  justify-content: center;
+}
+
+date-picker-basic .full-card,
+date-picker-disabled .full-card,
+date-picker-footer .full-card,
+date-picker-locale .full-card,
+date-picker-minmax .full-card,
+date-picker-range .full-card {
+  display: flex;
+  justify-content: center;
+}
+
 @media screen and (max-width: 960px) {
   app-docsection-nav {
     display: none !important;

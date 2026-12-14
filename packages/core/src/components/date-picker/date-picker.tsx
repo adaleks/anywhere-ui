@@ -12,7 +12,6 @@ import {
 import { config } from "../../global/config";
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
-import { OverlayController } from "../../utils/overlay";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDatePickerPassThroughOptions } from "./date-picker-pt";
 
@@ -103,15 +102,14 @@ export class DatePicker {
   /** Emitted when the calendar opens or closes. */
   @Event({ composed: false }) visibleChange: EventEmitter<boolean>;
 
-  @State() private visible = false;
+  /** Controls calendar visibility. */
+  @Prop({ mutable: true }) visible: boolean = false;
   @State() private viewDate = new Date();
   @State() private pendingStart: Date | null = null;
   @State() private hoverDate: Date | null = null;
   @State() private viewMode: "days" | "months" | "years" = "days";
 
   private isUnstyled = false;
-  private overlay?: OverlayController;
-  private panelElement?: HTMLElement;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -124,33 +122,25 @@ export class DatePicker {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
     });
-    if (this.panelElement) {
-      this.overlay = new OverlayController({
-        panel: this.panelElement,
-        anchor: this.element.shadowRoot?.querySelector<HTMLElement>(".any-date-picker-input"),
-        portal: false,
-        placement: "bottom-start",
-        offset: 6,
-        autoFocus: false,
-        focusTrap: false,
-        scrollLock: false,
-        restoreFocus: false,
-        dismissOnOutsideClick: true,
-        dismissOnEscape: true,
-        onOpen: () => {
-          this.visible = true;
-          this.visibleChange.emit(true);
-        },
-        onClose: () => {
-          this.visible = false;
-          this.visibleChange.emit(false);
-        },
-      });
-    }
   }
 
   disconnectedCallback() {
-    this.overlay?.destroy();
+    this.removeDocumentListener();
+  }
+
+  private onDocumentPointerDown = (event: PointerEvent) => {
+    if (!this.visible) return;
+    if (!event.composedPath().includes(this.element)) {
+      this.close();
+    }
+  };
+
+  private addDocumentListener() {
+    document.addEventListener("pointerdown", this.onDocumentPointerDown);
+  }
+
+  private removeDocumentListener() {
+    document.removeEventListener("pointerdown", this.onDocumentPointerDown);
   }
 
   @Watch("unstyled")
@@ -177,9 +167,11 @@ export class DatePicker {
   /** Opens the calendar. */
   async show() {
     if (this.disabled || this.readonly || this.visible) return;
+    this.visible = true;
     this.viewMode = "days";
     this.hoverDate = null;
-    this.overlay?.open();
+    this.addDocumentListener();
+    this.visibleChange.emit(true);
   }
 
   /** Closes the calendar. */
@@ -190,7 +182,8 @@ export class DatePicker {
   /** Toggles the calendar. */
   async toggle() {
     if (this.disabled || this.readonly) return;
-    this.overlay?.toggle();
+    if (this.visible) this.close();
+    else await this.show();
   }
 
   /** Clears the selected value. */
@@ -202,7 +195,10 @@ export class DatePicker {
   }
 
   private close() {
-    this.overlay?.close();
+    if (!this.visible) return;
+    this.visible = false;
+    this.removeDocumentListener();
+    this.visibleChange.emit(false);
   }
 
   private rangeValue(): Date[] {
@@ -444,7 +440,7 @@ export class DatePicker {
             {...inputPT.attrs}
             id={this.inputId}
             part={classNames("input", inputPT.part)}
-            class={classNames("any-date-picker-input", inputPT.class)}
+            class={classNames("any-date-picker-input any-inputtext any-corner-all", inputPT.class)}
             type="text"
             readonly
             value={this.formatValue()}
@@ -477,10 +473,14 @@ export class DatePicker {
           </button>
         </div>
 
-        <div
-          ref={(element) => (this.panelElement = element)}
-          hidden={!this.visible}
-          {...panelPT.attrs}
+        <any-overlay
+          target={this.element}
+          visible={this.visible}
+          showAnimation="fadeScaleIn"
+          hideAnimation="fadeScaleOut"
+        >
+          <div
+            {...panelPT.attrs}
             part={classNames("panel", panelPT.part)}
             class={classNames("any-date-picker-panel", panelPT.class)}
             role="dialog"
@@ -665,7 +665,8 @@ export class DatePicker {
                 </button>
               </div>
             )}
-        </div>
+          </div>
+        </any-overlay>
       </Host>
     );
   }

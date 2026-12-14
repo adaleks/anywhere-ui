@@ -442,14 +442,14 @@ export declare interface AnyDataTable extends Components.AnyDataTable {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value']
+  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value', 'visible']
 })
 @Component({
   selector: 'any-date-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'inputId', 'locale', 'maxDate', 'minDate', 'placeholder', 'pt', 'readonly', 'selectionMode', 'showButtonBar', 'styleClass', 'unstyled', 'value', 'visible'],
   outputs: ['valueChange', 'visibleChange'],
   standalone: false
 })

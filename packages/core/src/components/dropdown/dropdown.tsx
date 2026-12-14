@@ -118,12 +118,12 @@ export class AnyDropdown {
   /**
    * Keyframe name the show animation.
    */
-  @Prop() showAnimation?: string = "growDown";
+  @Prop() showAnimation?: string = "fadeScaleIn";
 
   /**
    * Transition options of the hide animation.
    */
-  @Prop() hideAnimation?: string = "growUp";
+  @Prop() hideAnimation?: string = "fadeScaleOut";
 
   /**
    * Index of the element in tabbing order.
