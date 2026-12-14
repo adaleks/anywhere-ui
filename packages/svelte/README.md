@@ -1,8 +1,8 @@
 # @anywhere-ui/svelte
 
-Svelte 5 bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). The package ships
-wrapper components for the core form, overlay and navigation set; any remaining `any-*` element can
-still be used directly with the generated native types.
+Svelte 5 bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). Every public AnywhereUI
+component has a wrapper component with Svelte-native props, events and bindings. Raw `any-*` tags
+remain available for custom markup with the generated native types.
 
 ## Documentation
 
@@ -70,14 +70,16 @@ Every wrapper supports:
 ## Components
 
 `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyInputSwitch`, `AnyCheckbox`,
-`AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyTabView`,
-`AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyRippleEffect`, `AnyDialog`, `AnyDrawer`,
-`AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`, `AnyToast`.
+`AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
+`AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyRippleEffect`, `AnyDialog`,
+`AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
+`AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyTree`, `AnyDataTable`, `AnyPaginator`,
+`AnyProgressBar`, `AnySkeleton` and `AnyConfirmDialog`.
 
-Components without a Svelte wrapper yet, such as `DatePicker`, `Accordion`, `Tree`, `DataTable`,
-`Paginator`, `ProgressBar`, `Skeleton` and `ConfirmDialog`, can be rendered as raw `any-*` tags. Use
-the shared `showAnimation` / `hideAnimation` values (default `fadeScaleIn` / `fadeScaleOut`) and the
-controlled overlay properties `isOpened` (Dropdown/MultiSelect) or `visible` (DatePicker).
+`AnyDatePicker` supports `bind:value` and `bind:visible`; `AnyConfirmDialog` supports
+`bind:visible`. Dropdown and MultiSelect expose the controlled `isOpened` prop and `open()` /
+`close()` methods. Overlay animation names are shared (`showAnimation` / `hideAnimation`, default
+`fadeScaleIn` / `fadeScaleOut`).
 
 ## Typing the raw custom elements
 

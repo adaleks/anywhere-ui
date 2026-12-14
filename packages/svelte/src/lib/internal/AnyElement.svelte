@@ -17,7 +17,7 @@
   }: {
     tag: string;
     props?: Record<string, any>;
-    model?: "value" | "checked" | "visible" | "both";
+    model?: "value" | "checked" | "visible" | "both" | "value-visible";
     detail?: "value" | "checked" | "raw";
     value?: any;
     checked?: any;
@@ -50,13 +50,13 @@
 
   $effect(() => {
     if (!element) return;
-    if (model === "value" || model === "both") {
+    if (model === "value" || model === "both" || model === "value-visible") {
       if (value !== undefined) element.value = value;
     }
     if (model === "checked" || model === "both") {
       if (checked !== undefined) element.checked = checked;
     }
-    if (model === "visible") {
+    if (model === "visible" || model === "value-visible") {
       if (visible !== undefined) element.visible = visible;
     }
   });
@@ -65,7 +65,7 @@
     if (!element) return;
     const cleanups: Array<() => void> = [];
 
-    if (model === "visible") {
+    if (model === "visible" || model === "value-visible") {
       const handler = (event: CustomEvent<boolean>) => {
         visible = !!event.detail;
         onVisibleChange?.(event);
@@ -74,10 +74,13 @@
       cleanups.push(() =>
         element.removeEventListener("visibleChange", handler)
       );
-    } else if (model) {
+    }
+    if (model === "value" || model === "both" || model === "value-visible" || model === "checked") {
       const handler = (event: CustomEvent) => {
         const payload = payloadOf(event);
-        if (model === "value" || model === "both") value = payload;
+        if (model === "value" || model === "both" || model === "value-visible") {
+          value = payload;
+        }
         if (model === "checked" || model === "both") {
           checked = event.detail?.checked ?? payload;
         }
