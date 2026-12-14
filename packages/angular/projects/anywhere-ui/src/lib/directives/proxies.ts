@@ -565,14 +565,15 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'hideAnimation', 'inputId', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll']
+  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
+  methods: ['open', 'close']
 })
 @Component({
   selector: 'any-dropdown',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'hideAnimation', 'inputId', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
   standalone: false
 })
@@ -914,14 +915,15 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'hideAnimation', 'inputId', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll']
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  methods: ['open', 'close']
 })
 @Component({
   selector: 'any-multiselect',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'hideAnimation', 'inputId', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'hideAnimation', 'inputId', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
   standalone: false
 })

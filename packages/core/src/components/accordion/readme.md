@@ -33,6 +33,17 @@
 |      | The default slot |
 
 
+## Shadow Parts
+
+| Part           | Description |
+| -------------- | ----------- |
+| `"content"`    |             |
+| `"header"`     |             |
+| `"panel"`      |             |
+| `"title"`      |             |
+| `"toggleIcon"` |             |
+
+
 ## Dependencies
 
 ### Used by

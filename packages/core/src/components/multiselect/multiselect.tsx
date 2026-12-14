@@ -4,6 +4,7 @@ import {
   Event,
   EventEmitter,
   Host,
+  Method,
   Listen,
   Prop,
   State,
@@ -63,7 +64,9 @@ export class AnyMultiselect {
 
   private isUnstyled = false;
 
-  @State() isOpened: boolean = false;
+  /** Controls overlay visibility. */
+  @Prop({ mutable: true }) isOpened: boolean = false;
+  private openedAt = 0;
   @State() focus: boolean;
 
   /**
@@ -259,6 +262,10 @@ export class AnyMultiselect {
     }
   }
 
+  @Watch("isOpened")
+  isOpenedChanged(opened: boolean) {
+    if (opened) this.openedAt = Date.now();
+  }
   @Watch("unstyled")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -268,7 +275,20 @@ export class AnyMultiselect {
     });
   }
 
+  /** Opens the overlay. */
+  @Method()
+  async open(): Promise<void> {
+    if (this.disabled || this.readonly) return;
+    this.isOpened = true;
+  }
+
+  /** Closes the overlay. */
+  @Method()
+  async close(): Promise<void> {
+    this.isOpened = false;
+  }
   componentDidLoad() {
+    if (this.isOpened) this.openedAt = Date.now();
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
@@ -342,6 +362,7 @@ export class AnyMultiselect {
   }
 
   handleOutsideClick = (event: MouseEvent) => {
+    if (Date.now() - this.openedAt < 250) return;
     const overlayElement = this.element.shadowRoot
       .querySelector("any-overlay")
       ?.shadowRoot.querySelector(".any-overlay");

@@ -313,6 +313,7 @@ export const AnyDrawer: StencilVueComponent<JSX.AnyDrawer> = /*@__PURE__*/ defin
 
 
 export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDropdown, JSX.AnyDropdown["value"]>('any-dropdown', undefined, [
+  'isOpened',
   'options',
   'optionLabel',
   'inputId',
@@ -576,6 +577,7 @@ export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ def
 
 
 export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]>('any-multiselect', undefined, [
+  'isOpened',
   'anyStyle',
   'pt',
   'unstyled',

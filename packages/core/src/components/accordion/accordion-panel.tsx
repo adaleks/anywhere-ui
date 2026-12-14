@@ -37,20 +37,21 @@ export class AccordionPanel {
         style={rootPT.style || this.anyStyle}
         part={classNames("root", rootPT.part)}
       >
-        <div class="any-accordion-panel">
+        <div class="any-accordion-panel" part="panel">
           <button
             type="button"
             class="any-accordion-header"
+            part="header"
             aria-expanded={`${this.selected}`}
             disabled={this.disabled}
             onClick={() => this.aOnToggle.emit({ panel: this.element })}
           >
-            <span class={classNames("any-accordion-title", titlePT.class)}>{this.header}</span>
-            <span class={classNames("any-accordion-icon", iconPT.class)} aria-hidden="true">
+            <span class={classNames("any-accordion-title", titlePT.class)} part="title">{this.header}</span>
+            <span class={classNames("any-accordion-icon", iconPT.class)} part="toggleIcon" aria-hidden="true">
               {this.selected ? "−" : "+"}
             </span>
           </button>
-          <div class={classNames("any-accordion-content", contentPT.class)} hidden={!this.selected}>
+          <div class={classNames("any-accordion-content", contentPT.class)} part="content" hidden={!this.selected}>
             <slot></slot>
           </div>
         </div>

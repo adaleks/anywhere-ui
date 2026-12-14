@@ -99,3 +99,26 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.pt-demo__preview > any-accordion,
+.pt-demo__preview > any-tab-view,
+.pt-demo__preview > any-data-table,
+.pt-demo__preview > any-tree,
+.pt-demo__preview > any-paginator,
+.pt-demo__preview > any-progress-bar,
+.pt-demo__preview > any-skeleton,
+.pt-demo__preview > any-input-textarea,
+.pt-demo__preview > any-virtual-scroller {
+  width: 100%;
+  min-width: 0;
+}
+.pt-demo__preview > any-dropdown,
+.pt-demo__preview > any-multiselect,
+.pt-demo__preview > any-listbox {
+  width: 18rem;
+  min-width: 18rem;
+}
+.pt-demo__preview--overlay {
+  min-height: 26rem;
+  align-items: flex-start;
+  padding-top: 2rem;
+}

@@ -26,6 +26,7 @@ MultiSelect is used to select multiple items from a collection.
 | `group`               | `group`                 | Whether to display options as grouped when nested options are provided                        | `boolean`                          | `false`                                        |
 | `hideAnimation`       | `hide-animation`        | Transition options for the hide animation.                                                    | `string`                           | `"fadeScaleOut"`                               |
 | `inputId`             | `input-id`              | Identifier of the focus input to match a label defined for the component.                     | `string`                           | `` `any-ms-${multiselectIds++}` ``             |
+| `isOpened`            | `is-opened`             | Controls overlay visibility.                                                                  | `boolean`                          | `false`                                        |
 | `name`                | `name`                  | Name of the dropdown input.                                                                   | `string`                           | `this.inputId`                                 |
 | `optionGroupChildren` | `option-group-children` | Name of the options field of an option group.                                                 | `string`                           | `"items"`                                      |
 | `optionLabel`         | `option-label`          | Name of the label field of an option                                                          | `string`                           | `"label"`                                      |
@@ -55,6 +56,29 @@ MultiSelect is used to select multiple items from a collection.
 | `aOnPanelShow`      | Callback to invoke when dropdown overlay gets visible        | `CustomEvent<any>` |
 | `aOnPanelShowStart` | Callback to invoke when dropdown overlay before gets visible | `CustomEvent<any>` |
 | `valueChange`       | Callback to invoke when value of dropdown changes            | `CustomEvent<any>` |
+
+
+## Methods
+
+### `close() => Promise<void>`
+
+Closes the overlay.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `open() => Promise<void>`
+
+Opens the overlay.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
 
 
 ## Slots
