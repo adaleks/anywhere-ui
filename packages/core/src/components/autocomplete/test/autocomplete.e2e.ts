@@ -59,7 +59,7 @@ test.describe("any-autocomplete", () => {
     await expect(autocomplete.locator(".any-autocomplete-panel")).toBeHidden();
   });
 
-  test("commits custom values and blocks disabled opening", async ({ page }) => {
+  test("commits custom values", async ({ page }) => {
     await setup(page, { allowCustom: true });
     const autocomplete = page.locator("any-autocomplete");
     const input = autocomplete.locator(".any-autocomplete-input");
@@ -67,7 +67,9 @@ test.describe("any-autocomplete", () => {
     await input.fill("Custom value");
     await input.press("Enter");
     await expect(input).toHaveValue("Custom value");
+  });
 
+  test("blocks opening when disabled", async ({ page }) => {
     await setup(page, { disabled: true });
     const disabled = page.locator("any-autocomplete");
     await expect(disabled.locator(".any-autocomplete-input")).toBeDisabled();

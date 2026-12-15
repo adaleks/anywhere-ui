@@ -246,6 +246,7 @@ export class AnyAutocomplete {
   }
 
   private handleInput(event: Event) {
+    if (this.disabled || this.readonly) return;
     this.inputValue = (event.target as HTMLInputElement).value;
     this.activeIndex = -1;
     this.emitQuery();
@@ -258,6 +259,7 @@ export class AnyAutocomplete {
   }
 
   private handleFocus(event: FocusEvent) {
+    if (this.disabled || this.readonly) return;
     window.clearTimeout(this.blurTimer);
     this.aOnFocus.emit(event);
     if (this.inputValue.length >= this.minLength) {
