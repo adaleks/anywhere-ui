@@ -197,7 +197,16 @@ export const PT_DEMOS = {
       selectionMode: "single",
     },
   },
-  "any-date-picker": {
+  "any-autocomplete": {
+    html: `<any-autocomplete placeholder="Search a framework"></any-autocomplete>`,
+    props: {
+      options: [
+        { label: "React", value: "react" },
+        { label: "Vue", value: "vue" },
+        { label: "Angular", value: "angular" },
+      ],
+    },
+  },  "any-date-picker": {
     html: `<any-date-picker></any-date-picker>`,
     props: { value: new Date(2024, 5, 10), visible: true },
   },

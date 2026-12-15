@@ -17,6 +17,7 @@
     AnyTabPanel,
     AnyTabView,
     AnyVirtualScroller,
+    AnyAutocomplete,
     AnyDatePicker,
     AnyAccordion,
     AnyAccordionPanel,
@@ -58,6 +59,7 @@
     "tab-view": AnyTabView,
     "virtual-scroller": AnyVirtualScroller,
     badge: AnyBadge,
+    autocomplete: AnyAutocomplete,
     "date-picker": AnyDatePicker,
     accordion: AnyAccordion,
     tree: AnyTree,
@@ -245,12 +247,12 @@
       <div class="eyebrow">AnywhereUI × Svelte</div>
       <h1>Every component.<br /><em>Svelte native</em> feel.</h1>
       <p>
-        One playground for all 31 AnywhereUI components with the Svelte bindings: every option is
+        One playground for all 32 AnywhereUI components with the Svelte bindings: every option is
         live, every event is logged, and the same design language continues across the other
         frameworks.
       </p>
       <div class="hero-meta">
-        <span class="chip"><strong>31</strong> components</span>
+        <span class="chip"><strong>32</strong> components</span>
         <span class="chip">Svelte <strong>5</strong></span>
         <span class="chip">@anywhere-ui/svelte</span>
         <span class="chip">v{APP_VERSION}</span>
@@ -324,6 +326,12 @@
                   Click me
                   <AnyRippleEffect type={config["ripple-effect"].type} />
                 </div>
+              {:else if section.id === "autocomplete"}
+                <AnyAutocomplete
+                  {...propsFor(section)}
+                  onValueChange={(event) => handleValue(section, event)}
+                  onAOnQuery={(event) => append(section.id, "aOnQuery", event.detail)}
+                />
               {:else if section.id === "badge"}
                 <Comp {...config.badge} />
               {:else if section.id === "date-picker"}

@@ -16,6 +16,7 @@ import { AccordionDisabled as AccordionDisabledElement, defineCustomElement as d
 import { AccordionMultiple as AccordionMultipleElement, defineCustomElement as defineAccordionMultiple } from '@anywhere-ui/core/dist/components/accordion-multiple.js';
 import { AnyAccordion as AnyAccordionElement, defineCustomElement as defineAnyAccordion } from '@anywhere-ui/core/dist/components/any-accordion.js';
 import { AnyAccordionPanel as AnyAccordionPanelElement, defineCustomElement as defineAnyAccordionPanel } from '@anywhere-ui/core/dist/components/any-accordion-panel.js';
+import { AnyAutocomplete as AnyAutocompleteElement, defineCustomElement as defineAnyAutocomplete } from '@anywhere-ui/core/dist/components/any-autocomplete.js';
 import { AnyBadge as AnyBadgeElement, defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/components/any-badge.js';
 import { AnyBadgeOverlay as AnyBadgeOverlayElement, defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { AnyBreadcrumb as AnyBreadcrumbElement, defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
@@ -60,6 +61,7 @@ import { AppDocsectionNav as AppDocsectionNavElement, defineCustomElement as def
 import { AppDocsectiontext as AppDocsectiontextElement, defineCustomElement as defineAppDocsectiontext } from '@anywhere-ui/core/dist/components/app-docsectiontext.js';
 import { AppPtDemo as AppPtDemoElement, defineCustomElement as defineAppPtDemo } from '@anywhere-ui/core/dist/components/app-pt-demo.js';
 import { AppPttable as AppPttableElement, defineCustomElement as defineAppPttable } from '@anywhere-ui/core/dist/components/app-pttable.js';
+import { AutocompleteDemo as AutocompleteDemoElement, defineCustomElement as defineAutocompleteDemo } from '@anywhere-ui/core/dist/components/autocomplete-demo.js';
 import { BadgeInline as BadgeInlineElement, defineCustomElement as defineBadgeInline } from '@anywhere-ui/core/dist/components/badge-inline.js';
 import { BadgeNumbers as BadgeNumbersElement, defineCustomElement as defineBadgeNumbers } from '@anywhere-ui/core/dist/components/badge-numbers.js';
 import { BadgePositioned as BadgePositionedElement, defineCustomElement as defineBadgePositioned } from '@anywhere-ui/core/dist/components/badge-positioned.js';
@@ -184,7 +186,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -255,6 +257,29 @@ export const AnyAccordionPanel: StencilReactComponent<AnyAccordionPanelElement, 
       onAOnToggle: 'aOnToggle'
     } as AnyAccordionPanelEvents,
     defineCustomElement: defineAnyAccordionPanel,
+});
+
+export type AnyAutocompleteEvents = {
+  onValueChange: EventName<AnyAutocompleteCustomEvent<any>>,
+  onAOnQuery: EventName<AnyAutocompleteCustomEvent<{ query: string }>>,
+  onAOnFocus: EventName<AnyAutocompleteCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyAutocompleteCustomEvent<FocusEvent>>,
+  onAOnClear: EventName<AnyAutocompleteCustomEvent<void>>
+};
+
+export const AnyAutocomplete: StencilReactComponent<AnyAutocompleteElement, AnyAutocompleteEvents, Components.AnyAutocomplete> = /*@__PURE__*/ createComponent<AnyAutocompleteElement, AnyAutocompleteEvents, Components.AnyAutocomplete>({
+    tagName: 'any-autocomplete',
+    elementClass: AnyAutocompleteElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onValueChange: 'valueChange',
+      onAOnQuery: 'aOnQuery',
+      onAOnFocus: 'aOnFocus',
+      onAOnBlur: 'aOnBlur',
+      onAOnClear: 'aOnClear'
+    } as AnyAutocompleteEvents,
+    defineCustomElement: defineAnyAutocomplete,
 });
 
 export type AnyBadgeEvents = NonNullable<unknown>;
@@ -949,6 +974,17 @@ export const AppPttable: StencilReactComponent<AppPttableElement, AppPttableEven
     react: React,
     events: {} as AppPttableEvents,
     defineCustomElement: defineAppPttable,
+});
+
+export type AutocompleteDemoEvents = NonNullable<unknown>;
+
+export const AutocompleteDemo: StencilReactComponent<AutocompleteDemoElement, AutocompleteDemoEvents, Components.AutocompleteDemo> = /*@__PURE__*/ createComponent<AutocompleteDemoElement, AutocompleteDemoEvents, Components.AutocompleteDemo>({
+    tagName: 'autocomplete-demo',
+    elementClass: AutocompleteDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AutocompleteDemoEvents,
+    defineCustomElement: defineAutocompleteDemo,
 });
 
 export type BadgeInlineEvents = NonNullable<unknown>;

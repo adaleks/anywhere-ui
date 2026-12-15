@@ -256,3 +256,12 @@ date-picker-range .full-card {
   display: flex;
   justify-content: center;
 }
+autocomplete-demo .full-card {
+  display: flex;
+  justify-content: center;
+}
+
+autocomplete-demo any-autocomplete {
+  width: 18rem;
+  max-width: 100%;
+}

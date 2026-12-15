@@ -35,6 +35,13 @@ export const COMPONENTS = [
     description: "Multi line text input with auto resize and float labels.",
   },
   {
+    name: "AutoComplete",
+    path: "/autocomplete",
+    category: "Form",
+    icon: "fa-solid:search",
+    description: "Free-text suggestions with local or async filtering and custom values.",
+  },
+  {
     name: "DatePicker",
     path: "/date-picker",
     category: "Form",

@@ -1032,3 +1032,43 @@
   border-radius: 0.3rem;
   color: var(--textColor);
 }
+.pt-mock-autocomplete {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100%, 22rem);
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.pt-mock-autocomplete__input {
+  padding: var(--inputPadding);
+  border: var(--inputBorder);
+  border-radius: var(--borderRadius);
+  background: var(--inputBgColor);
+  color: var(--textColor);
+}
+
+.pt-mock-autocomplete__panel {
+  padding: 0.35rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.pt-mock-autocomplete__item,
+.pt-mock-autocomplete__loading,
+.pt-mock-autocomplete__empty {
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.3rem;
+  color: var(--textColor);
+}
+
+.pt-mock-autocomplete__loading,
+.pt-mock-autocomplete__empty {
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}

@@ -12,6 +12,7 @@ import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
 import Paginator from "./views/Paginator/Paginator.js";
 import DataTable from "./views/DataTable/DataTable.js";
 import DatePicker from "./views/DatePicker/DatePicker.js";
+import AutoComplete from "./views/AutoComplete/AutoComplete.js";
 import Tree from "./views/Tree/Tree.js";
 import Accordion from "./views/Accordion/Accordion.js";
 import ConfirmDialog from "./views/ConfirmDialog/ConfirmDialog.js";
@@ -210,6 +211,10 @@ const router = async () => {
     {
       path: "/input-number",
       view: InputNumber,
+    },
+    {
+      path: "/autocomplete",
+      view: AutoComplete,
     },
     {
       path: "/date-picker",

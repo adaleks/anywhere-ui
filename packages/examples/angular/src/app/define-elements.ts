@@ -11,6 +11,7 @@ import { defineCustomElement as defineBadgeOverlay } from "@anywhere-ui/core/dis
 import { defineCustomElement as defineBadge } from "@anywhere-ui/core/dist/components/any-badge.js";
 import { defineCustomElement as defineButton } from "@anywhere-ui/core/dist/components/any-button.js";
 import { defineCustomElement as defineCheckbox } from "@anywhere-ui/core/dist/components/any-checkbox.js";
+import { defineCustomElement as defineAutocomplete } from "@anywhere-ui/core/dist/components/any-autocomplete.js";
 import { defineCustomElement as defineDropdown } from "@anywhere-ui/core/dist/components/any-dropdown.js";
 import { defineCustomElement as defineInputNumber } from "@anywhere-ui/core/dist/components/any-input-number.js";
 import { defineCustomElement as defineInputSwitch } from "@anywhere-ui/core/dist/components/any-input-switch.js";
@@ -37,6 +38,7 @@ defineBadgeOverlay();
 defineBadge();
 defineButton();
 defineCheckbox();
+defineAutocomplete();
 defineDropdown();
 defineInputNumber();
 defineInputSwitch();

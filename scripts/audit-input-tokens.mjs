@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 const components = [
   "input-text",
@@ -27,6 +27,22 @@ for (const component of components) {
   });
 }
 
+const allComponents = readdirSync("packages/core/src/components", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+for (const component of allComponents) {
+  const tsx = `packages/core/src/components/${component}/${component}.tsx`;
+  const scss = `packages/core/src/components/${component}/${component}.scss`;
+  if (!existsSync(tsx) || !existsSync(scss)) continue;
+  const markup = readFileSync(tsx, "utf8");
+  const styles = readFileSync(scss, "utf8");
+  if (!markup.includes("any-inputtext")) continue;
+  const importsTheme = styles.includes("themes/anywhere.globals.scss");
+  const definesInputSkin = styles.includes("--inputBorder") && styles.includes("--inputBgColor");
+  if (!importsTheme && !definesInputSkin) {
+    problems.push(`${component}: input markup needs theme globals or an explicit input skin`);
+  }
+}
 if (problems.length) {
   console.error(`[inputs] ${problems.length} hardcoded color(s):`);
   for (const problem of problems) console.error(` - ${problem}`);

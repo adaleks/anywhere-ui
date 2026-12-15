@@ -165,6 +165,272 @@ export const COMPONENT_API = {
       "aOnToggle"
     ]
   },
+  "any-autocomplete": {
+    "props": [
+      {
+        "name": "allowCustom",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "emptyMessage",
+        "type": "string",
+        "default": "\"No results\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "filter",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "filterMatchMode",
+        "type": "\"contains\" | \"endsWith\" | \"equals\" | \"startsWith\"",
+        "default": "\"contains\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "hideAnimation",
+        "type": "string",
+        "default": "\"fadeScaleOut\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "default": "`any-ac-${autocompleteIds.current++}`",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "this.inputId",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "optionLabel",
+        "type": "string",
+        "default": "\"label\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "optionValue",
+        "type": "string",
+        "default": "\"value\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "options",
+        "type": "any[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "any[]"
+        ]
+      },
+      {
+        "name": "panelScrollHeight",
+        "type": "string",
+        "default": "\"200px\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyAutocompletePassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyAutocompletePassThroughOptions"
+        ]
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "showAnimation",
+        "type": "string",
+        "default": "\"fadeScaleIn\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "showClear",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      }
+    ],
+    "events": [
+      "aOnBlur",
+      "aOnClear",
+      "aOnFocus",
+      "aOnQuery",
+      "valueChange"
+    ]
+  },
   "any-badge": {
     "props": [
       {

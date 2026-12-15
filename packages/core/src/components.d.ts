@@ -7,6 +7,7 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 import { AnywhereStyle } from "./utils/styles";
+import { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
 import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
@@ -48,6 +49,7 @@ import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 export { AnywhereStyle } from "./utils/styles";
+export { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
@@ -175,6 +177,151 @@ export namespace Components {
           * @default undefined
          */
         "unstyled"?: boolean;
+    }
+    /**
+     * AutoComplete/Combobox with free-text search, local or async suggestions,
+     * optional custom values and overlay navigation.
+     */
+    interface AnyAutocomplete {
+        /**
+          * Allow a custom value that is not one of the options.
+          * @default false
+         */
+        "allowCustom": boolean;
+        /**
+          * Inline style for the root.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Debounce delay in milliseconds for the query event.
+          * @default 0
+         */
+        "delay": number;
+        /**
+          * Whether the component is disabled.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message shown when no suggestions match.
+          * @default "No results"
+         */
+        "emptyMessage": string;
+        /**
+          * External styles applied to shadow parts.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Whether local options are filtered by the typed query.
+          * @default true
+         */
+        "filter": boolean;
+        /**
+          * Filter mode used for local options.
+          * @default "contains"
+         */
+        "filterMatchMode": "contains" | "startsWith" | "endsWith" | "equals";
+        /**
+          * Helper or error message.
+         */
+        "helperText": string;
+        /**
+          * Overlay hide animation name.
+          * @default "fadeScaleOut"
+         */
+        "hideAnimation": string;
+        /**
+          * Input id used by labels and aria-describedby.
+          * @default `any-ac-${autocompleteIds.current++}`
+         */
+        "inputId": string;
+        /**
+          * Whether the field is invalid.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Whether suggestions are loading.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Minimum typed characters before suggestions are shown.
+          * @default 0
+         */
+        "minLength": number;
+        /**
+          * Form field name.
+          * @default this.inputId
+         */
+        "name": string;
+        /**
+          * Name of the label field of an option.
+          * @default "label"
+         */
+        "optionLabel": string;
+        /**
+          * Name of the value field of an option.
+          * @default "value"
+         */
+        "optionValue": string;
+        /**
+          * Suggestions shown in the overlay.
+          * @default []
+         */
+        "options": any[];
+        /**
+          * Height of the suggestions list.
+          * @default "200px"
+         */
+        "panelScrollHeight": string;
+        /**
+          * Placeholder text for the input.
+          * @default ""
+         */
+        "placeholder": string;
+        /**
+          * Pass Through options.
+          * @default null
+         */
+        "pt"?: AnyAutocompletePassThroughOptions;
+        /**
+          * Whether the input is read-only.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Whether the field is required.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Overlay show animation name.
+          * @default "fadeScaleIn"
+         */
+        "showAnimation": string;
+        /**
+          * Show a clear button when there is a value.
+          * @default false
+         */
+        "showClear": boolean;
+        /**
+          * Style class for the root.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Global unstyled mode.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Controlled selected value.
+          * @default null
+         */
+        "value": any;
     }
     /**
      * Badge is a small status indicator for another element.
@@ -3003,6 +3150,10 @@ export namespace Components {
         "sections": PtSection[];
         "tag": string;
     }
+    interface AutocompleteDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeInline {
         "textId": string;
         "textTitle": string;
@@ -3486,6 +3637,10 @@ export interface AnyAccordionPanelCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyAccordionPanelElement;
 }
+export interface AnyAutocompleteCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyAutocompleteElement;
+}
 export interface AnyBreadcrumbCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyBreadcrumbElement;
@@ -3665,6 +3820,31 @@ declare global {
     var HTMLAnyAccordionPanelElement: {
         prototype: HTMLAnyAccordionPanelElement;
         new (): HTMLAnyAccordionPanelElement;
+    };
+    interface HTMLAnyAutocompleteElementEventMap {
+        "valueChange": any;
+        "aOnQuery": { query: string };
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+        "aOnClear": void;
+    }
+    /**
+     * AutoComplete/Combobox with free-text search, local or async suggestions,
+     * optional custom values and overlay navigation.
+     */
+    interface HTMLAnyAutocompleteElement extends Components.AnyAutocomplete, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyAutocompleteElementEventMap>(type: K, listener: (this: HTMLAnyAutocompleteElement, ev: AnyAutocompleteCustomEvent<HTMLAnyAutocompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyAutocompleteElementEventMap>(type: K, listener: (this: HTMLAnyAutocompleteElement, ev: AnyAutocompleteCustomEvent<HTMLAnyAutocompleteElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyAutocompleteElement: {
+        prototype: HTMLAnyAutocompleteElement;
+        new (): HTMLAnyAutocompleteElement;
     };
     /**
      * Badge is a small status indicator for another element.
@@ -4350,6 +4530,12 @@ declare global {
     var HTMLAppPttableElement: {
         prototype: HTMLAppPttableElement;
         new (): HTMLAppPttableElement;
+    };
+    interface HTMLAutocompleteDemoElement extends Components.AutocompleteDemo, HTMLStencilElement {
+    }
+    var HTMLAutocompleteDemoElement: {
+        prototype: HTMLAutocompleteDemoElement;
+        new (): HTMLAutocompleteDemoElement;
     };
     interface HTMLBadgeInlineElement extends Components.BadgeInline, HTMLStencilElement {
     }
@@ -5179,6 +5365,7 @@ declare global {
         "accordion-multiple": HTMLAccordionMultipleElement;
         "any-accordion": HTMLAnyAccordionElement;
         "any-accordion-panel": HTMLAnyAccordionPanelElement;
+        "any-autocomplete": HTMLAnyAutocompleteElement;
         "any-badge": HTMLAnyBadgeElement;
         "any-badge-overlay": HTMLAnyBadgeOverlayElement;
         "any-breadcrumb": HTMLAnyBreadcrumbElement;
@@ -5223,6 +5410,7 @@ declare global {
         "app-docsectiontext": HTMLAppDocsectiontextElement;
         "app-pt-demo": HTMLAppPtDemoElement;
         "app-pttable": HTMLAppPttableElement;
+        "autocomplete-demo": HTMLAutocompleteDemoElement;
         "badge-inline": HTMLBadgeInlineElement;
         "badge-numbers": HTMLBadgeNumbersElement;
         "badge-positioned": HTMLBadgePositionedElement;
@@ -5440,6 +5628,171 @@ declare namespace LocalJSX {
           * @default undefined
          */
         "unstyled"?: boolean;
+    }
+    /**
+     * AutoComplete/Combobox with free-text search, local or async suggestions,
+     * optional custom values and overlay navigation.
+     */
+    interface AnyAutocomplete {
+        /**
+          * Allow a custom value that is not one of the options.
+          * @default false
+         */
+        "allowCustom"?: boolean;
+        /**
+          * Inline style for the root.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Debounce delay in milliseconds for the query event.
+          * @default 0
+         */
+        "delay"?: number;
+        /**
+          * Whether the component is disabled.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message shown when no suggestions match.
+          * @default "No results"
+         */
+        "emptyMessage"?: string;
+        /**
+          * External styles applied to shadow parts.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Whether local options are filtered by the typed query.
+          * @default true
+         */
+        "filter"?: boolean;
+        /**
+          * Filter mode used for local options.
+          * @default "contains"
+         */
+        "filterMatchMode"?: "contains" | "startsWith" | "endsWith" | "equals";
+        /**
+          * Helper or error message.
+         */
+        "helperText"?: string;
+        /**
+          * Overlay hide animation name.
+          * @default "fadeScaleOut"
+         */
+        "hideAnimation"?: string;
+        /**
+          * Input id used by labels and aria-describedby.
+          * @default `any-ac-${autocompleteIds.current++}`
+         */
+        "inputId"?: string;
+        /**
+          * Whether the field is invalid.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Whether suggestions are loading.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Minimum typed characters before suggestions are shown.
+          * @default 0
+         */
+        "minLength"?: number;
+        /**
+          * Form field name.
+          * @default this.inputId
+         */
+        "name"?: string;
+        /**
+          * Emitted when the input loses focus.
+         */
+        "onAOnBlur"?: (event: AnyAutocompleteCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the clear button is used.
+         */
+        "onAOnClear"?: (event: AnyAutocompleteCustomEvent<void>) => void;
+        /**
+          * Emitted when the input receives focus.
+         */
+        "onAOnFocus"?: (event: AnyAutocompleteCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted with the current typed query for async suggestions.
+         */
+        "onAOnQuery"?: (event: AnyAutocompleteCustomEvent<{ query: string }>) => void;
+        /**
+          * Emitted when the selected value changes.
+         */
+        "onValueChange"?: (event: AnyAutocompleteCustomEvent<any>) => void;
+        /**
+          * Name of the label field of an option.
+          * @default "label"
+         */
+        "optionLabel"?: string;
+        /**
+          * Name of the value field of an option.
+          * @default "value"
+         */
+        "optionValue"?: string;
+        /**
+          * Suggestions shown in the overlay.
+          * @default []
+         */
+        "options"?: any[];
+        /**
+          * Height of the suggestions list.
+          * @default "200px"
+         */
+        "panelScrollHeight"?: string;
+        /**
+          * Placeholder text for the input.
+          * @default ""
+         */
+        "placeholder"?: string;
+        /**
+          * Pass Through options.
+          * @default null
+         */
+        "pt"?: AnyAutocompletePassThroughOptions;
+        /**
+          * Whether the input is read-only.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Whether the field is required.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Overlay show animation name.
+          * @default "fadeScaleIn"
+         */
+        "showAnimation"?: string;
+        /**
+          * Show a clear button when there is a value.
+          * @default false
+         */
+        "showClear"?: boolean;
+        /**
+          * Style class for the root.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Global unstyled mode.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Controlled selected value.
+          * @default null
+         */
+        "value"?: any;
     }
     /**
      * Badge is a small status indicator for another element.
@@ -8451,6 +8804,10 @@ declare namespace LocalJSX {
         "sections"?: PtSection[];
         "tag": string;
     }
+    interface AutocompleteDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface BadgeInline {
         "textId"?: string;
         "textTitle"?: string;
@@ -8966,6 +9323,33 @@ declare namespace LocalJSX {
         "header": string;
         "disabled": boolean;
         "selected": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
+    interface AnyAutocompleteAttributes {
+        "optionLabel": string;
+        "optionValue": string;
+        "value": string;
+        "placeholder": string;
+        "inputId": string;
+        "name": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "allowCustom": boolean;
+        "minLength": number;
+        "delay": number;
+        "filterMatchMode": "contains" | "startsWith" | "endsWith" | "equals";
+        "filter": boolean;
+        "loading": boolean;
+        "emptyMessage": string;
+        "showClear": boolean;
+        "showAnimation": string;
+        "hideAnimation": string;
+        "panelScrollHeight": string;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -9522,6 +9906,10 @@ declare namespace LocalJSX {
         "tag": string;
         "demo": string;
     }
+    interface AutocompleteDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeInlineAttributes {
         "textId": string;
         "textTitle": string;
@@ -9945,6 +10333,7 @@ declare namespace LocalJSX {
         "accordion-multiple": Omit<AccordionMultiple, keyof AccordionMultipleAttributes> & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes]?: AccordionMultiple[K] } & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes as `attr:${K}`]?: AccordionMultipleAttributes[K] } & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes as `prop:${K}`]?: AccordionMultiple[K] };
         "any-accordion": Omit<AnyAccordion, keyof AnyAccordionAttributes> & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes]?: AnyAccordion[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `attr:${K}`]?: AnyAccordionAttributes[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `prop:${K}`]?: AnyAccordion[K] };
         "any-accordion-panel": Omit<AnyAccordionPanel, keyof AnyAccordionPanelAttributes> & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes]?: AnyAccordionPanel[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `attr:${K}`]?: AnyAccordionPanelAttributes[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `prop:${K}`]?: AnyAccordionPanel[K] };
+        "any-autocomplete": Omit<AnyAutocomplete, keyof AnyAutocompleteAttributes> & { [K in keyof AnyAutocomplete & keyof AnyAutocompleteAttributes]?: AnyAutocomplete[K] } & { [K in keyof AnyAutocomplete & keyof AnyAutocompleteAttributes as `attr:${K}`]?: AnyAutocompleteAttributes[K] } & { [K in keyof AnyAutocomplete & keyof AnyAutocompleteAttributes as `prop:${K}`]?: AnyAutocomplete[K] };
         "any-badge": Omit<AnyBadge, keyof AnyBadgeAttributes> & { [K in keyof AnyBadge & keyof AnyBadgeAttributes]?: AnyBadge[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `attr:${K}`]?: AnyBadgeAttributes[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `prop:${K}`]?: AnyBadge[K] };
         "any-badge-overlay": Omit<AnyBadgeOverlay, keyof AnyBadgeOverlayAttributes> & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes]?: AnyBadgeOverlay[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `attr:${K}`]?: AnyBadgeOverlayAttributes[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `prop:${K}`]?: AnyBadgeOverlay[K] };
         "any-breadcrumb": Omit<AnyBreadcrumb, keyof AnyBreadcrumbAttributes> & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes]?: AnyBreadcrumb[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `attr:${K}`]?: AnyBreadcrumbAttributes[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `prop:${K}`]?: AnyBreadcrumb[K] };
@@ -9989,6 +10378,7 @@ declare namespace LocalJSX {
         "app-docsectiontext": Omit<AppDocsectiontext, keyof AppDocsectiontextAttributes> & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes]?: AppDocsectiontext[K] } & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes as `attr:${K}`]?: AppDocsectiontextAttributes[K] } & { [K in keyof AppDocsectiontext & keyof AppDocsectiontextAttributes as `prop:${K}`]?: AppDocsectiontext[K] };
         "app-pt-demo": Omit<AppPtDemo, keyof AppPtDemoAttributes> & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes]?: AppPtDemo[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `attr:${K}`]?: AppPtDemoAttributes[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `prop:${K}`]?: AppPtDemo[K] } & OneOf<"tag", AppPtDemo["tag"], AppPtDemoAttributes["tag"]>;
         "app-pttable": Omit<AppPttable, keyof AppPttableAttributes> & { [K in keyof AppPttable & keyof AppPttableAttributes]?: AppPttable[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `attr:${K}`]?: AppPttableAttributes[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `prop:${K}`]?: AppPttable[K] } & OneOf<"tag", AppPttable["tag"], AppPttableAttributes["tag"]>;
+        "autocomplete-demo": Omit<AutocompleteDemo, keyof AutocompleteDemoAttributes> & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes]?: AutocompleteDemo[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `attr:${K}`]?: AutocompleteDemoAttributes[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `prop:${K}`]?: AutocompleteDemo[K] };
         "badge-inline": Omit<BadgeInline, keyof BadgeInlineAttributes> & { [K in keyof BadgeInline & keyof BadgeInlineAttributes]?: BadgeInline[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `attr:${K}`]?: BadgeInlineAttributes[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `prop:${K}`]?: BadgeInline[K] };
         "badge-numbers": Omit<BadgeNumbers, keyof BadgeNumbersAttributes> & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes]?: BadgeNumbers[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `attr:${K}`]?: BadgeNumbersAttributes[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `prop:${K}`]?: BadgeNumbers[K] };
         "badge-positioned": Omit<BadgePositioned, keyof BadgePositionedAttributes> & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes]?: BadgePositioned[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `attr:${K}`]?: BadgePositionedAttributes[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `prop:${K}`]?: BadgePositioned[K] };
@@ -10126,6 +10516,11 @@ declare module "@stencil/core" {
             "any-accordion": LocalJSX.IntrinsicElements["any-accordion"] & JSXBase.HTMLAttributes<HTMLAnyAccordionElement>;
             "any-accordion-panel": LocalJSX.IntrinsicElements["any-accordion-panel"] & JSXBase.HTMLAttributes<HTMLAnyAccordionPanelElement>;
             /**
+             * AutoComplete/Combobox with free-text search, local or async suggestions,
+             * optional custom values and overlay navigation.
+             */
+            "any-autocomplete": LocalJSX.IntrinsicElements["any-autocomplete"] & JSXBase.HTMLAttributes<HTMLAnyAutocompleteElement>;
+            /**
              * Badge is a small status indicator for another element.
              */
             "any-badge": LocalJSX.IntrinsicElements["any-badge"] & JSXBase.HTMLAttributes<HTMLAnyBadgeElement>;
@@ -10246,6 +10641,7 @@ declare module "@stencil/core" {
              * Reference table for a component's Pass Through sections.
              */
             "app-pttable": LocalJSX.IntrinsicElements["app-pttable"] & JSXBase.HTMLAttributes<HTMLAppPttableElement>;
+            "autocomplete-demo": LocalJSX.IntrinsicElements["autocomplete-demo"] & JSXBase.HTMLAttributes<HTMLAutocompleteDemoElement>;
             "badge-inline": LocalJSX.IntrinsicElements["badge-inline"] & JSXBase.HTMLAttributes<HTMLBadgeInlineElement>;
             "badge-numbers": LocalJSX.IntrinsicElements["badge-numbers"] & JSXBase.HTMLAttributes<HTMLBadgeNumbersElement>;
             "badge-positioned": LocalJSX.IntrinsicElements["badge-positioned"] & JSXBase.HTMLAttributes<HTMLBadgePositionedElement>;

@@ -28,6 +28,7 @@
  - [accordion-disabled](../../pages/accordion/accordion-disabled)
  - [accordion-multiple](../../pages/accordion/accordion-multiple)
  - [app-pt-demo](../app-pt-demo)
+ - [autocomplete-demo](../../pages/autocomplete/autocomplete-demo)
  - [badge-inline](../../pages/badge/badge-inline)
  - [badge-numbers](../../pages/badge/badge-numbers)
  - [badge-positioned](../../pages/badge/badge-positioned)
@@ -168,6 +169,7 @@ graph TD;
   accordion-disabled --> app-code
   accordion-multiple --> app-code
   app-pt-demo --> app-code
+  autocomplete-demo --> app-code
   badge-inline --> app-code
   badge-numbers --> app-code
   badge-positioned --> app-code
