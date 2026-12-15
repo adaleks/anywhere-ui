@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T23:36:38",
+  "timestamp": "2026-12-15T10:08:58",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -999,6 +999,1085 @@
         ],
         "accordion-multiple": [
           "any-accordion-panel"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/autocomplete/autocomplete.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-autocomplete",
+      "readme": "# any-autocomplete\n\n\n",
+      "docs": "AutoComplete/Combobox with free-text search, local or async suggestions,\noptional custom values and overlay navigation.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "input - The text input."
+        },
+        {
+          "name": "part",
+          "text": "panel - The suggestions overlay panel."
+        },
+        {
+          "name": "part",
+          "text": "loading - The loading state."
+        },
+        {
+          "name": "part",
+          "text": "empty - The empty results state."
+        },
+        {
+          "name": "part",
+          "text": "helper - Helper or error text."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "allowCustom",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "allow-custom",
+          "reflectToAttr": false,
+          "docs": "Allow a custom value that is not one of the options.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style for the root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "delay",
+          "reflectToAttr": false,
+          "docs": "Debounce delay in milliseconds for the query event.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Whether the component is disabled.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "empty-message",
+          "reflectToAttr": false,
+          "docs": "Message shown when no suggestions match.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No results\""
+            }
+          ],
+          "default": "\"No results\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles applied to shadow parts.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "filter",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "filter",
+          "reflectToAttr": false,
+          "docs": "Whether local options are filtered by the typed query.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "filterMatchMode",
+          "type": "\"contains\" | \"endsWith\" | \"equals\" | \"startsWith\"",
+          "complexType": {
+            "original": "\"contains\" | \"startsWith\" | \"endsWith\" | \"equals\"",
+            "resolved": "\"contains\" | \"endsWith\" | \"equals\" | \"startsWith\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "filter-match-mode",
+          "reflectToAttr": false,
+          "docs": "Filter mode used for local options.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"contains\""
+            }
+          ],
+          "default": "\"contains\"",
+          "values": [
+            {
+              "value": "contains",
+              "type": "string"
+            },
+            {
+              "value": "endsWith",
+              "type": "string"
+            },
+            {
+              "value": "equals",
+              "type": "string"
+            },
+            {
+              "value": "startsWith",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "helper-text",
+          "reflectToAttr": false,
+          "docs": "Helper or error message.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "hideAnimation",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "hide-animation",
+          "reflectToAttr": false,
+          "docs": "Overlay hide animation name.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"fadeScaleOut\""
+            }
+          ],
+          "default": "\"fadeScaleOut\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "input-id",
+          "reflectToAttr": false,
+          "docs": "Input id used by labels and aria-describedby.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "`any-ac-${autocompleteIds.current++}`"
+            }
+          ],
+          "default": "`any-ac-${autocompleteIds.current++}`",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "invalid",
+          "reflectToAttr": false,
+          "docs": "Whether the field is invalid.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "loading",
+          "reflectToAttr": false,
+          "docs": "Whether suggestions are loading.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "minLength",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "min-length",
+          "reflectToAttr": false,
+          "docs": "Minimum typed characters before suggestions are shown.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Form field name.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "this.inputId"
+            }
+          ],
+          "default": "this.inputId",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "optionLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "option-label",
+          "reflectToAttr": false,
+          "docs": "Name of the label field of an option.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"label\""
+            }
+          ],
+          "default": "\"label\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "optionValue",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "option-value",
+          "reflectToAttr": false,
+          "docs": "Name of the value field of an option.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"value\""
+            }
+          ],
+          "default": "\"value\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "options",
+          "type": "any[]",
+          "complexType": {
+            "original": "any[]",
+            "resolved": "any[]",
+            "references": {}
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Suggestions shown in the overlay.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "any[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "panelScrollHeight",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "panel-scroll-height",
+          "reflectToAttr": false,
+          "docs": "Height of the suggestions list.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"200px\""
+            }
+          ],
+          "default": "\"200px\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "placeholder",
+          "reflectToAttr": false,
+          "docs": "Placeholder text for the input.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"\""
+            }
+          ],
+          "default": "\"\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyAutocompletePassThroughOptions",
+          "complexType": {
+            "original": "AnyAutocompletePassThroughOptions",
+            "resolved": "AnyAutocompletePassThroughOptions",
+            "references": {
+              "AnyAutocompletePassThroughOptions": {
+                "location": "import",
+                "path": "./autocomplete-pt",
+                "id": "src/components/autocomplete/autocomplete-pt.ts::AnyAutocompletePassThroughOptions",
+                "referenceLocation": "AnyAutocompletePassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyAutocompletePassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Whether the input is read-only.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "Whether the field is required.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showAnimation",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-animation",
+          "reflectToAttr": false,
+          "docs": "Overlay show animation name.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"fadeScaleIn\""
+            }
+          ],
+          "default": "\"fadeScaleIn\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showClear",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-clear",
+          "reflectToAttr": false,
+          "docs": "Show a clear button when there is a value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class for the root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Global unstyled mode.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Controlled selected value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "aOnBlur",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the input loses focus.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnClear",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the clear button is used.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnFocus",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the input receives focus.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnQuery",
+          "detail": "{ query: string; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ query: string }",
+            "resolved": "{ query: string; }",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted with the current typed query for async suggestions.",
+          "docsTags": []
+        },
+        {
+          "event": "valueChange",
+          "detail": "any",
+          "bubbles": true,
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the selected value changes.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [
+        {
+          "event": "click",
+          "target": "document",
+          "capture": false,
+          "passive": false
+        }
+      ],
+      "styles": [
+        {
+          "name": "--inputBgColor",
+          "annotation": "prop",
+          "docs": "The background color of the input field."
+        },
+        {
+          "name": "--inputBorder",
+          "annotation": "prop",
+          "docs": "The border of the input field."
+        },
+        {
+          "name": "--inputErrorBorder",
+          "annotation": "prop",
+          "docs": "The border of the input field in case of an error."
+        },
+        {
+          "name": "--inputErrorBorderColor",
+          "annotation": "prop",
+          "docs": "The border color of the input field in case of an error, using the --errorColor variable."
+        },
+        {
+          "name": "--inputFilledBg",
+          "annotation": "prop",
+          "docs": "The background color of the input field when filled."
+        },
+        {
+          "name": "--inputFilledFocusBg",
+          "annotation": "prop",
+          "docs": "The background color of the input field when filled and focused."
+        },
+        {
+          "name": "--inputFilledHoverBg",
+          "annotation": "prop",
+          "docs": "The background color of the input field when filled and hovered."
+        },
+        {
+          "name": "--inputFocusBorderColor",
+          "annotation": "prop",
+          "docs": "The border color of the input field on focus, using the --primaryColor variable."
+        },
+        {
+          "name": "--inputHoverBorderColor",
+          "annotation": "prop",
+          "docs": "The border color of the input field on hover, using the --primaryColor variable."
+        },
+        {
+          "name": "--inputIconColor",
+          "annotation": "prop",
+          "docs": "The color of icons within the input field, using the --textColor variable."
+        },
+        {
+          "name": "--inputPadding",
+          "annotation": "prop",
+          "docs": "The padding of the input field."
+        },
+        {
+          "name": "--inputPlaceholderTextColor",
+          "annotation": "prop",
+          "docs": "The text color of the input field placeholder."
+        },
+        {
+          "name": "--inputTextColor",
+          "annotation": "prop",
+          "docs": "The text color of the input field, using the --textColor variable."
+        },
+        {
+          "name": "--inputTransition",
+          "annotation": "prop",
+          "docs": "The transition effect for the input field, involving border color and box shadow, using the --transitionDuration variable."
+        }
+      ],
+      "slots": [],
+      "parts": [
+        {
+          "name": "empty",
+          "docs": "The empty results state."
+        },
+        {
+          "name": "helper",
+          "docs": "Helper or error text."
+        },
+        {
+          "name": "input",
+          "docs": "The text input."
+        },
+        {
+          "name": "loading",
+          "docs": "The loading state."
+        },
+        {
+          "name": "panel",
+          "docs": "The suggestions overlay panel."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "autocomplete-demo"
+      ],
+      "dependencies": [
+        "any-overlay",
+        "any-listbox"
+      ],
+      "dependencyGraph": {
+        "any-autocomplete": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "autocomplete-demo": [
+          "any-autocomplete"
         ]
       }
     },
@@ -13676,6 +14755,7 @@
       ],
       "states": [],
       "dependents": [
+        "any-autocomplete",
         "any-dropdown",
         "any-multiselect",
         "listbox-basic",
@@ -13698,6 +14778,9 @@
           "any-ripple-effect",
           "any-input-text",
           "any-virtual-scroller"
+        ],
+        "any-autocomplete": [
+          "any-listbox"
         ],
         "any-dropdown": [
           "any-listbox"
@@ -15952,12 +17035,16 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "any-autocomplete",
         "any-date-picker",
         "any-dropdown",
         "any-multiselect"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-autocomplete": [
+          "any-overlay"
+        ],
         "any-date-picker": [
           "any-overlay"
         ],
@@ -21639,6 +22726,7 @@
         "accordion-disabled",
         "accordion-multiple",
         "app-pt-demo",
+        "autocomplete-demo",
         "badge-inline",
         "badge-numbers",
         "badge-positioned",
@@ -21788,6 +22876,9 @@
           "app-code"
         ],
         "app-pt-demo": [
+          "app-code"
+        ],
+        "autocomplete-demo": [
           "app-code"
         ],
         "badge-inline": [
@@ -23053,6 +24144,7 @@
         "accordion-disabled",
         "accordion-multiple",
         "app-docapitable",
+        "autocomplete-demo",
         "badge-inline",
         "badge-numbers",
         "badge-positioned",
@@ -23193,6 +24285,9 @@
           "app-docsectiontext"
         ],
         "app-docapitable": [
+          "app-docsectiontext"
+        ],
+        "autocomplete-demo": [
           "app-docsectiontext"
         ],
         "badge-inline": [
@@ -23825,6 +24920,100 @@
         ],
         "app-doc": [
           "app-pttable"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/autocomplete/autocomplete-demo/autocomplete-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "autocomplete-demo",
+      "readme": "# autocomplete-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-autocomplete",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "autocomplete-demo": [
+          "app-docsectiontext",
+          "any-autocomplete",
+          "app-code"
+        ],
+        "any-autocomplete": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
         ]
       }
     },
@@ -28119,6 +29308,7 @@
       "filePath": "src/components/app-showcase/pages/form-validation-demo/form-validation-demo.tsx",
       "encapsulation": "scoped",
       "tag": "form-validation-demo",
+      "readme": "# form-validation-demo\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -33758,6 +34948,11 @@
       "declaration": "export interface AnyAccordionPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  panel?: PTSection;\n  header?: PTSection;\n  title?: PTSection;\n  toggleIcon?: PTSection;\n  content?: PTSection;\n}",
       "docstring": "",
       "path": "src/components/accordion/accordion-pt.ts"
+    },
+    "src/components/autocomplete/autocomplete-pt.ts::AnyAutocompletePassThroughOptions": {
+      "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "docstring": "Pass Through options for the autocomplete.",
+      "path": "src/components/autocomplete/autocomplete-pt.ts"
     },
     "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
       "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n}",

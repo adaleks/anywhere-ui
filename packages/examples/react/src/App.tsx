@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+  AnyAutocomplete,
   AnyBadge,
   AnyButton,
   AnyCheckbox,
@@ -87,6 +88,12 @@ export default function App() {
       append(section.id, "valueChange", detail);
     },
     onAOnClick: (event: CustomEvent) => append(section.id, "aOnClick", event.detail ?? {}),
+    ...(section.id === "autocomplete"
+      ? {
+          onAOnQuery: (event: CustomEvent) =>
+            append(section.id, "aOnQuery", event.detail ?? {}),
+        }
+      : {}),
   });
 
   const preview = (section: any) => {
@@ -96,6 +103,8 @@ export default function App() {
     switch (section.id) {
       case "button":
         return <AnyButton {...props} {...handlers} />;
+      case "autocomplete":
+        return <AnyAutocomplete {...props} {...handlers} />;
       case "input-text":
         return <AnyInputText {...props} {...handlers} />;
       case "input-textarea":
@@ -302,13 +311,13 @@ export default function App() {
             <em>React native</em> feel.
           </h1>
           <p>
-            One playground for all 23 AnywhereUI components with the React bindings: every option is
+            One playground for all 32 AnywhereUI components with the React bindings: every option is
             live, every event is logged, and the same design language continues across the other
             frameworks.
           </p>
           <div className="hero-meta">
             <span className="chip">
-              <strong>23</strong> components
+              <strong>32</strong> components
             </span>
             <span className="chip">
               React <strong>19</strong>

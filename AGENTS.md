@@ -250,6 +250,7 @@ following. `npm run audit:showcase` enforces the static parts.
 These are mandatory for every new component and showcase section:
 
 - **Disabled means disabled end-to-end.** A disabled component must block opening, selection, keyboard activation, clearing and API calls from every entry point. Add a regression test for it.
+- **New components ship styled and visually checked.** Component SCSS must import the shared theme/input skin or define it from tokens; showcase form controls must be centered and 18rem wide like their siblings. Verify the rendered control in light and dark before merge; `audit:inputs` guards the stylesheet side.
 - **Form controls share validation semantics.** Expose `invalid`, `helperText` and `required` consistently, wire `aria-invalid`/`aria-describedby`, and style helper/error text with the shared error tokens in light and dark.
 - **Reuse the package primitives.** Do not use native inputs, checkboxes, selects or buttons when an `any-*` component exists. Use `any-input-text`, `any-checkbox`, `any-dropdown`, `any-button`, etc.
 - **Form controls use the shared input skin.** Inputs, selects and dropdown labels must use `any-inputtext` and the `--inputBgColor`, `--inputBorder`, `--inputPadding`, `--inputFocusBorderColor` and `--inputIconColor` tokens. No hardcoded light-theme colors; `audit:inputs` guards this.

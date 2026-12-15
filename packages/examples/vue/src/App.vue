@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch, watchEffect } from "vue";
 import {
+  AnyAutocomplete,
   AnyBadge,
   AnyButton,
   AnyCheckbox,
@@ -37,6 +38,7 @@ import { APP_VERSION } from "./shared/version.js";
 
 const components: Record<string, any> = {
   button: AnyButton,
+  autocomplete: AnyAutocomplete,
   "input-text": AnyInputText,
   "input-textarea": AnyInputTextarea,
   "input-number": AnyInputNumber,
@@ -228,12 +230,12 @@ const logTab = (section: any) => {
         <div class="eyebrow">AnywhereUI × Vue</div>
         <h1>Every component.<br /><em>Vue native</em> feel.</h1>
         <p>
-          One playground for all 23 AnywhereUI components with the Vue bindings: every option is
+          One playground for all 32 AnywhereUI components with the Vue bindings: every option is
           live, every event is logged, and the same design language continues across the other
           frameworks.
         </p>
         <div class="hero-meta">
-          <span class="chip"><strong>23</strong> components</span>
+          <span class="chip"><strong>32</strong> components</span>
           <span class="chip">Vue <strong>3.5</strong></span>
           <span class="chip">@anywhere-ui/vue</span>
           <span class="chip">v{{ APP_VERSION }}</span>

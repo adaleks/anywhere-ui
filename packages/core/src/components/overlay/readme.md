@@ -38,6 +38,7 @@
 
 ### Used by
 
+ - [any-autocomplete](../autocomplete)
  - [any-date-picker](../date-picker)
  - [any-dropdown](../dropdown)
  - [any-multiselect](../multiselect)
@@ -45,6 +46,7 @@
 ### Graph
 ```mermaid
 graph TD;
+  any-autocomplete --> any-overlay
   any-date-picker --> any-overlay
   any-dropdown --> any-overlay
   any-multiselect --> any-overlay

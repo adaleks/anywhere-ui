@@ -78,6 +78,9 @@ export class App implements OnInit, AfterViewInit {
         valueChange: (event: CustomEvent) => this.onValueChange(section, event),
         aOnClick: (event: CustomEvent) =>
           this.append(section.id, 'aOnClick', event.detail ?? {}),
+        ...(section.id === 'autocomplete'
+          ? { aOnQuery: (event: CustomEvent) => this.append(section.id, 'aOnQuery', event.detail ?? {}) }
+          : {}),
       };
     }
   }

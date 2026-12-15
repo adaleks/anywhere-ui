@@ -35,3 +35,5 @@ export { default as AnyPaginator } from "./components/AnyPaginator.svelte";
 export { default as AnyProgressBar } from "./components/AnyProgressBar.svelte";
 export { default as AnySkeleton } from "./components/AnySkeleton.svelte";
 export { default as AnyConfirmDialog } from "./components/AnyConfirmDialog.svelte";
+
+export { default as AnyAutocomplete } from "./components/AnyAutocomplete.svelte";

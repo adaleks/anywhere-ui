@@ -130,6 +130,14 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "group", description: "Nested children group" },
     { name: "loading", description: "Empty/loading state" },
   ],
+  "any-autocomplete": [
+    { name: "root", description: "Component root" },
+    { name: "input", description: "Search input" },
+    { name: "panel", description: "Suggestions overlay panel" },
+    { name: "loading", description: "Loading state" },
+    { name: "empty", description: "Empty results state" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-date-picker": [
     { name: "root", description: "Date picker host" },
     { name: "input", description: "Text input" },

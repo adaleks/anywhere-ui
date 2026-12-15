@@ -153,6 +153,58 @@ export declare interface AnyAccordionPanel extends Components.AnyAccordionPanel 
 
 
 @ProxyCmp({
+  inputs: ['allowCustom', 'anyStyle', 'delay', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
+})
+@Component({
+  selector: 'any-autocomplete',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['allowCustom', 'anyStyle', 'delay', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
+  outputs: ['valueChange', 'aOnQuery', 'aOnFocus', 'aOnBlur', 'aOnClear'],
+  standalone: false
+})
+export class AnyAutocomplete {
+  protected el: HTMLAnyAutocompleteElement;
+  @Output() valueChange = new EventEmitter<AnyAutocompleteCustomEvent<any>>();
+  @Output() aOnQuery = new EventEmitter<AnyAutocompleteCustomEvent<{ query: string }>>();
+  @Output() aOnFocus = new EventEmitter<AnyAutocompleteCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyAutocompleteCustomEvent<FocusEvent>>();
+  @Output() aOnClear = new EventEmitter<AnyAutocompleteCustomEvent<void>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyAutocompleteCustomEvent } from '@anywhere-ui/core';
+
+export declare interface AnyAutocomplete extends Components.AnyAutocomplete {
+  /**
+   * Emitted when the selected value changes.
+   */
+  valueChange: EventEmitter<AnyAutocompleteCustomEvent<any>>;
+  /**
+   * Emitted with the current typed query for async suggestions.
+   */
+  aOnQuery: EventEmitter<AnyAutocompleteCustomEvent<{ query: string }>>;
+  /**
+   * Emitted when the input receives focus.
+   */
+  aOnFocus: EventEmitter<AnyAutocompleteCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when the input loses focus.
+   */
+  aOnBlur: EventEmitter<AnyAutocompleteCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when the clear button is used.
+   */
+  aOnClear: EventEmitter<AnyAutocompleteCustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
 })
 @Component({
@@ -1674,6 +1726,29 @@ export class AppPttable {
 
 
 export declare interface AppPttable extends Components.AppPttable {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'autocomplete-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class AutocompleteDemo {
+  protected el: HTMLAutocompleteDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AutocompleteDemo extends Components.AutocompleteDemo {}
 
 
 @ProxyCmp({

@@ -61,6 +61,49 @@ export const AnyAccordionPanel: StencilVueComponent<JSX.AnyAccordionPanel> = /*@
 ]);
 
 
+export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete> = /*@__PURE__*/ defineContainer<JSX.AnyAutocomplete>('any-autocomplete', undefined, [
+  'options',
+  'optionLabel',
+  'optionValue',
+  'value',
+  'placeholder',
+  'inputId',
+  'name',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'helperText',
+  'allowCustom',
+  'minLength',
+  'delay',
+  'filterMatchMode',
+  'filter',
+  'loading',
+  'emptyMessage',
+  'showClear',
+  'showAnimation',
+  'hideAnimation',
+  'panelScrollHeight',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'valueChange',
+  'aOnQuery',
+  'aOnFocus',
+  'aOnBlur',
+  'aOnClear'
+], [
+  'valueChange',
+  'aOnQuery',
+  'aOnFocus',
+  'aOnBlur',
+  'aOnClear'
+]);
+
+
 export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineContainer<JSX.AnyBadge>('any-badge', undefined, [
   'styleClass',
   'anyStyle',
@@ -959,6 +1002,12 @@ export const AppPttable: StencilVueComponent<JSX.AppPttable> = /*@__PURE__*/ def
   'tag',
   'sections',
   'demo'
+]);
+
+
+export const AutocompleteDemo: StencilVueComponent<JSX.AutocompleteDemo> = /*@__PURE__*/ defineContainer<JSX.AutocompleteDemo>('autocomplete-demo', undefined, [
+  'textId',
+  'textTitle'
 ]);
 
 

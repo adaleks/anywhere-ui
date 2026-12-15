@@ -73,7 +73,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb"].includes(this.tag)) {
       this.previewHost.innerHTML = this.mockMarkup(this.tag);
       this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
       return;
@@ -166,6 +166,20 @@ export class AppPtDemo {
             <div class="pt-mock-contextmenu__item">Paste</div>
             <div class="pt-mock-contextmenu__item">Delete</div>
           </div>
+        </div>`;
+    }
+    if (tag === "any-autocomplete") {
+      return `
+        <div class="pt-mock pt-mock-autocomplete" data-pt-section="root">
+          <div class="pt-mock-autocomplete__input" data-pt-section="input">Search a framework</div>
+          <div class="pt-mock-autocomplete__panel" data-pt-section="panel">
+            <div class="pt-mock-autocomplete__item">React</div>
+            <div class="pt-mock-autocomplete__item">Vue</div>
+            <div class="pt-mock-autocomplete__item">Angular</div>
+            <div class="pt-mock-autocomplete__loading" data-pt-section="loading">Loading…</div>
+            <div class="pt-mock-autocomplete__empty" data-pt-section="empty">No results</div>
+          </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-date-picker") {
