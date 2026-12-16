@@ -450,7 +450,7 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
 
 
 @ProxyCmp({
-  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
+  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'loading', 'loadingRows', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'stripedRows', 'styleClass', 'unstyled', 'value'],
   methods: ['setColumnVisible', 'setFilter', 'clearFilters', 'selectAll', 'clearSelection']
 })
 @Component({
@@ -458,7 +458,7 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
+  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'loading', 'loadingRows', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'stripedRows', 'styleClass', 'unstyled', 'value'],
   outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange'],
   standalone: false
 })
@@ -2528,6 +2528,29 @@ export class DataTableColumns {
 
 
 export declare interface DataTableColumns extends Components.DataTableColumns {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-density',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableDensity {
+  protected el: HTMLDataTableDensityElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableDensity extends Components.DataTableDensity {}
 
 
 @ProxyCmp({

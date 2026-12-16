@@ -1178,6 +1178,26 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "density",
+        "type": "\"comfortable\" | \"compact\" | \"spacious\"",
+        "default": "\"comfortable\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "emptyFilterMessage",
+        "type": "string",
+        "default": "\"No rows match the filters.\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "emptyMessage",
         "type": "string",
         "default": "\"No records found.\"",
@@ -1239,6 +1259,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ]
+      },
+      {
+        "name": "loadingRows",
+        "type": "number",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "number"
         ]
       },
       {
@@ -1368,6 +1397,15 @@ export const COMPONENT_API = {
         "values": [
           "number",
           "number"
+        ]
+      },
+      {
+        "name": "stripedRows",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {

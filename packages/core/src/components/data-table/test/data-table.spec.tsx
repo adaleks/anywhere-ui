@@ -5,6 +5,7 @@ import "../../input-text/input-text";
 import "../../checkbox/checkbox";
 import "../../button/button";
 import "../../input-number/input-number";
+import "../../skeleton/skeleton";
 
 const columns = [
   { field: "name", header: "Name", sortable: true, filter: true },
@@ -259,11 +260,79 @@ describe("any-data-table", () => {
 
     await setProps({ loading: true });
     await waitForChanges();
-    expect(root.shadowRoot.textContent).toContain("Loading");
+    // Skeleton rows follow the page size and replace the data rows.
+    expect(root.shadowRoot.querySelectorAll(".any-data-table-loading-row").length).toBe(2);
+    expect(root.shadowRoot.querySelectorAll(".any-data-table-row").length).toBe(0);
+    expect(root.shadowRoot.querySelectorAll(".any-data-table-loading-row any-skeleton").length).toBe(4);
+    expect(root.shadowRoot.querySelector("table").getAttribute("aria-busy")).toBe("true");
+    expect(root.shadowRoot.querySelector(".any-data-table-loading-status").textContent).toContain("Loading");
+
+    await setProps({ loadingRows: 3 });
+    await waitForChanges();
+    expect(root.shadowRoot.querySelectorAll(".any-data-table-loading-row").length).toBe(3);
 
     await setProps({ loading: false, value: [] });
     await waitForChanges();
-    expect(root.shadowRoot.textContent).toContain("No records found.");
+    expect(root.shadowRoot.querySelector("table").hasAttribute("aria-busy")).toBe(false);
+    expect(root.shadowRoot.querySelector(".any-data-table-empty-message").textContent).toBe(
+      "No records found."
+    );
+    expect(root.shadowRoot.querySelector(".any-data-table-empty-clear")).toBeNull();
+  });
+
+  it("applies density and striped rows", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-data-table></any-data-table>"
+    );
+    await setProps({ columns, value });
+    await waitForChanges();
+    expect(root.classList.contains("any-data-table-comfortable")).toBe(true);
+    expect(root.getAttribute("density")).toBe("comfortable");
+    expect(root.shadowRoot.querySelector("table").classList.contains("any-data-table-striped")).toBe(false);
+
+    await setProps({ density: "compact", stripedRows: true });
+    await waitForChanges();
+    expect(root.classList.contains("any-data-table-compact")).toBe(true);
+    expect(root.classList.contains("any-data-table-comfortable")).toBe(false);
+    expect(root.getAttribute("density")).toBe("compact");
+    expect(root.shadowRoot.querySelector("table").classList.contains("any-data-table-striped")).toBe(true);
+  });
+
+  it("explains an empty filter result and clears the column filters", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-data-table></any-data-table>"
+    );
+    const changes: any[] = [];
+    root.addEventListener("filterChange", (event: CustomEvent) => changes.push(event.detail));
+    await setProps({ columns, value, filters: { name: { value: "Nobody" } } });
+    await waitForChanges();
+    expect(root.shadowRoot.querySelector(".any-data-table-empty-message").textContent).toBe(
+      "No rows match the filters."
+    );
+    const clear = root.shadowRoot.querySelector<any>(".any-data-table-empty-clear");
+    expect(clear).not.toBeNull();
+    clear.dispatchEvent(new CustomEvent("aOnClick"));
+    await waitForChanges();
+    expect(root.filters).toEqual({});
+    expect(changes.at(-1)).toEqual({ filters: {}, filteredCount: 3 });
+    expect(root.shadowRoot.querySelectorAll(".any-data-table-row").length).toBe(3);
+
+    // The global filter belongs to the host page, so there is nothing to clear here.
+    await setProps({ globalFilter: "zzz" });
+    await waitForChanges();
+    expect(root.shadowRoot.querySelector(".any-data-table-empty-message").textContent).toBe(
+      "No rows match the filters."
+    );
+    expect(root.shadowRoot.querySelector(".any-data-table-empty-clear")).toBeNull();
+  });
+
+  it("offers an empty slot", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      `<any-data-table><div slot="empty">Nothing yet</div></any-data-table>`
+    );
+    await setProps({ columns, value: [] });
+    await waitForChanges();
+    expect(root.shadowRoot.querySelector(".any-data-table-empty slot[name='empty']")).not.toBeNull();
   });
 
   describe("filters", () => {

@@ -743,6 +743,16 @@ export namespace Components {
          */
         "dataKey": string;
         /**
+          * Row height and cell padding.
+          * @default "comfortable"
+         */
+        "density": "compact" | "comfortable" | "spacious";
+        /**
+          * Message shown when rows exist but none match the filters. Column filters can then be cleared from the empty state.
+          * @default "No rows match the filters."
+         */
+        "emptyFilterMessage": string;
+        /**
           * Message shown when there are no rows.
           * @default "No records found."
          */
@@ -773,10 +783,15 @@ export namespace Components {
          */
         "hiddenColumns": string[];
         /**
-          * Loading state.
+          * Loading state: Skeleton rows replace the body and the table is marked `aria-busy`.
           * @default false
          */
         "loading": boolean;
+        /**
+          * Number of Skeleton rows shown while loading. Defaults to the page size (at most 10) with the paginator, otherwise 5.
+          * @default null
+         */
+        "loadingRows": number;
         /**
           * Current page, 1-based.
           * @default 1
@@ -859,6 +874,11 @@ export namespace Components {
           * @default 1
          */
         "sortOrder": 1 | -1;
+        /**
+          * Alternates the background of the body rows.
+          * @default false
+         */
+        "stripedRows": boolean;
         /**
           * Style class of the component.
           * @default null
@@ -3366,6 +3386,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableDensity {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableFilterMenu {
         "textId": string;
         "textTitle": string;
@@ -4923,6 +4947,12 @@ declare global {
         prototype: HTMLDataTableColumnsElement;
         new (): HTMLDataTableColumnsElement;
     };
+    interface HTMLDataTableDensityElement extends Components.DataTableDensity, HTMLStencilElement {
+    }
+    var HTMLDataTableDensityElement: {
+        prototype: HTMLDataTableDensityElement;
+        new (): HTMLDataTableDensityElement;
+    };
     interface HTMLDataTableFilterMenuElement extends Components.DataTableFilterMenu, HTMLStencilElement {
     }
     var HTMLDataTableFilterMenuElement: {
@@ -5607,6 +5637,7 @@ declare global {
         "contextmenu-table": HTMLContextmenuTableElement;
         "data-table-basic": HTMLDataTableBasicElement;
         "data-table-columns": HTMLDataTableColumnsElement;
+        "data-table-density": HTMLDataTableDensityElement;
         "data-table-filter-menu": HTMLDataTableFilterMenuElement;
         "data-table-filter-operators": HTMLDataTableFilterOperatorsElement;
         "data-table-filtering": HTMLDataTableFilteringElement;
@@ -6402,6 +6433,16 @@ declare namespace LocalJSX {
          */
         "dataKey"?: string;
         /**
+          * Row height and cell padding.
+          * @default "comfortable"
+         */
+        "density"?: "compact" | "comfortable" | "spacious";
+        /**
+          * Message shown when rows exist but none match the filters. Column filters can then be cleared from the empty state.
+          * @default "No rows match the filters."
+         */
+        "emptyFilterMessage"?: string;
+        /**
           * Message shown when there are no rows.
           * @default "No records found."
          */
@@ -6432,10 +6473,15 @@ declare namespace LocalJSX {
          */
         "hiddenColumns"?: string[];
         /**
-          * Loading state.
+          * Loading state: Skeleton rows replace the body and the table is marked `aria-busy`.
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * Number of Skeleton rows shown while loading. Defaults to the page size (at most 10) with the paginator, otherwise 5.
+          * @default null
+         */
+        "loadingRows"?: number;
         /**
           * Emitted when the selection is cleared through `clearSelection()`.
          */
@@ -6535,6 +6581,11 @@ declare namespace LocalJSX {
           * @default 1
          */
         "sortOrder"?: 1 | -1;
+        /**
+          * Alternates the background of the body rows.
+          * @default false
+         */
+        "stripedRows"?: boolean;
         /**
           * Style class of the component.
           * @default null
@@ -9189,6 +9240,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableDensity {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableFilterMenu {
         "textId"?: string;
         "textTitle"?: string;
@@ -9724,9 +9779,13 @@ declare namespace LocalJSX {
         "sortField": string;
         "sortOrder": 1 | -1;
         "loading": boolean;
+        "loadingRows": number;
+        "density": "compact" | "comfortable" | "spacious";
+        "stripedRows": boolean;
         "scrollable": boolean;
         "scrollViewportHeight": string;
         "emptyMessage": string;
+        "emptyFilterMessage": string;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -10309,6 +10368,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableDensityAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableFilterMenuAttributes {
         "textId": string;
         "textTitle": string;
@@ -10731,6 +10794,7 @@ declare namespace LocalJSX {
         "contextmenu-table": ContextmenuTable;
         "data-table-basic": Omit<DataTableBasic, keyof DataTableBasicAttributes> & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes]?: DataTableBasic[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `attr:${K}`]?: DataTableBasicAttributes[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `prop:${K}`]?: DataTableBasic[K] };
         "data-table-columns": Omit<DataTableColumns, keyof DataTableColumnsAttributes> & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes]?: DataTableColumns[K] } & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes as `attr:${K}`]?: DataTableColumnsAttributes[K] } & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes as `prop:${K}`]?: DataTableColumns[K] };
+        "data-table-density": Omit<DataTableDensity, keyof DataTableDensityAttributes> & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes]?: DataTableDensity[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `attr:${K}`]?: DataTableDensityAttributes[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `prop:${K}`]?: DataTableDensity[K] };
         "data-table-filter-menu": Omit<DataTableFilterMenu, keyof DataTableFilterMenuAttributes> & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes]?: DataTableFilterMenu[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `attr:${K}`]?: DataTableFilterMenuAttributes[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `prop:${K}`]?: DataTableFilterMenu[K] };
         "data-table-filter-operators": Omit<DataTableFilterOperators, keyof DataTableFilterOperatorsAttributes> & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes]?: DataTableFilterOperators[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `attr:${K}`]?: DataTableFilterOperatorsAttributes[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `prop:${K}`]?: DataTableFilterOperators[K] };
         "data-table-filtering": Omit<DataTableFiltering, keyof DataTableFilteringAttributes> & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes]?: DataTableFiltering[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `attr:${K}`]?: DataTableFilteringAttributes[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `prop:${K}`]?: DataTableFiltering[K] };
@@ -11001,6 +11065,7 @@ declare module "@stencil/core" {
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
             "data-table-basic": LocalJSX.IntrinsicElements["data-table-basic"] & JSXBase.HTMLAttributes<HTMLDataTableBasicElement>;
             "data-table-columns": LocalJSX.IntrinsicElements["data-table-columns"] & JSXBase.HTMLAttributes<HTMLDataTableColumnsElement>;
+            "data-table-density": LocalJSX.IntrinsicElements["data-table-density"] & JSXBase.HTMLAttributes<HTMLDataTableDensityElement>;
             "data-table-filter-menu": LocalJSX.IntrinsicElements["data-table-filter-menu"] & JSXBase.HTMLAttributes<HTMLDataTableFilterMenuElement>;
             "data-table-filter-operators": LocalJSX.IntrinsicElements["data-table-filter-operators"] & JSXBase.HTMLAttributes<HTMLDataTableFilterOperatorsElement>;
             "data-table-filtering": LocalJSX.IntrinsicElements["data-table-filtering"] & JSXBase.HTMLAttributes<HTMLDataTableFilteringElement>;

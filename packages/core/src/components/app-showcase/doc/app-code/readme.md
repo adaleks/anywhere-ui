@@ -60,6 +60,7 @@
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
  - [data-table-basic](../../pages/data-table/data-table-basic)
  - [data-table-columns](../../pages/data-table/data-table-columns)
+ - [data-table-density](../../pages/data-table/data-table-density)
  - [data-table-filter-menu](../../pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../../pages/data-table/data-table-filtering)
@@ -208,6 +209,7 @@ graph TD;
   contextmenu-table --> app-code
   data-table-basic --> app-code
   data-table-columns --> app-code
+  data-table-density --> app-code
   data-table-filter-menu --> app-code
   data-table-filter-operators --> app-code
   data-table-filtering --> app-code

@@ -19,7 +19,6 @@
 
 - [app-docsectiontext](../../../doc/app-docsectiontext)
 - [any-button](../../../../button)
-- [any-skeleton](../../../../skeleton)
 - [any-data-table](../../../../data-table)
 - [app-code](../../../doc/app-code)
 
@@ -28,7 +27,6 @@
 graph TD;
   data-table-loading --> app-docsectiontext
   data-table-loading --> any-button
-  data-table-loading --> any-skeleton
   data-table-loading --> any-data-table
   data-table-loading --> app-code
   any-button --> any-badge
@@ -39,6 +37,7 @@ graph TD;
   any-data-table --> any-button
   any-data-table --> any-dropdown
   any-data-table --> any-checkbox
+  any-data-table --> any-skeleton
   any-data-table --> any-paginator
   any-input-number --> any-input-text
   any-input-number --> any-button

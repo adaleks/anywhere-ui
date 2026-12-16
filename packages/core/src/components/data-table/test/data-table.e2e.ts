@@ -173,6 +173,40 @@ test.describe("any-data-table", () => {
     await expect(headers).toHaveText(["Name", "Role", "Born"]);
   });
 
+  test("shows Skeleton rows while loading and clears filters from the empty state", async ({ page }) => {
+    await page.setContent('<any-data-table loading density="compact" striped-rows></any-data-table>');
+    await page.evaluate(() => {
+      const table = document.querySelector("any-data-table") as any;
+      table.columns = [
+        { field: "name", header: "Name", filter: true },
+        { field: "role", header: "Role" },
+      ];
+      table.value = [
+        { name: "Ada", role: "Engineer" },
+        { name: "Grace", role: "Admiral" },
+        { name: "Linus", role: "Engineer" },
+      ];
+    });
+    const table = page.locator("any-data-table");
+    await expect(table).toHaveClass(/any-data-table-compact/);
+    await expect(table.locator(".any-data-table-loading-row")).toHaveCount(5);
+    await expect(table.locator(".any-data-table-loading-row any-skeleton").first()).toBeVisible();
+    await expect(table.locator("table")).toHaveAttribute("aria-busy", "true");
+
+    await page.evaluate(() => ((document.querySelector("any-data-table") as any).loading = false));
+    const rows = table.locator(".any-data-table-row");
+    await expect(rows).toHaveCount(3);
+    await expect(table.locator("table")).not.toHaveAttribute("aria-busy", /.*/);
+    const odd = await rows.nth(0).evaluate((row) => getComputedStyle(row).backgroundColor);
+    const even = await rows.nth(1).evaluate((row) => getComputedStyle(row).backgroundColor);
+    expect(even).not.toBe(odd);
+
+    await table.locator(".any-data-table-filter input").pressSequentially("zzz");
+    await expect(table.locator(".any-data-table-empty-message")).toHaveText("No rows match the filters.");
+    await table.getByRole("button", { name: "Clear filters" }).click();
+    await expect(rows).toHaveCount(3);
+  });
+
   test("paginates and keeps the table responsive", async ({ page }) => {
     await setup(page);
     const table = page.locator("any-data-table");

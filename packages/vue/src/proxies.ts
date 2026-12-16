@@ -257,9 +257,13 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'sortField',
   'sortOrder',
   'loading',
+  'loadingRows',
+  'density',
+  'stripedRows',
   'scrollable',
   'scrollViewportHeight',
   'emptyMessage',
+  'emptyFilterMessage',
   'anyStyle',
   'styleClass',
   'pt',
@@ -1219,6 +1223,12 @@ export const DataTableBasic: StencilVueComponent<JSX.DataTableBasic> = /*@__PURE
 
 
 export const DataTableColumns: StencilVueComponent<JSX.DataTableColumns> = /*@__PURE__*/ defineContainer<JSX.DataTableColumns>('data-table-columns', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableDensity: StencilVueComponent<JSX.DataTableDensity> = /*@__PURE__*/ defineContainer<JSX.DataTableDensity>('data-table-density', undefined, [
   'textId',
   'textTitle'
 ]);
