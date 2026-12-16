@@ -18,8 +18,12 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   headerContent?: PTSection;
   /** Sort icon. */
   sortIcon?: PTSection;
-  /** Column filter input. */
+  /** The filter field of a column in the filter row (input, range or summary). */
   filter?: PTSection;
+  /** The filter menu button in a header cell. */
+  filterMenuButton?: PTSection;
+  /** The filter menu panel (match mode, value and Clear/Apply). */
+  filterMenu?: PTSection;
   /** The table body. */
   body?: PTSection;
   /** A body row. */

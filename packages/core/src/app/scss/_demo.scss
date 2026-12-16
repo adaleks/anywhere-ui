@@ -228,6 +228,14 @@
   margin-bottom: 1rem;
 }
 
+.data-table-filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .data-table-select-all-actions {
   display: flex;
   flex-wrap: wrap;

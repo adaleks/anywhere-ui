@@ -11,20 +11,51 @@ import {
   h,
 } from "@stencil/core";
 import { config } from "../../global/config";
+import { OverlayController } from "../../utils/overlay";
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDataTablePassThroughOptions } from "./data-table-pt";
+import {
+  FILTER_MATCH_MODE_LABELS,
+  defaultMatchMode,
+  isFilterActive,
+  matchModesFor,
+  matchesFilter,
+} from "./data-table-filter";
+import type {
+  DataTableFilterEvent,
+  DataTableFilterMatchMode,
+  DataTableFilterMeta,
+  DataTableFilterOption,
+  DataTableFilterType,
+  DataTableFilters,
+} from "./data-table-filter";
 
 export interface DataTableColumn {
   field?: string;
   header: string;
   sortable?: boolean;
+  /** Makes the column filterable (filter row input and/or filter menu). */
   filter?: boolean;
+  /** How the filter value is edited and compared. Default `text`. */
+  filterType?: DataTableFilterType;
+  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */
+  filterMatchMode?: DataTableFilterMatchMode;
+  /** Operators offered in the filter menu. Defaults depend on `filterType`. */
+  filterMatchModes?: DataTableFilterMatchMode[];
+  /** Options for the `in` operator; adds it to the default operators. */
+  filterOptions?: DataTableFilterOption[];
+  /** Placeholder of the filter input. */
+  filterPlaceholder?: string;
+  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */
+  showFilterMenu?: boolean;
   width?: string;
   align?: "left" | "center" | "right";
   body?: (row: any, column: DataTableColumn) => any;
 }
+
+let dataTableIds = 0;
 
 export interface DataTableSortEvent {
   field: string;
@@ -102,6 +133,19 @@ export class DataTable {
   /** Global filter applied to all columns. */
   @Prop({ mutable: true }) globalFilter: string = "";
 
+  /**
+   * Column filters by field: `{ value, matchMode }`. Updated by the filter row,
+   * the filter menus, `setFilter()` and `clearFilters()`.
+   */
+  @Prop({ mutable: true }) filters: DataTableFilters = {};
+
+  /**
+   * Where filterable columns are edited: an input row below the header (`row`)
+   * or a menu button in each header cell (`menu`). A column can add the menu
+   * to the row with `showFilterMenu`.
+   */
+  @Prop() filterDisplay: "row" | "menu" = "row";
+
   /** Field used for sorting. */
   @Prop({ mutable: true }) sortField: string = null;
 
@@ -155,10 +199,26 @@ export class DataTable {
     pageCount: number;
   }>;
 
-  @State() private filterValues: Record<string, string> = {};
+  /**
+   * Emitted when a column filter changes from the filter row, a filter menu,
+   * `setFilter()` or `clearFilters()`.
+   */
+  @Event({ composed: false }) filterChange: EventEmitter<DataTableFilterEvent>;
 
   /** Index (within the visible rows) of the row that owns the roving tab stop. */
   @State() private focusedRowIndex = 0;
+
+  /** Field of the column whose filter menu is open. */
+  @State() private menuField: string = null;
+
+  /** The filter being edited in the open menu; applied with "Apply". */
+  @State() private menuDraft: DataTableFilterMeta = null;
+
+  private readonly tableId = `any-data-table-${dataTableIds++}`;
+  private menuPanel: HTMLElement;
+  private menuAnchor: HTMLElement;
+  private menuOverlay: OverlayController;
+  private pendingMenuOpen = false;
 
   private isUnstyled = false;
 
@@ -182,8 +242,60 @@ export class DataTable {
     });
   }
 
+  componentDidRender() {
+    if (!this.pendingMenuOpen || !this.menuPanel || !this.menuAnchor) return;
+    this.pendingMenuOpen = false;
+    this.menuOverlay?.destroy();
+    this.menuPanel.style.display = "";
+    this.menuOverlay = new OverlayController({
+      panel: this.menuPanel,
+      anchor: this.menuAnchor,
+      portal: false,
+      placement: "bottom-start",
+      offset: 4,
+      autoFocus: false,
+      // The controller would restore focus to the table host (the document's
+      // active element), not the button inside the shadow root.
+      restoreFocus: false,
+      onClose: () => {
+        const anchor = this.menuAnchor;
+        const active = this.element.shadowRoot?.activeElement;
+        this.menuField = null;
+        this.menuDraft = null;
+        // Return focus to the menu button unless the user moved it elsewhere.
+        if (anchor?.isConnected && (!active || this.menuPanel?.contains(active))) {
+          anchor.focus();
+        }
+      },
+    });
+    this.menuOverlay.open();
+    this.focusMenuEditor();
+  }
+
+  /**
+   * Moves focus into the open menu: the value input, or the panel itself for
+   * the option list. The editors may still be hydrating on the first open.
+   */
+  private async focusMenuEditor() {
+    const panel = this.menuPanel;
+    const overlay = this.menuOverlay;
+    const ready = (element: any) => element?.componentOnReady?.().catch(() => undefined);
+    const editors = Array.from(
+      panel?.querySelectorAll(".any-data-table-filter-menu-value *") ?? []
+    ).filter((element) => element.tagName.startsWith("ANY-"));
+    await Promise.all(editors.map(ready));
+    if (!overlay?.isOpen || overlay !== this.menuOverlay) return;
+    const input = panel.querySelector<HTMLElement>(".any-data-table-filter-menu-value input");
+    (input ?? panel).focus();
+  }
+
+  disconnectedCallback() {
+    this.menuOverlay?.destroy();
+    this.menuOverlay = undefined;
+  }
+
   @Watch("globalFilter")
-  @Watch("filterValues")
+  @Watch("filters")
   protected filtersChanged() {
     this.page = 1;
     this.focusedRowIndex = 0;
@@ -193,8 +305,38 @@ export class DataTable {
     return Array.isArray(this.value) ? this.value : [];
   }
 
+  private get filterMap(): DataTableFilters {
+    return this.filters && typeof this.filters === "object" ? this.filters : {};
+  }
+
+  /** The column's filter with its match mode resolved. */
+  private filterOf(column: DataTableColumn): DataTableFilterMeta {
+    const meta = this.filterMap[column.field];
+    const matchMode = meta?.matchMode ?? defaultMatchMode(column);
+    return { value: meta?.value ?? this.emptyFilterValue(matchMode), matchMode };
+  }
+
+  private emptyFilterValue(matchMode: DataTableFilterMatchMode): any {
+    if (matchMode === "in") return [];
+    if (matchMode === "between") return [null, null];
+    return null;
+  }
+
+  /** Columns with an active filter, with their resolved filters. */
+  private get activeFilters(): { column: DataTableColumn; meta: DataTableFilterMeta }[] {
+    return this.columns
+      .filter((column) => column.field && this.filterMap[column.field])
+      .map((column) => ({ column, meta: this.filterOf(column) }))
+      .filter(({ meta }) => isFilterActive(meta));
+  }
+
+  private get hasActiveFilters(): boolean {
+    return !!(this.globalFilter || "").trim() || this.activeFilters.length > 0;
+  }
+
   private get filteredRows(): any[] {
     const global = (this.globalFilter || "").trim().toLowerCase();
+    const active = this.activeFilters;
     return this.sourceRows.filter((row) => {
       const matchesGlobal =
         !global ||
@@ -202,15 +344,98 @@ export class DataTable {
           this.cellText(row, column).toLowerCase().includes(global)
         );
       if (!matchesGlobal) return false;
-      return this.columns.every((column) => {
-        const filter = (this.filterValues[column.field] || "").trim().toLowerCase();
-        return (
-          !filter ||
-          this.cellText(row, column).toLowerCase().includes(filter)
-        );
-      });
+      return active.every(({ column, meta }) =>
+        matchesFilter(this.valueAt(row, column.field), meta)
+      );
     });
   }
+
+  /** Replaces one column filter (or removes it with `null`) and emits `filterChange`. */
+  private updateFilter(field: string, meta: DataTableFilterMeta | null) {
+    const next = { ...this.filterMap };
+    if (meta) next[field] = meta;
+    else delete next[field];
+    this.filters = next;
+    this.filterChange.emit({
+      filters: next,
+      field,
+      filteredCount: this.filteredRows.length,
+    });
+  }
+
+  /**
+   * Sets the filter of a column. Pass `null` or an empty value to clear it.
+   * `matchMode` defaults to the column's current operator.
+   */
+  @Method()
+  async setFilter(
+    field: string,
+    value: any,
+    matchMode?: DataTableFilterMatchMode
+  ): Promise<void> {
+    const column = this.columns.find((item) => item.field === field);
+    const mode = matchMode ?? (column ? this.filterOf(column).matchMode : "contains");
+    this.updateFilter(field, value === null || value === undefined ? null : { value, matchMode: mode });
+  }
+
+  /** Clears every column filter and emits `filterChange`. The global filter is kept. */
+  @Method()
+  async clearFilters(): Promise<void> {
+    this.menuOverlay?.close();
+    this.filters = {};
+    this.filterChange.emit({ filters: {}, filteredCount: this.filteredRows.length });
+  }
+
+  private showsFilterMenu(column: DataTableColumn): boolean {
+    return !!column.filter && (this.filterDisplay === "menu" || !!column.showFilterMenu);
+  }
+
+  private openFilterMenu(column: DataTableColumn, anchor: HTMLElement) {
+    if (this.menuField === column.field && this.menuOverlay?.isOpen) {
+      this.menuOverlay.close();
+      return;
+    }
+    this.menuOverlay?.close();
+    const current = this.filterOf(column);
+    this.menuField = column.field;
+    this.menuDraft = {
+      matchMode: current.matchMode,
+      value: Array.isArray(current.value) ? [...current.value] : current.value,
+    };
+    this.menuAnchor = anchor;
+    this.pendingMenuOpen = true;
+  }
+
+  private changeDraftMatchMode(matchMode: DataTableFilterMatchMode) {
+    if (!this.menuDraft || matchMode === this.menuDraft.matchMode) return;
+    const previous = this.menuDraft.value;
+    let value = this.emptyFilterValue(matchMode);
+    // Keep a single value when switching between single-value operators.
+    if (value === null && !Array.isArray(previous)) value = previous;
+    this.menuDraft = { matchMode, value };
+  }
+
+  private applyMenu() {
+    const column = this.columns.find((item) => item.field === this.menuField);
+    if (column && this.menuDraft) {
+      this.updateFilter(column.field, isFilterActive(this.menuDraft) ? { ...this.menuDraft } : null);
+    }
+    this.menuOverlay?.close();
+  }
+
+  private clearMenu() {
+    if (this.menuField) this.updateFilter(this.menuField, null);
+    this.menuOverlay?.close();
+  }
+
+  private onMenuKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== "Enter") return;
+    const path = event.composedPath() as HTMLElement[];
+    if (path[0]?.tagName !== "INPUT") return;
+    if (path.some((element) => element?.tagName === "ANY-DROPDOWN")) return;
+    event.preventDefault();
+    this.applyMenu();
+  };
 
   private get sortedRows(): any[] {
     if (!this.sortField) return this.filteredRows;
@@ -440,6 +665,238 @@ export class DataTable {
     );
   }
 
+  private renderFilterIcon() {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 5h16l-6 7.5V18l-4 2v-7.5z" />
+      </svg>
+    );
+  }
+
+  /** One value input of a column filter (text or numeric). */
+  private renderValueInput(
+    column: DataTableColumn,
+    value: any,
+    label: string,
+    placeholder: string,
+    onValue: (value: any) => void
+  ) {
+    if (column.filterType === "numeric") {
+      const number = value === null || value === undefined || value === "" ? null : Number(value);
+      return (
+        <any-input-number
+          class="any-data-table-filter"
+          value={Number.isFinite(number) ? number : null}
+          useGrouping={false}
+          maxFractionDigits={10}
+          placeholder={placeholder}
+          aTitle={label}
+          inputStyle={{ width: "100%" }}
+          onAOnInput={(event: CustomEvent) => {
+            event.stopPropagation();
+            const next = event.detail?.value;
+            onValue(next === null || next === undefined || next === "" ? null : Number(next));
+          }}
+          onValueChange={(event: CustomEvent) => event.stopPropagation()}
+        ></any-input-number>
+      );
+    }
+    return (
+      <any-input-text
+        class="any-data-table-filter"
+        value={value ?? ""}
+        inputStyle={{ width: "100%" }}
+        placeholder={placeholder}
+        pt={{ input: { "aria-label": label } }}
+        onValueChange={(event: CustomEvent) => {
+          event.stopPropagation();
+          onValue(event.detail || null);
+        }}
+      ></any-input-text>
+    );
+  }
+
+  /**
+   * The value editor for a filter: one input, a from/to pair for `between`,
+   * or a checkbox list for `in` (menu only).
+   */
+  private renderValueEditor(
+    column: DataTableColumn,
+    meta: DataTableFilterMeta,
+    context: "row" | "menu",
+    onChange: (value: any) => void
+  ) {
+    const header = column.header;
+    if (meta.matchMode === "between") {
+      const [from, to] = Array.isArray(meta.value) ? meta.value : [null, null];
+      return (
+        <div class="any-data-table-filter-range">
+          {this.renderValueInput(column, from, `${header} from`, "From", (value) =>
+            onChange([value, to])
+          )}
+          {this.renderValueInput(column, to, `${header} to`, "To", (value) =>
+            onChange([from, value])
+          )}
+        </div>
+      );
+    }
+    if (meta.matchMode === "in") {
+      return (
+        <any-listbox
+          class="any-data-table-filter-options"
+          options={column.filterOptions || []}
+          value={Array.isArray(meta.value) ? meta.value : []}
+          multiple
+          checkbox
+          showToggleAll={false}
+          scrollerHeight="12rem"
+          listStyle={{ maxHeight: "12rem" }}
+          onValueChange={(event: CustomEvent) => {
+            event.stopPropagation();
+            const next = event.detail?.value;
+            onChange(Array.isArray(next) ? [...next] : []);
+          }}
+        ></any-listbox>
+      );
+    }
+    const placeholder =
+      column.filterPlaceholder ?? (context === "row" ? `Filter ${header}` : "Value");
+    return this.renderValueInput(
+      column,
+      meta.value,
+      context === "row" ? `Filter ${header}` : `${header} value`,
+      placeholder,
+      onChange
+    );
+  }
+
+  private filterSummary(column: DataTableColumn, meta: DataTableFilterMeta): string {
+    if (!isFilterActive(meta)) return "Any";
+    const labels = (meta.value as any[]).map(
+      (value) =>
+        column.filterOptions?.find((option) => option.value === value)?.label ?? String(value)
+    );
+    return labels.length > 2 ? `${labels.length} selected` : labels.join(", ");
+  }
+
+  /** The filter input of a column in the filter row. */
+  private renderRowFilter(column: DataTableColumn) {
+    const meta = this.filterOf(column);
+    if (meta.matchMode === "in") {
+      // A checkbox list does not fit in a header cell: summarise it and edit it in the menu.
+      return (
+        <any-button
+          class="any-data-table-filter-summary"
+          label={this.filterSummary(column, meta)}
+          styleClass="any-button-secondary any-button-outlined"
+          pt={{
+            root: {
+              "aria-label": `Filter ${column.header}: ${this.filterSummary(column, meta)}`,
+              "aria-haspopup": "dialog",
+              "aria-expanded": String(this.menuField === column.field),
+            },
+          }}
+          onAOnClick={(event: CustomEvent) =>
+            this.openFilterMenu(column, event.currentTarget as HTMLElement)
+          }
+        ></any-button>
+      );
+    }
+    return this.renderValueEditor(column, meta, "row", (value) =>
+      this.updateFilter(column.field, { matchMode: meta.matchMode, value })
+    );
+  }
+
+  private renderFilterMenuButton(column: DataTableColumn) {
+    const buttonPT = this.section("filterMenuButton", { column });
+    const active = isFilterActive(this.filterOf(column)) && !!this.filterMap[column.field];
+    const open = this.menuField === column.field;
+    return (
+      <button
+        {...buttonPT.attrs}
+        type="button"
+        part={classNames("filterMenuButton", buttonPT.part)}
+        class={classNames(
+          "any-data-table-filter-menu-button",
+          active && "any-data-table-filter-menu-button-active",
+          open && "any-data-table-filter-menu-button-open",
+          buttonPT.class
+        )}
+        style={buttonPT.style}
+        aria-label={`Filter ${column.header}${active ? " (active)" : ""}`}
+        aria-haspopup="dialog"
+        aria-expanded={String(open)}
+        aria-controls={`${this.tableId}-filter-menu`}
+        onClick={(event) =>
+          this.openFilterMenu(column, event.currentTarget as HTMLElement)
+        }
+      >
+        {this.renderFilterIcon()}
+      </button>
+    );
+  }
+
+  private renderFilterMenu() {
+    const column = this.columns.find((item) => item.field === this.menuField);
+    const draft = this.menuDraft;
+    const menuPT = this.section("filterMenu", { column, filter: draft });
+    const modes = column ? matchModesFor(column) : [];
+    return (
+      <div
+        {...menuPT.attrs}
+        ref={(element) => (this.menuPanel = element)}
+        id={`${this.tableId}-filter-menu`}
+        part={classNames("filterMenu", menuPT.part)}
+        class={classNames("any-data-table-filter-menu", menuPT.class)}
+        style={menuPT.style}
+        role="dialog"
+        aria-label={column ? `Filter ${column.header}` : "Filter"}
+        hidden={!column}
+        onKeyDown={this.onMenuKeyDown}
+      >
+        {column && draft && [
+          modes.length > 1 && (
+            <any-dropdown
+              class="any-data-table-filter-match-mode"
+              options={modes.map((mode) => ({
+                label: FILTER_MATCH_MODE_LABELS[mode],
+                value: mode,
+              }))}
+              value={draft.matchMode}
+              anyStyle={{ width: "100%" }}
+              onValueChange={(event: CustomEvent) => {
+                event.stopPropagation();
+                const mode = event.detail?.value;
+                if (mode) this.changeDraftMatchMode(mode);
+              }}
+            ></any-dropdown>
+          ),
+          <div class="any-data-table-filter-menu-value">
+            {this.renderValueEditor(column, draft, "menu", (value) => {
+              this.menuDraft = { ...this.menuDraft, value };
+            })}
+          </div>,
+          <div class="any-data-table-filter-menu-footer">
+            <any-button
+              label="Clear"
+              styleClass="any-button-secondary any-button-outlined"
+              onAOnClick={() => this.clearMenu()}
+            ></any-button>
+            <any-button label="Apply" onAOnClick={() => this.applyMenu()}></any-button>
+          </div>,
+        ]}
+      </div>
+    );
+  }
+
   render() {
     const rootPT = this.section("root");
     const containerPT = this.section("container");
@@ -464,7 +921,9 @@ export class DataTable {
     });
     const tabRow = Math.min(this.focusedRowIndex, Math.max(0, visibleRows.length - 1));
     const colspan = this.columns.length + (showSelection ? 1 : 0);
-    const hasFilters = this.columns.some((column) => column.filter);
+    const hasFilters =
+      this.filterDisplay !== "menu" && this.columns.some((column) => column.filter);
+    const filteredCount = this.sortedRows.length;
 
     return (
       <Host
@@ -566,6 +1025,8 @@ export class DataTable {
                         part={classNames("headerContent", headerContentPT.part)}
                         class={classNames(
                           "any-data-table-header-content",
+                          column.align === "right" && "any-data-table-header-content-right",
+                          column.align === "center" && "any-data-table-header-content-center",
                           headerContentPT.class
                         )}
                       >
@@ -627,6 +1088,8 @@ export class DataTable {
                         ) : (
                           <span>{column.header}</span>
                         )}
+                        {this.showsFilterMenu(column) &&
+                          this.renderFilterMenuButton(column)}
                       </div>
                     </th>
                   );
@@ -636,32 +1099,24 @@ export class DataTable {
                 <tr class="any-data-table-filter-row">
                   {showSelection && <th class="any-data-table-selection-cell"></th>}
                   {this.columns.map((column) => {
-                    const filterPT = this.section("filter", { column });
+                    const filterPT = this.section("filter", {
+                      column,
+                      filter: column.filter ? this.filterOf(column) : null,
+                    });
                     return (
                       <th class="any-data-table-filter-cell" scope="col">
                         {column.filter ? (
-                          <any-input-text
+                          <div
                             {...filterPT.attrs}
                             part={classNames("filter", filterPT.part)}
                             class={classNames(
-                              "any-data-table-filter",
+                              "any-data-table-filter-field",
                               filterPT.class
                             )}
-                            value={this.filterValues[column.field] || ""}
-                            inputStyle={{ width: "100%" }}
-                            placeholder={`Filter ${column.header}`}
-                            pt={{
-                              input: {
-                                "aria-label": `Filter ${column.header}`,
-                              },
-                            }}
-                            onValueChange={(event) => {
-                              this.filterValues = {
-                                ...this.filterValues,
-                                [column.field]: event.detail || "",
-                              };
-                            }}
-                          ></any-input-text>
+                            style={filterPT.style}
+                          >
+                            {this.renderRowFilter(column)}
+                          </div>
                         ) : null}
                       </th>
                     );
@@ -788,6 +1243,12 @@ export class DataTable {
             {`${keys.size} ${keys.size === 1 ? "row" : "rows"} selected`}
           </span>
         )}
+        <span class="any-sr-only any-data-table-filter-status" aria-live="polite">
+          {this.hasActiveFilters
+            ? `${filteredCount} ${filteredCount === 1 ? "row matches" : "rows match"} the filters`
+            : ""}
+        </span>
+        {this.renderFilterMenu()}
         {this.paginator && (
           <div
             {...paginatorPT.attrs}

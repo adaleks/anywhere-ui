@@ -249,6 +249,8 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'showSelectAll',
   'selectAllScope',
   'globalFilter',
+  'filters',
+  'filterDisplay',
   'sortField',
   'sortOrder',
   'loading',
@@ -263,12 +265,14 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'sortChange',
   'rowSelectionChange',
   'aOnSelectionClear',
-  'pageChange'
+  'pageChange',
+  'filterChange'
 ], [
   'sortChange',
   'rowSelectionChange',
   'aOnSelectionClear',
-  'pageChange'
+  'pageChange',
+  'filterChange'
 ]);
 
 
@@ -1204,6 +1208,18 @@ export const ContextmenuTable: StencilVueComponent<JSX.ContextmenuTable> = /*@__
 
 
 export const DataTableBasic: StencilVueComponent<JSX.DataTableBasic> = /*@__PURE__*/ defineContainer<JSX.DataTableBasic>('data-table-basic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableFilterMenu: StencilVueComponent<JSX.DataTableFilterMenu> = /*@__PURE__*/ defineContainer<JSX.DataTableFilterMenu>('data-table-filter-menu', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableFilterOperators: StencilVueComponent<JSX.DataTableFilterOperators> = /*@__PURE__*/ defineContainer<JSX.DataTableFilterOperators>('data-table-filter-operators', undefined, [
   'textId',
   'textTitle'
 ]);

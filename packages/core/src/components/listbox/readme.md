@@ -118,6 +118,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [any-autocomplete](../autocomplete)
+ - [any-data-table](../data-table)
  - [any-dropdown](../dropdown)
  - [any-multiselect](../multiselect)
  - [listbox-basic](../app-showcase/pages/listbox/listbox-basic)
@@ -143,6 +144,7 @@ graph TD;
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
   any-autocomplete --> any-listbox
+  any-data-table --> any-listbox
   any-dropdown --> any-listbox
   any-multiselect --> any-listbox
   listbox-basic --> any-listbox

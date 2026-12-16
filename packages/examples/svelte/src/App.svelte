@@ -354,6 +354,7 @@
                   onRowSelectionChange={(event) => append(section.id, "rowSelectionChange", event.detail)}
                   onPageChange={(event) => append(section.id, "pageChange", event.detail)}
                   onAOnSelectionClear={(event) => append(section.id, "aOnSelectionClear", event.detail)}
+                  onFilterChange={(event) => append(section.id, "filterChange", event.detail)}
                 />
               {:else if section.id === "paginator"}
                 <AnyPaginator

@@ -1186,6 +1186,25 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "filterDisplay",
+        "type": "\"menu\" | \"row\"",
+        "default": "\"row\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "filters",
+        "type": "{ [x: string]: DataTableFilterMeta; }",
+        "default": "{}",
+        "optional": false,
+        "values": [
+          "{ [x: string]: DataTableFilterMeta; }"
+        ]
+      },
+      {
         "name": "globalFilter",
         "type": "string",
         "default": "\"\"",
@@ -1353,6 +1372,7 @@ export const COMPONENT_API = {
     ],
     "events": [
       "aOnSelectionClear",
+      "filterChange",
       "pageChange",
       "rowSelectionChange",
       "sortChange"

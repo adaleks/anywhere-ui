@@ -92,6 +92,8 @@ import { ContextmenuBasic as ContextmenuBasicElement, defineCustomElement as def
 import { ContextmenuExamples as ContextmenuExamplesElement, defineCustomElement as defineContextmenuExamples } from '@anywhere-ui/core/dist/components/contextmenu-examples.js';
 import { ContextmenuTable as ContextmenuTableElement, defineCustomElement as defineContextmenuTable } from '@anywhere-ui/core/dist/components/contextmenu-table.js';
 import { DataTableBasic as DataTableBasicElement, defineCustomElement as defineDataTableBasic } from '@anywhere-ui/core/dist/components/data-table-basic.js';
+import { DataTableFilterMenu as DataTableFilterMenuElement, defineCustomElement as defineDataTableFilterMenu } from '@anywhere-ui/core/dist/components/data-table-filter-menu.js';
+import { DataTableFilterOperators as DataTableFilterOperatorsElement, defineCustomElement as defineDataTableFilterOperators } from '@anywhere-ui/core/dist/components/data-table-filter-operators.js';
 import { DataTableFiltering as DataTableFilteringElement, defineCustomElement as defineDataTableFiltering } from '@anywhere-ui/core/dist/components/data-table-filtering.js';
 import { DataTableLoading as DataTableLoadingElement, defineCustomElement as defineDataTableLoading } from '@anywhere-ui/core/dist/components/data-table-loading.js';
 import { DataTablePagination as DataTablePaginationElement, defineCustomElement as defineDataTablePagination } from '@anywhere-ui/core/dist/components/data-table-pagination.js';
@@ -189,7 +191,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -402,7 +404,8 @@ export type AnyDataTableEvents = {
   onSortChange: EventName<AnyDataTableCustomEvent<DataTableSortEvent>>,
   onRowSelectionChange: EventName<AnyDataTableCustomEvent<DataTableSelectionEvent>>,
   onAOnSelectionClear: EventName<AnyDataTableCustomEvent<DataTableSelectionClearEvent>>,
-  onPageChange: EventName<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>
+  onPageChange: EventName<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>,
+  onFilterChange: EventName<AnyDataTableCustomEvent<DataTableFilterEvent>>
 };
 
 export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable> = /*@__PURE__*/ createComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable>({
@@ -414,7 +417,8 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
       onSortChange: 'sortChange',
       onRowSelectionChange: 'rowSelectionChange',
       onAOnSelectionClear: 'aOnSelectionClear',
-      onPageChange: 'pageChange'
+      onPageChange: 'pageChange',
+      onFilterChange: 'filterChange'
     } as AnyDataTableEvents,
     defineCustomElement: defineAnyDataTable,
 });
@@ -1348,6 +1352,28 @@ export const DataTableBasic: StencilReactComponent<DataTableBasicElement, DataTa
     react: React,
     events: {} as DataTableBasicEvents,
     defineCustomElement: defineDataTableBasic,
+});
+
+export type DataTableFilterMenuEvents = NonNullable<unknown>;
+
+export const DataTableFilterMenu: StencilReactComponent<DataTableFilterMenuElement, DataTableFilterMenuEvents, Components.DataTableFilterMenu> = /*@__PURE__*/ createComponent<DataTableFilterMenuElement, DataTableFilterMenuEvents, Components.DataTableFilterMenu>({
+    tagName: 'data-table-filter-menu',
+    elementClass: DataTableFilterMenuElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableFilterMenuEvents,
+    defineCustomElement: defineDataTableFilterMenu,
+});
+
+export type DataTableFilterOperatorsEvents = NonNullable<unknown>;
+
+export const DataTableFilterOperators: StencilReactComponent<DataTableFilterOperatorsElement, DataTableFilterOperatorsEvents, Components.DataTableFilterOperators> = /*@__PURE__*/ createComponent<DataTableFilterOperatorsElement, DataTableFilterOperatorsEvents, Components.DataTableFilterOperators>({
+    tagName: 'data-table-filter-operators',
+    elementClass: DataTableFilterOperatorsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableFilterOperatorsEvents,
+    defineCustomElement: defineDataTableFilterOperators,
 });
 
 export type DataTableFilteringEvents = NonNullable<unknown>;

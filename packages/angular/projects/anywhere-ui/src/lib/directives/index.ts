@@ -84,6 +84,8 @@ export const DIRECTIVES = [
   d.ContextmenuExamples,
   d.ContextmenuTable,
   d.DataTableBasic,
+  d.DataTableFilterMenu,
+  d.DataTableFilterOperators,
   d.DataTableFiltering,
   d.DataTableLoading,
   d.DataTablePagination,

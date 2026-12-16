@@ -3,6 +3,8 @@ import "../data-table";
 import "../../paginator/paginator";
 import "../../input-text/input-text";
 import "../../checkbox/checkbox";
+import "../../button/button";
+import "../../input-number/input-number";
 
 const columns = [
   { field: "name", header: "Name", sortable: true, filter: true },
@@ -262,5 +264,158 @@ describe("any-data-table", () => {
     await setProps({ loading: false, value: [] });
     await waitForChanges();
     expect(root.shadowRoot.textContent).toContain("No records found.");
+  });
+
+  describe("filters", () => {
+    const people = [
+      { name: "Ada", role: "Engineer", age: 36 },
+      { name: "Grace", role: "Admiral", age: 85 },
+      { name: "Linus", role: "Engineer", age: 55 },
+      { name: "Margaret", role: "Scientist", age: 88 },
+    ];
+    const filterColumns = [
+      { field: "name", header: "Name", filter: true },
+      {
+        field: "role",
+        header: "Role",
+        filter: true,
+        filterOptions: [
+          { label: "Engineer", value: "Engineer" },
+          { label: "Admiral", value: "Admiral" },
+          { label: "Scientist", value: "Scientist" },
+        ],
+      },
+      { field: "age", header: "Age", filter: true, filterType: "numeric" },
+    ];
+    const names = (root: HTMLElement) =>
+      rowsOf(root).map((row) => row.querySelector(".any-data-table-cell").textContent);
+    const emit = (element: Element, type: string, detail: any) => {
+      const event = element.ownerDocument.createEvent("CustomEvent");
+      event.initCustomEvent(type, true, true, detail);
+      element.dispatchEvent(event);
+    };
+
+    it("applies operators from the filters prop and resets to page one", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        "<any-data-table></any-data-table>"
+      );
+      await setProps({ columns: filterColumns, value: people, paginator: true, rows: 2, page: 2 });
+      await waitForChanges();
+
+      await setProps({ filters: { age: { value: 50, matchMode: "gt" } } });
+      await waitForChanges();
+      expect((root as any).page).toBe(1);
+      expect(names(root)).toEqual(["Grace", "Linus"]);
+
+      await setProps({
+        filters: {
+          age: { value: [40, 86], matchMode: "between" },
+          role: { value: ["Engineer", "Admiral"], matchMode: "in" },
+        },
+      });
+      await waitForChanges();
+      expect(names(root)).toEqual(["Grace", "Linus"]);
+      expect(root.shadowRoot.querySelector(".any-data-table-filter-status").textContent).toBe(
+        "2 rows match the filters"
+      );
+    });
+
+    it("updates filters from the filter row and summarises the in filter", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        "<any-data-table></any-data-table>"
+      );
+      await setProps({ columns: filterColumns, value: people });
+      await waitForChanges();
+      const events: any[] = [];
+      root.addEventListener("filterChange", (event: any) => events.push(event.detail));
+
+      emit(root.shadowRoot.querySelector(".any-data-table-filter-row any-input-text"), "valueChange", "a");
+      await waitForChanges();
+      expect(events.at(-1)).toEqual({
+        filters: { name: { matchMode: "contains", value: "a" } },
+        field: "name",
+        filteredCount: 3,
+      });
+
+      emit(root.shadowRoot.querySelector(".any-data-table-filter-row any-input-number"), "aOnInput", {
+        value: 85,
+      });
+      await waitForChanges();
+      expect(names(root)).toEqual(["Grace"]);
+
+      const summary = root.shadowRoot.querySelector<any>(".any-data-table-filter-summary");
+      expect(summary.label).toBe("Any");
+      await setProps({ filters: { role: { value: ["Admiral"], matchMode: "in" } } });
+      await waitForChanges();
+      expect(summary.label).toBe("Admiral");
+    });
+
+    it("edits a filter in the column menu and applies or clears it", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        "<any-data-table></any-data-table>"
+      );
+      await setProps({ columns: filterColumns, value: people, filterDisplay: "menu" });
+      await waitForChanges();
+
+      expect(root.shadowRoot.querySelector(".any-data-table-filter-row")).toBeNull();
+      const buttons = root.shadowRoot.querySelectorAll<HTMLButtonElement>(
+        ".any-data-table-filter-menu-button"
+      );
+      expect(buttons.length).toBe(3);
+      const menu = root.shadowRoot.querySelector<HTMLElement>(".any-data-table-filter-menu");
+      expect(menu.hidden).toBe(true);
+
+      buttons[0].click();
+      await waitForChanges();
+      expect(menu.hidden).toBe(false);
+      expect(menu.getAttribute("aria-label")).toBe("Filter Name");
+      expect(buttons[0].getAttribute("aria-expanded")).toBe("true");
+
+      emit(menu.querySelector("any-dropdown"), "valueChange", { value: "startsWith" });
+      await waitForChanges();
+      emit(menu.querySelector("any-input-text"), "valueChange", "li");
+      await waitForChanges();
+      // Nothing is applied before "Apply".
+      expect(names(root)).toEqual(["Ada", "Grace", "Linus", "Margaret"]);
+
+      emit(menu.querySelectorAll("any-button")[1], "aOnClick", {});
+      await waitForChanges();
+      expect(names(root)).toEqual(["Linus"]);
+      expect(menu.hidden).toBe(true);
+      expect((root as any).filters).toEqual({ name: { matchMode: "startsWith", value: "li" } });
+      expect(buttons[0].classList.contains("any-data-table-filter-menu-button-active")).toBe(true);
+      expect(buttons[0].getAttribute("aria-label")).toBe("Filter Name (active)");
+
+      buttons[0].click();
+      await waitForChanges();
+      emit(menu.querySelectorAll("any-button")[0], "aOnClick", {});
+      await waitForChanges();
+      expect(names(root)).toEqual(["Ada", "Grace", "Linus", "Margaret"]);
+      expect(menu.hidden).toBe(true);
+    });
+
+    it("sets and clears filters through the API", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        "<any-data-table></any-data-table>"
+      );
+      await setProps({ columns: filterColumns, value: people });
+      await waitForChanges();
+      const events: any[] = [];
+      root.addEventListener("filterChange", (event: any) => events.push(event.detail));
+
+      await (root as any).setFilter("age", 85, "gte");
+      await waitForChanges();
+      expect(names(root)).toEqual(["Grace", "Margaret"]);
+      expect(events.at(-1).filteredCount).toBe(2);
+
+      await (root as any).setFilter("name", "mar");
+      await waitForChanges();
+      expect(names(root)).toEqual(["Margaret"]);
+
+      await (root as any).clearFilters();
+      await waitForChanges();
+      expect(names(root)).toHaveLength(4);
+      expect(events.at(-1)).toEqual({ filters: {}, filteredCount: 4 });
+    });
   });
 });

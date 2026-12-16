@@ -14,6 +14,8 @@
     showSelectAll = true,
     selectAllScope = "filtered",
     globalFilter = "",
+    filters = {},
+    filterDisplay = "row",
     sortField,
     sortOrder = 1,
     loading = false,
@@ -29,6 +31,7 @@
     onRowSelectionChange,
     onPageChange,
     onAOnSelectionClear,
+    onFilterChange,
     ...rest
   }: any = $props();
 
@@ -37,6 +40,7 @@
     rowSelectionChange: onRowSelectionChange,
     pageChange: onPageChange,
     aOnSelectionClear: onAOnSelectionClear,
+    filterChange: onFilterChange,
   });
 </script>
 
@@ -55,6 +59,8 @@
     showSelectAll,
     selectAllScope,
     globalFilter,
+    filters,
+    filterDisplay,
     sortField,
     sortOrder,
     loading,
