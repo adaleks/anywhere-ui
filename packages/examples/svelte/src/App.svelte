@@ -9,6 +9,7 @@
     AnyInputSwitch,
     AnySelectButton,
     AnyToggleButton,
+    AnySlider,
     AnyInputText,
     AnyInputTextarea,
     AnyListbox,
@@ -55,6 +56,7 @@
     "input-switch": AnyInputSwitch,
     "select-button": AnySelectButton,
     "toggle-button": AnyToggleButton,
+    slider: AnySlider,
     checkbox: AnyCheckbox,
     "radio-button": AnyRadioGroup,
     dropdown: AnyDropdown,
@@ -335,6 +337,12 @@
                   {...propsFor(section)}
                   onValueChange={(event) => handleValue(section, event)}
                   onAOnQuery={(event) => append(section.id, "aOnQuery", event.detail)}
+                />
+              {:else if section.id === "slider"}
+                <Comp
+                  {...propsFor(section)}
+                  onValueChange={(event) => handleValue(section, event)}
+                  onSlideEnd={(event) => append(section.id, "slideEnd", event.detail)}
                 />
               {:else if section.id === "badge"}
                 <Comp {...config.badge} />

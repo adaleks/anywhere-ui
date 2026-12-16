@@ -10,6 +10,7 @@ import {
   AnyInputSwitch,
   AnySelectButton,
   AnyToggleButton,
+  AnySlider,
   AnyInputText,
   AnyInputTextarea,
   AnyListbox,
@@ -47,6 +48,7 @@ const components: Record<string, any> = {
   "input-switch": AnyInputSwitch,
   "select-button": AnySelectButton,
   "toggle-button": AnyToggleButton,
+  slider: AnySlider,
   checkbox: AnyCheckbox,
   "radio-button": AnyRadioGroup,
   dropdown: AnyDropdown,
@@ -154,6 +156,9 @@ const handleValue = (section: any, event: CustomEvent) => {
 const listeners = (section: any) => ({
   valueChange: (event: CustomEvent) => handleValue(section, event),
   aOnClick: (event: CustomEvent) => append(section.id, "aOnClick", event.detail ?? {}),
+  ...(section.id === "slider"
+    ? { slideEnd: (event: CustomEvent) => append(section.id, "slideEnd", event.detail ?? {}) }
+    : {}),
 });
 
 const modelProps = (section: any) => {

@@ -1,15 +1,15 @@
 # AnywhereUI examples
 
 A multi-framework playground for the AnywhereUI web components. Every framework chapter shows the
-same 34 components with:
+same 35 components with:
 
 - a live preview,
 - an **Options** panel that toggles the component props on and off,
 - an **Events** debug log with the timestamp, event name and payload (and a clear button),
 - the current bound value.
 
-The 34 components are Button, InputText, InputTextarea, InputNumber, DatePicker, InputSwitch,
-SelectButton, ToggleButton, Checkbox, RadioButton, Dropdown, Listbox, MultiSelect, TabView, Tree, DataTable, Paginator,
+The 35 components are Button, InputText, InputTextarea, InputNumber, DatePicker, InputSwitch,
+SelectButton, ToggleButton, Slider, Checkbox, RadioButton, Dropdown, Listbox, MultiSelect, TabView, Tree, DataTable, Paginator,
 VirtualScroller, Badge, RippleEffect, Dialog, Drawer, Tooltip, Popover, Menu, Menubar, Breadcrumb,
 ContextMenu, Toast, AutoComplete, Accordion, ConfirmDialog, ProgressBar and Skeleton.
 

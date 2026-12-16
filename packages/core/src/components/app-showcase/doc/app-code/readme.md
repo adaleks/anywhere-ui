@@ -147,6 +147,7 @@
  - [skeleton-basic](../../pages/skeleton/skeleton-basic)
  - [skeleton-shapes](../../pages/skeleton/skeleton-shapes)
  - [skeleton-sizes](../../pages/skeleton/skeleton-sizes)
+ - [slider-demo](../../pages/slider/slider-demo)
  - [tab-view-basic](../../pages/tab-view/tab-view-basic)
  - [tab-view-disabled](../../pages/tab-view/tab-view-disabled)
  - [tab-view-programmatic](../../pages/tab-view/tab-view-programmatic)
@@ -298,6 +299,7 @@ graph TD;
   skeleton-basic --> app-code
   skeleton-shapes --> app-code
   skeleton-sizes --> app-code
+  slider-demo --> app-code
   tab-view-basic --> app-code
   tab-view-disabled --> app-code
   tab-view-programmatic --> app-code

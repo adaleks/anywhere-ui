@@ -122,6 +122,7 @@ InputNumber is a component for numeric input, allowing users to input numeric va
  - [input-number-numeral](../app-showcase/pages/input-number/input-number-numeral)
  - [input-number-prefix-and-suffix](../app-showcase/pages/input-number/input-number-prefix-and-suffix)
  - [input-number-vertical](../app-showcase/pages/input-number/input-number-vertical)
+ - [slider-demo](../app-showcase/pages/slider/slider-demo)
 
 ### Depends on
 
@@ -144,6 +145,7 @@ graph TD;
   input-number-numeral --> any-input-number
   input-number-prefix-and-suffix --> any-input-number
   input-number-vertical --> any-input-number
+  slider-demo --> any-input-number
   style any-input-number fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -9,6 +9,7 @@ import {
   AnyInputSwitch,
   AnySelectButton,
   AnyToggleButton,
+  AnySlider,
   AnyInputText,
   AnyInputTextarea,
   AnyListbox,
@@ -96,6 +97,12 @@ export default function App() {
             append(section.id, "aOnQuery", event.detail ?? {}),
         }
       : {}),
+    ...(section.id === "slider"
+      ? {
+          onSlideEnd: (event: CustomEvent) =>
+            append(section.id, "slideEnd", event.detail ?? {}),
+        }
+      : {}),
   });
 
   const preview = (section: any) => {
@@ -117,6 +124,8 @@ export default function App() {
         return <AnyInputSwitch {...props} {...handlers} />;
       case "select-button":
         return <AnySelectButton {...props} {...handlers} />;
+      case "slider":
+        return <AnySlider {...props} {...handlers} />;
       case "toggle-button":
         return <AnyToggleButton {...props} {...handlers} />;
       case "checkbox":

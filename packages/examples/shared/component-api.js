@@ -5156,6 +5156,227 @@ export const COMPONENT_API = {
     ],
     "events": []
   },
+  "any-slider": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "ariaLabelledBy",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "default": "`any-sl-${sliderIds.current++}`",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "this.inputId",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnySliderPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnySliderPassThroughOptions"
+        ]
+      },
+      {
+        "name": "range",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "showTicks",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "1",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "tooltip",
+        "type": "\"active\" | \"always\" | \"none\"",
+        "default": "\"none\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "number | number[]",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "number",
+          "number[]"
+        ]
+      },
+      {
+        "name": "valueFormat",
+        "type": "(value: number) => string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(value: number) => string"
+        ]
+      }
+    ],
+    "events": [
+      "aOnBlur",
+      "aOnFocus",
+      "slideEnd",
+      "valueChange"
+    ]
+  },
   "any-tab-panel": {
     "props": [
       {

@@ -1175,6 +1175,19 @@ pre[class*=language-] code {
   text-align: center;
 }
 
+.slider-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slider-demo-stack > any-slider:not([orientation=vertical]),
+.slider-demo-stack > any-input-number {
+  width: 18rem;
+  max-width: 100%;
+}
+
 .toggle-button-demo-row {
   display: flex;
   flex-wrap: wrap;

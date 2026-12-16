@@ -49,6 +49,13 @@ export const COMPONENTS = [
     description: "Segmented single or multiple choice built from toggle buttons.",
   },
   {
+    name: "Slider",
+    path: "/slider",
+    category: "Form",
+    icon: "fa-solid:sliders-h",
+    description: "Number or range input with draggable handles, steps, ticks and a vertical mode.",
+  },
+  {
     name: "ToggleButton",
     path: "/toggle-button",
     category: "Form",

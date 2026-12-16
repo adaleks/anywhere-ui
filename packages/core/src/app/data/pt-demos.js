@@ -218,6 +218,10 @@ export const PT_DEMOS = {
       value: "week",
     },
   },
+  "any-slider": {
+    html: `<any-slider range step="10" show-ticks tooltip="always" aria-label="Price" helper-text="Drag either handle"></any-slider>`,
+    props: { value: [20, 70] },
+  },
   "any-toggle-button": {
     html: `<any-toggle-button checked checked-label="Subscribed" unchecked-label="Subscribe" checked-icon="fa-solid:check" unchecked-icon="fa-solid:plus" helper-text="You can unsubscribe at any time"></any-toggle-button>`,
     props: {},

@@ -1,0 +1,247 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --sliderTrackSize: Thickness of the track.
+    * @prop --sliderTrackBg: Background of the track.
+    * @prop --sliderRangeBg: Background of the filled range.
+    * @prop --sliderHandleSize: Width and height of a handle.
+    * @prop --sliderHandleBg: Background of a handle.
+    * @prop --sliderHandleBorder: Border of a handle.
+    * @prop --sliderHandleHoverBg: Background of a handle on hover.
+    * @prop --sliderVerticalHeight: Height of a vertical slider.
+    */
+  --sliderTrackSize: 0.3rem;
+  --sliderTrackBg: var(--surface-border, #dee2e6);
+  --sliderRangeBg: var(--primaryColor, var(--primary-color, #6366f1));
+  --sliderHandleSize: 1.25rem;
+  --sliderHandleBg: var(--surface-card, var(--inputBgColor, #ffffff));
+  --sliderHandleBorder: 2px solid var(--sliderRangeBg);
+  --sliderHandleHoverBg: var(--sliderRangeBg);
+  --sliderVerticalHeight: 12rem;
+
+  display: block;
+}
+
+.any-slider {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.any-slider-horizontal {
+  padding: calc(var(--sliderHandleSize) / 2 + 0.1rem) calc(var(--sliderHandleSize) / 2);
+}
+
+.any-slider-vertical {
+  display: inline-block;
+  padding: calc(var(--sliderHandleSize) / 2) calc(var(--sliderHandleSize) / 2 + 0.1rem);
+}
+
+.any-slider-track {
+  position: relative;
+  border-radius: var(--borderRadius, var(--border-radius, 6px));
+  background: var(--sliderTrackBg);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+// A taller hit area than the visible track makes clicks easier.
+.any-slider-track::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--sliderHandleSize) / -2);
+}
+
+.any-slider-horizontal .any-slider-track {
+  height: var(--sliderTrackSize);
+}
+
+.any-slider-vertical .any-slider-track {
+  width: var(--sliderTrackSize);
+  height: var(--sliderVerticalHeight);
+}
+
+.any-slider-range {
+  position: absolute;
+  display: block;
+  border-radius: inherit;
+  background: var(--sliderRangeBg);
+}
+
+.any-slider-horizontal .any-slider-range {
+  top: 0;
+  height: 100%;
+}
+
+.any-slider-vertical .any-slider-range {
+  left: 0;
+  width: 100%;
+}
+
+.any-slider-handle {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--sliderHandleSize);
+  height: var(--sliderHandleSize);
+  border: var(--sliderHandleBorder);
+  border-radius: 50%;
+  background: var(--sliderHandleBg);
+  cursor: grab;
+  transition: var(--formElementTransition);
+}
+
+.any-slider-horizontal .any-slider-handle {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.any-slider-vertical .any-slider-handle {
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.any-slider:not(.any-disabled):not(.any-readonly) .any-slider-handle:hover,
+.any-slider-handle-active {
+  background: var(--sliderHandleHoverBg);
+}
+
+.any-slider-handle-active,
+.any-slider-dragging .any-slider-track {
+  cursor: grabbing;
+}
+
+.any-slider-handle:focus {
+  outline: none;
+}
+
+.any-slider-handle:focus-visible {
+  outline: var(--focusOutline, 2px solid var(--primaryColor));
+  outline-offset: var(--focusOutlineOffset, 0);
+  box-shadow: var(--focusShadow);
+  z-index: 2;
+}
+
+.any-slider-tooltip {
+  position: absolute;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--borderRadius, var(--border-radius, 6px));
+  background: var(--text-color, #212529);
+  color: var(--surface-card, #ffffff);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.any-slider-horizontal .any-slider-tooltip {
+  bottom: calc(100% + 0.45rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.any-slider-vertical .any-slider-tooltip {
+  top: 50%;
+  left: calc(100% + 0.45rem);
+  transform: translateY(-50%);
+}
+
+.any-slider-tick {
+  position: absolute;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--text-color-secondary, #6c757d);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.any-slider-horizontal .any-slider-tick {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.any-slider-vertical .any-slider-tick {
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.any-slider-tick-active {
+  background: var(--surface-card, #ffffff);
+  opacity: 0.8;
+}
+
+.any-slider.any-readonly .any-slider-track,
+.any-slider.any-readonly .any-slider-handle {
+  cursor: default;
+}
+
+.any-slider.any-disabled {
+  opacity: var(--disabledOpacity, 0.6);
+}
+
+.any-slider.any-disabled .any-slider-track,
+.any-slider.any-disabled .any-slider-handle {
+  cursor: default;
+}
+
+.any-slider.any-invalid .any-slider-handle {
+  border-color: var(--error-color, #dc3545);
+}
+
+.any-slider.any-invalid .any-slider-track {
+  box-shadow: 0 0 0 1px var(--error-color, #dc3545);
+}
+
+.any-slider-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.any-slider-helper.any-invalid-helper {
+  color: var(--error-color, #dc3545);
+}
+
+:host(.any-unstyled) {
+  .any-slider-track {
+    border-radius: 0;
+    background: currentColor;
+    box-shadow: none;
+  }
+
+  .any-slider-range {
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .any-slider-handle,
+  .any-slider-handle-active,
+  .any-slider:not(.any-disabled):not(.any-readonly) .any-slider-handle:hover {
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: Canvas;
+    transition: none;
+  }
+
+  .any-slider-tooltip {
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .any-slider-helper,
+  .any-slider-helper.any-invalid-helper {
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-slider-handle {
+    transition: none;
+  }
+}
