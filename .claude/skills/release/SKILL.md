@@ -23,7 +23,7 @@ exact file set (`git show --stat fd313f8` = `chore(release): prepare 0.8.0`).
 5. **Gate** — ask to commit (`chore(release): prepare <version>`), push and open the release PR. Then
    ask again to merge it.
 6. **Gate** — ask to tag and publish: `git tag v<version>` on the merge commit, `git push origin
-   v<version>`, `gh release create v<version> --notes-file <section>`; npm publish of the packages only
+   v<version>`, `gh release create v<version> --title "AnywhereUI <version>" --notes-file <section>`; npm publish of the packages only
    if the user confirms the exact command (publishing is irreversible).
 7. Afterwards update the "`0.x` is released / next release" line in AGENTS.md (via a docs PR — ask).
 
