@@ -81,6 +81,58 @@ test.describe("any-data-table", () => {
     await expect(rows.first()).toBeFocused();
   });
 
+  test("filters through a column menu with the keyboard", async ({ page }) => {
+    await page.setContent('<any-data-table filter-display="menu"></any-data-table>');
+    await page.evaluate(() => {
+      const table = document.querySelector("any-data-table") as any;
+      table.columns = [
+        { field: "name", header: "Name", filter: true },
+        { field: "born", header: "Born", filter: true, filterType: "numeric" },
+      ];
+      table.value = [
+        { name: "Ada", born: 1815 },
+        { name: "Grace", born: 1906 },
+        { name: "Linus", born: 1969 },
+      ];
+    });
+    const table = page.locator("any-data-table");
+    await expect(table).toHaveClass(/hydrated/);
+    const rows = table.locator(".any-data-table-row");
+    const menu = table.locator(".any-data-table-filter-menu");
+    const nameButton = table.getByRole("button", { name: "Filter Name" });
+
+    await nameButton.focus();
+    await page.keyboard.press("Enter");
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveAttribute("role", "dialog");
+    await expect(nameButton).toHaveAttribute("aria-expanded", "true");
+
+    // Focus lands in the value input; typing then Enter applies the filter.
+    await expect(menu.locator(".any-data-table-filter-menu-value input")).toBeFocused();
+    await page.keyboard.type("ra");
+    await page.keyboard.press("Enter");
+    await expect(menu).toBeHidden();
+    await expect(rows).toHaveCount(1);
+    await expect(rows).toContainText("Grace");
+    await expect(table.getByRole("button", { name: "Filter Name (active)" })).toBeFocused();
+
+    // Escape closes without applying; a click outside closes too.
+    await table.getByRole("button", { name: "Filter Born" }).click();
+    await expect(menu).toBeVisible();
+    await expect(menu.locator(".any-data-table-filter-menu-value input")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(table.getByRole("button", { name: "Filter Born" })).toBeFocused();
+    await expect(rows).toHaveCount(1);
+    await table.getByRole("button", { name: "Filter Born" }).click();
+    await expect(menu).toBeVisible();
+    await page.mouse.click(5, 5);
+    await expect(menu).toBeHidden();
+
+    await page.evaluate(() => (document.querySelector("any-data-table") as any).clearFilters());
+    await expect(rows).toHaveCount(3);
+  });
+
   test("paginates and keeps the table responsive", async ({ page }) => {
     await setup(page);
     const table = page.locator("any-data-table");

@@ -410,7 +410,10 @@ export class AppPtDemo {
                   <span data-pt-section="headerContent">Name <span data-pt-section="sortIcon">↕</span></span>
                   <span class="pt-mock-datatable__filter" data-pt-section="filter">Filter</span>
                 </div>
-                <div class="pt-mock-datatable__cell"><span data-pt-section="headerContent">Status</span></div>
+                <div class="pt-mock-datatable__cell">
+                  <span data-pt-section="headerContent">Status</span>
+                  <span class="pt-mock-datatable__filter-button" data-pt-section="filterMenuButton">⏷</span>
+                </div>
               </div>
               <div class="pt-mock-datatable__body" data-pt-section="body">
                 <div class="pt-mock-datatable__row" data-pt-section="row">
@@ -429,6 +432,11 @@ export class AppPtDemo {
             </div>
           </div>
           <div class="pt-mock-datatable__paginator" data-pt-section="paginator">‹ 1 2 3 ›</div>
+          <div class="pt-mock-datatable__filter-menu" data-pt-section="filterMenu">
+            <span class="pt-mock-datatable__filter">Status · Equals ▾</span>
+            <span class="pt-mock-datatable__filter">Ready</span>
+            <span class="pt-mock-datatable__filter-actions">Clear · Apply</span>
+          </div>
         </div>`;
     }
     if (tag === "any-menu" || tag === "any-menubar") {

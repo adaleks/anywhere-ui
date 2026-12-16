@@ -74,6 +74,35 @@
     cursor: pointer;
   }
 
+  // Header content follows the column's `align`, like the body cells.
+  .any-data-table-header-content-right {
+    justify-content: flex-end;
+  }
+
+  .any-data-table-header-content-center {
+    justify-content: center;
+  }
+
+  .any-data-table-header-content-right .any-data-table-sort {
+    flex-direction: row-reverse;
+    width: auto;
+    gap: 0.5rem;
+  }
+
+  .any-data-table-header-content-center .any-data-table-sort {
+    width: auto;
+  }
+
+  .any-data-table-header-content-right .any-data-table-filter-menu-button,
+  .any-data-table-header-content-center .any-data-table-filter-menu-button {
+    margin-left: 0;
+  }
+
+  // Keep the label flush with the right-aligned values: the menu button goes first.
+  .any-data-table-header-content-right .any-data-table-filter-menu-button {
+    order: -1;
+  }
+
   .any-data-table-sort-icon {
     display: inline-flex;
     align-items: center;
@@ -119,6 +148,114 @@
     color: var(--text-color);
     font: inherit;
     font-size: 0.8rem;
+  }
+
+  .any-data-table-filter-field {
+    min-width: 7rem;
+  }
+
+  // any-input-number is scoped and renders inline: stretch it like the text filter.
+  .any-data-table-filter .any-inputnumber {
+    display: flex;
+    width: 100%;
+  }
+
+  .any-data-table-filter .any-inputnumber > any-input-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .any-data-table-filter-range {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .any-data-table-filter-range .any-data-table-filter {
+    min-width: 4.5rem;
+  }
+
+  .any-data-table-filter-summary {
+    display: block;
+    width: 100%;
+  }
+
+  .any-data-table-filter-summary::part(root) {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 0.8rem;
+  }
+
+  .any-data-table-filter-menu-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color-secondary);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .any-data-table-filter-menu-button svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .any-data-table-filter-menu-button:hover,
+  .any-data-table-filter-menu-button-open {
+    background: var(--surface-hover);
+    color: var(--text-color);
+  }
+
+  .any-data-table-filter-menu-button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+  }
+
+  .any-data-table-filter-menu-button-active {
+    background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+    color: var(--primary-color);
+  }
+
+  .any-data-table-filter-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 16rem;
+    max-width: calc(100vw - 1rem);
+    padding: 0.9rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    background: var(--surface-overlay, var(--surface-card));
+    color: var(--text-color);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    font-size: 0.875rem;
+  }
+
+  .any-data-table-filter-menu[hidden] {
+    display: none;
+  }
+
+  .any-data-table-filter-menu .any-data-table-filter,
+  .any-data-table-filter-menu .any-data-table-filter-match-mode {
+    min-width: 0;
+  }
+
+  .any-data-table-filter-options {
+    display: block;
+  }
+
+  .any-data-table-filter-menu-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .any-data-table-cell,
@@ -243,6 +380,23 @@
 
   .any-data-table-row-selectable:focus-visible {
     outline: 1px dotted currentColor;
+  }
+
+  .any-data-table-filter-menu-button,
+  .any-data-table-filter-menu-button:hover,
+  .any-data-table-filter-menu-button-open,
+  .any-data-table-filter-menu-button-active {
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .any-data-table-filter-menu {
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
   }
 }
 

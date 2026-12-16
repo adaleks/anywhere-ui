@@ -113,6 +113,7 @@ InputNumber is a component for numeric input, allowing users to input numeric va
 
 ### Used by
 
+ - [any-data-table](../data-table)
  - [input-number-buttons](../app-showcase/pages/input-number/input-number-buttons)
  - [input-number-currency](../app-showcase/pages/input-number/input-number-currency)
  - [input-number-disabled](../app-showcase/pages/input-number/input-number-disabled)
@@ -134,6 +135,7 @@ graph TD;
   any-input-number --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect
+  any-data-table --> any-input-number
   input-number-buttons --> any-input-number
   input-number-currency --> any-input-number
   input-number-disabled --> any-input-number

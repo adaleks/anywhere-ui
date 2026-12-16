@@ -15,6 +15,7 @@ import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 import { DataTableColumn, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+import { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
@@ -57,6 +58,7 @@ export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 export { DataTableColumn, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+export { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
@@ -718,6 +720,10 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
+          * Clears every column filter and emits `filterChange`. The global filter is kept.
+         */
+        "clearFilters": () => Promise<void>;
+        /**
           * Clears the selection and emits `rowSelectionChange` (`type: "clear"`) and `aOnSelectionClear`. Does nothing when nothing is selected.
          */
         "clearSelection": () => Promise<void>;
@@ -741,6 +747,16 @@ export namespace Components {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Where filterable columns are edited: an input row below the header (`row`) or a menu button in each header cell (`menu`). A column can add the menu to the row with `showFilterMenu`.
+          * @default "row"
+         */
+        "filterDisplay": "row" | "menu";
+        /**
+          * Column filters by field: `{ value, matchMode }`. Updated by the filter row, the filter menus, `setFilter()` and `clearFilters()`.
+          * @default {}
+         */
+        "filters": DataTableFilters;
         /**
           * Global filter applied to all columns.
           * @default ""
@@ -800,6 +816,10 @@ export namespace Components {
           * @default null
          */
         "selectionMode": "single" | "multiple";
+        /**
+          * Sets the filter of a column. Pass `null` or an empty value to clear it. `matchMode` defaults to the column's current operator.
+         */
+        "setFilter": (field: string, value: any, matchMode?: DataTableFilterMatchMode) => Promise<void>;
         /**
           * Shows the current page report in the paginator.
           * @default false
@@ -3323,6 +3343,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableFilterMenu {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableFilterOperators {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableFiltering {
         "textId": string;
         "textTitle": string;
@@ -4041,6 +4069,7 @@ declare global {
     first: number;
     pageCount: number;
   };
+        "filterChange": DataTableFilterEvent;
     }
     interface HTMLAnyDataTableElement extends Components.AnyDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDataTableElementEventMap>(type: K, listener: (this: HTMLAnyDataTableElement, ev: AnyDataTableCustomEvent<HTMLAnyDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -4860,6 +4889,18 @@ declare global {
         prototype: HTMLDataTableBasicElement;
         new (): HTMLDataTableBasicElement;
     };
+    interface HTMLDataTableFilterMenuElement extends Components.DataTableFilterMenu, HTMLStencilElement {
+    }
+    var HTMLDataTableFilterMenuElement: {
+        prototype: HTMLDataTableFilterMenuElement;
+        new (): HTMLDataTableFilterMenuElement;
+    };
+    interface HTMLDataTableFilterOperatorsElement extends Components.DataTableFilterOperators, HTMLStencilElement {
+    }
+    var HTMLDataTableFilterOperatorsElement: {
+        prototype: HTMLDataTableFilterOperatorsElement;
+        new (): HTMLDataTableFilterOperatorsElement;
+    };
     interface HTMLDataTableFilteringElement extends Components.DataTableFiltering, HTMLStencilElement {
     }
     var HTMLDataTableFilteringElement: {
@@ -5525,6 +5566,8 @@ declare global {
         "contextmenu-examples": HTMLContextmenuExamplesElement;
         "contextmenu-table": HTMLContextmenuTableElement;
         "data-table-basic": HTMLDataTableBasicElement;
+        "data-table-filter-menu": HTMLDataTableFilterMenuElement;
+        "data-table-filter-operators": HTMLDataTableFilterOperatorsElement;
         "data-table-filtering": HTMLDataTableFilteringElement;
         "data-table-loading": HTMLDataTableLoadingElement;
         "data-table-pagination": HTMLDataTablePaginationElement;
@@ -6322,6 +6365,16 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Where filterable columns are edited: an input row below the header (`row`) or a menu button in each header cell (`menu`). A column can add the menu to the row with `showFilterMenu`.
+          * @default "row"
+         */
+        "filterDisplay"?: "row" | "menu";
+        /**
+          * Column filters by field: `{ value, matchMode }`. Updated by the filter row, the filter menus, `setFilter()` and `clearFilters()`.
+          * @default {}
+         */
+        "filters"?: DataTableFilters;
+        /**
           * Global filter applied to all columns.
           * @default ""
          */
@@ -6335,6 +6388,10 @@ declare namespace LocalJSX {
           * Emitted when the selection is cleared through `clearSelection()`.
          */
         "onAOnSelectionClear"?: (event: AnyDataTableCustomEvent<DataTableSelectionClearEvent>) => void;
+        /**
+          * Emitted when a column filter changes from the filter row, a filter menu, `setFilter()` or `clearFilters()`.
+         */
+        "onFilterChange"?: (event: AnyDataTableCustomEvent<DataTableFilterEvent>) => void;
         /**
           * Emitted when the page changes.
          */
@@ -9067,6 +9124,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableFilterMenu {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableFilterOperators {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableFiltering {
         "textId"?: string;
         "textTitle"?: string;
@@ -9584,6 +9649,7 @@ declare namespace LocalJSX {
         "showSelectAll": boolean;
         "selectAllScope": "filtered" | "page";
         "globalFilter": string;
+        "filterDisplay": "row" | "menu";
         "sortField": string;
         "sortOrder": 1 | -1;
         "loading": boolean;
@@ -10168,6 +10234,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableFilterMenuAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableFilterOperatorsAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableFilteringAttributes {
         "textId": string;
         "textTitle": string;
@@ -10577,6 +10651,8 @@ declare namespace LocalJSX {
         "contextmenu-examples": Omit<ContextmenuExamples, keyof ContextmenuExamplesAttributes> & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes]?: ContextmenuExamples[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `attr:${K}`]?: ContextmenuExamplesAttributes[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `prop:${K}`]?: ContextmenuExamples[K] };
         "contextmenu-table": ContextmenuTable;
         "data-table-basic": Omit<DataTableBasic, keyof DataTableBasicAttributes> & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes]?: DataTableBasic[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `attr:${K}`]?: DataTableBasicAttributes[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `prop:${K}`]?: DataTableBasic[K] };
+        "data-table-filter-menu": Omit<DataTableFilterMenu, keyof DataTableFilterMenuAttributes> & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes]?: DataTableFilterMenu[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `attr:${K}`]?: DataTableFilterMenuAttributes[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `prop:${K}`]?: DataTableFilterMenu[K] };
+        "data-table-filter-operators": Omit<DataTableFilterOperators, keyof DataTableFilterOperatorsAttributes> & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes]?: DataTableFilterOperators[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `attr:${K}`]?: DataTableFilterOperatorsAttributes[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `prop:${K}`]?: DataTableFilterOperators[K] };
         "data-table-filtering": Omit<DataTableFiltering, keyof DataTableFilteringAttributes> & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes]?: DataTableFiltering[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `attr:${K}`]?: DataTableFilteringAttributes[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `prop:${K}`]?: DataTableFiltering[K] };
         "data-table-loading": Omit<DataTableLoading, keyof DataTableLoadingAttributes> & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes]?: DataTableLoading[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `attr:${K}`]?: DataTableLoadingAttributes[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `prop:${K}`]?: DataTableLoading[K] };
         "data-table-pagination": Omit<DataTablePagination, keyof DataTablePaginationAttributes> & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes]?: DataTablePagination[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `attr:${K}`]?: DataTablePaginationAttributes[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `prop:${K}`]?: DataTablePagination[K] };
@@ -10843,6 +10919,8 @@ declare module "@stencil/core" {
             "contextmenu-examples": LocalJSX.IntrinsicElements["contextmenu-examples"] & JSXBase.HTMLAttributes<HTMLContextmenuExamplesElement>;
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
             "data-table-basic": LocalJSX.IntrinsicElements["data-table-basic"] & JSXBase.HTMLAttributes<HTMLDataTableBasicElement>;
+            "data-table-filter-menu": LocalJSX.IntrinsicElements["data-table-filter-menu"] & JSXBase.HTMLAttributes<HTMLDataTableFilterMenuElement>;
+            "data-table-filter-operators": LocalJSX.IntrinsicElements["data-table-filter-operators"] & JSXBase.HTMLAttributes<HTMLDataTableFilterOperatorsElement>;
             "data-table-filtering": LocalJSX.IntrinsicElements["data-table-filtering"] & JSXBase.HTMLAttributes<HTMLDataTableFilteringElement>;
             "data-table-loading": LocalJSX.IntrinsicElements["data-table-loading"] & JSXBase.HTMLAttributes<HTMLDataTableLoadingElement>;
             "data-table-pagination": LocalJSX.IntrinsicElements["data-table-pagination"] & JSXBase.HTMLAttributes<HTMLDataTablePaginationElement>;

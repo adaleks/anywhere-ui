@@ -120,6 +120,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [any-data-table](../data-table)
  - [dropdown-basic](../app-showcase/pages/dropdown/dropdown-basic)
  - [dropdown-disabled](../app-showcase/pages/dropdown/dropdown-disabled)
  - [dropdown-filter](../app-showcase/pages/dropdown/dropdown-filter)
@@ -141,6 +142,7 @@ graph TD;
   any-listbox --> any-ripple-effect
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
+  any-data-table --> any-dropdown
   dropdown-basic --> any-dropdown
   dropdown-disabled --> any-dropdown
   dropdown-filter --> any-dropdown

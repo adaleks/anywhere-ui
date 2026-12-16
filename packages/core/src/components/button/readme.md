@@ -91,6 +91,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [any-confirm-dialog](../confirm-dialog)
+ - [any-data-table](../data-table)
  - [any-input-number](../input-number)
  - [app-code](../app-showcase/doc/app-code)
  - [app-doc](../app-showcase/doc/app-doc)
@@ -106,6 +107,7 @@ Type: `Promise<void>`
  - [confirm-dialog-controlled](../app-showcase/pages/confirm-dialog/confirm-dialog-controlled)
  - [confirm-dialog-danger](../app-showcase/pages/confirm-dialog/confirm-dialog-danger)
  - [confirm-dialog-labels](../app-showcase/pages/confirm-dialog/confirm-dialog-labels)
+ - [data-table-filter-menu](../app-showcase/pages/data-table/data-table-filter-menu)
  - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
  - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
@@ -137,6 +139,7 @@ graph TD;
   any-button --> any-badge
   any-button --> any-ripple-effect
   any-confirm-dialog --> any-button
+  any-data-table --> any-button
   any-input-number --> any-button
   app-code --> any-button
   app-doc --> any-button
@@ -152,6 +155,7 @@ graph TD;
   confirm-dialog-controlled --> any-button
   confirm-dialog-danger --> any-button
   confirm-dialog-labels --> any-button
+  data-table-filter-menu --> any-button
   data-table-loading --> any-button
   data-table-select-all --> any-button
   dialog-basic --> any-button
