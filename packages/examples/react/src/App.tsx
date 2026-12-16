@@ -7,6 +7,8 @@ import {
   AnyDropdown,
   AnyInputNumber,
   AnyInputSwitch,
+  AnySelectButton,
+  AnyToggleButton,
   AnyInputText,
   AnyInputTextarea,
   AnyListbox,
@@ -113,6 +115,10 @@ export default function App() {
         return <AnyInputNumber {...props} {...handlers} />;
       case "input-switch":
         return <AnyInputSwitch {...props} {...handlers} />;
+      case "select-button":
+        return <AnySelectButton {...props} {...handlers} />;
+      case "toggle-button":
+        return <AnyToggleButton {...props} {...handlers} />;
       case "checkbox":
         return <AnyCheckbox {...props} {...handlers} />;
       case "radio-button":

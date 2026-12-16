@@ -13,6 +13,8 @@ import Paginator from "./views/Paginator/Paginator.js";
 import DataTable from "./views/DataTable/DataTable.js";
 import DatePicker from "./views/DatePicker/DatePicker.js";
 import AutoComplete from "./views/AutoComplete/AutoComplete.js";
+import SelectButton from "./views/SelectButton/SelectButton.js";
+import ToggleButton from "./views/ToggleButton/ToggleButton.js";
 import Tree from "./views/Tree/Tree.js";
 import Accordion from "./views/Accordion/Accordion.js";
 import ConfirmDialog from "./views/ConfirmDialog/ConfirmDialog.js";
@@ -215,6 +217,14 @@ const router = async () => {
     {
       path: "/autocomplete",
       view: AutoComplete,
+    },
+    {
+      path: "/select-button",
+      view: SelectButton,
+    },
+    {
+      path: "/toggle-button",
+      view: ToggleButton,
     },
     {
       path: "/date-picker",

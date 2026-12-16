@@ -828,6 +828,41 @@ export const AnyRippleEffect: StencilVueComponent<JSX.AnyRippleEffect> = /*@__PU
 ]);
 
 
+export const AnySelectButton: StencilVueComponent<JSX.AnySelectButton, JSX.AnySelectButton["value"]> = /*@__PURE__*/ defineContainer<JSX.AnySelectButton, JSX.AnySelectButton["value"]>('any-select-button', undefined, [
+  'options',
+  'optionLabel',
+  'optionValue',
+  'optionDisabled',
+  'optionIcon',
+  'value',
+  'multiple',
+  'allowEmpty',
+  'size',
+  'inputId',
+  'name',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'helperText',
+  'ariaLabel',
+  'ariaLabelledBy',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
+], [
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
+],
+'value', 'valueChange', undefined);
+
+
 export const AnySkeleton: StencilVueComponent<JSX.AnySkeleton> = /*@__PURE__*/ defineContainer<JSX.AnySkeleton>('any-skeleton', undefined, [
   'width',
   'height',
@@ -870,6 +905,40 @@ export const AnyToast: StencilVueComponent<JSX.AnyToast> = /*@__PURE__*/ defineC
   'unstyled',
   'externalStyles'
 ]);
+
+
+export const AnyToggleButton: StencilVueComponent<JSX.AnyToggleButton, JSX.AnyToggleButton["checked"]> = /*@__PURE__*/ defineContainer<JSX.AnyToggleButton, JSX.AnyToggleButton["checked"]>('any-toggle-button', undefined, [
+  'checked',
+  'checkedLabel',
+  'uncheckedLabel',
+  'checkedIcon',
+  'uncheckedIcon',
+  'iconPos',
+  'size',
+  'inputId',
+  'name',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'helperText',
+  'ariaLabel',
+  'ariaLabelledBy',
+  'anyTabIndex',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
+], [
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
+],
+'checked', 'valueChange', undefined);
 
 
 export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ defineContainer<JSX.AnyTooltip>('any-tooltip', undefined, [
@@ -1685,6 +1754,12 @@ export const RippleEffectBasic: StencilVueComponent<JSX.RippleEffectBasic> = /*@
 ]);
 
 
+export const SelectButtonDemo: StencilVueComponent<JSX.SelectButtonDemo> = /*@__PURE__*/ defineContainer<JSX.SelectButtonDemo>('select-button-demo', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const SkeletonAnimation: StencilVueComponent<JSX.SkeletonAnimation> = /*@__PURE__*/ defineContainer<JSX.SkeletonAnimation>('skeleton-animation', undefined, [
   'textId',
   'textTitle'
@@ -1736,6 +1811,12 @@ export const ToastExamples: StencilVueComponent<JSX.ToastExamples> = /*@__PURE__
 
 
 export const ToastPositions: StencilVueComponent<JSX.ToastPositions> = /*@__PURE__*/ defineContainer<JSX.ToastPositions>('toast-positions', undefined);
+
+
+export const ToggleButtonDemo: StencilVueComponent<JSX.ToggleButtonDemo> = /*@__PURE__*/ defineContainer<JSX.ToggleButtonDemo>('toggle-button-demo', undefined, [
+  'textId',
+  'textTitle'
+]);
 
 
 export const TooltipBasic: StencilVueComponent<JSX.TooltipBasic> = /*@__PURE__*/ defineContainer<JSX.TooltipBasic>('tooltip-basic', undefined);

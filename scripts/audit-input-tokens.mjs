@@ -10,6 +10,8 @@ const components = [
   "date-picker",
   "checkbox",
   "radio-button",
+  "toggle-button",
+  "select-button",
 ];
 const problems = [];
 

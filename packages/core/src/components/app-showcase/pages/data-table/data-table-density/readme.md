@@ -18,8 +18,7 @@
 ### Depends on
 
 - [app-docsectiontext](../../../doc/app-docsectiontext)
-- [any-radio-group](../../../../radio-group)
-- [any-radio-button](../../../../radio-button)
+- [any-select-button](../../../../select-button)
 - [any-checkbox](../../../../checkbox)
 - [any-data-table](../../../../data-table)
 - [app-code](../../../doc/app-code)
@@ -28,11 +27,11 @@
 ```mermaid
 graph TD;
   data-table-density --> app-docsectiontext
-  data-table-density --> any-radio-group
-  data-table-density --> any-radio-button
+  data-table-density --> any-select-button
   data-table-density --> any-checkbox
   data-table-density --> any-data-table
   data-table-density --> app-code
+  any-select-button --> any-toggle-button
   any-data-table --> any-input-number
   any-data-table --> any-input-text
   any-data-table --> any-listbox

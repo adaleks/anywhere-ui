@@ -1,0 +1,97 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.any-selectbutton {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.any-selectbutton-button {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.any-selectbutton-button:not(:first-child) {
+  margin-left: calc(var(--inputBorderWidth, 1px) * -1);
+}
+
+// Keep the selected and the focused button's border above its neighbours.
+.any-selectbutton-selected,
+.any-selectbutton-button:focus-within {
+  z-index: 1;
+}
+
+.any-selectbutton-button::part(root) {
+  border-radius: 0;
+}
+
+.any-selectbutton-button:first-child::part(root) {
+  border-start-start-radius: var(--borderRadius, var(--border-radius, 6px));
+  border-end-start-radius: var(--borderRadius, var(--border-radius, 6px));
+}
+
+.any-selectbutton-button:last-child::part(root) {
+  border-start-end-radius: var(--borderRadius, var(--border-radius, 6px));
+  border-end-end-radius: var(--borderRadius, var(--border-radius, 6px));
+}
+
+.any-selectbutton.any-invalid .any-selectbutton-button::part(root) {
+  border-color: var(--error-color, #dc3545);
+}
+
+.any-selectbutton.any-invalid .any-selectbutton-selected::part(root) {
+  box-shadow: inset 0 0 0 1px var(--error-color, #dc3545);
+}
+
+.any-selectbutton-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.any-selectbutton-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.any-selectbutton-helper.any-invalid-helper {
+  color: var(--error-color, #dc3545);
+}
+
+:host(.any-unstyled) {
+  .any-selectbutton {
+    gap: 0.5rem;
+  }
+
+  .any-selectbutton-button:not(:first-child) {
+    margin-left: 0;
+  }
+
+  .any-selectbutton-button::part(root),
+  .any-selectbutton.any-invalid .any-selectbutton-button::part(root),
+  .any-selectbutton.any-invalid .any-selectbutton-selected::part(root) {
+    border-radius: 0;
+    border-color: currentColor;
+    box-shadow: none;
+  }
+
+  .any-selectbutton-helper,
+  .any-selectbutton-helper.any-invalid-helper {
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-selectbutton-button::part(root) {
+    transition: none;
+  }
+}

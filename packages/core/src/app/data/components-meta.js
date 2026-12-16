@@ -42,6 +42,20 @@ export const COMPONENTS = [
     description: "Free-text suggestions with local or async filtering and custom values.",
   },
   {
+    name: "SelectButton",
+    path: "/select-button",
+    category: "Form",
+    icon: "fa-solid:grip-lines-vertical",
+    description: "Segmented single or multiple choice built from toggle buttons.",
+  },
+  {
+    name: "ToggleButton",
+    path: "/toggle-button",
+    category: "Form",
+    icon: "fa-solid:toggle-on",
+    description: "Two-state button with its own label and icon for each state.",
+  },
+  {
     name: "DatePicker",
     path: "/date-picker",
     category: "Form",

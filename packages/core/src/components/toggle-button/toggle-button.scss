@@ -1,0 +1,153 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --toggleButtonBg: Background of the off state.
+    * @prop --toggleButtonBorder: Border of the off state.
+    * @prop --toggleButtonColor: Text color of the off state.
+    * @prop --toggleButtonHoverBg: Background of the off state on hover.
+    * @prop --toggleButtonCheckedBg: Background of the on state.
+    * @prop --toggleButtonCheckedColor: Text color of the on state.
+    * @prop --toggleButtonCheckedHoverBg: Background of the on state on hover.
+    */
+  --toggleButtonBg: var(--inputBgColor, var(--surface-card));
+  --toggleButtonBorder: var(--inputBorder, 1px solid var(--surface-border));
+  --toggleButtonColor: var(--text-color);
+  --toggleButtonHoverBg: var(--surface-hover);
+  --toggleButtonCheckedBg: var(--primaryColor, var(--primary-color));
+  --toggleButtonCheckedColor: var(--primaryTextColor, var(--primary-color-text));
+  --toggleButtonCheckedHoverBg: var(--primaryDarkColor, var(--primaryColor, var(--primary-color)));
+
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.any-togglebutton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: var(--buttonPadding, 0.5rem 1rem);
+  border: var(--toggleButtonBorder);
+  border-radius: var(--borderRadius, var(--border-radius, 6px));
+  background: var(--toggleButtonBg);
+  color: var(--toggleButtonColor);
+  font-family: inherit;
+  font-size: var(--fontSize, 1rem);
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--formElementTransition);
+}
+
+.any-togglebutton:not(:disabled):not(.any-readonly):hover {
+  background: var(--toggleButtonHoverBg);
+}
+
+.any-togglebutton:focus {
+  outline: none;
+}
+
+.any-togglebutton:focus-visible {
+  outline: var(--focusOutline, 2px solid var(--primaryColor));
+  outline-offset: var(--focusOutlineOffset, 0);
+  box-shadow: var(--focusShadow);
+  z-index: 1;
+}
+
+.any-togglebutton-checked {
+  border-color: var(--toggleButtonCheckedBg);
+  background: var(--toggleButtonCheckedBg);
+  color: var(--toggleButtonCheckedColor);
+}
+
+.any-togglebutton-checked:not(:disabled):not(.any-readonly):hover {
+  border-color: var(--toggleButtonCheckedHoverBg);
+  background: var(--toggleButtonCheckedHoverBg);
+}
+
+.any-togglebutton.any-readonly {
+  cursor: default;
+}
+
+.any-togglebutton:disabled {
+  opacity: var(--disabledOpacity, 0.6);
+  cursor: default;
+}
+
+.any-togglebutton.any-invalid {
+  border-color: var(--error-color, #dc3545);
+}
+
+.any-togglebutton-sm {
+  min-height: 2rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.any-togglebutton-lg {
+  min-height: 3rem;
+  padding: 0.7rem 1.25rem;
+  font-size: 1.125rem;
+}
+
+.any-togglebutton-icon {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.any-togglebutton-icon-right {
+  order: 1;
+}
+
+.any-togglebutton-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.any-togglebutton-helper.any-invalid-helper {
+  color: var(--error-color, #dc3545);
+}
+
+:host(.any-unstyled) {
+  .any-togglebutton,
+  .any-togglebutton:not(:disabled):not(.any-readonly):hover,
+  .any-togglebutton-checked,
+  .any-togglebutton-checked:not(:disabled):not(.any-readonly):hover {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    box-shadow: none;
+    transition: none;
+  }
+
+  .any-togglebutton:focus-visible {
+    outline: 1px dotted currentColor;
+    box-shadow: none;
+  }
+
+  .any-togglebutton-helper,
+  .any-togglebutton-helper.any-invalid-helper {
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-togglebutton {
+    transition: none;
+  }
+}

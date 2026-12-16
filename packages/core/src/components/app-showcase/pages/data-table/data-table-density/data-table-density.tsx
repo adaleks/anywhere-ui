@@ -7,6 +7,11 @@ type Density = "compact" | "comfortable" | "spacious";
 
 const DENSITIES: Density[] = ["compact", "comfortable", "spacious"];
 
+const DENSITY_OPTIONS = DENSITIES.map((value) => ({
+  label: value[0].toUpperCase() + value.slice(1),
+  value,
+}));
+
 @Component({
   tag: "data-table-density",
   shadow: false,
@@ -22,13 +27,7 @@ export class DataTableDensity {
     basic: `<any-data-table density="compact" striped-rows></any-data-table>`,
     html: `<div class="full-card">
   <div class="data-table-select-all-toolbar">
-    <any-radio-group id="density" name="density" value="compact">
-      <div class="data-table-density-options">
-        <any-radio-button value="compact" label="Compact"></any-radio-button>
-        <any-radio-button value="comfortable" label="Comfortable"></any-radio-button>
-        <any-radio-button value="spacious" label="Spacious"></any-radio-button>
-      </div>
-    </any-radio-group>
+    <any-select-button id="density" aria-label="Density" allow-empty="false" size="small"></any-select-button>
     <any-checkbox id="striped" binary checked label="Striped rows"></any-checkbox>
   </div>
   <any-data-table id="people" density="compact" striped-rows></any-data-table>
@@ -49,11 +48,19 @@ table.value = [
   { name: "Katherine Johnson", role: "Scientist", status: "Active" },
 ];
 
+const density = document.querySelector("#density");
+density.options = [
+  { label: "Compact", value: "compact" },
+  { label: "Comfortable", value: "comfortable" },
+  { label: "Spacious", value: "spacious" },
+];
+density.value = "compact";
+
 const state = document.querySelector("#density-state");
 const render = () => {
   state.textContent = \`Density: \${table.density}, striped rows: \${table.stripedRows ? "on" : "off"}\`;
 };
-document.querySelector("#density").addEventListener("valueChange", (event) => {
+density.addEventListener("valueChange", (event) => {
   table.density = event.detail.value; // "compact" | "comfortable" | "spacious"
   render();
 });
@@ -78,19 +85,16 @@ document.querySelector("#striped").addEventListener("valueChange", (event) => {
           </app-docsectiontext>
           <div class="full-card">
             <div class="data-table-select-all-toolbar">
-              <any-radio-group
-                name="data-table-density"
+              <any-select-button
+                ariaLabel="Density"
+                allowEmpty={false}
+                size="small"
+                options={DENSITY_OPTIONS}
                 value={this.density}
                 onValueChange={(event) => {
                   if (DENSITIES.includes(event.detail.value)) this.density = event.detail.value;
                 }}
-              >
-                <div class="data-table-density-options">
-                  <any-radio-button value="compact" label="Compact"></any-radio-button>
-                  <any-radio-button value="comfortable" label="Comfortable"></any-radio-button>
-                  <any-radio-button value="spacious" label="Spacious"></any-radio-button>
-                </div>
-              </any-radio-group>
+              ></any-select-button>
               <any-checkbox
                 binary
                 label="Striped rows"

@@ -44,10 +44,12 @@ import { AnyProgressBar as AnyProgressBarElement, defineCustomElement as defineA
 import { AnyRadioButton as AnyRadioButtonElement, defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { AnyRadioGroup as AnyRadioGroupElement, defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
 import { AnyRippleEffect as AnyRippleEffectElement, defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
+import { AnySelectButton as AnySelectButtonElement, defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { AnySkeleton as AnySkeletonElement, defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
 import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
+import { AnyToggleButton as AnyToggleButtonElement, defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
@@ -175,6 +177,7 @@ import { ProgressBarLabel as ProgressBarLabelElement, defineCustomElement as def
 import { RadioButtonBasic as RadioButtonBasicElement, defineCustomElement as defineRadioButtonBasic } from '@anywhere-ui/core/dist/components/radio-button-basic.js';
 import { RadioButtonDynamic as RadioButtonDynamicElement, defineCustomElement as defineRadioButtonDynamic } from '@anywhere-ui/core/dist/components/radio-button-dynamic.js';
 import { RippleEffectBasic as RippleEffectBasicElement, defineCustomElement as defineRippleEffectBasic } from '@anywhere-ui/core/dist/components/ripple-effect-basic.js';
+import { SelectButtonDemo as SelectButtonDemoElement, defineCustomElement as defineSelectButtonDemo } from '@anywhere-ui/core/dist/components/select-button-demo.js';
 import { SkeletonAnimation as SkeletonAnimationElement, defineCustomElement as defineSkeletonAnimation } from '@anywhere-ui/core/dist/components/skeleton-animation.js';
 import { SkeletonBasic as SkeletonBasicElement, defineCustomElement as defineSkeletonBasic } from '@anywhere-ui/core/dist/components/skeleton-basic.js';
 import { SkeletonShapes as SkeletonShapesElement, defineCustomElement as defineSkeletonShapes } from '@anywhere-ui/core/dist/components/skeleton-shapes.js';
@@ -185,6 +188,7 @@ import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement 
 import { ToastBasic as ToastBasicElement, defineCustomElement as defineToastBasic } from '@anywhere-ui/core/dist/components/toast-basic.js';
 import { ToastExamples as ToastExamplesElement, defineCustomElement as defineToastExamples } from '@anywhere-ui/core/dist/components/toast-examples.js';
 import { ToastPositions as ToastPositionsElement, defineCustomElement as defineToastPositions } from '@anywhere-ui/core/dist/components/toast-positions.js';
+import { ToggleButtonDemo as ToggleButtonDemoElement, defineCustomElement as defineToggleButtonDemo } from '@anywhere-ui/core/dist/components/toggle-button-demo.js';
 import { TooltipBasic as TooltipBasicElement, defineCustomElement as defineTooltipBasic } from '@anywhere-ui/core/dist/components/tooltip-basic.js';
 import { TooltipExamples as TooltipExamplesElement, defineCustomElement as defineTooltipExamples } from '@anywhere-ui/core/dist/components/tooltip-examples.js';
 import { TooltipPositions as TooltipPositionsElement, defineCustomElement as defineTooltipPositions } from '@anywhere-ui/core/dist/components/tooltip-positions.js';
@@ -194,7 +198,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -777,6 +781,25 @@ export const AnyRippleEffect: StencilReactComponent<AnyRippleEffectElement, AnyR
     defineCustomElement: defineAnyRippleEffect,
 });
 
+export type AnySelectButtonEvents = {
+  onValueChange: EventName<AnySelectButtonCustomEvent<SelectButtonChangeEvent>>,
+  onAOnFocus: EventName<AnySelectButtonCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnySelectButtonCustomEvent<FocusEvent>>
+};
+
+export const AnySelectButton: StencilReactComponent<AnySelectButtonElement, AnySelectButtonEvents, Components.AnySelectButton> = /*@__PURE__*/ createComponent<AnySelectButtonElement, AnySelectButtonEvents, Components.AnySelectButton>({
+    tagName: 'any-select-button',
+    elementClass: AnySelectButtonElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onValueChange: 'valueChange',
+      onAOnFocus: 'aOnFocus',
+      onAOnBlur: 'aOnBlur'
+    } as AnySelectButtonEvents,
+    defineCustomElement: defineAnySelectButton,
+});
+
 export type AnySkeletonEvents = NonNullable<unknown>;
 
 export const AnySkeleton: StencilReactComponent<AnySkeletonElement, AnySkeletonEvents, Components.AnySkeleton> = /*@__PURE__*/ createComponent<AnySkeletonElement, AnySkeletonEvents, Components.AnySkeleton>({
@@ -819,6 +842,25 @@ export const AnyToast: StencilReactComponent<AnyToastElement, AnyToastEvents, Co
     react: React,
     events: {} as AnyToastEvents,
     defineCustomElement: defineAnyToast,
+});
+
+export type AnyToggleButtonEvents = {
+  onValueChange: EventName<AnyToggleButtonCustomEvent<ToggleButtonChangeEvent>>,
+  onAOnFocus: EventName<AnyToggleButtonCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyToggleButtonCustomEvent<FocusEvent>>
+};
+
+export const AnyToggleButton: StencilReactComponent<AnyToggleButtonElement, AnyToggleButtonEvents, Components.AnyToggleButton> = /*@__PURE__*/ createComponent<AnyToggleButtonElement, AnyToggleButtonEvents, Components.AnyToggleButton>({
+    tagName: 'any-toggle-button',
+    elementClass: AnyToggleButtonElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onValueChange: 'valueChange',
+      onAOnFocus: 'aOnFocus',
+      onAOnBlur: 'aOnBlur'
+    } as AnyToggleButtonEvents,
+    defineCustomElement: defineAnyToggleButton,
 });
 
 export type AnyTooltipEvents = {
@@ -2272,6 +2314,17 @@ export const RippleEffectBasic: StencilReactComponent<RippleEffectBasicElement, 
     defineCustomElement: defineRippleEffectBasic,
 });
 
+export type SelectButtonDemoEvents = NonNullable<unknown>;
+
+export const SelectButtonDemo: StencilReactComponent<SelectButtonDemoElement, SelectButtonDemoEvents, Components.SelectButtonDemo> = /*@__PURE__*/ createComponent<SelectButtonDemoElement, SelectButtonDemoEvents, Components.SelectButtonDemo>({
+    tagName: 'select-button-demo',
+    elementClass: SelectButtonDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as SelectButtonDemoEvents,
+    defineCustomElement: defineSelectButtonDemo,
+});
+
 export type SkeletonAnimationEvents = NonNullable<unknown>;
 
 export const SkeletonAnimation: StencilReactComponent<SkeletonAnimationElement, SkeletonAnimationEvents, Components.SkeletonAnimation> = /*@__PURE__*/ createComponent<SkeletonAnimationElement, SkeletonAnimationEvents, Components.SkeletonAnimation>({
@@ -2380,6 +2433,17 @@ export const ToastPositions: StencilReactComponent<ToastPositionsElement, ToastP
     react: React,
     events: {} as ToastPositionsEvents,
     defineCustomElement: defineToastPositions,
+});
+
+export type ToggleButtonDemoEvents = NonNullable<unknown>;
+
+export const ToggleButtonDemo: StencilReactComponent<ToggleButtonDemoElement, ToggleButtonDemoEvents, Components.ToggleButtonDemo> = /*@__PURE__*/ createComponent<ToggleButtonDemoElement, ToggleButtonDemoEvents, Components.ToggleButtonDemo>({
+    tagName: 'toggle-button-demo',
+    elementClass: ToggleButtonDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ToggleButtonDemoEvents,
+    defineCustomElement: defineToggleButtonDemo,
 });
 
 export type TooltipBasicEvents = NonNullable<unknown>;

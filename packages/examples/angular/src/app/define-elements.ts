@@ -15,6 +15,8 @@ import { defineCustomElement as defineAutocomplete } from "@anywhere-ui/core/dis
 import { defineCustomElement as defineDropdown } from "@anywhere-ui/core/dist/components/any-dropdown.js";
 import { defineCustomElement as defineInputNumber } from "@anywhere-ui/core/dist/components/any-input-number.js";
 import { defineCustomElement as defineInputSwitch } from "@anywhere-ui/core/dist/components/any-input-switch.js";
+import { defineCustomElement as defineSelectButton } from "@anywhere-ui/core/dist/components/any-select-button.js";
+import { defineCustomElement as defineToggleButton } from "@anywhere-ui/core/dist/components/any-toggle-button.js";
 import { defineCustomElement as defineInputText } from "@anywhere-ui/core/dist/components/any-input-text.js";
 import { defineCustomElement as defineInputTextarea } from "@anywhere-ui/core/dist/components/any-input-textarea.js";
 import { defineCustomElement as defineListbox } from "@anywhere-ui/core/dist/components/any-listbox.js";
@@ -42,6 +44,8 @@ defineAutocomplete();
 defineDropdown();
 defineInputNumber();
 defineInputSwitch();
+defineSelectButton();
+defineToggleButton();
 defineInputText();
 defineInputTextarea();
 defineListbox();
