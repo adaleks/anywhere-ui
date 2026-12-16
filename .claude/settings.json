@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm test *)",
+      "Bash(npm run test*)",
+      "Bash(npm run audit:*)",
+      "Bash(npm run build*)",
+      "Bash(npm run sync:examples)",
+      "Bash(npm run changelog:unreleased -- --dry-run)",
+      "Bash(npm -w @anywhere-ui/* run build*)",
+      "Bash(npm -w @anywhere-ui/* run test*)",
+      "Bash(npm -w @anywhere-ui/* run check)",
+      "Bash(npx stencil build *)",
+      "Bash(npx vitest *)",
+      "Bash(npx playwright test *)",
+      "Bash(node scripts/*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(git fetch*)",
+      "Bash(git switch -c *)",
+      "Bash(git checkout -b *)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh pr diff*)",
+      "Bash(gh issue view*)",
+      "Bash(gh issue list*)",
+      "Bash(gh run list*)",
+      "Bash(gh run view*)",
+      "Bash(nvm list)",
+      "Bash(node -v)",
+      "PowerShell(npm test)",
+      "PowerShell(npm test *)",
+      "PowerShell(npm run test*)",
+      "PowerShell(npm run audit:*)",
+      "PowerShell(npm run build*)",
+      "PowerShell(git status*)",
+      "PowerShell(git diff*)",
+      "PowerShell(git log*)",
+      "PowerShell(git show*)",
+      "PowerShell(gh pr view*)",
+      "PowerShell(gh pr checks*)",
+      "PowerShell(gh issue view*)"
+    ],
+    "ask": [
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(git merge*)",
+      "Bash(git rebase*)",
+      "Bash(git reset --hard*)",
+      "Bash(git tag*)",
+      "Bash(gh pr create*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh release*)",
+      "Bash(gh issue create*)",
+      "Bash(gh issue close*)",
+      "Bash(npm publish*)",
+      "Bash(npx lerna publish*)",
+      "Bash(npm run generate-changelog*)",
+      "Bash(npm run deploy*)",
+      "PowerShell(git commit*)",
+      "PowerShell(git push*)",
+      "PowerShell(git merge*)",
+      "PowerShell(gh pr create*)",
+      "PowerShell(gh pr merge*)",
+      "PowerShell(gh release*)",
+      "PowerShell(npm publish*)"
+    ],
+    "deny": [
+      "Bash(git push origin main*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push origin main*)",
+      "PowerShell(git push --force*)",
+      "Edit(packages/core/src/components.d.ts)",
+      "Edit(packages/core/src/doc/docs.json)",
+      "Edit(packages/core/src/components/**/readme.md)",
+      "Edit(packages/angular/projects/anywhere-ui/src/lib/directives/proxies.ts)",
+      "Edit(packages/angular/projects/anywhere-ui/src/lib/directives/index.ts)",
+      "Edit(packages/react/src/components.ts)",
+      "Edit(packages/vue/src/proxies.ts)",
+      "Edit(packages/examples/shared/component-api.js)",
+      "Read(.env)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-node.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
