@@ -24,7 +24,7 @@ npm install @anywhere-ui/core
 ## Features
 
 - Small, lazily loaded Web Components with no framework runtime
-- 32 production components: forms, AutoComplete, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation and messages
+- 34 production components: forms, AutoComplete, SelectButton, ToggleButton, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation and messages
 - Shared overlay engine with automatic positioning, flip and open/close animations
 - Controlled overlays with `isOpened`/`visible` state plus `open()` and `close()` methods
 - Inputs themed through `--inputBgColor`, `--inputBorder`, `--inputPadding`, `--inputFocusBorderColor` and `--inputIconColor`

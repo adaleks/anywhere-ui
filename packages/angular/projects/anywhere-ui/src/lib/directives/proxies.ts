@@ -1301,6 +1301,50 @@ export declare interface AnyRippleEffect extends Components.AnyRippleEffect {}
 
 
 @ProxyCmp({
+  inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
+  methods: ['setFocus']
+})
+@Component({
+  selector: 'any-select-button',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
+  outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
+  standalone: false
+})
+export class AnySelectButton {
+  protected el: HTMLAnySelectButtonElement;
+  @Output() valueChange = new EventEmitter<AnySelectButtonCustomEvent<IAnySelectButtonSelectButtonChangeEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnySelectButtonCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnySelectButtonCustomEvent<FocusEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnySelectButtonCustomEvent } from '@anywhere-ui/core';
+import type { SelectButtonChangeEvent as IAnySelectButtonSelectButtonChangeEvent } from '@anywhere-ui/core';
+
+export declare interface AnySelectButton extends Components.AnySelectButton {
+  /**
+   * Emitted when the user changes the selection.
+   */
+  valueChange: EventEmitter<AnySelectButtonCustomEvent<IAnySelectButtonSelectButtonChangeEvent>>;
+  /**
+   * Emitted when focus enters the group.
+   */
+  aOnFocus: EventEmitter<AnySelectButtonCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when focus leaves the group.
+   */
+  aOnBlur: EventEmitter<AnySelectButtonCustomEvent<FocusEvent>>;
+}
+
+
+@ProxyCmp({
   inputs: ['animation', 'anyStyle', 'borderRadius', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width']
 })
 @Component({
@@ -1391,6 +1435,50 @@ export class AnyToast {
 
 
 export declare interface AnyToast extends Components.AnyToast {}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
+  methods: ['setFocus']
+})
+@Component({
+  selector: 'any-toggle-button',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
+  outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
+  standalone: false
+})
+export class AnyToggleButton {
+  protected el: HTMLAnyToggleButtonElement;
+  @Output() valueChange = new EventEmitter<AnyToggleButtonCustomEvent<IAnyToggleButtonToggleButtonChangeEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyToggleButtonCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyToggleButtonCustomEvent<FocusEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyToggleButtonCustomEvent } from '@anywhere-ui/core';
+import type { ToggleButtonChangeEvent as IAnyToggleButtonToggleButtonChangeEvent } from '@anywhere-ui/core';
+
+export declare interface AnyToggleButton extends Components.AnyToggleButton {
+  /**
+   * Emitted when the user toggles the button.
+   */
+  valueChange: EventEmitter<AnyToggleButtonCustomEvent<IAnyToggleButtonToggleButtonChangeEvent>>;
+  /**
+   * Emitted when the button receives focus.
+   */
+  aOnFocus: EventEmitter<AnyToggleButtonCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when the button loses focus.
+   */
+  aOnBlur: EventEmitter<AnyToggleButtonCustomEvent<FocusEvent>>;
+}
 
 
 @ProxyCmp({
@@ -4410,6 +4498,29 @@ export declare interface RippleEffectBasic extends Components.RippleEffectBasic 
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'select-button-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class SelectButtonDemo {
+  protected el: HTMLSelectButtonDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SelectButtonDemo extends Components.SelectButtonDemo {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'skeleton-animation',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -4632,6 +4743,29 @@ export class ToastPositions {
 
 
 export declare interface ToastPositions extends Components.ToastPositions {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'toggle-button-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ToggleButtonDemo {
+  protected el: HTMLToggleButtonDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ToggleButtonDemo extends Components.ToggleButtonDemo {}
 
 
 @ProxyCmp({

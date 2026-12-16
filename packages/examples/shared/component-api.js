@@ -4829,6 +4829,224 @@ export const COMPONENT_API = {
     ],
     "events": []
   },
+  "any-select-button": {
+    "props": [
+      {
+        "name": "allowEmpty",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "ariaLabelledBy",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "default": "`any-sb-${selectButtonIds.current++}`",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "this.inputId",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "optionDisabled",
+        "type": "string",
+        "default": "\"disabled\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "optionIcon",
+        "type": "string",
+        "default": "\"icon\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "optionLabel",
+        "type": "string",
+        "default": "\"label\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "optionValue",
+        "type": "string",
+        "default": "\"value\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "options",
+        "type": "any[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "any[]"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnySelectButtonPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnySelectButtonPassThroughOptions"
+        ]
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "size",
+        "type": "\"large\" | \"normal\" | \"small\"",
+        "default": "\"normal\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      }
+    ],
+    "events": [
+      "aOnBlur",
+      "aOnFocus",
+      "valueChange"
+    ]
+  },
   "any-skeleton": {
     "props": [
       {
@@ -5110,6 +5328,216 @@ export const COMPONENT_API = {
       }
     ],
     "events": []
+  },
+  "any-toggle-button": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "anyTabIndex",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "ariaLabelledBy",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "checkedIcon",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "checkedLabel",
+        "type": "string",
+        "default": "\"Yes\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "iconPos",
+        "type": "\"left\" | \"right\"",
+        "default": "\"left\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "default": "`any-tb-${toggleButtonIds.current++}`",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "this.inputId",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyToggleButtonPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyToggleButtonPassThroughOptions"
+        ]
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "size",
+        "type": "\"large\" | \"normal\" | \"small\"",
+        "default": "\"normal\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "uncheckedIcon",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "uncheckedLabel",
+        "type": "string",
+        "default": "\"No\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnBlur",
+      "aOnFocus",
+      "valueChange"
+    ]
   },
   "any-tooltip": {
     "props": [

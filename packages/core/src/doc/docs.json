@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T11:15:53",
+  "timestamp": "2026-12-16T14:49:21",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -20146,15 +20146,11 @@
       ],
       "states": [],
       "dependents": [
-        "data-table-density",
         "radio-button-basic",
         "radio-button-dynamic"
       ],
       "dependencies": [],
       "dependencyGraph": {
-        "data-table-density": [
-          "any-radio-button"
-        ],
         "radio-button-basic": [
           "any-radio-button"
         ],
@@ -20358,15 +20354,11 @@
       ],
       "states": [],
       "dependents": [
-        "data-table-density",
         "radio-button-basic",
         "radio-button-dynamic"
       ],
       "dependencies": [],
       "dependencyGraph": {
-        "data-table-density": [
-          "any-radio-group"
-        ],
         "radio-button-basic": [
           "any-radio-group"
         ],
@@ -20599,6 +20591,840 @@
         ],
         "ripple-effect-basic": [
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/select-button/select-button.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-select-button",
+      "readme": "# any-select-button\n\n\n",
+      "docs": "SelectButton is a segmented group of toggle buttons for choosing one or\nseveral options.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "item - Template for each option. `#=item.<field>#` placeholders are\nreplaced with the option's fields, e.g. `<span slot=\"item\">#=item.label#</span>`."
+        },
+        {
+          "name": "part",
+          "text": "root - The button group."
+        },
+        {
+          "name": "part",
+          "text": "button - Each option button (an `any-toggle-button`)."
+        },
+        {
+          "name": "part",
+          "text": "helper - Helper or error text."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "allowEmpty",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "allow-empty",
+          "reflectToAttr": false,
+          "docs": "Allows clearing the selection by clicking the selected option again.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the group.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the group.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabelledBy",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-labelled-by",
+          "reflectToAttr": false,
+          "docs": "Id of the element that labels the group.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables every option: no focus, clicks, keyboard toggling or `setFocus()`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "helper-text",
+          "reflectToAttr": false,
+          "docs": "Helper or error message shown below the group.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "input-id",
+          "reflectToAttr": false,
+          "docs": "Id of the group, used by `aria-describedby` for the helper text.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "`any-sb-${selectButtonIds.current++}`"
+            }
+          ],
+          "default": "`any-sb-${selectButtonIds.current++}`",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "invalid",
+          "reflectToAttr": false,
+          "docs": "Marks the field as invalid and styles the helper text as an error.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "multiple",
+          "reflectToAttr": false,
+          "docs": "Allows selecting several options.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Form field name of the hidden input.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "this.inputId"
+            }
+          ],
+          "default": "this.inputId",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "optionDisabled",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "option-disabled",
+          "reflectToAttr": false,
+          "docs": "Name of the boolean field that disables a single option.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"disabled\""
+            }
+          ],
+          "default": "\"disabled\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "optionIcon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "option-icon",
+          "reflectToAttr": false,
+          "docs": "Name of the field with an Iconify icon for an option, e.g. `fa-solid:list`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"icon\""
+            }
+          ],
+          "default": "\"icon\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "optionLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "option-label",
+          "reflectToAttr": false,
+          "docs": "Name of the label field of an option object.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"label\""
+            }
+          ],
+          "default": "\"label\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "optionValue",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "option-value",
+          "reflectToAttr": false,
+          "docs": "Name of the value field of an option object. Without it, the option itself is the value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"value\""
+            }
+          ],
+          "default": "\"value\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "options",
+          "type": "any[]",
+          "complexType": {
+            "original": "any[]",
+            "resolved": "any[]",
+            "references": {}
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Options to choose from: objects or primitive values.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "any[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnySelectButtonPassThroughOptions",
+          "complexType": {
+            "original": "AnySelectButtonPassThroughOptions",
+            "resolved": "AnySelectButtonPassThroughOptions",
+            "references": {
+              "AnySelectButtonPassThroughOptions": {
+                "location": "import",
+                "path": "./select-button-pt",
+                "id": "src/components/select-button/select-button-pt.ts::AnySelectButtonPassThroughOptions",
+                "referenceLocation": "AnySelectButtonPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the select button sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnySelectButtonPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Keeps the options focusable but prevents changing the selection.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "Marks the field as required.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "\"large\" | \"normal\" | \"small\"",
+          "complexType": {
+            "original": "\"small\" | \"normal\" | \"large\"",
+            "resolved": "\"large\" | \"normal\" | \"small\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Size of the buttons.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"normal\""
+            }
+          ],
+          "default": "\"normal\"",
+          "values": [
+            {
+              "value": "large",
+              "type": "string"
+            },
+            {
+              "value": "normal",
+              "type": "string"
+            },
+            {
+              "value": "small",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the group.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Selected value; an array when `multiple` is set.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves focus to the selected option, or the first enabled one.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnBlur",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when focus leaves the group.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnFocus",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when focus enters the group.",
+          "docsTags": []
+        },
+        {
+          "event": "valueChange",
+          "detail": "SelectButtonChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "SelectButtonChangeEvent",
+            "resolved": "SelectButtonChangeEvent",
+            "references": {
+              "SelectButtonChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/select-button/select-button.tsx",
+                "id": "src/components/select-button/select-button.tsx::SelectButtonChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the user changes the selection.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "item",
+          "docs": "Template for each option. `#=item.<field>#` placeholders are\nreplaced with the option's fields, e.g. `<span slot=\"item\">#=item.label#</span>`."
+        }
+      ],
+      "parts": [
+        {
+          "name": "button",
+          "docs": "Each option button (an `any-toggle-button`)."
+        },
+        {
+          "name": "helper",
+          "docs": "Helper or error text."
+        },
+        {
+          "name": "root",
+          "docs": "The button group."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "data-table-density",
+        "select-button-demo"
+      ],
+      "dependencies": [
+        "any-toggle-button"
+      ],
+      "dependencyGraph": {
+        "any-select-button": [
+          "any-toggle-button"
+        ],
+        "data-table-density": [
+          "any-select-button"
+        ],
+        "select-button-demo": [
+          "any-select-button"
         ]
       }
     },
@@ -21774,6 +22600,856 @@
       "dependencyGraph": {
         "toast-positions": [
           "any-toast"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/toggle-button/toggle-button.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-toggle-button",
+      "readme": "# any-toggle-button\n\n\n",
+      "docs": "ToggleButton is a button with an on and an off state, each with its own\nlabel and icon.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Custom content that replaces the icon and the label."
+        },
+        {
+          "name": "part",
+          "text": "root - The native button."
+        },
+        {
+          "name": "part",
+          "text": "icon - The state icon."
+        },
+        {
+          "name": "part",
+          "text": "label - The state label."
+        },
+        {
+          "name": "part",
+          "text": "helper - Helper or error text."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyTabIndex",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-tab-index",
+          "reflectToAttr": false,
+          "docs": "Tab index of the native button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name when the label alone is not descriptive.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabelledBy",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-labelled-by",
+          "reflectToAttr": false,
+          "docs": "Id of the element that labels the button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "checked",
+          "reflectToAttr": false,
+          "docs": "Whether the button is on.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "checkedIcon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "checked-icon",
+          "reflectToAttr": false,
+          "docs": "Iconify icon shown in the on state, e.g. `fa-solid:check`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "checkedLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "checked-label",
+          "reflectToAttr": false,
+          "docs": "Label shown in the on state.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Yes\""
+            }
+          ],
+          "default": "\"Yes\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the button: it cannot be focused, clicked or toggled.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "helper-text",
+          "reflectToAttr": false,
+          "docs": "Helper or error message shown below the button.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "iconPos",
+          "type": "\"left\" | \"right\"",
+          "complexType": {
+            "original": "\"left\" | \"right\"",
+            "resolved": "\"left\" | \"right\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "icon-pos",
+          "reflectToAttr": false,
+          "docs": "Position of the icon relative to the label.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"left\""
+            }
+          ],
+          "default": "\"left\"",
+          "values": [
+            {
+              "value": "left",
+              "type": "string"
+            },
+            {
+              "value": "right",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "input-id",
+          "reflectToAttr": false,
+          "docs": "Id of the native button, used by labels and `aria-describedby`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "`any-tb-${toggleButtonIds.current++}`"
+            }
+          ],
+          "default": "`any-tb-${toggleButtonIds.current++}`",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "invalid",
+          "reflectToAttr": false,
+          "docs": "Marks the field as invalid and styles the helper text as an error.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Form field name of the hidden input.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "this.inputId"
+            }
+          ],
+          "default": "this.inputId",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyToggleButtonPassThroughOptions",
+          "complexType": {
+            "original": "AnyToggleButtonPassThroughOptions",
+            "resolved": "AnyToggleButtonPassThroughOptions",
+            "references": {
+              "AnyToggleButtonPassThroughOptions": {
+                "location": "import",
+                "path": "./toggle-button-pt",
+                "id": "src/components/toggle-button/toggle-button-pt.ts::AnyToggleButtonPassThroughOptions",
+                "referenceLocation": "AnyToggleButtonPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the toggle button sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyToggleButtonPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Keeps the button focusable but prevents toggling.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "Marks the field as required.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "\"large\" | \"normal\" | \"small\"",
+          "complexType": {
+            "original": "\"small\" | \"normal\" | \"large\"",
+            "resolved": "\"large\" | \"normal\" | \"small\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Size of the button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"normal\""
+            }
+          ],
+          "default": "\"normal\"",
+          "values": [
+            {
+              "value": "large",
+              "type": "string"
+            },
+            {
+              "value": "normal",
+              "type": "string"
+            },
+            {
+              "value": "small",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "uncheckedIcon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unchecked-icon",
+          "reflectToAttr": false,
+          "docs": "Iconify icon shown in the off state, e.g. `fa-solid:times`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "uncheckedLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unchecked-label",
+          "reflectToAttr": false,
+          "docs": "Label shown in the off state.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No\""
+            }
+          ],
+          "default": "\"No\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves focus to the button.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnBlur",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the button loses focus.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnFocus",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the button receives focus.",
+          "docsTags": []
+        },
+        {
+          "event": "valueChange",
+          "detail": "ToggleButtonChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "ToggleButtonChangeEvent",
+            "resolved": "ToggleButtonChangeEvent",
+            "references": {
+              "ToggleButtonChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/toggle-button/toggle-button.tsx",
+                "id": "src/components/toggle-button/toggle-button.tsx::ToggleButtonChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the user toggles the button.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--toggleButtonBg",
+          "annotation": "prop",
+          "docs": "Background of the off state."
+        },
+        {
+          "name": "--toggleButtonBorder",
+          "annotation": "prop",
+          "docs": "Border of the off state."
+        },
+        {
+          "name": "--toggleButtonCheckedBg",
+          "annotation": "prop",
+          "docs": "Background of the on state."
+        },
+        {
+          "name": "--toggleButtonCheckedColor",
+          "annotation": "prop",
+          "docs": "Text color of the on state."
+        },
+        {
+          "name": "--toggleButtonCheckedHoverBg",
+          "annotation": "prop",
+          "docs": "Background of the on state on hover."
+        },
+        {
+          "name": "--toggleButtonColor",
+          "annotation": "prop",
+          "docs": "Text color of the off state."
+        },
+        {
+          "name": "--toggleButtonHoverBg",
+          "annotation": "prop",
+          "docs": "Background of the off state on hover."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Custom content that replaces the icon and the label."
+        }
+      ],
+      "parts": [
+        {
+          "name": "helper",
+          "docs": "Helper or error text."
+        },
+        {
+          "name": "icon",
+          "docs": "The state icon."
+        },
+        {
+          "name": "label",
+          "docs": "The state label."
+        },
+        {
+          "name": "root",
+          "docs": "The native button."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "any-select-button",
+        "toggle-button-demo"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "any-select-button": [
+          "any-toggle-button"
+        ],
+        "toggle-button-demo": [
+          "any-toggle-button"
         ]
       }
     },
@@ -23773,6 +25449,7 @@
         "radio-button-basic",
         "radio-button-dynamic",
         "ripple-effect-basic",
+        "select-button-demo",
         "skeleton-animation",
         "skeleton-basic",
         "skeleton-shapes",
@@ -23783,6 +25460,7 @@
         "toast-basic",
         "toast-examples",
         "toast-positions",
+        "toggle-button-demo",
         "tooltip-basic",
         "tooltip-examples",
         "tooltip-positions",
@@ -24161,6 +25839,9 @@
         "ripple-effect-basic": [
           "app-code"
         ],
+        "select-button-demo": [
+          "app-code"
+        ],
         "skeleton-animation": [
           "app-code"
         ],
@@ -24189,6 +25870,9 @@
           "app-code"
         ],
         "toast-positions": [
+          "app-code"
+        ],
+        "toggle-button-demo": [
           "app-code"
         ],
         "tooltip-basic": [
@@ -25223,6 +26907,7 @@
         "radio-button-basic",
         "radio-button-dynamic",
         "ripple-effect-basic",
+        "select-button-demo",
         "skeleton-animation",
         "skeleton-basic",
         "skeleton-shapes",
@@ -25233,6 +26918,7 @@
         "toast-basic",
         "toast-examples",
         "toast-positions",
+        "toggle-button-demo",
         "tooltip-basic",
         "tooltip-examples",
         "tooltip-positions",
@@ -25602,6 +27288,9 @@
         "ripple-effect-basic": [
           "app-docsectiontext"
         ],
+        "select-button-demo": [
+          "app-docsectiontext"
+        ],
         "skeleton-animation": [
           "app-docsectiontext"
         ],
@@ -25630,6 +27319,9 @@
           "app-docsectiontext"
         ],
         "toast-positions": [
+          "app-docsectiontext"
+        ],
+        "toggle-button-demo": [
           "app-docsectiontext"
         ],
         "tooltip-basic": [
@@ -28590,6 +30282,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-density/data-table-density.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-density",
+      "readme": "# data-table-density\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -28651,8 +30344,7 @@
       "dependents": [],
       "dependencies": [
         "app-docsectiontext",
-        "any-radio-group",
-        "any-radio-button",
+        "any-select-button",
         "any-checkbox",
         "any-data-table",
         "app-code"
@@ -28660,11 +30352,13 @@
       "dependencyGraph": {
         "data-table-density": [
           "app-docsectiontext",
-          "any-radio-group",
-          "any-radio-button",
+          "any-select-button",
           "any-checkbox",
           "any-data-table",
           "app-code"
+        ],
+        "any-select-button": [
+          "any-toggle-button"
         ],
         "any-data-table": [
           "any-input-number",
@@ -35456,6 +37150,93 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/select-button/select-button-demo/select-button-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "select-button-demo",
+      "readme": "# select-button-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-select-button",
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "select-button-demo": [
+          "any-select-button",
+          "app-docsectiontext",
+          "app-code"
+        ],
+        "any-select-button": [
+          "any-toggle-button"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/skeleton/skeleton-animation/skeleton-animation.tsx",
       "encapsulation": "scoped",
       "tag": "skeleton-animation",
@@ -36204,6 +37985,90 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/toggle-button/toggle-button-demo/toggle-button-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "toggle-button-demo",
+      "readme": "# toggle-button-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-toggle-button",
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "toggle-button-demo": [
+          "any-toggle-button",
+          "app-docsectiontext",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/tooltip/tooltip-basic/tooltip-basic.tsx",
       "encapsulation": "scoped",
       "tag": "tooltip-basic",
@@ -36939,6 +38804,26 @@
       "declaration": "export interface PaginatorPageChangeEvent {\n  /** Current page, 1-based. */\n  page: number;\n  /** Zero-based index of the first record. */\n  first: number;\n  /** Number of rows per page. */\n  rows: number;\n  /** Total number of pages. */\n  pageCount: number;\n}",
       "docstring": "Emitted when the page or rows-per-page value changes.",
       "path": "src/components/paginator/paginator.tsx"
+    },
+    "src/components/toggle-button/toggle-button-pt.ts::AnyToggleButtonPassThroughOptions": {
+      "declaration": "export interface AnyToggleButtonPassThroughOptions extends PTOptions {\n  /** The native button. */\n  root?: PTSection;\n  /** The state icon. */\n  icon?: PTSection;\n  /** The state label. */\n  label?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "docstring": "Pass Through options for the toggle button.",
+      "path": "src/components/toggle-button/toggle-button-pt.ts"
+    },
+    "src/components/toggle-button/toggle-button.tsx::ToggleButtonChangeEvent": {
+      "declaration": "export interface ToggleButtonChangeEvent {\n  /** The new state. */\n  checked: boolean;\n  /** The click or key event that caused the change. */\n  originalEvent: Event;\n}",
+      "docstring": "",
+      "path": "src/components/toggle-button/toggle-button.tsx"
+    },
+    "src/components/select-button/select-button-pt.ts::AnySelectButtonPassThroughOptions": {
+      "declaration": "export interface AnySelectButtonPassThroughOptions extends PTOptions {\n  /** The button group. */\n  root?: PTSection;\n  /**\n   * Each option button. A function receives `state.option`, `state.index`,\n   * `state.selected` and `state.disabled`.\n   */\n  button?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "docstring": "Pass Through options for the select button.",
+      "path": "src/components/select-button/select-button-pt.ts"
+    },
+    "src/components/select-button/select-button.tsx::SelectButtonChangeEvent": {
+      "declaration": "export interface SelectButtonChangeEvent {\n  /** The new value: an option value, `null`, or an array with `multiple`. */\n  value: any;\n  /** The option that was toggled. */\n  option: any;\n  /** The click or key event that caused the change. */\n  originalEvent: Event;\n}",
+      "docstring": "",
+      "path": "src/components/select-button/select-button.tsx"
     },
     "src/components/tree/tree.tsx::TreeNode": {
       "declaration": "export interface TreeNode {\n  key?: string | number;\n  label: string;\n  icon?: string;\n  children?: TreeNode[];\n  disabled?: boolean;\n  leaf?: boolean;\n}",

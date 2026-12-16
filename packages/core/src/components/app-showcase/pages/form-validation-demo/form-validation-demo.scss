@@ -14,7 +14,9 @@
 
 .full-card > any-checkbox,
 .full-card > any-radio-button,
-.full-card > any-input-switch {
+.full-card > any-input-switch,
+.full-card > any-select-button,
+.full-card > any-toggle-button {
   display: flex;
   flex-direction: column;
   align-items: center;

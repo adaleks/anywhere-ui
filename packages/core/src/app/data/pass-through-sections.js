@@ -138,6 +138,17 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "empty", description: "Empty results state" },
     { name: "helper", description: "Helper or error message" },
   ],
+  "any-select-button": [
+    { name: "root", description: "Button group" },
+    { name: "button", description: "Option button" },
+    { name: "helper", description: "Helper or error message" },
+  ],
+  "any-toggle-button": [
+    { name: "root", description: "Native button" },
+    { name: "icon", description: "State icon" },
+    { name: "label", description: "State label" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-date-picker": [
     { name: "root", description: "Date picker host" },
     { name: "inline", description: "Inline calendar wrapper" },

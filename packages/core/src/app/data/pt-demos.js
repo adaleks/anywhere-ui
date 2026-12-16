@@ -206,7 +206,23 @@ export const PT_DEMOS = {
         { label: "Angular", value: "angular" },
       ],
     },
-  },  "any-date-picker": {
+  },
+  "any-select-button": {
+    html: `<any-select-button aria-label="Period" helper-text="Pick a period"></any-select-button>`,
+    props: {
+      options: [
+        { label: "Day", value: "day" },
+        { label: "Week", value: "week" },
+        { label: "Month", value: "month" },
+      ],
+      value: "week",
+    },
+  },
+  "any-toggle-button": {
+    html: `<any-toggle-button checked checked-label="Subscribed" unchecked-label="Subscribe" checked-icon="fa-solid:check" unchecked-icon="fa-solid:plus" helper-text="You can unsubscribe at any time"></any-toggle-button>`,
+    props: {},
+  },
+  "any-date-picker": {
     html: `<any-date-picker></any-date-picker>`,
     props: { value: new Date(2024, 5, 10), visible: true },
   },

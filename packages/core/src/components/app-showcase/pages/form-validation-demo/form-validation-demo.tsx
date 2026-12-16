@@ -39,7 +39,7 @@ export class FormValidationDemo {
   }
 
   private get helper(): string {
-    return ["any-checkbox", "any-radio-button"].includes(this.tag)
+    return ["any-checkbox", "any-radio-button", "any-select-button", "any-toggle-button"].includes(this.tag)
       ? "This field is required"
       : "This value is not valid";
   }
@@ -78,6 +78,10 @@ export class FormValidationDemo {
         return { label: "Email notifications", value: "email" };
       case "any-input-switch":
         return { checked: true };
+      case "any-select-button":
+        return { options: FORM_OPTIONS.slice(0, 3), ariaLabel: "Framework", required: true };
+      case "any-toggle-button":
+        return { checkedLabel: "Terms accepted", uncheckedLabel: "Accept the terms", required: true };
       default:
         return {};
     }
@@ -108,6 +112,22 @@ field.value = "react";`;
         return 'field.label = "Email notifications";\nfield.value = "email";';
       case "any-input-switch":
         return "field.checked = true;";
+      case "any-select-button":
+        return `field.options = ${JSON.stringify(FORM_OPTIONS.slice(0, 3))};
+field.ariaLabel = "Framework";
+field.required = true;
+field.addEventListener("valueChange", (event) => {
+  field.invalid = event.detail.value === null;
+  field.helperText = field.invalid ? "${this.helper}" : "";
+});`;
+      case "any-toggle-button":
+        return `field.checkedLabel = "Terms accepted";
+field.uncheckedLabel = "Accept the terms";
+field.required = true;
+field.addEventListener("valueChange", (event) => {
+  field.invalid = !event.detail.checked;
+  field.helperText = field.invalid ? "${this.helper}" : "";
+});`;
       default:
         return "";
     }

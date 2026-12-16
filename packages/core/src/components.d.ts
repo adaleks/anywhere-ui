@@ -40,10 +40,14 @@ import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radi
 import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 import { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
+import { AnySelectButtonPassThroughOptions } from "./components/select-button/select-button-pt";
+import { SelectButtonChangeEvent } from "./components/select-button/select-button";
 import { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 import { ToastMessage } from "./utils/toast";
+import { AnyToggleButtonPassThroughOptions } from "./components/toggle-button/toggle-button-pt";
+import { ToggleButtonChangeEvent } from "./components/toggle-button/toggle-button";
 import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { TreeNode } from "./components/tree/tree";
 import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
@@ -83,10 +87,14 @@ export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radi
 export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
 export { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
+export { AnySelectButtonPassThroughOptions } from "./components/select-button/select-button-pt";
+export { SelectButtonChangeEvent } from "./components/select-button/select-button";
 export { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 export { ToastMessage } from "./utils/toast";
+export { AnyToggleButtonPassThroughOptions } from "./components/toggle-button/toggle-button-pt";
+export { ToggleButtonChangeEvent } from "./components/toggle-button/toggle-button";
 export { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 export { TreeNode } from "./components/tree/tree";
 export { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
@@ -2781,6 +2789,130 @@ export namespace Components {
          */
         "unstyled"?: boolean;
     }
+    /**
+     * SelectButton is a segmented group of toggle buttons for choosing one or
+     * several options.
+     */
+    interface AnySelectButton {
+        /**
+          * Allows clearing the selection by clicking the selected option again.
+          * @default true
+         */
+        "allowEmpty": boolean;
+        /**
+          * Inline style of the group.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible name of the group.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Id of the element that labels the group.
+          * @default null
+         */
+        "ariaLabelledBy": string;
+        /**
+          * Disables every option: no focus, clicks, keyboard toggling or `setFocus()`.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the group.
+         */
+        "helperText": string;
+        /**
+          * Id of the group, used by `aria-describedby` for the helper text.
+          * @default `any-sb-${selectButtonIds.current++}`
+         */
+        "inputId": string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Allows selecting several options.
+          * @default false
+         */
+        "multiple": boolean;
+        /**
+          * Form field name of the hidden input.
+          * @default this.inputId
+         */
+        "name": string;
+        /**
+          * Name of the boolean field that disables a single option.
+          * @default "disabled"
+         */
+        "optionDisabled": string;
+        /**
+          * Name of the field with an Iconify icon for an option, e.g. `fa-solid:list`.
+          * @default "icon"
+         */
+        "optionIcon": string;
+        /**
+          * Name of the label field of an option object.
+          * @default "label"
+         */
+        "optionLabel": string;
+        /**
+          * Name of the value field of an option object. Without it, the option itself is the value.
+          * @default "value"
+         */
+        "optionValue": string;
+        /**
+          * Options to choose from: objects or primitive values.
+          * @default []
+         */
+        "options": any[];
+        /**
+          * Pass Through options for the select button sections.
+          * @default null
+         */
+        "pt"?: AnySelectButtonPassThroughOptions;
+        /**
+          * Keeps the options focusable but prevents changing the selection.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Marks the field as required.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Moves focus to the selected option, or the first enabled one.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Size of the buttons.
+          * @default "normal"
+         */
+        "size": "small" | "normal" | "large";
+        /**
+          * Style class of the group.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Selected value; an array when `multiple` is set.
+          * @default null
+         */
+        "value": any;
+    }
     interface AnySkeleton {
         /**
           * Animation style.
@@ -2934,6 +3066,125 @@ export namespace Components {
           * Shows a toast and returns its id.
          */
         "show": (message: ToastMessage) => Promise<string>;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * ToggleButton is a button with an on and an off state, each with its own
+     * label and icon.
+     */
+    interface AnyToggleButton {
+        /**
+          * Inline style of the button.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Tab index of the native button.
+          * @default 0
+         */
+        "anyTabIndex": number;
+        /**
+          * Accessible name when the label alone is not descriptive.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Id of the element that labels the button.
+          * @default null
+         */
+        "ariaLabelledBy": string;
+        /**
+          * Whether the button is on.
+          * @default false
+         */
+        "checked": boolean;
+        /**
+          * Iconify icon shown in the on state, e.g. `fa-solid:check`.
+          * @default null
+         */
+        "checkedIcon": string;
+        /**
+          * Label shown in the on state.
+          * @default "Yes"
+         */
+        "checkedLabel": string;
+        /**
+          * Disables the button: it cannot be focused, clicked or toggled.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the button.
+         */
+        "helperText": string;
+        /**
+          * Position of the icon relative to the label.
+          * @default "left"
+         */
+        "iconPos": "left" | "right";
+        /**
+          * Id of the native button, used by labels and `aria-describedby`.
+          * @default `any-tb-${toggleButtonIds.current++}`
+         */
+        "inputId": string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Form field name of the hidden input.
+          * @default this.inputId
+         */
+        "name": string;
+        /**
+          * Pass Through options for the toggle button sections.
+          * @default null
+         */
+        "pt"?: AnyToggleButtonPassThroughOptions;
+        /**
+          * Keeps the button focusable but prevents toggling.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Marks the field as required.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Moves focus to the button.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Size of the button.
+          * @default "normal"
+         */
+        "size": "small" | "normal" | "large";
+        /**
+          * Style class of the button.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Iconify icon shown in the off state, e.g. `fa-solid:times`.
+          * @default null
+         */
+        "uncheckedIcon": string;
+        /**
+          * Label shown in the off state.
+          * @default "No"
+         */
+        "uncheckedLabel": string;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -3704,6 +3955,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface SelectButtonDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface SkeletonAnimation {
         "textId": string;
         "textTitle": string;
@@ -3741,6 +3996,10 @@ export namespace Components {
         "textId": string;
     }
     interface ToastPositions {
+    }
+    interface ToggleButtonDemo {
+        "textId": string;
+        "textTitle": string;
     }
     interface TooltipBasic {
     }
@@ -3876,6 +4135,14 @@ export interface AnyRadioButtonCustomEvent<T> extends CustomEvent<T> {
 export interface AnyRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyRadioGroupElement;
+}
+export interface AnySelectButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnySelectButtonElement;
+}
+export interface AnyToggleButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyToggleButtonElement;
 }
 export interface AnyTooltipCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4518,6 +4785,29 @@ declare global {
         prototype: HTMLAnyRippleEffectElement;
         new (): HTMLAnyRippleEffectElement;
     };
+    interface HTMLAnySelectButtonElementEventMap {
+        "valueChange": SelectButtonChangeEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+    }
+    /**
+     * SelectButton is a segmented group of toggle buttons for choosing one or
+     * several options.
+     */
+    interface HTMLAnySelectButtonElement extends Components.AnySelectButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnySelectButtonElementEventMap>(type: K, listener: (this: HTMLAnySelectButtonElement, ev: AnySelectButtonCustomEvent<HTMLAnySelectButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnySelectButtonElementEventMap>(type: K, listener: (this: HTMLAnySelectButtonElement, ev: AnySelectButtonCustomEvent<HTMLAnySelectButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnySelectButtonElement: {
+        prototype: HTMLAnySelectButtonElement;
+        new (): HTMLAnySelectButtonElement;
+    };
     interface HTMLAnySkeletonElement extends Components.AnySkeleton, HTMLStencilElement {
     }
     var HTMLAnySkeletonElement: {
@@ -4544,6 +4834,29 @@ declare global {
     var HTMLAnyToastElement: {
         prototype: HTMLAnyToastElement;
         new (): HTMLAnyToastElement;
+    };
+    interface HTMLAnyToggleButtonElementEventMap {
+        "valueChange": ToggleButtonChangeEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+    }
+    /**
+     * ToggleButton is a button with an on and an off state, each with its own
+     * label and icon.
+     */
+    interface HTMLAnyToggleButtonElement extends Components.AnyToggleButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyToggleButtonElementEventMap>(type: K, listener: (this: HTMLAnyToggleButtonElement, ev: AnyToggleButtonCustomEvent<HTMLAnyToggleButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyToggleButtonElementEventMap>(type: K, listener: (this: HTMLAnyToggleButtonElement, ev: AnyToggleButtonCustomEvent<HTMLAnyToggleButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyToggleButtonElement: {
+        prototype: HTMLAnyToggleButtonElement;
+        new (): HTMLAnyToggleButtonElement;
     };
     interface HTMLAnyTooltipElementEventMap {
         "aOnShow": void;
@@ -5439,6 +5752,12 @@ declare global {
         prototype: HTMLRippleEffectBasicElement;
         new (): HTMLRippleEffectBasicElement;
     };
+    interface HTMLSelectButtonDemoElement extends Components.SelectButtonDemo, HTMLStencilElement {
+    }
+    var HTMLSelectButtonDemoElement: {
+        prototype: HTMLSelectButtonDemoElement;
+        new (): HTMLSelectButtonDemoElement;
+    };
     interface HTMLSkeletonAnimationElement extends Components.SkeletonAnimation, HTMLStencilElement {
     }
     var HTMLSkeletonAnimationElement: {
@@ -5498,6 +5817,12 @@ declare global {
     var HTMLToastPositionsElement: {
         prototype: HTMLToastPositionsElement;
         new (): HTMLToastPositionsElement;
+    };
+    interface HTMLToggleButtonDemoElement extends Components.ToggleButtonDemo, HTMLStencilElement {
+    }
+    var HTMLToggleButtonDemoElement: {
+        prototype: HTMLToggleButtonDemoElement;
+        new (): HTMLToggleButtonDemoElement;
     };
     interface HTMLTooltipBasicElement extends Components.TooltipBasic, HTMLStencilElement {
     }
@@ -5588,10 +5913,12 @@ declare global {
         "any-radio-button": HTMLAnyRadioButtonElement;
         "any-radio-group": HTMLAnyRadioGroupElement;
         "any-ripple-effect": HTMLAnyRippleEffectElement;
+        "any-select-button": HTMLAnySelectButtonElement;
         "any-skeleton": HTMLAnySkeletonElement;
         "any-tab-panel": HTMLAnyTabPanelElement;
         "any-tab-view": HTMLAnyTabViewElement;
         "any-toast": HTMLAnyToastElement;
+        "any-toggle-button": HTMLAnyToggleButtonElement;
         "any-tooltip": HTMLAnyTooltipElement;
         "any-tree": HTMLAnyTreeElement;
         "any-virtual-scroller": HTMLAnyVirtualScrollerElement;
@@ -5719,6 +6046,7 @@ declare global {
         "radio-button-basic": HTMLRadioButtonBasicElement;
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
+        "select-button-demo": HTMLSelectButtonDemoElement;
         "skeleton-animation": HTMLSkeletonAnimationElement;
         "skeleton-basic": HTMLSkeletonBasicElement;
         "skeleton-shapes": HTMLSkeletonShapesElement;
@@ -5729,6 +6057,7 @@ declare global {
         "toast-basic": HTMLToastBasicElement;
         "toast-examples": HTMLToastExamplesElement;
         "toast-positions": HTMLToastPositionsElement;
+        "toggle-button-demo": HTMLToggleButtonDemoElement;
         "tooltip-basic": HTMLTooltipBasicElement;
         "tooltip-examples": HTMLTooltipExamplesElement;
         "tooltip-positions": HTMLTooltipPositionsElement;
@@ -8613,6 +8942,138 @@ declare namespace LocalJSX {
          */
         "unstyled"?: boolean;
     }
+    /**
+     * SelectButton is a segmented group of toggle buttons for choosing one or
+     * several options.
+     */
+    interface AnySelectButton {
+        /**
+          * Allows clearing the selection by clicking the selected option again.
+          * @default true
+         */
+        "allowEmpty"?: boolean;
+        /**
+          * Inline style of the group.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible name of the group.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Id of the element that labels the group.
+          * @default null
+         */
+        "ariaLabelledBy"?: string;
+        /**
+          * Disables every option: no focus, clicks, keyboard toggling or `setFocus()`.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the group.
+         */
+        "helperText"?: string;
+        /**
+          * Id of the group, used by `aria-describedby` for the helper text.
+          * @default `any-sb-${selectButtonIds.current++}`
+         */
+        "inputId"?: string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Allows selecting several options.
+          * @default false
+         */
+        "multiple"?: boolean;
+        /**
+          * Form field name of the hidden input.
+          * @default this.inputId
+         */
+        "name"?: string;
+        /**
+          * Emitted when focus leaves the group.
+         */
+        "onAOnBlur"?: (event: AnySelectButtonCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when focus enters the group.
+         */
+        "onAOnFocus"?: (event: AnySelectButtonCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the user changes the selection.
+         */
+        "onValueChange"?: (event: AnySelectButtonCustomEvent<SelectButtonChangeEvent>) => void;
+        /**
+          * Name of the boolean field that disables a single option.
+          * @default "disabled"
+         */
+        "optionDisabled"?: string;
+        /**
+          * Name of the field with an Iconify icon for an option, e.g. `fa-solid:list`.
+          * @default "icon"
+         */
+        "optionIcon"?: string;
+        /**
+          * Name of the label field of an option object.
+          * @default "label"
+         */
+        "optionLabel"?: string;
+        /**
+          * Name of the value field of an option object. Without it, the option itself is the value.
+          * @default "value"
+         */
+        "optionValue"?: string;
+        /**
+          * Options to choose from: objects or primitive values.
+          * @default []
+         */
+        "options"?: any[];
+        /**
+          * Pass Through options for the select button sections.
+          * @default null
+         */
+        "pt"?: AnySelectButtonPassThroughOptions;
+        /**
+          * Keeps the options focusable but prevents changing the selection.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Marks the field as required.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Size of the buttons.
+          * @default "normal"
+         */
+        "size"?: "small" | "normal" | "large";
+        /**
+          * Style class of the group.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Selected value; an array when `multiple` is set.
+          * @default null
+         */
+        "value"?: any;
+    }
     interface AnySkeleton {
         /**
           * Animation style.
@@ -8758,6 +9219,133 @@ declare namespace LocalJSX {
           * @default null
          */
         "pt"?: AnyToastPassThroughOptions;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * ToggleButton is a button with an on and an off state, each with its own
+     * label and icon.
+     */
+    interface AnyToggleButton {
+        /**
+          * Inline style of the button.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Tab index of the native button.
+          * @default 0
+         */
+        "anyTabIndex"?: number;
+        /**
+          * Accessible name when the label alone is not descriptive.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Id of the element that labels the button.
+          * @default null
+         */
+        "ariaLabelledBy"?: string;
+        /**
+          * Whether the button is on.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Iconify icon shown in the on state, e.g. `fa-solid:check`.
+          * @default null
+         */
+        "checkedIcon"?: string;
+        /**
+          * Label shown in the on state.
+          * @default "Yes"
+         */
+        "checkedLabel"?: string;
+        /**
+          * Disables the button: it cannot be focused, clicked or toggled.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the button.
+         */
+        "helperText"?: string;
+        /**
+          * Position of the icon relative to the label.
+          * @default "left"
+         */
+        "iconPos"?: "left" | "right";
+        /**
+          * Id of the native button, used by labels and `aria-describedby`.
+          * @default `any-tb-${toggleButtonIds.current++}`
+         */
+        "inputId"?: string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Form field name of the hidden input.
+          * @default this.inputId
+         */
+        "name"?: string;
+        /**
+          * Emitted when the button loses focus.
+         */
+        "onAOnBlur"?: (event: AnyToggleButtonCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the button receives focus.
+         */
+        "onAOnFocus"?: (event: AnyToggleButtonCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the user toggles the button.
+         */
+        "onValueChange"?: (event: AnyToggleButtonCustomEvent<ToggleButtonChangeEvent>) => void;
+        /**
+          * Pass Through options for the toggle button sections.
+          * @default null
+         */
+        "pt"?: AnyToggleButtonPassThroughOptions;
+        /**
+          * Keeps the button focusable but prevents toggling.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Marks the field as required.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Size of the button.
+          * @default "normal"
+         */
+        "size"?: "small" | "normal" | "large";
+        /**
+          * Style class of the button.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Iconify icon shown in the off state, e.g. `fa-solid:times`.
+          * @default null
+         */
+        "uncheckedIcon"?: string;
+        /**
+          * Label shown in the off state.
+          * @default "No"
+         */
+        "uncheckedLabel"?: string;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -9558,6 +10146,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface SelectButtonDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface SkeletonAnimation {
         "textId"?: string;
         "textTitle"?: string;
@@ -9595,6 +10187,10 @@ declare namespace LocalJSX {
         "textId"?: string;
     }
     interface ToastPositions {
+    }
+    interface ToggleButtonDemo {
+        "textId"?: string;
+        "textTitle"?: string;
     }
     interface TooltipBasic {
     }
@@ -10141,6 +10737,28 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "unstyled": boolean;
     }
+    interface AnySelectButtonAttributes {
+        "optionLabel": string;
+        "optionValue": string;
+        "optionDisabled": string;
+        "optionIcon": string;
+        "value": string;
+        "multiple": boolean;
+        "allowEmpty": boolean;
+        "size": "small" | "normal" | "large";
+        "inputId": string;
+        "name": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "ariaLabel": string;
+        "ariaLabelledBy": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
     interface AnySkeletonAttributes {
         "width": string;
         "height": string;
@@ -10174,6 +10792,28 @@ declare namespace LocalJSX {
         "baseZIndex": number;
         "ariaLabel": string;
         "anyStyle": string;
+        "unstyled": boolean;
+    }
+    interface AnyToggleButtonAttributes {
+        "checked": boolean;
+        "checkedLabel": string;
+        "uncheckedLabel": string;
+        "checkedIcon": string;
+        "uncheckedIcon": string;
+        "iconPos": "left" | "right";
+        "size": "small" | "normal" | "large";
+        "inputId": string;
+        "name": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "ariaLabel": string;
+        "ariaLabelledBy": string;
+        "anyTabIndex": number;
+        "anyStyle": string;
+        "styleClass": string;
         "unstyled": boolean;
     }
     interface AnyTooltipAttributes {
@@ -10651,6 +11291,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface SelectButtonDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface SkeletonAnimationAttributes {
         "textId": string;
         "textTitle": string;
@@ -10681,6 +11325,10 @@ declare namespace LocalJSX {
     }
     interface ToastExamplesAttributes {
         "textId": string;
+    }
+    interface ToggleButtonDemoAttributes {
+        "textId": string;
+        "textTitle": string;
     }
     interface TooltipExamplesAttributes {
         "textId": string;
@@ -10745,10 +11393,12 @@ declare namespace LocalJSX {
         "any-radio-button": Omit<AnyRadioButton, keyof AnyRadioButtonAttributes> & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes]?: AnyRadioButton[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `attr:${K}`]?: AnyRadioButtonAttributes[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `prop:${K}`]?: AnyRadioButton[K] };
         "any-radio-group": Omit<AnyRadioGroup, keyof AnyRadioGroupAttributes> & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes]?: AnyRadioGroup[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `attr:${K}`]?: AnyRadioGroupAttributes[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `prop:${K}`]?: AnyRadioGroup[K] };
         "any-ripple-effect": Omit<AnyRippleEffect, keyof AnyRippleEffectAttributes> & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes]?: AnyRippleEffect[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `attr:${K}`]?: AnyRippleEffectAttributes[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `prop:${K}`]?: AnyRippleEffect[K] };
+        "any-select-button": Omit<AnySelectButton, keyof AnySelectButtonAttributes> & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes]?: AnySelectButton[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `attr:${K}`]?: AnySelectButtonAttributes[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `prop:${K}`]?: AnySelectButton[K] };
         "any-skeleton": Omit<AnySkeleton, keyof AnySkeletonAttributes> & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes]?: AnySkeleton[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `attr:${K}`]?: AnySkeletonAttributes[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `prop:${K}`]?: AnySkeleton[K] };
         "any-tab-panel": Omit<AnyTabPanel, keyof AnyTabPanelAttributes> & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes]?: AnyTabPanel[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `attr:${K}`]?: AnyTabPanelAttributes[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `prop:${K}`]?: AnyTabPanel[K] };
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
         "any-toast": Omit<AnyToast, keyof AnyToastAttributes> & { [K in keyof AnyToast & keyof AnyToastAttributes]?: AnyToast[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `attr:${K}`]?: AnyToastAttributes[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `prop:${K}`]?: AnyToast[K] };
+        "any-toggle-button": Omit<AnyToggleButton, keyof AnyToggleButtonAttributes> & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes]?: AnyToggleButton[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `attr:${K}`]?: AnyToggleButtonAttributes[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `prop:${K}`]?: AnyToggleButton[K] };
         "any-tooltip": Omit<AnyTooltip, keyof AnyTooltipAttributes> & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes]?: AnyTooltip[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `attr:${K}`]?: AnyTooltipAttributes[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `prop:${K}`]?: AnyTooltip[K] };
         "any-tree": Omit<AnyTree, keyof AnyTreeAttributes> & { [K in keyof AnyTree & keyof AnyTreeAttributes]?: AnyTree[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `attr:${K}`]?: AnyTreeAttributes[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `prop:${K}`]?: AnyTree[K] };
         "any-virtual-scroller": Omit<AnyVirtualScroller, keyof AnyVirtualScrollerAttributes> & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes]?: AnyVirtualScroller[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `attr:${K}`]?: AnyVirtualScrollerAttributes[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `prop:${K}`]?: AnyVirtualScroller[K] };
@@ -10876,6 +11526,7 @@ declare namespace LocalJSX {
         "radio-button-basic": Omit<RadioButtonBasic, keyof RadioButtonBasicAttributes> & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes]?: RadioButtonBasic[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `attr:${K}`]?: RadioButtonBasicAttributes[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `prop:${K}`]?: RadioButtonBasic[K] };
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
+        "select-button-demo": Omit<SelectButtonDemo, keyof SelectButtonDemoAttributes> & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes]?: SelectButtonDemo[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `attr:${K}`]?: SelectButtonDemoAttributes[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `prop:${K}`]?: SelectButtonDemo[K] };
         "skeleton-animation": Omit<SkeletonAnimation, keyof SkeletonAnimationAttributes> & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes]?: SkeletonAnimation[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `attr:${K}`]?: SkeletonAnimationAttributes[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `prop:${K}`]?: SkeletonAnimation[K] };
         "skeleton-basic": Omit<SkeletonBasic, keyof SkeletonBasicAttributes> & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes]?: SkeletonBasic[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `attr:${K}`]?: SkeletonBasicAttributes[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `prop:${K}`]?: SkeletonBasic[K] };
         "skeleton-shapes": Omit<SkeletonShapes, keyof SkeletonShapesAttributes> & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes]?: SkeletonShapes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `attr:${K}`]?: SkeletonShapesAttributes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `prop:${K}`]?: SkeletonShapes[K] };
@@ -10886,6 +11537,7 @@ declare namespace LocalJSX {
         "toast-basic": ToastBasic;
         "toast-examples": Omit<ToastExamples, keyof ToastExamplesAttributes> & { [K in keyof ToastExamples & keyof ToastExamplesAttributes]?: ToastExamples[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `attr:${K}`]?: ToastExamplesAttributes[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `prop:${K}`]?: ToastExamples[K] };
         "toast-positions": ToastPositions;
+        "toggle-button-demo": Omit<ToggleButtonDemo, keyof ToggleButtonDemoAttributes> & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes]?: ToggleButtonDemo[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `attr:${K}`]?: ToggleButtonDemoAttributes[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `prop:${K}`]?: ToggleButtonDemo[K] };
         "tooltip-basic": TooltipBasic;
         "tooltip-examples": Omit<TooltipExamples, keyof TooltipExamplesAttributes> & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes]?: TooltipExamples[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `attr:${K}`]?: TooltipExamplesAttributes[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `prop:${K}`]?: TooltipExamples[K] };
         "tooltip-positions": TooltipPositions;
@@ -10998,6 +11650,11 @@ declare module "@stencil/core" {
              * RippleEffect adds an ink ripple to its parent element.
              */
             "any-ripple-effect": LocalJSX.IntrinsicElements["any-ripple-effect"] & JSXBase.HTMLAttributes<HTMLAnyRippleEffectElement>;
+            /**
+             * SelectButton is a segmented group of toggle buttons for choosing one or
+             * several options.
+             */
+            "any-select-button": LocalJSX.IntrinsicElements["any-select-button"] & JSXBase.HTMLAttributes<HTMLAnySelectButtonElement>;
             "any-skeleton": LocalJSX.IntrinsicElements["any-skeleton"] & JSXBase.HTMLAttributes<HTMLAnySkeletonElement>;
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
@@ -11005,6 +11662,11 @@ declare module "@stencil/core" {
              * Toast renders messages shown through the shared `toast` store.
              */
             "any-toast": LocalJSX.IntrinsicElements["any-toast"] & JSXBase.HTMLAttributes<HTMLAnyToastElement>;
+            /**
+             * ToggleButton is a button with an on and an off state, each with its own
+             * label and icon.
+             */
+            "any-toggle-button": LocalJSX.IntrinsicElements["any-toggle-button"] & JSXBase.HTMLAttributes<HTMLAnyToggleButtonElement>;
             /**
              * Tooltip displays a short description while a trigger is hovered or focused.
              * The default slot is the trigger. The `content` slot can be used for rich
@@ -11147,6 +11809,7 @@ declare module "@stencil/core" {
             "radio-button-basic": LocalJSX.IntrinsicElements["radio-button-basic"] & JSXBase.HTMLAttributes<HTMLRadioButtonBasicElement>;
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
+            "select-button-demo": LocalJSX.IntrinsicElements["select-button-demo"] & JSXBase.HTMLAttributes<HTMLSelectButtonDemoElement>;
             "skeleton-animation": LocalJSX.IntrinsicElements["skeleton-animation"] & JSXBase.HTMLAttributes<HTMLSkeletonAnimationElement>;
             "skeleton-basic": LocalJSX.IntrinsicElements["skeleton-basic"] & JSXBase.HTMLAttributes<HTMLSkeletonBasicElement>;
             "skeleton-shapes": LocalJSX.IntrinsicElements["skeleton-shapes"] & JSXBase.HTMLAttributes<HTMLSkeletonShapesElement>;
@@ -11157,6 +11820,7 @@ declare module "@stencil/core" {
             "toast-basic": LocalJSX.IntrinsicElements["toast-basic"] & JSXBase.HTMLAttributes<HTMLToastBasicElement>;
             "toast-examples": LocalJSX.IntrinsicElements["toast-examples"] & JSXBase.HTMLAttributes<HTMLToastExamplesElement>;
             "toast-positions": LocalJSX.IntrinsicElements["toast-positions"] & JSXBase.HTMLAttributes<HTMLToastPositionsElement>;
+            "toggle-button-demo": LocalJSX.IntrinsicElements["toggle-button-demo"] & JSXBase.HTMLAttributes<HTMLToggleButtonDemoElement>;
             "tooltip-basic": LocalJSX.IntrinsicElements["tooltip-basic"] & JSXBase.HTMLAttributes<HTMLTooltipBasicElement>;
             "tooltip-examples": LocalJSX.IntrinsicElements["tooltip-examples"] & JSXBase.HTMLAttributes<HTMLTooltipExamplesElement>;
             "tooltip-positions": LocalJSX.IntrinsicElements["tooltip-positions"] & JSXBase.HTMLAttributes<HTMLTooltipPositionsElement>;

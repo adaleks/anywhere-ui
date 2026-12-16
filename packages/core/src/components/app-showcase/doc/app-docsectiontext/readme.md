@@ -148,6 +148,7 @@
  - [radio-button-basic](../../pages/radio-button/radio-button-basic)
  - [radio-button-dynamic](../../pages/radio-button/radio-button-dynamic)
  - [ripple-effect-basic](../../pages/ripple-effect/ripple-effect-basic)
+ - [select-button-demo](../../pages/select-button/select-button-demo)
  - [skeleton-animation](../../pages/skeleton/skeleton-animation)
  - [skeleton-basic](../../pages/skeleton/skeleton-basic)
  - [skeleton-shapes](../../pages/skeleton/skeleton-shapes)
@@ -158,6 +159,7 @@
  - [toast-basic](../../pages/toast/toast-basic)
  - [toast-examples](../../pages/toast/toast-examples)
  - [toast-positions](../../pages/toast/toast-positions)
+ - [toggle-button-demo](../../pages/toggle-button/toggle-button-demo)
  - [tooltip-basic](../../pages/tooltip/tooltip-basic)
  - [tooltip-examples](../../pages/tooltip/tooltip-examples)
  - [tooltip-positions](../../pages/tooltip/tooltip-positions)
@@ -290,6 +292,7 @@ graph TD;
   radio-button-basic --> app-docsectiontext
   radio-button-dynamic --> app-docsectiontext
   ripple-effect-basic --> app-docsectiontext
+  select-button-demo --> app-docsectiontext
   skeleton-animation --> app-docsectiontext
   skeleton-basic --> app-docsectiontext
   skeleton-shapes --> app-docsectiontext
@@ -300,6 +303,7 @@ graph TD;
   toast-basic --> app-docsectiontext
   toast-examples --> app-docsectiontext
   toast-positions --> app-docsectiontext
+  toggle-button-demo --> app-docsectiontext
   tooltip-basic --> app-docsectiontext
   tooltip-examples --> app-docsectiontext
   tooltip-positions --> app-docsectiontext
