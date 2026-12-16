@@ -38,8 +38,8 @@ export class AppPtDemo {
   private previewHost!: HTMLElement;
   private target: HTMLElement | null = null;
   private highlighted: HTMLElement | null = null;
-  private previousOutline = "";
-  private previousOutlineOffset = "";
+  private stage!: HTMLElement;
+  private highlightBox!: HTMLElement;
   private previousOpacity = "";
   private renderedTag: string = "";
   private setupDoneFor: string = "";
@@ -73,7 +73,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider"].includes(this.tag)) {
       this.previewHost.innerHTML = this.mockMarkup(this.tag);
       this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
       return;
@@ -179,7 +179,6 @@ export class AppPtDemo {
             <div class="pt-mock-autocomplete__loading" data-pt-section="loading">Loading…</div>
             <div class="pt-mock-autocomplete__empty" data-pt-section="empty">No results</div>
           </div>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -236,6 +235,84 @@ export class AppPtDemo {
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
+    if (tag === "any-select-button") {
+      return `
+        <div class="pt-mock pt-mock-selectbutton" data-pt-section="root">
+          <div class="pt-mock-selectbutton__group">
+            <span class="pt-mock-selectbutton__button">Day</span>
+            <span class="pt-mock-selectbutton__button pt-mock-selectbutton__button--active" data-pt-section="button">Week</span>
+            <span class="pt-mock-selectbutton__button">Month</span>
+          </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Pick a period</span>
+        </div>`;
+    }
+    if (tag === "any-toggle-button") {
+      return `
+        <div class="pt-mock pt-mock-togglebutton" data-pt-section="root">
+          <span class="pt-mock-togglebutton__button">
+            <span class="pt-mock-togglebutton__icon" data-pt-section="icon">✓</span>
+            <span data-pt-section="label">Subscribed</span>
+          </span>
+          <span class="pt-mock-helper" data-pt-section="helper">You can unsubscribe at any time</span>
+        </div>`;
+    }
+    if (tag === "any-slider") {
+      const ticks = Array.from(
+        { length: 11 },
+        (_, index) =>
+          `<span class="pt-mock-slider__tick${index >= 2 && index <= 7 ? " pt-mock-slider__tick--active" : ""}" style="left: ${index * 10}%"${index === 5 ? ' data-pt-section="tick"' : ""}></span>`
+      ).join("");
+      return `
+        <div class="pt-mock pt-mock-slider" data-pt-section="root">
+          <div class="pt-mock-slider__track" data-pt-section="track">
+            ${ticks}
+            <span class="pt-mock-slider__range" data-pt-section="range"></span>
+            <span class="pt-mock-slider__handle" style="left: 20%">
+              <span class="pt-mock-slider__tooltip">20</span>
+            </span>
+            <span class="pt-mock-slider__handle" style="left: 70%" data-pt-section="handle">
+              <span class="pt-mock-slider__tooltip" data-pt-section="tooltip">70</span>
+            </span>
+          </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Drag either handle</span>
+        </div>`;
+    }
+    if (tag === "any-radio-group") {
+      return `
+        <div class="pt-mock pt-mock-radiogroup" data-pt-section="root">
+          <span class="pt-mock-radio">
+            <span class="pt-mock-radio__box"><span class="pt-mock-radio__icon"></span></span>
+            <span class="pt-mock-radio__label">One</span>
+          </span>
+          <span class="pt-mock-radio">
+            <span class="pt-mock-radio__box pt-mock-radio__box--empty"></span>
+            <span class="pt-mock-radio__label">Two</span>
+          </span>
+        </div>`;
+    }
+    if (tag === "any-badge") {
+      return `<span class="pt-mock pt-mock-badge" data-pt-section="root">3</span>`;
+    }
+    if (tag === "any-paginator") {
+      return `
+        <div class="pt-mock pt-mock-paginator" data-pt-section="root">
+          <div class="pt-mock-paginator__container" data-pt-section="container">
+            <span class="pt-mock-paginator__button" data-pt-section="first">«</span>
+            <span class="pt-mock-paginator__button" data-pt-section="previous">‹</span>
+            <span class="pt-mock-paginator__pages" data-pt-section="pages">
+              <span class="pt-mock-paginator__button" data-pt-section="page">1</span>
+              <span class="pt-mock-paginator__button pt-mock-paginator__button--active" data-pt-section="current">2</span>
+              <span class="pt-mock-paginator__button">3</span>
+            </span>
+            <span class="pt-mock-paginator__button" data-pt-section="next">›</span>
+            <span class="pt-mock-paginator__button" data-pt-section="last">»</span>
+            <span class="pt-mock-paginator__rows" data-pt-section="rowsPerPage">
+              <span class="pt-mock-paginator__dropdown" data-pt-section="rowsPerPageDropdown">10 ▾</span>
+            </span>
+            <span class="pt-mock-paginator__report" data-pt-section="report">11 – 20 of 42</span>
+          </div>
+        </div>`;
+    }
     if (tag === "any-button") {
       return `
         <div class="pt-mock pt-mock-button" data-pt-section="root">
@@ -263,11 +340,12 @@ export class AppPtDemo {
     if (tag === "any-input-switch") {
       return `
         <div class="pt-mock pt-mock-switch" data-pt-section="root">
-          <input class="pt-mock-switch__native" type="checkbox" data-pt-section="input" checked />
-          <span class="pt-mock-switch__slider" data-pt-section="slider">
-            <span class="pt-mock-switch__knob"></span>
+          <span class="pt-mock-switch__control">
+            <input class="pt-mock-switch__native" type="checkbox" data-pt-section="input" checked />
+            <span class="pt-mock-switch__slider" data-pt-section="slider">
+              <span class="pt-mock-switch__knob"></span>
+            </span>
           </span>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -279,7 +357,6 @@ export class AppPtDemo {
             <button type="button" class="pt-mock-number__button" data-pt-section="upButton">▲</button>
             <button type="button" class="pt-mock-number__button" data-pt-section="downButton">▼</button>
           </div>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -291,7 +368,6 @@ export class AppPtDemo {
             <span class="pt-mock-check__icon" data-pt-section="icon">✓</span>
           </span>
           <span class="pt-mock-check__label" data-pt-section="label">Accept terms</span>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -303,7 +379,6 @@ export class AppPtDemo {
             <span class="pt-mock-radio__icon" data-pt-section="icon"></span>
           </span>
           <span class="pt-mock-radio__label" data-pt-section="label">Option one</span>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -314,7 +389,6 @@ export class AppPtDemo {
             <span class="pt-mock-textarea__label" data-pt-section="label">Description</span>
             <textarea class="pt-mock-textarea__field" data-pt-section="textarea" rows="4" readonly>A short project description.</textarea>
           </div>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -329,7 +403,6 @@ export class AppPtDemo {
               <span class="pt-mock-input__icon" data-pt-section="iconRight">✓</span>
             </div>
           </div>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -491,7 +564,6 @@ export class AppPtDemo {
             <div class="pt-mock-select__option">Angular</div>
             <div class="pt-mock-select__option">Svelte</div>
           </div>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -512,7 +584,6 @@ export class AppPtDemo {
             <div class="pt-mock-select__option"><span class="pt-mock-select__check"></span> Angular</div>
             <div class="pt-mock-select__option"><span class="pt-mock-select__check"></span> Svelte</div>
           </div>
-          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -649,21 +720,78 @@ export class AppPtDemo {
     }
 
     this.highlighted = part;
-    this.previousOutline = part.style.outline;
-    this.previousOutlineOffset = part.style.outlineOffset;
     this.previousOpacity = part.style.opacity;
     if (getComputedStyle(part).opacity === "0") {
       part.style.opacity = "1";
     }
     part.setAttribute("data-pt-highlight", section);
-    part.style.outline = "2px dashed var(--pt-highlight-color, #ff9800)";
-    part.style.outlineOffset = "3px";
+    this.positionHighlight();
+  }
+
+  /**
+   * Draws the highlight as a box over the stage instead of an outline on the
+   * part, so overflow: hidden ancestors (mock panels, accordions, dialogs)
+   * cannot clip it and sibling layers cannot cover it.
+   */
+  private positionHighlight() {
+    const box = this.highlightBox;
+    if (!box || !this.stage) return;
+    const part = this.highlighted;
+    const rect = part ? this.visibleRect(part) : null;
+    if (!rect || (!rect.width && !rect.height)) {
+      box.hidden = true;
+      return;
+    }
+    const stage = this.stage.getBoundingClientRect();
+    const gap = 3;
+    const min = 8;
+    const width = Math.max(rect.width + gap * 2, min);
+    const height = Math.max(rect.height + gap * 2, min);
+    const left = rect.left + rect.width / 2 - width / 2 - stage.left;
+    const top = rect.top + rect.height / 2 - height / 2 - stage.top;
+    // Keep the box inside the stage so its border is never cut off.
+    const clampedLeft = Math.max(0, Math.min(left, stage.width - width));
+    const clampedTop = Math.max(0, Math.min(top, stage.height - height));
+    box.style.left = `${clampedLeft}px`;
+    box.style.top = `${clampedTop}px`;
+    box.style.width = `${Math.min(width, stage.width)}px`;
+    box.style.height = `${Math.min(height, stage.height)}px`;
+    box.hidden = false;
+  }
+
+  /** The part's rectangle cut to the scrolling/clipping ancestors that hide its overflow. */
+  private visibleRect(part: HTMLElement) {
+    const r = part.getBoundingClientRect();
+    let left = r.left;
+    let top = r.top;
+    let right = r.right;
+    let bottom = r.bottom;
+    let node: Node | null = part.parentNode;
+    while (node && node !== this.stage) {
+      if (node instanceof ShadowRoot) {
+        node = node.host;
+        continue;
+      }
+      if (node instanceof HTMLElement) {
+        const style = getComputedStyle(node);
+        if (/(auto|scroll|hidden|clip)/.test(style.overflowX + style.overflowY)) {
+          const clip = node.getBoundingClientRect();
+          left = Math.max(left, clip.left);
+          top = Math.max(top, clip.top);
+          right = Math.min(right, clip.right);
+          bottom = Math.min(bottom, clip.bottom);
+        }
+      }
+      node = node.parentNode;
+    }
+    const width = Math.max(0, right - left);
+    const height = Math.max(0, bottom - top);
+    return { left, top, width, height };
   }
 
   private clearHighlight() {
+    if (this.highlightBox) this.highlightBox.hidden = true;
     if (this.highlighted) {
-      this.highlighted.style.outline = this.previousOutline;
-      this.highlighted.style.outlineOffset = this.previousOutlineOffset;
       this.highlighted.style.opacity = this.previousOpacity;
       this.highlighted.removeAttribute("data-pt-highlight");
       this.highlighted = null;
@@ -692,7 +820,19 @@ element.pt = {
     return (
       <Host>
         <div class="pt-demo">
-          <div class={`pt-demo__preview full-card `} ref={(el) => (this.previewHost = el)}></div>
+          <div class="pt-demo__stage" ref={(el) => (this.stage = el)}>
+            <div
+              class="pt-demo__preview full-card"
+              ref={(el) => (this.previewHost = el)}
+              onScroll={() => this.positionHighlight()}
+            ></div>
+            <span
+              class="pt-demo__highlight"
+              ref={(el) => (this.highlightBox = el)}
+              aria-hidden="true"
+              hidden
+            ></span>
+          </div>
           <aside class="pt-demo__sections surface-card border-1 border-round p-3">
             <div class="pt-demo__title">PT sections</div>
             {(this.sections || []).map((section) => (

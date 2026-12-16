@@ -92,7 +92,21 @@ for (const component of COMPONENTS) {
       if (!hit) return { match: false, visible: false, reason: "no highlight" };
       const style = getComputedStyle(hit);
       const rect = hit.getBoundingClientRect();
+      // The highlight is a box drawn over the stage; it must be shown around
+      // the part (not clipped to a single edge like an outline could be).
+      const box = document.querySelector(".pt-demo__highlight");
+      const boxRect = box?.getBoundingClientRect();
+      const framed =
+        !!box &&
+        !box.hidden &&
+        boxRect.width >= 8 &&
+        boxRect.height >= 8 &&
+        boxRect.left <= rect.left + rect.width / 2 &&
+        boxRect.right >= rect.left + rect.width / 2 &&
+        boxRect.top <= rect.top + rect.height / 2 &&
+        boxRect.bottom >= rect.top + rect.height / 2;
       return {
+        framed,
         match:
           hit.getAttribute("data-pt-highlight") === section &&
           (hit.getAttribute("data-pt-section") === section ||
@@ -110,6 +124,8 @@ for (const component of COMPONENTS) {
       problems.push(`${component.name}: PT section ${sectionName} is not highlighted on hover`);
     } else if (!highlight.visible) {
       problems.push(`${component.name}: PT section ${sectionName} is not visible (${highlight.reason})`);
+    } else if (!highlight.framed) {
+      problems.push(`${component.name}: PT section ${sectionName} has no highlight box around it`);
     }
   }
 }

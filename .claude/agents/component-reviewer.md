@@ -24,7 +24,7 @@ Check, with evidence:
    reset, `prefers-reduced-motion` rules, overlay z-index above the topbar.
 3. **Showcase** — Basic first, ≥4 sections, `app-docsectiontext` title + text, `basic` ≠ `html`,
    executable `javascript` (no `...`), visible state/event line, centered 18rem form demos, route,
-   sidebar link, `COMPONENTS` entry, PT sections + non-empty PT demo / `.pt-mock` with `data-pt-section`.
+   sidebar link, `COMPONENTS` entry, PT sections + non-empty PT demo, and an inline `.pt-mock` preview (never the real element) with every section marked by `data-pt-section`.
 4. **Satellites** — examples `sections.js` entry covering public props/events, Angular
    `define-elements.ts`, Svelte wrapper + export, `vueComponentModels` for v-model components.
 5. **Tests** — spec uses HTML-string `render()` + `setProps()`; e2e covers disabled, empty/loading,
