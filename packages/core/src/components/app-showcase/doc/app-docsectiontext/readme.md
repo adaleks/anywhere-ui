@@ -65,9 +65,11 @@
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
  - [data-table-basic](../../pages/data-table/data-table-basic)
+ - [data-table-columns](../../pages/data-table/data-table-columns)
  - [data-table-filter-menu](../../pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../../pages/data-table/data-table-filtering)
+ - [data-table-footer](../../pages/data-table/data-table-footer)
  - [data-table-loading](../../pages/data-table/data-table-loading)
  - [data-table-pagination](../../pages/data-table/data-table-pagination)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
@@ -204,9 +206,11 @@ graph TD;
   contextmenu-examples --> app-docsectiontext
   contextmenu-table --> app-docsectiontext
   data-table-basic --> app-docsectiontext
+  data-table-columns --> app-docsectiontext
   data-table-filter-menu --> app-docsectiontext
   data-table-filter-operators --> app-docsectiontext
   data-table-filtering --> app-docsectiontext
+  data-table-footer --> app-docsectiontext
   data-table-loading --> app-docsectiontext
   data-table-pagination --> app-docsectiontext
   data-table-scrollable --> app-docsectiontext

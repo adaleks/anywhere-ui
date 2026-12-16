@@ -9,6 +9,7 @@
 
 | Property                | Attribute                  | Description                                                                                                                                                                           | Type                                    | Default               |
 | ----------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | --------------------- |
+| `aggregateScope`        | `aggregate-scope`          | Rows the footer aggregates are computed from: every row matching the filters (`filtered`) or the rows of the current page (`page`).                                                   | `"filtered" \| "page"`                  | `"filtered"`          |
 | `anyStyle`              | `any-style`                | Inline style of the component.                                                                                                                                                        | `any`                                   | `null`                |
 | `columns`               | --                         | Column definitions.                                                                                                                                                                   | `DataTableColumn[]`                     | `[]`                  |
 | `dataKey`               | `data-key`                 | Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.             | `string`                                | `null`                |
@@ -16,7 +17,8 @@
 | `externalStyles`        | --                         | External styles adopted into this component's shadow root.                                                                                                                            | `AnywhereStyle[]`                       | `null`                |
 | `filterDisplay`         | `filter-display`           | Where filterable columns are edited: an input row below the header (`row`) or a menu button in each header cell (`menu`). A column can add the menu to the row with `showFilterMenu`. | `"menu" \| "row"`                       | `"row"`               |
 | `filters`               | --                         | Column filters by field: `{ value, matchMode }`. Updated by the filter row, the filter menus, `setFilter()` and `clearFilters()`.                                                     | `{ [x: string]: DataTableFilterMeta; }` | `{}`                  |
-| `globalFilter`          | `global-filter`            | Global filter applied to all columns.                                                                                                                                                 | `string`                                | `""`                  |
+| `globalFilter`          | `global-filter`            | Global filter applied to the visible columns.                                                                                                                                         | `string`                                | `""`                  |
+| `hiddenColumns`         | --                         | Keys (see `DataTableColumn.key`) of the columns that are not rendered. Updated by the column chooser and `setColumnVisible()`. At least one column always stays visible.              | `string[]`                              | `[]`                  |
 | `loading`               | `loading`                  | Loading state.                                                                                                                                                                        | `boolean`                               | `false`               |
 | `page`                  | `page`                     | Current page, 1-based.                                                                                                                                                                | `number`                                | `1`                   |
 | `paginator`             | `paginator`                | Enables the paginator below the table.                                                                                                                                                | `boolean`                               | `false`               |
@@ -27,6 +29,7 @@
 | `selectAllScope`        | `select-all-scope`         | Rows toggled by the select-all checkbox and `selectAll()`: every row that matches the current filters (`filtered`) or only the rows of the current page (`page`).                     | `"filtered" \| "page"`                  | `"filtered"`          |
 | `selection`             | --                         | Selected rows.                                                                                                                                                                        | `any[]`                                 | `[]`                  |
 | `selectionMode`         | `selection-mode`           | Enables single or multiple row selection.                                                                                                                                             | `"multiple" \| "single"`                | `null`                |
+| `showColumnChooser`     | `show-column-chooser`      | Shows a "Columns" button above the table to show and hide columns.                                                                                                                    | `boolean`                               | `false`               |
 | `showCurrentPageReport` | `show-current-page-report` | Shows the current page report in the paginator.                                                                                                                                       | `boolean`                               | `false`               |
 | `showSelectAll`         | `show-select-all`          | Shows the select-all checkbox in the header when `selectionMode` is `multiple`.                                                                                                       | `boolean`                               | `true`                |
 | `sortField`             | `sort-field`               | Field used for sorting.                                                                                                                                                               | `string`                                | `null`                |
@@ -38,13 +41,14 @@
 
 ## Events
 
-| Event                | Description                                                                                                                              | Type                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `aOnSelectionClear`  | Emitted when the selection is cleared through `clearSelection()`.                                                                        | `CustomEvent<DataTableSelectionClearEvent>`                                      |
-| `filterChange`       | Emitted when a column filter changes from the filter row, a filter menu, `setFilter()` or `clearFilters()`.                              | `CustomEvent<DataTableFilterEvent>`                                              |
-| `pageChange`         | Emitted when the page changes.                                                                                                           | `CustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>` |
-| `rowSelectionChange` | Emitted when row selection changes: a row toggle, the select-all checkbox, `selectAll()` or `clearSelection()`. `type` tells them apart. | `CustomEvent<DataTableSelectionEvent>`                                           |
-| `sortChange`         | Emitted when sorting changes.                                                                                                            | `CustomEvent<DataTableSortEvent>`                                                |
+| Event                    | Description                                                                                                                              | Type                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `aOnSelectionClear`      | Emitted when the selection is cleared through `clearSelection()`.                                                                        | `CustomEvent<DataTableSelectionClearEvent>`                                      |
+| `columnVisibilityChange` | Emitted when the column chooser or `setColumnVisible()` shows or hides a column.                                                         | `CustomEvent<DataTableColumnVisibilityEvent>`                                    |
+| `filterChange`           | Emitted when a column filter changes from the filter row, a filter menu, `setFilter()` or `clearFilters()`.                              | `CustomEvent<DataTableFilterEvent>`                                              |
+| `pageChange`             | Emitted when the page changes.                                                                                                           | `CustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>` |
+| `rowSelectionChange`     | Emitted when row selection changes: a row toggle, the select-all checkbox, `selectAll()` or `clearSelection()`. `type` tells them apart. | `CustomEvent<DataTableSelectionEvent>`                                           |
+| `sortChange`             | Emitted when sorting changes.                                                                                                            | `CustomEvent<DataTableSortEvent>`                                                |
 
 
 ## Methods
@@ -81,6 +85,24 @@ Type: `Promise<void>`
 
 
 
+### `setColumnVisible(key: string, visible: boolean) => Promise<void>`
+
+Shows or hides a column by key (see `DataTableColumn.key`) and emits
+`columnVisibilityChange`. The last visible column cannot be hidden.
+
+#### Parameters
+
+| Name      | Type      | Description |
+| --------- | --------- | ----------- |
+| `key`     | `string`  |             |
+| `visible` | `boolean` |             |
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
 ### `setFilter(field: string, value: any, matchMode?: DataTableFilterMatchMode) => Promise<void>`
 
 Sets the filter of a column. Pass `null` or an empty value to clear it.
@@ -101,14 +123,23 @@ Type: `Promise<void>`
 
 
 
+## Slots
+
+| Slot        | Description                                                                             |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `"toolbar"` | Content at the start of the toolbar above the table, next to the column chooser button. |
+
+
 ## Dependencies
 
 ### Used by
 
  - [data-table-basic](../app-showcase/pages/data-table/data-table-basic)
+ - [data-table-columns](../app-showcase/pages/data-table/data-table-columns)
  - [data-table-filter-menu](../app-showcase/pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../app-showcase/pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
+ - [data-table-footer](../app-showcase/pages/data-table/data-table-footer)
  - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
  - [data-table-pagination](../app-showcase/pages/data-table/data-table-pagination)
  - [data-table-scrollable](../app-showcase/pages/data-table/data-table-scrollable)
@@ -148,9 +179,11 @@ graph TD;
   any-dropdown --> any-overlay
   any-dropdown --> any-listbox
   data-table-basic --> any-data-table
+  data-table-columns --> any-data-table
   data-table-filter-menu --> any-data-table
   data-table-filter-operators --> any-data-table
   data-table-filtering --> any-data-table
+  data-table-footer --> any-data-table
   data-table-loading --> any-data-table
   data-table-pagination --> any-data-table
   data-table-scrollable --> any-data-table

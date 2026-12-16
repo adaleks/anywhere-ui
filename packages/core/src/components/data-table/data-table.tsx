@@ -12,10 +12,12 @@ import {
 } from "@stencil/core";
 import { config } from "../../global/config";
 import { OverlayController } from "../../utils/overlay";
-import { classNames, getPT, splitPT } from "../../utils/pt";
+import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDataTablePassThroughOptions } from "./data-table-pt";
+import { AGGREGATE_LABELS, computeAggregate, formatAggregate } from "./data-table-aggregate";
+import type { DataTableAggregate } from "./data-table-aggregate";
 import {
   FILTER_MATCH_MODE_LABELS,
   defaultMatchMode,
@@ -50,6 +52,22 @@ export interface DataTableColumn {
   filterPlaceholder?: string;
   /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */
   showFilterMenu?: boolean;
+  /**
+   * Stable id of the column for `hiddenColumns` and the column chooser.
+   * Defaults to `field`, then `header`.
+   */
+  key?: string;
+  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */
+  hideable?: boolean;
+  /** Footer text, or the label shown before the aggregate. */
+  footer?: string;
+  /**
+   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,
+   * `average`, `min`, `max` or a function `(rows, field) => value`.
+   */
+  aggregate?: DataTableAggregate;
+  /** Formats the aggregate value. Defaults to locale number formatting. */
+  aggregateFormat?: (value: any, column: DataTableColumn) => string;
   width?: string;
   align?: "left" | "center" | "right";
   body?: (row: any, column: DataTableColumn) => any;
@@ -77,11 +95,23 @@ export interface DataTableSelectionEvent {
   originalEvent?: Event;
 }
 
+export interface DataTableColumnVisibilityEvent {
+  /** Keys of the hidden columns after the change. */
+  hiddenColumns: string[];
+  /** The column that changed; absent when every column was shown again. */
+  column?: string;
+  /** Whether that column is now visible. */
+  visible: boolean;
+}
+
 export interface DataTableSelectionClearEvent {
   /** The selection before it was cleared. */
   previous: any[];
 }
 
+/**
+ * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
+ */
 @Component({
   tag: "any-data-table",
   styleUrl: "data-table.scss",
@@ -130,7 +160,7 @@ export class DataTable {
    */
   @Prop() selectAllScope: "filtered" | "page" = "filtered";
 
-  /** Global filter applied to all columns. */
+  /** Global filter applied to the visible columns. */
   @Prop({ mutable: true }) globalFilter: string = "";
 
   /**
@@ -145,6 +175,22 @@ export class DataTable {
    * to the row with `showFilterMenu`.
    */
   @Prop() filterDisplay: "row" | "menu" = "row";
+
+  /**
+   * Keys (see `DataTableColumn.key`) of the columns that are not rendered.
+   * Updated by the column chooser and `setColumnVisible()`. At least one
+   * column always stays visible.
+   */
+  @Prop({ mutable: true }) hiddenColumns: string[] = [];
+
+  /** Shows a "Columns" button above the table to show and hide columns. */
+  @Prop() showColumnChooser: boolean = false;
+
+  /**
+   * Rows the footer aggregates are computed from: every row matching the
+   * filters (`filtered`) or the rows of the current page (`page`).
+   */
+  @Prop() aggregateScope: "filtered" | "page" = "filtered";
 
   /** Field used for sorting. */
   @Prop({ mutable: true }) sortField: string = null;
@@ -205,6 +251,9 @@ export class DataTable {
    */
   @Event({ composed: false }) filterChange: EventEmitter<DataTableFilterEvent>;
 
+  /** Emitted when the column chooser or `setColumnVisible()` shows or hides a column. */
+  @Event({ composed: false }) columnVisibilityChange: EventEmitter<DataTableColumnVisibilityEvent>;
+
   /** Index (within the visible rows) of the row that owns the roving tab stop. */
   @State() private focusedRowIndex = 0;
 
@@ -214,16 +263,25 @@ export class DataTable {
   /** The filter being edited in the open menu; applied with "Apply". */
   @State() private menuDraft: DataTableFilterMeta = null;
 
+  /** Whether the column chooser panel is open. */
+  @State() private chooserOpen = false;
+
   private readonly tableId = `any-data-table-${dataTableIds++}`;
   private menuPanel: HTMLElement;
   private menuAnchor: HTMLElement;
   private menuOverlay: OverlayController;
   private pendingMenuOpen = false;
+  private chooserPanel: HTMLElement;
+  private chooserAnchor: HTMLElement;
+  private chooserOverlay: OverlayController;
+  private pendingChooserOpen = false;
 
   private isUnstyled = false;
+  private hasToolbarSlot = false;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    this.hasToolbarSlot = !!this.element.querySelector(":scope > [slot='toolbar']");
   }
 
   componentDidLoad() {
@@ -243,33 +301,74 @@ export class DataTable {
   }
 
   componentDidRender() {
-    if (!this.pendingMenuOpen || !this.menuPanel || !this.menuAnchor) return;
-    this.pendingMenuOpen = false;
-    this.menuOverlay?.destroy();
-    this.menuPanel.style.display = "";
-    this.menuOverlay = new OverlayController({
-      panel: this.menuPanel,
-      anchor: this.menuAnchor,
+    if (this.pendingMenuOpen && this.menuPanel && this.menuAnchor) {
+      this.pendingMenuOpen = false;
+      this.menuOverlay?.destroy();
+      this.menuOverlay = this.openPopup(this.menuPanel, this.menuAnchor, "bottom-start", () => {
+        this.menuField = null;
+        this.menuDraft = null;
+      });
+      this.focusMenuEditor();
+    }
+    if (this.pendingChooserOpen && this.chooserPanel && this.chooserAnchor) {
+      this.pendingChooserOpen = false;
+      this.chooserOverlay?.destroy();
+      this.chooserOverlay = this.openPopup(this.chooserPanel, this.chooserAnchor, "bottom-end", () => {
+        this.chooserOpen = false;
+      });
+      this.focusChooser();
+    }
+  }
+
+  /**
+   * Opens a non-modal popup panel (filter menu, column chooser) next to its
+   * button. The panel stays in the shadow root but is fixed-positioned, so the
+   * table's scroll container does not clip it.
+   */
+  private openPopup(
+    panel: HTMLElement,
+    anchor: HTMLElement,
+    placement: "bottom-start" | "bottom-end",
+    onClosed: () => void
+  ): OverlayController {
+    panel.style.display = "";
+    const overlay = new OverlayController({
+      panel,
+      anchor,
       portal: false,
-      placement: "bottom-start",
+      placement,
       offset: 4,
       autoFocus: false,
       // The controller would restore focus to the table host (the document's
       // active element), not the button inside the shadow root.
       restoreFocus: false,
       onClose: () => {
-        const anchor = this.menuAnchor;
         const active = this.element.shadowRoot?.activeElement;
-        this.menuField = null;
-        this.menuDraft = null;
-        // Return focus to the menu button unless the user moved it elsewhere.
-        if (anchor?.isConnected && (!active || this.menuPanel?.contains(active))) {
-          anchor.focus();
+        onClosed();
+        // Return focus to the button unless the user moved it elsewhere.
+        if (anchor?.isConnected && (!active || panel.contains(active))) {
+          this.focusButton(anchor);
         }
       },
     });
-    this.menuOverlay.open();
-    this.focusMenuEditor();
+    overlay.open();
+    return overlay;
+  }
+
+  /** Focuses a native button or the inner button of an `any-button`. */
+  private focusButton(element: HTMLElement) {
+    const inner = element.shadowRoot?.querySelector<HTMLElement>("button");
+    (inner ?? element).focus();
+  }
+
+  private async focusChooser() {
+    const panel = this.chooserPanel;
+    const overlay = this.chooserOverlay;
+    const first = panel?.querySelector<any>("any-checkbox:not([disabled])") ?? panel?.querySelector<any>("any-checkbox");
+    await first?.componentOnReady?.().catch(() => undefined);
+    if (!overlay?.isOpen || overlay !== this.chooserOverlay) return;
+    if (first?.inputFocus) await first.inputFocus();
+    else panel?.focus();
   }
 
   /**
@@ -292,7 +391,79 @@ export class DataTable {
   disconnectedCallback() {
     this.menuOverlay?.destroy();
     this.menuOverlay = undefined;
+    this.chooserOverlay?.destroy();
+    this.chooserOverlay = undefined;
   }
+
+  @Watch("columns")
+  protected columnsChanged() {
+    // Close the filter menu of a column that no longer exists.
+    if (this.menuField && !this.columns?.some((column) => column.field === this.menuField)) {
+      this.menuOverlay?.close();
+    }
+  }
+
+  /** Stable id of a column: `key`, then `field`, then `header`. */
+  private columnKey(column: DataTableColumn): string {
+    return column.key ?? column.field ?? column.header;
+  }
+
+  private get columnList(): DataTableColumn[] {
+    return Array.isArray(this.columns) ? this.columns : [];
+  }
+
+  /** The rendered columns. At least one column always stays visible. */
+  private get visibleColumns(): DataTableColumn[] {
+    const hidden = new Set(Array.isArray(this.hiddenColumns) ? this.hiddenColumns : []);
+    const visible = this.columnList.filter((column) => !hidden.has(this.columnKey(column)));
+    return visible.length ? visible : this.columnList.slice(0, 1);
+  }
+
+  private isColumnVisible(column: DataTableColumn): boolean {
+    return this.visibleColumns.includes(column);
+  }
+
+  private updateHiddenColumns(hiddenColumns: string[], column?: string, visible = true) {
+    this.hiddenColumns = hiddenColumns;
+    this.columnVisibilityChange.emit({ hiddenColumns, column, visible });
+  }
+
+  /**
+   * Shows or hides a column by key (see `DataTableColumn.key`) and emits
+   * `columnVisibilityChange`. The last visible column cannot be hidden.
+   */
+  @Method()
+  async setColumnVisible(key: string, visible: boolean): Promise<void> {
+    const column = this.columnList.find((item) => this.columnKey(item) === key);
+    if (!column || this.isColumnVisible(column) === visible) return;
+    if (!visible && this.visibleColumns.length <= 1) return;
+    const hidden = (this.hiddenColumns || []).filter((item) => item !== key);
+    this.updateHiddenColumns(visible ? hidden : [...hidden, key], key, visible);
+  }
+
+  private showAllColumns() {
+    if (!(this.hiddenColumns || []).length) return;
+    this.updateHiddenColumns([], undefined, true);
+  }
+
+  private toggleChooser(anchor: HTMLElement) {
+    if (this.chooserOverlay?.isOpen) {
+      this.chooserOverlay.close();
+      return;
+    }
+    this.chooserAnchor = anchor;
+    this.chooserOpen = true;
+    this.pendingChooserOpen = true;
+  }
+
+  /** any-checkbox echoes programmatic changes, so compare with the live state. */
+  private onChooserChange = (event: CustomEvent) => {
+    event.stopPropagation();
+    const key = (event.target as HTMLElement)?.getAttribute?.("data-column-key");
+    const column = this.columnList.find((item) => this.columnKey(item) === key);
+    if (!column || !!event.detail?.checked === this.isColumnVisible(column)) return;
+    this.setColumnVisible(key, !!event.detail.checked);
+  };
 
   @Watch("globalFilter")
   @Watch("filters")
@@ -324,7 +495,7 @@ export class DataTable {
 
   /** Columns with an active filter, with their resolved filters. */
   private get activeFilters(): { column: DataTableColumn; meta: DataTableFilterMeta }[] {
-    return this.columns
+    return this.columnList
       .filter((column) => column.field && this.filterMap[column.field])
       .map((column) => ({ column, meta: this.filterOf(column) }))
       .filter(({ meta }) => isFilterActive(meta));
@@ -337,10 +508,12 @@ export class DataTable {
   private get filteredRows(): any[] {
     const global = (this.globalFilter || "").trim().toLowerCase();
     const active = this.activeFilters;
+    // The global filter searches what the user can see.
+    const visibleColumns = this.visibleColumns;
     return this.sourceRows.filter((row) => {
       const matchesGlobal =
         !global ||
-        this.columns.some((column) =>
+        visibleColumns.some((column) =>
           this.cellText(row, column).toLowerCase().includes(global)
         );
       if (!matchesGlobal) return false;
@@ -373,7 +546,7 @@ export class DataTable {
     value: any,
     matchMode?: DataTableFilterMatchMode
   ): Promise<void> {
-    const column = this.columns.find((item) => item.field === field);
+    const column = this.columnList.find((item) => item.field === field);
     const mode = matchMode ?? (column ? this.filterOf(column).matchMode : "contains");
     this.updateFilter(field, value === null || value === undefined ? null : { value, matchMode: mode });
   }
@@ -416,7 +589,7 @@ export class DataTable {
   }
 
   private applyMenu() {
-    const column = this.columns.find((item) => item.field === this.menuField);
+    const column = this.columnList.find((item) => item.field === this.menuField);
     if (column && this.menuDraft) {
       this.updateFilter(column.field, isFilterActive(this.menuDraft) ? { ...this.menuDraft } : null);
     }
@@ -590,7 +763,7 @@ export class DataTable {
   };
 
   private rowLabel(row: any, rowIndex: number): string {
-    const first = this.columns[0];
+    const first = this.visibleColumns[0];
     const text = first ? this.cellText(row, first).trim() : "";
     return text ? `Select ${text}` : `Select row ${rowIndex + 1}`;
   }
@@ -845,7 +1018,7 @@ export class DataTable {
   }
 
   private renderFilterMenu() {
-    const column = this.columns.find((item) => item.field === this.menuField);
+    const column = this.columnList.find((item) => item.field === this.menuField);
     const draft = this.menuDraft;
     const menuPT = this.section("filterMenu", { column, filter: draft });
     const modes = column ? matchModesFor(column) : [];
@@ -897,6 +1070,142 @@ export class DataTable {
     );
   }
 
+  private renderToolbar(visibleColumns: DataTableColumn[]) {
+    if (!this.showColumnChooser && !this.hasToolbarSlot) return null;
+    const toolbarPT = this.section("toolbar");
+    const buttonPT = this.section("columnChooserButton", { open: this.chooserOpen });
+    const total = this.columnList.length;
+    return (
+      <div
+        {...toolbarPT.attrs}
+        part={classNames("toolbar", toolbarPT.part)}
+        class={classNames("any-data-table-toolbar", toolbarPT.class)}
+        style={toolbarPT.style}
+      >
+        <div class="any-data-table-toolbar-start">
+          <slot name="toolbar" />
+        </div>
+        {this.showColumnChooser && (
+        <any-button
+          {...buttonPT.attrs}
+          part={classNames("columnChooserButton", buttonPT.part)}
+          class={classNames("any-data-table-column-chooser-button", buttonPT.class)}
+          label={`Columns (${visibleColumns.length}/${total})`}
+          styleClass="any-button-secondary any-button-outlined"
+          pt={{
+            root: {
+              "aria-label": `Columns: ${visibleColumns.length} of ${total} shown`,
+              "aria-haspopup": "dialog",
+              "aria-expanded": String(this.chooserOpen),
+              "aria-controls": `${this.tableId}-column-chooser`,
+            },
+          }}
+          onAOnClick={(event: CustomEvent) =>
+            this.toggleChooser(event.currentTarget as HTMLElement)
+          }
+        ></any-button>
+        )}
+      </div>
+    );
+  }
+
+  private renderColumnChooser(visibleColumns: DataTableColumn[]) {
+    if (!this.showColumnChooser) return null;
+    const chooserPT = this.section("columnChooser", { open: this.chooserOpen });
+    const hideable = this.columnList.filter((column) => column.hideable !== false);
+    const lastVisible = visibleColumns.length <= 1;
+    return (
+      <div
+        {...chooserPT.attrs}
+        ref={(element) => (this.chooserPanel = element)}
+        id={`${this.tableId}-column-chooser`}
+        part={classNames("columnChooser", chooserPT.part)}
+        class={classNames("any-data-table-column-chooser", chooserPT.class)}
+        style={chooserPT.style}
+        role="dialog"
+        aria-label="Choose columns"
+        hidden={!this.chooserOpen}
+      >
+        {this.chooserOpen && [
+          <div class="any-data-table-column-chooser-list" role="group" aria-label="Visible columns">
+            {hideable.map((column) => {
+              const key = this.columnKey(column);
+              const visible = visibleColumns.includes(column);
+              return (
+                <any-checkbox
+                  key={key}
+                  data-column-key={key}
+                  binary
+                  label={column.header}
+                  checked={visible}
+                  disabled={visible && lastVisible}
+                  onValueChange={this.onChooserChange}
+                ></any-checkbox>
+              );
+            })}
+          </div>,
+          <any-button
+            class="any-data-table-column-chooser-reset"
+            label="Show all"
+            styleClass="any-button-secondary any-button-outlined"
+            disabled={visibleColumns.length === this.columnList.length}
+            onAOnClick={() => this.showAllColumns()}
+          ></any-button>,
+        ]}
+      </div>
+    );
+  }
+
+  private footerContent(column: DataTableColumn, rows: any[]) {
+    if (!column.aggregate) return column.footer ?? "";
+    const value = computeAggregate(column.aggregate, rows, column.field, (row) =>
+      this.valueAt(row, column.field)
+    );
+    const label =
+      column.footer ??
+      (typeof column.aggregate === "string" ? AGGREGATE_LABELS[column.aggregate] : "");
+    const text = column.aggregateFormat
+      ? column.aggregateFormat(value, column)
+      : formatAggregate(value);
+    return [
+      label && <span class="any-data-table-footer-label">{label}</span>,
+      <span class="any-data-table-footer-value">{text}</span>,
+    ];
+  }
+
+  private renderFooter(visibleColumns: DataTableColumn[], showSelection: boolean) {
+    if (!visibleColumns.some((column) => column.footer != null || column.aggregate)) {
+      return null;
+    }
+    const footerPT = this.section("footer");
+    const rows = this.aggregateScope === "page" ? this.visibleRows : this.sortedRows;
+    return (
+      <tfoot
+        {...footerPT.attrs}
+        part={classNames("footer", footerPT.part)}
+        class={classNames("any-data-table-foot", footerPT.class)}
+        style={footerPT.style}
+      >
+        <tr>
+          {showSelection && <td class="any-data-table-selection-cell any-data-table-footer-cell"></td>}
+          {visibleColumns.map((column) => {
+            const footerCellPT = this.section("footerCell", { column, rows });
+            return (
+              <td
+                {...footerCellPT.attrs}
+                part={classNames("footerCell", footerCellPT.part)}
+                class={classNames("any-data-table-footer-cell", footerCellPT.class)}
+                style={mergeStyles({ textAlign: column.align }, footerCellPT.style)}
+              >
+                {this.footerContent(column, rows)}
+              </td>
+            );
+          })}
+        </tr>
+      </tfoot>
+    );
+  }
+
   render() {
     const rootPT = this.section("root");
     const containerPT = this.section("container");
@@ -920,9 +1229,10 @@ export class DataTable {
       indeterminate: someSelected,
     });
     const tabRow = Math.min(this.focusedRowIndex, Math.max(0, visibleRows.length - 1));
-    const colspan = this.columns.length + (showSelection ? 1 : 0);
+    const visibleColumns = this.visibleColumns;
+    const colspan = visibleColumns.length + (showSelection ? 1 : 0);
     const hasFilters =
-      this.filterDisplay !== "menu" && this.columns.some((column) => column.filter);
+      this.filterDisplay !== "menu" && visibleColumns.some((column) => column.filter);
     const filteredCount = this.sortedRows.length;
 
     return (
@@ -938,6 +1248,7 @@ export class DataTable {
         )}
         style={rootPT.style || this.anyStyle}
       >
+        {this.renderToolbar(visibleColumns)}
         <div
           {...containerPT.attrs}
           part={classNames("container", containerPT.part)}
@@ -994,7 +1305,7 @@ export class DataTable {
                     )}
                   </th>
                 )}
-                {this.columns.map((column) => {
+                {visibleColumns.map((column) => {
                   const headerCellPT = this.section("headerCell", {
                     column,
                   });
@@ -1098,7 +1409,7 @@ export class DataTable {
               {hasFilters && (
                 <tr class="any-data-table-filter-row">
                   {showSelection && <th class="any-data-table-selection-cell"></th>}
-                  {this.columns.map((column) => {
+                  {visibleColumns.map((column) => {
                     const filterPT = this.section("filter", {
                       column,
                       filter: column.filter ? this.filterOf(column) : null,
@@ -1201,7 +1512,7 @@ export class DataTable {
                           ></any-checkbox>
                         </td>
                       )}
-                      {this.columns.map((column) => {
+                      {visibleColumns.map((column) => {
                         const cellPT = this.section("cell", {
                           row,
                           column,
@@ -1236,6 +1547,7 @@ export class DataTable {
                 </tr>
               )}
             </tbody>
+            {this.renderFooter(visibleColumns, showSelection)}
           </table>
         </div>
         {showSelection && (
@@ -1249,6 +1561,7 @@ export class DataTable {
             : ""}
         </span>
         {this.renderFilterMenu()}
+        {this.renderColumnChooser(visibleColumns)}
         {this.paginator && (
           <div
             {...paginatorPT.attrs}

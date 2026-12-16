@@ -133,6 +133,46 @@ test.describe("any-data-table", () => {
     await expect(rows).toHaveCount(3);
   });
 
+  test("shows and hides columns from the chooser and updates the footer", async ({ page }) => {
+    await page.setContent("<any-data-table show-column-chooser></any-data-table>");
+    await page.evaluate(() => {
+      const table = document.querySelector("any-data-table") as any;
+      table.columns = [
+        { field: "name", header: "Name", hideable: false, aggregate: "count", footer: "People" },
+        { field: "role", header: "Role" },
+        { field: "born", header: "Born", align: "right", aggregate: "min", footer: "Earliest", aggregateFormat: String },
+      ];
+      table.value = [
+        { name: "Ada", role: "Engineer", born: 1815 },
+        { name: "Grace", role: "Admiral", born: 1906 },
+      ];
+    });
+    const table = page.locator("any-data-table");
+    await expect(table).toHaveClass(/hydrated/);
+    const headers = table.locator(".any-data-table-header-cell");
+    const chooser = table.locator(".any-data-table-column-chooser");
+    await expect(headers).toHaveText(["Name", "Role", "Born"]);
+    await expect(table.locator(".any-data-table-footer-cell")).toHaveText(["People2", "", "Earliest1815"]);
+
+    const button = table.getByRole("button", { name: "Columns: 3 of 3 shown" });
+    await button.click();
+    await expect(chooser).toBeVisible();
+    await expect(chooser).toHaveAttribute("role", "dialog");
+    // "Name" is not hideable, so focus starts on "Role".
+    const roleBox = chooser.locator("any-checkbox", { hasText: "Role" }).locator("input[type='checkbox']");
+    await expect(roleBox).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(headers).toHaveText(["Name", "Born"]);
+    await expect(table.locator(".any-data-table-footer-cell")).toHaveText(["People2", "Earliest1815"]);
+
+    await page.keyboard.press("Escape");
+    await expect(chooser).toBeHidden();
+    await expect(table.getByRole("button", { name: "Columns: 2 of 3 shown" })).toBeFocused();
+
+    await page.evaluate(() => (document.querySelector("any-data-table") as any).setColumnVisible("role", true));
+    await expect(headers).toHaveText(["Name", "Role", "Born"]);
+  });
+
   test("paginates and keeps the table responsive", async ({ page }) => {
     await setup(page);
     const table = page.locator("any-data-table");

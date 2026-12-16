@@ -16,6 +16,9 @@
     globalFilter = "",
     filters = {},
     filterDisplay = "row",
+    hiddenColumns = [],
+    showColumnChooser = false,
+    aggregateScope = "filtered",
     sortField,
     sortOrder = 1,
     loading = false,
@@ -32,6 +35,7 @@
     onPageChange,
     onAOnSelectionClear,
     onFilterChange,
+    onColumnVisibilityChange,
     ...rest
   }: any = $props();
 
@@ -41,6 +45,7 @@
     pageChange: onPageChange,
     aOnSelectionClear: onAOnSelectionClear,
     filterChange: onFilterChange,
+    columnVisibilityChange: onColumnVisibilityChange,
   });
 </script>
 
@@ -61,6 +66,9 @@
     globalFilter,
     filters,
     filterDisplay,
+    hiddenColumns,
+    showColumnChooser,
+    aggregateScope,
     sortField,
     sortOrder,
     loading,
