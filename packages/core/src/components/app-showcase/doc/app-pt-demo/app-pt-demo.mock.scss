@@ -1072,3 +1072,30 @@
   color: var(--text-color-secondary);
   font-size: 0.8rem;
 }
+.pt-mock-datepicker__presets,
+.pt-mock-datepicker__time,
+.pt-mock-datepicker__grid {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.pt-mock-datepicker__presets button,
+.pt-mock-datepicker__grid button,
+.pt-mock-datepicker__time select {
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  color: var(--text-color);
+  font-size: 0.78rem;
+}
+
+.pt-mock-datepicker__inline {
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--surface-border);
+  border-radius: var(--borderRadius);
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+}

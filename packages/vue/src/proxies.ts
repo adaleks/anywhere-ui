@@ -282,6 +282,12 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__
   'locale',
   'firstDayOfWeek',
   'showButtonBar',
+  'view',
+  'inline',
+  'showTime',
+  'timeOnly',
+  'hourFormat',
+  'presets',
   'inputId',
   'ariaLabel',
   'anyStyle',
@@ -1259,6 +1265,12 @@ export const DatePickerLocale: StencilVueComponent<JSX.DatePickerLocale> = /*@__
 
 
 export const DatePickerMinmax: StencilVueComponent<JSX.DatePickerMinmax> = /*@__PURE__*/ defineContainer<JSX.DatePickerMinmax>('date-picker-minmax', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerP0Demo: StencilVueComponent<JSX.DatePickerP0Demo> = /*@__PURE__*/ defineContainer<JSX.DatePickerP0Demo>('date-picker-p0-demo', undefined, [
   'textId',
   'textTitle'
 ]);

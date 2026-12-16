@@ -491,11 +491,19 @@ export class AnyDropdown {
     this.aOnPanelShow.emit(e);
   }
 
+  private syncFocusPart(focused: boolean) {
+    const parts = (this.dropdownWrapper.getAttribute("part") || "any-dropdown")
+      .split(/\s+/)
+      .filter(Boolean)
+      .filter((part) => part !== "any-dropdown-focused");
+    if (focused) parts.push("any-dropdown-focused");
+    this.dropdownWrapper.setAttribute("part", parts.join(" ") || "any-dropdown");
+  }
   onFocusCallback(e: FocusEvent) {
     if (this.readonly) return;
     // console.log("event focus", e.composedPath());
     this.dropdownWrapper.classList.add("any-state-focus");
-    this.dropdownWrapper.setAttribute("part", "any-dropdown-focused");
+    this.syncFocusPart(true);
 
     this.aOnFocus.emit(e);
   }
@@ -504,7 +512,7 @@ export class AnyDropdown {
     if (this.readonly) return;
     // console.log("event focus out", e);
     this.dropdownWrapper.classList.remove("any-state-focus");
-    this.dropdownWrapper.setAttribute("part", "any-dropdown");
+    this.syncFocusPart(false);
 
     this.aOnBlur.emit(e);
   }

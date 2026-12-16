@@ -129,7 +129,8 @@
   }
 }
 
-.any-dropdown.any-invalid .any-dropdown-label {
+.any-dropdown.any-invalid,
+.any-dropdown.any-invalid.any-state-focus {
   border-color: var(--error-color, #dc3545);
 }
 .any-dropdown-helper {

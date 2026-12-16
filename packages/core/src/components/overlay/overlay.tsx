@@ -156,6 +156,7 @@ export class AnyOverlay {
     if (action === "open") {
       if (!overlayPanel) {
         window.requestAnimationFrame(() => {
+          if (!this.visible) return;
           this.calculatePosition();
           this.calculateSize();
           this.showPanel = true;
@@ -176,26 +177,29 @@ export class AnyOverlay {
           : this.baseZIndex;
       }
     } else {
-      if (overlayPanel) {
-        overlayPanel.classList.remove(this.showAnimation + "-animation");
-        overlayPanel.classList.add(this.hideAnimation + "-animation");
-        document.removeEventListener("animationstart", () => {});
-        overlayPanel.addEventListener(
-          "animationend",
-          () => {
-            this.showPanel = false;
-            if (!this.target) return;
-            const targetRect = this.target.getBoundingClientRect();
-            if (!this.openDown) {
-              this.positionTop = targetRect.height;
-            } else {
-              const overlayHeight = overlayPanel.offsetHeight;
-              this.positionTop = -overlayHeight;
-            }
-          },
-          false
-        );
+      if (!overlayPanel) {
+        this.showPanel = false;
+        return;
       }
+      overlayPanel.classList.remove(this.showAnimation + "-animation");
+      overlayPanel.classList.add(this.hideAnimation + "-animation");
+      document.removeEventListener("animationstart", () => {});
+      overlayPanel.addEventListener(
+        "animationend",
+        () => {
+          if (this.visible) return;
+          this.showPanel = false;
+          if (!this.target) return;
+          const targetRect = this.target.getBoundingClientRect();
+          if (!this.openDown) {
+            this.positionTop = targetRect.height;
+          } else {
+            const overlayHeight = overlayPanel.offsetHeight;
+            this.positionTop = -overlayHeight;
+          }
+        },
+        false
+      );
     }
   }
 

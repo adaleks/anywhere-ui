@@ -16,12 +16,17 @@ export default class extends AbstractView {
       { id: "disabled", label: "Disabled dates", component: "date-picker-disabled" },
       { id: "locale", label: "Locale", component: "date-picker-locale" },
       { id: "footer", label: "Footer actions", component: "date-picker-footer" },
+      { id: "time", label: "Time", component: "date-picker-p0-demo" },
+      { id: "time-only", label: "Time only", component: "date-picker-p0-demo" },
+      { id: "month-year", label: "Month and year", component: "date-picker-p0-demo" },
+      { id: "inline", label: "Inline", component: "date-picker-p0-demo" },
+      { id: "presets", label: "Presets", component: "date-picker-p0-demo" },
+      { id: "keyboard", label: "Keyboard", component: "date-picker-p0-demo" },
       {
         id: "validation",
         label: "Validation",
         component: "form-validation-demo",
-      },
-    ];
+      },    ];
   }
 
   async getHtml() {

@@ -167,8 +167,22 @@ export function mountShellExample(host, id, config = {}) {
       const picker = document.createElement("any-date-picker");
       picker.value = config.value ? new Date(config.value) : new Date(2024, 5, 10);
       picker.selectionMode = config.selectionMode || "single";
+      picker.view = config.view || "date";
+      picker.inline = config.inline ?? false;
+      picker.showTime = config.showTime ?? false;
+      picker.timeOnly = config.timeOnly ?? false;
+      picker.hourFormat = config.hourFormat === "12" || config.hourFormat === "24" ? config.hourFormat : undefined;
+      picker.presets = config.presets || [];
       picker.placeholder = config.placeholder || "Select a date";
       picker.showButtonBar = config.showButtonBar ?? true;
+      picker.locale = config.locale || "en-US";
+      picker.firstDayOfWeek = config.firstDayOfWeek ?? 0;
+      picker.minDate = config.minDate ? new Date(config.minDate) : null;
+      picker.maxDate = config.maxDate ? new Date(config.maxDate) : null;
+      picker.disabledDates = config.disabledDates || null;
+      picker.required = config.required ?? false;
+      picker.invalid = config.invalid ?? false;
+      picker.helperText = config.helperText || undefined;
       host.appendChild(picker);
       break;
     }

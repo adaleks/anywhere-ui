@@ -41,4 +41,16 @@ test.describe("any-input-number", () => {
       .toEqual([10, 5]);
     await expect(page.locator("any-input-number")).toHaveJSProperty("value", 5);
   });
-});
+
+  test("shows invalid border and helperText", async ({ page }) => {
+    await page.setContent(
+      '<any-input-number invalid helper-text="This value is not valid"></any-input-number>'
+    );
+    const picker = page.locator("any-input-number");
+    await expect(picker).toHaveClass(/hydrated/);
+    await expect(picker.locator(".any-inputtext")).toHaveCSS(
+      "border-color",
+      "rgb(220, 53, 69)"
+    );
+    await expect(picker).toContainText("This value is not valid");
+  });});

@@ -234,6 +234,86 @@
     cursor: pointer;
   }
 
+
+  .any-date-picker-inline {
+    display: inline-block;
+    width: 100%;
+  }
+
+  .any-date-picker-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .any-date-picker-preset {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .any-date-picker-preset:hover {
+    background: var(--surface-hover);
+  }
+
+  .any-date-picker-time {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--surface-border);
+  }
+
+  .any-date-picker-time-label {
+    color: var(--text-color-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .any-date-picker-time-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .any-date-picker-time-fields-12 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .any-date-picker-time-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    color: var(--text-color-secondary);
+    font-size: 0.7rem;
+  }
+
+  .any-date-picker-time-select {
+    width: 100%;
+    min-height: 2.35rem;
+    padding: 0.3rem 0.45rem;
+    border: var(--inputBorder);
+    border-radius: var(--border-radius);
+    background: var(--inputBgColor);
+    color: var(--textColor);
+    font: inherit;
+    font-size: 0.85rem;
+  }
+
+  .any-date-picker-time-select:focus {
+    outline: none;
+    border-color: var(--inputFocusBorderColor);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
+  }
   @media (max-width: 420px) {
     .any-date-picker-panel {
       width: min(19rem, calc(100vw - 2rem));
@@ -309,6 +389,17 @@
 
   .any-date-picker-footer {
     border: 0;
+  }
+  .any-date-picker-preset,
+  .any-date-picker-time-select {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+  }
+
+  .any-date-picker-time {
+    border-color: transparent;
   }
 }
 

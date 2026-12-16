@@ -249,6 +249,8 @@ following. `npm run audit:showcase` enforces the static parts.
 
 These are mandatory for every new component and showcase section:
 
+- **Time follows the locale.** DatePicker time controls must use the locale 12h/24h convention (AM/PM where applicable) and expose an explicit `hourFormat` override; never hardcode 24h.
+- **Validation demos use real content.** A validation demo must show a label, options, placeholder or value so the control has the normal width and is not an empty shell; validation sections are centered like every other form demo.
 - **Disabled means disabled end-to-end.** A disabled component must block opening, selection, keyboard activation, clearing and API calls from every entry point. Add a regression test for it.
 - **New components ship styled and visually checked.** Component SCSS must import the shared theme/input skin or define it from tokens; showcase form controls must be centered and 18rem wide like their siblings. Verify the rendered control in light and dark before merge; `audit:inputs` guards the stylesheet side.
 - **Form controls share validation semantics.** Expose `invalid`, `helperText` and `required` consistently, wire `aria-invalid`/`aria-describedby`, and style helper/error text with the shared error tokens in light and dark.
@@ -256,6 +258,7 @@ These are mandatory for every new component and showcase section:
 - **Form controls use the shared input skin.** Inputs, selects and dropdown labels must use `any-inputtext` and the `--inputBgColor`, `--inputBorder`, `--inputPadding`, `--inputFocusBorderColor` and `--inputIconColor` tokens. No hardcoded light-theme colors; `audit:inputs` guards this.
 - **Anchored overlays use `any-overlay`.** Dropdown, MultiSelect, DatePicker and future anchored selects must render `any-overlay` with `showAnimation`/`hideAnimation` instead of custom panels. The default is `fadeScaleIn` / `fadeScaleOut`; grow, rotate, fade and slide variants are supported.
 - **PT anatomy previews use inline mocks.** Overlay, menu, table, tree and other compound components render `.pt-mock` markup with every section marked by `data-pt-section`, so all parts are visible at once without depending on open state or lifecycle. Simple single-state components may still render the real element.
+- **Basic is always the first section.** The Basic demo comes first in every On this page list; additional feature sections follow it.
 - **Form demos are centered and compact.** Demo inputs use the same width as Dropdown/MultiSelect and sit centered in the showcase card.
 - **Modal overlays use `OverlayController`.** Dialog, Drawer and other modal surfaces use `OverlayController`/`overlayStack` for portal, focus, Escape and scroll lock. Anchored dropdown-style panels use `any-overlay`.
 - **Basic and HTML tabs are different artifacts.** `basic` is the minimal copy-paste tag; `html` is the full surrounding example with wrapper, real attributes and content. They must never be identical.

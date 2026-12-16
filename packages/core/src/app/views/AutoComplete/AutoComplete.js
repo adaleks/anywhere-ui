@@ -30,6 +30,11 @@ export default class extends AbstractView {
         label: "Async search",
         component: "autocomplete-demo",
       },
+      {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
     ];
   }
 

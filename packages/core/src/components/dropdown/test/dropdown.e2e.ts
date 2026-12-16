@@ -7,4 +7,28 @@ test.describe("any-dropdown", () => {
 
     await expect(page.locator("any-dropdown")).toHaveClass(/hydrated/);
   });
-});
+
+  test("keeps the root part while focused", async ({ page }) => {
+    await page.setContent("<any-dropdown></any-dropdown>");
+    const picker = page.locator("any-dropdown");
+    await expect(picker).toHaveClass(/hydrated/);
+
+    await picker.locator('.any-dropdown[part~="root"]').click();
+    await expect(picker.locator('.any-dropdown[part~="root"]')).toContainText(/./);
+    await expect(picker.locator('.any-dropdown[part~="root"]')).toHaveAttribute("part", /root/);
+    await expect(picker.locator('.any-dropdown[part~="root"]')).toHaveAttribute("part", /any-dropdown-focused/);
+  });
+  test("shows invalid border", async ({ page }) => {
+    await page.setContent(
+      '<any-dropdown invalid helper-text="This value is not valid"></any-dropdown>'
+    );
+    const picker = page.locator("any-dropdown");
+    await expect(picker).toHaveClass(/hydrated/);
+    await expect(picker.locator(".any-dropdown")).toHaveCSS(
+      "border-color",
+      "rgb(220, 53, 69)"
+    );
+    await expect(picker.locator(".any-dropdown-helper")).toHaveText(
+      "This value is not valid"
+    );
+  });});

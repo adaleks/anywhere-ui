@@ -179,6 +179,7 @@ export class AppPtDemo {
             <div class="pt-mock-autocomplete__loading" data-pt-section="loading">Loading…</div>
             <div class="pt-mock-autocomplete__empty" data-pt-section="empty">No results</div>
           </div>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -187,6 +188,10 @@ export class AppPtDemo {
         <div class="pt-mock pt-mock-datepicker" data-pt-section="root">
           <div class="pt-mock-datepicker__input" data-pt-section="input">Jun 10, 2024 <span>▾</span></div>
           <div class="pt-mock-datepicker__panel" data-pt-section="panel">
+            <div class="pt-mock-datepicker__presets" data-pt-section="presets">
+              <button type="button" data-pt-section="presetButton">Last 7 days</button>
+              <button type="button" data-pt-section="presetButton">This month</button>
+            </div>
             <div class="pt-mock-datepicker__header" data-pt-section="header">
               <button type="button" class="pt-mock-datepicker__nav" data-pt-section="navButton">‹</button>
               <span class="pt-mock-datepicker__title" data-pt-section="title">June 2024</span>
@@ -212,11 +217,22 @@ export class AppPtDemo {
               <span class="pt-mock-datepicker__day">20</span>
               <span class="pt-mock-datepicker__day">21</span>
             </div>
+            <div class="pt-mock-datepicker__grid">
+              <button type="button" data-pt-section="monthButton">June</button>
+              <button type="button" data-pt-section="yearButton">2024</button>
+            </div>
+            <div class="pt-mock-datepicker__time" data-pt-section="time">
+              <span>Time</span>
+              <select aria-label="Hour" data-pt-section="timeSelect"><option>09</option></select>
+              <span>:</span>
+              <select aria-label="Minute" data-pt-section="timeSelect"><option>30</option></select>
+            </div>
             <div class="pt-mock-datepicker__footer" data-pt-section="footer">
               <button type="button" data-pt-section="todayButton">Today</button>
               <button type="button" data-pt-section="clearButton">Clear</button>
             </div>
           </div>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -251,6 +267,7 @@ export class AppPtDemo {
           <span class="pt-mock-switch__slider" data-pt-section="slider">
             <span class="pt-mock-switch__knob"></span>
           </span>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -262,6 +279,7 @@ export class AppPtDemo {
             <button type="button" class="pt-mock-number__button" data-pt-section="upButton">▲</button>
             <button type="button" class="pt-mock-number__button" data-pt-section="downButton">▼</button>
           </div>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -273,6 +291,7 @@ export class AppPtDemo {
             <span class="pt-mock-check__icon" data-pt-section="icon">✓</span>
           </span>
           <span class="pt-mock-check__label" data-pt-section="label">Accept terms</span>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -284,6 +303,7 @@ export class AppPtDemo {
             <span class="pt-mock-radio__icon" data-pt-section="icon"></span>
           </span>
           <span class="pt-mock-radio__label" data-pt-section="label">Option one</span>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -294,6 +314,7 @@ export class AppPtDemo {
             <span class="pt-mock-textarea__label" data-pt-section="label">Description</span>
             <textarea class="pt-mock-textarea__field" data-pt-section="textarea" rows="4" readonly>A short project description.</textarea>
           </div>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -308,6 +329,7 @@ export class AppPtDemo {
               <span class="pt-mock-input__icon" data-pt-section="iconRight">✓</span>
             </div>
           </div>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -448,6 +470,7 @@ export class AppPtDemo {
             <div class="pt-mock-select__option">Angular</div>
             <div class="pt-mock-select__option">Svelte</div>
           </div>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
@@ -468,6 +491,7 @@ export class AppPtDemo {
             <div class="pt-mock-select__option"><span class="pt-mock-select__check"></span> Angular</div>
             <div class="pt-mock-select__option"><span class="pt-mock-select__check"></span> Svelte</div>
           </div>
+          <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }

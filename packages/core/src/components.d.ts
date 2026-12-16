@@ -849,6 +849,16 @@ export namespace Components {
          */
         "helperText": string;
         /**
+          * Hour format. When omitted, the locale decides between 12h with AM/PM and 24h.
+          * @default undefined
+         */
+        "hourFormat": "12" | "24" | undefined;
+        /**
+          * Renders the calendar inline without an input or overlay.
+          * @default false
+         */
+        "inline": boolean;
+        /**
           * Input id used by an optional external label.
           * @default `any-date-picker-${Math.random().toString(36).slice(2, 9)}`
          */
@@ -879,6 +889,11 @@ export namespace Components {
          */
         "placeholder": string;
         /**
+          * Quick presets shown above the calendar. In range mode a preset can provide an end date.
+          * @default []
+         */
+        "presets": DatePreset[];
+        /**
           * Pass Through options for the date picker sections.
           * @default null
          */
@@ -904,10 +919,20 @@ export namespace Components {
          */
         "showButtonBar": boolean;
         /**
+          * Shows a time picker below the calendar.
+          * @default false
+         */
+        "showTime": boolean;
+        /**
           * Style class of the component.
           * @default null
          */
         "styleClass": string;
+        /**
+          * Renders only the time picker. The value is still a Date.
+          * @default false
+         */
+        "timeOnly": boolean;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -918,6 +943,11 @@ export namespace Components {
           * @default null
          */
         "value": Date | Date[] | string | null;
+        /**
+          * Initial calendar granularity: date, month or year.
+          * @default "date"
+         */
+        "view": "date" | "month" | "year";
         /**
           * Controls calendar visibility.
           * @default false
@@ -3314,6 +3344,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DatePickerP0Demo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DatePickerRange {
         "textId": string;
         "textTitle": string;
@@ -4860,6 +4894,12 @@ declare global {
         prototype: HTMLDatePickerMinmaxElement;
         new (): HTMLDatePickerMinmaxElement;
     };
+    interface HTMLDatePickerP0DemoElement extends Components.DatePickerP0Demo, HTMLStencilElement {
+    }
+    var HTMLDatePickerP0DemoElement: {
+        prototype: HTMLDatePickerP0DemoElement;
+        new (): HTMLDatePickerP0DemoElement;
+    };
     interface HTMLDatePickerRangeElement extends Components.DatePickerRange, HTMLStencilElement {
     }
     var HTMLDatePickerRangeElement: {
@@ -5452,6 +5492,7 @@ declare global {
         "date-picker-footer": HTMLDatePickerFooterElement;
         "date-picker-locale": HTMLDatePickerLocaleElement;
         "date-picker-minmax": HTMLDatePickerMinmaxElement;
+        "date-picker-p0-demo": HTMLDatePickerP0DemoElement;
         "date-picker-range": HTMLDatePickerRangeElement;
         "dialog-basic": HTMLDialogBasicElement;
         "dialog-examples": HTMLDialogExamplesElement;
@@ -6363,6 +6404,16 @@ declare namespace LocalJSX {
          */
         "helperText"?: string;
         /**
+          * Hour format. When omitted, the locale decides between 12h with AM/PM and 24h.
+          * @default undefined
+         */
+        "hourFormat"?: "12" | "24" | undefined;
+        /**
+          * Renders the calendar inline without an input or overlay.
+          * @default false
+         */
+        "inline"?: boolean;
+        /**
           * Input id used by an optional external label.
           * @default `any-date-picker-${Math.random().toString(36).slice(2, 9)}`
          */
@@ -6401,6 +6452,11 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
+          * Quick presets shown above the calendar. In range mode a preset can provide an end date.
+          * @default []
+         */
+        "presets"?: DatePreset[];
+        /**
           * Pass Through options for the date picker sections.
           * @default null
          */
@@ -6426,10 +6482,20 @@ declare namespace LocalJSX {
          */
         "showButtonBar"?: boolean;
         /**
+          * Shows a time picker below the calendar.
+          * @default false
+         */
+        "showTime"?: boolean;
+        /**
           * Style class of the component.
           * @default null
          */
         "styleClass"?: string;
+        /**
+          * Renders only the time picker. The value is still a Date.
+          * @default false
+         */
+        "timeOnly"?: boolean;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -6440,6 +6506,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "value"?: Date | Date[] | string | null;
+        /**
+          * Initial calendar granularity: date, month or year.
+          * @default "date"
+         */
+        "view"?: "date" | "month" | "year";
         /**
           * Controls calendar visibility.
           * @default false
@@ -8975,6 +9046,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DatePickerP0Demo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DatePickerRange {
         "textId"?: string;
         "textTitle"?: string;
@@ -9457,6 +9532,11 @@ declare namespace LocalJSX {
         "locale": string;
         "firstDayOfWeek": number;
         "showButtonBar": boolean;
+        "view": "date" | "month" | "year";
+        "inline": boolean;
+        "showTime": boolean;
+        "timeOnly": boolean;
+        "hourFormat": "12" | "24" | undefined;
         "inputId": string;
         "ariaLabel": string;
         "anyStyle": string;
@@ -10056,6 +10136,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DatePickerP0DemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DatePickerRangeAttributes {
         "textId": string;
         "textTitle": string;
@@ -10420,6 +10504,7 @@ declare namespace LocalJSX {
         "date-picker-footer": Omit<DatePickerFooter, keyof DatePickerFooterAttributes> & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes]?: DatePickerFooter[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `attr:${K}`]?: DatePickerFooterAttributes[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `prop:${K}`]?: DatePickerFooter[K] };
         "date-picker-locale": Omit<DatePickerLocale, keyof DatePickerLocaleAttributes> & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes]?: DatePickerLocale[K] } & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes as `attr:${K}`]?: DatePickerLocaleAttributes[K] } & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes as `prop:${K}`]?: DatePickerLocale[K] };
         "date-picker-minmax": Omit<DatePickerMinmax, keyof DatePickerMinmaxAttributes> & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes]?: DatePickerMinmax[K] } & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes as `attr:${K}`]?: DatePickerMinmaxAttributes[K] } & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes as `prop:${K}`]?: DatePickerMinmax[K] };
+        "date-picker-p0-demo": Omit<DatePickerP0Demo, keyof DatePickerP0DemoAttributes> & { [K in keyof DatePickerP0Demo & keyof DatePickerP0DemoAttributes]?: DatePickerP0Demo[K] } & { [K in keyof DatePickerP0Demo & keyof DatePickerP0DemoAttributes as `attr:${K}`]?: DatePickerP0DemoAttributes[K] } & { [K in keyof DatePickerP0Demo & keyof DatePickerP0DemoAttributes as `prop:${K}`]?: DatePickerP0Demo[K] };
         "date-picker-range": Omit<DatePickerRange, keyof DatePickerRangeAttributes> & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes]?: DatePickerRange[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `attr:${K}`]?: DatePickerRangeAttributes[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `prop:${K}`]?: DatePickerRange[K] };
         "dialog-basic": DialogBasic;
         "dialog-examples": Omit<DialogExamples, keyof DialogExamplesAttributes> & { [K in keyof DialogExamples & keyof DialogExamplesAttributes]?: DialogExamples[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `attr:${K}`]?: DialogExamplesAttributes[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `prop:${K}`]?: DialogExamples[K] };
@@ -10683,6 +10768,7 @@ declare module "@stencil/core" {
             "date-picker-footer": LocalJSX.IntrinsicElements["date-picker-footer"] & JSXBase.HTMLAttributes<HTMLDatePickerFooterElement>;
             "date-picker-locale": LocalJSX.IntrinsicElements["date-picker-locale"] & JSXBase.HTMLAttributes<HTMLDatePickerLocaleElement>;
             "date-picker-minmax": LocalJSX.IntrinsicElements["date-picker-minmax"] & JSXBase.HTMLAttributes<HTMLDatePickerMinmaxElement>;
+            "date-picker-p0-demo": LocalJSX.IntrinsicElements["date-picker-p0-demo"] & JSXBase.HTMLAttributes<HTMLDatePickerP0DemoElement>;
             "date-picker-range": LocalJSX.IntrinsicElements["date-picker-range"] & JSXBase.HTMLAttributes<HTMLDatePickerRangeElement>;
             "dialog-basic": LocalJSX.IntrinsicElements["dialog-basic"] & JSXBase.HTMLAttributes<HTMLDialogBasicElement>;
             "dialog-examples": LocalJSX.IntrinsicElements["dialog-examples"] & JSXBase.HTMLAttributes<HTMLDialogExamplesElement>;

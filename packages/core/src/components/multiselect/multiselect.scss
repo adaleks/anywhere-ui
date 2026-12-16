@@ -303,7 +303,8 @@
   }
 }
 
-.any-multiselect.any-invalid .any-multiselect-label {
+.any-multiselect.any-invalid,
+.any-multiselect.any-invalid.any-focus {
   border-color: var(--error-color, #dc3545);
 }
 .any-multiselect-helper {
