@@ -162,6 +162,7 @@ export const SECTIONS = [
     events: ["valueChange"],
     options: [
       { key: "binary", type: "toggle", value: true },
+      { key: "indeterminate", type: "toggle", value: false },
       { key: "label", type: "text", value: "Accept terms" },
       { key: "disabled", type: "toggle", value: false },
     ],
@@ -268,7 +269,7 @@ export const SECTIONS = [
     tag: "any-data-table",
     description: "Sortable, filterable rows with selection and pagination.",
     model: "none",
-    events: ["rowSelectionChange", "sortChange", "pageChange"],
+    events: ["rowSelectionChange", "sortChange", "pageChange", "aOnSelectionClear"],
     options: [
       { key: "columns", type: "json", value: [{ field: "name", header: "Name", sortable: true, filter: true }, { field: "role", header: "Role" }] },
       { key: "value", type: "json", value: [{ name: "Ada", role: "Engineer" }, { name: "Grace", role: "Admiral" }, { name: "Linus", role: "Engineer" }] },
@@ -279,6 +280,8 @@ export const SECTIONS = [
       { key: "selectionMode", type: "select", value: "multiple", choices: ["", "single", "multiple"] },
       { key: "selection", type: "json", value: [] },
       { key: "dataKey", type: "text", value: "name" },
+      { key: "showSelectAll", type: "toggle", value: true },
+      { key: "selectAllScope", type: "select", value: "filtered", choices: ["filtered", "page"] },
       { key: "globalFilter", type: "text", value: "" },
       { key: "sortField", type: "text", value: "" },
       { key: "sortOrder", type: "number", value: 1, min: -1, max: 1 },

@@ -27,8 +27,8 @@ graph TD;
   data-table-sorting --> app-docsectiontext
   data-table-sorting --> any-data-table
   data-table-sorting --> app-code
-  any-data-table --> any-input-text
   any-data-table --> any-checkbox
+  any-data-table --> any-input-text
   any-data-table --> any-paginator
   app-code --> any-button
   any-button --> any-badge

@@ -36,6 +36,51 @@ test.describe("any-data-table", () => {
 
   });
 
+  test("selects all filtered rows across pages with an indeterminate header", async ({ page }) => {
+    await setup(page);
+    const table = page.locator("any-data-table");
+    const selectAll = table.locator(".any-data-table-select-all any-checkbox");
+    const selectAllInput = selectAll.locator("input[type='checkbox']");
+
+    await expect(selectAllInput).toHaveAttribute("aria-label", "Select all rows");
+
+    // Select one row on page 1 -> header becomes mixed.
+    await table.locator(".any-data-table-row").first().click();
+    await expect(selectAllInput).toHaveAttribute("aria-checked", "mixed");
+
+    // Filter to Ada + Grace (2 rows on one page) and select all of them.
+    await table.locator(".any-data-table-filter input").fill("a");
+    await expect(table.locator(".any-data-table-row")).toHaveCount(2);
+    await selectAll.locator(".any-checkbox-box").click();
+    await expect(selectAllInput).toHaveAttribute("aria-checked", "true");
+    await expect(table.locator(".any-data-table-row[aria-selected='true']")).toHaveCount(2);
+
+    const names = await page.evaluate(() =>
+      (document.querySelector("any-data-table") as any).selection.map((row: any) => row.name)
+    );
+    expect(names.sort()).toEqual(["Ada", "Grace"]);
+
+    await page.evaluate(() => (document.querySelector("any-data-table") as any).clearSelection());
+    await expect(table.locator(".any-data-table-row[aria-selected='true']")).toHaveCount(0);
+    await expect(selectAllInput).toHaveAttribute("aria-checked", "false");
+  });
+
+  test("moves between rows and toggles selection with the keyboard", async ({ page }) => {
+    await setup(page);
+    const table = page.locator("any-data-table");
+    const rows = table.locator(".any-data-table-row");
+
+    await rows.first().focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(rows.nth(1)).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(rows.nth(1)).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("Enter");
+    await expect(rows.nth(1)).toHaveAttribute("aria-selected", "false");
+    await page.keyboard.press("Home");
+    await expect(rows.first()).toBeFocused();
+  });
+
   test("paginates and keeps the table responsive", async ({ page }) => {
     await setup(page);
     const table = page.locator("any-data-table");

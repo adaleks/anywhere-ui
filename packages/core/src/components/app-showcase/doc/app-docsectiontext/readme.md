@@ -53,6 +53,7 @@
  - [checkbox-disabled](../../pages/checkbox/checkbox-disabled)
  - [checkbox-dynamic](../../pages/checkbox/checkbox-dynamic)
  - [checkbox-group](../../pages/checkbox/checkbox-group)
+ - [checkbox-indeterminate](../../pages/checkbox/checkbox-indeterminate)
  - [checkbox-label](../../pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
@@ -68,6 +69,7 @@
  - [data-table-loading](../../pages/data-table/data-table-loading)
  - [data-table-pagination](../../pages/data-table/data-table-pagination)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
+ - [data-table-select-all](../../pages/data-table/data-table-select-all)
  - [data-table-selection](../../pages/data-table/data-table-selection)
  - [data-table-sorting](../../pages/data-table/data-table-sorting)
  - [data-table-templates](../../pages/data-table/data-table-templates)
@@ -188,6 +190,7 @@ graph TD;
   checkbox-disabled --> app-docsectiontext
   checkbox-dynamic --> app-docsectiontext
   checkbox-group --> app-docsectiontext
+  checkbox-indeterminate --> app-docsectiontext
   checkbox-label --> app-docsectiontext
   checkbox-pt-demo --> app-docsectiontext
   checkbox-readonly --> app-docsectiontext
@@ -203,6 +206,7 @@ graph TD;
   data-table-loading --> app-docsectiontext
   data-table-pagination --> app-docsectiontext
   data-table-scrollable --> app-docsectiontext
+  data-table-select-all --> app-docsectiontext
   data-table-selection --> app-docsectiontext
   data-table-sorting --> app-docsectiontext
   data-table-templates --> app-docsectiontext

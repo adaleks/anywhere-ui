@@ -33,8 +33,8 @@ graph TD;
   data-table-loading --> app-code
   any-button --> any-badge
   any-button --> any-ripple-effect
-  any-data-table --> any-input-text
   any-data-table --> any-checkbox
+  any-data-table --> any-input-text
   any-data-table --> any-paginator
   app-code --> any-button
   style data-table-loading fill:#f9f,stroke:#333,stroke-width:4px

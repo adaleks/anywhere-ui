@@ -26,8 +26,10 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   row?: PTSection;
   /** A body cell. */
   cell?: PTSection;
-  /** The selection cell/checkbox. */
+  /** The selection cell/checkbox of a body row. */
   selection?: PTSection;
+  /** The header cell holding the select-all checkbox. */
+  selectAll?: PTSection;
   /** Loading state. */
   loading?: PTSection;
   /** Empty state. */

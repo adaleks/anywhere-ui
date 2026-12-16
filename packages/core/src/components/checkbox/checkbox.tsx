@@ -66,6 +66,13 @@ export class AnyCheckbox {
   @Prop({ mutable: true }) checked: boolean = false;
 
   /**
+   * Shows the mixed (indeterminate) state while the checkbox is not checked,
+   * e.g. for a "select all" checkbox when only some items are selected.
+   * A user toggle clears it and checks the checkbox.
+   */
+  @Prop({ mutable: true }) indeterminate: boolean = false;
+
+  /**
    * Icon class of the checkbox icon.
    */
   @Prop() checkboxIcon: string = "fa-solid:check";
@@ -239,6 +246,7 @@ export class AnyCheckbox {
       return;
     }
 
+    this.indeterminate = false;
     this.checked = !this.checked;
 
     if (focus) {
@@ -258,6 +266,7 @@ export class AnyCheckbox {
 
   handleChange(event) {
     if (!this.readonly) {
+      this.indeterminate = false;
       this.checked = event.target.checked;
     }
   }
@@ -272,12 +281,13 @@ export class AnyCheckbox {
 
   render() {
     const { checked, disabled, element, name, value } = this;
+    const mixed = !checked && !!this.indeterminate;
 
     renderHiddenInput(true, element, name, checked ? value : "", disabled);
 
     const ptContext = {
       props: this,
-      state: { checked, focused: this.focused, disabled },
+      state: { checked, indeterminate: mixed, focused: this.focused, disabled },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -332,6 +342,7 @@ export class AnyCheckbox {
               (this.styleClass ? " " + this.styleClass : "") +
               (this.invalid ? " any-invalid" : "") +
               (checked ? " any-checkbox-checked" : "") +
+              (mixed ? " any-checkbox-indeterminate" : "") +
               (this.focused ? " any-checkbox-focused" : "") +
               (disabled ? " any-checkbox-disabled" : "")
             }
@@ -343,10 +354,13 @@ export class AnyCheckbox {
                 type="checkbox"
                 id={this.inputId}
                 name={this.name}
+                ref={(el) => {
+                  if (el) el.indeterminate = mixed;
+                }}
                 checked={checked}
                 disabled={disabled}
                 value={this.value}
-                aria-checked={`${checked}`}
+                aria-checked={mixed ? "mixed" : `${checked}`}
                 required={this.required}
                 aria-invalid={this.invalid ? "true" : undefined}
                 aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
@@ -369,13 +383,13 @@ export class AnyCheckbox {
             <div
               {...boxAttrs}
               part={classNames(
-                checked ? "any-checkbox-box-highlight" : "any-checkbox-box",
+                checked || mixed ? "any-checkbox-box-highlight" : "any-checkbox-box",
                 "box",
                 boxPart
               )}
               class={classNames(
                 "any-checkbox-box",
-                checked && "any-highlight",
+                (checked || mixed) && "any-highlight",
                 this.focused && "any-focus",
                 disabled && "any-disabled",
                 boxClass
@@ -394,6 +408,12 @@ export class AnyCheckbox {
                   iconStyle
                 )}
               ></span>
+              {mixed && (
+                <span
+                  class="any-checkbox-indeterminate-icon"
+                  aria-hidden="true"
+                ></span>
+              )}
             </div>
           </div>
           {this.label && (

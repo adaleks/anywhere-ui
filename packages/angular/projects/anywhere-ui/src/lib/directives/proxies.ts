@@ -327,7 +327,7 @@ export declare interface AnyButton extends Components.AnyButton {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'helperText', 'indeterminate', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   methods: ['inputFocus']
 })
 @Component({
@@ -335,7 +335,7 @@ export declare interface AnyButton extends Components.AnyButton {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'disabled', 'externalStyles', 'helperText', 'indeterminate', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -450,21 +450,23 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'globalFilter', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selection', 'selectionMode', 'showCurrentPageReport', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value']
+  inputs: ['anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'globalFilter', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
+  methods: ['selectAll', 'clearSelection']
 })
 @Component({
   selector: 'any-data-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'globalFilter', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selection', 'selectionMode', 'showCurrentPageReport', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
-  outputs: ['sortChange', 'rowSelectionChange', 'pageChange'],
+  inputs: ['anyStyle', 'columns', 'dataKey', 'emptyMessage', 'externalStyles', 'globalFilter', 'loading', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
+  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange'],
   standalone: false
 })
 export class AnyDataTable {
   protected el: HTMLAnyDataTableElement;
   @Output() sortChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSortEvent>>();
   @Output() rowSelectionChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSelectionEvent>>();
+  @Output() aOnSelectionClear = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSelectionClearEvent>>();
   @Output() pageChange = new EventEmitter<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -476,6 +478,7 @@ export class AnyDataTable {
 import type { AnyDataTableCustomEvent } from '@anywhere-ui/core';
 import type { DataTableSortEvent as IAnyDataTableDataTableSortEvent } from '@anywhere-ui/core';
 import type { DataTableSelectionEvent as IAnyDataTableDataTableSelectionEvent } from '@anywhere-ui/core';
+import type { DataTableSelectionClearEvent as IAnyDataTableDataTableSelectionClearEvent } from '@anywhere-ui/core';
 
 export declare interface AnyDataTable extends Components.AnyDataTable {
   /**
@@ -483,9 +486,14 @@ export declare interface AnyDataTable extends Components.AnyDataTable {
    */
   sortChange: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSortEvent>>;
   /**
-   * Emitted when row selection changes.
+   * Emitted when row selection changes: a row toggle, the select-all checkbox,
+`selectAll()` or `clearSelection()`. `type` tells them apart.
    */
   rowSelectionChange: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSelectionEvent>>;
+  /**
+   * Emitted when the selection is cleared through `clearSelection()`.
+   */
+  aOnSelectionClear: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableSelectionClearEvent>>;
   /**
    * Emitted when the page changes.
    */
@@ -2195,6 +2203,29 @@ export declare interface CheckboxGroup extends Components.CheckboxGroup {
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'checkbox-indeterminate',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class CheckboxIndeterminate {
+  protected el: HTMLCheckboxIndeterminateElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface CheckboxIndeterminate extends Components.CheckboxIndeterminate {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'checkbox-label',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -2553,6 +2584,29 @@ export class DataTableScrollable {
 
 
 export declare interface DataTableScrollable extends Components.DataTableScrollable {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-select-all',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableSelectAll {
+  protected el: HTMLDataTableSelectAllElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableSelectAll extends Components.DataTableSelectAll {}
 
 
 @ProxyCmp({

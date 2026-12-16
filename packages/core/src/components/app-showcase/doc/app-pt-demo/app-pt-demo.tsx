@@ -406,6 +406,7 @@ export class AppPtDemo {
             <div class="pt-mock-datatable__table" data-pt-section="table">
               <div class="pt-mock-datatable__header" data-pt-section="header">
                 <div class="pt-mock-datatable__cell" data-pt-section="headerCell">
+                  <span class="pt-mock-datatable__selection" data-pt-section="selectAll">☐</span>
                   <span data-pt-section="headerContent">Name <span data-pt-section="sortIcon">↕</span></span>
                   <span class="pt-mock-datatable__filter" data-pt-section="filter">Filter</span>
                 </div>

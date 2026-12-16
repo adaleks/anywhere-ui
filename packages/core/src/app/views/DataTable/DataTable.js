@@ -14,6 +14,7 @@ export default class extends AbstractView {
       { id: "sorting", label: "Sorting", component: "data-table-sorting" },
       { id: "filtering", label: "Filtering", component: "data-table-filtering" },
       { id: "selection", label: "Selection", component: "data-table-selection" },
+      { id: "select-all", label: "Select all", component: "data-table-select-all" },
       { id: "pagination", label: "Pagination", component: "data-table-pagination" },
       { id: "templates", label: "Templates", component: "data-table-templates" },
       { id: "scrollable", label: "Scrollable", component: "data-table-scrollable" },

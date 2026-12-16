@@ -47,6 +47,7 @@
  - [checkbox-disabled](../../pages/checkbox/checkbox-disabled)
  - [checkbox-dynamic](../../pages/checkbox/checkbox-dynamic)
  - [checkbox-group](../../pages/checkbox/checkbox-group)
+ - [checkbox-indeterminate](../../pages/checkbox/checkbox-indeterminate)
  - [checkbox-label](../../pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
@@ -62,6 +63,7 @@
  - [data-table-loading](../../pages/data-table/data-table-loading)
  - [data-table-pagination](../../pages/data-table/data-table-pagination)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
+ - [data-table-select-all](../../pages/data-table/data-table-select-all)
  - [data-table-selection](../../pages/data-table/data-table-selection)
  - [data-table-sorting](../../pages/data-table/data-table-sorting)
  - [data-table-templates](../../pages/data-table/data-table-templates)
@@ -189,6 +191,7 @@ graph TD;
   checkbox-disabled --> app-code
   checkbox-dynamic --> app-code
   checkbox-group --> app-code
+  checkbox-indeterminate --> app-code
   checkbox-label --> app-code
   checkbox-pt-demo --> app-code
   checkbox-readonly --> app-code
@@ -204,6 +207,7 @@ graph TD;
   data-table-loading --> app-code
   data-table-pagination --> app-code
   data-table-scrollable --> app-code
+  data-table-select-all --> app-code
   data-table-selection --> app-code
   data-table-sorting --> app-code
   data-table-templates --> app-code

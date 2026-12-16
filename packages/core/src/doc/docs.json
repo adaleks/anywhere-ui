@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T00:02:53",
+  "timestamp": "2026-12-16T07:17:18",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3572,6 +3572,7 @@
         "confirm-dialog-danger",
         "confirm-dialog-labels",
         "data-table-loading",
+        "data-table-select-all",
         "dialog-basic",
         "dialog-examples",
         "dialog-positions",
@@ -3648,6 +3649,9 @@
           "any-button"
         ],
         "data-table-loading": [
+          "any-button"
+        ],
+        "data-table-select-all": [
           "any-button"
         ],
         "dialog-basic": [
@@ -3970,6 +3974,35 @@
           "values": [
             {
               "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "indeterminate",
+          "reflectToAttr": false,
+          "docs": "Shows the mixed (indeterminate) state while the checkbox is not checked,\ne.g. for a \"select all\" checkbox when only some items are selected.\nA user toggle clears it and checks the checkbox.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
             }
           ],
           "optional": false,
@@ -4469,9 +4502,11 @@
         "checkbox-disabled",
         "checkbox-dynamic",
         "checkbox-group",
+        "checkbox-indeterminate",
         "checkbox-label",
         "checkbox-pt-demo",
-        "checkbox-readonly"
+        "checkbox-readonly",
+        "data-table-select-all"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -4496,6 +4531,9 @@
         "checkbox-group": [
           "any-checkbox"
         ],
+        "checkbox-indeterminate": [
+          "any-checkbox"
+        ],
         "checkbox-label": [
           "any-checkbox"
         ],
@@ -4503,6 +4541,9 @@
           "any-checkbox"
         ],
         "checkbox-readonly": [
+          "any-checkbox"
+        ],
+        "data-table-select-all": [
           "any-checkbox"
         ]
       }
@@ -5393,7 +5434,7 @@
           "mutable": false,
           "attr": "data-key",
           "reflectToAttr": false,
-          "docs": "Property used to identify rows for selection.",
+          "docs": "Property used to identify rows for selection. Set it when the row objects\ncan be replaced (e.g. after reloading `value`); without it rows are matched\nby object identity.",
           "docsTags": [
             {
               "name": "default",
@@ -5714,6 +5755,40 @@
           "setter": false
         },
         {
+          "name": "selectAllScope",
+          "type": "\"filtered\" | \"page\"",
+          "complexType": {
+            "original": "\"filtered\" | \"page\"",
+            "resolved": "\"filtered\" | \"page\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "select-all-scope",
+          "reflectToAttr": false,
+          "docs": "Rows toggled by the select-all checkbox and `selectAll()`: every row that\nmatches the current filters (`filtered`) or only the rows of the current page (`page`).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"filtered\""
+            }
+          ],
+          "default": "\"filtered\"",
+          "values": [
+            {
+              "value": "filtered",
+              "type": "string"
+            },
+            {
+              "value": "page",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "selection",
           "type": "any[]",
           "complexType": {
@@ -5794,6 +5869,35 @@
             }
           ],
           "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showSelectAll",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-select-all",
+          "reflectToAttr": false,
+          "docs": "Shows the select-all checkbox in the header when `selectionMode` is `multiple`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
           "values": [
             {
               "type": "boolean"
@@ -5954,8 +6058,73 @@
           "setter": false
         }
       ],
-      "methods": [],
+      "methods": [
+        {
+          "name": "clearSelection",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "clearSelection() => Promise<void>",
+          "parameters": [],
+          "docs": "Clears the selection and emits `rowSelectionChange` (`type: \"clear\"`) and\n`aOnSelectionClear`. Does nothing when nothing is selected.",
+          "docsTags": []
+        },
+        {
+          "name": "selectAll",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "selectAll() => Promise<void>",
+          "parameters": [],
+          "docs": "Selects every row in the select-all scope (see `selectAllScope`), keeping\nrows that are already selected. Only works when `selectionMode` is `multiple`.",
+          "docsTags": []
+        }
+      ],
       "events": [
+        {
+          "event": "aOnSelectionClear",
+          "detail": "DataTableSelectionClearEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableSelectionClearEvent",
+            "resolved": "DataTableSelectionClearEvent",
+            "references": {
+              "DataTableSelectionClearEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableSelectionClearEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when the selection is cleared through `clearSelection()`.",
+          "docsTags": []
+        },
         {
           "event": "pageChange",
           "detail": "{ page: number; rows: number; first: number; pageCount: number; }",
@@ -5987,7 +6156,7 @@
           },
           "cancelable": true,
           "composed": false,
-          "docs": "Emitted when row selection changes.",
+          "docs": "Emitted when row selection changes: a row toggle, the select-all checkbox,\n`selectAll()` or `clearSelection()`. `type` tells them apart.",
           "docsTags": []
         },
         {
@@ -6022,19 +6191,20 @@
         "data-table-loading",
         "data-table-pagination",
         "data-table-scrollable",
+        "data-table-select-all",
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates"
       ],
       "dependencies": [
-        "any-input-text",
         "any-checkbox",
+        "any-input-text",
         "any-paginator"
       ],
       "dependencyGraph": {
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "data-table-basic": [
@@ -6050,6 +6220,9 @@
           "any-data-table"
         ],
         "data-table-scrollable": [
+          "any-data-table"
+        ],
+        "data-table-select-all": [
           "any-data-table"
         ],
         "data-table-selection": [
@@ -22947,6 +23120,7 @@
         "checkbox-disabled",
         "checkbox-dynamic",
         "checkbox-group",
+        "checkbox-indeterminate",
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
@@ -22962,6 +23136,7 @@
         "data-table-loading",
         "data-table-pagination",
         "data-table-scrollable",
+        "data-table-select-all",
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates",
@@ -23138,6 +23313,9 @@
         "checkbox-group": [
           "app-code"
         ],
+        "checkbox-indeterminate": [
+          "app-code"
+        ],
         "checkbox-label": [
           "app-code"
         ],
@@ -23181,6 +23359,9 @@
           "app-code"
         ],
         "data-table-scrollable": [
+          "app-code"
+        ],
+        "data-table-select-all": [
           "app-code"
         ],
         "data-table-selection": [
@@ -24369,6 +24550,7 @@
         "checkbox-disabled",
         "checkbox-dynamic",
         "checkbox-group",
+        "checkbox-indeterminate",
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
@@ -24384,6 +24566,7 @@
         "data-table-loading",
         "data-table-pagination",
         "data-table-scrollable",
+        "data-table-select-all",
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates",
@@ -24551,6 +24734,9 @@
         "checkbox-group": [
           "app-docsectiontext"
         ],
+        "checkbox-indeterminate": [
+          "app-docsectiontext"
+        ],
         "checkbox-label": [
           "app-docsectiontext"
         ],
@@ -24594,6 +24780,9 @@
           "app-docsectiontext"
         ],
         "data-table-scrollable": [
+          "app-docsectiontext"
+        ],
+        "data-table-select-all": [
           "app-docsectiontext"
         ],
         "data-table-selection": [
@@ -26691,6 +26880,89 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/checkbox/checkbox-indeterminate/checkbox-indeterminate.tsx",
+      "encapsulation": "scoped",
+      "tag": "checkbox-indeterminate",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-checkbox",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "checkbox-indeterminate": [
+          "app-docsectiontext",
+          "any-checkbox",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/checkbox/checkbox-label/checkbox-label.tsx",
       "encapsulation": "scoped",
       "tag": "checkbox-label",
@@ -27573,8 +27845,8 @@
           "app-code"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -27664,8 +27936,8 @@
           "app-code"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -27761,8 +28033,8 @@
           "any-ripple-effect"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -27846,8 +28118,8 @@
           "app-code"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -27935,8 +28207,8 @@
           "app-code"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -27945,6 +28217,98 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-select-all/data-table-select-all.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-select-all",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-checkbox",
+        "any-button",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-select-all": [
+          "app-docsectiontext",
+          "any-checkbox",
+          "any-button",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-data-table": [
+          "any-checkbox",
+          "any-input-text",
+          "any-paginator"
+        ],
+        "app-code": [
+          "any-button"
         ]
       }
     },
@@ -28024,8 +28388,8 @@
           "app-code"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -28113,8 +28477,8 @@
           "app-code"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -28202,8 +28566,8 @@
           "app-code"
         ],
         "any-data-table": [
-          "any-input-text",
           "any-checkbox",
+          "any-input-text",
           "any-paginator"
         ],
         "app-code": [
@@ -35202,7 +35566,7 @@
       "path": "src/components/data-table/data-table.tsx"
     },
     "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions": {
-      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** Column filter input. */\n  filter?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The selection cell/checkbox. */\n  selection?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
+      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** Column filter input. */\n  filter?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
       "docstring": "Pass Through options for the data table.",
       "path": "src/components/data-table/data-table-pt.ts"
     },
@@ -35217,7 +35581,12 @@
       "path": "src/components/data-table/data-table.tsx"
     },
     "src/components/data-table/data-table.tsx::DataTableSelectionEvent": {
-      "declaration": "export interface DataTableSelectionEvent {\n  selection: any[];\n  row?: any;\n}",
+      "declaration": "export interface DataTableSelectionEvent {\n  /** The complete selection after the change. */\n  selection: any[];\n  /** The toggled row, for `type: \"row\"`. */\n  row?: any;\n  /** The rows affected by a select-all or clear, for `type: \"all\"` / `\"clear\"`. */\n  rows?: any[];\n  /** Whether the affected rows were selected (`true`) or unselected (`false`). */\n  selected?: boolean;\n  /** What caused the change. */\n  type?: \"row\" | \"all\" | \"clear\";\n  /** The DOM event that triggered the change, when it came from user input. */\n  originalEvent?: Event;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table.tsx::DataTableSelectionClearEvent": {
+      "declaration": "export interface DataTableSelectionClearEvent {\n  /** The selection before it was cleared. */\n  previous: any[];\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
