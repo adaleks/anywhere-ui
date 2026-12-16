@@ -22,6 +22,7 @@ export default class extends AbstractView {
       { id: "pagination", label: "Pagination", component: "data-table-pagination" },
       { id: "templates", label: "Templates", component: "data-table-templates" },
       { id: "scrollable", label: "Scrollable", component: "data-table-scrollable" },
+      { id: "density", label: "Density and stripes", component: "data-table-density" },
       { id: "loading", label: "Loading and empty", component: "data-table-loading" },
     ];
   }

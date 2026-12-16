@@ -1161,6 +1161,24 @@ pre[class*=language-] code {
   margin-bottom: 1rem;
 }
 
+.data-table-density-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.data-table-empty-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-color-secondary);
+}
+
+.data-table-empty-demo strong {
+  color: var(--text-color);
+}
+
 .data-table-select-all-actions {
   display: flex;
   flex-wrap: wrap;

@@ -1143,3 +1143,21 @@
   color: var(--text-color-secondary);
   font-size: 0.8rem;
 }
+.pt-mock-datatable__skeleton {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.pt-mock-datatable__skeleton span {
+  display: block;
+  flex: 1 1 0;
+  height: 0.75rem;
+  border-radius: var(--border-radius, 6px);
+  background: var(--surface-border);
+}
+
+.pt-mock-datatable__skeleton span:last-child {
+  flex-basis: 40%;
+  flex-grow: 0;
+}

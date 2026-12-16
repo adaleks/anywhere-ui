@@ -183,7 +183,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "cell", description: "Body cell" },
     { name: "selection", description: "Row selection cell" },
     { name: "selectAll", description: "Select-all header cell" },
-    { name: "loading", description: "Loading state" },
+    { name: "loading", description: "Skeleton row while loading" },
     { name: "empty", description: "Empty state" },
     { name: "paginator", description: "Paginator wrapper" },
   ],

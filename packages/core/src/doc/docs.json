@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T10:37:12",
+  "timestamp": "2026-12-16T11:15:53",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -4518,6 +4518,7 @@
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
+        "data-table-density",
         "data-table-footer",
         "data-table-select-all"
       ],
@@ -4554,6 +4555,9 @@
           "any-checkbox"
         ],
         "checkbox-readonly": [
+          "any-checkbox"
+        ],
+        "data-table-density": [
           "any-checkbox"
         ],
         "data-table-footer": [
@@ -5377,6 +5381,10 @@
         {
           "name": "slot",
           "text": "toolbar - Content at the start of the toolbar above the table, next to the column chooser button."
+        },
+        {
+          "name": "slot",
+          "text": "empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.\nWhen rows exist but the filters hide them all, `emptyFilterMessage` is shown instead."
         }
       ],
       "usage": {},
@@ -5497,6 +5505,73 @@
             }
           ],
           "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "density",
+          "type": "\"comfortable\" | \"compact\" | \"spacious\"",
+          "complexType": {
+            "original": "\"compact\" | \"comfortable\" | \"spacious\"",
+            "resolved": "\"comfortable\" | \"compact\" | \"spacious\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "density",
+          "reflectToAttr": true,
+          "docs": "Row height and cell padding.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"comfortable\""
+            }
+          ],
+          "default": "\"comfortable\"",
+          "values": [
+            {
+              "value": "comfortable",
+              "type": "string"
+            },
+            {
+              "value": "compact",
+              "type": "string"
+            },
+            {
+              "value": "spacious",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "emptyFilterMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "empty-filter-message",
+          "reflectToAttr": false,
+          "docs": "Message shown when rows exist but none match the filters. Column filters can then be\ncleared from the empty state.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No rows match the filters.\""
+            }
+          ],
+          "default": "\"No rows match the filters.\"",
           "values": [
             {
               "type": "string"
@@ -5708,7 +5783,7 @@
           "mutable": false,
           "attr": "loading",
           "reflectToAttr": false,
-          "docs": "Loading state.",
+          "docs": "Loading state: Skeleton rows replace the body and the table is marked `aria-busy`.",
           "docsTags": [
             {
               "name": "default",
@@ -5719,6 +5794,35 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "loadingRows",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "loading-rows",
+          "reflectToAttr": false,
+          "docs": "Number of Skeleton rows shown while loading. Defaults to the page size (at most 10)\nwith the paginator, otherwise 5.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
             }
           ],
           "optional": false,
@@ -6153,6 +6257,35 @@
           "setter": false
         },
         {
+          "name": "stripedRows",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "striped-rows",
+          "reflectToAttr": false,
+          "docs": "Alternates the background of the body rows.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "styleClass",
           "type": "string",
           "complexType": {
@@ -6532,6 +6665,10 @@
       "styles": [],
       "slots": [
         {
+          "name": "empty",
+          "docs": "Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.\nWhen rows exist but the filters hide them all, `emptyFilterMessage` is shown instead."
+        },
+        {
           "name": "toolbar",
           "docs": "Content at the start of the toolbar above the table, next to the column chooser button."
         }
@@ -6541,6 +6678,7 @@
       "dependents": [
         "data-table-basic",
         "data-table-columns",
+        "data-table-density",
         "data-table-filter-menu",
         "data-table-filter-operators",
         "data-table-filtering",
@@ -6560,6 +6698,7 @@
         "any-button",
         "any-dropdown",
         "any-checkbox",
+        "any-skeleton",
         "any-paginator"
       ],
       "dependencyGraph": {
@@ -6570,6 +6709,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -6594,6 +6734,9 @@
           "any-data-table"
         ],
         "data-table-columns": [
+          "any-data-table"
+        ],
+        "data-table-density": [
           "any-data-table"
         ],
         "data-table-filter-menu": [
@@ -20003,11 +20146,15 @@
       ],
       "states": [],
       "dependents": [
+        "data-table-density",
         "radio-button-basic",
         "radio-button-dynamic"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "data-table-density": [
+          "any-radio-button"
+        ],
         "radio-button-basic": [
           "any-radio-button"
         ],
@@ -20211,11 +20358,15 @@
       ],
       "states": [],
       "dependents": [
+        "data-table-density",
         "radio-button-basic",
         "radio-button-dynamic"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "data-table-density": [
+          "any-radio-group"
+        ],
         "radio-button-basic": [
           "any-radio-group"
         ],
@@ -20822,7 +20973,7 @@
       "parts": [],
       "states": [],
       "dependents": [
-        "data-table-loading",
+        "any-data-table",
         "skeleton-animation",
         "skeleton-basic",
         "skeleton-shapes",
@@ -20830,7 +20981,7 @@
       ],
       "dependencies": [],
       "dependencyGraph": {
-        "data-table-loading": [
+        "any-data-table": [
           "any-skeleton"
         ],
         "skeleton-animation": [
@@ -23540,6 +23691,7 @@
         "contextmenu-table",
         "data-table-basic",
         "data-table-columns",
+        "data-table-density",
         "data-table-filter-menu",
         "data-table-filter-operators",
         "data-table-filtering",
@@ -23761,6 +23913,9 @@
           "app-code"
         ],
         "data-table-columns": [
+          "app-code"
+        ],
+        "data-table-density": [
           "app-code"
         ],
         "data-table-filter-menu": [
@@ -24986,6 +25141,7 @@
         "contextmenu-table",
         "data-table-basic",
         "data-table-columns",
+        "data-table-density",
         "data-table-filter-menu",
         "data-table-filter-operators",
         "data-table-filtering",
@@ -25198,6 +25354,9 @@
           "app-docsectiontext"
         ],
         "data-table-columns": [
+          "app-docsectiontext"
+        ],
+        "data-table-density": [
           "app-docsectiontext"
         ],
         "data-table-filter-menu": [
@@ -28291,6 +28450,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -28320,6 +28480,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-columns/data-table-columns.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-columns",
+      "readme": "# data-table-columns\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -28399,6 +28560,120 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-density/data-table-density.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-density",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-radio-group",
+        "any-radio-button",
+        "any-checkbox",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-density": [
+          "app-docsectiontext",
+          "any-radio-group",
+          "any-radio-button",
+          "any-checkbox",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -28512,6 +28787,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -28615,6 +28891,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -28724,6 +29001,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -28753,6 +29031,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-footer/data-table-footer.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-footer",
+      "readme": "# data-table-footer\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -28832,6 +29111,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -28924,7 +29204,6 @@
       "dependencies": [
         "app-docsectiontext",
         "any-button",
-        "any-skeleton",
         "any-data-table",
         "app-code"
       ],
@@ -28932,7 +29211,6 @@
         "data-table-loading": [
           "app-docsectiontext",
           "any-button",
-          "any-skeleton",
           "any-data-table",
           "app-code"
         ],
@@ -28947,6 +29225,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -29050,6 +29329,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -29157,6 +29437,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -29272,6 +29553,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -29375,6 +29657,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -29482,6 +29765,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [
@@ -29589,6 +29873,7 @@
           "any-button",
           "any-dropdown",
           "any-checkbox",
+          "any-skeleton",
           "any-paginator"
         ],
         "any-input-number": [

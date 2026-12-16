@@ -1,8 +1,15 @@
 :host {
+  --any-data-table-cell-padding-y: 0.7rem;
+  --any-data-table-cell-padding-x: 1rem;
+  --any-data-table-header-padding-y: 0.8rem;
+  --any-data-table-font-size: 0.875rem;
+  --any-data-table-stripe-bg: color-mix(in srgb, var(--text-color, #1f2937) 4%, transparent);
+
   display: block;
   color: var(--text-color);
 
   .any-data-table-container {
+    container-type: inline-size;
     width: 100%;
     overflow-x: auto;
     border: 1px solid var(--surface-border);
@@ -26,7 +33,7 @@
     width: 100%;
     min-width: 36rem;
     border-collapse: collapse;
-    font-size: 0.875rem;
+    font-size: var(--any-data-table-font-size);
   }
 
   .any-data-table-head th {
@@ -34,7 +41,7 @@
   }
 
   .any-data-table-header-cell {
-    padding: 0.8rem 1rem;
+    padding: var(--any-data-table-header-padding-y) var(--any-data-table-cell-padding-x);
     border-bottom: 1px solid var(--surface-border);
     color: var(--text-color);
     font-weight: 600;
@@ -44,7 +51,8 @@
   }
 
   .any-data-table-filter-row th {
-    padding: 0.45rem 1rem 0.7rem;
+    padding: calc(var(--any-data-table-cell-padding-y) * 0.65) var(--any-data-table-cell-padding-x)
+      var(--any-data-table-cell-padding-y);
     border-bottom: 1px solid var(--surface-border);
     background: var(--surface-card);
   }
@@ -303,7 +311,7 @@
   }
 
   .any-data-table-foot td {
-    padding: 0.75rem 1rem;
+    padding: var(--any-data-table-header-padding-y) var(--any-data-table-cell-padding-x);
     border-top: 2px solid var(--surface-border);
     background: var(--surface-section);
     color: var(--text-color);
@@ -322,7 +330,7 @@
 
   .any-data-table-cell,
   .any-data-table-selection-cell {
-    padding: 0.7rem 1rem;
+    padding: var(--any-data-table-cell-padding-y) var(--any-data-table-cell-padding-x);
     border-bottom: 1px solid var(--surface-border);
     text-align: left;
   }
@@ -334,7 +342,12 @@
   }
 
   .any-data-table-row {
+    background: var(--any-data-table-row-bg, transparent);
     cursor: default;
+  }
+
+  .any-data-table-striped .any-data-table-row:nth-child(even) {
+    --any-data-table-row-bg: var(--any-data-table-stripe-bg);
   }
 
   .any-data-table-row:hover {
@@ -369,6 +382,41 @@
     text-align: center;
   }
 
+  // The table can be wider than the scroll viewport on small screens: keep the
+  // empty state centered in the visible part.
+  .any-data-table-empty-viewport {
+    position: sticky;
+    left: 1rem;
+    box-sizing: border-box;
+    width: calc(100cqw - 2rem);
+    max-width: 100%;
+  }
+
+  .any-data-table-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .any-data-table-empty-icon {
+    color: var(--text-color-secondary);
+    opacity: 0.7;
+  }
+
+  .any-data-table-loading-row td {
+    vertical-align: middle;
+  }
+
+  .any-data-table-skeleton-right::part(shape) {
+    margin-left: auto;
+  }
+
+  .any-data-table-skeleton-center::part(shape),
+  .any-data-table-selection-cell any-skeleton::part(shape) {
+    margin-inline: auto;
+  }
+
   .any-data-table-paginator {
     display: flex;
     justify-content: center;
@@ -388,14 +436,35 @@
   }
 
   @media (max-width: 640px) {
+    --any-data-table-cell-padding-x: 0.7rem;
+
     .any-data-table {
       min-width: 32rem;
     }
+  }
+}
 
-    .any-data-table-header-cell,
-    .any-data-table-cell {
-      padding: 0.6rem 0.7rem;
-    }
+:host(.any-data-table-compact) {
+  --any-data-table-cell-padding-y: 0.35rem;
+  --any-data-table-cell-padding-x: 0.75rem;
+  --any-data-table-header-padding-y: 0.5rem;
+  --any-data-table-font-size: 0.8125rem;
+}
+
+:host(.any-data-table-spacious) {
+  --any-data-table-cell-padding-y: 1.05rem;
+  --any-data-table-cell-padding-x: 1.25rem;
+  --any-data-table-header-padding-y: 1.1rem;
+  --any-data-table-font-size: 0.9375rem;
+}
+
+@media (max-width: 640px) {
+  :host(.any-data-table-compact) {
+    --any-data-table-cell-padding-x: 0.55rem;
+  }
+
+  :host(.any-data-table-spacious) {
+    --any-data-table-cell-padding-x: 0.85rem;
   }
 }
 
@@ -436,8 +505,13 @@
     box-shadow: none;
   }
 
-  .any-data-table-state {
+  .any-data-table-state,
+  .any-data-table-empty-icon {
     color: inherit;
+  }
+
+  .any-data-table-striped .any-data-table-row:nth-child(even) {
+    --any-data-table-row-bg: transparent;
   }
 
   .any-data-table-row-selectable:focus-visible {

@@ -33,6 +33,7 @@ graph TD;
   any-data-table --> any-button
   any-data-table --> any-dropdown
   any-data-table --> any-checkbox
+  any-data-table --> any-skeleton
   any-data-table --> any-paginator
   any-input-number --> any-input-text
   any-input-number --> any-button

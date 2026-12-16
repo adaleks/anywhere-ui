@@ -111,6 +111,8 @@ export interface DataTableSelectionClearEvent {
 
 /**
  * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
+ * @slot empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.
+ * When rows exist but the filters hide them all, `emptyFilterMessage` is shown instead.
  */
 @Component({
   tag: "any-data-table",
@@ -198,8 +200,20 @@ export class DataTable {
   /** Sort direction: 1 ascending, -1 descending. */
   @Prop({ mutable: true }) sortOrder: 1 | -1 = 1;
 
-  /** Loading state. */
+  /** Loading state: Skeleton rows replace the body and the table is marked `aria-busy`. */
   @Prop() loading: boolean = false;
+
+  /**
+   * Number of Skeleton rows shown while loading. Defaults to the page size (at most 10)
+   * with the paginator, otherwise 5.
+   */
+  @Prop() loadingRows: number = null;
+
+  /** Row height and cell padding. */
+  @Prop({ reflect: true }) density: "compact" | "comfortable" | "spacious" = "comfortable";
+
+  /** Alternates the background of the body rows. */
+  @Prop() stripedRows: boolean = false;
 
   /** Enables a fixed-height scroll container with a sticky header. */
   @Prop() scrollable: boolean = false;
@@ -209,6 +223,12 @@ export class DataTable {
 
   /** Message shown when there are no rows. */
   @Prop() emptyMessage: string = "No records found.";
+
+  /**
+   * Message shown when rows exist but none match the filters. Column filters can then be
+   * cleared from the empty state.
+   */
+  @Prop() emptyFilterMessage: string = "No rows match the filters.";
 
   /** Inline style of the component. */
   @Prop() anyStyle: any = null;
@@ -1206,14 +1226,118 @@ export class DataTable {
     );
   }
 
+  private get skeletonRowCount(): number {
+    if (this.loadingRows > 0) return Math.floor(this.loadingRows);
+    return this.paginator ? Math.max(1, Math.min(this.rows || 5, 10)) : 5;
+  }
+
+  private renderLoadingRows(visibleColumns: DataTableColumn[], showSelection: boolean) {
+    const widths = ["72%", "54%", "86%", "63%", "45%"];
+    return Array.from({ length: this.skeletonRowCount }, (_, rowIndex) => {
+      const loadingPT = this.section("loading", { rowIndex });
+      return (
+        <tr
+          {...loadingPT.attrs}
+          part={classNames("loading", loadingPT.part)}
+          class={classNames("any-data-table-loading-row", loadingPT.class)}
+          style={loadingPT.style}
+          aria-hidden="true"
+        >
+          {showSelection && (
+            <td class="any-data-table-selection-cell">
+              <any-skeleton
+                width="1.1rem"
+                height="1.1rem"
+                borderRadius="4px"
+                respectReducedMotion
+              ></any-skeleton>
+            </td>
+          )}
+          {visibleColumns.map((column, columnIndex) => (
+            <td
+              class="any-data-table-cell any-data-table-loading-cell"
+              style={{ textAlign: column.align }}
+            >
+              <any-skeleton
+                class={classNames(
+                  "any-data-table-skeleton",
+                  column.align === "right" && "any-data-table-skeleton-right",
+                  column.align === "center" && "any-data-table-skeleton-center"
+                )}
+                width={widths[(rowIndex + columnIndex) % widths.length]}
+                height="0.9rem"
+                respectReducedMotion
+              ></any-skeleton>
+            </td>
+          ))}
+        </tr>
+      );
+    });
+  }
+
+  private renderEmpty(colspan: number) {
+    const emptyPT = this.section("empty");
+    const filtered = this.hasActiveFilters && (this.value || []).length > 0;
+    const content = this.renderEmptyContent(filtered);
+    return (
+      <tr>
+        <td
+          {...emptyPT.attrs}
+          part={classNames("empty", emptyPT.part)}
+          class={classNames("any-data-table-state", "any-data-table-empty", emptyPT.class)}
+          style={emptyPT.style}
+          colSpan={colspan}
+        >
+          <div class="any-data-table-empty-viewport">
+            {filtered ? content : <slot name="empty">{content}</slot>}
+          </div>
+        </td>
+      </tr>
+    );
+  }
+
+  private renderEmptyContent(filtered: boolean) {
+    return (
+      <div class="any-data-table-empty-content">
+        <svg
+          class="any-data-table-empty-icon"
+          viewBox="0 0 24 24"
+          width="28"
+          height="28"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          {filtered ? (
+            <path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" />
+          ) : (
+            <path d="M3 13l3-7h12l3 7v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 13h5l1 2h6l1-2h5" />
+          )}
+        </svg>
+        <span class="any-data-table-empty-message">
+          {filtered ? this.emptyFilterMessage : this.emptyMessage}
+        </span>
+        {filtered && this.activeFilters.length > 0 && (
+          <any-button
+            class="any-data-table-empty-clear"
+            label="Clear filters"
+            styleClass="any-button-text any-button-sm"
+            onAOnClick={() => this.clearFilters()}
+          ></any-button>
+        )}
+      </div>
+    );
+  }
+
   render() {
     const rootPT = this.section("root");
     const containerPT = this.section("container");
     const tablePT = this.section("table");
     const headerPT = this.section("header");
     const bodyPT = this.section("body");
-    const loadingPT = this.section("loading");
-    const emptyPT = this.section("empty");
     const paginatorPT = this.section("paginator");
     const showSelection = !!this.selectionMode;
     const multiple = this.selectionMode === "multiple";
@@ -1243,6 +1367,7 @@ export class DataTable {
           "any-element",
           "any-component",
           this.isUnstyled && "any-unstyled",
+          `any-data-table-${this.density || "comfortable"}`,
           rootPT.class,
           this.styleClass
         )}
@@ -1264,7 +1389,12 @@ export class DataTable {
           <table
             {...tablePT.attrs}
             part={classNames("table", tablePT.part)}
-            class={classNames("any-data-table", tablePT.class)}
+            class={classNames(
+              "any-data-table",
+              this.stripedRows && "any-data-table-striped",
+              tablePT.class
+            )}
+            aria-busy={this.loading ? "true" : undefined}
           >
             <thead
               {...headerPT.attrs}
@@ -1440,18 +1570,7 @@ export class DataTable {
               part={classNames("body", bodyPT.part)}
               class={classNames("any-data-table-body", bodyPT.class)}
             >
-              {this.loading && (
-                <tr>
-                  <td
-                    {...loadingPT.attrs}
-                    part={classNames("loading", loadingPT.part)}
-                    class={classNames("any-data-table-state", loadingPT.class)}
-                    colSpan={colspan}
-                  >
-                    Loading…
-                  </td>
-                </tr>
-              )}
+              {this.loading && this.renderLoadingRows(visibleColumns, showSelection)}
               {!this.loading &&
                 visibleRows.map((row, rowIndex) => {
                   const selected = this.isSelected(row, keys);
@@ -1534,22 +1653,14 @@ export class DataTable {
                     </tr>
                   );
                 })}
-              {!this.loading && !visibleRows.length && (
-                <tr>
-                  <td
-                    {...emptyPT.attrs}
-                    part={classNames("empty", emptyPT.part)}
-                    class={classNames("any-data-table-state", emptyPT.class)}
-                    colSpan={colspan}
-                  >
-                    {this.emptyMessage}
-                  </td>
-                </tr>
-              )}
+              {!this.loading && !visibleRows.length && this.renderEmpty(colspan)}
             </tbody>
             {this.renderFooter(visibleColumns, showSelection)}
           </table>
         </div>
+        <span class="any-sr-only any-data-table-loading-status" aria-live="polite">
+          {this.loading ? "Loading rows…" : ""}
+        </span>
         {showSelection && (
           <span class="any-sr-only" aria-live="polite">
             {`${keys.size} ${keys.size === 1 ? "row" : "rows"} selected`}

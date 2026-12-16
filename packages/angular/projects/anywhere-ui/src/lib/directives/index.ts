@@ -85,6 +85,7 @@ export const DIRECTIVES = [
   d.ContextmenuTable,
   d.DataTableBasic,
   d.DataTableColumns,
+  d.DataTableDensity,
   d.DataTableFilterMenu,
   d.DataTableFilterOperators,
   d.DataTableFiltering,

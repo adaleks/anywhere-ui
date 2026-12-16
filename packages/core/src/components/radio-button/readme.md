@@ -69,12 +69,14 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [data-table-density](../app-showcase/pages/data-table/data-table-density)
  - [radio-button-basic](../app-showcase/pages/radio-button/radio-button-basic)
  - [radio-button-dynamic](../app-showcase/pages/radio-button/radio-button-dynamic)
 
 ### Graph
 ```mermaid
 graph TD;
+  data-table-density --> any-radio-button
   radio-button-basic --> any-radio-button
   radio-button-dynamic --> any-radio-button
   style any-radio-button fill:#f9f,stroke:#333,stroke-width:4px

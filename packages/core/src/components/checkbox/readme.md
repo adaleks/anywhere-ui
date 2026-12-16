@@ -108,6 +108,7 @@ Type: `Promise<void>`
  - [checkbox-label](../app-showcase/pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../app-showcase/pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../app-showcase/pages/checkbox/checkbox-readonly)
+ - [data-table-density](../app-showcase/pages/data-table/data-table-density)
  - [data-table-footer](../app-showcase/pages/data-table/data-table-footer)
  - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
 
@@ -125,6 +126,7 @@ graph TD;
   checkbox-label --> any-checkbox
   checkbox-pt-demo --> any-checkbox
   checkbox-readonly --> any-checkbox
+  data-table-density --> any-checkbox
   data-table-footer --> any-checkbox
   data-table-select-all --> any-checkbox
   style any-checkbox fill:#f9f,stroke:#333,stroke-width:4px

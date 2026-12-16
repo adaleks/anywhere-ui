@@ -93,6 +93,7 @@ import { ContextmenuExamples as ContextmenuExamplesElement, defineCustomElement 
 import { ContextmenuTable as ContextmenuTableElement, defineCustomElement as defineContextmenuTable } from '@anywhere-ui/core/dist/components/contextmenu-table.js';
 import { DataTableBasic as DataTableBasicElement, defineCustomElement as defineDataTableBasic } from '@anywhere-ui/core/dist/components/data-table-basic.js';
 import { DataTableColumns as DataTableColumnsElement, defineCustomElement as defineDataTableColumns } from '@anywhere-ui/core/dist/components/data-table-columns.js';
+import { DataTableDensity as DataTableDensityElement, defineCustomElement as defineDataTableDensity } from '@anywhere-ui/core/dist/components/data-table-density.js';
 import { DataTableFilterMenu as DataTableFilterMenuElement, defineCustomElement as defineDataTableFilterMenu } from '@anywhere-ui/core/dist/components/data-table-filter-menu.js';
 import { DataTableFilterOperators as DataTableFilterOperatorsElement, defineCustomElement as defineDataTableFilterOperators } from '@anywhere-ui/core/dist/components/data-table-filter-operators.js';
 import { DataTableFiltering as DataTableFilteringElement, defineCustomElement as defineDataTableFiltering } from '@anywhere-ui/core/dist/components/data-table-filtering.js';
@@ -1367,6 +1368,17 @@ export const DataTableColumns: StencilReactComponent<DataTableColumnsElement, Da
     react: React,
     events: {} as DataTableColumnsEvents,
     defineCustomElement: defineDataTableColumns,
+});
+
+export type DataTableDensityEvents = NonNullable<unknown>;
+
+export const DataTableDensity: StencilReactComponent<DataTableDensityElement, DataTableDensityEvents, Components.DataTableDensity> = /*@__PURE__*/ createComponent<DataTableDensityElement, DataTableDensityEvents, Components.DataTableDensity>({
+    tagName: 'data-table-density',
+    elementClass: DataTableDensityElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableDensityEvents,
+    defineCustomElement: defineDataTableDensity,
 });
 
 export type DataTableFilterMenuEvents = NonNullable<unknown>;

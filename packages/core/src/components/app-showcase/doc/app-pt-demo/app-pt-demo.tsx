@@ -429,7 +429,7 @@ export class AppPtDemo {
                   <div class="pt-mock-datatable__cell"><span class="pt-mock-datatable__selection">☐</span> Invoice.pdf</div>
                   <div class="pt-mock-datatable__cell">Pending</div>
                 </div>
-                <div class="pt-mock-datatable__state" data-pt-section="loading">Loading rows…</div>
+                <div class="pt-mock-datatable__state pt-mock-datatable__skeleton" data-pt-section="loading"><span></span><span></span></div>
                 <div class="pt-mock-datatable__state" data-pt-section="empty">No records found</div>
               </div>
               <div class="pt-mock-datatable__header pt-mock-datatable__foot" data-pt-section="footer">
