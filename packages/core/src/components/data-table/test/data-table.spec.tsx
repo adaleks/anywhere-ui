@@ -18,6 +18,33 @@ const value = [
 ];
 
 describe("any-data-table", () => {
+  it("mounts DOM nodes returned by a body template", async () => {
+    const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+    await setProps({
+      columns: [
+        { field: "name", header: "Name" },
+        {
+          field: "role",
+          header: "Role",
+          body: (row: any) => {
+            const tag = document.createElement("mark");
+            tag.className = "role-node";
+            tag.textContent = row.role;
+            return tag;
+          },
+        },
+      ],
+      value,
+    });
+    await waitForChanges();
+    const nodes = root.shadowRoot.querySelectorAll(".any-data-table-cell .role-node");
+    expect(Array.from(nodes).map((node) => node.textContent)).toEqual(["Engineer", "Admiral", "Engineer"]);
+    // Re-rendering replaces the node instead of stacking copies.
+    await setProps({ value: [...value] });
+    await waitForChanges();
+    expect(root.shadowRoot.querySelectorAll(".any-data-table-cell .role-node")).toHaveLength(3);
+  });
+
   it("renders rows, sorts and filters", async () => {
     const { root, setProps, waitForChanges } = await render(
       "<any-data-table></any-data-table>"

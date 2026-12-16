@@ -73,7 +73,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip"].includes(this.tag)) {
       this.previewHost.innerHTML = this.mockMarkup(this.tag);
       this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
       return;
@@ -233,6 +233,27 @@ export class AppPtDemo {
           </div>
           <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
+        </div>`;
+    }
+    if (tag === "any-tag") {
+      return `
+        <span class="pt-mock pt-mock-tag" data-pt-section="root">
+          <span class="pt-mock-tag__icon" data-pt-section="icon">✓</span>
+          <span data-pt-section="label">Paid</span>
+        </span>`;
+    }
+    if (tag === "any-chip") {
+      return `
+        <div class="pt-mock pt-mock-chips">
+          <span class="pt-mock-chip" data-pt-section="root">
+            <span class="pt-mock-chip__image" data-pt-section="image">AL</span>
+            <span data-pt-section="label">Ada Lovelace</span>
+            <span class="pt-mock-chip__remove" data-pt-section="removeIcon">×</span>
+          </span>
+          <span class="pt-mock-chip">
+            <span class="pt-mock-chip__icon" data-pt-section="icon">★</span>
+            <span>Favorites</span>
+          </span>
         </div>`;
     }
     if (tag === "any-select-button") {

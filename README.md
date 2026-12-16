@@ -26,7 +26,7 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 ## Features
 
 - Framework agnostic Web Components — use them in Angular, React, Vue, Svelte or plain HTML
-- 35 components: AutoComplete, DatePicker, SelectButton, ToggleButton, Slider, DataTable, Tree, Accordion, TabView, Dropdown, MultiSelect, overlays, navigation and more
+- 37 components: AutoComplete, DatePicker, SelectButton, ToggleButton, Slider, Tag, Chip, DataTable, Tree, Accordion, TabView, Dropdown, MultiSelect, overlays, navigation and more
 - Shared `any-overlay` engine with automatic positioning, flip and selectable open/close animations
 - Inputs themed through shared `--input*` tokens in light and dark mode
 - Theming through CSS variables and shadow parts: 8 color themes, light and dark modes

@@ -22,6 +22,7 @@ import { AnyBadgeOverlay as AnyBadgeOverlayElement, defineCustomElement as defin
 import { AnyBreadcrumb as AnyBreadcrumbElement, defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
 import { AnyButton as AnyButtonElement, defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
 import { AnyCheckbox as AnyCheckboxElement, defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
+import { AnyChip as AnyChipElement, defineCustomElement as defineAnyChip } from '@anywhere-ui/core/dist/components/any-chip.js';
 import { AnyConfirmDialog as AnyConfirmDialogElement, defineCustomElement as defineAnyConfirmDialog } from '@anywhere-ui/core/dist/components/any-confirm-dialog.js';
 import { AnyContextmenu as AnyContextmenuElement, defineCustomElement as defineAnyContextmenu } from '@anywhere-ui/core/dist/components/any-contextmenu.js';
 import { AnyDataTable as AnyDataTableElement, defineCustomElement as defineAnyDataTable } from '@anywhere-ui/core/dist/components/any-data-table.js';
@@ -49,6 +50,7 @@ import { AnySkeleton as AnySkeletonElement, defineCustomElement as defineAnySkel
 import { AnySlider as AnySliderElement, defineCustomElement as defineAnySlider } from '@anywhere-ui/core/dist/components/any-slider.js';
 import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
+import { AnyTag as AnyTagElement, defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
 import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
 import { AnyToggleButton as AnyToggleButtonElement, defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
@@ -87,6 +89,7 @@ import { CheckboxIndeterminate as CheckboxIndeterminateElement, defineCustomElem
 import { CheckboxLabel as CheckboxLabelElement, defineCustomElement as defineCheckboxLabel } from '@anywhere-ui/core/dist/components/checkbox-label.js';
 import { CheckboxPtDemo as CheckboxPtDemoElement, defineCustomElement as defineCheckboxPtDemo } from '@anywhere-ui/core/dist/components/checkbox-pt-demo.js';
 import { CheckboxReadonly as CheckboxReadonlyElement, defineCustomElement as defineCheckboxReadonly } from '@anywhere-ui/core/dist/components/checkbox-readonly.js';
+import { ChipDemo as ChipDemoElement, defineCustomElement as defineChipDemo } from '@anywhere-ui/core/dist/components/chip-demo.js';
 import { ConfirmDialogBasic as ConfirmDialogBasicElement, defineCustomElement as defineConfirmDialogBasic } from '@anywhere-ui/core/dist/components/confirm-dialog-basic.js';
 import { ConfirmDialogControlled as ConfirmDialogControlledElement, defineCustomElement as defineConfirmDialogControlled } from '@anywhere-ui/core/dist/components/confirm-dialog-controlled.js';
 import { ConfirmDialogDanger as ConfirmDialogDangerElement, defineCustomElement as defineConfirmDialogDanger } from '@anywhere-ui/core/dist/components/confirm-dialog-danger.js';
@@ -160,6 +163,7 @@ import { MenubarBasic as MenubarBasicElement, defineCustomElement as defineMenub
 import { MenubarCommands as MenubarCommandsElement, defineCustomElement as defineMenubarCommands } from '@anywhere-ui/core/dist/components/menubar-commands.js';
 import { MenubarExamples as MenubarExamplesElement, defineCustomElement as defineMenubarExamples } from '@anywhere-ui/core/dist/components/menubar-examples.js';
 import { MsBasic as MsBasicElement, defineCustomElement as defineMsBasic } from '@anywhere-ui/core/dist/components/ms-basic.js';
+import { MsChips as MsChipsElement, defineCustomElement as defineMsChips } from '@anywhere-ui/core/dist/components/ms-chips.js';
 import { MsTemplate as MsTemplateElement, defineCustomElement as defineMsTemplate } from '@anywhere-ui/core/dist/components/ms-template.js';
 import { MsVirtual as MsVirtualElement, defineCustomElement as defineMsVirtual } from '@anywhere-ui/core/dist/components/ms-virtual.js';
 import { PaginatorBasic as PaginatorBasicElement, defineCustomElement as definePaginatorBasic } from '@anywhere-ui/core/dist/components/paginator-basic.js';
@@ -187,6 +191,7 @@ import { SliderDemo as SliderDemoElement, defineCustomElement as defineSliderDem
 import { TabViewBasic as TabViewBasicElement, defineCustomElement as defineTabViewBasic } from '@anywhere-ui/core/dist/components/tab-view-basic.js';
 import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defineTabViewDisabled } from '@anywhere-ui/core/dist/components/tab-view-disabled.js';
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
+import { TagDemo as TagDemoElement, defineCustomElement as defineTagDemo } from '@anywhere-ui/core/dist/components/tag-demo.js';
 import { ToastBasic as ToastBasicElement, defineCustomElement as defineToastBasic } from '@anywhere-ui/core/dist/components/toast-basic.js';
 import { ToastExamples as ToastExamplesElement, defineCustomElement as defineToastExamples } from '@anywhere-ui/core/dist/components/toast-examples.js';
 import { ToastPositions as ToastPositionsElement, defineCustomElement as defineToastPositions } from '@anywhere-ui/core/dist/components/toast-positions.js';
@@ -200,7 +205,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -369,6 +374,21 @@ export const AnyCheckbox: StencilReactComponent<AnyCheckboxElement, AnyCheckboxE
       onAOnBlur: 'aOnBlur'
     } as AnyCheckboxEvents,
     defineCustomElement: defineAnyCheckbox,
+});
+
+export type AnyChipEvents = {
+  onAOnRemove: EventName<AnyChipCustomEvent<ChipRemoveEvent>>
+};
+
+export const AnyChip: StencilReactComponent<AnyChipElement, AnyChipEvents, Components.AnyChip> = /*@__PURE__*/ createComponent<AnyChipElement, AnyChipEvents, Components.AnyChip>({
+    tagName: 'any-chip',
+    elementClass: AnyChipElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnRemove: 'aOnRemove'
+    } as AnyChipEvents,
+    defineCustomElement: defineAnyChip,
 });
 
 export type AnyConfirmDialogEvents = {
@@ -856,6 +876,17 @@ export const AnyTabView: StencilReactComponent<AnyTabViewElement, AnyTabViewEven
     defineCustomElement: defineAnyTabView,
 });
 
+export type AnyTagEvents = NonNullable<unknown>;
+
+export const AnyTag: StencilReactComponent<AnyTagElement, AnyTagEvents, Components.AnyTag> = /*@__PURE__*/ createComponent<AnyTagElement, AnyTagEvents, Components.AnyTag>({
+    tagName: 'any-tag',
+    elementClass: AnyTagElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyTagEvents,
+    defineCustomElement: defineAnyTag,
+});
+
 export type AnyToastEvents = NonNullable<unknown>;
 
 export const AnyToast: StencilReactComponent<AnyToastElement, AnyToastEvents, Components.AnyToast> = /*@__PURE__*/ createComponent<AnyToastElement, AnyToastEvents, Components.AnyToast>({
@@ -1334,6 +1365,17 @@ export const CheckboxReadonly: StencilReactComponent<CheckboxReadonlyElement, Ch
       onValueChange: 'valueChange'
     } as CheckboxReadonlyEvents,
     defineCustomElement: defineCheckboxReadonly,
+});
+
+export type ChipDemoEvents = NonNullable<unknown>;
+
+export const ChipDemo: StencilReactComponent<ChipDemoElement, ChipDemoEvents, Components.ChipDemo> = /*@__PURE__*/ createComponent<ChipDemoElement, ChipDemoEvents, Components.ChipDemo>({
+    tagName: 'chip-demo',
+    elementClass: ChipDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ChipDemoEvents,
+    defineCustomElement: defineChipDemo,
 });
 
 export type ConfirmDialogBasicEvents = NonNullable<unknown>;
@@ -2139,6 +2181,17 @@ export const MsBasic: StencilReactComponent<MsBasicElement, MsBasicEvents, Compo
     defineCustomElement: defineMsBasic,
 });
 
+export type MsChipsEvents = NonNullable<unknown>;
+
+export const MsChips: StencilReactComponent<MsChipsElement, MsChipsEvents, Components.MsChips> = /*@__PURE__*/ createComponent<MsChipsElement, MsChipsEvents, Components.MsChips>({
+    tagName: 'ms-chips',
+    elementClass: MsChipsElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MsChipsEvents,
+    defineCustomElement: defineMsChips,
+});
+
 export type MsTemplateEvents = NonNullable<unknown>;
 
 export const MsTemplate: StencilReactComponent<MsTemplateElement, MsTemplateEvents, Components.MsTemplate> = /*@__PURE__*/ createComponent<MsTemplateElement, MsTemplateEvents, Components.MsTemplate>({
@@ -2434,6 +2487,17 @@ export const TabViewProgrammatic: StencilReactComponent<TabViewProgrammaticEleme
     react: React,
     events: {} as TabViewProgrammaticEvents,
     defineCustomElement: defineTabViewProgrammatic,
+});
+
+export type TagDemoEvents = NonNullable<unknown>;
+
+export const TagDemo: StencilReactComponent<TagDemoElement, TagDemoEvents, Components.TagDemo> = /*@__PURE__*/ createComponent<TagDemoElement, TagDemoEvents, Components.TagDemo>({
+    tagName: 'tag-demo',
+    elementClass: TagDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as TagDemoEvents,
+    defineCustomElement: defineTagDemo,
 });
 
 export type ToastBasicEvents = NonNullable<unknown>;

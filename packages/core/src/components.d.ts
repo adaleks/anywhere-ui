@@ -13,6 +13,8 @@ import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
+import { ChipRemoveEvent } from "./components/chip/chip";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 import { DataTableColumn, DataTableColumnVisibilityEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
 import { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
@@ -46,6 +48,7 @@ import { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt
 import { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
 import { SliderChangeEvent } from "./components/slider/slider";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+import { AnyTagPassThroughOptions } from "./components/tag/tag-pt";
 import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 import { ToastMessage } from "./utils/toast";
 import { AnyToggleButtonPassThroughOptions } from "./components/toggle-button/toggle-button-pt";
@@ -62,6 +65,8 @@ export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
+export { ChipRemoveEvent } from "./components/chip/chip";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
 export { DataTableColumn, DataTableColumnVisibilityEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
 export { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
@@ -95,6 +100,7 @@ export { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt
 export { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
 export { SliderChangeEvent } from "./components/slider/slider";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+export { AnyTagPassThroughOptions } from "./components/tag/tag-pt";
 export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 export { ToastMessage } from "./utils/toast";
 export { AnyToggleButtonPassThroughOptions } from "./components/toggle-button/toggle-button-pt";
@@ -633,6 +639,82 @@ export namespace Components {
           * @default "on"
          */
         "value": any;
+    }
+    /**
+     * Chip shows a compact value, such as a selected item or an applied filter,
+     * optionally with an icon or image and a remove action.
+     */
+    interface AnyChip {
+        /**
+          * Inline style of the chip.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Tab index of the remove button; use `-1` when a parent handles the keyboard.
+          * @default 0
+         */
+        "anyTabIndex": number;
+        /**
+          * Disables the chip: it cannot be removed and its remove button is not focusable.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown before the label, for example `fa-solid:user`.
+          * @default null
+         */
+        "icon": string;
+        /**
+          * URL of an image (such as an avatar) shown before the label.
+          * @default null
+         */
+        "image": string;
+        /**
+          * Alternative text of the image; empty by default because the label names the chip.
+          * @default ""
+         */
+        "imageAlt": string;
+        /**
+          * Text of the chip.
+          * @default null
+         */
+        "label": string;
+        /**
+          * Pass Through options for the chip sections.
+          * @default null
+         */
+        "pt"?: AnyChipPassThroughOptions;
+        /**
+          * Shows a remove button; activating it emits `aOnRemove`.
+          * @default false
+         */
+        "removable": boolean;
+        /**
+          * Accessible name of the remove button. Defaults to "Remove" followed by the label.
+          * @default null
+         */
+        "removeAriaLabel": string;
+        /**
+          * Iconify icon of the remove button.
+          * @default "fa-solid:times-circle"
+         */
+        "removeIcon": string;
+        /**
+          * Style class of the chip.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     interface AnyConfirmDialog {
         /**
@@ -2277,6 +2359,11 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * How the selected values are shown: a comma separated list, or removable chips (Backspace removes the last chip while the field has focus).
+          * @default "comma"
+         */
+        "display": "comma" | "chip";
+        /**
           * Icon class of the dropdown icon
           * @default "fa-solid:chevron-down"
          */
@@ -3143,6 +3230,62 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
+     * Tag is a small label that shows a status or a category.
+     */
+    interface AnyTag {
+        /**
+          * Inline style of the tag.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown before the value, for example `fa-solid:check`.
+          * @default null
+         */
+        "icon": string;
+        /**
+          * Pass Through options for the tag sections.
+          * @default null
+         */
+        "pt"?: AnyTagPassThroughOptions;
+        /**
+          * Uses fully rounded (pill) corners.
+          * @default false
+         */
+        "rounded": boolean;
+        /**
+          * Color of the tag; every severity is readable in light and dark themes.
+          * @default "primary"
+         */
+        "severity": | "primary"
+    | "secondary"
+    | "success"
+    | "info"
+    | "warn"
+    | "danger"
+    | "contrast";
+        /**
+          * Style class of the tag.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Text of the tag.
+          * @default null
+         */
+        "value": string;
+    }
+    /**
      * Toast renders messages shown through the shared `toast` store.
      */
     interface AnyToast {
@@ -3731,6 +3874,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ChipDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ConfirmDialogBasic {
         "textId": string;
         "textTitle": string;
@@ -4013,6 +4160,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface MsChips {
+        "textId": string;
+        "textTitle": string;
+    }
     interface MsTemplate {
         "textId": string;
         "textTitle": string;
@@ -4119,6 +4270,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface TagDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ToastBasic {
     }
     interface ToastExamples {
@@ -4187,6 +4342,10 @@ export interface AnyButtonCustomEvent<T> extends CustomEvent<T> {
 export interface AnyCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyCheckboxElement;
+}
+export interface AnyChipCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyChipElement;
 }
 export interface AnyConfirmDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4471,6 +4630,27 @@ declare global {
     var HTMLAnyCheckboxElement: {
         prototype: HTMLAnyCheckboxElement;
         new (): HTMLAnyCheckboxElement;
+    };
+    interface HTMLAnyChipElementEventMap {
+        "aOnRemove": ChipRemoveEvent;
+    }
+    /**
+     * Chip shows a compact value, such as a selected item or an applied filter,
+     * optionally with an icon or image and a remove action.
+     */
+    interface HTMLAnyChipElement extends Components.AnyChip, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyChipElementEventMap>(type: K, listener: (this: HTMLAnyChipElement, ev: AnyChipCustomEvent<HTMLAnyChipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyChipElementEventMap>(type: K, listener: (this: HTMLAnyChipElement, ev: AnyChipCustomEvent<HTMLAnyChipElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyChipElement: {
+        prototype: HTMLAnyChipElement;
+        new (): HTMLAnyChipElement;
     };
     interface HTMLAnyConfirmDialogElementEventMap {
         "accept": void;
@@ -4987,6 +5167,15 @@ declare global {
         new (): HTMLAnyTabViewElement;
     };
     /**
+     * Tag is a small label that shows a status or a category.
+     */
+    interface HTMLAnyTagElement extends Components.AnyTag, HTMLStencilElement {
+    }
+    var HTMLAnyTagElement: {
+        prototype: HTMLAnyTagElement;
+        new (): HTMLAnyTagElement;
+    };
+    /**
      * Toast renders messages shown through the shared `toast` store.
      */
     interface HTMLAnyToastElement extends Components.AnyToast, HTMLStencilElement {
@@ -5365,6 +5554,12 @@ declare global {
     var HTMLCheckboxReadonlyElement: {
         prototype: HTMLCheckboxReadonlyElement;
         new (): HTMLCheckboxReadonlyElement;
+    };
+    interface HTMLChipDemoElement extends Components.ChipDemo, HTMLStencilElement {
+    }
+    var HTMLChipDemoElement: {
+        prototype: HTMLChipDemoElement;
+        new (): HTMLChipDemoElement;
     };
     interface HTMLConfirmDialogBasicElement extends Components.ConfirmDialogBasic, HTMLStencilElement {
     }
@@ -5804,6 +5999,12 @@ declare global {
         prototype: HTMLMsBasicElement;
         new (): HTMLMsBasicElement;
     };
+    interface HTMLMsChipsElement extends Components.MsChips, HTMLStencilElement {
+    }
+    var HTMLMsChipsElement: {
+        prototype: HTMLMsChipsElement;
+        new (): HTMLMsChipsElement;
+    };
     interface HTMLMsTemplateElement extends Components.MsTemplate, HTMLStencilElement {
     }
     var HTMLMsTemplateElement: {
@@ -5966,6 +6167,12 @@ declare global {
         prototype: HTMLTabViewProgrammaticElement;
         new (): HTMLTabViewProgrammaticElement;
     };
+    interface HTMLTagDemoElement extends Components.TagDemo, HTMLStencilElement {
+    }
+    var HTMLTagDemoElement: {
+        prototype: HTMLTagDemoElement;
+        new (): HTMLTagDemoElement;
+    };
     interface HTMLToastBasicElement extends Components.ToastBasic, HTMLStencilElement {
     }
     var HTMLToastBasicElement: {
@@ -6057,6 +6264,7 @@ declare global {
         "any-breadcrumb": HTMLAnyBreadcrumbElement;
         "any-button": HTMLAnyButtonElement;
         "any-checkbox": HTMLAnyCheckboxElement;
+        "any-chip": HTMLAnyChipElement;
         "any-confirm-dialog": HTMLAnyConfirmDialogElement;
         "any-contextmenu": HTMLAnyContextmenuElement;
         "any-data-table": HTMLAnyDataTableElement;
@@ -6084,6 +6292,7 @@ declare global {
         "any-slider": HTMLAnySliderElement;
         "any-tab-panel": HTMLAnyTabPanelElement;
         "any-tab-view": HTMLAnyTabViewElement;
+        "any-tag": HTMLAnyTagElement;
         "any-toast": HTMLAnyToastElement;
         "any-toggle-button": HTMLAnyToggleButtonElement;
         "any-tooltip": HTMLAnyTooltipElement;
@@ -6122,6 +6331,7 @@ declare global {
         "checkbox-label": HTMLCheckboxLabelElement;
         "checkbox-pt-demo": HTMLCheckboxPtDemoElement;
         "checkbox-readonly": HTMLCheckboxReadonlyElement;
+        "chip-demo": HTMLChipDemoElement;
         "confirm-dialog-basic": HTMLConfirmDialogBasicElement;
         "confirm-dialog-controlled": HTMLConfirmDialogControlledElement;
         "confirm-dialog-danger": HTMLConfirmDialogDangerElement;
@@ -6195,6 +6405,7 @@ declare global {
         "menubar-commands": HTMLMenubarCommandsElement;
         "menubar-examples": HTMLMenubarExamplesElement;
         "ms-basic": HTMLMsBasicElement;
+        "ms-chips": HTMLMsChipsElement;
         "ms-template": HTMLMsTemplateElement;
         "ms-virtual": HTMLMsVirtualElement;
         "paginator-basic": HTMLPaginatorBasicElement;
@@ -6222,6 +6433,7 @@ declare global {
         "tab-view-basic": HTMLTabViewBasicElement;
         "tab-view-disabled": HTMLTabViewDisabledElement;
         "tab-view-programmatic": HTMLTabViewProgrammaticElement;
+        "tag-demo": HTMLTagDemoElement;
         "toast-basic": HTMLToastBasicElement;
         "toast-examples": HTMLToastExamplesElement;
         "toast-positions": HTMLToastPositionsElement;
@@ -6809,6 +7021,86 @@ declare namespace LocalJSX {
           * @default "on"
          */
         "value"?: any;
+    }
+    /**
+     * Chip shows a compact value, such as a selected item or an applied filter,
+     * optionally with an icon or image and a remove action.
+     */
+    interface AnyChip {
+        /**
+          * Inline style of the chip.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Tab index of the remove button; use `-1` when a parent handles the keyboard.
+          * @default 0
+         */
+        "anyTabIndex"?: number;
+        /**
+          * Disables the chip: it cannot be removed and its remove button is not focusable.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown before the label, for example `fa-solid:user`.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * URL of an image (such as an avatar) shown before the label.
+          * @default null
+         */
+        "image"?: string;
+        /**
+          * Alternative text of the image; empty by default because the label names the chip.
+          * @default ""
+         */
+        "imageAlt"?: string;
+        /**
+          * Text of the chip.
+          * @default null
+         */
+        "label"?: string;
+        /**
+          * Emitted when the remove button is clicked or activated with Enter, Space, Backspace or Delete. The chip hides itself unless the event is cancelled with `preventDefault()`, for example when a list re-renders it.
+         */
+        "onAOnRemove"?: (event: AnyChipCustomEvent<ChipRemoveEvent>) => void;
+        /**
+          * Pass Through options for the chip sections.
+          * @default null
+         */
+        "pt"?: AnyChipPassThroughOptions;
+        /**
+          * Shows a remove button; activating it emits `aOnRemove`.
+          * @default false
+         */
+        "removable"?: boolean;
+        /**
+          * Accessible name of the remove button. Defaults to "Remove" followed by the label.
+          * @default null
+         */
+        "removeAriaLabel"?: string;
+        /**
+          * Iconify icon of the remove button.
+          * @default "fa-solid:times-circle"
+         */
+        "removeIcon"?: string;
+        /**
+          * Style class of the chip.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     interface AnyConfirmDialog {
         /**
@@ -8534,6 +8826,11 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * How the selected values are shown: a comma separated list, or removable chips (Backspace removes the last chip while the field has focus).
+          * @default "comma"
+         */
+        "display"?: "comma" | "chip";
+        /**
           * Icon class of the dropdown icon
           * @default "fa-solid:chevron-down"
          */
@@ -9480,6 +9777,62 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
+     * Tag is a small label that shows a status or a category.
+     */
+    interface AnyTag {
+        /**
+          * Inline style of the tag.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown before the value, for example `fa-solid:check`.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Pass Through options for the tag sections.
+          * @default null
+         */
+        "pt"?: AnyTagPassThroughOptions;
+        /**
+          * Uses fully rounded (pill) corners.
+          * @default false
+         */
+        "rounded"?: boolean;
+        /**
+          * Color of the tag; every severity is readable in light and dark themes.
+          * @default "primary"
+         */
+        "severity"?: | "primary"
+    | "secondary"
+    | "success"
+    | "info"
+    | "warn"
+    | "danger"
+    | "contrast";
+        /**
+          * Style class of the tag.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Text of the tag.
+          * @default null
+         */
+        "value"?: string;
+    }
+    /**
      * Toast renders messages shown through the shared `toast` store.
      */
     interface AnyToast {
@@ -10098,6 +10451,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ChipDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ConfirmDialogBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -10380,6 +10737,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface MsChips {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface MsTemplate {
         "textId"?: string;
         "textTitle"?: string;
@@ -10483,6 +10844,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface TabViewProgrammatic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface TagDemo {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -10650,6 +11015,20 @@ declare namespace LocalJSX {
         "readonly": boolean;
         "styleClass": string;
         "value": string;
+    }
+    interface AnyChipAttributes {
+        "label": string;
+        "icon": string;
+        "image": string;
+        "imageAlt": string;
+        "removable": boolean;
+        "removeIcon": string;
+        "removeAriaLabel": string;
+        "disabled": boolean;
+        "anyTabIndex": number;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
     }
     interface AnyConfirmDialogAttributes {
         "visible": boolean;
@@ -10971,6 +11350,7 @@ declare namespace LocalJSX {
         "value": string;
         "showToggleAll": boolean;
         "showClear": boolean;
+        "display": "comma" | "chip";
     }
     interface AnyOverlayAttributes {
         "autoZIndex": boolean;
@@ -11107,6 +11487,21 @@ declare namespace LocalJSX {
     }
     interface AnyTabViewAttributes {
         "activeIndex": number;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
+    interface AnyTagAttributes {
+        "value": string;
+        "severity": | "primary"
+    | "secondary"
+    | "success"
+    | "info"
+    | "warn"
+    | "danger"
+    | "contrast";
+        "rounded": boolean;
+        "icon": string;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -11308,6 +11703,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface CheckboxReadonlyAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ChipDemoAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -11558,6 +11957,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface MsChipsAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface MsTemplateAttributes {
         "textId": string;
         "textTitle": string;
@@ -11657,6 +12060,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface TagDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ToastExamplesAttributes {
         "textId": string;
     }
@@ -11705,6 +12112,7 @@ declare namespace LocalJSX {
         "any-breadcrumb": Omit<AnyBreadcrumb, keyof AnyBreadcrumbAttributes> & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes]?: AnyBreadcrumb[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `attr:${K}`]?: AnyBreadcrumbAttributes[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `prop:${K}`]?: AnyBreadcrumb[K] };
         "any-button": Omit<AnyButton, keyof AnyButtonAttributes> & { [K in keyof AnyButton & keyof AnyButtonAttributes]?: AnyButton[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `attr:${K}`]?: AnyButtonAttributes[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `prop:${K}`]?: AnyButton[K] };
         "any-checkbox": Omit<AnyCheckbox, keyof AnyCheckboxAttributes> & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes]?: AnyCheckbox[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `attr:${K}`]?: AnyCheckboxAttributes[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `prop:${K}`]?: AnyCheckbox[K] };
+        "any-chip": Omit<AnyChip, keyof AnyChipAttributes> & { [K in keyof AnyChip & keyof AnyChipAttributes]?: AnyChip[K] } & { [K in keyof AnyChip & keyof AnyChipAttributes as `attr:${K}`]?: AnyChipAttributes[K] } & { [K in keyof AnyChip & keyof AnyChipAttributes as `prop:${K}`]?: AnyChip[K] };
         "any-confirm-dialog": Omit<AnyConfirmDialog, keyof AnyConfirmDialogAttributes> & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes]?: AnyConfirmDialog[K] } & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes as `attr:${K}`]?: AnyConfirmDialogAttributes[K] } & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes as `prop:${K}`]?: AnyConfirmDialog[K] };
         "any-contextmenu": Omit<AnyContextmenu, keyof AnyContextmenuAttributes> & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes]?: AnyContextmenu[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `attr:${K}`]?: AnyContextmenuAttributes[K] } & { [K in keyof AnyContextmenu & keyof AnyContextmenuAttributes as `prop:${K}`]?: AnyContextmenu[K] };
         "any-data-table": Omit<AnyDataTable, keyof AnyDataTableAttributes> & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes]?: AnyDataTable[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `attr:${K}`]?: AnyDataTableAttributes[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `prop:${K}`]?: AnyDataTable[K] };
@@ -11732,6 +12140,7 @@ declare namespace LocalJSX {
         "any-slider": Omit<AnySlider, keyof AnySliderAttributes> & { [K in keyof AnySlider & keyof AnySliderAttributes]?: AnySlider[K] } & { [K in keyof AnySlider & keyof AnySliderAttributes as `attr:${K}`]?: AnySliderAttributes[K] } & { [K in keyof AnySlider & keyof AnySliderAttributes as `prop:${K}`]?: AnySlider[K] };
         "any-tab-panel": Omit<AnyTabPanel, keyof AnyTabPanelAttributes> & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes]?: AnyTabPanel[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `attr:${K}`]?: AnyTabPanelAttributes[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `prop:${K}`]?: AnyTabPanel[K] };
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
+        "any-tag": Omit<AnyTag, keyof AnyTagAttributes> & { [K in keyof AnyTag & keyof AnyTagAttributes]?: AnyTag[K] } & { [K in keyof AnyTag & keyof AnyTagAttributes as `attr:${K}`]?: AnyTagAttributes[K] } & { [K in keyof AnyTag & keyof AnyTagAttributes as `prop:${K}`]?: AnyTag[K] };
         "any-toast": Omit<AnyToast, keyof AnyToastAttributes> & { [K in keyof AnyToast & keyof AnyToastAttributes]?: AnyToast[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `attr:${K}`]?: AnyToastAttributes[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `prop:${K}`]?: AnyToast[K] };
         "any-toggle-button": Omit<AnyToggleButton, keyof AnyToggleButtonAttributes> & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes]?: AnyToggleButton[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `attr:${K}`]?: AnyToggleButtonAttributes[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `prop:${K}`]?: AnyToggleButton[K] };
         "any-tooltip": Omit<AnyTooltip, keyof AnyTooltipAttributes> & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes]?: AnyTooltip[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `attr:${K}`]?: AnyTooltipAttributes[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `prop:${K}`]?: AnyTooltip[K] };
@@ -11770,6 +12179,7 @@ declare namespace LocalJSX {
         "checkbox-label": Omit<CheckboxLabel, keyof CheckboxLabelAttributes> & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes]?: CheckboxLabel[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `attr:${K}`]?: CheckboxLabelAttributes[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `prop:${K}`]?: CheckboxLabel[K] };
         "checkbox-pt-demo": Omit<CheckboxPtDemo, keyof CheckboxPtDemoAttributes> & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes]?: CheckboxPtDemo[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `attr:${K}`]?: CheckboxPtDemoAttributes[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `prop:${K}`]?: CheckboxPtDemo[K] };
         "checkbox-readonly": Omit<CheckboxReadonly, keyof CheckboxReadonlyAttributes> & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes]?: CheckboxReadonly[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `attr:${K}`]?: CheckboxReadonlyAttributes[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `prop:${K}`]?: CheckboxReadonly[K] };
+        "chip-demo": Omit<ChipDemo, keyof ChipDemoAttributes> & { [K in keyof ChipDemo & keyof ChipDemoAttributes]?: ChipDemo[K] } & { [K in keyof ChipDemo & keyof ChipDemoAttributes as `attr:${K}`]?: ChipDemoAttributes[K] } & { [K in keyof ChipDemo & keyof ChipDemoAttributes as `prop:${K}`]?: ChipDemo[K] };
         "confirm-dialog-basic": Omit<ConfirmDialogBasic, keyof ConfirmDialogBasicAttributes> & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes]?: ConfirmDialogBasic[K] } & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes as `attr:${K}`]?: ConfirmDialogBasicAttributes[K] } & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes as `prop:${K}`]?: ConfirmDialogBasic[K] };
         "confirm-dialog-controlled": Omit<ConfirmDialogControlled, keyof ConfirmDialogControlledAttributes> & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes]?: ConfirmDialogControlled[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `attr:${K}`]?: ConfirmDialogControlledAttributes[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `prop:${K}`]?: ConfirmDialogControlled[K] };
         "confirm-dialog-danger": Omit<ConfirmDialogDanger, keyof ConfirmDialogDangerAttributes> & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes]?: ConfirmDialogDanger[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `attr:${K}`]?: ConfirmDialogDangerAttributes[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `prop:${K}`]?: ConfirmDialogDanger[K] };
@@ -11843,6 +12253,7 @@ declare namespace LocalJSX {
         "menubar-commands": MenubarCommands;
         "menubar-examples": Omit<MenubarExamples, keyof MenubarExamplesAttributes> & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes]?: MenubarExamples[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `attr:${K}`]?: MenubarExamplesAttributes[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `prop:${K}`]?: MenubarExamples[K] };
         "ms-basic": Omit<MsBasic, keyof MsBasicAttributes> & { [K in keyof MsBasic & keyof MsBasicAttributes]?: MsBasic[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `attr:${K}`]?: MsBasicAttributes[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `prop:${K}`]?: MsBasic[K] };
+        "ms-chips": Omit<MsChips, keyof MsChipsAttributes> & { [K in keyof MsChips & keyof MsChipsAttributes]?: MsChips[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `attr:${K}`]?: MsChipsAttributes[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `prop:${K}`]?: MsChips[K] };
         "ms-template": Omit<MsTemplate, keyof MsTemplateAttributes> & { [K in keyof MsTemplate & keyof MsTemplateAttributes]?: MsTemplate[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `attr:${K}`]?: MsTemplateAttributes[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `prop:${K}`]?: MsTemplate[K] };
         "ms-virtual": Omit<MsVirtual, keyof MsVirtualAttributes> & { [K in keyof MsVirtual & keyof MsVirtualAttributes]?: MsVirtual[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `attr:${K}`]?: MsVirtualAttributes[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `prop:${K}`]?: MsVirtual[K] };
         "paginator-basic": Omit<PaginatorBasic, keyof PaginatorBasicAttributes> & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes]?: PaginatorBasic[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `attr:${K}`]?: PaginatorBasicAttributes[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `prop:${K}`]?: PaginatorBasic[K] };
@@ -11870,6 +12281,7 @@ declare namespace LocalJSX {
         "tab-view-basic": Omit<TabViewBasic, keyof TabViewBasicAttributes> & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes]?: TabViewBasic[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `attr:${K}`]?: TabViewBasicAttributes[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `prop:${K}`]?: TabViewBasic[K] };
         "tab-view-disabled": Omit<TabViewDisabled, keyof TabViewDisabledAttributes> & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes]?: TabViewDisabled[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `attr:${K}`]?: TabViewDisabledAttributes[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `prop:${K}`]?: TabViewDisabled[K] };
         "tab-view-programmatic": Omit<TabViewProgrammatic, keyof TabViewProgrammaticAttributes> & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes]?: TabViewProgrammatic[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `attr:${K}`]?: TabViewProgrammaticAttributes[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `prop:${K}`]?: TabViewProgrammatic[K] };
+        "tag-demo": Omit<TagDemo, keyof TagDemoAttributes> & { [K in keyof TagDemo & keyof TagDemoAttributes]?: TagDemo[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `attr:${K}`]?: TagDemoAttributes[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `prop:${K}`]?: TagDemo[K] };
         "toast-basic": ToastBasic;
         "toast-examples": Omit<ToastExamples, keyof ToastExamplesAttributes> & { [K in keyof ToastExamples & keyof ToastExamplesAttributes]?: ToastExamples[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `attr:${K}`]?: ToastExamplesAttributes[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `prop:${K}`]?: ToastExamples[K] };
         "toast-positions": ToastPositions;
@@ -11917,6 +12329,11 @@ declare module "@stencil/core" {
              * Checkbox is an extension to the standard checkbox element with theming.
              */
             "any-checkbox": LocalJSX.IntrinsicElements["any-checkbox"] & JSXBase.HTMLAttributes<HTMLAnyCheckboxElement>;
+            /**
+             * Chip shows a compact value, such as a selected item or an applied filter,
+             * optionally with an icon or image and a remove action.
+             */
+            "any-chip": LocalJSX.IntrinsicElements["any-chip"] & JSXBase.HTMLAttributes<HTMLAnyChipElement>;
             "any-confirm-dialog": LocalJSX.IntrinsicElements["any-confirm-dialog"] & JSXBase.HTMLAttributes<HTMLAnyConfirmDialogElement>;
             /**
              * ContextMenu opens a menu at the pointer position, usually on right click.
@@ -12000,6 +12417,10 @@ declare module "@stencil/core" {
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
             /**
+             * Tag is a small label that shows a status or a category.
+             */
+            "any-tag": LocalJSX.IntrinsicElements["any-tag"] & JSXBase.HTMLAttributes<HTMLAnyTagElement>;
+            /**
              * Toast renders messages shown through the shared `toast` store.
              */
             "any-toast": LocalJSX.IntrinsicElements["any-toast"] & JSXBase.HTMLAttributes<HTMLAnyToastElement>;
@@ -12059,6 +12480,7 @@ declare module "@stencil/core" {
             "checkbox-label": LocalJSX.IntrinsicElements["checkbox-label"] & JSXBase.HTMLAttributes<HTMLCheckboxLabelElement>;
             "checkbox-pt-demo": LocalJSX.IntrinsicElements["checkbox-pt-demo"] & JSXBase.HTMLAttributes<HTMLCheckboxPtDemoElement>;
             "checkbox-readonly": LocalJSX.IntrinsicElements["checkbox-readonly"] & JSXBase.HTMLAttributes<HTMLCheckboxReadonlyElement>;
+            "chip-demo": LocalJSX.IntrinsicElements["chip-demo"] & JSXBase.HTMLAttributes<HTMLChipDemoElement>;
             "confirm-dialog-basic": LocalJSX.IntrinsicElements["confirm-dialog-basic"] & JSXBase.HTMLAttributes<HTMLConfirmDialogBasicElement>;
             "confirm-dialog-controlled": LocalJSX.IntrinsicElements["confirm-dialog-controlled"] & JSXBase.HTMLAttributes<HTMLConfirmDialogControlledElement>;
             "confirm-dialog-danger": LocalJSX.IntrinsicElements["confirm-dialog-danger"] & JSXBase.HTMLAttributes<HTMLConfirmDialogDangerElement>;
@@ -12132,6 +12554,7 @@ declare module "@stencil/core" {
             "menubar-commands": LocalJSX.IntrinsicElements["menubar-commands"] & JSXBase.HTMLAttributes<HTMLMenubarCommandsElement>;
             "menubar-examples": LocalJSX.IntrinsicElements["menubar-examples"] & JSXBase.HTMLAttributes<HTMLMenubarExamplesElement>;
             "ms-basic": LocalJSX.IntrinsicElements["ms-basic"] & JSXBase.HTMLAttributes<HTMLMsBasicElement>;
+            "ms-chips": LocalJSX.IntrinsicElements["ms-chips"] & JSXBase.HTMLAttributes<HTMLMsChipsElement>;
             "ms-template": LocalJSX.IntrinsicElements["ms-template"] & JSXBase.HTMLAttributes<HTMLMsTemplateElement>;
             "ms-virtual": LocalJSX.IntrinsicElements["ms-virtual"] & JSXBase.HTMLAttributes<HTMLMsVirtualElement>;
             "paginator-basic": LocalJSX.IntrinsicElements["paginator-basic"] & JSXBase.HTMLAttributes<HTMLPaginatorBasicElement>;
@@ -12159,6 +12582,7 @@ declare module "@stencil/core" {
             "tab-view-basic": LocalJSX.IntrinsicElements["tab-view-basic"] & JSXBase.HTMLAttributes<HTMLTabViewBasicElement>;
             "tab-view-disabled": LocalJSX.IntrinsicElements["tab-view-disabled"] & JSXBase.HTMLAttributes<HTMLTabViewDisabledElement>;
             "tab-view-programmatic": LocalJSX.IntrinsicElements["tab-view-programmatic"] & JSXBase.HTMLAttributes<HTMLTabViewProgrammaticElement>;
+            "tag-demo": LocalJSX.IntrinsicElements["tag-demo"] & JSXBase.HTMLAttributes<HTMLTagDemoElement>;
             "toast-basic": LocalJSX.IntrinsicElements["toast-basic"] & JSXBase.HTMLAttributes<HTMLToastBasicElement>;
             "toast-examples": LocalJSX.IntrinsicElements["toast-examples"] & JSXBase.HTMLAttributes<HTMLToastExamplesElement>;
             "toast-positions": LocalJSX.IntrinsicElements["toast-positions"] & JSXBase.HTMLAttributes<HTMLToastPositionsElement>;

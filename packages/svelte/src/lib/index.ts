@@ -40,3 +40,5 @@ export { default as AnyAutocomplete } from "./components/AnyAutocomplete.svelte"
 export { default as AnySelectButton } from "./components/AnySelectButton.svelte";
 export { default as AnyToggleButton } from "./components/AnyToggleButton.svelte";
 export { default as AnySlider } from "./components/AnySlider.svelte";
+export { default as AnyTag } from "./components/AnyTag.svelte";
+export { default as AnyChip } from "./components/AnyChip.svelte";

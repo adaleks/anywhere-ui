@@ -27,6 +27,7 @@ graph TD;
   ms-basic --> app-docsectiontext
   ms-basic --> any-multiselect
   ms-basic --> app-code
+  any-multiselect --> any-chip
   any-multiselect --> any-overlay
   any-multiselect --> any-listbox
   any-listbox --> any-checkbox

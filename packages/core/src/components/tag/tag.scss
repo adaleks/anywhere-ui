@@ -1,0 +1,96 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --tagColor: Base color of the tag; set per severity.
+    * @prop --tagBg: Background of the tag.
+    * @prop --tagTextColor: Text color of the tag.
+    * @prop --tagPadding: Padding of the tag.
+    * @prop --tagFontSize: Font size of the tag.
+    * @prop --tagBorderRadius: Corner radius of the tag.
+    */
+  --tagColor: var(--primaryColor, #6366f1);
+  // A tinted background with a darkened (light theme) or lightened (dark
+  // theme) text keeps every severity readable: plain white text on the
+  // theme's success/info colors does not reach 4.5:1.
+  --tagBg: color-mix(in srgb, var(--tagColor) 16%, var(--surface-card, #ffffff));
+  --tagTextColor: color-mix(in srgb, var(--tagColor) 45%, var(--text-color, #212529));
+  --tagPadding: 0.25rem 0.5rem;
+  --tagFontSize: 0.75rem;
+  --tagBorderRadius: var(--borderRadius, 6px);
+
+  display: inline-block;
+  vertical-align: middle;
+}
+
+:host([severity="secondary"]) {
+  --tagColor: var(--secondaryButtonBg, #64748b);
+}
+
+:host([severity="success"]) {
+  --tagColor: var(--successButtonBg, #22c55e);
+}
+
+:host([severity="info"]) {
+  --tagColor: var(--infoButtonBg, #0ea5e9);
+}
+
+:host([severity="warn"]) {
+  --tagColor: var(--warningButtonBg, #f59e0b);
+}
+
+:host([severity="danger"]) {
+  --tagColor: var(--dangerButtonBg, #ef4444);
+}
+
+:host([severity="contrast"]) {
+  --tagBg: var(--text-color, #212529);
+  --tagTextColor: var(--surface-card, #ffffff);
+}
+
+.any-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  box-sizing: border-box;
+  padding: var(--tagPadding);
+  border-radius: var(--tagBorderRadius);
+  background: var(--tagBg);
+  color: var(--tagTextColor);
+  font-size: var(--tagFontSize);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.any-tag-rounded {
+  border-radius: 10rem;
+}
+
+.any-tag-icon {
+  display: inline-flex;
+  font-size: 0.75rem;
+}
+
+.any-tag-icon:empty {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.any-tag-icon ::slotted(svg),
+.any-tag-icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+:host(.any-unstyled) {
+  .any-tag {
+    padding: 0 0.25rem;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-weight: inherit;
+  }
+}

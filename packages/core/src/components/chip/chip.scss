@@ -1,0 +1,128 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --chipBg: Background of the chip.
+    * @prop --chipTextColor: Text color of the chip.
+    * @prop --chipPadding: Padding of the chip.
+    * @prop --chipBorderRadius: Corner radius of the chip.
+    * @prop --chipImageSize: Width and height of the chip image.
+    * @prop --chipMinHeight: Minimum height of the chip.
+    */
+  --chipBg: color-mix(in srgb, var(--text-color, #212529) 9%, var(--surface-card, #ffffff));
+  --chipTextColor: var(--text-color, #212529);
+  --chipPadding: 0.25rem 0.75rem;
+  --chipBorderRadius: 1rem;
+  --chipImageSize: 2rem;
+  --chipMinHeight: 2rem;
+
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.any-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--chipMinHeight);
+  padding: var(--chipPadding);
+  border-radius: var(--chipBorderRadius);
+  background: var(--chipBg);
+  color: var(--chipTextColor);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.any-chip-image {
+  padding-left: 0;
+}
+
+.any-chip-img {
+  width: var(--chipImageSize);
+  height: var(--chipImageSize);
+  margin-top: -0.25rem;
+  margin-bottom: -0.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.any-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.any-chip-icon,
+.any-chip-remove-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.any-chip-icon:empty,
+.any-chip-remove-icon:empty {
+  width: 1rem;
+  height: 1rem;
+}
+
+.any-chip-remove-icon {
+  margin-right: -0.25rem;
+  border-radius: 50%;
+  color: var(--text-color-secondary, #6c757d);
+  cursor: pointer;
+  transition: var(--formElementTransition);
+}
+
+.any-chip:not(.any-disabled) .any-chip-remove-icon:hover {
+  color: var(--text-color, #212529);
+}
+
+.any-chip-remove-icon:focus {
+  outline: none;
+}
+
+.any-chip-remove-icon:focus-visible {
+  outline: var(--focusOutline, 2px solid var(--primaryColor));
+  outline-offset: 2px;
+  box-shadow: var(--focusShadow);
+}
+
+.any-chip.any-disabled {
+  opacity: var(--disabledOpacity, 0.6);
+}
+
+.any-chip.any-disabled .any-chip-remove-icon {
+  cursor: default;
+}
+
+:host(.any-unstyled) {
+  .any-chip {
+    min-height: 0;
+    padding: 0 0.25rem;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .any-chip-remove-icon {
+    color: inherit;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-chip-remove-icon {
+    transition: none;
+  }
+}

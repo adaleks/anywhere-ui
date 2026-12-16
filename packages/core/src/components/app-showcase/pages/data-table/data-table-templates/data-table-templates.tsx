@@ -19,12 +19,22 @@ export class DataTableTemplates {
   {
     field: "name",
     header: "Name",
-    body: (row) => \`<strong>\${row.name}</strong>\`,
+    // A body template returns text or a DOM node.
+    body: (row) => {
+      const strong = document.createElement("strong");
+      strong.textContent = row.name;
+      return strong;
+    },
   },
   {
     field: "role",
     header: "Role",
-    body: (row) => \`<span class="role">\${row.role}</span>\`,
+    body: (row) => {
+      const role = document.createElement("span");
+      role.className = "role";
+      role.textContent = row.role;
+      return role;
+    },
   },
   { field: "status", header: "Status" },
 ];

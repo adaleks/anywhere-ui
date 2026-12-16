@@ -222,6 +222,18 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "report", description: "Current-page report" },
   ],
   "any-badge": [{ name: "root", description: "Badge host" }],
+  "any-tag": [
+    { name: "root", description: "Tag element" },
+    { name: "icon", description: "Icon" },
+    { name: "label", description: "Value or slotted content" },
+  ],
+  "any-chip": [
+    { name: "root", description: "Chip element" },
+    { name: "image", description: "Image" },
+    { name: "icon", description: "Icon" },
+    { name: "label", description: "Label or slotted content" },
+    { name: "removeIcon", description: "Remove button" },
+  ],
   "any-ripple-effect": [
     { name: "root", description: "Ripple host" },
     { name: "ink", description: "Ink element" },

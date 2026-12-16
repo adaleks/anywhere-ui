@@ -175,6 +175,20 @@ export const COMPONENTS = [
     description: "Small status indicator, inline or positioned on an element.",
   },
   {
+    name: "Tag",
+    path: "/tag",
+    category: "Misc",
+    icon: "fa-solid:tags",
+    description: "Status and category labels in every severity, with icons and pill corners.",
+  },
+  {
+    name: "Chip",
+    path: "/chip",
+    category: "Misc",
+    icon: "fa-solid:user-tag",
+    description: "Compact values with an icon or image and an accessible remove action.",
+  },
+  {
     name: "RippleEffect",
     path: "/ripple-effect",
     category: "Ripple",

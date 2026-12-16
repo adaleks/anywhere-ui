@@ -124,6 +124,10 @@ Change the component sources or `stencil.config.ts` and rebuild instead.
 - Tag `any-<name>`, `shadow: true`, `styleUrl: "<name>.scss"`, class `Any<Name>`, root wrapper
   `any-element` + `any-component`, CSS classes prefixed `any-`, exposed CSS shadow parts named `any-*`.
 - Props are documented with JSDoc comments — these become the generated readmes and `docs.json`.
+- Never name a component method or prop after an `HTMLElement`/`Object` member (`remove`, `focus`,
+  `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced
+  `Element.remove()` and the vdom could no longer unmount the element. Props starting with `on`
+  (`onLabel`) are treated as event listeners and break the React wrappers.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in
   `vueComponentModels` in `stencil.config.ts` and must match the emitted event name (`valueChange`)
   and target prop (`value` / `checked`).

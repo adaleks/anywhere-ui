@@ -1378,3 +1378,77 @@
   color: var(--text-color-secondary);
   font-size: 0.85rem;
 }
+
+.pt-mock-tag,
+.pt-mock-chips {
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: auto;
+  max-width: none;
+  padding: 0.25rem 0.6rem;
+  border-radius: 10rem;
+  background: color-mix(in srgb, var(--successButtonBg, #22c55e) 16%, var(--surface-card, #fff));
+  color: color-mix(in srgb, var(--successButtonBg, #22c55e) 45%, var(--text-color, #212529));
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pt-mock-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: auto;
+  max-width: 100%;
+}
+
+.pt-mock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  box-sizing: border-box;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--text-color, #212529) 9%, var(--surface-card, #fff));
+  color: var(--text-color);
+  font-size: 0.875rem;
+}
+
+.pt-mock-chip:first-child {
+  padding-left: 0;
+}
+
+.pt-mock-chip__image {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem 0;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pt-mock-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--text-color-secondary);
+  color: var(--surface-card, #fff);
+  font-size: 0.75rem;
+  line-height: 1;
+}

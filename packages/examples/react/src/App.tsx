@@ -10,6 +10,8 @@ import {
   AnySelectButton,
   AnyToggleButton,
   AnySlider,
+  AnyTag,
+  AnyChip,
   AnyInputText,
   AnyInputTextarea,
   AnyListbox,
@@ -97,6 +99,15 @@ export default function App() {
             append(section.id, "aOnQuery", event.detail ?? {}),
         }
       : {}),
+    ...(section.id === "chip"
+      ? {
+          onAOnRemove: (event: CustomEvent) => {
+            // Keep the chip in the playground; only log the event.
+            event.preventDefault();
+            append(section.id, "aOnRemove", { label: event.detail?.label });
+          },
+        }
+      : {}),
     ...(section.id === "slider"
       ? {
           onSlideEnd: (event: CustomEvent) =>
@@ -124,6 +135,10 @@ export default function App() {
         return <AnyInputSwitch {...props} {...handlers} />;
       case "select-button":
         return <AnySelectButton {...props} {...handlers} />;
+      case "tag":
+        return <AnyTag {...props} />;
+      case "chip":
+        return <AnyChip {...props} {...handlers} />;
       case "slider":
         return <AnySlider {...props} {...handlers} />;
       case "toggle-button":

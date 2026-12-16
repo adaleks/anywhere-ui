@@ -27,6 +27,7 @@ graph TD;
   ms-virtual --> app-docsectiontext
   ms-virtual --> any-multiselect
   ms-virtual --> app-code
+  any-multiselect --> any-chip
   any-multiselect --> any-overlay
   any-multiselect --> any-listbox
   any-listbox --> any-checkbox

@@ -370,6 +370,41 @@ export declare interface AnyCheckbox extends Components.AnyCheckbox {
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-chip',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled'],
+  outputs: ['aOnRemove'],
+  standalone: false
+})
+export class AnyChip {
+  protected el: HTMLAnyChipElement;
+  @Output() aOnRemove = new EventEmitter<AnyChipCustomEvent<IAnyChipChipRemoveEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyChipCustomEvent } from '@anywhere-ui/core';
+import type { ChipRemoveEvent as IAnyChipChipRemoveEvent } from '@anywhere-ui/core';
+
+export declare interface AnyChip extends Components.AnyChip {
+  /**
+   * Emitted when the remove button is clicked or activated with Enter,
+Space, Backspace or Delete. The chip hides itself unless the event is
+cancelled with `preventDefault()`, for example when a list re-renders it.
+   */
+  aOnRemove: EventEmitter<AnyChipCustomEvent<IAnyChipChipRemoveEvent>>;
+}
+
+
+@ProxyCmp({
   inputs: ['acceptLabel', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible']
 })
 @Component({
@@ -988,7 +1023,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'display', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   methods: ['open', 'close']
 })
 @Component({
@@ -996,7 +1031,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'display', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
   standalone: false
 })
@@ -1460,6 +1495,29 @@ export class AnyTabView {
 
 
 export declare interface AnyTabView extends Components.AnyTabView {}
+
+
+@ProxyCmp({
+  inputs: ['anyStyle', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value']
+})
+@Component({
+  selector: 'any-tag',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value'],
+  standalone: false
+})
+export class AnyTag {
+  protected el: HTMLAnyTagElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyTag extends Components.AnyTag {}
 
 
 @ProxyCmp({
@@ -2460,6 +2518,29 @@ export declare interface CheckboxReadonly extends Components.CheckboxReadonly {
 
   valueChange: EventEmitter<CheckboxReadonlyCustomEvent<boolean>>;
 }
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'chip-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ChipDemo {
+  protected el: HTMLChipDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ChipDemo extends Components.ChipDemo {}
 
 
 @ProxyCmp({
@@ -4135,6 +4216,29 @@ export declare interface MsBasic extends Components.MsBasic {}
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'ms-chips',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class MsChips {
+  protected el: HTMLMsChipsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface MsChips extends Components.MsChips {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'ms-template',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -4748,6 +4852,29 @@ export class TabViewProgrammatic {
 
 
 export declare interface TabViewProgrammatic extends Components.TabViewProgrammatic {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'tag-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class TagDemo {
+  protected el: HTMLTagDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface TagDemo extends Components.TagDemo {}
 
 
 @ProxyCmp({

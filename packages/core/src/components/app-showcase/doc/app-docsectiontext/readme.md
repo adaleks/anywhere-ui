@@ -57,6 +57,7 @@
  - [checkbox-label](../../pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
+ - [chip-demo](../../pages/chip/chip-demo)
  - [confirm-dialog-basic](../../pages/confirm-dialog/confirm-dialog-basic)
  - [confirm-dialog-controlled](../../pages/confirm-dialog/confirm-dialog-controlled)
  - [confirm-dialog-danger](../../pages/confirm-dialog/confirm-dialog-danger)
@@ -130,6 +131,7 @@
  - [menubar-commands](../../pages/menubar/menubar-commands)
  - [menubar-examples](../../pages/menubar/menubar-examples)
  - [ms-basic](../../pages/multiselect/ms-basic)
+ - [ms-chips](../../pages/multiselect/ms-chips)
  - [ms-template](../../pages/multiselect/ms-template)
  - [ms-virtual](../../pages/multiselect/ms-virtual)
  - [paginator-basic](../../pages/paginator/paginator-basic)
@@ -157,6 +159,7 @@
  - [tab-view-basic](../../pages/tab-view/tab-view-basic)
  - [tab-view-disabled](../../pages/tab-view/tab-view-disabled)
  - [tab-view-programmatic](../../pages/tab-view/tab-view-programmatic)
+ - [tag-demo](../../pages/tag/tag-demo)
  - [toast-basic](../../pages/toast/toast-basic)
  - [toast-examples](../../pages/toast/toast-examples)
  - [toast-positions](../../pages/toast/toast-positions)
@@ -202,6 +205,7 @@ graph TD;
   checkbox-label --> app-docsectiontext
   checkbox-pt-demo --> app-docsectiontext
   checkbox-readonly --> app-docsectiontext
+  chip-demo --> app-docsectiontext
   confirm-dialog-basic --> app-docsectiontext
   confirm-dialog-controlled --> app-docsectiontext
   confirm-dialog-danger --> app-docsectiontext
@@ -275,6 +279,7 @@ graph TD;
   menubar-commands --> app-docsectiontext
   menubar-examples --> app-docsectiontext
   ms-basic --> app-docsectiontext
+  ms-chips --> app-docsectiontext
   ms-template --> app-docsectiontext
   ms-virtual --> app-docsectiontext
   paginator-basic --> app-docsectiontext
@@ -302,6 +307,7 @@ graph TD;
   tab-view-basic --> app-docsectiontext
   tab-view-disabled --> app-docsectiontext
   tab-view-programmatic --> app-docsectiontext
+  tag-demo --> app-docsectiontext
   toast-basic --> app-docsectiontext
   toast-examples --> app-docsectiontext
   toast-positions --> app-docsectiontext

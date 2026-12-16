@@ -11,40 +11,41 @@ MultiSelect is used to select multiple items from a collection.
 
 ## Properties
 
-| Property              | Attribute               | Description                                                                                   | Type                               | Default                                        |
-| --------------------- | ----------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------- |
-| `anyStyle`            | `any-style`             | Inline style of the element                                                                   | `any`                              | `null`                                         |
-| `anyTabIndex`         | `any-tab-index`         | Index of the element in tabbing order                                                         | `number`                           | `0`                                            |
-| `checkbox`            | `checkbox`              | When specified, allows selecting items with checkboxes                                        | `boolean`                          | `true`                                         |
-| `clearIcon`           | `clear-icon`            | Icon class of the dropdown clear icon                                                         | `string`                           | `"fa-solid:times"`                             |
-| `dataKey`             | `data-key`              | A property to uniquely identify a value in options                                            | `string`                           | `null`                                         |
-| `defaultLabel`        | `default-label`         | When specified, allows selecting items with checkboxes                                        | `string`                           | `this._translations?.[TranslationKeys.CHOOSE]` |
-| `disabled`            | `disabled`              | When present, it specifies that the element should be disabled                                | `boolean`                          | `false`                                        |
-| `dropdownIcon`        | `dropdown-icon`         | Icon class of the dropdown icon                                                               | `string`                           | `"fa-solid:chevron-down"`                      |
-| `externalStyles`      | --                      | External styles adopted into this component's shadow root.                                    | `AnywhereStyle[]`                  | `null`                                         |
-| `filter`              | `filter`                | When specified, displays a filter input at header                                             | `boolean`                          | `true`                                         |
-| `group`               | `group`                 | Whether to display options as grouped when nested options are provided                        | `boolean`                          | `false`                                        |
-| `helperText`          | `helper-text`           | Helper or error message shown below the multiselect.                                          | `string`                           | `undefined`                                    |
-| `hideAnimation`       | `hide-animation`        | Transition options for the hide animation.                                                    | `string`                           | `"fadeScaleOut"`                               |
-| `inputId`             | `input-id`              | Identifier of the focus input to match a label defined for the component.                     | `string`                           | `` `any-ms-${multiselectIds++}` ``             |
-| `invalid`             | `invalid`               | Marks the multiselect as invalid and styles the helper text as an error.                      | `boolean`                          | `false`                                        |
-| `isOpened`            | `is-opened`             | Controls overlay visibility.                                                                  | `boolean`                          | `false`                                        |
-| `name`                | `name`                  | Name of the dropdown input.                                                                   | `string`                           | `this.inputId`                                 |
-| `optionGroupChildren` | `option-group-children` | Name of the options field of an option group.                                                 | `string`                           | `"items"`                                      |
-| `optionLabel`         | `option-label`          | Name of the label field of an option                                                          | `string`                           | `"label"`                                      |
-| `optionValue`         | `option-value`          | Name of the value field of an option                                                          | `string`                           | `"value"`                                      |
-| `options`             | --                      | An array of objects to display as the available options.                                      | `any[]`                            | `null`                                         |
-| `panelScrollHeight`   | `panel-scroll-height`   | Height of the viewport in pixels, a scrollbar is defined if height of list exceeds this value | `string`                           | `"200px"`                                      |
-| `placeholder`         | `placeholder`           | Default text to display when no option is selected                                            | `string`                           | `null`                                         |
-| `pt`                  | --                      | Pass Through options for the multiselect sections.                                            | `AnyMultiselectPassThroughOptions` | `null`                                         |
-| `readonly`            | `readonly`              | When present, it specifies that the element value cannot be changed                           | `boolean`                          | `false`                                        |
-| `required`            | `required`              | When present, the multiselect is required.                                                    | `boolean`                          | `false`                                        |
-| `showAnimation`       | `show-animation`        | Keyframe name for the show animation.                                                         | `string`                           | `"fadeScaleIn"`                                |
-| `showClear`           | `show-clear`            | When enabled, a clear icon is displayed to clear the value                                    | `boolean`                          | `false`                                        |
-| `showToggleAll`       | `show-toggle-all`       | Whether header checkbox is shown in multiple mode                                             | `boolean`                          | `true`                                         |
-| `unstyled`            | `unstyled`              | Removes the default styles. Falls back to the global `unstyled` config.                       | `boolean`                          | `undefined`                                    |
-| `value`               | `value`                 | Value of the dropdown list                                                                    | `any`                              | `null`                                         |
-| `virtualScroll`       | `virtual-scroll`        | When present, list virtual scroller is enabled                                                | `boolean`                          | `false`                                        |
+| Property              | Attribute               | Description                                                                                                                                | Type                               | Default                                        |
+| --------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- | ---------------------------------------------- |
+| `anyStyle`            | `any-style`             | Inline style of the element                                                                                                                | `any`                              | `null`                                         |
+| `anyTabIndex`         | `any-tab-index`         | Index of the element in tabbing order                                                                                                      | `number`                           | `0`                                            |
+| `checkbox`            | `checkbox`              | When specified, allows selecting items with checkboxes                                                                                     | `boolean`                          | `true`                                         |
+| `clearIcon`           | `clear-icon`            | Icon class of the dropdown clear icon                                                                                                      | `string`                           | `"fa-solid:times"`                             |
+| `dataKey`             | `data-key`              | A property to uniquely identify a value in options                                                                                         | `string`                           | `null`                                         |
+| `defaultLabel`        | `default-label`         | When specified, allows selecting items with checkboxes                                                                                     | `string`                           | `this._translations?.[TranslationKeys.CHOOSE]` |
+| `disabled`            | `disabled`              | When present, it specifies that the element should be disabled                                                                             | `boolean`                          | `false`                                        |
+| `display`             | `display`               | How the selected values are shown: a comma separated list, or removable chips (Backspace removes the last chip while the field has focus). | `"chip" \| "comma"`                | `"comma"`                                      |
+| `dropdownIcon`        | `dropdown-icon`         | Icon class of the dropdown icon                                                                                                            | `string`                           | `"fa-solid:chevron-down"`                      |
+| `externalStyles`      | --                      | External styles adopted into this component's shadow root.                                                                                 | `AnywhereStyle[]`                  | `null`                                         |
+| `filter`              | `filter`                | When specified, displays a filter input at header                                                                                          | `boolean`                          | `true`                                         |
+| `group`               | `group`                 | Whether to display options as grouped when nested options are provided                                                                     | `boolean`                          | `false`                                        |
+| `helperText`          | `helper-text`           | Helper or error message shown below the multiselect.                                                                                       | `string`                           | `undefined`                                    |
+| `hideAnimation`       | `hide-animation`        | Transition options for the hide animation.                                                                                                 | `string`                           | `"fadeScaleOut"`                               |
+| `inputId`             | `input-id`              | Identifier of the focus input to match a label defined for the component.                                                                  | `string`                           | `` `any-ms-${multiselectIds++}` ``             |
+| `invalid`             | `invalid`               | Marks the multiselect as invalid and styles the helper text as an error.                                                                   | `boolean`                          | `false`                                        |
+| `isOpened`            | `is-opened`             | Controls overlay visibility.                                                                                                               | `boolean`                          | `false`                                        |
+| `name`                | `name`                  | Name of the dropdown input.                                                                                                                | `string`                           | `this.inputId`                                 |
+| `optionGroupChildren` | `option-group-children` | Name of the options field of an option group.                                                                                              | `string`                           | `"items"`                                      |
+| `optionLabel`         | `option-label`          | Name of the label field of an option                                                                                                       | `string`                           | `"label"`                                      |
+| `optionValue`         | `option-value`          | Name of the value field of an option                                                                                                       | `string`                           | `"value"`                                      |
+| `options`             | --                      | An array of objects to display as the available options.                                                                                   | `any[]`                            | `null`                                         |
+| `panelScrollHeight`   | `panel-scroll-height`   | Height of the viewport in pixels, a scrollbar is defined if height of list exceeds this value                                              | `string`                           | `"200px"`                                      |
+| `placeholder`         | `placeholder`           | Default text to display when no option is selected                                                                                         | `string`                           | `null`                                         |
+| `pt`                  | --                      | Pass Through options for the multiselect sections.                                                                                         | `AnyMultiselectPassThroughOptions` | `null`                                         |
+| `readonly`            | `readonly`              | When present, it specifies that the element value cannot be changed                                                                        | `boolean`                          | `false`                                        |
+| `required`            | `required`              | When present, the multiselect is required.                                                                                                 | `boolean`                          | `false`                                        |
+| `showAnimation`       | `show-animation`        | Keyframe name for the show animation.                                                                                                      | `string`                           | `"fadeScaleIn"`                                |
+| `showClear`           | `show-clear`            | When enabled, a clear icon is displayed to clear the value                                                                                 | `boolean`                          | `false`                                        |
+| `showToggleAll`       | `show-toggle-all`       | Whether header checkbox is shown in multiple mode                                                                                          | `boolean`                          | `true`                                         |
+| `unstyled`            | `unstyled`              | Removes the default styles. Falls back to the global `unstyled` config.                                                                    | `boolean`                          | `undefined`                                    |
+| `value`               | `value`                 | Value of the dropdown list                                                                                                                 | `any`                              | `null`                                         |
+| `virtualScroll`       | `virtual-scroll`        | When present, list virtual scroller is enabled                                                                                             | `boolean`                          | `false`                                        |
 
 
 ## Events
@@ -117,17 +118,20 @@ Type: `Promise<void>`
 ### Used by
 
  - [ms-basic](../app-showcase/pages/multiselect/ms-basic)
+ - [ms-chips](../app-showcase/pages/multiselect/ms-chips)
  - [ms-template](../app-showcase/pages/multiselect/ms-template)
  - [ms-virtual](../app-showcase/pages/multiselect/ms-virtual)
 
 ### Depends on
 
+- [any-chip](../chip)
 - [any-overlay](../overlay)
 - [any-listbox](../listbox)
 
 ### Graph
 ```mermaid
 graph TD;
+  any-multiselect --> any-chip
   any-multiselect --> any-overlay
   any-multiselect --> any-listbox
   any-listbox --> any-checkbox
@@ -135,6 +139,7 @@ graph TD;
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
   ms-basic --> any-multiselect
+  ms-chips --> any-multiselect
   ms-template --> any-multiselect
   ms-virtual --> any-multiselect
   style any-multiselect fill:#f9f,stroke:#333,stroke-width:4px

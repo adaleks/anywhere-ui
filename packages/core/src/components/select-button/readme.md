@@ -83,6 +83,7 @@ Type: `Promise<void>`
 
  - [data-table-density](../app-showcase/pages/data-table/data-table-density)
  - [select-button-demo](../app-showcase/pages/select-button/select-button-demo)
+ - [tag-demo](../app-showcase/pages/tag/tag-demo)
 
 ### Depends on
 
@@ -94,6 +95,7 @@ graph TD;
   any-select-button --> any-toggle-button
   data-table-density --> any-select-button
   select-button-demo --> any-select-button
+  tag-demo --> any-select-button
   style any-select-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -11,6 +11,8 @@ import {
   AnySelectButton,
   AnyToggleButton,
   AnySlider,
+  AnyTag,
+  AnyChip,
   AnyInputText,
   AnyInputTextarea,
   AnyListbox,
@@ -49,6 +51,8 @@ const components: Record<string, any> = {
   "select-button": AnySelectButton,
   "toggle-button": AnyToggleButton,
   slider: AnySlider,
+  tag: AnyTag,
+  chip: AnyChip,
   checkbox: AnyCheckbox,
   "radio-button": AnyRadioGroup,
   dropdown: AnyDropdown,
@@ -156,6 +160,15 @@ const handleValue = (section: any, event: CustomEvent) => {
 const listeners = (section: any) => ({
   valueChange: (event: CustomEvent) => handleValue(section, event),
   aOnClick: (event: CustomEvent) => append(section.id, "aOnClick", event.detail ?? {}),
+  ...(section.id === "chip"
+    ? {
+        aOnRemove: (event: CustomEvent) => {
+          // Keep the chip in the playground; only log the event.
+          event.preventDefault();
+          append(section.id, "aOnRemove", { label: event.detail?.label });
+        },
+      }
+    : {}),
   ...(section.id === "slider"
     ? { slideEnd: (event: CustomEvent) => append(section.id, "slideEnd", event.detail ?? {}) }
     : {}),

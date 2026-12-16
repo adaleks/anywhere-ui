@@ -966,6 +966,139 @@ export const COMPONENT_API = {
       "valueChange"
     ]
   },
+  "any-chip": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "anyTabIndex",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "image",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "imageAlt",
+        "type": "string",
+        "default": "\"\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyChipPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyChipPassThroughOptions"
+        ]
+      },
+      {
+        "name": "removable",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "removeAriaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "removeIcon",
+        "type": "string",
+        "default": "\"fa-solid:times-circle\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      }
+    ],
+    "events": [
+      "aOnRemove"
+    ]
+  },
   "any-confirm-dialog": {
     "props": [
       {
@@ -3880,6 +4013,16 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "display",
+        "type": "\"chip\" | \"comma\"",
+        "default": "\"comma\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "dropdownIcon",
         "type": "string",
         "default": "\"fa-solid:chevron-down\"",
@@ -5463,6 +5606,98 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "boolean"
+        ]
+      }
+    ],
+    "events": []
+  },
+  "any-tag": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyTagPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyTagPassThroughOptions"
+        ]
+      },
+      {
+        "name": "rounded",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "severity",
+        "type": "\"contrast\" | \"danger\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warn\"",
+        "default": "\"primary\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ]
       }
     ],

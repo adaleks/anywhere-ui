@@ -153,6 +153,7 @@ Type: `Promise<void>`
  - [data-table-selection](../app-showcase/pages/data-table/data-table-selection)
  - [data-table-sorting](../app-showcase/pages/data-table/data-table-sorting)
  - [data-table-templates](../app-showcase/pages/data-table/data-table-templates)
+ - [tag-demo](../app-showcase/pages/tag/tag-demo)
 
 ### Depends on
 
@@ -200,6 +201,7 @@ graph TD;
   data-table-selection --> any-data-table
   data-table-sorting --> any-data-table
   data-table-templates --> any-data-table
+  tag-demo --> any-data-table
   style any-data-table fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
