@@ -402,6 +402,9 @@ export class AppPtDemo {
     if (tag === "any-data-table") {
       return `
         <div class="pt-mock pt-mock-datatable" data-pt-section="root">
+          <div class="pt-mock-datatable__toolbar" data-pt-section="toolbar">
+            <span class="pt-mock-datatable__filter" data-pt-section="columnChooserButton">Columns (2/2) ▾</span>
+          </div>
           <div class="pt-mock-datatable__container" data-pt-section="container">
             <div class="pt-mock-datatable__table" data-pt-section="table">
               <div class="pt-mock-datatable__header" data-pt-section="header">
@@ -429,6 +432,10 @@ export class AppPtDemo {
                 <div class="pt-mock-datatable__state" data-pt-section="loading">Loading rows…</div>
                 <div class="pt-mock-datatable__state" data-pt-section="empty">No records found</div>
               </div>
+              <div class="pt-mock-datatable__header pt-mock-datatable__foot" data-pt-section="footer">
+                <div class="pt-mock-datatable__cell" data-pt-section="footerCell">Count 2</div>
+                <div class="pt-mock-datatable__cell">—</div>
+              </div>
             </div>
           </div>
           <div class="pt-mock-datatable__paginator" data-pt-section="paginator">‹ 1 2 3 ›</div>
@@ -436,6 +443,11 @@ export class AppPtDemo {
             <span class="pt-mock-datatable__filter">Status · Equals ▾</span>
             <span class="pt-mock-datatable__filter">Ready</span>
             <span class="pt-mock-datatable__filter-actions">Clear · Apply</span>
+          </div>
+          <div class="pt-mock-datatable__filter-menu" data-pt-section="columnChooser">
+            <span>☑ Name</span>
+            <span>☐ Status</span>
+            <span class="pt-mock-datatable__filter-actions">Show all</span>
           </div>
         </div>`;
     }

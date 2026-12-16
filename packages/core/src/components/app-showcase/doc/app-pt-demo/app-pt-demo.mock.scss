@@ -595,6 +595,17 @@
   font-weight: 400;
 }
 
+.pt-mock-datatable__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem 0.75rem;
+}
+
+.pt-mock-datatable__foot {
+  border-top: 2px solid var(--surface-border);
+  border-bottom: 0;
+}
+
 .pt-mock-datatable__filter-button {
   display: inline-flex;
   align-items: center;

@@ -394,6 +394,102 @@ describe("any-data-table", () => {
       expect(menu.hidden).toBe(true);
     });
 
+    it("hides columns, keeps one visible and lists them in the chooser", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        "<any-data-table></any-data-table>"
+      );
+      await setProps({
+        columns: [...filterColumns, { field: "id", header: "Id", hideable: false }],
+        value: people,
+        showColumnChooser: true,
+        hiddenColumns: ["role"],
+      });
+      await waitForChanges();
+      const headers = () =>
+        Array.from(root.shadowRoot.querySelectorAll(".any-data-table-header-cell")).map((th) =>
+          th.textContent.trim()
+        );
+      expect(headers()).toEqual(["Name", "Age", "Id"]);
+      expect(rowsOf(root)[0].querySelectorAll(".any-data-table-cell").length).toBe(3);
+
+      const events: any[] = [];
+      root.addEventListener("columnVisibilityChange", (event: any) => events.push(event.detail));
+      await (root as any).setColumnVisible("age", false);
+      await waitForChanges();
+      expect(headers()).toEqual(["Name", "Id"]);
+      expect(events.at(-1)).toEqual({ hiddenColumns: ["role", "age"], column: "age", visible: false });
+
+      // The chooser lists only hideable columns and toggles them.
+      const button = root.shadowRoot.querySelector<any>(".any-data-table-column-chooser-button");
+      expect(button.label).toBe("Columns (2/4)");
+      emit(button, "aOnClick", {});
+      await waitForChanges();
+      const chooser = root.shadowRoot.querySelector<HTMLElement>(".any-data-table-column-chooser");
+      expect(chooser.hidden).toBe(false);
+      const boxes = Array.from(chooser.querySelectorAll<any>("any-checkbox"));
+      expect(boxes.map((box) => box.label)).toEqual(["Name", "Role", "Age"]);
+      expect(boxes.map((box) => box.checked)).toEqual([true, false, false]);
+
+      emit(boxes[1], "valueChange", { checked: true });
+      await waitForChanges();
+      expect(headers()).toEqual(["Name", "Role", "Id"]);
+      expect((root as any).hiddenColumns).toEqual(["age"]);
+
+      // An echo of the current state changes nothing.
+      emit(boxes[1], "valueChange", { checked: true });
+      await waitForChanges();
+      expect(events.length).toBe(2);
+
+      // The last visible column cannot be hidden.
+      await setProps({ hiddenColumns: ["role", "age", "id"] });
+      await waitForChanges();
+      expect(headers()).toEqual(["Name"]);
+      await (root as any).setColumnVisible("name", false);
+      await waitForChanges();
+      expect(headers()).toEqual(["Name"]);
+      expect(chooser.querySelector<any>("any-checkbox").disabled).toBe(true);
+    });
+
+    it("renders the toolbar for slotted content without the column chooser", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        `<any-data-table><span slot="toolbar">Actions</span></any-data-table>`
+      );
+      await setProps({ columns, value });
+      await waitForChanges();
+      expect(root.shadowRoot.querySelector(".any-data-table-toolbar slot[name='toolbar']")).not.toBeNull();
+      expect(root.shadowRoot.querySelector(".any-data-table-column-chooser-button")).toBeNull();
+    });
+
+    it("renders footer aggregates over the filtered rows or the page", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        "<any-data-table></any-data-table>"
+      );
+      await setProps({
+        columns: [
+          { field: "name", header: "Name", aggregate: "count", footer: "People" },
+          { field: "role", header: "Role", footer: "—" },
+          { field: "age", header: "Age", aggregate: "average", aggregateFormat: (value: number) => `${value} y` },
+        ],
+        value: people,
+        paginator: true,
+        rows: 2,
+      });
+      await waitForChanges();
+      const footer = () =>
+        Array.from(root.shadowRoot.querySelectorAll(".any-data-table-footer-cell")).map((td) =>
+          td.textContent.trim()
+        );
+      expect(footer()).toEqual(["People4", "—", "Average66 y"]);
+
+      await setProps({ filters: { role: { value: "Engineer", matchMode: "equals" } } });
+      await waitForChanges();
+      expect(footer()).toEqual(["People2", "—", "Average45.5 y"]);
+
+      await setProps({ filters: {}, aggregateScope: "page" });
+      await waitForChanges();
+      expect(footer()).toEqual(["People2", "—", "Average60.5 y"]);
+    });
+
     it("sets and clears filters through the API", async () => {
       const { root, setProps, waitForChanges } = await render(
         "<any-data-table></any-data-table>"

@@ -1141,6 +1141,16 @@ export const COMPONENT_API = {
   "any-data-table": {
     "props": [
       {
+        "name": "aggregateScope",
+        "type": "\"filtered\" | \"page\"",
+        "default": "\"filtered\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "anyStyle",
         "type": "any",
         "default": "null",
@@ -1211,6 +1221,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "hiddenColumns",
+        "type": "string[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "string[]"
         ]
       },
       {
@@ -1306,6 +1325,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "showColumnChooser",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "showCurrentPageReport",
         "type": "boolean",
         "default": "false",
@@ -1372,6 +1400,7 @@ export const COMPONENT_API = {
     ],
     "events": [
       "aOnSelectionClear",
+      "columnVisibilityChange",
       "filterChange",
       "pageChange",
       "rowSelectionChange",

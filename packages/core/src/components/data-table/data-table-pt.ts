@@ -24,6 +24,16 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   filterMenuButton?: PTSection;
   /** The filter menu panel (match mode, value and Clear/Apply). */
   filterMenu?: PTSection;
+  /** The toolbar above the table (holds the column chooser button). */
+  toolbar?: PTSection;
+  /** The "Columns" button that opens the column chooser. */
+  columnChooserButton?: PTSection;
+  /** The column chooser panel. */
+  columnChooser?: PTSection;
+  /** The table foot. */
+  footer?: PTSection;
+  /** A footer cell (footer text and aggregate). */
+  footerCell?: PTSection;
   /** The table body. */
   body?: PTSection;
   /** A body row. */

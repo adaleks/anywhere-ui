@@ -258,6 +258,68 @@
     gap: 0.5rem;
   }
 
+  .any-data-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .any-data-table-toolbar-start {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .any-data-table-column-chooser {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    min-width: 12rem;
+    max-width: calc(100vw - 1rem);
+    max-height: min(24rem, calc(100vh - 2rem));
+    padding: 0.9rem;
+    overflow-y: auto;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    background: var(--surface-overlay, var(--surface-card));
+    color: var(--text-color);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    font-size: 0.875rem;
+  }
+
+  .any-data-table-column-chooser[hidden] {
+    display: none;
+  }
+
+  .any-data-table-column-chooser-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .any-data-table-foot td {
+    padding: 0.75rem 1rem;
+    border-top: 2px solid var(--surface-border);
+    background: var(--surface-section);
+    color: var(--text-color);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .any-data-table-footer-label {
+    margin-right: 0.4rem;
+    color: var(--text-color-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
   .any-data-table-cell,
   .any-data-table-selection-cell {
     padding: 0.7rem 1rem;
@@ -391,12 +453,25 @@
     color: inherit;
   }
 
-  .any-data-table-filter-menu {
+  .any-data-table-filter-menu,
+  .any-data-table-column-chooser {
     border: 1px solid currentColor;
     border-radius: 0;
     background: Canvas;
     color: CanvasText;
     box-shadow: none;
+  }
+
+  .any-data-table-foot td {
+    border: 0;
+    border-top: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+  }
+
+  .any-data-table-footer-label {
+    color: inherit;
+    text-transform: none;
   }
 }
 

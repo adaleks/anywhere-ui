@@ -67,3 +67,30 @@ export const describeFilters = (filters: Record<string, { value: any; matchMode?
     });
   return parts.length ? parts.join("; ") : "none";
 };
+
+/** Order lines for the footer aggregates demo. */
+export const ORDER_ROWS = [
+  { item: "Keyboard", category: "Accessories", quantity: 12, price: 49.9 },
+  { item: "Monitor 27\"", category: "Displays", quantity: 4, price: 289 },
+  { item: "USB-C dock", category: "Accessories", quantity: 7, price: 129.5 },
+  { item: "Laptop stand", category: "Accessories", quantity: 9, price: 39 },
+  { item: "Monitor 32\"", category: "Displays", quantity: 2, price: 449 },
+  { item: "Webcam", category: "Video", quantity: 6, price: 89.99 },
+  { item: "Ring light", category: "Video", quantity: 3, price: 59 },
+];
+
+export const ORDER_COLUMNS = [
+  { field: "item", header: "Item", sortable: true, filter: true, aggregate: "count" as const, footer: "Items" },
+  {
+    field: "category",
+    header: "Category",
+    filter: true,
+    filterOptions: [
+      { label: "Accessories", value: "Accessories" },
+      { label: "Displays", value: "Displays" },
+      { label: "Video", value: "Video" },
+    ],
+  },
+  { field: "quantity", header: "Qty", sortable: true, align: "right" as const, aggregate: "sum" as const, footer: "Total" },
+  { field: "price", header: "Price", sortable: true, align: "right" as const, aggregate: "average" as const, footer: "Avg" },
+];
