@@ -140,6 +140,7 @@ export const PASS_THROUGH_SECTIONS = {
   ],
   "any-date-picker": [
     { name: "root", description: "Date picker host" },
+    { name: "inline", description: "Inline calendar wrapper" },
     { name: "input", description: "Text input" },
     { name: "panel", description: "Calendar panel" },
     { name: "header", description: "Calendar header" },
@@ -153,6 +154,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "footer", description: "Footer actions container" },
     { name: "todayButton", description: "Today action" },
     { name: "clearButton", description: "Clear action" },
+    { name: "presets", description: "Quick preset container" },
+    { name: "presetButton", description: "Quick preset button" },
+    { name: "time", description: "Time controls container" },
+    { name: "timeSelect", description: "Hour or minute select" },
+    { name: "monthButton", description: "Month picker option" },
+    { name: "yearButton", description: "Year picker option" },
     { name: "helper", description: "Helper or error message" },
   ],
   "any-data-table": [

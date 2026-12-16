@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.full-card {
+  display: flex;
+  justify-content: center;
+}
+
+.full-card > * {
+  width: 18rem;
+  max-width: 100%;
+}
+
+.full-card > any-checkbox,
+.full-card > any-radio-button,
+.full-card > any-input-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.full-card > any-checkbox::part(label),
+.full-card > any-radio-button::part(label) {
+  margin-left: 0.5rem;
+}

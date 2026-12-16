@@ -1395,6 +1395,25 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "hourFormat",
+        "type": "\"12\" | \"24\"",
+        "default": "undefined",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-date-picker-${Math.random().toString(36).slice(2, 9)}`",
@@ -1451,6 +1470,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "presets",
+        "type": "DatePreset[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "DatePreset[]"
+        ]
+      },
+      {
         "name": "pt",
         "type": "AnyDatePickerPassThroughOptions",
         "default": "null",
@@ -1497,12 +1525,30 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "showTime",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "styleClass",
         "type": "string",
         "default": "null",
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "timeOnly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -1522,6 +1568,17 @@ export const COMPONENT_API = {
         "values": [
           "Date",
           "Date[]",
+          "string"
+        ]
+      },
+      {
+        "name": "view",
+        "type": "\"date\" | \"month\" | \"year\"",
+        "default": "\"date\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
           "string"
         ]
       },

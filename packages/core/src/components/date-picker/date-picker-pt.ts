@@ -6,6 +6,8 @@ import type { PTOptions, PTSection } from "../../utils/pt";
 export interface AnyDatePickerPassThroughOptions extends PTOptions {
   /** The component host. */
   root?: PTSection;
+  /** The inline calendar wrapper. */
+  inline?: PTSection;
   /** The text input. */
   input?: PTSection;
   /** The calendar panel. */
@@ -32,4 +34,16 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   todayButton?: PTSection;
   /** The clear button. */
   clearButton?: PTSection;
+  /** Quick preset container. */
+  presets?: PTSection;
+  /** A quick preset button. */
+  presetButton?: PTSection;
+  /** The time controls container. */
+  time?: PTSection;
+  /** An hour or minute select. */
+  timeSelect?: PTSection;
+  /** A month picker option. */
+  monthButton?: PTSection;
+  /** A year picker option. */
+  yearButton?: PTSection;
 }

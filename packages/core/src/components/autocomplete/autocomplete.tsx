@@ -380,6 +380,11 @@ export class AnyAutocomplete {
     });
   }
 
+  @Listen("keydown", { target: "document" })
+  handleDocumentKeyDown(event: KeyboardEvent) {
+    if (this.isOpened && event.key === "Escape") this.close();
+  }
+
   @Listen("click", { target: "document" })
   handleDocumentClick(event: MouseEvent) {
     if (!this.isOpened) return;

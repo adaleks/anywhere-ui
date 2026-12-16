@@ -46,7 +46,7 @@ export const COMPONENTS = [
     path: "/date-picker",
     category: "Form",
     icon: "fa-solid:calendar-alt",
-    description: "Calendar date and range selection with limits and locales.",
+    description: "Calendar date, range, time, month/year and inline selection with limits and keyboard navigation.",
   },
   {
     name: "InputNumber",

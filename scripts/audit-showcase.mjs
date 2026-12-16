@@ -137,6 +137,12 @@ for (const [name, tag, path] of audited) {
   if (sectionCount < 4) {
     problems.push(`${name}: expected at least 4 On this page sections, got ${sectionCount}`);
   }
+  const sectionIds = Array.from(view.matchAll(/\{\s*id:\s*"([^"]+)"/g)).map(
+    (match) => match[1]
+  );
+  if (sectionIds.includes("basic") && sectionIds[0] !== "basic") {
+    problems.push(`${name}: the Basic section must be first`);
+  }
 }
 
 if (SECTIONS.length !== COMPONENTS.length) {

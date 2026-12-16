@@ -1560,6 +1560,8 @@ export class InputNumber {
               label={this.label}
               inputId={this.inputId}
               value={this.formattedValue()}
+              invalid={this.invalid}
+              helperText={this.helperText}
               placeholder={this.placeholder}
               disabled={this.disabled}
               readonly={this.readonly}

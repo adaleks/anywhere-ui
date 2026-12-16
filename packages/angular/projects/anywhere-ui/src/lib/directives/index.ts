@@ -95,6 +95,7 @@ export const DIRECTIVES = [
   d.DatePickerFooter,
   d.DatePickerLocale,
   d.DatePickerMinmax,
+  d.DatePickerP0Demo,
   d.DatePickerRange,
   d.DialogBasic,
   d.DialogExamples,

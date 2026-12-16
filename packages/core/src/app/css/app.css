@@ -1195,6 +1195,63 @@ autocomplete-demo any-autocomplete {
   max-width: 100%;
 }
 
+date-picker-p0-demo .full-card {
+  display: flex;
+  justify-content: center;
+}
+
+.date-picker-p0-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.date-picker-p0-pair > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+}
+
+.full-card > any-input-text,
+.full-card > any-input-textarea,
+.full-card > any-input-number,
+.full-card > any-dropdown,
+.full-card > any-multiselect,
+.full-card > any-date-picker,
+.full-card > any-autocomplete {
+  width: 18rem;
+  max-width: 100%;
+}
+
+input-number-vertical .full-card > any-input-number {
+  width: 4rem;
+}
+
+.full-card > any-input-text .any-inputtext,
+.full-card > any-input-textarea .any-inputtextarea,
+.full-card > any-input-number .any-inputtext {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.full-card > any-dropdown::part(root),
+.full-card > any-multiselect::part(root) {
+  width: 100%;
+}
+
+.full-card > any-input-number any-input-text,
+.full-card > any-input-number .any-inputnumber {
+  width: 100%;
+}
+
+.full-card > any-input-number .any-element {
+  width: 100%;
+}
+
 @media screen and (max-width: 960px) {
   app-docsection-nav {
     display: none !important;
