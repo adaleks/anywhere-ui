@@ -48,3 +48,6 @@ packages/examples/*/src/shared/
 
 # assembled examples deployment site
 packages/examples/dist-examples/
+
+# Claude Code personal settings
+.claude/settings.local.json
