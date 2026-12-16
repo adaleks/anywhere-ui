@@ -4,6 +4,7 @@ import {
   Event,
   EventEmitter,
   Host,
+  Method,
   Prop,
   State,
   Watch,
@@ -31,8 +32,23 @@ export interface DataTableSortEvent {
 }
 
 export interface DataTableSelectionEvent {
+  /** The complete selection after the change. */
   selection: any[];
+  /** The toggled row, for `type: "row"`. */
   row?: any;
+  /** The rows affected by a select-all or clear, for `type: "all"` / `"clear"`. */
+  rows?: any[];
+  /** Whether the affected rows were selected (`true`) or unselected (`false`). */
+  selected?: boolean;
+  /** What caused the change. */
+  type?: "row" | "all" | "clear";
+  /** The DOM event that triggered the change, when it came from user input. */
+  originalEvent?: Event;
+}
+
+export interface DataTableSelectionClearEvent {
+  /** The selection before it was cleared. */
+  previous: any[];
 }
 
 @Component({
@@ -67,8 +83,21 @@ export class DataTable {
   /** Selected rows. */
   @Prop({ mutable: true }) selection: any[] = [];
 
-  /** Property used to identify rows for selection. */
+  /**
+   * Property used to identify rows for selection. Set it when the row objects
+   * can be replaced (e.g. after reloading `value`); without it rows are matched
+   * by object identity.
+   */
   @Prop() dataKey: string = null;
+
+  /** Shows the select-all checkbox in the header when `selectionMode` is `multiple`. */
+  @Prop() showSelectAll: boolean = true;
+
+  /**
+   * Rows toggled by the select-all checkbox and `selectAll()`: every row that
+   * matches the current filters (`filtered`) or only the rows of the current page (`page`).
+   */
+  @Prop() selectAllScope: "filtered" | "page" = "filtered";
 
   /** Global filter applied to all columns. */
   @Prop({ mutable: true }) globalFilter: string = "";
@@ -109,8 +138,14 @@ export class DataTable {
   /** Emitted when sorting changes. */
   @Event({ composed: false }) sortChange: EventEmitter<DataTableSortEvent>;
 
-  /** Emitted when row selection changes. */
+  /**
+   * Emitted when row selection changes: a row toggle, the select-all checkbox,
+   * `selectAll()` or `clearSelection()`. `type` tells them apart.
+   */
   @Event({ composed: false }) rowSelectionChange: EventEmitter<DataTableSelectionEvent>;
+
+  /** Emitted when the selection is cleared through `clearSelection()`. */
+  @Event({ composed: false }) aOnSelectionClear: EventEmitter<DataTableSelectionClearEvent>;
 
   /** Emitted when the page changes. */
   @Event({ composed: false }) pageChange: EventEmitter<{
@@ -121,6 +156,9 @@ export class DataTable {
   }>;
 
   @State() private filterValues: Record<string, string> = {};
+
+  /** Index (within the visible rows) of the row that owns the roving tab stop. */
+  @State() private focusedRowIndex = 0;
 
   private isUnstyled = false;
 
@@ -148,6 +186,7 @@ export class DataTable {
   @Watch("filterValues")
   protected filtersChanged() {
     this.page = 1;
+    this.focusedRowIndex = 0;
   }
 
   private get sourceRows(): any[] {
@@ -211,32 +250,163 @@ export class DataTable {
     return value == null ? "" : String(value);
   }
 
-  private rowId(row: any, index: number): any {
-    return this.dataKey ? this.valueAt(row, this.dataKey) : index;
+  /**
+   * Stable identity of a row: the `dataKey` value when set, otherwise the row
+   * object itself. Never the render index, which changes with sorting,
+   * filtering and pagination.
+   */
+  private rowKey(row: any): any {
+    return this.dataKey ? this.valueAt(row, this.dataKey) : row;
   }
 
-  private isSelected(row: any, index: number): boolean {
-    const id = this.rowId(row, index);
-    return (this.selection || []).some(
-      (item, itemIndex) => this.rowId(item, itemIndex) === id
+  private get selectionArray(): any[] {
+    return Array.isArray(this.selection) ? this.selection : [];
+  }
+
+  private selectedKeys(): Set<any> {
+    return new Set(this.selectionArray.map((row) => this.rowKey(row)));
+  }
+
+  private isSelected(row: any, keys: Set<any> = this.selectedKeys()): boolean {
+    return keys.has(this.rowKey(row));
+  }
+
+  /** Rows the select-all checkbox and `selectAll()` act on. */
+  private get selectAllRows(): any[] {
+    return this.selectAllScope === "page" ? this.visibleRows : this.sortedRows;
+  }
+
+  private selectAllState(keys: Set<any> = this.selectedKeys()) {
+    const scope = this.selectionMode === "multiple" ? this.selectAllRows : [];
+    const selected = scope.filter((row) => keys.has(this.rowKey(row))).length;
+    const all = scope.length > 0 && selected === scope.length;
+    return { scope, all, some: selected > 0 && !all };
+  }
+
+  private emitSelection(detail: DataTableSelectionEvent) {
+    this.selection = detail.selection;
+    this.rowSelectionChange.emit(detail);
+  }
+
+  private toggleRow(row: any, originalEvent?: Event) {
+    if (!this.selectionMode) return;
+    const keys = this.selectedKeys();
+    const key = this.rowKey(row);
+    const selected = !keys.has(key);
+    let next: any[];
+    if (this.selectionMode === "single") {
+      next = selected ? [row] : [];
+    } else {
+      next = selected
+        ? [...this.selectionArray, row]
+        : this.selectionArray.filter((item) => this.rowKey(item) !== key);
+    }
+    this.emitSelection({ selection: next, row, selected, type: "row", originalEvent });
+  }
+
+  private toggleAll(selected: boolean, originalEvent?: Event) {
+    if (this.selectionMode !== "multiple") return;
+    const scope = this.selectAllRows;
+    if (!scope.length) return;
+    const keys = this.selectedKeys();
+    let next: any[];
+    if (selected) {
+      next = [
+        ...this.selectionArray,
+        ...scope.filter((row) => !keys.has(this.rowKey(row))),
+      ];
+    } else {
+      const scopeKeys = new Set(scope.map((row) => this.rowKey(row)));
+      next = this.selectionArray.filter((row) => !scopeKeys.has(this.rowKey(row)));
+    }
+    this.emitSelection({ selection: next, rows: scope, selected, type: "all", originalEvent });
+  }
+
+  /**
+   * Selects every row in the select-all scope (see `selectAllScope`), keeping
+   * rows that are already selected. Only works when `selectionMode` is `multiple`.
+   */
+  @Method()
+  async selectAll(): Promise<void> {
+    this.toggleAll(true);
+  }
+
+  /**
+   * Clears the selection and emits `rowSelectionChange` (`type: "clear"`) and
+   * `aOnSelectionClear`. Does nothing when nothing is selected.
+   */
+  @Method()
+  async clearSelection(): Promise<void> {
+    const previous = this.selectionArray;
+    if (!previous.length) return;
+    this.emitSelection({ selection: [], rows: previous, selected: false, type: "clear" });
+    this.aOnSelectionClear.emit({ previous });
+  }
+
+  /**
+   * Row checkboxes are reused across pages/sorts and any-checkbox emits
+   * `valueChange` from a @Watch when the table updates `checked` (possibly
+   * before this render's listener is attached). The row is therefore resolved
+   * from the DOM at event time, and programmatic echoes are ignored.
+   */
+  private onRowCheckboxChange = (event: CustomEvent) => {
+    event.stopPropagation();
+    const tr = (event.target as HTMLElement)?.closest?.("tr");
+    const row = this.visibleRows[Number(tr?.getAttribute("data-row-index"))];
+    if (row === undefined) return;
+    if (event.detail?.checked === this.isSelected(row)) return;
+    this.toggleRow(row, event);
+  };
+
+  private onSelectAllChange = (event: CustomEvent) => {
+    event.stopPropagation();
+    if (event.detail?.checked === this.selectAllState().all) return;
+    this.toggleAll(event.detail.checked, event);
+  };
+
+  private rowLabel(row: any, rowIndex: number): string {
+    const first = this.columns[0];
+    const text = first ? this.cellText(row, first).trim() : "";
+    return text ? `Select ${text}` : `Select row ${rowIndex + 1}`;
+  }
+
+  private isInteractiveTarget(event: Event): boolean {
+    const target = event.target as HTMLElement;
+    return !!target?.closest?.(
+      "input, button, a, select, textarea, any-checkbox, any-button, any-input-text, [data-any-no-select]"
     );
   }
 
-  private toggleRow(row: any, index: number, event?: Event) {
-    event?.stopPropagation();
-    if (!this.selectionMode) return;
-    const id = this.rowId(row, index);
-    const current = this.selection || [];
-    let next: any[];
-    if (this.selectionMode === "single") {
-      next = current.some((item, i) => this.rowId(item, i) === id) ? [] : [row];
-    } else {
-      next = current.some((item, i) => this.rowId(item, i) === id)
-        ? current.filter((item, i) => this.rowId(item, i) !== id)
-        : [...current, row];
+  private onRowKeyDown(event: KeyboardEvent, row: any, rowIndex: number) {
+    if (event.target !== event.currentTarget) return;
+    const rows = Array.from(
+      this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-row") || []
+    );
+    let nextIndex: number = null;
+    switch (event.key) {
+      case " ":
+      case "Enter":
+        event.preventDefault();
+        this.toggleRow(row, event);
+        return;
+      case "ArrowDown":
+        nextIndex = Math.min(rows.length - 1, rowIndex + 1);
+        break;
+      case "ArrowUp":
+        nextIndex = Math.max(0, rowIndex - 1);
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = rows.length - 1;
+        break;
+      default:
+        return;
     }
-    this.selection = next;
-    this.rowSelectionChange.emit({ selection: next, row });
+    event.preventDefault();
+    this.focusedRowIndex = nextIndex;
+    rows[nextIndex]?.focus();
   }
 
   private toggleSort(column: DataTableColumn) {
@@ -254,6 +424,7 @@ export class DataTable {
   private changePage(event: CustomEvent) {
     this.page = event.detail.page;
     this.rows = event.detail.rows;
+    this.focusedRowIndex = 0;
     this.pageChange.emit(event.detail);
   }
 
@@ -279,6 +450,19 @@ export class DataTable {
     const emptyPT = this.section("empty");
     const paginatorPT = this.section("paginator");
     const showSelection = !!this.selectionMode;
+    const multiple = this.selectionMode === "multiple";
+    const keys = this.selectedKeys();
+    const visibleRows = this.visibleRows;
+    const {
+      scope: scopeRows,
+      all: allSelected,
+      some: someSelected,
+    } = this.selectAllState(keys);
+    const selectAllPT = this.section("selectAll", {
+      checked: allSelected,
+      indeterminate: someSelected,
+    });
+    const tabRow = Math.min(this.focusedRowIndex, Math.max(0, visibleRows.length - 1));
     const colspan = this.columns.length + (showSelection ? 1 : 0);
     const hasFilters = this.columns.some((column) => column.filter);
 
@@ -319,8 +503,36 @@ export class DataTable {
             >
               <tr>
                 {showSelection && (
-                  <th class="any-data-table-selection-cell" scope="col">
-                    <span class="any-sr-only">Select</span>
+                  <th
+                    {...selectAllPT.attrs}
+                    part={classNames("selectAll", selectAllPT.part)}
+                    class={classNames(
+                      "any-data-table-selection-cell",
+                      "any-data-table-select-all",
+                      selectAllPT.class
+                    )}
+                    style={selectAllPT.style}
+                    scope="col"
+                  >
+                    {multiple && this.showSelectAll ? (
+                      <any-checkbox
+                        binary
+                        checked={allSelected}
+                        indeterminate={someSelected}
+                        disabled={this.loading || !scopeRows.length}
+                        pt={{
+                          input: {
+                            "aria-label":
+                              this.selectAllScope === "page"
+                                ? "Select all rows on this page"
+                                : "Select all rows",
+                          },
+                        }}
+                        onValueChange={this.onSelectAllChange}
+                      ></any-checkbox>
+                    ) : (
+                      <span class="any-sr-only">Select</span>
+                    )}
                   </th>
                 )}
                 {this.columns.map((column) => {
@@ -475,41 +687,62 @@ export class DataTable {
                 </tr>
               )}
               {!this.loading &&
-                this.visibleRows.map((row, rowIndex) => {
-                  const selected = this.isSelected(row, rowIndex);
+                visibleRows.map((row, rowIndex) => {
+                  const selected = this.isSelected(row, keys);
                   const rowPT = this.section("row", { row, selected, rowIndex });
+                  const selectionPT = this.section("selection", {
+                    row,
+                    selected,
+                    rowIndex,
+                  });
                   return (
                     <tr
                       {...rowPT.attrs}
                       part={classNames("row", rowPT.part)}
                       class={classNames(
                         "any-data-table-row",
+                        showSelection && "any-data-table-row-selectable",
                         selected && "any-data-table-row-selected",
                         rowPT.class
                       )}
+                      data-row-index={rowIndex}
+                      tabindex={
+                        showSelection ? (rowIndex === tabRow ? 0 : -1) : undefined
+                      }
+                      aria-selected={showSelection ? String(selected) : undefined}
+                      onFocus={(event) => {
+                        if (showSelection && event.target === event.currentTarget) {
+                          this.focusedRowIndex = rowIndex;
+                        }
+                      }}
+                      onKeyDown={(event) => {
+                        if (showSelection) this.onRowKeyDown(event, row, rowIndex);
+                      }}
                       onClick={(event) => {
-                        if (
-                          (event.target as HTMLElement).closest(
-                            "input, any-checkbox"
-                          )
-                        )
-                          return;
-                        this.toggleRow(row, rowIndex);
+                        if (this.isInteractiveTarget(event)) return;
+                        this.toggleRow(row, event);
                       }}
                     >
                       {showSelection && (
-                        <td class="any-data-table-selection-cell">
+                        <td
+                          {...selectionPT.attrs}
+                          part={classNames("selection", selectionPT.part)}
+                          class={classNames(
+                            "any-data-table-selection-cell",
+                            selectionPT.class
+                          )}
+                          style={selectionPT.style}
+                        >
                           <any-checkbox
                             binary
                             checked={selected}
+                            anyTabIndex={-1}
                             pt={{
                               input: {
-                                "aria-label": `Select row ${rowIndex + 1}`,
+                                "aria-label": this.rowLabel(row, rowIndex),
                               },
                             }}
-                            onValueChange={(event) =>
-                              this.toggleRow(row, rowIndex, event)
-                            }
+                            onValueChange={this.onRowCheckboxChange}
                           ></any-checkbox>
                         </td>
                       )}
@@ -535,7 +768,7 @@ export class DataTable {
                     </tr>
                   );
                 })}
-              {!this.loading && !this.visibleRows.length && (
+              {!this.loading && !visibleRows.length && (
                 <tr>
                   <td
                     {...emptyPT.attrs}
@@ -550,6 +783,11 @@ export class DataTable {
             </tbody>
           </table>
         </div>
+        {showSelection && (
+          <span class="any-sr-only" aria-live="polite">
+            {`${keys.size} ${keys.size === 1 ? "row" : "rows"} selected`}
+          </span>
+        )}
         {this.paginator && (
           <div
             {...paginatorPT.attrs}

@@ -52,6 +52,18 @@
         color: var(--checkboxIconActiveColor);
         font-size: var(--fontSize);
       }
+
+      .any-checkbox-indeterminate-icon {
+        display: block;
+        width: 0.625rem;
+        height: 2px;
+        border-radius: 1px;
+        background: var(--checkboxIconActiveColor);
+      }
+    }
+
+    &.any-checkbox-indeterminate .any-checkbox-icon {
+      display: none;
     }
 
     &:not(.any-checkbox-disabled) {

@@ -170,6 +170,7 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'anyTabIndex',
   'binary',
   'checked',
+  'indeterminate',
   'checkboxIcon',
   'disabled',
   'inputId',
@@ -245,6 +246,8 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'selectionMode',
   'selection',
   'dataKey',
+  'showSelectAll',
+  'selectAllScope',
   'globalFilter',
   'sortField',
   'sortOrder',
@@ -259,10 +262,12 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'externalStyles',
   'sortChange',
   'rowSelectionChange',
+  'aOnSelectionClear',
   'pageChange'
 ], [
   'sortChange',
   'rowSelectionChange',
+  'aOnSelectionClear',
   'pageChange'
 ]);
 
@@ -1130,6 +1135,12 @@ export const CheckboxGroup: StencilVueComponent<JSX.CheckboxGroup> = /*@__PURE__
 ]);
 
 
+export const CheckboxIndeterminate: StencilVueComponent<JSX.CheckboxIndeterminate> = /*@__PURE__*/ defineContainer<JSX.CheckboxIndeterminate>('checkbox-indeterminate', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const CheckboxLabel: StencilVueComponent<JSX.CheckboxLabel> = /*@__PURE__*/ defineContainer<JSX.CheckboxLabel>('checkbox-label', undefined, [
   'textId',
   'textTitle',
@@ -1217,6 +1228,12 @@ export const DataTablePagination: StencilVueComponent<JSX.DataTablePagination> =
 
 
 export const DataTableScrollable: StencilVueComponent<JSX.DataTableScrollable> = /*@__PURE__*/ defineContainer<JSX.DataTableScrollable>('data-table-scrollable', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableSelectAll: StencilVueComponent<JSX.DataTableSelectAll> = /*@__PURE__*/ defineContainer<JSX.DataTableSelectAll>('data-table-select-all', undefined, [
   'textId',
   'textTitle'
 ]);

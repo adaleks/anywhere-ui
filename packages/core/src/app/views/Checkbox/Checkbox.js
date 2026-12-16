@@ -26,6 +26,11 @@ export default class extends AbstractView {
         component: "checkbox-group",
       },
       {
+        id: "indeterminate",
+        label: "Indeterminate",
+        component: "checkbox-indeterminate",
+      },
+      {
         id: "disabled",
         label: "Disabled",
         component: "checkbox-disabled",

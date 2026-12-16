@@ -218,6 +218,38 @@
   color: var(--text-color-secondary);
   font-size: 0.875rem;
 }
+
+.data-table-select-all-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.data-table-select-all-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.checkbox-indeterminate-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.checkbox-indeterminate-children {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 18rem;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  padding-left: 1.75rem;
+  box-sizing: border-box;
+}
 .any-data-table-status {
   display: inline-flex;
   align-items: center;
@@ -315,4 +347,8 @@ input-number-vertical .full-card > any-input-number {
 }
 .full-card > any-input-number .any-element {
   width: 100%;
+}
+.checkbox-indeterminate-demo > any-checkbox {
+  width: 18rem;
+  max-width: 100%;
 }

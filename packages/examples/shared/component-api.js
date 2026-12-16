@@ -852,6 +852,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-cb-${checkboxIds++}`",
@@ -1249,6 +1258,16 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "selectAllScope",
+        "type": "\"filtered\" | \"page\"",
+        "default": "\"filtered\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "selection",
         "type": "any[]",
         "default": "[]",
@@ -1271,6 +1290,15 @@ export const COMPONENT_API = {
         "name": "showCurrentPageReport",
         "type": "boolean",
         "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "showSelectAll",
+        "type": "boolean",
+        "default": "true",
         "optional": false,
         "values": [
           "boolean"
@@ -1324,6 +1352,7 @@ export const COMPONENT_API = {
       }
     ],
     "events": [
+      "aOnSelectionClear",
       "pageChange",
       "rowSelectionChange",
       "sortChange"

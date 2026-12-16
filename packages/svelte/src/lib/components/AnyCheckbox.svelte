@@ -5,6 +5,7 @@
     checked = $bindable(false),
     value,
     binary = false,
+    indeterminate = false,
     label,
     disabled = false,
     name,
@@ -18,7 +19,7 @@
   tag="any-checkbox"
   model="checked"
   detail="checked"
-  props={{ value, binary, label, disabled, name, inputId }}
+  props={{ value, binary, indeterminate, label, disabled, name, inputId }}
   bind:checked
   onValueChange={onValueChange}
   {...rest}

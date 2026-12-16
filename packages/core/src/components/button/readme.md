@@ -107,6 +107,7 @@ Type: `Promise<void>`
  - [confirm-dialog-danger](../app-showcase/pages/confirm-dialog/confirm-dialog-danger)
  - [confirm-dialog-labels](../app-showcase/pages/confirm-dialog/confirm-dialog-labels)
  - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
+ - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
  - [dialog-positions](../app-showcase/pages/dialog/dialog-positions)
@@ -152,6 +153,7 @@ graph TD;
   confirm-dialog-danger --> any-button
   confirm-dialog-labels --> any-button
   data-table-loading --> any-button
+  data-table-select-all --> any-button
   dialog-basic --> any-button
   dialog-examples --> any-button
   dialog-positions --> any-button

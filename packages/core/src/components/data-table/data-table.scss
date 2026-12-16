@@ -146,6 +146,24 @@
     background: color-mix(in srgb, var(--primary-color) 10%, var(--surface-card));
   }
 
+  .any-data-table-row-selectable {
+    cursor: pointer;
+  }
+
+  .any-data-table-row-selectable:focus {
+    outline: none;
+  }
+
+  .any-data-table-row-selectable:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+
+  .any-data-table-select-all any-checkbox,
+  .any-data-table-selection-cell any-checkbox {
+    vertical-align: middle;
+  }
+
   .any-data-table-state {
     padding: 2rem 1rem;
     color: var(--text-color-secondary);
@@ -221,5 +239,15 @@
 
   .any-data-table-state {
     color: inherit;
+  }
+
+  .any-data-table-row-selectable:focus-visible {
+    outline: 1px dotted currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host * {
+    transition: none !important;
   }
 }

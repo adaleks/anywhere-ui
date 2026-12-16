@@ -14,7 +14,7 @@ import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcr
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-import { DataTableColumn, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+import { DataTableColumn, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
@@ -56,7 +56,7 @@ export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcr
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-export { DataTableColumn, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+export { DataTableColumn, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
@@ -556,6 +556,11 @@ export namespace Components {
          */
         "helperText": string;
         /**
+          * Shows the mixed (indeterminate) state while the checkbox is not checked, e.g. for a "select all" checkbox when only some items are selected. A user toggle clears it and checks the checkbox.
+          * @default false
+         */
+        "indeterminate": boolean;
+        /**
           * Focuses on the checkbox element.
          */
         "inputFocus": () => Promise<void>;
@@ -713,12 +718,16 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
+          * Clears the selection and emits `rowSelectionChange` (`type: "clear"`) and `aOnSelectionClear`. Does nothing when nothing is selected.
+         */
+        "clearSelection": () => Promise<void>;
+        /**
           * Column definitions.
           * @default []
          */
         "columns": DataTableColumn[];
         /**
-          * Property used to identify rows for selection.
+          * Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.
           * @default null
          */
         "dataKey": string;
@@ -773,6 +782,15 @@ export namespace Components {
          */
         "scrollable": boolean;
         /**
+          * Selects every row in the select-all scope (see `selectAllScope`), keeping rows that are already selected. Only works when `selectionMode` is `multiple`.
+         */
+        "selectAll": () => Promise<void>;
+        /**
+          * Rows toggled by the select-all checkbox and `selectAll()`: every row that matches the current filters (`filtered`) or only the rows of the current page (`page`).
+          * @default "filtered"
+         */
+        "selectAllScope": "filtered" | "page";
+        /**
           * Selected rows.
           * @default []
          */
@@ -787,6 +805,11 @@ export namespace Components {
           * @default false
          */
         "showCurrentPageReport": boolean;
+        /**
+          * Shows the select-all checkbox in the header when `selectionMode` is `multiple`.
+          * @default true
+         */
+        "showSelectAll": boolean;
         /**
           * Field used for sorting.
           * @default null
@@ -3254,6 +3277,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface CheckboxIndeterminate {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxLabel {
         "textId": string;
         "textTitle": string;
@@ -3309,6 +3336,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface DataTableScrollable {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableSelectAll {
         "textId": string;
         "textTitle": string;
     }
@@ -4003,6 +4034,7 @@ declare global {
     interface HTMLAnyDataTableElementEventMap {
         "sortChange": DataTableSortEvent;
         "rowSelectionChange": DataTableSelectionEvent;
+        "aOnSelectionClear": DataTableSelectionClearEvent;
         "pageChange": {
     page: number;
     rows: number;
@@ -4723,6 +4755,12 @@ declare global {
         prototype: HTMLCheckboxGroupElement;
         new (): HTMLCheckboxGroupElement;
     };
+    interface HTMLCheckboxIndeterminateElement extends Components.CheckboxIndeterminate, HTMLStencilElement {
+    }
+    var HTMLCheckboxIndeterminateElement: {
+        prototype: HTMLCheckboxIndeterminateElement;
+        new (): HTMLCheckboxIndeterminateElement;
+    };
     interface HTMLCheckboxLabelElementEventMap {
         "valueChange": boolean;
     }
@@ -4845,6 +4883,12 @@ declare global {
     var HTMLDataTableScrollableElement: {
         prototype: HTMLDataTableScrollableElement;
         new (): HTMLDataTableScrollableElement;
+    };
+    interface HTMLDataTableSelectAllElement extends Components.DataTableSelectAll, HTMLStencilElement {
+    }
+    var HTMLDataTableSelectAllElement: {
+        prototype: HTMLDataTableSelectAllElement;
+        new (): HTMLDataTableSelectAllElement;
     };
     interface HTMLDataTableSelectionElement extends Components.DataTableSelection, HTMLStencilElement {
     }
@@ -5469,6 +5513,7 @@ declare global {
         "checkbox-disabled": HTMLCheckboxDisabledElement;
         "checkbox-dynamic": HTMLCheckboxDynamicElement;
         "checkbox-group": HTMLCheckboxGroupElement;
+        "checkbox-indeterminate": HTMLCheckboxIndeterminateElement;
         "checkbox-label": HTMLCheckboxLabelElement;
         "checkbox-pt-demo": HTMLCheckboxPtDemoElement;
         "checkbox-readonly": HTMLCheckboxReadonlyElement;
@@ -5484,6 +5529,7 @@ declare global {
         "data-table-loading": HTMLDataTableLoadingElement;
         "data-table-pagination": HTMLDataTablePaginationElement;
         "data-table-scrollable": HTMLDataTableScrollableElement;
+        "data-table-select-all": HTMLDataTableSelectAllElement;
         "data-table-selection": HTMLDataTableSelectionElement;
         "data-table-sorting": HTMLDataTableSortingElement;
         "data-table-templates": HTMLDataTableTemplatesElement;
@@ -6079,6 +6125,11 @@ declare namespace LocalJSX {
          */
         "helperText"?: string;
         /**
+          * Shows the mixed (indeterminate) state while the checkbox is not checked, e.g. for a "select all" checkbox when only some items are selected. A user toggle clears it and checks the checkbox.
+          * @default false
+         */
+        "indeterminate"?: boolean;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-cb-${checkboxIds++}`
          */
@@ -6256,7 +6307,7 @@ declare namespace LocalJSX {
          */
         "columns"?: DataTableColumn[];
         /**
-          * Property used to identify rows for selection.
+          * Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.
           * @default null
          */
         "dataKey"?: string;
@@ -6281,6 +6332,10 @@ declare namespace LocalJSX {
          */
         "loading"?: boolean;
         /**
+          * Emitted when the selection is cleared through `clearSelection()`.
+         */
+        "onAOnSelectionClear"?: (event: AnyDataTableCustomEvent<DataTableSelectionClearEvent>) => void;
+        /**
           * Emitted when the page changes.
          */
         "onPageChange"?: (event: AnyDataTableCustomEvent<{
@@ -6290,7 +6345,7 @@ declare namespace LocalJSX {
     pageCount: number;
   }>) => void;
         /**
-          * Emitted when row selection changes.
+          * Emitted when row selection changes: a row toggle, the select-all checkbox, `selectAll()` or `clearSelection()`. `type` tells them apart.
          */
         "onRowSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableSelectionEvent>) => void;
         /**
@@ -6328,6 +6383,11 @@ declare namespace LocalJSX {
          */
         "scrollable"?: boolean;
         /**
+          * Rows toggled by the select-all checkbox and `selectAll()`: every row that matches the current filters (`filtered`) or only the rows of the current page (`page`).
+          * @default "filtered"
+         */
+        "selectAllScope"?: "filtered" | "page";
+        /**
           * Selected rows.
           * @default []
          */
@@ -6342,6 +6402,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "showCurrentPageReport"?: boolean;
+        /**
+          * Shows the select-all checkbox in the header when `selectionMode` is `multiple`.
+          * @default true
+         */
+        "showSelectAll"?: boolean;
         /**
           * Field used for sorting.
           * @default null
@@ -8953,6 +9018,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface CheckboxIndeterminate {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface CheckboxLabel {
         "onValueChange"?: (event: CheckboxLabelCustomEvent<boolean>) => void;
         "textId"?: string;
@@ -9011,6 +9080,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface DataTableScrollable {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableSelectAll {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -9470,6 +9543,7 @@ declare namespace LocalJSX {
         "anyTabIndex": number;
         "binary": boolean;
         "checked": boolean;
+        "indeterminate": boolean;
         "checkboxIcon": string;
         "disabled": boolean;
         "inputId": string;
@@ -9507,6 +9581,8 @@ declare namespace LocalJSX {
         "showCurrentPageReport": boolean;
         "selectionMode": "single" | "multiple";
         "dataKey": string;
+        "showSelectAll": boolean;
+        "selectAllScope": "filtered" | "page";
         "globalFilter": string;
         "sortField": string;
         "sortOrder": 1 | -1;
@@ -10053,6 +10129,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface CheckboxIndeterminateAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxLabelAttributes {
         "textId": string;
         "textTitle": string;
@@ -10101,6 +10181,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface DataTableScrollableAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableSelectAllAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -10481,6 +10565,7 @@ declare namespace LocalJSX {
         "checkbox-disabled": Omit<CheckboxDisabled, keyof CheckboxDisabledAttributes> & { [K in keyof CheckboxDisabled & keyof CheckboxDisabledAttributes]?: CheckboxDisabled[K] } & { [K in keyof CheckboxDisabled & keyof CheckboxDisabledAttributes as `attr:${K}`]?: CheckboxDisabledAttributes[K] } & { [K in keyof CheckboxDisabled & keyof CheckboxDisabledAttributes as `prop:${K}`]?: CheckboxDisabled[K] };
         "checkbox-dynamic": Omit<CheckboxDynamic, keyof CheckboxDynamicAttributes> & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes]?: CheckboxDynamic[K] } & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes as `attr:${K}`]?: CheckboxDynamicAttributes[K] } & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes as `prop:${K}`]?: CheckboxDynamic[K] };
         "checkbox-group": Omit<CheckboxGroup, keyof CheckboxGroupAttributes> & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes]?: CheckboxGroup[K] } & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes as `attr:${K}`]?: CheckboxGroupAttributes[K] } & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes as `prop:${K}`]?: CheckboxGroup[K] };
+        "checkbox-indeterminate": Omit<CheckboxIndeterminate, keyof CheckboxIndeterminateAttributes> & { [K in keyof CheckboxIndeterminate & keyof CheckboxIndeterminateAttributes]?: CheckboxIndeterminate[K] } & { [K in keyof CheckboxIndeterminate & keyof CheckboxIndeterminateAttributes as `attr:${K}`]?: CheckboxIndeterminateAttributes[K] } & { [K in keyof CheckboxIndeterminate & keyof CheckboxIndeterminateAttributes as `prop:${K}`]?: CheckboxIndeterminate[K] };
         "checkbox-label": Omit<CheckboxLabel, keyof CheckboxLabelAttributes> & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes]?: CheckboxLabel[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `attr:${K}`]?: CheckboxLabelAttributes[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `prop:${K}`]?: CheckboxLabel[K] };
         "checkbox-pt-demo": Omit<CheckboxPtDemo, keyof CheckboxPtDemoAttributes> & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes]?: CheckboxPtDemo[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `attr:${K}`]?: CheckboxPtDemoAttributes[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `prop:${K}`]?: CheckboxPtDemo[K] };
         "checkbox-readonly": Omit<CheckboxReadonly, keyof CheckboxReadonlyAttributes> & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes]?: CheckboxReadonly[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `attr:${K}`]?: CheckboxReadonlyAttributes[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `prop:${K}`]?: CheckboxReadonly[K] };
@@ -10496,6 +10581,7 @@ declare namespace LocalJSX {
         "data-table-loading": Omit<DataTableLoading, keyof DataTableLoadingAttributes> & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes]?: DataTableLoading[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `attr:${K}`]?: DataTableLoadingAttributes[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `prop:${K}`]?: DataTableLoading[K] };
         "data-table-pagination": Omit<DataTablePagination, keyof DataTablePaginationAttributes> & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes]?: DataTablePagination[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `attr:${K}`]?: DataTablePaginationAttributes[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `prop:${K}`]?: DataTablePagination[K] };
         "data-table-scrollable": Omit<DataTableScrollable, keyof DataTableScrollableAttributes> & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes]?: DataTableScrollable[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `attr:${K}`]?: DataTableScrollableAttributes[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `prop:${K}`]?: DataTableScrollable[K] };
+        "data-table-select-all": Omit<DataTableSelectAll, keyof DataTableSelectAllAttributes> & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes]?: DataTableSelectAll[K] } & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes as `attr:${K}`]?: DataTableSelectAllAttributes[K] } & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes as `prop:${K}`]?: DataTableSelectAll[K] };
         "data-table-selection": Omit<DataTableSelection, keyof DataTableSelectionAttributes> & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes]?: DataTableSelection[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `attr:${K}`]?: DataTableSelectionAttributes[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `prop:${K}`]?: DataTableSelection[K] };
         "data-table-sorting": Omit<DataTableSorting, keyof DataTableSortingAttributes> & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes]?: DataTableSorting[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `attr:${K}`]?: DataTableSortingAttributes[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `prop:${K}`]?: DataTableSorting[K] };
         "data-table-templates": Omit<DataTableTemplates, keyof DataTableTemplatesAttributes> & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes]?: DataTableTemplates[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `attr:${K}`]?: DataTableTemplatesAttributes[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `prop:${K}`]?: DataTableTemplates[K] };
@@ -10745,6 +10831,7 @@ declare module "@stencil/core" {
             "checkbox-disabled": LocalJSX.IntrinsicElements["checkbox-disabled"] & JSXBase.HTMLAttributes<HTMLCheckboxDisabledElement>;
             "checkbox-dynamic": LocalJSX.IntrinsicElements["checkbox-dynamic"] & JSXBase.HTMLAttributes<HTMLCheckboxDynamicElement>;
             "checkbox-group": LocalJSX.IntrinsicElements["checkbox-group"] & JSXBase.HTMLAttributes<HTMLCheckboxGroupElement>;
+            "checkbox-indeterminate": LocalJSX.IntrinsicElements["checkbox-indeterminate"] & JSXBase.HTMLAttributes<HTMLCheckboxIndeterminateElement>;
             "checkbox-label": LocalJSX.IntrinsicElements["checkbox-label"] & JSXBase.HTMLAttributes<HTMLCheckboxLabelElement>;
             "checkbox-pt-demo": LocalJSX.IntrinsicElements["checkbox-pt-demo"] & JSXBase.HTMLAttributes<HTMLCheckboxPtDemoElement>;
             "checkbox-readonly": LocalJSX.IntrinsicElements["checkbox-readonly"] & JSXBase.HTMLAttributes<HTMLCheckboxReadonlyElement>;
@@ -10760,6 +10847,7 @@ declare module "@stencil/core" {
             "data-table-loading": LocalJSX.IntrinsicElements["data-table-loading"] & JSXBase.HTMLAttributes<HTMLDataTableLoadingElement>;
             "data-table-pagination": LocalJSX.IntrinsicElements["data-table-pagination"] & JSXBase.HTMLAttributes<HTMLDataTablePaginationElement>;
             "data-table-scrollable": LocalJSX.IntrinsicElements["data-table-scrollable"] & JSXBase.HTMLAttributes<HTMLDataTableScrollableElement>;
+            "data-table-select-all": LocalJSX.IntrinsicElements["data-table-select-all"] & JSXBase.HTMLAttributes<HTMLDataTableSelectAllElement>;
             "data-table-selection": LocalJSX.IntrinsicElements["data-table-selection"] & JSXBase.HTMLAttributes<HTMLDataTableSelectionElement>;
             "data-table-sorting": LocalJSX.IntrinsicElements["data-table-sorting"] & JSXBase.HTMLAttributes<HTMLDataTableSortingElement>;
             "data-table-templates": LocalJSX.IntrinsicElements["data-table-templates"] & JSXBase.HTMLAttributes<HTMLDataTableTemplatesElement>;

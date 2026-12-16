@@ -29,8 +29,8 @@ graph TD;
   data-table-filtering --> any-input-text
   data-table-filtering --> any-data-table
   data-table-filtering --> app-code
-  any-data-table --> any-input-text
   any-data-table --> any-checkbox
+  any-data-table --> any-input-text
   any-data-table --> any-paginator
   app-code --> any-button
   any-button --> any-badge

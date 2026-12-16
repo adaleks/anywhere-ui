@@ -27,8 +27,8 @@ graph TD;
   data-table-scrollable --> app-docsectiontext
   data-table-scrollable --> any-data-table
   data-table-scrollable --> app-code
-  any-data-table --> any-input-text
   any-data-table --> any-checkbox
+  any-data-table --> any-input-text
   any-data-table --> any-paginator
   app-code --> any-button
   any-button --> any-badge

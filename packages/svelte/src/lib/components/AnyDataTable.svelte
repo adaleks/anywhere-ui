@@ -11,6 +11,8 @@
     selectionMode,
     selection = [],
     dataKey,
+    showSelectAll = true,
+    selectAllScope = "filtered",
     globalFilter = "",
     sortField,
     sortOrder = 1,
@@ -26,6 +28,7 @@
     onSortChange,
     onRowSelectionChange,
     onPageChange,
+    onAOnSelectionClear,
     ...rest
   }: any = $props();
 
@@ -33,6 +36,7 @@
     sortChange: onSortChange,
     rowSelectionChange: onRowSelectionChange,
     pageChange: onPageChange,
+    aOnSelectionClear: onAOnSelectionClear,
   });
 </script>
 
@@ -48,6 +52,8 @@
     selectionMode,
     selection,
     dataKey,
+    showSelectAll,
+    selectAllScope,
     globalFilter,
     sortField,
     sortOrder,

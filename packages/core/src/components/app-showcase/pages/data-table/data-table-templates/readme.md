@@ -27,8 +27,8 @@ graph TD;
   data-table-templates --> app-docsectiontext
   data-table-templates --> any-data-table
   data-table-templates --> app-code
-  any-data-table --> any-input-text
   any-data-table --> any-checkbox
+  any-data-table --> any-input-text
   any-data-table --> any-paginator
   app-code --> any-button
   any-button --> any-badge

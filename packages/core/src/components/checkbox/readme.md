@@ -21,6 +21,7 @@ Checkbox is an extension to the standard checkbox element with theming.
 | `disabled`        | `disabled`          | When present, it specifies that the element should be disabled.                                                                                                                                                                                              | `boolean`                       | `false`                         |
 | `externalStyles`  | --                  | External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.                                                                                                                                            | `AnywhereStyle[]`               | `null`                          |
 | `helperText`      | `helper-text`       | Helper or error message shown below the checkbox.                                                                                                                                                                                                            | `string`                        | `undefined`                     |
+| `indeterminate`   | `indeterminate`     | Shows the mixed (indeterminate) state while the checkbox is not checked, e.g. for a "select all" checkbox when only some items are selected. A user toggle clears it and checks the checkbox.                                                                | `boolean`                       | `false`                         |
 | `inputId`         | `input-id`          | Identifier of the focus input to match a label defined for the component.                                                                                                                                                                                    | `string`                        | `` `any-cb-${checkboxIds++}` `` |
 | `invalid`         | `invalid`           | Marks the checkbox as invalid and styles the helper text as an error.                                                                                                                                                                                        | `boolean`                       | `false`                         |
 | `label`           | `label`             | Label of the checkbox.                                                                                                                                                                                                                                       | `string`                        | `null`                          |
@@ -103,9 +104,11 @@ Type: `Promise<void>`
  - [checkbox-disabled](../app-showcase/pages/checkbox/checkbox-disabled)
  - [checkbox-dynamic](../app-showcase/pages/checkbox/checkbox-dynamic)
  - [checkbox-group](../app-showcase/pages/checkbox/checkbox-group)
+ - [checkbox-indeterminate](../app-showcase/pages/checkbox/checkbox-indeterminate)
  - [checkbox-label](../app-showcase/pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../app-showcase/pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../app-showcase/pages/checkbox/checkbox-readonly)
+ - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
 
 ### Graph
 ```mermaid
@@ -117,9 +120,11 @@ graph TD;
   checkbox-disabled --> any-checkbox
   checkbox-dynamic --> any-checkbox
   checkbox-group --> any-checkbox
+  checkbox-indeterminate --> any-checkbox
   checkbox-label --> any-checkbox
   checkbox-pt-demo --> any-checkbox
   checkbox-readonly --> any-checkbox
+  data-table-select-all --> any-checkbox
   style any-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

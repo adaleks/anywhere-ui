@@ -89,6 +89,32 @@ describe("any-checkbox", () => {
     ).toBe(true);
   });
 
+  it("renders the indeterminate state and clears it on toggle", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-checkbox></any-checkbox>"
+    );
+    await setProps({ binary: true, indeterminate: true });
+    await waitForChanges();
+
+    const input = getInput(root);
+    expect(input.getAttribute("aria-checked")).toBe("mixed");
+    expect(input.indeterminate).toBe(true);
+    expect(getBox(root).classList.contains("any-highlight")).toBe(true);
+    expect(
+      root.shadowRoot.querySelector(".any-checkbox-indeterminate-icon")
+    ).toBeTruthy();
+
+    getBox(root).click();
+    await waitForChanges();
+
+    expect((root as any).checked).toBe(true);
+    expect((root as any).indeterminate).toBe(false);
+    expect(getInput(root).getAttribute("aria-checked")).toBe("true");
+    expect(
+      root.shadowRoot.querySelector(".any-checkbox-indeterminate-icon")
+    ).toBeNull();
+  });
+
   it("disables the native input when disabled", async () => {
     const { root, setProps } = await render("<any-checkbox></any-checkbox>");
     await setProps({ disabled: true });

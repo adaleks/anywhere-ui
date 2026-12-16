@@ -80,6 +80,7 @@ import { CheckboxBasic as CheckboxBasicElement, defineCustomElement as defineChe
 import { CheckboxDisabled as CheckboxDisabledElement, defineCustomElement as defineCheckboxDisabled } from '@anywhere-ui/core/dist/components/checkbox-disabled.js';
 import { CheckboxDynamic as CheckboxDynamicElement, defineCustomElement as defineCheckboxDynamic } from '@anywhere-ui/core/dist/components/checkbox-dynamic.js';
 import { CheckboxGroup as CheckboxGroupElement, defineCustomElement as defineCheckboxGroup } from '@anywhere-ui/core/dist/components/checkbox-group.js';
+import { CheckboxIndeterminate as CheckboxIndeterminateElement, defineCustomElement as defineCheckboxIndeterminate } from '@anywhere-ui/core/dist/components/checkbox-indeterminate.js';
 import { CheckboxLabel as CheckboxLabelElement, defineCustomElement as defineCheckboxLabel } from '@anywhere-ui/core/dist/components/checkbox-label.js';
 import { CheckboxPtDemo as CheckboxPtDemoElement, defineCustomElement as defineCheckboxPtDemo } from '@anywhere-ui/core/dist/components/checkbox-pt-demo.js';
 import { CheckboxReadonly as CheckboxReadonlyElement, defineCustomElement as defineCheckboxReadonly } from '@anywhere-ui/core/dist/components/checkbox-readonly.js';
@@ -95,6 +96,7 @@ import { DataTableFiltering as DataTableFilteringElement, defineCustomElement as
 import { DataTableLoading as DataTableLoadingElement, defineCustomElement as defineDataTableLoading } from '@anywhere-ui/core/dist/components/data-table-loading.js';
 import { DataTablePagination as DataTablePaginationElement, defineCustomElement as defineDataTablePagination } from '@anywhere-ui/core/dist/components/data-table-pagination.js';
 import { DataTableScrollable as DataTableScrollableElement, defineCustomElement as defineDataTableScrollable } from '@anywhere-ui/core/dist/components/data-table-scrollable.js';
+import { DataTableSelectAll as DataTableSelectAllElement, defineCustomElement as defineDataTableSelectAll } from '@anywhere-ui/core/dist/components/data-table-select-all.js';
 import { DataTableSelection as DataTableSelectionElement, defineCustomElement as defineDataTableSelection } from '@anywhere-ui/core/dist/components/data-table-selection.js';
 import { DataTableSorting as DataTableSortingElement, defineCustomElement as defineDataTableSorting } from '@anywhere-ui/core/dist/components/data-table-sorting.js';
 import { DataTableTemplates as DataTableTemplatesElement, defineCustomElement as defineDataTableTemplates } from '@anywhere-ui/core/dist/components/data-table-templates.js';
@@ -187,7 +189,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -399,6 +401,7 @@ export const AnyContextmenu: StencilReactComponent<AnyContextmenuElement, AnyCon
 export type AnyDataTableEvents = {
   onSortChange: EventName<AnyDataTableCustomEvent<DataTableSortEvent>>,
   onRowSelectionChange: EventName<AnyDataTableCustomEvent<DataTableSelectionEvent>>,
+  onAOnSelectionClear: EventName<AnyDataTableCustomEvent<DataTableSelectionClearEvent>>,
   onPageChange: EventName<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>
 };
 
@@ -410,6 +413,7 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
     events: {
       onSortChange: 'sortChange',
       onRowSelectionChange: 'rowSelectionChange',
+      onAOnSelectionClear: 'aOnSelectionClear',
       onPageChange: 'pageChange'
     } as AnyDataTableEvents,
     defineCustomElement: defineAnyDataTable,
@@ -1202,6 +1206,17 @@ export const CheckboxGroup: StencilReactComponent<CheckboxGroupElement, Checkbox
     defineCustomElement: defineCheckboxGroup,
 });
 
+export type CheckboxIndeterminateEvents = NonNullable<unknown>;
+
+export const CheckboxIndeterminate: StencilReactComponent<CheckboxIndeterminateElement, CheckboxIndeterminateEvents, Components.CheckboxIndeterminate> = /*@__PURE__*/ createComponent<CheckboxIndeterminateElement, CheckboxIndeterminateEvents, Components.CheckboxIndeterminate>({
+    tagName: 'checkbox-indeterminate',
+    elementClass: CheckboxIndeterminateElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as CheckboxIndeterminateEvents,
+    defineCustomElement: defineCheckboxIndeterminate,
+});
+
 export type CheckboxLabelEvents = {
   onValueChange: EventName<CheckboxLabelCustomEvent<boolean>>
 };
@@ -1377,6 +1392,17 @@ export const DataTableScrollable: StencilReactComponent<DataTableScrollableEleme
     react: React,
     events: {} as DataTableScrollableEvents,
     defineCustomElement: defineDataTableScrollable,
+});
+
+export type DataTableSelectAllEvents = NonNullable<unknown>;
+
+export const DataTableSelectAll: StencilReactComponent<DataTableSelectAllElement, DataTableSelectAllEvents, Components.DataTableSelectAll> = /*@__PURE__*/ createComponent<DataTableSelectAllElement, DataTableSelectAllEvents, Components.DataTableSelectAll>({
+    tagName: 'data-table-select-all',
+    elementClass: DataTableSelectAllElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableSelectAllEvents,
+    defineCustomElement: defineDataTableSelectAll,
 });
 
 export type DataTableSelectionEvents = NonNullable<unknown>;
