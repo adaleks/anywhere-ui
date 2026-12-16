@@ -143,6 +143,15 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "button", description: "Option button" },
     { name: "helper", description: "Helper or error message" },
   ],
+  "any-slider": [
+    { name: "root", description: "Slider wrapper" },
+    { name: "track", description: "Full track" },
+    { name: "range", description: "Filled range" },
+    { name: "handle", description: "Draggable handle" },
+    { name: "tooltip", description: "Value label" },
+    { name: "tick", description: "Tick mark" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-toggle-button": [
     { name: "root", description: "Native button" },
     { name: "icon", description: "State icon" },

@@ -17,6 +17,7 @@ import { defineCustomElement as defineInputNumber } from "@anywhere-ui/core/dist
 import { defineCustomElement as defineInputSwitch } from "@anywhere-ui/core/dist/components/any-input-switch.js";
 import { defineCustomElement as defineSelectButton } from "@anywhere-ui/core/dist/components/any-select-button.js";
 import { defineCustomElement as defineToggleButton } from "@anywhere-ui/core/dist/components/any-toggle-button.js";
+import { defineCustomElement as defineSlider } from "@anywhere-ui/core/dist/components/any-slider.js";
 import { defineCustomElement as defineInputText } from "@anywhere-ui/core/dist/components/any-input-text.js";
 import { defineCustomElement as defineInputTextarea } from "@anywhere-ui/core/dist/components/any-input-textarea.js";
 import { defineCustomElement as defineListbox } from "@anywhere-ui/core/dist/components/any-listbox.js";
@@ -46,6 +47,7 @@ defineInputNumber();
 defineInputSwitch();
 defineSelectButton();
 defineToggleButton();
+defineSlider();
 defineInputText();
 defineInputTextarea();
 defineListbox();

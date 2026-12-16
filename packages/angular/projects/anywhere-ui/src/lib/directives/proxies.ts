@@ -1368,6 +1368,55 @@ export declare interface AnySkeleton extends Components.AnySkeleton {}
 
 
 @ProxyCmp({
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
+  methods: ['setFocus']
+})
+@Component({
+  selector: 'any-slider',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
+  outputs: ['valueChange', 'slideEnd', 'aOnFocus', 'aOnBlur'],
+  standalone: false
+})
+export class AnySlider {
+  protected el: HTMLAnySliderElement;
+  @Output() valueChange = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
+  @Output() slideEnd = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnySliderCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnySliderCustomEvent<FocusEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnySliderCustomEvent } from '@anywhere-ui/core';
+import type { SliderChangeEvent as IAnySliderSliderChangeEvent } from '@anywhere-ui/core';
+
+export declare interface AnySlider extends Components.AnySlider {
+  /**
+   * Emitted on every change while dragging, clicking or using the keyboard.
+   */
+  valueChange: EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>;
+  /**
+   * Emitted once when a drag or a key press ends.
+   */
+  slideEnd: EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>;
+  /**
+   * Emitted when a handle receives focus.
+   */
+  aOnFocus: EventEmitter<AnySliderCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when a handle loses focus.
+   */
+  aOnBlur: EventEmitter<AnySliderCustomEvent<FocusEvent>>;
+}
+
+
+@ProxyCmp({
   inputs: ['disabled', 'header', 'selected']
 })
 @Component({
@@ -4607,6 +4656,29 @@ export class SkeletonSizes {
 
 
 export declare interface SkeletonSizes extends Components.SkeletonSizes {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'slider-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class SliderDemo {
+  protected el: HTMLSliderDemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SliderDemo extends Components.SliderDemo {}
 
 
 @ProxyCmp({

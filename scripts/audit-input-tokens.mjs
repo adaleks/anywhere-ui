@@ -12,6 +12,7 @@ const components = [
   "radio-button",
   "toggle-button",
   "select-button",
+  "slider",
 ];
 const problems = [];
 

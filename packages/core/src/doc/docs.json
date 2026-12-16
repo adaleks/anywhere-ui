@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T14:49:21",
+  "timestamp": "2026-12-16T15:41:31",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -12007,7 +12007,8 @@
         "input-number-locale",
         "input-number-numeral",
         "input-number-prefix-and-suffix",
-        "input-number-vertical"
+        "input-number-vertical",
+        "slider-demo"
       ],
       "dependencies": [
         "any-input-text",
@@ -12047,6 +12048,9 @@
           "any-input-number"
         ],
         "input-number-vertical": [
+          "any-input-number"
+        ],
+        "slider-demo": [
           "any-input-number"
         ]
       }
@@ -21825,6 +21829,922 @@
       }
     },
     {
+      "filePath": "src/components/slider/slider.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-slider",
+      "docs": "Slider picks a number, or a range with two handles, by dragging, clicking\nthe track or using the keyboard.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The slider host wrapper."
+        },
+        {
+          "name": "part",
+          "text": "track - The full track."
+        },
+        {
+          "name": "part",
+          "text": "range - The filled part of the track."
+        },
+        {
+          "name": "part",
+          "text": "handle - Each draggable handle."
+        },
+        {
+          "name": "part",
+          "text": "tooltip - The value label of a handle."
+        },
+        {
+          "name": "part",
+          "text": "tick - Each tick mark."
+        },
+        {
+          "name": "part",
+          "text": "helper - Helper or error text."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the slider.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the slider; range handles add \"start\" and \"end\".",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabelledBy",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-labelled-by",
+          "reflectToAttr": false,
+          "docs": "Id of the element that labels the slider.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the slider: no focus, dragging, clicks, keys or `setFocus()`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "helper-text",
+          "reflectToAttr": false,
+          "docs": "Helper or error message shown below the slider.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "input-id",
+          "reflectToAttr": false,
+          "docs": "Id of the first handle, used by labels and `aria-describedby`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "`any-sl-${sliderIds.current++}`"
+            }
+          ],
+          "default": "`any-sl-${sliderIds.current++}`",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "invalid",
+          "reflectToAttr": false,
+          "docs": "Marks the field as invalid and styles the helper text as an error.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "max",
+          "reflectToAttr": false,
+          "docs": "Largest value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "100"
+            }
+          ],
+          "default": "100",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "min",
+          "reflectToAttr": false,
+          "docs": "Smallest value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Form field name of the hidden input.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "this.inputId"
+            }
+          ],
+          "default": "this.inputId",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "complexType": {
+            "original": "\"horizontal\" | \"vertical\"",
+            "resolved": "\"horizontal\" | \"vertical\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "orientation",
+          "reflectToAttr": false,
+          "docs": "Orientation of the slider. A vertical slider is `12rem` high unless styled.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"horizontal\""
+            }
+          ],
+          "default": "\"horizontal\"",
+          "values": [
+            {
+              "value": "horizontal",
+              "type": "string"
+            },
+            {
+              "value": "vertical",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnySliderPassThroughOptions",
+          "complexType": {
+            "original": "AnySliderPassThroughOptions",
+            "resolved": "AnySliderPassThroughOptions",
+            "references": {
+              "AnySliderPassThroughOptions": {
+                "location": "import",
+                "path": "./slider-pt",
+                "id": "src/components/slider/slider-pt.ts::AnySliderPassThroughOptions",
+                "referenceLocation": "AnySliderPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the slider sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnySliderPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "range",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "range",
+          "reflectToAttr": false,
+          "docs": "Selects a range with two handles that cannot cross.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Keeps the handles focusable but the value cannot change.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "Marks the field as required.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showTicks",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-ticks",
+          "reflectToAttr": false,
+          "docs": "Draws a tick at every step (up to 50 ticks).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "step",
+          "reflectToAttr": false,
+          "docs": "Step between values; decimals such as `0.1` are supported.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "1"
+            }
+          ],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the slider.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "tooltip",
+          "type": "\"active\" | \"always\" | \"none\"",
+          "complexType": {
+            "original": "\"none\" | \"active\" | \"always\"",
+            "resolved": "\"active\" | \"always\" | \"none\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "tooltip",
+          "reflectToAttr": false,
+          "docs": "When the value label above a handle is shown.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"none\""
+            }
+          ],
+          "default": "\"none\"",
+          "values": [
+            {
+              "value": "active",
+              "type": "string"
+            },
+            {
+              "value": "always",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "number | number[]",
+          "complexType": {
+            "original": "number | number[]",
+            "resolved": "number | number[]",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Selected value: a number, or `[start, end]` when `range` is set.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "valueFormat",
+          "type": "(value: number) => string",
+          "complexType": {
+            "original": "(value: number) => string",
+            "resolved": "(value: number) => string",
+            "references": {}
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Formats the value for the tooltip and `aria-valuetext`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "(value: number) => string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves focus to the first handle.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnBlur",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a handle loses focus.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnFocus",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a handle receives focus.",
+          "docsTags": []
+        },
+        {
+          "event": "slideEnd",
+          "detail": "SliderChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "SliderChangeEvent",
+            "resolved": "SliderChangeEvent",
+            "references": {
+              "SliderChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/slider/slider.tsx",
+                "id": "src/components/slider/slider.tsx::SliderChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted once when a drag or a key press ends.",
+          "docsTags": []
+        },
+        {
+          "event": "valueChange",
+          "detail": "SliderChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "SliderChangeEvent",
+            "resolved": "SliderChangeEvent",
+            "references": {
+              "SliderChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/slider/slider.tsx",
+                "id": "src/components/slider/slider.tsx::SliderChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted on every change while dragging, clicking or using the keyboard.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--sliderHandleBg",
+          "annotation": "prop",
+          "docs": "Background of a handle."
+        },
+        {
+          "name": "--sliderHandleBorder",
+          "annotation": "prop",
+          "docs": "Border of a handle."
+        },
+        {
+          "name": "--sliderHandleHoverBg",
+          "annotation": "prop",
+          "docs": "Background of a handle on hover."
+        },
+        {
+          "name": "--sliderHandleSize",
+          "annotation": "prop",
+          "docs": "Width and height of a handle."
+        },
+        {
+          "name": "--sliderRangeBg",
+          "annotation": "prop",
+          "docs": "Background of the filled range."
+        },
+        {
+          "name": "--sliderTrackBg",
+          "annotation": "prop",
+          "docs": "Background of the track."
+        },
+        {
+          "name": "--sliderTrackSize",
+          "annotation": "prop",
+          "docs": "Thickness of the track."
+        },
+        {
+          "name": "--sliderVerticalHeight",
+          "annotation": "prop",
+          "docs": "Height of a vertical slider."
+        }
+      ],
+      "slots": [],
+      "parts": [
+        {
+          "name": "handle",
+          "docs": "Each draggable handle."
+        },
+        {
+          "name": "helper",
+          "docs": "Helper or error text."
+        },
+        {
+          "name": "range",
+          "docs": "The filled part of the track."
+        },
+        {
+          "name": "root",
+          "docs": "The slider host wrapper."
+        },
+        {
+          "name": "tick",
+          "docs": "Each tick mark."
+        },
+        {
+          "name": "tooltip",
+          "docs": "The value label of a handle."
+        },
+        {
+          "name": "track",
+          "docs": "The full track."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "slider-demo"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "slider-demo": [
+          "any-slider"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/tab-panel/tab-panel.tsx",
       "encapsulation": "shadow",
       "tag": "any-tab-panel",
@@ -25454,6 +26374,7 @@
         "skeleton-basic",
         "skeleton-shapes",
         "skeleton-sizes",
+        "slider-demo",
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
@@ -25852,6 +26773,9 @@
           "app-code"
         ],
         "skeleton-sizes": [
+          "app-code"
+        ],
+        "slider-demo": [
           "app-code"
         ],
         "tab-view-basic": [
@@ -26912,6 +27836,7 @@
         "skeleton-basic",
         "skeleton-shapes",
         "skeleton-sizes",
+        "slider-demo",
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
@@ -27301,6 +28226,9 @@
           "app-docsectiontext"
         ],
         "skeleton-sizes": [
+          "app-docsectiontext"
+        ],
+        "slider-demo": [
           "app-docsectiontext"
         ],
         "tab-view-basic": [
@@ -37573,6 +38501,95 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/slider/slider-demo/slider-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "slider-demo",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-slider",
+        "any-input-number",
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "slider-demo": [
+          "any-slider",
+          "any-input-number",
+          "app-docsectiontext",
+          "app-code"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/tab-view/tab-view-basic/tab-view-basic.tsx",
       "encapsulation": "scoped",
       "tag": "tab-view-basic",
@@ -38824,6 +39841,16 @@
       "declaration": "export interface SelectButtonChangeEvent {\n  /** The new value: an option value, `null`, or an array with `multiple`. */\n  value: any;\n  /** The option that was toggled. */\n  option: any;\n  /** The click or key event that caused the change. */\n  originalEvent: Event;\n}",
       "docstring": "",
       "path": "src/components/select-button/select-button.tsx"
+    },
+    "src/components/slider/slider-pt.ts::AnySliderPassThroughOptions": {
+      "declaration": "export interface AnySliderPassThroughOptions extends PTOptions {\n  /** The slider wrapper. */\n  root?: PTSection;\n  /** The full track. */\n  track?: PTSection;\n  /** The filled part of the track. */\n  range?: PTSection;\n  /** Each handle. A function receives `state.index` and `state.value`. */\n  handle?: PTSection;\n  /** The value label of a handle. */\n  tooltip?: PTSection;\n  /** Each tick mark. A function receives `state.tick`. */\n  tick?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "docstring": "Pass Through options for the slider.",
+      "path": "src/components/slider/slider-pt.ts"
+    },
+    "src/components/slider/slider.tsx::SliderChangeEvent": {
+      "declaration": "export interface SliderChangeEvent {\n  /** The new value: a number, or `[start, end]` with `range`. */\n  value: number | number[];\n  /** The pointer or key event that caused the change. */\n  originalEvent: Event;\n}",
+      "docstring": "",
+      "path": "src/components/slider/slider.tsx"
     },
     "src/components/tree/tree.tsx::TreeNode": {
       "declaration": "export interface TreeNode {\n  key?: string | number;\n  label: string;\n  icon?: string;\n  children?: TreeNode[];\n  disabled?: boolean;\n  leaf?: boolean;\n}",

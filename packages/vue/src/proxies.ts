@@ -878,6 +878,43 @@ export const AnySkeleton: StencilVueComponent<JSX.AnySkeleton> = /*@__PURE__*/ d
 ]);
 
 
+export const AnySlider: StencilVueComponent<JSX.AnySlider, JSX.AnySlider["value"]> = /*@__PURE__*/ defineContainer<JSX.AnySlider, JSX.AnySlider["value"]>('any-slider', undefined, [
+  'value',
+  'min',
+  'max',
+  'step',
+  'range',
+  'orientation',
+  'tooltip',
+  'showTicks',
+  'valueFormat',
+  'inputId',
+  'name',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'helperText',
+  'ariaLabel',
+  'ariaLabelledBy',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'valueChange',
+  'slideEnd',
+  'aOnFocus',
+  'aOnBlur'
+], [
+  'valueChange',
+  'slideEnd',
+  'aOnFocus',
+  'aOnBlur'
+],
+'value', 'valueChange', undefined);
+
+
 export const AnyTabPanel: StencilVueComponent<JSX.AnyTabPanel> = /*@__PURE__*/ defineContainer<JSX.AnyTabPanel>('any-tab-panel', undefined, [
   'header',
   'disabled',
@@ -1779,6 +1816,12 @@ export const SkeletonShapes: StencilVueComponent<JSX.SkeletonShapes> = /*@__PURE
 
 
 export const SkeletonSizes: StencilVueComponent<JSX.SkeletonSizes> = /*@__PURE__*/ defineContainer<JSX.SkeletonSizes>('skeleton-sizes', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const SliderDemo: StencilVueComponent<JSX.SliderDemo> = /*@__PURE__*/ defineContainer<JSX.SliderDemo>('slider-demo', undefined, [
   'textId',
   'textTitle'
 ]);

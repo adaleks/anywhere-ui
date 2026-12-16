@@ -43,6 +43,8 @@ import { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ri
 import { AnySelectButtonPassThroughOptions } from "./components/select-button/select-button-pt";
 import { SelectButtonChangeEvent } from "./components/select-button/select-button";
 import { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
+import { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
+import { SliderChangeEvent } from "./components/slider/slider";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 import { ToastMessage } from "./utils/toast";
@@ -90,6 +92,8 @@ export { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ri
 export { AnySelectButtonPassThroughOptions } from "./components/select-button/select-button-pt";
 export { SelectButtonChangeEvent } from "./components/select-button/select-button";
 export { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
+export { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
+export { SliderChangeEvent } from "./components/slider/slider";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 export { ToastMessage } from "./utils/toast";
@@ -2965,6 +2969,130 @@ export namespace Components {
          */
         "width": string;
     }
+    /**
+     * Slider picks a number, or a range with two handles, by dragging, clicking
+     * the track or using the keyboard.
+     */
+    interface AnySlider {
+        /**
+          * Inline style of the slider.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible name of the slider; range handles add "start" and "end".
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Id of the element that labels the slider.
+          * @default null
+         */
+        "ariaLabelledBy": string;
+        /**
+          * Disables the slider: no focus, dragging, clicks, keys or `setFocus()`.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the slider.
+         */
+        "helperText": string;
+        /**
+          * Id of the first handle, used by labels and `aria-describedby`.
+          * @default `any-sl-${sliderIds.current++}`
+         */
+        "inputId": string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Largest value.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * Smallest value.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * Form field name of the hidden input.
+          * @default this.inputId
+         */
+        "name": string;
+        /**
+          * Orientation of the slider. A vertical slider is `12rem` high unless styled.
+          * @default "horizontal"
+         */
+        "orientation": "horizontal" | "vertical";
+        /**
+          * Pass Through options for the slider sections.
+          * @default null
+         */
+        "pt"?: AnySliderPassThroughOptions;
+        /**
+          * Selects a range with two handles that cannot cross.
+          * @default false
+         */
+        "range": boolean;
+        /**
+          * Keeps the handles focusable but the value cannot change.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Marks the field as required.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Moves focus to the first handle.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Draws a tick at every step (up to 50 ticks).
+          * @default false
+         */
+        "showTicks": boolean;
+        /**
+          * Step between values; decimals such as `0.1` are supported.
+          * @default 1
+         */
+        "step": number;
+        /**
+          * Style class of the slider.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * When the value label above a handle is shown.
+          * @default "none"
+         */
+        "tooltip": "none" | "active" | "always";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Selected value: a number, or `[start, end]` when `range` is set.
+          * @default null
+         */
+        "value": number | number[];
+        /**
+          * Formats the value for the tooltip and `aria-valuetext`.
+          * @default null
+         */
+        "valueFormat": (value: number) => string;
+    }
     interface AnyTabPanel {
         /**
           * When true, tab cannot be activated.
@@ -3975,6 +4103,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface SliderDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TabViewBasic {
         "textId": string;
         "textTitle": string;
@@ -4139,6 +4271,10 @@ export interface AnyRadioGroupCustomEvent<T> extends CustomEvent<T> {
 export interface AnySelectButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnySelectButtonElement;
+}
+export interface AnySliderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnySliderElement;
 }
 export interface AnyToggleButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -4813,6 +4949,30 @@ declare global {
     var HTMLAnySkeletonElement: {
         prototype: HTMLAnySkeletonElement;
         new (): HTMLAnySkeletonElement;
+    };
+    interface HTMLAnySliderElementEventMap {
+        "valueChange": SliderChangeEvent;
+        "slideEnd": SliderChangeEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+    }
+    /**
+     * Slider picks a number, or a range with two handles, by dragging, clicking
+     * the track or using the keyboard.
+     */
+    interface HTMLAnySliderElement extends Components.AnySlider, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnySliderElementEventMap>(type: K, listener: (this: HTMLAnySliderElement, ev: AnySliderCustomEvent<HTMLAnySliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnySliderElementEventMap>(type: K, listener: (this: HTMLAnySliderElement, ev: AnySliderCustomEvent<HTMLAnySliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnySliderElement: {
+        prototype: HTMLAnySliderElement;
+        new (): HTMLAnySliderElement;
     };
     interface HTMLAnyTabPanelElement extends Components.AnyTabPanel, HTMLStencilElement {
     }
@@ -5782,6 +5942,12 @@ declare global {
         prototype: HTMLSkeletonSizesElement;
         new (): HTMLSkeletonSizesElement;
     };
+    interface HTMLSliderDemoElement extends Components.SliderDemo, HTMLStencilElement {
+    }
+    var HTMLSliderDemoElement: {
+        prototype: HTMLSliderDemoElement;
+        new (): HTMLSliderDemoElement;
+    };
     interface HTMLTabViewBasicElement extends Components.TabViewBasic, HTMLStencilElement {
     }
     var HTMLTabViewBasicElement: {
@@ -5915,6 +6081,7 @@ declare global {
         "any-ripple-effect": HTMLAnyRippleEffectElement;
         "any-select-button": HTMLAnySelectButtonElement;
         "any-skeleton": HTMLAnySkeletonElement;
+        "any-slider": HTMLAnySliderElement;
         "any-tab-panel": HTMLAnyTabPanelElement;
         "any-tab-view": HTMLAnyTabViewElement;
         "any-toast": HTMLAnyToastElement;
@@ -6051,6 +6218,7 @@ declare global {
         "skeleton-basic": HTMLSkeletonBasicElement;
         "skeleton-shapes": HTMLSkeletonShapesElement;
         "skeleton-sizes": HTMLSkeletonSizesElement;
+        "slider-demo": HTMLSliderDemoElement;
         "tab-view-basic": HTMLTabViewBasicElement;
         "tab-view-disabled": HTMLTabViewDisabledElement;
         "tab-view-programmatic": HTMLTabViewProgrammaticElement;
@@ -9126,6 +9294,142 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * Slider picks a number, or a range with two handles, by dragging, clicking
+     * the track or using the keyboard.
+     */
+    interface AnySlider {
+        /**
+          * Inline style of the slider.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible name of the slider; range handles add "start" and "end".
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Id of the element that labels the slider.
+          * @default null
+         */
+        "ariaLabelledBy"?: string;
+        /**
+          * Disables the slider: no focus, dragging, clicks, keys or `setFocus()`.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the slider.
+         */
+        "helperText"?: string;
+        /**
+          * Id of the first handle, used by labels and `aria-describedby`.
+          * @default `any-sl-${sliderIds.current++}`
+         */
+        "inputId"?: string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Largest value.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * Smallest value.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * Form field name of the hidden input.
+          * @default this.inputId
+         */
+        "name"?: string;
+        /**
+          * Emitted when a handle loses focus.
+         */
+        "onAOnBlur"?: (event: AnySliderCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when a handle receives focus.
+         */
+        "onAOnFocus"?: (event: AnySliderCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted once when a drag or a key press ends.
+         */
+        "onSlideEnd"?: (event: AnySliderCustomEvent<SliderChangeEvent>) => void;
+        /**
+          * Emitted on every change while dragging, clicking or using the keyboard.
+         */
+        "onValueChange"?: (event: AnySliderCustomEvent<SliderChangeEvent>) => void;
+        /**
+          * Orientation of the slider. A vertical slider is `12rem` high unless styled.
+          * @default "horizontal"
+         */
+        "orientation"?: "horizontal" | "vertical";
+        /**
+          * Pass Through options for the slider sections.
+          * @default null
+         */
+        "pt"?: AnySliderPassThroughOptions;
+        /**
+          * Selects a range with two handles that cannot cross.
+          * @default false
+         */
+        "range"?: boolean;
+        /**
+          * Keeps the handles focusable but the value cannot change.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Marks the field as required.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Draws a tick at every step (up to 50 ticks).
+          * @default false
+         */
+        "showTicks"?: boolean;
+        /**
+          * Step between values; decimals such as `0.1` are supported.
+          * @default 1
+         */
+        "step"?: number;
+        /**
+          * Style class of the slider.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * When the value label above a handle is shown.
+          * @default "none"
+         */
+        "tooltip"?: "none" | "active" | "always";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Selected value: a number, or `[start, end]` when `range` is set.
+          * @default null
+         */
+        "value"?: number | number[];
+        /**
+          * Formats the value for the tooltip and `aria-valuetext`.
+          * @default null
+         */
+        "valueFormat"?: (value: number) => string;
+    }
     interface AnyTabPanel {
         /**
           * When true, tab cannot be activated.
@@ -10166,6 +10470,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface SliderDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface TabViewBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -10770,6 +11078,28 @@ declare namespace LocalJSX {
         "styleClass": string;
         "unstyled": boolean;
     }
+    interface AnySliderAttributes {
+        "value": number | number[];
+        "min": number;
+        "max": number;
+        "step": number;
+        "range": boolean;
+        "orientation": "horizontal" | "vertical";
+        "tooltip": "none" | "active" | "always";
+        "showTicks": boolean;
+        "inputId": string;
+        "name": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "ariaLabel": string;
+        "ariaLabelledBy": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
     interface AnyTabPanelAttributes {
         "header": string;
         "disabled": boolean;
@@ -11311,6 +11641,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface SliderDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TabViewBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -11395,6 +11729,7 @@ declare namespace LocalJSX {
         "any-ripple-effect": Omit<AnyRippleEffect, keyof AnyRippleEffectAttributes> & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes]?: AnyRippleEffect[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `attr:${K}`]?: AnyRippleEffectAttributes[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `prop:${K}`]?: AnyRippleEffect[K] };
         "any-select-button": Omit<AnySelectButton, keyof AnySelectButtonAttributes> & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes]?: AnySelectButton[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `attr:${K}`]?: AnySelectButtonAttributes[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `prop:${K}`]?: AnySelectButton[K] };
         "any-skeleton": Omit<AnySkeleton, keyof AnySkeletonAttributes> & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes]?: AnySkeleton[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `attr:${K}`]?: AnySkeletonAttributes[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `prop:${K}`]?: AnySkeleton[K] };
+        "any-slider": Omit<AnySlider, keyof AnySliderAttributes> & { [K in keyof AnySlider & keyof AnySliderAttributes]?: AnySlider[K] } & { [K in keyof AnySlider & keyof AnySliderAttributes as `attr:${K}`]?: AnySliderAttributes[K] } & { [K in keyof AnySlider & keyof AnySliderAttributes as `prop:${K}`]?: AnySlider[K] };
         "any-tab-panel": Omit<AnyTabPanel, keyof AnyTabPanelAttributes> & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes]?: AnyTabPanel[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `attr:${K}`]?: AnyTabPanelAttributes[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `prop:${K}`]?: AnyTabPanel[K] };
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
         "any-toast": Omit<AnyToast, keyof AnyToastAttributes> & { [K in keyof AnyToast & keyof AnyToastAttributes]?: AnyToast[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `attr:${K}`]?: AnyToastAttributes[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `prop:${K}`]?: AnyToast[K] };
@@ -11531,6 +11866,7 @@ declare namespace LocalJSX {
         "skeleton-basic": Omit<SkeletonBasic, keyof SkeletonBasicAttributes> & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes]?: SkeletonBasic[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `attr:${K}`]?: SkeletonBasicAttributes[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `prop:${K}`]?: SkeletonBasic[K] };
         "skeleton-shapes": Omit<SkeletonShapes, keyof SkeletonShapesAttributes> & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes]?: SkeletonShapes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `attr:${K}`]?: SkeletonShapesAttributes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `prop:${K}`]?: SkeletonShapes[K] };
         "skeleton-sizes": Omit<SkeletonSizes, keyof SkeletonSizesAttributes> & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes]?: SkeletonSizes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `attr:${K}`]?: SkeletonSizesAttributes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `prop:${K}`]?: SkeletonSizes[K] };
+        "slider-demo": Omit<SliderDemo, keyof SliderDemoAttributes> & { [K in keyof SliderDemo & keyof SliderDemoAttributes]?: SliderDemo[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `attr:${K}`]?: SliderDemoAttributes[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `prop:${K}`]?: SliderDemo[K] };
         "tab-view-basic": Omit<TabViewBasic, keyof TabViewBasicAttributes> & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes]?: TabViewBasic[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `attr:${K}`]?: TabViewBasicAttributes[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `prop:${K}`]?: TabViewBasic[K] };
         "tab-view-disabled": Omit<TabViewDisabled, keyof TabViewDisabledAttributes> & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes]?: TabViewDisabled[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `attr:${K}`]?: TabViewDisabledAttributes[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `prop:${K}`]?: TabViewDisabled[K] };
         "tab-view-programmatic": Omit<TabViewProgrammatic, keyof TabViewProgrammaticAttributes> & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes]?: TabViewProgrammatic[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `attr:${K}`]?: TabViewProgrammaticAttributes[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `prop:${K}`]?: TabViewProgrammatic[K] };
@@ -11656,6 +11992,11 @@ declare module "@stencil/core" {
              */
             "any-select-button": LocalJSX.IntrinsicElements["any-select-button"] & JSXBase.HTMLAttributes<HTMLAnySelectButtonElement>;
             "any-skeleton": LocalJSX.IntrinsicElements["any-skeleton"] & JSXBase.HTMLAttributes<HTMLAnySkeletonElement>;
+            /**
+             * Slider picks a number, or a range with two handles, by dragging, clicking
+             * the track or using the keyboard.
+             */
+            "any-slider": LocalJSX.IntrinsicElements["any-slider"] & JSXBase.HTMLAttributes<HTMLAnySliderElement>;
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
             /**
@@ -11814,6 +12155,7 @@ declare module "@stencil/core" {
             "skeleton-basic": LocalJSX.IntrinsicElements["skeleton-basic"] & JSXBase.HTMLAttributes<HTMLSkeletonBasicElement>;
             "skeleton-shapes": LocalJSX.IntrinsicElements["skeleton-shapes"] & JSXBase.HTMLAttributes<HTMLSkeletonShapesElement>;
             "skeleton-sizes": LocalJSX.IntrinsicElements["skeleton-sizes"] & JSXBase.HTMLAttributes<HTMLSkeletonSizesElement>;
+            "slider-demo": LocalJSX.IntrinsicElements["slider-demo"] & JSXBase.HTMLAttributes<HTMLSliderDemoElement>;
             "tab-view-basic": LocalJSX.IntrinsicElements["tab-view-basic"] & JSXBase.HTMLAttributes<HTMLTabViewBasicElement>;
             "tab-view-disabled": LocalJSX.IntrinsicElements["tab-view-disabled"] & JSXBase.HTMLAttributes<HTMLTabViewDisabledElement>;
             "tab-view-programmatic": LocalJSX.IntrinsicElements["tab-view-programmatic"] & JSXBase.HTMLAttributes<HTMLTabViewProgrammaticElement>;

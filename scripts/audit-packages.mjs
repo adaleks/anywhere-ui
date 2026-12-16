@@ -45,7 +45,7 @@ for (const [name, dir] of packages) {
 }
 
 const rootReadme = readFileSync("README.md", "utf8");
-for (const term of ["Svelte", "34 components", "any-overlay", "AutoComplete", "DatePicker", "DataTable", "Pass Through"]) {
+for (const term of ["Svelte", "35 components", "any-overlay", "AutoComplete", "DatePicker", "DataTable", "Pass Through"]) {
   if (!rootReadme.includes(term)) problems.push(`root README must mention "${term}"`);
 }
 for (const asset of ["assets/readme/showcase-light.png", "assets/readme/showcase-dark.png", "assets/readme/docs-dark.png"]) {
@@ -54,8 +54,8 @@ for (const asset of ["assets/readme/showcase-light.png", "assets/readme/showcase
 }
 
 const exampleReadme = readFileSync("packages/examples/README.md", "utf8");
-if (!exampleReadme.includes("34 components")) problems.push("examples: README component count is stale");
-if (exampleReadme.includes("32 components") || exampleReadme.includes("31 components") || exampleReadme.includes("27 components") || exampleReadme.includes("14 components")) problems.push("examples: README still has an old component count");
+if (!exampleReadme.includes("35 components")) problems.push("examples: README component count is stale");
+if (exampleReadme.includes("34 components") || exampleReadme.includes("32 components") || exampleReadme.includes("31 components") || exampleReadme.includes("27 components") || exampleReadme.includes("14 components")) problems.push("examples: README still has an old component count");
 
 const core = JSON.parse(readFileSync("packages/core/package.json", "utf8"));
 if (core.homepage !== "https://adaleks.github.io/anywhere-ui-showcase-production") {

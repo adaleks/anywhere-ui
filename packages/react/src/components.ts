@@ -46,6 +46,7 @@ import { AnyRadioGroup as AnyRadioGroupElement, defineCustomElement as defineAny
 import { AnyRippleEffect as AnyRippleEffectElement, defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
 import { AnySelectButton as AnySelectButtonElement, defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { AnySkeleton as AnySkeletonElement, defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
+import { AnySlider as AnySliderElement, defineCustomElement as defineAnySlider } from '@anywhere-ui/core/dist/components/any-slider.js';
 import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
@@ -182,6 +183,7 @@ import { SkeletonAnimation as SkeletonAnimationElement, defineCustomElement as d
 import { SkeletonBasic as SkeletonBasicElement, defineCustomElement as defineSkeletonBasic } from '@anywhere-ui/core/dist/components/skeleton-basic.js';
 import { SkeletonShapes as SkeletonShapesElement, defineCustomElement as defineSkeletonShapes } from '@anywhere-ui/core/dist/components/skeleton-shapes.js';
 import { SkeletonSizes as SkeletonSizesElement, defineCustomElement as defineSkeletonSizes } from '@anywhere-ui/core/dist/components/skeleton-sizes.js';
+import { SliderDemo as SliderDemoElement, defineCustomElement as defineSliderDemo } from '@anywhere-ui/core/dist/components/slider-demo.js';
 import { TabViewBasic as TabViewBasicElement, defineCustomElement as defineTabViewBasic } from '@anywhere-ui/core/dist/components/tab-view-basic.js';
 import { TabViewDisabled as TabViewDisabledElement, defineCustomElement as defineTabViewDisabled } from '@anywhere-ui/core/dist/components/tab-view-disabled.js';
 import { TabViewProgrammatic as TabViewProgrammaticElement, defineCustomElement as defineTabViewProgrammatic } from '@anywhere-ui/core/dist/components/tab-view-programmatic.js';
@@ -198,7 +200,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -809,6 +811,27 @@ export const AnySkeleton: StencilReactComponent<AnySkeletonElement, AnySkeletonE
     react: React,
     events: {} as AnySkeletonEvents,
     defineCustomElement: defineAnySkeleton,
+});
+
+export type AnySliderEvents = {
+  onValueChange: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
+  onSlideEnd: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
+  onAOnFocus: EventName<AnySliderCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnySliderCustomEvent<FocusEvent>>
+};
+
+export const AnySlider: StencilReactComponent<AnySliderElement, AnySliderEvents, Components.AnySlider> = /*@__PURE__*/ createComponent<AnySliderElement, AnySliderEvents, Components.AnySlider>({
+    tagName: 'any-slider',
+    elementClass: AnySliderElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onValueChange: 'valueChange',
+      onSlideEnd: 'slideEnd',
+      onAOnFocus: 'aOnFocus',
+      onAOnBlur: 'aOnBlur'
+    } as AnySliderEvents,
+    defineCustomElement: defineAnySlider,
 });
 
 export type AnyTabPanelEvents = NonNullable<unknown>;
@@ -2367,6 +2390,17 @@ export const SkeletonSizes: StencilReactComponent<SkeletonSizesElement, Skeleton
     react: React,
     events: {} as SkeletonSizesEvents,
     defineCustomElement: defineSkeletonSizes,
+});
+
+export type SliderDemoEvents = NonNullable<unknown>;
+
+export const SliderDemo: StencilReactComponent<SliderDemoElement, SliderDemoEvents, Components.SliderDemo> = /*@__PURE__*/ createComponent<SliderDemoElement, SliderDemoEvents, Components.SliderDemo>({
+    tagName: 'slider-demo',
+    elementClass: SliderDemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as SliderDemoEvents,
+    defineCustomElement: defineSliderDemo,
 });
 
 export type TabViewBasicEvents = NonNullable<unknown>;

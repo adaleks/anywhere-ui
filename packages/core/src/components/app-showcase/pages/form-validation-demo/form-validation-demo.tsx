@@ -82,6 +82,8 @@ export class FormValidationDemo {
         return { options: FORM_OPTIONS.slice(0, 3), ariaLabel: "Framework", required: true };
       case "any-toggle-button":
         return { checkedLabel: "Terms accepted", uncheckedLabel: "Accept the terms", required: true };
+      case "any-slider":
+        return { value: 90, ariaLabel: "Budget share", tooltip: "always", valueFormat: (value: number) => `${value}%` };
       default:
         return {};
     }
@@ -118,6 +120,15 @@ field.ariaLabel = "Framework";
 field.required = true;
 field.addEventListener("valueChange", (event) => {
   field.invalid = event.detail.value === null;
+  field.helperText = field.invalid ? "${this.helper}" : "";
+});`;
+      case "any-slider":
+        return `field.value = 90;
+field.ariaLabel = "Budget share";
+field.tooltip = "always";
+field.valueFormat = (value) => value + "%";
+field.addEventListener("valueChange", (event) => {
+  field.invalid = event.detail.value > 80;
   field.helperText = field.invalid ? "${this.helper}" : "";
 });`;
       case "any-toggle-button":

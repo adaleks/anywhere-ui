@@ -15,6 +15,7 @@ import DatePicker from "./views/DatePicker/DatePicker.js";
 import AutoComplete from "./views/AutoComplete/AutoComplete.js";
 import SelectButton from "./views/SelectButton/SelectButton.js";
 import ToggleButton from "./views/ToggleButton/ToggleButton.js";
+import Slider from "./views/Slider/Slider.js";
 import Tree from "./views/Tree/Tree.js";
 import Accordion from "./views/Accordion/Accordion.js";
 import ConfirmDialog from "./views/ConfirmDialog/ConfirmDialog.js";
@@ -225,6 +226,10 @@ const router = async () => {
     {
       path: "/toggle-button",
       view: ToggleButton,
+    },
+    {
+      path: "/slider",
+      view: Slider,
     },
     {
       path: "/date-picker",
