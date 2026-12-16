@@ -102,7 +102,7 @@ This also applies to small or generated changes (changelog refreshes, version bu
   the tag, commit `CHANGELOG.md` and `gh release create`.
 - Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
   version follow `@anywhere-ui/core`.
-- `0.7.0` is released (tag `v0.7.0`, all packages on npm `latest`). The next release is `0.8.0`.
+- `0.8.0` is released (tag `v0.8.0`, all packages on npm `latest`). The next release is `0.9.0`.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
 

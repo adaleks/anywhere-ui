@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T18:30:47",
+  "timestamp": "2026-12-16T21:34:12",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -4576,6 +4576,7 @@
       "filePath": "src/components/chip/chip.tsx",
       "encapsulation": "shadow",
       "tag": "any-chip",
+      "readme": "# any-chip\n\n\n",
       "docs": "Chip shows a compact value, such as a selected item or an applied filter,\noptionally with an icon or image and a remove action.",
       "docsTags": [
         {
@@ -23710,6 +23711,7 @@
       "filePath": "src/components/tag/tag.tsx",
       "encapsulation": "shadow",
       "tag": "any-tag",
+      "readme": "# any-tag\n\n\n",
       "docs": "Tag is a small label that shows a status or a category.",
       "docsTags": [
         {
@@ -31500,6 +31502,7 @@
       "filePath": "src/components/app-showcase/pages/chip/chip-demo/chip-demo.tsx",
       "encapsulation": "scoped",
       "tag": "chip-demo",
+      "readme": "# chip-demo\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -37745,6 +37748,7 @@
       "filePath": "src/components/app-showcase/pages/multiselect/ms-chips/ms-chips.tsx",
       "encapsulation": "scoped",
       "tag": "ms-chips",
+      "readme": "# ms-chips\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -40063,6 +40067,7 @@
       "filePath": "src/components/app-showcase/pages/tag/tag-demo/tag-demo.tsx",
       "encapsulation": "scoped",
       "tag": "tag-demo",
+      "readme": "# tag-demo\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},

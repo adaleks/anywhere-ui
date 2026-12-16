@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.9.0](https://github.com/adaleks/anywhere-ui/tree/v0.9.0) (16/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- DataTable P0: table completeness for 0.9.0 [#206](https://github.com/adaleks/anywhere-ui/issues/206)
+- DatePicker P0: time, month/year, inline and keyboard [#211](https://github.com/adaleks/anywhere-ui/issues/211)
+- Svelte wrapper parity for all 0.8 components [#233](https://github.com/adaleks/anywhere-ui/issues/233)
+- Form validation and helper text states across input components [#234](https://github.com/adaleks/anywhere-ui/issues/234)
+- Add AutoComplete / Combobox component [#235](https://github.com/adaleks/anywhere-ui/issues/235)
+- Add SelectButton and ToggleButton components [#246](https://github.com/adaleks/anywhere-ui/issues/246)
+- Add Slider component [#247](https://github.com/adaleks/anywhere-ui/issues/247)
+- Add Tag and Chip components [#248](https://github.com/adaleks/anywhere-ui/issues/248)
+
+---
+
 ## [v0.8.0](https://github.com/adaleks/anywhere-ui/tree/v0.8.0) (14/12/2026)
 
  **Implemented New Features and Enhancements:**
