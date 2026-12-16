@@ -224,6 +224,12 @@ export class AnyMultiselect {
   @Prop() showClear?: boolean = false;
 
   /**
+   * How the selected values are shown: a comma separated list, or removable
+   * chips (Backspace removes the last chip while the field has focus).
+   */
+  @Prop() display: "comma" | "chip" = "comma";
+
+  /**
    * Callback to invoke when dropdown overlay gets visible
    */
   @Event() aOnPanelShow?: EventEmitter;
@@ -348,6 +354,14 @@ export class AnyMultiselect {
       ".any-multiselect-clear-icon"
     );
 
+    // Removing a chip must not toggle the panel.
+    if (
+      e
+        .composedPath()
+        .some((node) => (node as HTMLElement).classList?.contains("any-chip-remove-icon"))
+    ) {
+      return;
+    }
     if (!e.composedPath().includes(multiselectClearElement)) {
       const overlayElement = this.element.shadowRoot.querySelector(
         "any-overlay"
@@ -538,6 +552,49 @@ export class AnyMultiselect {
     this.aOnBlur.emit(e);
   }
 
+  /** Removes one selected value, as a chip remove or Backspace does. */
+  private removeValue(item: any, event: Event) {
+    if (this.disabled || this.readonly || !Array.isArray(this.value)) return;
+    this.value = this.value.filter(
+      (current) => !ObjectUtils.equals(current, item, this.dataKey)
+    );
+    this.valueChange.emit({ originalEvent: event, value: this.value });
+  }
+
+  private onInputKeyDown(event: KeyboardEvent) {
+    if (
+      event.key === "Backspace" &&
+      this.display === "chip" &&
+      !this.isOpened &&
+      Array.isArray(this.value) &&
+      this.value.length
+    ) {
+      event.preventDefault();
+      this.removeValue(this.value[this.value.length - 1], event);
+    }
+  }
+
+  private renderChips() {
+    const removable = !this.disabled && !this.readonly;
+    return (this.value as any[]).map((item) => {
+      const label = this.findLabelByValue(item) ?? String(item);
+      return (
+        <any-chip
+          key={String(item)}
+          class="any-multiselect-chip"
+          exportparts="root: chip"
+          label={label}
+          removable={removable}
+          anyTabIndex={-1}
+          onAOnRemove={(event: CustomEvent) => {
+            event.preventDefault();
+            this.removeValue(item, event.detail.originalEvent);
+          }}
+        ></any-chip>
+      );
+    });
+  }
+
   onClearClick(_e: MouseEvent) {
     this.value = [];
     this.focus = false;
@@ -626,7 +683,8 @@ export class AnyMultiselect {
               name={name}
               required={this.required}
               aria-invalid={this.invalid ? "true" : undefined}
-              aria-describedby={this.helperText ? `-helper` : undefined}
+              aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+              onKeyDown={(e) => this.onInputKeyDown(e)}
               onFocus={(e) => {
                 this.onFocusCallback(e);
               }}
@@ -641,6 +699,7 @@ export class AnyMultiselect {
               part={classNames("label", labelPT.part)}
               class={classNames(
                 "any-multiselect-label",
+                this.display === "chip" && "any-multiselect-label-chips",
                 (valuesAsString === defaultLabel ||
                   valuesAsString === placeholder) &&
                   "any-placeholder",
@@ -648,7 +707,9 @@ export class AnyMultiselect {
               )}
               style={labelPT.style}
             >
-              {this.valuesAsString}
+              {this.display === "chip" && Array.isArray(value) && value.length && options
+                ? <span class="any-multiselect-chip-list">{this.renderChips()}</span>
+                : <span class="any-multiselect-label-text">{this.valuesAsString}</span>}
             </div>
           </div>
           {this.showClear && (
@@ -717,7 +778,7 @@ export class AnyMultiselect {
         </div>
         {this.helperText && (
           <small
-            id={`-helper`}
+            id={`${this.inputId}-helper`}
             class={classNames("any-multiselect-helper", this.invalid && "any-invalid-helper")}
           >
             {this.helperText}

@@ -16,6 +16,11 @@ export default class extends AbstractView {
         component: "ms-basic",
       },
       {
+        id: "chips",
+        label: "Chips",
+        component: "ms-chips",
+      },
+      {
         id: "template",
         label: "Templating",
         component: "ms-template",

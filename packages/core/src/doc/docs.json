@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T15:41:31",
+  "timestamp": "2026-12-16T18:30:47",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3568,6 +3568,7 @@
         "button-sizes",
         "button-styles",
         "button-templating",
+        "chip-demo",
         "confirm-dialog-basic",
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
@@ -3640,6 +3641,9 @@
           "any-button"
         ],
         "button-templating": [
+          "any-button"
+        ],
+        "chip-demo": [
           "any-button"
         ],
         "confirm-dialog-basic": [
@@ -4565,6 +4569,557 @@
         ],
         "data-table-select-all": [
           "any-checkbox"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/chip/chip.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-chip",
+      "docs": "Chip shows a compact value, such as a selected item or an applied filter,\noptionally with an icon or image and a remove action.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Custom content shown instead of the label."
+        },
+        {
+          "name": "part",
+          "text": "root - The chip element."
+        },
+        {
+          "name": "part",
+          "text": "image - The image."
+        },
+        {
+          "name": "part",
+          "text": "icon - The icon."
+        },
+        {
+          "name": "part",
+          "text": "label - The label or the slotted content."
+        },
+        {
+          "name": "part",
+          "text": "removeIcon - The remove button."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the chip.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyTabIndex",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-tab-index",
+          "reflectToAttr": false,
+          "docs": "Tab index of the remove button; use `-1` when a parent handles the keyboard.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the chip: it cannot be removed and its remove button is not focusable.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Iconify icon shown before the label, for example `fa-solid:user`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "image",
+          "reflectToAttr": false,
+          "docs": "URL of an image (such as an avatar) shown before the label.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "image-alt",
+          "reflectToAttr": false,
+          "docs": "Alternative text of the image; empty by default because the label names the chip.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"\""
+            }
+          ],
+          "default": "\"\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Text of the chip.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyChipPassThroughOptions",
+          "complexType": {
+            "original": "AnyChipPassThroughOptions",
+            "resolved": "AnyChipPassThroughOptions",
+            "references": {
+              "AnyChipPassThroughOptions": {
+                "location": "import",
+                "path": "./chip-pt",
+                "id": "src/components/chip/chip-pt.ts::AnyChipPassThroughOptions",
+                "referenceLocation": "AnyChipPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the chip sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyChipPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "removable",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "removable",
+          "reflectToAttr": false,
+          "docs": "Shows a remove button; activating it emits `aOnRemove`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "removeAriaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "remove-aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the remove button. Defaults to \"Remove\" followed by the label.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "removeIcon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "remove-icon",
+          "reflectToAttr": false,
+          "docs": "Iconify icon of the remove button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"fa-solid:times-circle\""
+            }
+          ],
+          "default": "\"fa-solid:times-circle\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the chip.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "aOnRemove",
+          "detail": "ChipRemoveEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "ChipRemoveEvent",
+            "resolved": "ChipRemoveEvent",
+            "references": {
+              "ChipRemoveEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/chip/chip.tsx",
+                "id": "src/components/chip/chip.tsx::ChipRemoveEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the remove button is clicked or activated with Enter,\nSpace, Backspace or Delete. The chip hides itself unless the event is\ncancelled with `preventDefault()`, for example when a list re-renders it.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--chipBg",
+          "annotation": "prop",
+          "docs": "Background of the chip."
+        },
+        {
+          "name": "--chipBorderRadius",
+          "annotation": "prop",
+          "docs": "Corner radius of the chip."
+        },
+        {
+          "name": "--chipImageSize",
+          "annotation": "prop",
+          "docs": "Width and height of the chip image."
+        },
+        {
+          "name": "--chipMinHeight",
+          "annotation": "prop",
+          "docs": "Minimum height of the chip."
+        },
+        {
+          "name": "--chipPadding",
+          "annotation": "prop",
+          "docs": "Padding of the chip."
+        },
+        {
+          "name": "--chipTextColor",
+          "annotation": "prop",
+          "docs": "Text color of the chip."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Custom content shown instead of the label."
+        }
+      ],
+      "parts": [
+        {
+          "name": "icon",
+          "docs": "The icon."
+        },
+        {
+          "name": "image",
+          "docs": "The image."
+        },
+        {
+          "name": "label",
+          "docs": "The label or the slotted content."
+        },
+        {
+          "name": "removeIcon",
+          "docs": "The remove button."
+        },
+        {
+          "name": "root",
+          "docs": "The chip element."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "any-multiselect",
+        "chip-demo"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "any-multiselect": [
+          "any-chip"
+        ],
+        "chip-demo": [
+          "any-chip"
         ]
       }
     },
@@ -6689,7 +7244,8 @@
         "data-table-select-all",
         "data-table-selection",
         "data-table-sorting",
-        "data-table-templates"
+        "data-table-templates",
+        "tag-demo"
       ],
       "dependencies": [
         "any-input-number",
@@ -6770,6 +7326,9 @@
           "any-data-table"
         ],
         "data-table-templates": [
+          "any-data-table"
+        ],
+        "tag-demo": [
           "any-data-table"
         ]
       }
@@ -16690,6 +17249,40 @@
           "setter": false
         },
         {
+          "name": "display",
+          "type": "\"chip\" | \"comma\"",
+          "complexType": {
+            "original": "\"comma\" | \"chip\"",
+            "resolved": "\"chip\" | \"comma\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "display",
+          "reflectToAttr": false,
+          "docs": "How the selected values are shown: a comma separated list, or removable\r\nchips (Backspace removes the last chip while the field has focus).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"comma\""
+            }
+          ],
+          "default": "\"comma\"",
+          "values": [
+            {
+              "value": "chip",
+              "type": "string"
+            },
+            {
+              "value": "comma",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "dropdownIcon",
           "type": "string",
           "complexType": {
@@ -17674,15 +18267,18 @@
       "states": [],
       "dependents": [
         "ms-basic",
+        "ms-chips",
         "ms-template",
         "ms-virtual"
       ],
       "dependencies": [
+        "any-chip",
         "any-overlay",
         "any-listbox"
       ],
       "dependencyGraph": {
         "any-multiselect": [
+          "any-chip",
           "any-overlay",
           "any-listbox"
         ],
@@ -17693,6 +18289,9 @@
           "any-virtual-scroller"
         ],
         "ms-basic": [
+          "any-multiselect"
+        ],
+        "ms-chips": [
           "any-multiselect"
         ],
         "ms-template": [
@@ -21415,7 +22014,8 @@
       "states": [],
       "dependents": [
         "data-table-density",
-        "select-button-demo"
+        "select-button-demo",
+        "tag-demo"
       ],
       "dependencies": [
         "any-toggle-button"
@@ -21428,6 +22028,9 @@
           "any-select-button"
         ],
         "select-button-demo": [
+          "any-select-button"
+        ],
+        "tag-demo": [
           "any-select-button"
         ]
       }
@@ -21832,6 +22435,7 @@
       "filePath": "src/components/slider/slider.tsx",
       "encapsulation": "shadow",
       "tag": "any-slider",
+      "readme": "# any-slider\n\n\n",
       "docs": "Slider picks a number, or a range with two handles, by dragging, clicking\nthe track or using the keyboard.",
       "docsTags": [
         {
@@ -23099,6 +23703,396 @@
         ],
         "tab-view-programmatic": [
           "any-tab-view"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/tag/tag.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-tag",
+      "docs": "Tag is a small label that shows a status or a category.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Custom content shown instead of `value`."
+        },
+        {
+          "name": "part",
+          "text": "root - The tag element."
+        },
+        {
+          "name": "part",
+          "text": "icon - The icon."
+        },
+        {
+          "name": "part",
+          "text": "label - The value or the slotted content."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the tag.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Iconify icon shown before the value, for example `fa-solid:check`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyTagPassThroughOptions",
+          "complexType": {
+            "original": "AnyTagPassThroughOptions",
+            "resolved": "AnyTagPassThroughOptions",
+            "references": {
+              "AnyTagPassThroughOptions": {
+                "location": "import",
+                "path": "./tag-pt",
+                "id": "src/components/tag/tag-pt.ts::AnyTagPassThroughOptions",
+                "referenceLocation": "AnyTagPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the tag sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyTagPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "rounded",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "rounded",
+          "reflectToAttr": false,
+          "docs": "Uses fully rounded (pill) corners.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "severity",
+          "type": "\"contrast\" | \"danger\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warn\"",
+          "complexType": {
+            "original": "| \"primary\"\n    | \"secondary\"\n    | \"success\"\n    | \"info\"\n    | \"warn\"\n    | \"danger\"\n    | \"contrast\"",
+            "resolved": "\"contrast\" | \"danger\" | \"info\" | \"primary\" | \"secondary\" | \"success\" | \"warn\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "severity",
+          "reflectToAttr": true,
+          "docs": "Color of the tag; every severity is readable in light and dark themes.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"primary\""
+            }
+          ],
+          "default": "\"primary\"",
+          "values": [
+            {
+              "value": "contrast",
+              "type": "string"
+            },
+            {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "info",
+              "type": "string"
+            },
+            {
+              "value": "primary",
+              "type": "string"
+            },
+            {
+              "value": "secondary",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warn",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the tag.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "Text of the tag.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--tagBg",
+          "annotation": "prop",
+          "docs": "Background of the tag."
+        },
+        {
+          "name": "--tagBorderRadius",
+          "annotation": "prop",
+          "docs": "Corner radius of the tag."
+        },
+        {
+          "name": "--tagColor",
+          "annotation": "prop",
+          "docs": "Base color of the tag; set per severity."
+        },
+        {
+          "name": "--tagFontSize",
+          "annotation": "prop",
+          "docs": "Font size of the tag."
+        },
+        {
+          "name": "--tagPadding",
+          "annotation": "prop",
+          "docs": "Padding of the tag."
+        },
+        {
+          "name": "--tagTextColor",
+          "annotation": "prop",
+          "docs": "Text color of the tag."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Custom content shown instead of `value`."
+        }
+      ],
+      "parts": [
+        {
+          "name": "icon",
+          "docs": "The icon."
+        },
+        {
+          "name": "label",
+          "docs": "The value or the slotted content."
+        },
+        {
+          "name": "root",
+          "docs": "The tag element."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "tag-demo"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "tag-demo": [
+          "any-tag"
         ]
       }
     },
@@ -26278,6 +27272,7 @@
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
+        "chip-demo",
         "confirm-dialog-basic",
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
@@ -26351,6 +27346,7 @@
         "menubar-commands",
         "menubar-examples",
         "ms-basic",
+        "ms-chips",
         "ms-template",
         "ms-virtual",
         "paginator-basic",
@@ -26378,6 +27374,7 @@
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
+        "tag-demo",
         "toast-basic",
         "toast-examples",
         "toast-positions",
@@ -26485,6 +27482,9 @@
           "app-code"
         ],
         "checkbox-readonly": [
+          "app-code"
+        ],
+        "chip-demo": [
           "app-code"
         ],
         "confirm-dialog-basic": [
@@ -26706,6 +27706,9 @@
         "ms-basic": [
           "app-code"
         ],
+        "ms-chips": [
+          "app-code"
+        ],
         "ms-template": [
           "app-code"
         ],
@@ -26785,6 +27788,9 @@
           "app-code"
         ],
         "tab-view-programmatic": [
+          "app-code"
+        ],
+        "tag-demo": [
           "app-code"
         ],
         "toast-basic": [
@@ -27740,6 +28746,7 @@
         "checkbox-label",
         "checkbox-pt-demo",
         "checkbox-readonly",
+        "chip-demo",
         "confirm-dialog-basic",
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
@@ -27813,6 +28820,7 @@
         "menubar-commands",
         "menubar-examples",
         "ms-basic",
+        "ms-chips",
         "ms-template",
         "ms-virtual",
         "paginator-basic",
@@ -27840,6 +28848,7 @@
         "tab-view-basic",
         "tab-view-disabled",
         "tab-view-programmatic",
+        "tag-demo",
         "toast-basic",
         "toast-examples",
         "toast-positions",
@@ -27938,6 +28947,9 @@
           "app-docsectiontext"
         ],
         "checkbox-readonly": [
+          "app-docsectiontext"
+        ],
+        "chip-demo": [
           "app-docsectiontext"
         ],
         "confirm-dialog-basic": [
@@ -28159,6 +29171,9 @@
         "ms-basic": [
           "app-docsectiontext"
         ],
+        "ms-chips": [
+          "app-docsectiontext"
+        ],
         "ms-template": [
           "app-docsectiontext"
         ],
@@ -28238,6 +29253,9 @@
           "app-docsectiontext"
         ],
         "tab-view-programmatic": [
+          "app-docsectiontext"
+        ],
+        "tag-demo": [
           "app-docsectiontext"
         ],
         "toast-basic": [
@@ -30475,6 +31493,91 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/chip/chip-demo/chip-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "chip-demo",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-chip",
+        "any-button",
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "chip-demo": [
+          "any-chip",
+          "any-button",
+          "app-docsectiontext",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
         ]
       }
     },
@@ -36619,6 +37722,101 @@
           "app-code"
         ],
         "any-multiselect": [
+          "any-chip",
+          "any-overlay",
+          "any-listbox"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/multiselect/ms-chips/ms-chips.tsx",
+      "encapsulation": "scoped",
+      "tag": "ms-chips",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-multiselect",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "ms-chips": [
+          "app-docsectiontext",
+          "any-multiselect",
+          "app-code"
+        ],
+        "any-multiselect": [
+          "any-chip",
           "any-overlay",
           "any-listbox"
         ],
@@ -36718,6 +37916,7 @@
           "app-code"
         ],
         "any-multiselect": [
+          "any-chip",
           "any-overlay",
           "any-listbox"
         ],
@@ -36812,6 +38011,7 @@
           "app-code"
         ],
         "any-multiselect": [
+          "any-chip",
           "any-overlay",
           "any-listbox"
         ],
@@ -38504,6 +39704,7 @@
       "filePath": "src/components/app-showcase/pages/slider/slider-demo/slider-demo.tsx",
       "encapsulation": "scoped",
       "tag": "slider-demo",
+      "readme": "# slider-demo\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -38852,6 +40053,120 @@
         ],
         "any-tab-view": [
           "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tag/tag-demo/tag-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "tag-demo",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-tag",
+        "any-select-button",
+        "any-data-table",
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "tag-demo": [
+          "any-tag",
+          "any-select-button",
+          "any-data-table",
+          "app-docsectiontext",
+          "app-code"
+        ],
+        "any-select-button": [
+          "any-toggle-button"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
         ],
         "app-code": [
           "any-button"
@@ -39762,8 +41077,23 @@
     }
   ],
   "typeLibrary": {
+    "src/components/chip/chip-pt.ts::AnyChipPassThroughOptions": {
+      "declaration": "export interface AnyChipPassThroughOptions extends PTOptions {\n  /** The chip element. */\n  root?: PTSection;\n  /** The image. */\n  image?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The label or the slotted content. */\n  label?: PTSection;\n  /** The remove button. */\n  removeIcon?: PTSection;\n}",
+      "docstring": "Pass Through options for the chip.",
+      "path": "src/components/chip/chip-pt.ts"
+    },
+    "src/utils/styles.ts::AnywhereStyle": {
+      "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
+      "docstring": "",
+      "path": "src/utils/styles.ts"
+    },
+    "src/components/chip/chip.tsx::ChipRemoveEvent": {
+      "declaration": "export interface ChipRemoveEvent {\n  /** The label of the removed chip. */\n  label: string;\n  /** The click or key event that removed the chip. */\n  originalEvent: Event;\n}",
+      "docstring": "",
+      "path": "src/components/chip/chip.tsx"
+    },
     "src/components/data-table/data-table.tsx::DataTableColumn": {
-      "declaration": "export interface DataTableColumn {\n  field?: string;\n  header: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  width?: string;\n  align?: \"left\" | \"center\" | \"right\";\n  body?: (row: any, column: DataTableColumn) => any;\n}",
+      "declaration": "export interface DataTableColumn {\n  field?: string;\n  header: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  width?: string;\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
@@ -39776,11 +41106,6 @@
       "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
       "docstring": "Pass Through options for the data table.",
       "path": "src/components/data-table/data-table-pt.ts"
-    },
-    "src/utils/styles.ts::AnywhereStyle": {
-      "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
-      "docstring": "",
-      "path": "src/utils/styles.ts"
     },
     "src/components/data-table/data-table.tsx::DataTableSortEvent": {
       "declaration": "export interface DataTableSortEvent {\n  field: string;\n  order: 1 | -1;\n}",
@@ -40021,6 +41346,11 @@
       "declaration": "export interface AnyTabViewPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The tab navigation list. */\n  nav?: PTSection;\n  /** A tab list item. */\n  tab?: PTSection;\n  /** The clickable tab link. */\n  navLink?: PTSection;\n  /** The tab title. */\n  title?: PTSection;\n  /** The panels container. */\n  panel?: PTSection;\n}",
       "docstring": "Pass Through options for the tab view.",
       "path": "src/components/tab-view/tab-view-pt.ts"
+    },
+    "src/components/tag/tag-pt.ts::AnyTagPassThroughOptions": {
+      "declaration": "export interface AnyTagPassThroughOptions extends PTOptions {\n  /** The tag element. */\n  root?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The value or the slotted content. */\n  label?: PTSection;\n}",
+      "docstring": "Pass Through options for the tag.",
+      "path": "src/components/tag/tag-pt.ts"
     },
     "src/components/toast/toast-pt.ts::AnyToastPassThroughOptions": {
       "declaration": "export interface AnyToastPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Message list container. */\n  container?: PTSection;\n  /** A toast message. */\n  message?: PTSection;\n  /** Severity icon area. */\n  icon?: PTSection;\n  /** Text wrapper. */\n  content?: PTSection;\n  /** Summary line. */\n  summary?: PTSection;\n  /** Detail line. */\n  detail?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n}",

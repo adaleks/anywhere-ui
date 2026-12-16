@@ -51,6 +51,7 @@
  - [checkbox-label](../../pages/checkbox/checkbox-label)
  - [checkbox-pt-demo](../../pages/checkbox/pt/checkbox-pt-demo)
  - [checkbox-readonly](../../pages/checkbox/checkbox-readonly)
+ - [chip-demo](../../pages/chip/chip-demo)
  - [confirm-dialog-basic](../../pages/confirm-dialog/confirm-dialog-basic)
  - [confirm-dialog-controlled](../../pages/confirm-dialog/confirm-dialog-controlled)
  - [confirm-dialog-danger](../../pages/confirm-dialog/confirm-dialog-danger)
@@ -124,6 +125,7 @@
  - [menubar-commands](../../pages/menubar/menubar-commands)
  - [menubar-examples](../../pages/menubar/menubar-examples)
  - [ms-basic](../../pages/multiselect/ms-basic)
+ - [ms-chips](../../pages/multiselect/ms-chips)
  - [ms-template](../../pages/multiselect/ms-template)
  - [ms-virtual](../../pages/multiselect/ms-virtual)
  - [paginator-basic](../../pages/paginator/paginator-basic)
@@ -151,6 +153,7 @@
  - [tab-view-basic](../../pages/tab-view/tab-view-basic)
  - [tab-view-disabled](../../pages/tab-view/tab-view-disabled)
  - [tab-view-programmatic](../../pages/tab-view/tab-view-programmatic)
+ - [tag-demo](../../pages/tag/tag-demo)
  - [toast-basic](../../pages/toast/toast-basic)
  - [toast-examples](../../pages/toast/toast-examples)
  - [toast-positions](../../pages/toast/toast-positions)
@@ -203,6 +206,7 @@ graph TD;
   checkbox-label --> app-code
   checkbox-pt-demo --> app-code
   checkbox-readonly --> app-code
+  chip-demo --> app-code
   confirm-dialog-basic --> app-code
   confirm-dialog-controlled --> app-code
   confirm-dialog-danger --> app-code
@@ -276,6 +280,7 @@ graph TD;
   menubar-commands --> app-code
   menubar-examples --> app-code
   ms-basic --> app-code
+  ms-chips --> app-code
   ms-template --> app-code
   ms-virtual --> app-code
   paginator-basic --> app-code
@@ -303,6 +308,7 @@ graph TD;
   tab-view-basic --> app-code
   tab-view-disabled --> app-code
   tab-view-programmatic --> app-code
+  tag-demo --> app-code
   toast-basic --> app-code
   toast-examples --> app-code
   toast-positions --> app-code

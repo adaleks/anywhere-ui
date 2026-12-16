@@ -103,6 +103,7 @@ Type: `Promise<void>`
  - [button-sizes](../app-showcase/pages/button/button-sizes)
  - [button-styles](../app-showcase/pages/button/button-styles)
  - [button-templating](../app-showcase/pages/button/button-templating)
+ - [chip-demo](../app-showcase/pages/chip/chip-demo)
  - [confirm-dialog-basic](../app-showcase/pages/confirm-dialog/confirm-dialog-basic)
  - [confirm-dialog-controlled](../app-showcase/pages/confirm-dialog/confirm-dialog-controlled)
  - [confirm-dialog-danger](../app-showcase/pages/confirm-dialog/confirm-dialog-danger)
@@ -152,6 +153,7 @@ graph TD;
   button-sizes --> any-button
   button-styles --> any-button
   button-templating --> any-button
+  chip-demo --> any-button
   confirm-dialog-basic --> any-button
   confirm-dialog-controlled --> any-button
   confirm-dialog-danger --> any-button

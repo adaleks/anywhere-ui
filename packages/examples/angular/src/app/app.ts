@@ -81,6 +81,15 @@ export class App implements OnInit, AfterViewInit {
         ...(section.id === 'autocomplete'
           ? { aOnQuery: (event: CustomEvent) => this.append(section.id, 'aOnQuery', event.detail ?? {}) }
           : {}),
+        ...(section.id === 'chip'
+          ? {
+              aOnRemove: (event: CustomEvent) => {
+                // Keep the chip in the playground; only log the event.
+                event.preventDefault();
+                this.append(section.id, 'aOnRemove', { label: event.detail?.label });
+              },
+            }
+          : {}),
         ...(section.id === 'slider'
           ? { slideEnd: (event: CustomEvent) => this.append(section.id, 'slideEnd', event.detail ?? {}) }
           : {}),

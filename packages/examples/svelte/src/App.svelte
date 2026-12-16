@@ -10,6 +10,8 @@
     AnySelectButton,
     AnyToggleButton,
     AnySlider,
+    AnyTag,
+    AnyChip,
     AnyInputText,
     AnyInputTextarea,
     AnyListbox,
@@ -57,6 +59,8 @@
     "select-button": AnySelectButton,
     "toggle-button": AnyToggleButton,
     slider: AnySlider,
+    tag: AnyTag,
+    chip: AnyChip,
     checkbox: AnyCheckbox,
     "radio-button": AnyRadioGroup,
     dropdown: AnyDropdown,
@@ -337,6 +341,17 @@
                   {...propsFor(section)}
                   onValueChange={(event) => handleValue(section, event)}
                   onAOnQuery={(event) => append(section.id, "aOnQuery", event.detail)}
+                />
+              {:else if section.id === "tag"}
+                <Comp {...propsFor(section)} />
+              {:else if section.id === "chip"}
+                <Comp
+                  {...propsFor(section)}
+                  onAOnRemove={(event) => {
+                    // Keep the chip in the playground; only log the event.
+                    event.preventDefault();
+                    append(section.id, "aOnRemove", { label: event.detail?.label });
+                  }}
                 />
               {:else if section.id === "slider"}
                 <Comp

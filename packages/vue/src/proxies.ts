@@ -197,6 +197,27 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
 'checked', 'valueChange', undefined);
 
 
+export const AnyChip: StencilVueComponent<JSX.AnyChip> = /*@__PURE__*/ defineContainer<JSX.AnyChip>('any-chip', undefined, [
+  'label',
+  'icon',
+  'image',
+  'imageAlt',
+  'removable',
+  'removeIcon',
+  'removeAriaLabel',
+  'disabled',
+  'anyTabIndex',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnRemove'
+], [
+  'aOnRemove'
+]);
+
+
 export const AnyConfirmDialog: StencilVueComponent<JSX.AnyConfirmDialog> = /*@__PURE__*/ defineContainer<JSX.AnyConfirmDialog>('any-confirm-dialog', undefined, [
   'visible',
   'header',
@@ -695,6 +716,7 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
   'value',
   'showToggleAll',
   'showClear',
+  'display',
   'valueChange',
   'aOnPanelShow',
   'aOnPanelShowStart',
@@ -924,6 +946,19 @@ export const AnyTabPanel: StencilVueComponent<JSX.AnyTabPanel> = /*@__PURE__*/ d
 
 export const AnyTabView: StencilVueComponent<JSX.AnyTabView> = /*@__PURE__*/ defineContainer<JSX.AnyTabView>('any-tab-view', undefined, [
   'activeIndex',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles'
+]);
+
+
+export const AnyTag: StencilVueComponent<JSX.AnyTag> = /*@__PURE__*/ defineContainer<JSX.AnyTag>('any-tag', undefined, [
+  'value',
+  'severity',
+  'rounded',
+  'icon',
   'anyStyle',
   'styleClass',
   'pt',
@@ -1284,6 +1319,12 @@ export const CheckboxReadonly: StencilVueComponent<JSX.CheckboxReadonly> = /*@__
   'valueChange'
 ], [
   'valueChange'
+]);
+
+
+export const ChipDemo: StencilVueComponent<JSX.ChipDemo> = /*@__PURE__*/ defineContainer<JSX.ChipDemo>('chip-demo', undefined, [
+  'textId',
+  'textTitle'
 ]);
 
 
@@ -1690,6 +1731,12 @@ export const MsBasic: StencilVueComponent<JSX.MsBasic> = /*@__PURE__*/ defineCon
 ]);
 
 
+export const MsChips: StencilVueComponent<JSX.MsChips> = /*@__PURE__*/ defineContainer<JSX.MsChips>('ms-chips', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const MsTemplate: StencilVueComponent<JSX.MsTemplate> = /*@__PURE__*/ defineContainer<JSX.MsTemplate>('ms-template', undefined, [
   'textId',
   'textTitle'
@@ -1840,6 +1887,12 @@ export const TabViewDisabled: StencilVueComponent<JSX.TabViewDisabled> = /*@__PU
 
 
 export const TabViewProgrammatic: StencilVueComponent<JSX.TabViewProgrammatic> = /*@__PURE__*/ defineContainer<JSX.TabViewProgrammatic>('tab-view-programmatic', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const TagDemo: StencilVueComponent<JSX.TagDemo> = /*@__PURE__*/ defineContainer<JSX.TagDemo>('tag-demo', undefined, [
   'textId',
   'textTitle'
 ]);

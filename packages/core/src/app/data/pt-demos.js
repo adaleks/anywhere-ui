@@ -101,6 +101,14 @@ export const PT_DEMOS = {
       })),
     },
   },
+  "any-tag": {
+    html: `<any-tag value="Paid" severity="success" icon="fa-solid:check" rounded></any-tag>`,
+    props: {},
+  },
+  "any-chip": {
+    html: `<any-chip label="Ada Lovelace" icon="fa-solid:user" removable></any-chip>`,
+    props: {},
+  },
   "any-badge": {
     props: { value: "3", severity: "success" },
   },

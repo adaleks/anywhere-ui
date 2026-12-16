@@ -29,6 +29,8 @@ import Checkbox from "./views/Checkbox/Checkbox.js";
 import TabView from "./views/TabView/TabView.js";
 import Button from "./views/Button/Button.js";
 import Badge from "./views/Badge/Badge.js";
+import Tag from "./views/Tag/Tag.js";
+import Chip from "./views/Chip/Chip.js";
 import RippleEffect from "./views/RippleEffect/RippleEffect.js";
 import RadioButton from "./views/RadioButton/RadioButton.js";
 import Multiselect from "./views/Multiselect/Multiselect.js";
@@ -254,6 +256,14 @@ const router = async () => {
     {
       path: "/badge",
       view: Badge,
+    },
+    {
+      path: "/tag",
+      view: Tag,
+    },
+    {
+      path: "/chip",
+      view: Chip,
     },
     {
       path: "/ripple-effect",

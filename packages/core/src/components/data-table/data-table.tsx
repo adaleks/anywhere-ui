@@ -70,6 +70,10 @@ export interface DataTableColumn {
   aggregateFormat?: (value: any, column: DataTableColumn) => string;
   width?: string;
   align?: "left" | "center" | "right";
+  /**
+   * Custom cell content: text, a DOM node (for example an `any-tag` created
+   * with `document.createElement`) or, in JSX/TSX, a virtual node.
+   */
   body?: (row: any, column: DataTableColumn) => any;
 }
 
@@ -856,6 +860,21 @@ export class DataTable {
         config.get("pt", {})
       )
     );
+  }
+
+  /** Renders a body template result; DOM nodes are mounted as they are. */
+  private renderBody(content: any) {
+    if (typeof Node !== "undefined" && content instanceof Node) {
+      return (
+        <span
+          class="any-data-table-cell-content"
+          ref={(el) => {
+            if (el && el.firstChild !== content) el.replaceChildren(content);
+          }}
+        ></span>
+      );
+    }
+    return content;
   }
 
   private renderFilterIcon() {
@@ -1645,7 +1664,7 @@ export class DataTable {
                             style={{ textAlign: column.align }}
                           >
                             {column.body
-                              ? column.body(row, column)
+                              ? this.renderBody(column.body(row, column))
                               : this.cellText(row, column)}
                           </td>
                         );

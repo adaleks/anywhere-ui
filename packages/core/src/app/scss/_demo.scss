@@ -250,6 +250,45 @@
   text-align: center;
 }
 
+.tag-demo-stack,
+.chip-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tag-demo-stack-wide {
+  align-items: stretch;
+
+  > any-data-table {
+    width: 100%;
+  }
+
+  > .tag-demo-filter,
+  > .select-button-demo-state {
+    align-self: center;
+  }
+}
+
+.tag-demo-row,
+.chip-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.tag-demo-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 .slider-demo-stack {
   display: flex;
   flex-direction: column;
