@@ -10,6 +10,30 @@
   margin-bottom: 1.5rem;
 }
 
+.pt-demo__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  > .pt-demo__preview {
+    flex: 1 1 auto;
+  }
+}
+
+.pt-demo__highlight {
+  position: absolute;
+  z-index: 5;
+  box-sizing: border-box;
+  border: 2px dashed var(--pt-highlight-color, #ff9800);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.pt-demo__highlight[hidden] {
+  display: none;
+}
+
 .pt-demo__preview {
   display: flex;
   align-items: center;

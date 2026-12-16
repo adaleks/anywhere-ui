@@ -69,10 +69,11 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
 - Route + import in `app/App.js`; sidebar link `<a href="/#/<name>" class="nav__link" data-link>` in
   `index.html` in the right category; `COMPONENTS` entry in `app/data/components-meta.js`
   (`name, path, category, icon: "fa-solid:…", description`).
-- PT: sections in `app/data/pass-through-sections.js`, a demo with real data in `app/data/pt-demos.js`;
-  compound/overlay components need an inline `.pt-mock` anatomy in
-  `components/app-showcase/doc/app-pt-demo/app-pt-demo.tsx` + `app-pt-demo.mock.scss`, every part marked
-  with `data-pt-section`.
+- PT: sections in `app/data/pass-through-sections.js`, a demo with real data in `app/data/pt-demos.js`,
+  and **always** an inline `.pt-mock` anatomy (never the real element, also for simple controls) in
+  `components/app-showcase/doc/app-pt-demo/app-pt-demo.tsx` (tag added to the mock list in
+  `renderPreview()` + a `mockMarkup()` branch) and `app-pt-demo.mock.scss`; every PT section marked with
+  `data-pt-section` and styled like the real component. `audit:pt` enforces this.
 - Demo-specific styles go to `app/scss/_demo.scss` (compiled into the tracked `app/css/app.css`).
 - Overlays must sit above the showcase topbar; no horizontal scroll at 320–768px.
 
