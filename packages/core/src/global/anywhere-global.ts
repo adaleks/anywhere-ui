@@ -4,6 +4,13 @@ import { AnywhereUIConfig /*, Mode, setupConfig*/ } from "../interfaces";
 // import { isPlatform, setupPlatforms } from "../utils/platform";
 
 import { config, saveConfig, configFromSession, configFromURL } from "./config";
+import {
+  initDeviceMode,
+  normalizeDeviceMode,
+  setDeviceMode,
+  setMobileBreakpoint,
+  DEFAULT_DEVICE_MODE,
+} from "../utils/device-mode";
 
 // declare const Context: any;
 
@@ -45,6 +52,10 @@ export const initialize = (userConfig: AnywhereUIConfig = {}) => {
   config.set("unstyled", config.getBoolean("unstyled", false));
   config.set("pt", config.get("pt", {}));
   config.set("externalStyles", config.get("externalStyles", null));
+  config.set(
+    "deviceMode",
+    normalizeDeviceMode(config.get("deviceMode")) ?? DEFAULT_DEVICE_MODE
+  );
 
   config.set("translations", {
     emptyMessage: "No results found",
@@ -53,6 +64,10 @@ export const initialize = (userConfig: AnywhereUIConfig = {}) => {
   });
 
   AnywhereUI.config = config;
+  // Runtime switches for pages that load the components with a <script> tag.
+  AnywhereUI.setDeviceMode = setDeviceMode;
+  AnywhereUI.setMobileBreakpoint = setMobileBreakpoint;
+  initDeviceMode();
 };
 
 export default initialize;

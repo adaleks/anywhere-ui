@@ -1,0 +1,99 @@
+<div class="doc-component">
+  <div class="doc-intro">
+    <h1>Mobile Mode</h1>
+    <p>
+      Every component can render a desktop or a mobile (touch) presentation.
+      It is the same <code>any-*</code> element with the same API, Pass Through
+      sections and bindings; only the presentation changes, for example a
+      bottom sheet instead of an anchored panel and larger touch targets.
+    </p>
+  </div>
+
+  <h2>Device modes</h2>
+  <ul>
+    <li><code>desktop</code>: the desktop presentation. This is the default while the mobile mode is opt-in.</li>
+    <li><code>mobile</code>: always the mobile presentation.</li>
+    <li>
+      <code>auto</code>: mobile on viewports up to the mobile breakpoint
+      (768px by default) and on touch-only devices
+      (<code>(hover: none) and (pointer: coarse)</code>), desktop otherwise.
+      It follows resizes and orientation changes live.
+    </li>
+  </ul>
+
+  <h2>Global configuration</h2>
+  <p>
+    Set <code>deviceMode</code> for the whole application. A component's own
+    <code>deviceMode</code> prop wins over the global value.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>import { setupConfig } from "@anywhere-ui/core";
+
+setupConfig({
+  deviceMode: "auto",
+  mobileBreakpoint: 768,
+});</code></pre>
+  </div>
+
+  <h2>Change it at runtime</h2>
+  <p>
+    <code>setDeviceMode()</code> and <code>setMobileBreakpoint()</code> update
+    every component on the page. Pages that load the components with a
+    <code>&lt;script&gt;</code> tag can use the same functions on
+    <code>window.AnywhereUI</code>.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>import { setDeviceMode, setMobileBreakpoint } from "@anywhere-ui/core";
+
+setDeviceMode("mobile");
+setMobileBreakpoint(1024);
+
+// Without a bundler:
+window.AnywhereUI.setDeviceMode("auto");</code></pre>
+  </div>
+  <p>
+    For a quick test, add <code>?anywhere-ui:deviceMode=mobile</code> to the
+    page URL.
+  </p>
+
+  <h2>Per component</h2>
+  <p>
+    Components with a mobile presentation accept <code>deviceMode</code>
+    (<code>device-mode</code> in HTML) to override the global value.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>&lt;any-dropdown device-mode="mobile"&gt;&lt;/any-dropdown&gt;</code></pre>
+  </div>
+
+  <h2>Styling</h2>
+  <p>
+    The resolved mode (<code>mobile</code> or <code>desktop</code>, after
+    <code>auto</code> is resolved) is set as
+    <code>data-any-device-mode</code> on <code>&lt;html&gt;</code> and on the
+    host of components with a mobile presentation. Pass Through functions
+    receive it as <code>state.deviceMode</code>.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>html[data-any-device-mode="mobile"] .toolbar {
+  gap: 1rem;
+}
+
+any-dropdown[data-any-device-mode="mobile"]::part(any-dropdown) {
+  border-radius: 1rem;
+}
+
+const pt = {
+  root: ({ state }) => ({
+    class: state.deviceMode === "mobile" ? "touch-root" : "",
+  }),
+};</code></pre>
+  </div>
+
+  <h2>Roadmap</h2>
+  <p>
+    The mobile mode arrives in stages: the foundation, tokens, bottom sheet
+    overlays and the first components in 0.10, the remaining form and
+    selection components in 0.11, navigation, overlays and data components in
+    0.12. In 1.0 the default becomes <code>auto</code>.
+  </p>
+</div>

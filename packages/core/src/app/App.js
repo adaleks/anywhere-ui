@@ -6,6 +6,7 @@ import Documentation from "./views/Documentation/Documentation.js";
 import { COMPONENTS } from "./data/components-meta.js";
 import Theming from "./views/Theming/Theming.js";
 import PassThrough from "./views/PassThrough/PassThrough.js";
+import MobileMode from "./views/MobileMode/MobileMode.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -164,6 +165,10 @@ const router = async () => {
     {
       path: "/pass-through",
       view: PassThrough,
+    },
+    {
+      path: "/mobile",
+      view: MobileMode,
     },
     {
       path: "/listbox",
