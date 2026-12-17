@@ -778,7 +778,13 @@ export class DatePicker {
       target.focus();
       return true;
     };
-    if (!focus()) window.setTimeout(focus, 120);
+    if (focus()) return;
+    window.setTimeout(() => {
+      // The user may already have moved on with the arrow keys: keep that.
+      const active = this.element.shadowRoot?.activeElement as HTMLElement;
+      if (active?.matches?.(".any-date-picker-grid-item, [data-date]")) return;
+      focus();
+    }, 120);
   }
 
   private moveFocusedDay(date: Date, days = 0, months = 0) {

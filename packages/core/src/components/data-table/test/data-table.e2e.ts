@@ -670,8 +670,13 @@ test.describe("any-data-table", () => {
     const container = await table.locator(".any-data-table-container").boundingBox();
     const design = dropdown.locator(".any-listbox-item", { hasText: "Design" });
     await expect(design).toBeVisible();
-    const box = await design.boundingBox();
-    expect(box.y + box.height).toBeGreaterThan(container.y + container.height);
+    // Positioned (and done animating) below the table, outside its container.
+    await expect
+      .poll(async () => {
+        const box = await design.boundingBox();
+        return box.y + box.height;
+      })
+      .toBeGreaterThan(container.y + container.height);
     await design.click();
     await expect(table.locator(".any-data-table-cell-editing")).toHaveCount(0);
     expect((await names(page))[3]).toEqual(["Ken", "Design", 51]);

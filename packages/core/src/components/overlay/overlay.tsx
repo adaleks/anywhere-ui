@@ -337,7 +337,15 @@ export class AnyOverlay {
       ".any-overlay"
     ) as HTMLElement;
 
-    if (!overlayPanel) return;
+    if (!overlayPanel) {
+      // Top layer: start below the target until the panel can be measured.
+      if (this.inTopLayer && this.target) {
+        const rect = this.target.getBoundingClientRect();
+        this.positionTop = rect.bottom;
+        this.positionLeft = rect.left;
+      }
+      return;
+    }
 
     const targetElement = this.target;
     if (!targetElement) return;

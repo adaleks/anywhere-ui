@@ -289,8 +289,9 @@ test.describe("any-date-picker", () => {
     await page.keyboard.press("ArrowDown");
     await expect(picker.locator(".any-date-picker-grid-item", { hasText: "Sep" })).toBeFocused();
     await page.keyboard.press("ArrowLeft");
+    await expect(picker.locator(".any-date-picker-grid-item", { hasText: "Aug" })).toBeFocused();
     await page.keyboard.press("Enter");
-    expect(await picker.evaluate((el: any) => el.value.getMonth())).toBe(7);
+    await expect.poll(() => picker.evaluate((el: any) => el.value?.getMonth())).toBe(7);
   });
 
   test("shows week numbers, a day template and footer content", async ({ page }) => {
