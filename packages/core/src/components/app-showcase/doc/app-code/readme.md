@@ -90,6 +90,7 @@
  - [dropdown-basic](../../pages/dropdown/dropdown-basic)
  - [dropdown-disabled](../../pages/dropdown/dropdown-disabled)
  - [dropdown-filter](../../pages/dropdown/dropdown-filter)
+ - [dropdown-mobile](../../pages/dropdown/dropdown-mobile)
  - [dropdown-template](../../pages/dropdown/dropdown-template)
  - [dropdown-virtual-scroll](../../pages/dropdown/dropdown-virtual-scroll)
  - [form-validation-demo](../../pages/form-validation-demo)
@@ -248,6 +249,7 @@ graph TD;
   dropdown-basic --> app-code
   dropdown-disabled --> app-code
   dropdown-filter --> app-code
+  dropdown-mobile --> app-code
   dropdown-template --> app-code
   dropdown-virtual-scroll --> app-code
   form-validation-demo --> app-code

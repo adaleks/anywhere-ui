@@ -129,6 +129,7 @@ import { DrawerPositions as DrawerPositionsElement, defineCustomElement as defin
 import { DropdownBasic as DropdownBasicElement, defineCustomElement as defineDropdownBasic } from '@anywhere-ui/core/dist/components/dropdown-basic.js';
 import { DropdownDisabled as DropdownDisabledElement, defineCustomElement as defineDropdownDisabled } from '@anywhere-ui/core/dist/components/dropdown-disabled.js';
 import { DropdownFilter as DropdownFilterElement, defineCustomElement as defineDropdownFilter } from '@anywhere-ui/core/dist/components/dropdown-filter.js';
+import { DropdownMobile as DropdownMobileElement, defineCustomElement as defineDropdownMobile } from '@anywhere-ui/core/dist/components/dropdown-mobile.js';
 import { DropdownTemplate as DropdownTemplateElement, defineCustomElement as defineDropdownTemplate } from '@anywhere-ui/core/dist/components/dropdown-template.js';
 import { DropdownVirtualScroll as DropdownVirtualScrollElement, defineCustomElement as defineDropdownVirtualScroll } from '@anywhere-ui/core/dist/components/dropdown-virtual-scroll.js';
 import { FormValidationDemo as FormValidationDemoElement, defineCustomElement as defineFormValidationDemo } from '@anywhere-ui/core/dist/components/form-validation-demo.js';
@@ -1811,6 +1812,17 @@ export const DropdownFilter: StencilReactComponent<DropdownFilterElement, Dropdo
     react: React,
     events: {} as DropdownFilterEvents,
     defineCustomElement: defineDropdownFilter,
+});
+
+export type DropdownMobileEvents = NonNullable<unknown>;
+
+export const DropdownMobile: StencilReactComponent<DropdownMobileElement, DropdownMobileEvents, Components.DropdownMobile> = /*@__PURE__*/ createComponent<DropdownMobileElement, DropdownMobileEvents, Components.DropdownMobile>({
+    tagName: 'dropdown-mobile',
+    elementClass: DropdownMobileElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DropdownMobileEvents,
+    defineCustomElement: defineDropdownMobile,
 });
 
 export type DropdownTemplateEvents = NonNullable<unknown>;

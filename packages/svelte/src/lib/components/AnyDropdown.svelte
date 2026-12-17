@@ -14,6 +14,8 @@
     filterPlaceholder,
     emptyMessage,
     emptyFilterMessage,
+    deviceMode,
+    header,
     onValueChange,
     ...rest
   }: any = $props();
@@ -35,6 +37,8 @@
     filterPlaceholder,
     emptyMessage,
     emptyFilterMessage,
+    deviceMode,
+    header,
   }}
   bind:value
   onValueChange={onValueChange}

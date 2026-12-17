@@ -280,6 +280,8 @@ export const SECTIONS = [
       { key: "filter", type: "toggle", value: true },
       { key: "showClear", type: "toggle", value: true },
       { key: "disabled", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+      { key: "header", type: "text", value: "Choose a framework" },
     ],
   },
   {

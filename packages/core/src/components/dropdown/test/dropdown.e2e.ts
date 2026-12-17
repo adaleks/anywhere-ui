@@ -31,4 +31,23 @@ test.describe("any-dropdown", () => {
     await expect(picker.locator(".any-dropdown-helper")).toHaveText(
       "This value is not valid"
     );
-  });});
+  });
+
+  test("emits one valueChange per selection", async ({ page }) => {
+    await page.setContent('<any-dropdown placeholder="Pick"></any-dropdown>');
+    const picker = page.locator("any-dropdown");
+    await expect(picker).toHaveClass(/hydrated/);
+    await picker.evaluate((dropdown: any) => {
+      dropdown.options = ["A", "B", "C"].map((value) => ({ label: value, value }));
+      (window as any).values = [];
+      dropdown.addEventListener("valueChange", (event: CustomEvent) =>
+        (window as any).values.push(event.detail.value)
+      );
+    });
+    await picker.locator(".any-dropdown").click();
+    await picker.locator('.any-listbox-item[aria-label="B"]').click();
+    await expect.poll(() => page.evaluate(() => (window as any).values)).toEqual(["B"]);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => (window as any).values)).toEqual(["B"]);
+  });
+});

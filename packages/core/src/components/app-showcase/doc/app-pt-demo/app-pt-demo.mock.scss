@@ -1526,8 +1526,16 @@
 }
 
 .pt-mock-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 0 1rem 0.5rem;
   font-weight: 600;
+}
+
+.pt-mock-sheet__close {
+  opacity: 0.6;
+  font-weight: 400;
 }
 
 .pt-mock-sheet__content {

@@ -158,7 +158,9 @@ export class AppPtDemo {
           <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
           <div class="pt-mock-sheet" data-pt-section="sheet">
             <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
-            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">${title}</div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">${title}${
+              tag === "any-overlay" ? "" : '<span class="pt-mock-sheet__close" aria-hidden="true">×</span>'
+            }</div>
             <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
               ${options
                 .map(

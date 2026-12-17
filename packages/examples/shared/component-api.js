@@ -2297,6 +2297,26 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "\"Close\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -2330,6 +2350,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ]
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string"
         ]
       },
       {
@@ -3565,6 +3594,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "checkmark",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "dataKey",
         "type": "string",
         "default": "null",
@@ -4385,6 +4423,15 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "showClose",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
