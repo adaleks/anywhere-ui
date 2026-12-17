@@ -5,38 +5,47 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
+calendar.
+
 ## Properties
 
-| Property         | Attribute           | Description                                                                             | Type                              | Default                                                           |
-| ---------------- | ------------------- | --------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------- |
-| `anyStyle`       | `any-style`         | Inline style of the component.                                                          | `any`                             | `null`                                                            |
-| `ariaLabel`      | `aria-label`        | Accessible label for the input.                                                         | `string`                          | `"Choose a date"`                                                 |
-| `disabled`       | `disabled`          | Disables the date picker.                                                               | `boolean`                         | `false`                                                           |
-| `disabledDates`  | --                  | Optional predicate for dates that cannot be selected.                                   | `(date: Date) => boolean`         | `null`                                                            |
-| `externalStyles` | --                  | External styles adopted into this component's shadow root.                              | `AnywhereStyle[]`                 | `null`                                                            |
-| `firstDayOfWeek` | `first-day-of-week` | First day of the week: 0 is Sunday, 1 is Monday.                                        | `number`                          | `0`                                                               |
-| `helperText`     | `helper-text`       | Helper or error message shown below the input.                                          | `string`                          | `undefined`                                                       |
-| `hourFormat`     | `hour-format`       | Hour format. When omitted, the locale decides between 12h with AM/PM and 24h.           | `"12" \| "24"`                    | `undefined`                                                       |
-| `inline`         | `inline`            | Renders the calendar inline without an input or overlay.                                | `boolean`                         | `false`                                                           |
-| `inputId`        | `input-id`          | Input id used by an optional external label.                                            | `string`                          | `` `any-date-picker-${Math.random().toString(36).slice(2, 9)}` `` |
-| `invalid`        | `invalid`           | Marks the field as invalid and styles the helper text as an error.                      | `boolean`                         | `false`                                                           |
-| `locale`         | `locale`            | BCP 47 locale used for month, weekday and date labels.                                  | `string`                          | `undefined`                                                       |
-| `maxDate`        | `max-date`          | Latest selectable date.                                                                 | `Date \| string`                  | `null`                                                            |
-| `minDate`        | `min-date`          | Earliest selectable date.                                                               | `Date \| string`                  | `null`                                                            |
-| `placeholder`    | `placeholder`       | Input placeholder.                                                                      | `string`                          | `"Select a date"`                                                 |
-| `presets`        | --                  | Quick presets shown above the calendar. In range mode a preset can provide an end date. | `DatePreset[]`                    | `[]`                                                              |
-| `pt`             | --                  | Pass Through options for the date picker sections.                                      | `AnyDatePickerPassThroughOptions` | `null`                                                            |
-| `readonly`       | `readonly`          | Makes the input read-only and prevents opening.                                         | `boolean`                         | `false`                                                           |
-| `required`       | `required`          | When present, the date picker is required.                                              | `boolean`                         | `false`                                                           |
-| `selectionMode`  | `selection-mode`    | Single date or date range selection.                                                    | `"range" \| "single"`             | `"single"`                                                        |
-| `showButtonBar`  | `show-button-bar`   | Shows the Today and Clear footer actions.                                               | `boolean`                         | `true`                                                            |
-| `showTime`       | `show-time`         | Shows a time picker below the calendar.                                                 | `boolean`                         | `false`                                                           |
-| `styleClass`     | `style-class`       | Style class of the component.                                                           | `string`                          | `null`                                                            |
-| `timeOnly`       | `time-only`         | Renders only the time picker. The value is still a Date.                                | `boolean`                         | `false`                                                           |
-| `unstyled`       | `unstyled`          | Removes the default styles. Falls back to the global `unstyled` config.                 | `boolean`                         | `undefined`                                                       |
-| `value`          | `value`             | Selected date, or an array of two dates in range mode.                                  | `Date \| Date[] \| string`        | `null`                                                            |
-| `view`           | `view`              | Initial calendar granularity: date, month or year.                                      | `"date" \| "month" \| "year"`     | `"date"`                                                          |
-| `visible`        | `visible`           | Controls calendar visibility.                                                           | `boolean`                         | `false`                                                           |
+| Property         | Attribute           | Description                                                                                                                                                                             | Type                                           | Default                                                           |
+| ---------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| `anyStyle`       | `any-style`         | Inline style of the component.                                                                                                                                                          | `any`                                          | `null`                                                            |
+| `ariaLabel`      | `aria-label`        | Accessible label for the input.                                                                                                                                                         | `string`                                       | `"Choose a date"`                                                 |
+| `dateTemplate`   | --                  | Renders the content of every day button. It receives the day and its state and returns text, a new DOM node, or `null` for the default day number.                                      | `(meta: DatePickerDateMeta) => string \| Node` | `null`                                                            |
+| `disabled`       | `disabled`          | Disables the date picker.                                                                                                                                                               | `boolean`                                      | `false`                                                           |
+| `disabledDates`  | --                  | Optional predicate for dates that cannot be selected.                                                                                                                                   | `(date: Date) => boolean`                      | `null`                                                            |
+| `externalStyles` | --                  | External styles adopted into this component's shadow root.                                                                                                                              | `AnywhereStyle[]`                              | `null`                                                            |
+| `firstDayOfWeek` | `first-day-of-week` | First day of the week: 0 is Sunday, 1 is Monday.                                                                                                                                        | `number`                                       | `0`                                                               |
+| `helperText`     | `helper-text`       | Helper or error message shown below the input.                                                                                                                                          | `string`                                       | `undefined`                                                       |
+| `hourFormat`     | `hour-format`       | Hour format. When omitted, the locale decides between 12h with AM/PM and 24h.                                                                                                           | `"12" \| "24"`                                 | `undefined`                                                       |
+| `inline`         | `inline`            | Renders the calendar inline without an input or overlay.                                                                                                                                | `boolean`                                      | `false`                                                           |
+| `inputId`        | `input-id`          | Input id used by an optional external label.                                                                                                                                            | `string`                                       | `` `any-date-picker-${Math.random().toString(36).slice(2, 9)}` `` |
+| `invalid`        | `invalid`           | Marks the field as invalid and styles the helper text as an error.                                                                                                                      | `boolean`                                      | `false`                                                           |
+| `locale`         | `locale`            | BCP 47 locale used for month, weekday and date labels.                                                                                                                                  | `string`                                       | `undefined`                                                       |
+| `maxDate`        | `max-date`          | Latest selectable date.                                                                                                                                                                 | `Date \| string`                               | `null`                                                            |
+| `minDate`        | `min-date`          | Earliest selectable date.                                                                                                                                                               | `Date \| string`                               | `null`                                                            |
+| `numberOfMonths` | `number-of-months`  | Number of months shown side by side (1–12).                                                                                                                                             | `number`                                       | `1`                                                               |
+| `placeholder`    | `placeholder`       | Input placeholder.                                                                                                                                                                      | `string`                                       | `"Select a date"`                                                 |
+| `presets`        | --                  | Quick presets shown above the calendar. In range mode a preset can provide an end date. `start` and `end` may be functions, so relative ranges are computed when the preset is clicked. | `DatePickerPreset[]`                           | `[]`                                                              |
+| `pt`             | --                  | Pass Through options for the date picker sections.                                                                                                                                      | `AnyDatePickerPassThroughOptions`              | `null`                                                            |
+| `readonly`       | `readonly`          | Makes the input read-only and prevents opening.                                                                                                                                         | `boolean`                                      | `false`                                                           |
+| `required`       | `required`          | When present, the date picker is required.                                                                                                                                              | `boolean`                                      | `false`                                                           |
+| `selectionMode`  | `selection-mode`    | Single date or date range selection.                                                                                                                                                    | `"range" \| "single"`                          | `"single"`                                                        |
+| `showButtonBar`  | `show-button-bar`   | Shows the Today and Clear footer actions.                                                                                                                                               | `boolean`                                      | `true`                                                            |
+| `showTime`       | `show-time`         | Shows a time picker below the calendar.                                                                                                                                                 | `boolean`                                      | `false`                                                           |
+| `showWeek`       | `show-week`         | Shows the ISO 8601 week number in front of every calendar row.                                                                                                                          | `boolean`                                      | `false`                                                           |
+| `styleClass`     | `style-class`       | Style class of the component.                                                                                                                                                           | `string`                                       | `null`                                                            |
+| `timeOnly`       | `time-only`         | Renders only the time picker. The value is still a Date.                                                                                                                                | `boolean`                                      | `false`                                                           |
+| `unstyled`       | `unstyled`          | Removes the default styles. Falls back to the global `unstyled` config.                                                                                                                 | `boolean`                                      | `undefined`                                                       |
+| `value`          | `value`             | Selected date, or an array of two dates in range mode.                                                                                                                                  | `Date \| Date[] \| string`                     | `null`                                                            |
+| `view`           | `view`              | Initial calendar granularity: date, month or year.                                                                                                                                      | `"date" \| "month" \| "year"`                  | `"date"`                                                          |
+| `visible`        | `visible`           | Controls calendar visibility.                                                                                                                                                           | `boolean`                                      | `false`                                                           |
+| `weekHeader`     | `week-header`       | Header of the week number column.                                                                                                                                                       | `string`                                       | `"Wk"`                                                            |
 
 
 ## Events
@@ -45,6 +54,56 @@
 | --------------- | ------------------------------------------------ | ----------------------------- |
 | `valueChange`   | Emitted when the selected date or range changes. | `CustomEvent<Date \| Date[]>` |
 | `visibleChange` | Emitted when the calendar opens or closes.       | `CustomEvent<boolean>`        |
+
+
+## Methods
+
+### `clear() => Promise<void>`
+
+Clears the selected value.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `hide() => Promise<void>`
+
+Closes the calendar.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `show() => Promise<void>`
+
+Opens the calendar.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `toggle() => Promise<void>`
+
+Toggles the calendar.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+
+## Slots
+
+| Slot       | Description                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| `"footer"` | Custom content rendered at the bottom of the calendar panel, below the Today and Clear actions. |
 
 
 ## Dependencies
@@ -57,6 +116,7 @@
  - [date-picker-locale](../app-showcase/pages/date-picker/date-picker-locale)
  - [date-picker-minmax](../app-showcase/pages/date-picker/date-picker-minmax)
  - [date-picker-p0-demo](../app-showcase/pages/date-picker/date-picker-p0-demo)
+ - [date-picker-p1-demo](../app-showcase/pages/date-picker/date-picker-p1-demo)
  - [date-picker-range](../app-showcase/pages/date-picker/date-picker-range)
 
 ### Depends on
@@ -73,6 +133,7 @@ graph TD;
   date-picker-locale --> any-date-picker
   date-picker-minmax --> any-date-picker
   date-picker-p0-demo --> any-date-picker
+  date-picker-p1-demo --> any-date-picker
   date-picker-range --> any-date-picker
   style any-date-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```

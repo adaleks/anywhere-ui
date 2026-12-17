@@ -763,13 +763,29 @@
 
 .pt-mock-datepicker__table {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   gap: 0.15rem;
   text-align: center;
 }
 
 .pt-mock-datepicker__weekday {
   padding: 0.35rem 0;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+}
+
+.pt-mock-datepicker__week {
+  padding: 0.45rem 0;
+  border-right: 1px solid var(--surface-border);
+  color: var(--text-color-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pt-mock-datepicker__footer-content {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--surface-border);
   color: var(--text-color-secondary);
   font-size: 0.75rem;
 }

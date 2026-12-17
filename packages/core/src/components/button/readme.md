@@ -116,6 +116,7 @@ Type: `Promise<void>`
  - [data-table-filter-menu](../app-showcase/pages/data-table/data-table-filter-menu)
  - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
  - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
+ - [date-picker-p1-demo](../app-showcase/pages/date-picker/date-picker-p1-demo)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
  - [dialog-mobile](../app-showcase/pages/dialog/dialog-mobile)
@@ -170,6 +171,7 @@ graph TD;
   data-table-filter-menu --> any-button
   data-table-loading --> any-button
   data-table-select-all --> any-button
+  date-picker-p1-demo --> any-button
   dialog-basic --> any-button
   dialog-examples --> any-button
   dialog-mobile --> any-button

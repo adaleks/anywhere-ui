@@ -550,14 +550,15 @@ export declare interface AnyDataTable extends Components.AnyDataTable {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible']
+  inputs: ['anyStyle', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
+  methods: ['show', 'hide', 'toggle', 'clear']
 })
 @Component({
   selector: 'any-date-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible'],
+  inputs: ['anyStyle', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   outputs: ['valueChange', 'visibleChange'],
   standalone: false
 })
@@ -3237,6 +3238,29 @@ export class DatePickerP0Demo {
 
 
 export declare interface DatePickerP0Demo extends Components.DatePickerP0Demo {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'date-picker-p1-demo',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DatePickerP1Demo {
+  protected el: HTMLDatePickerP1DemoElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DatePickerP1Demo extends Components.DatePickerP1Demo {}
 
 
 @ProxyCmp({

@@ -201,4 +201,130 @@ describe("any-date-picker", () => {
     await setProps({ locale: "en-US", hourFormat: "24" });
     await waitForChanges();
     expect(root.shadowRoot.querySelector('select[aria-label="AM/PM"]')).toBeNull();
-  });});
+  });
+
+  it("shows several months with one title each and blank adjacent days", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-date-picker></any-date-picker>"
+    );
+    await setProps({ inline: true, locale: "en-US", numberOfMonths: 2, value: new Date(2024, 5, 10) });
+    await waitForChanges();
+
+    const shadow = root.shadowRoot;
+    expect(shadow.querySelectorAll(".any-date-picker-table")).toHaveLength(2);
+    expect(
+      Array.from(shadow.querySelectorAll(".any-date-picker-title")).map((title) => title.textContent)
+    ).toEqual(["June 2024", "July 2024"]);
+    expect(shadow.querySelectorAll('button[aria-label="Previous month"]')).toHaveLength(1);
+    expect(shadow.querySelectorAll('button[aria-label="Next month"]')).toHaveLength(1);
+    // Every day is rendered once: no duplicate keys across the two months.
+    expect(shadow.querySelectorAll('[data-date="2024-6-1"]')).toHaveLength(1);
+    expect(shadow.querySelectorAll(".any-date-picker-day-other")).toHaveLength(0);
+    expect(shadow.querySelectorAll('.any-date-picker-day[tabindex="0"]')).toHaveLength(1);
+
+    // Selecting a day in the second month keeps the view where it is.
+    (shadow.querySelector('[data-date="2024-6-15"]') as HTMLButtonElement).click();
+    await waitForChanges();
+    expect(shadow.querySelector(".any-date-picker-title").textContent).toBe("June 2024");
+  });
+
+  it("renders ISO week numbers", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-date-picker></any-date-picker>"
+    );
+    await setProps({
+      inline: true,
+      showWeek: true,
+      weekHeader: "W",
+      firstDayOfWeek: 1,
+      value: new Date(2024, 11, 20),
+    });
+    await waitForChanges();
+
+    const shadow = root.shadowRoot;
+    expect(shadow.querySelector(".any-date-picker-week-header").textContent).toBe("W");
+    const weeks = Array.from(shadow.querySelectorAll(".any-date-picker-week-number")).map(
+      (cell) => cell.textContent
+    );
+    // December 2024 starts in ISO week 48 and Dec 30 belongs to week 1 of 2025.
+    expect(weeks).toEqual(["48", "49", "50", "51", "52", "1"]);
+  });
+
+  it("renders day content from dateTemplate", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-date-picker></any-date-picker>"
+    );
+    const seen: any[] = [];
+    await setProps({
+      inline: true,
+      value: new Date(2024, 5, 10),
+      dateTemplate: (meta: any) => {
+        seen.push(meta);
+        if (meta.day === 12 && !meta.otherMonth) {
+          const mark = document.createElement("strong");
+          mark.className = "holiday";
+          mark.textContent = "12*";
+          return mark;
+        }
+        return meta.day === 14 && !meta.otherMonth ? "14!" : null;
+      },
+    });
+    await waitForChanges();
+
+    const shadow = root.shadowRoot;
+    expect(shadow.querySelector('[data-date="2024-5-12"] .holiday').textContent).toBe("12*");
+    expect(shadow.querySelector('[data-date="2024-5-14"]').textContent).toBe("14!");
+    expect(shadow.querySelector('[data-date="2024-5-15"]').textContent).toBe("15");
+    const selected = seen.find((meta) => meta.selected);
+    expect(selected.day).toBe(10);
+    expect(selected.month).toBe(5);
+  });
+
+  it("resolves function presets on click and marks the active preset", async () => {
+    const { root, setProps, waitForChanges } = await render(
+      "<any-date-picker></any-date-picker>"
+    );
+    let calls = 0;
+    await setProps({
+      selectionMode: "range",
+      inline: true,
+      presets: [
+        {
+          label: "Relative",
+          start: () => {
+            calls++;
+            return new Date(2024, 5, 3);
+          },
+          end: () => new Date(2024, 5, 9),
+        },
+      ],
+    });
+    await waitForChanges();
+    const preset = () => root.shadowRoot.querySelector<HTMLButtonElement>(".any-date-picker-preset");
+    expect(preset().getAttribute("aria-pressed")).toBe("false");
+
+    preset().click();
+    await waitForChanges();
+    expect(calls).toBeGreaterThan(0);
+    expect((root as any).value.map((date: Date) => date.getDate())).toEqual([3, 9]);
+    expect(preset().getAttribute("aria-pressed")).toBe("true");
+    expect(preset().classList.contains("any-date-picker-preset-active")).toBe(true);
+  });
+
+  it("shows the footer slot and exposes show/hide methods", async () => {
+    const { root, waitForChanges } = await render(
+      '<any-date-picker><button slot="footer">Done</button></any-date-picker>'
+    );
+    await waitForChanges();
+    const footer = root.shadowRoot.querySelector<HTMLElement>(".any-date-picker-footer-content");
+    expect(footer.hidden).toBe(false);
+    expect(footer.querySelector('slot[name="footer"]')).not.toBeNull();
+
+    await (root as any).show();
+    await waitForChanges();
+    expect((root as any).visible).toBe(true);
+    await (root as any).hide();
+    await waitForChanges();
+    expect((root as any).visible).toBe(false);
+  });
+});

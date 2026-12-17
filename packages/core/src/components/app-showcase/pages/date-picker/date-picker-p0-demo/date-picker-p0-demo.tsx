@@ -16,6 +16,8 @@ export class DatePickerP0Demo {
   @State() presetValue: Date[] = [new Date(2024, 5, 10), new Date(2024, 5, 18)];
   @State() keyboardValue: Date = new Date(2024, 5, 10);
 
+  private isWeekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6;
+
   private get code(): any {
     if (this.textId === "month-year") {
       return {
@@ -67,9 +69,16 @@ picker.addEventListener("valueChange", (event) => console.log("value", event.det
 </div>`,
         javascript: `const picker = document.querySelector("any-date-picker");
 picker.selectionMode = "range";
+const daysAgo = (days) => {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date;
+};
 picker.presets = [
   { label: "Last 7 days", start: new Date(2024, 5, 4), end: new Date(2024, 5, 10) },
   { label: "This month", start: new Date(2024, 5, 1), end: new Date(2024, 5, 30) },
+  // Functions are resolved on click, so relative ranges stay current.
+  { label: "Past 30 days (today)", start: () => daysAgo(29), end: () => new Date() },
 ];
 picker.addEventListener("valueChange", (event) => console.log("range", event.detail));`,
       };
@@ -85,7 +94,9 @@ picker.value = new Date(2024, 5, 10);
 picker.addEventListener("valueChange", (event) => console.log("value", event.detail));
 
 // Open the calendar, then use ArrowLeft/Right/Up/Down, Home/End,
-// PageUp/PageDown and Enter/Space to navigate and select days.`,
+// PageUp/PageDown (Shift for a year) and Enter/Space to navigate and select days.
+// Arrow keys skip disabled days; in the month and year grids they move between cells.
+picker.disabledDates = (date) => date.getDay() === 0 || date.getDay() === 6;`,
       };
     }
     return {
@@ -111,10 +122,10 @@ picker.addEventListener("valueChange", (event) => console.log("value", event.det
       return "An inline calendar renders directly in the page, with no input or overlay, and keeps the value in sync with the controlled state.";
     }
     if (this.textId === "presets") {
-      return "Presets appear above the calendar as quick range actions. Selecting one updates the value immediately.";
+      return "Presets appear above the calendar as quick range actions. Selecting one updates the value immediately, and the preset that matches the value is highlighted. start and end may be functions, so relative ranges are computed when the preset is clicked.";
     }
     if (this.textId === "keyboard") {
-      return "The day grid is a single tab stop. Arrow keys move between days, Home/End move within the week, and PageUp/PageDown change months.";
+      return "The day grid is a single tab stop. Arrow keys move between days and skip disabled ones (weekends here), Home/End move within the week, PageUp/PageDown change months and Shift+PageUp/PageDown change years. While a range is half selected, the focused day previews its end. In the month and year grids the arrow keys move between cells.";
     }
     return "show-time adds hour and minute controls to the calendar. Selecting a day keeps the chosen time. The hour format follows the locale unless hour-format is set.";
   }
@@ -173,11 +184,21 @@ picker.addEventListener("valueChange", (event) => console.log("value", event.det
                     start: new Date(2024, 5, 1),
                     end: new Date(2024, 5, 30),
                   },
+                  {
+                    label: "Past 30 days (today)",
+                    start: () => {
+                      const date = new Date();
+                      date.setDate(date.getDate() - 29);
+                      return date;
+                    },
+                    end: () => new Date(),
+                  },
                 ]}
                 onValueChange={(event) => (this.presetValue = event.detail as Date[])}
               ></any-date-picker>
             ) : this.textId === "keyboard" ? (
               <any-date-picker
+                disabledDates={this.isWeekend}
                 value={this.keyboardValue}
                 onValueChange={(event) => (this.keyboardValue = event.detail as Date)}
               ></any-date-picker>

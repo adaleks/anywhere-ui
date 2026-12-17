@@ -303,30 +303,40 @@ export class AppPtDemo {
               <button type="button" data-pt-section="presetButton">Last 7 days</button>
               <button type="button" data-pt-section="presetButton">This month</button>
             </div>
+            <div class="pt-mock-datepicker__groups" data-pt-section="groups">
+            <div class="pt-mock-datepicker__group" data-pt-section="group">
             <div class="pt-mock-datepicker__header" data-pt-section="header">
               <button type="button" class="pt-mock-datepicker__nav" data-pt-section="navButton">‹</button>
               <span class="pt-mock-datepicker__title" data-pt-section="title">June 2024</span>
               <button type="button" class="pt-mock-datepicker__nav" data-pt-section="navButton">›</button>
             </div>
             <div class="pt-mock-datepicker__table" data-pt-section="table">
+              <span class="pt-mock-datepicker__weekday pt-mock-datepicker__week" data-pt-section="weekHeader">Wk</span>
               <span class="pt-mock-datepicker__weekday" data-pt-section="weekday">Mo</span>
-              <span class="pt-mock-datepicker__weekday" data-pt-section="weekday">Tu</span>
-              <span class="pt-mock-datepicker__weekday" data-pt-section="weekday">We</span>
-              <span class="pt-mock-datepicker__weekday" data-pt-section="weekday">Th</span>
-              <span class="pt-mock-datepicker__weekday" data-pt-section="weekday">Fr</span>
-              <span class="pt-mock-datepicker__day pt-mock-datepicker__day--range" data-pt-section="day">9</span>
+              <span class="pt-mock-datepicker__weekday">Tu</span>
+              <span class="pt-mock-datepicker__weekday">We</span>
+              <span class="pt-mock-datepicker__weekday">Th</span>
+              <span class="pt-mock-datepicker__weekday">Fr</span>
+              <span class="pt-mock-datepicker__weekday">Sa</span>
+              <span class="pt-mock-datepicker__weekday">Su</span>
+              <span class="pt-mock-datepicker__week" data-pt-section="weekNumber">24</span>
               <span class="pt-mock-datepicker__day pt-mock-datepicker__day--selected" data-pt-section="daySelected">10</span>
               <span class="pt-mock-datepicker__day pt-mock-datepicker__day--range" data-pt-section="dayRange">11</span>
-              <span class="pt-mock-datepicker__day" data-pt-section="day">12</span>
+              <span class="pt-mock-datepicker__day pt-mock-datepicker__day--range">12</span>
               <span class="pt-mock-datepicker__day">13</span>
-              <span class="pt-mock-datepicker__day">14</span>
+              <span class="pt-mock-datepicker__day" data-pt-section="day">14</span>
               <span class="pt-mock-datepicker__day">15</span>
               <span class="pt-mock-datepicker__day">16</span>
+              <span class="pt-mock-datepicker__week">25</span>
               <span class="pt-mock-datepicker__day">17</span>
               <span class="pt-mock-datepicker__day">18</span>
               <span class="pt-mock-datepicker__day">19</span>
               <span class="pt-mock-datepicker__day">20</span>
               <span class="pt-mock-datepicker__day">21</span>
+              <span class="pt-mock-datepicker__day">22</span>
+              <span class="pt-mock-datepicker__day">23</span>
+            </div>
+            </div>
             </div>
             <div class="pt-mock-datepicker__grid">
               <button type="button" data-pt-section="monthButton">June</button>
@@ -342,6 +352,7 @@ export class AppPtDemo {
               <button type="button" data-pt-section="todayButton">Today</button>
               <button type="button" data-pt-section="clearButton">Clear</button>
             </div>
+            <div class="pt-mock-datepicker__footer-content" data-pt-section="footerContent">Footer slot: deliveries arrive before noon.</div>
           </div>
           <div class="pt-mock-datepicker__inline" data-pt-section="inline">Inline calendar</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>

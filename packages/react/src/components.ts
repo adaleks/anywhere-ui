@@ -120,6 +120,7 @@ import { DatePickerFooter as DatePickerFooterElement, defineCustomElement as def
 import { DatePickerLocale as DatePickerLocaleElement, defineCustomElement as defineDatePickerLocale } from '@anywhere-ui/core/dist/components/date-picker-locale.js';
 import { DatePickerMinmax as DatePickerMinmaxElement, defineCustomElement as defineDatePickerMinmax } from '@anywhere-ui/core/dist/components/date-picker-minmax.js';
 import { DatePickerP0Demo as DatePickerP0DemoElement, defineCustomElement as defineDatePickerP0Demo } from '@anywhere-ui/core/dist/components/date-picker-p0-demo.js';
+import { DatePickerP1Demo as DatePickerP1DemoElement, defineCustomElement as defineDatePickerP1Demo } from '@anywhere-ui/core/dist/components/date-picker-p1-demo.js';
 import { DatePickerRange as DatePickerRangeElement, defineCustomElement as defineDatePickerRange } from '@anywhere-ui/core/dist/components/date-picker-range.js';
 import { DialogBasic as DialogBasicElement, defineCustomElement as defineDialogBasic } from '@anywhere-ui/core/dist/components/dialog-basic.js';
 import { DialogExamples as DialogExamplesElement, defineCustomElement as defineDialogExamples } from '@anywhere-ui/core/dist/components/dialog-examples.js';
@@ -1715,6 +1716,17 @@ export const DatePickerP0Demo: StencilReactComponent<DatePickerP0DemoElement, Da
     react: React,
     events: {} as DatePickerP0DemoEvents,
     defineCustomElement: defineDatePickerP0Demo,
+});
+
+export type DatePickerP1DemoEvents = NonNullable<unknown>;
+
+export const DatePickerP1Demo: StencilReactComponent<DatePickerP1DemoElement, DatePickerP1DemoEvents, Components.DatePickerP1Demo> = /*@__PURE__*/ createComponent<DatePickerP1DemoElement, DatePickerP1DemoEvents, Components.DatePickerP1Demo>({
+    tagName: 'date-picker-p1-demo',
+    elementClass: DatePickerP1DemoElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DatePickerP1DemoEvents,
+    defineCustomElement: defineDatePickerP1Demo,
 });
 
 export type DatePickerRangeEvents = NonNullable<unknown>;
