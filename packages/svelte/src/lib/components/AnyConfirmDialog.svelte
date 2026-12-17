@@ -11,6 +11,7 @@
     unstyled,
     externalStyles,
     pt,
+    deviceMode,
     onAccept,
     onReject,
     onVisibleChange,
@@ -35,6 +36,7 @@
     unstyled,
     externalStyles,
     pt,
+    deviceMode,
   }}
   bind:visible
   onVisibleChange={onVisibleChange}

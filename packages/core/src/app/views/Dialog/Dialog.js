@@ -50,6 +50,11 @@ export default class extends AbstractView {
         label: "Non-modal",
         component: "dialog-examples",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "dialog-mobile",
+      },
     ];
   }
 

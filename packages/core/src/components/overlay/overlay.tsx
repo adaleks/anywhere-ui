@@ -43,11 +43,14 @@ let sheetIds = 0;
  * receives `aOnDismiss`.
  *
  * @slot - The panel content.
+ * @slot header - Mobile: custom title markup of the sheet header.
+ * @slot footer - Mobile: actions pinned below the scrollable sheet content.
  * @part backdrop - Mobile: the dimmed layer behind the sheet.
  * @part sheet - Mobile: the bottom sheet or full-screen surface.
  * @part sheetHandle - Mobile: the drag handle of the sheet.
  * @part sheetHeader - Mobile: the header with the sheet title.
  * @part sheetContent - Mobile: the scrollable content area.
+ * @part sheetFooter - Mobile: the footer below the content (only with a `footer` slot).
  */
 @Component({
   tag: "any-overlay",
@@ -70,6 +73,9 @@ export class AnyOverlay {
 
   /** The resolved presentation: `mobile` (sheet) or `desktop` (anchored panel). */
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  /** Whether the `footer` slot has content (the sheet footer is shown). */
+  @State() hasFooter: boolean = false;
 
   /**
    * Whether to automatically manage layering
@@ -124,14 +130,14 @@ export class AnyOverlay {
   @Prop() closeLabel: string = "Close";
 
   /**
-   * Shows the close button in the mobile sheet header as well; the full-screen
-   * presentation always shows it.
+   * Shows the close button in the mobile sheet header. By default only the
+   * full-screen presentation shows it; `false` hides it there too.
    */
-  @Prop() showClose: boolean = false;
+  @Prop() showClose?: boolean;
 
   /**
    * Pass Through options for the mobile sections: `backdrop`, `sheet`,
-   * `sheetHandle`, `sheetHeader` and `sheetContent`.
+   * `sheetHandle`, `sheetHeader`, `sheetContent` and `sheetFooter`.
    */
   @Prop() pt?: AnyOverlayPassThroughOptions;
 
@@ -180,6 +186,7 @@ export class AnyOverlay {
   private showTimer?: number;
   private snapTimer?: number;
   private drag?: { id: number; startY: number; startTime: number; offset: number };
+  private viewport?: VisualViewport;
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => this.applyDeviceMode(mode),
@@ -239,6 +246,7 @@ export class AnyOverlay {
     this.pendingSheetOpen = false;
     this.sheetController?.destroy();
     this.sheetController = undefined;
+    this.unwatchKeyboard();
   }
 
   componentDidLoad() {
@@ -411,6 +419,7 @@ export class AnyOverlay {
       onRequestClose: () => this.dismiss("escape"),
       onClose: () => {
         if (this.sheetController === controller) this.sheetController = undefined;
+        this.unwatchKeyboard();
         if (this.pendingSheetOpen || this.sheetController) return;
         this.showSheet = false;
         this.aOnHide.emit({ presentation: this.mobilePresentation });
@@ -418,6 +427,7 @@ export class AnyOverlay {
     });
     this.sheetController = controller;
     controller.open();
+    this.watchKeyboard();
     this.showTimer = window.setTimeout(
       () => this.aOnShow.emit({ presentation: this.mobilePresentation }),
       prefersReducedMotion() ? 0 : SHEET_TRANSITION_MS
@@ -455,6 +465,40 @@ export class AnyOverlay {
       }
     }, 300);
   }
+
+  /**
+   * Keeps the sheet above the on-screen keyboard: the layout viewport does not
+   * shrink when the keyboard opens, the visual viewport does.
+   */
+  private watchKeyboard() {
+    const viewport = window.visualViewport;
+    if (!viewport || this.viewport) return;
+    this.viewport = viewport;
+    viewport.addEventListener("resize", this.updateKeyboardInset);
+    viewport.addEventListener("scroll", this.updateKeyboardInset);
+    this.updateKeyboardInset();
+  }
+
+  private unwatchKeyboard() {
+    this.viewport?.removeEventListener("resize", this.updateKeyboardInset);
+    this.viewport?.removeEventListener("scroll", this.updateKeyboardInset);
+    this.viewport = undefined;
+    this.sheetRoot?.style.removeProperty("--any-keyboard-inset");
+  }
+
+  private updateKeyboardInset = () => {
+    const viewport = this.viewport;
+    if (!viewport || !this.sheetRoot) return;
+    const inset = Math.max(0, Math.round(window.innerHeight - viewport.height - viewport.offsetTop));
+    this.sheetRoot.style.setProperty("--any-keyboard-inset", `${inset}px`);
+  };
+
+  private onFooterSlotChange = (event: Event) => {
+    const slot = event.target as HTMLSlotElement;
+    this.hasFooter = slot
+      .assignedNodes({ flatten: true })
+      .some((node) => node.nodeType === Node.ELEMENT_NODE || !!node.textContent?.trim());
+  };
 
   private clearTimers() {
     window.clearTimeout(this.showTimer);
@@ -535,7 +579,9 @@ export class AnyOverlay {
     const handlePT = section("sheetHandle");
     const headerPT = section("sheetHeader");
     const contentPT = section("sheetContent");
+    const footerPT = section("sheetFooter");
     const fullscreen = this.mobilePresentation === "fullscreen";
+    const showClose = this.showClose ?? fullscreen;
     const titleId = `${this.sheetId}-title`;
     const drag = fullscreen
       ? {}
@@ -584,7 +630,7 @@ export class AnyOverlay {
               {...drag}
             ></div>
           )}
-          {(this.header || fullscreen || this.showClose) && (
+          {(this.header || fullscreen || showClose) && (
             <div
               {...headerPT.attrs}
               part={classNames("sheetHeader", headerPT.part)}
@@ -593,9 +639,9 @@ export class AnyOverlay {
               {...drag}
             >
               <span class="any-overlay-sheet-title" id={titleId}>
-                {this.header}
+                <slot name="header">{this.header}</slot>
               </span>
-              {(fullscreen || this.showClose) && (
+              {showClose && (
                 <button
                   type="button"
                   class="any-overlay-sheet-close"
@@ -614,6 +660,15 @@ export class AnyOverlay {
             style={contentPT.style}
           >
             <slot></slot>
+          </div>
+          <div
+            {...footerPT.attrs}
+            part={classNames("sheetFooter", footerPT.part)}
+            class={classNames("any-overlay-sheet-footer", footerPT.class)}
+            style={footerPT.style}
+            hidden={!this.hasFooter}
+          >
+            <slot name="footer" onSlotchange={this.onFooterSlotChange}></slot>
           </div>
         </div>
       </div>

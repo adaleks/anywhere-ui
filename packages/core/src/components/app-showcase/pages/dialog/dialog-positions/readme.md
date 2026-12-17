@@ -23,6 +23,7 @@ graph TD;
   dialog-positions --> app-code
   any-button --> any-badge
   any-button --> any-ripple-effect
+  any-dialog --> any-overlay
   app-code --> any-button
   style dialog-positions fill:#f9f,stroke:#333,stroke-width:4px
 ```

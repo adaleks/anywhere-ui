@@ -111,12 +111,14 @@ Type: `Promise<void>`
  - [confirm-dialog-controlled](../app-showcase/pages/confirm-dialog/confirm-dialog-controlled)
  - [confirm-dialog-danger](../app-showcase/pages/confirm-dialog/confirm-dialog-danger)
  - [confirm-dialog-labels](../app-showcase/pages/confirm-dialog/confirm-dialog-labels)
+ - [confirm-dialog-mobile](../app-showcase/pages/confirm-dialog/confirm-dialog-mobile)
  - [data-table-columns](../app-showcase/pages/data-table/data-table-columns)
  - [data-table-filter-menu](../app-showcase/pages/data-table/data-table-filter-menu)
  - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
  - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
+ - [dialog-mobile](../app-showcase/pages/dialog/dialog-mobile)
  - [dialog-positions](../app-showcase/pages/dialog/dialog-positions)
  - [drawer-basic](../app-showcase/pages/drawer/drawer-basic)
  - [drawer-examples](../app-showcase/pages/drawer/drawer-examples)
@@ -163,12 +165,14 @@ graph TD;
   confirm-dialog-controlled --> any-button
   confirm-dialog-danger --> any-button
   confirm-dialog-labels --> any-button
+  confirm-dialog-mobile --> any-button
   data-table-columns --> any-button
   data-table-filter-menu --> any-button
   data-table-loading --> any-button
   data-table-select-all --> any-button
   dialog-basic --> any-button
   dialog-examples --> any-button
+  dialog-mobile --> any-button
   dialog-positions --> any-button
   drawer-basic --> any-button
   drawer-examples --> any-button

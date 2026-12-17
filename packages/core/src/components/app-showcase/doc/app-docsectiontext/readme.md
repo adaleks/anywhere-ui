@@ -63,6 +63,7 @@
  - [confirm-dialog-controlled](../../pages/confirm-dialog/confirm-dialog-controlled)
  - [confirm-dialog-danger](../../pages/confirm-dialog/confirm-dialog-danger)
  - [confirm-dialog-labels](../../pages/confirm-dialog/confirm-dialog-labels)
+ - [confirm-dialog-mobile](../../pages/confirm-dialog/confirm-dialog-mobile)
  - [contextmenu-basic](../../pages/contextmenu/contextmenu-basic)
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
@@ -89,6 +90,7 @@
  - [date-picker-range](../../pages/date-picker/date-picker-range)
  - [dialog-basic](../../pages/dialog/dialog-basic)
  - [dialog-examples](../../pages/dialog/dialog-examples)
+ - [dialog-mobile](../../pages/dialog/dialog-mobile)
  - [dialog-positions](../../pages/dialog/dialog-positions)
  - [drawer-basic](../../pages/drawer/drawer-basic)
  - [drawer-examples](../../pages/drawer/drawer-examples)
@@ -215,6 +217,7 @@ graph TD;
   confirm-dialog-controlled --> app-docsectiontext
   confirm-dialog-danger --> app-docsectiontext
   confirm-dialog-labels --> app-docsectiontext
+  confirm-dialog-mobile --> app-docsectiontext
   contextmenu-basic --> app-docsectiontext
   contextmenu-examples --> app-docsectiontext
   contextmenu-table --> app-docsectiontext
@@ -241,6 +244,7 @@ graph TD;
   date-picker-range --> app-docsectiontext
   dialog-basic --> app-docsectiontext
   dialog-examples --> app-docsectiontext
+  dialog-mobile --> app-docsectiontext
   dialog-positions --> app-docsectiontext
   drawer-basic --> app-docsectiontext
   drawer-examples --> app-docsectiontext

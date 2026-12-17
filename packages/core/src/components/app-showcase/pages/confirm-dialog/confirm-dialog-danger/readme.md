@@ -33,6 +33,7 @@ graph TD;
   any-button --> any-ripple-effect
   any-confirm-dialog --> any-dialog
   any-confirm-dialog --> any-button
+  any-dialog --> any-overlay
   app-code --> any-button
   style confirm-dialog-danger fill:#f9f,stroke:#333,stroke-width:4px
 ```

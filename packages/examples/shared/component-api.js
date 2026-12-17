@@ -1122,6 +1122,17 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -1923,6 +1934,17 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "dismissableMask",
         "type": "boolean",
         "default": "true",
@@ -1973,6 +1995,16 @@ export const COMPONENT_API = {
         "default": "null",
         "optional": false,
         "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "mobilePresentation",
+        "type": "\"fullscreen\" | \"sheet\"",
+        "default": "\"sheet\"",
+        "optional": false,
+        "values": [
+          "string",
           "string"
         ]
       },
@@ -4428,8 +4460,8 @@ export const COMPONENT_API = {
       {
         "name": "showClose",
         "type": "boolean",
-        "default": "false",
-        "optional": false,
+        "default": null,
+        "optional": true,
         "values": [
           "boolean"
         ]

@@ -1,8 +1,12 @@
-import { Component, Element, Event, EventEmitter, Host, Prop, h } from "@stencil/core";
+import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from "@stencil/core";
 import { config } from "../../global/config";
+import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../utils/device-mode";
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
+
+/** Sections of the mobile sheet, forwarded to the dialog. */
+const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"];
 
 @Component({ tag: "any-confirm-dialog", styleUrl: "confirm-dialog.scss", shadow: true })
 export class ConfirmDialog {
@@ -16,14 +20,51 @@ export class ConfirmDialog {
   @Prop() unstyled?: boolean = undefined;
   @Prop() externalStyles?: AnywhereStyle[] = null;
   @Prop() pt?: any = null;
+  /**
+   * Desktop or mobile presentation: `mobile` opens the confirmation as a bottom
+   * sheet with full-width actions, `desktop` as the centered dialog and `auto`
+   * follows the viewport and touch input. Inherits the closest ancestor's
+   * `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
   @Event({ composed: false }) accept: EventEmitter<void>;
   @Event({ composed: false }) reject: EventEmitter<void>;
   @Event({ composed: false }) visibleChange: EventEmitter<boolean>;
   private isUnstyled = false;
+  connectedCallback() { this.deviceModeController.connect(); }
+  disconnectedCallback() { this.deviceModeController.disconnect(); }
+  @Watch("deviceMode")
+  deviceModeChanged() { this.deviceModeController.overrideChanged(); }
   componentWillLoad() { this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false); }
   componentDidLoad() { applyShadowStyles(this.element, { unstyled: this.isUnstyled, styles: this.externalStyles }); }
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, { unstyled: this.isUnstyled, styles: this.externalStyles });
+  }
   private section(name: string) {
-    return splitPT(getPT("confirm-dialog", name, this.pt, { props: this, instance: this }, config.get("pt", {})));
+    return splitPT(getPT("confirm-dialog", name, this.pt, this.ptContext, config.get("pt", {})));
+  }
+
+  private get ptContext() {
+    return { props: this, state: { deviceMode: this.resolvedDeviceMode }, instance: this };
+  }
+
+  /** PT of the underlying dialog: `dialog` styles its root, the sheet sections its mobile sheet. */
+  private dialogPT(dialogPT: ReturnType<typeof splitPT>) {
+    const passThrough: Record<string, unknown> = {};
+    if (dialogPT.class || dialogPT.style) passThrough.root = dialogPT;
+    for (const name of SHEET_SECTIONS) {
+      const section = getPT("confirm-dialog", name, this.pt, this.ptContext, config.get("pt", {}));
+      if (section) passThrough[name] = section;
+    }
+    return Object.keys(passThrough).length ? passThrough : null;
   }
 
   private close() { this.visible = false; this.visibleChange.emit(false); }
@@ -37,6 +78,7 @@ export class ConfirmDialog {
       <Host
         {...rootPT.attrs}
         part={classNames("root", rootPT.part)}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         class={classNames(this.isUnstyled && "any-unstyled", rootPT.class)}
         style={rootPT.style}
       >
@@ -44,8 +86,15 @@ export class ConfirmDialog {
           {...dialogPT.attrs}
           header={this.header}
           visible={this.visible}
-          pt={dialogPT.class || dialogPT.style ? { root: dialogPT } : null}
-          onVisibleChange={(event) => { if (!event.detail) this.close(); }}
+          deviceMode={this.resolvedDeviceMode}
+          unstyled={this.isUnstyled}
+          pt={this.dialogPT(dialogPT)}
+          onVisibleChange={(event) => {
+            // The inner dialog's event is composed: keep it inside, the
+            // confirm dialog emits its own visibleChange.
+            event.stopPropagation();
+            if (!event.detail) this.close();
+          }}
         >
           <p>{this.message}</p>
           <div
@@ -66,6 +115,7 @@ export class ConfirmDialog {
             <any-button
               {...acceptPT.attrs}
               label={this.acceptLabel}
+              class={this.severity === "danger" ? "any-confirm-danger" : undefined}
               styleClass={this.severity === "danger" ? "any-confirm-danger" : undefined}
               ripple={false}
               pt={acceptPT.class || acceptPT.style ? { root: acceptPT } : null}

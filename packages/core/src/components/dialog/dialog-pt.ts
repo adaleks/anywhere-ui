@@ -22,4 +22,16 @@ export interface AnyDialogPassThroughOptions extends PTOptions {
   content?: PTSection;
   /** Footer. */
   footer?: PTSection;
+  /** Mobile: dimmed layer behind the sheet; tapping it closes the dialog (`dismissableMask`). */
+  backdrop?: PTSection;
+  /** Mobile: the bottom sheet or full-screen surface (`role="dialog"`). */
+  sheet?: PTSection;
+  /** Mobile: drag handle of the sheet; swipe it down to close (`closable`). */
+  sheetHandle?: PTSection;
+  /** Mobile: sheet header with the title and the close button. */
+  sheetHeader?: PTSection;
+  /** Mobile: scrollable area that holds the dialog content. */
+  sheetContent?: PTSection;
+  /** Mobile: footer pinned below the content, with the `footer` slot. */
+  sheetFooter?: PTSection;
 }

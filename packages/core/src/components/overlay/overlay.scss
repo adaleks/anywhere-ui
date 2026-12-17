@@ -80,6 +80,8 @@
 .any-overlay-sheet-root {
   position: fixed;
   inset: 0;
+  // Lifted above the on-screen keyboard (set from the visual viewport).
+  bottom: var(--any-keyboard-inset, 0px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -227,6 +229,23 @@
   -webkit-overflow-scrolling: touch;
 }
 
+// Pinned below the content, so the actions stay reachable with long content
+// and above the on-screen keyboard.
+.any-overlay-sheet-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--surface-border, #dee2e6);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 // Unstyled keeps the sheet's layout and behaviour (position, drag, transitions)
 // and drops its look.
 :host(.any-unstyled) {
@@ -253,6 +272,11 @@
 
   .any-overlay-sheet-title {
     font-weight: inherit;
+  }
+
+  .any-overlay-sheet-footer {
+    padding: 0;
+    border: 0;
   }
 
   .any-overlay-sheet-close {

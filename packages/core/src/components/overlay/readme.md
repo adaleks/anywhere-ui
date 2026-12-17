@@ -26,9 +26,9 @@ receives `aOnDismiss`.
 | `header`             | `header`              | Title shown in the mobile sheet header; also the accessible name of the sheet.                                                                                                                                                           | `string`                          | `undefined`      |
 | `hideAnimation`      | `hide-animation`      | Transition options for the hide animation.                                                                                                                                                                                               | `string`                          | `"fadeScaleOut"` |
 | `mobilePresentation` | `mobile-presentation` | Mobile presentation: `sheet` slides up from the bottom and fits its content (up to most of the screen); `fullscreen` covers the whole screen and shows a close button in its header.                                                     | `"fullscreen" \| "sheet"`         | `"sheet"`        |
-| `pt`                 | --                    | Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and `sheetContent`.                                                                                                                      | `AnyOverlayPassThroughOptions`    | `undefined`      |
+| `pt`                 | --                    | Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader`, `sheetContent` and `sheetFooter`.                                                                                                       | `AnyOverlayPassThroughOptions`    | `undefined`      |
 | `showAnimation`      | `show-animation`      | Keyframe name for the show animation.                                                                                                                                                                                                    | `string`                          | `"fadeScaleIn"`  |
-| `showClose`          | `show-close`          | Shows the close button in the mobile sheet header as well; the full-screen presentation always shows it.                                                                                                                                 | `boolean`                         | `false`          |
+| `showClose`          | `show-close`          | Shows the close button in the mobile sheet header. By default only the full-screen presentation shows it; `false` hides it there too.                                                                                                    | `boolean`                         | `undefined`      |
 | `target`             | `target`              | The target element to attach the dropdown to.                                                                                                                                                                                            | `any`                             | `undefined`      |
 | `unstyled`           | `unstyled`            | Removes the default look of the mobile sheet (colors, radius, shadow, handle bar) and keeps its behaviour. Falls back to the global `unstyled` config.                                                                                   | `boolean`                         | `undefined`      |
 | `visible`            | `visible`             | Whether the dropdown is currently visible or hidden.                                                                                                                                                                                     | `boolean`                         | `false`          |
@@ -47,20 +47,23 @@ receives `aOnDismiss`.
 
 ## Slots
 
-| Slot | Description        |
-| ---- | ------------------ |
-|      | The panel content. |
+| Slot       | Description                                                |
+| ---------- | ---------------------------------------------------------- |
+|            | The panel content.                                         |
+| `"footer"` | Mobile: actions pinned below the scrollable sheet content. |
+| `"header"` | Mobile: custom title markup of the sheet header.           |
 
 
 ## Shadow Parts
 
-| Part             | Description                                      |
-| ---------------- | ------------------------------------------------ |
-| `"backdrop"`     | Mobile: the dimmed layer behind the sheet.       |
-| `"sheet"`        | Mobile: the bottom sheet or full-screen surface. |
-| `"sheetContent"` | Mobile: the scrollable content area.             |
-| `"sheetHandle"`  | Mobile: the drag handle of the sheet.            |
-| `"sheetHeader"`  | Mobile: the header with the sheet title.         |
+| Part             | Description                                                       |
+| ---------------- | ----------------------------------------------------------------- |
+| `"backdrop"`     | Mobile: the dimmed layer behind the sheet.                        |
+| `"sheet"`        | Mobile: the bottom sheet or full-screen surface.                  |
+| `"sheetContent"` | Mobile: the scrollable content area.                              |
+| `"sheetFooter"`  | Mobile: the footer below the content (only with a `footer` slot). |
+| `"sheetHandle"`  | Mobile: the drag handle of the sheet.                             |
+| `"sheetHeader"`  | Mobile: the header with the sheet title.                          |
 
 
 ## Dependencies
@@ -69,6 +72,7 @@ receives `aOnDismiss`.
 
  - [any-autocomplete](../autocomplete)
  - [any-date-picker](../date-picker)
+ - [any-dialog](../dialog)
  - [any-dropdown](../dropdown)
  - [any-multiselect](../multiselect)
 
@@ -77,6 +81,7 @@ receives `aOnDismiss`.
 graph TD;
   any-autocomplete --> any-overlay
   any-date-picker --> any-overlay
+  any-dialog --> any-overlay
   any-dropdown --> any-overlay
   any-multiselect --> any-overlay
   style any-overlay fill:#f9f,stroke:#333,stroke-width:4px

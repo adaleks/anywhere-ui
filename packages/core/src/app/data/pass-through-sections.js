@@ -17,6 +17,13 @@ export const MOBILE_SHEET_SECTIONS = [
   { name: "sheetContent", mobile: true, description: "Scrollable content area of the sheet." },
 ];
 
+/** The sheet footer (`footer` slot of `any-overlay`), for sheets with actions. */
+export const MOBILE_SHEET_FOOTER_SECTION = {
+  name: "sheetFooter",
+  mobile: true,
+  description: "Footer pinned below the scrolling content and above the on-screen keyboard.",
+};
+
 export const PASS_THROUGH_SECTIONS = {
   "any-button": [
     { name: "root", description: "Native button element" },
@@ -126,6 +133,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "actions", description: "Footer actions" },
     { name: "accept", description: "Accept button" },
     { name: "reject", description: "Reject button" },
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-accordion": [
     { name: "root", description: "Accordion host" },
@@ -264,6 +273,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "closeButton", description: "Close button" },
     { name: "content", description: "Content region" },
     { name: "footer", description: "Footer region" },
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-drawer": [
     { name: "root", description: "Component root" },

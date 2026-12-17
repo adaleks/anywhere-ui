@@ -228,3 +228,12 @@
 :host(.any-unstyled.any-dialog-open) .any-dialog {
   animation: none;
 }
+
+// Mobile: the dialog is presented by any-overlay (bottom sheet or full screen).
+// The sheet scrolls its content and pins the footer slot below it.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-dialog-content {
+    overflow: visible;
+    padding: 0.25rem 1rem 1rem;
+  }
+}

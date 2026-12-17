@@ -229,6 +229,7 @@ export const AnyConfirmDialog: StencilVueComponent<JSX.AnyConfirmDialog> = /*@__
   'unstyled',
   'externalStyles',
   'pt',
+  'deviceMode',
   'accept',
   'reject',
   'visibleChange'
@@ -366,6 +367,8 @@ export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defin
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
+  'mobilePresentation',
   'visibleChange',
   'aOnShow',
   'aOnHide'
@@ -1371,6 +1374,12 @@ export const ConfirmDialogLabels: StencilVueComponent<JSX.ConfirmDialogLabels> =
 ]);
 
 
+export const ConfirmDialogMobile: StencilVueComponent<JSX.ConfirmDialogMobile> = /*@__PURE__*/ defineContainer<JSX.ConfirmDialogMobile>('confirm-dialog-mobile', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const ContextmenuBasic: StencilVueComponent<JSX.ContextmenuBasic> = /*@__PURE__*/ defineContainer<JSX.ContextmenuBasic>('contextmenu-basic', undefined);
 
 
@@ -1513,6 +1522,12 @@ export const DialogBasic: StencilVueComponent<JSX.DialogBasic> = /*@__PURE__*/ d
 
 export const DialogExamples: StencilVueComponent<JSX.DialogExamples> = /*@__PURE__*/ defineContainer<JSX.DialogExamples>('dialog-examples', undefined, [
   'textId'
+]);
+
+
+export const DialogMobile: StencilVueComponent<JSX.DialogMobile> = /*@__PURE__*/ defineContainer<JSX.DialogMobile>('dialog-mobile', undefined, [
+  'textId',
+  'textTitle'
 ]);
 
 

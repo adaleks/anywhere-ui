@@ -23,6 +23,8 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
+    mobilePresentation,
     onVisibleChange,
     children,
     ...rest
@@ -53,6 +55,8 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
+    mobilePresentation,
   }}
   bind:visible
   onVisibleChange={onVisibleChange}

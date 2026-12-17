@@ -405,14 +405,14 @@ cancelled with `preventDefault()`, for example when a list re-renders it.
 
 
 @ProxyCmp({
-  inputs: ['acceptLabel', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible']
+  inputs: ['acceptLabel', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible']
 })
 @Component({
   selector: 'any-confirm-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['acceptLabel', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible'],
+  inputs: ['acceptLabel', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible'],
   outputs: ['accept', 'reject', 'visibleChange'],
   standalone: false
 })
@@ -587,7 +587,7 @@ export declare interface AnyDatePicker extends Components.AnyDatePicker {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'mobilePresentation', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
   methods: ['open', 'close', 'toggle']
 })
 @Component({
@@ -595,7 +595,7 @@ export declare interface AnyDatePicker extends Components.AnyDatePicker {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'mobilePresentation', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
   outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
   standalone: false
 })
@@ -2690,6 +2690,29 @@ export declare interface ConfirmDialogLabels extends Components.ConfirmDialogLab
 
 
 @ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'confirm-dialog-mobile',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ConfirmDialogMobile {
+  protected el: HTMLConfirmDialogMobileElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ConfirmDialogMobile extends Components.ConfirmDialogMobile {}
+
+
+@ProxyCmp({
 })
 @Component({
   selector: 'contextmenu-basic',
@@ -3282,6 +3305,29 @@ export class DialogExamples {
 
 
 export declare interface DialogExamples extends Components.DialogExamples {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'dialog-mobile',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DialogMobile {
+  protected el: HTMLDialogMobileElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DialogMobile extends Components.DialogMobile {}
 
 
 @ProxyCmp({
