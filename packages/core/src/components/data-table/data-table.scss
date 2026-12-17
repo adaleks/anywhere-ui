@@ -440,6 +440,112 @@
     box-shadow: inset 3px 0 0 var(--primary-color);
   }
 
+  /* ---------- Editing ---------- */
+
+  // Cells that take focus for editing only (no cell selection).
+  .any-data-table-cell[tabindex]:focus {
+    outline: none;
+  }
+
+  .any-data-table-cell[tabindex]:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+
+  .any-data-table-cell-editable {
+    cursor: text;
+  }
+
+  .any-data-table-cell-editable:hover {
+    box-shadow: inset 0 0 0 1px var(--surface-border);
+  }
+
+  .any-data-table-cell-editing {
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+    vertical-align: top;
+  }
+
+  .any-data-table-editor {
+    min-width: 7rem;
+  }
+
+  // Editors of a row line up at the top when one of them shows an error.
+  .any-data-table-row-editing > td {
+    vertical-align: top;
+  }
+
+  .any-data-table-editor > any-checkbox {
+    display: inline-block;
+    margin-top: 0.45rem;
+  }
+
+  .any-data-table-editor > any-input-text,
+  .any-data-table-editor > any-input-number,
+  .any-data-table-editor > any-dropdown,
+  .any-data-table-editor > any-date-picker {
+    display: block;
+    width: 100%;
+  }
+
+  .any-data-table-editor-error {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--error-color, #dc3545);
+    font-size: 0.8rem;
+  }
+
+  .any-data-table-row-editing > td,
+  .any-data-table-row-editing > td.any-data-table-frozen {
+    background: color-mix(in srgb, var(--primary-color) 6%, var(--surface-card));
+  }
+
+  .any-data-table-row-editor {
+    display: inline-flex;
+    gap: 0.15rem;
+  }
+
+  .any-data-table-row-editor-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color-secondary);
+    font: inherit;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .any-data-table-row-editor-button svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .any-data-table-row-editor-button:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--text-color);
+  }
+
+  .any-data-table-row-editor-save:not(:disabled) {
+    color: var(--primary-color);
+  }
+
+  .any-data-table-row-editor-button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+  }
+
+  .any-data-table-row-editor-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
   /* ---------- Grouped headers ---------- */
 
   .any-data-table-header-group {
@@ -567,6 +673,10 @@
   .any-data-table-cell-selected {
     background: color-mix(in srgb, var(--primary-color) 14%, var(--surface-card));
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-color) 45%, transparent);
+  }
+
+  .any-data-table-control-cell:has(.any-data-table-row-editor) {
+    width: 4.5rem;
   }
 
   .any-data-table-control-cell {
@@ -787,11 +897,38 @@
   }
 }
 
+:host(.any-data-table-disabled:not(.any-unstyled)) {
+  opacity: 0.6;
+  cursor: default;
+
+  * {
+    cursor: default !important;
+  }
+}
+
 :host(.any-unstyled) {
   .any-data-table-container {
     border: 0;
     border-radius: 0;
     background: transparent;
+  }
+
+  .any-data-table-cell-editable:hover {
+    box-shadow: none;
+  }
+
+  .any-data-table-row-editing > td {
+    background: transparent;
+  }
+
+  .any-data-table-row-editor-button {
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .any-data-table-editor-error {
+    color: inherit;
   }
 
   .any-data-table-head,

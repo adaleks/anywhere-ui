@@ -1284,4 +1284,247 @@ describe("any-data-table", () => {
       else delete (window as any).localStorage;
     });
   });
+  describe("editing", () => {
+    const people = () => [
+      { id: 1, name: "Ada", age: 36, team: "Core", info: { city: "London" } },
+      { id: 2, name: "Grace", age: 45, team: "Ops", info: { city: "New York" } },
+    ];
+    const columns = [
+      { field: "name", header: "Name", editor: "text", required: true },
+      {
+        field: "age",
+        header: "Age",
+        editor: "number",
+        validator: (value: number) => (value < 18 ? "Must be 18 or older" : null),
+      },
+      { field: "team", header: "Team" },
+      { field: "info.city", header: "City", editor: "text" },
+    ];
+    const key = (type: string, init: KeyboardEventInit = {}) =>
+      new KeyboardEvent("keydown", { key: type, bubbles: true, cancelable: true, ...init });
+    const cell = (root: HTMLElement, row: number, col: number) =>
+      root.shadowRoot.querySelectorAll<HTMLElement>(
+        `.any-data-table-row[data-row-index="${row}"] > td`
+      )[col];
+    const editor = (root: HTMLElement, tag = "any-input-text") =>
+      root.shadowRoot.querySelector<any>(`.any-data-table-cell-editing ${tag}`);
+    const type = (element: HTMLElement, value: any) =>
+      element.dispatchEvent(new CustomEvent("valueChange", { detail: value, bubbles: true }));
+
+    async function mount(extra: Record<string, any> = {}) {
+      const result = await render("<any-data-table></any-data-table>");
+      await result.setProps({ value: people(), columns, dataKey: "id", editMode: "cell", ...extra });
+      await result.waitForChanges();
+      const log: string[] = [];
+      const details: any[] = [];
+      ["editInit", "editComplete", "editCancel"].forEach((name) =>
+        result.root.addEventListener(name, (event: any) => {
+          log.push(`${name} ${event.detail.field ?? ""}`.trim());
+          details.push(event.detail);
+        })
+      );
+      return { ...result, log, details };
+    }
+
+    it("edits a cell, saves it on Enter and replaces the row with an edited copy", async () => {
+      const { root, waitForChanges, log, details } = await mount({ selectionMode: "multiple" });
+      const original = (root as any).value[0];
+
+      (root as any).selection = [original];
+      await waitForChanges();
+
+      expect(cell(root, 0, 1).classList.contains("any-data-table-cell-editable")).toBe(true);
+      cell(root, 0, 1).click();
+      await waitForChanges();
+      expect(log).toEqual(["editInit name"]);
+      expect(editor(root).value).toBe("Ada");
+      // The click that opened the editor did not toggle the row.
+      expect((root as any).selection).toEqual([original]);
+
+      type(editor(root), "Ada Lovelace");
+      await waitForChanges();
+      editor(root).dispatchEvent(key("Enter"));
+      await waitForChanges();
+
+      expect(log).toEqual(["editInit name", "editComplete name"]);
+      expect(details[1].changes).toEqual({ name: "Ada Lovelace" });
+      const saved = (root as any).value[0];
+      expect(saved).not.toBe(original);
+      expect(saved).toMatchObject({ id: 1, name: "Ada Lovelace", age: 36 });
+      expect(original.name).toBe("Ada");
+      expect((root as any).selection).toEqual([saved]);
+      expect(root.shadowRoot.querySelector(".any-data-table-cell-editing")).toBeNull();
+      expect(cell(root, 0, 1).textContent).toBe("Ada Lovelace");
+      expect(root.shadowRoot.querySelector(".any-data-table-announcement").textContent).toContain("saved");
+    });
+
+    it("keeps an invalid value in the editor and cancels with Escape", async () => {
+      const { root, waitForChanges, log } = await mount();
+      cell(root, 0, 0).click();
+      await waitForChanges();
+      type(editor(root), "  ");
+      await waitForChanges();
+      editor(root).dispatchEvent(key("Enter"));
+      await waitForChanges();
+
+      expect(log).toEqual(["editInit name"]);
+      expect(editor(root).invalid).toBe(true);
+      expect(editor(root).helperText).toBe("Name is required");
+      expect(root.shadowRoot.querySelector(".any-data-table-announcement").textContent).toBe(
+        "Name is required"
+      );
+
+      // Fixing the value clears the error while typing.
+      type(editor(root), "Ada");
+      await waitForChanges();
+      expect(editor(root).invalid).toBe(false);
+
+      editor(root).dispatchEvent(key("Escape"));
+      await waitForChanges();
+      expect(log).toEqual(["editInit name", "editCancel name"]);
+      expect((root as any).value[0].name).toBe("Ada");
+      expect(root.shadowRoot.querySelector(".any-data-table-cell-editing")).toBeNull();
+    });
+
+    it("runs the column validator and moves to the next editable cell with Tab", async () => {
+      const { root, waitForChanges, log, details } = await mount();
+      cell(root, 0, 0).click();
+      await waitForChanges();
+      editor(root).dispatchEvent(key("Tab"));
+      await waitForChanges();
+      const age = editor(root, "any-input-number");
+      expect(age).not.toBeNull();
+      age.dispatchEvent(new CustomEvent("aOnInput", { detail: { value: 12 }, bubbles: true }));
+      await waitForChanges();
+      age.dispatchEvent(key("Tab"));
+      await waitForChanges();
+      expect(editor(root, "any-input-number").helperText).toBe("Must be 18 or older");
+
+      editor(root, "any-input-number").dispatchEvent(
+        new CustomEvent("aOnInput", { detail: { value: 40 }, bubbles: true })
+      );
+      await waitForChanges();
+      editor(root, "any-input-number").dispatchEvent(key("Tab"));
+      await waitForChanges();
+      // Team has no editor: Tab skips to City (a nested field).
+      expect(root.shadowRoot.querySelector(".any-data-table-cell-editing").getAttribute("data-field")).toBe(
+        "info.city"
+      );
+      type(editor(root), "Paris");
+      await waitForChanges();
+      editor(root).dispatchEvent(key("Enter"));
+      await waitForChanges();
+      expect(log).toEqual([
+        "editInit name",
+        "editComplete name",
+        "editInit age",
+        "editComplete age",
+        "editInit info.city",
+        "editComplete info.city",
+      ]);
+      expect(details[3].changes).toEqual({ age: 40 });
+      expect((root as any).value[0]).toMatchObject({ age: 40, info: { city: "Paris" } });
+      expect(people()[0].info.city).toBe("London");
+    });
+
+    it("keeps the editor open when editComplete is prevented", async () => {
+      const { root, waitForChanges } = await mount();
+      root.addEventListener("editComplete", (event) => event.preventDefault());
+      cell(root, 1, 0).click();
+      await waitForChanges();
+      type(editor(root), "Grace H.");
+      await waitForChanges();
+      expect(await (root as any).saveEdit()).toBe(false);
+      await waitForChanges();
+      expect(editor(root)).not.toBeNull();
+      expect((root as any).value[1].name).toBe("Grace");
+      await (root as any).cancelEdit();
+      await waitForChanges();
+      expect(editor(root)).toBeNull();
+    });
+
+    it("edits a whole row with the row editor buttons", async () => {
+      const { root, waitForChanges, log, details } = await mount({
+        editMode: "row",
+        columns: [...columns, { rowEditor: true }],
+      });
+      const button = (name: string) =>
+        Array.from(root.shadowRoot.querySelectorAll<HTMLButtonElement>(".any-data-table-row-editor-button")).find(
+          (item) => item.getAttribute("aria-label") === name
+        );
+      // Clicking a cell does not edit in row mode.
+      cell(root, 0, 0).click();
+      await waitForChanges();
+      expect(log).toEqual([]);
+
+      button("Edit Ada").click();
+      await waitForChanges();
+      expect(root.shadowRoot.querySelectorAll(".any-data-table-cell-editing")).toHaveLength(3);
+      expect(root.shadowRoot.querySelector(".any-data-table-row-editing")).not.toBeNull();
+      expect(button("Edit Ada")).toBeUndefined();
+
+      type(editor(root), "Ada L.");
+      editor(root, "any-input-number").dispatchEvent(
+        new CustomEvent("aOnInput", { detail: { value: 37 }, bubbles: true })
+      );
+      await waitForChanges();
+      button("Save Ada").click();
+      await waitForChanges();
+      expect(log).toEqual(["editInit", "editComplete"]);
+      expect(details[1].changes).toEqual({ name: "Ada L.", age: 37 });
+      expect((root as any).value[0]).toMatchObject({ name: "Ada L.", age: 37 });
+
+      button("Edit Grace").click();
+      await waitForChanges();
+      type(editor(root), "Changed");
+      await waitForChanges();
+      button("Cancel editing Grace").click();
+      await waitForChanges();
+      expect(log).toEqual(["editInit", "editComplete", "editInit", "editCancel"]);
+      expect((root as any).value[1].name).toBe("Grace");
+    });
+
+    it("blocks editing when readonly, disabled or the column is not editable for the row", async () => {
+      const { root, setProps, waitForChanges, log } = await mount({
+        columns: [
+          { field: "name", header: "Name", editor: "text", editable: (row: any) => row.id !== 2 },
+          { field: "age", header: "Age" },
+        ],
+        selectionMode: "multiple",
+      });
+      cell(root, 1, 1).click();
+      await waitForChanges();
+      expect(log).toEqual([]);
+      expect(await (root as any).startEdit((root as any).value[1], "name")).toBe(false);
+
+      await setProps({ readonly: true });
+      await waitForChanges();
+      expect(cell(root, 0, 1).classList.contains("any-data-table-cell-editable")).toBe(false);
+      cell(root, 0, 1).click();
+      cell(root, 0, 1).dispatchEvent(key("Enter"));
+      await waitForChanges();
+      expect(log).toEqual([]);
+      expect(await (root as any).startEdit((root as any).value[0], "name")).toBe(false);
+
+      // An open editor closes when the table becomes disabled.
+      await setProps({ readonly: false });
+      expect(await (root as any).startEdit((root as any).value[0], "name")).toBe(true);
+      await waitForChanges();
+      await setProps({ disabled: true });
+      await waitForChanges();
+      expect(root.shadowRoot.querySelector(".any-data-table-cell-editing")).toBeNull();
+      expect(root.classList.contains("any-data-table-disabled")).toBe(true);
+      expect(root.shadowRoot.querySelector("table").getAttribute("aria-disabled")).toBe("true");
+
+      // Disabled: no editing, no selection from the pointer or the methods.
+      const selected = (root as any).selection;
+      cell(root, 0, 1).click();
+      root.shadowRoot.querySelector<HTMLElement>(".any-data-table-row").click();
+      await (root as any).selectAll();
+      await waitForChanges();
+      expect(root.shadowRoot.querySelector(".any-data-table-cell-editing")).toBeNull();
+      expect((root as any).selection).toBe(selected);
+      expect(await (root as any).startEdit((root as any).value[0], "name")).toBe(false);
+    });
+  });
 });

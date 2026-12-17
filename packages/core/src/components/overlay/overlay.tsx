@@ -151,6 +151,14 @@ export class AnyOverlay {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
+   * Where the desktop panel is shown: `self` positions it next to the target
+   * inside the page, `body` lifts it into the browser's top layer (fixed to the
+   * viewport), so a scroll container such as a table cell or a dialog body does
+   * not clip it. The mobile sheet is always fixed.
+   */
+  @Prop() appendTo: "self" | "body" = "self";
+
+  /**
    * Callback to invoke when the dropdown overlay becomes visible.
    */
   @Event() aOnShow?: EventEmitter;
@@ -236,6 +244,37 @@ export class AnyOverlay {
     this.calculateSize();
   }
 
+  /** The panel lives in the top layer, fixed to the viewport. */
+  private get inTopLayer(): boolean {
+    return this.appendTo === "body" && !this.isMobile;
+  }
+
+  /** A fixed panel follows its target when any ancestor scrolls. */
+  private onAncestorScroll = () => {
+    if (this.showPanel) this.calculatePosition();
+  };
+
+  private showTopLayer() {
+    if (!this.inTopLayer) return;
+    const host = this.element as HTMLElement & { showPopover?: () => void };
+    try {
+      if (host.showPopover && !host.matches(":popover-open")) host.showPopover();
+    } catch {
+      // Not connected or no popover support: stays fixed in place.
+    }
+    document.addEventListener("scroll", this.onAncestorScroll, true);
+  }
+
+  private hideTopLayer() {
+    document.removeEventListener("scroll", this.onAncestorScroll, true);
+    const host = this.element as HTMLElement & { hidePopover?: () => void };
+    try {
+      if (host.hidePopover && host.matches(":popover-open")) host.hidePopover();
+    } catch {
+      // Already hidden.
+    }
+  }
+
   connectedCallback() {
     this.deviceModeController.connect();
   }
@@ -247,6 +286,7 @@ export class AnyOverlay {
     this.sheetController?.destroy();
     this.sheetController = undefined;
     this.unwatchKeyboard();
+    this.hideTopLayer();
   }
 
   componentDidLoad() {
@@ -297,13 +337,36 @@ export class AnyOverlay {
       ".any-overlay"
     ) as HTMLElement;
 
-    if (!overlayPanel) return;
+    if (!overlayPanel) {
+      // Top layer: start below the target until the panel can be measured.
+      if (this.inTopLayer && this.target) {
+        const rect = this.target.getBoundingClientRect();
+        this.positionTop = rect.bottom;
+        this.positionLeft = rect.left;
+      }
+      return;
+    }
 
     const targetElement = this.target;
     if (!targetElement) return;
     const targetRect = targetElement.getBoundingClientRect();
     const overlayHeight = overlayPanel.offsetHeight;
     const availableSpace = window.innerHeight - targetRect.bottom;
+
+    if (this.inTopLayer) {
+      // Viewport coordinates: open up only when there is more room above.
+      const up = availableSpace < overlayHeight && targetRect.top > availableSpace;
+      this.openDown = !up;
+      overlayPanel.classList.toggle("direction-up", up);
+      overlayPanel.classList.toggle("direction-down", !up);
+      this.positionTop = up ? targetRect.top - overlayHeight : targetRect.bottom;
+      const width = Math.max(overlayPanel.offsetWidth, targetElement.offsetWidth || 0);
+      this.positionLeft = Math.max(
+        0,
+        Math.min(targetRect.left, window.innerWidth - width)
+      );
+      return;
+    }
 
     if (availableSpace < overlayHeight) {
       this.openDown = false;
@@ -338,12 +401,17 @@ export class AnyOverlay {
       if (!overlayPanel) {
         window.requestAnimationFrame(() => {
           if (!this.visible || this.isMobile) return;
+          this.showTopLayer();
           this.calculatePosition();
           this.calculateSize();
           this.showPanel = true;
           this.animatePanelAppearance("open");
         });
       } else {
+        if (this.inTopLayer) {
+          this.showTopLayer();
+          this.calculatePosition();
+        }
         document.removeEventListener("animationend", () => {});
         overlayPanel.classList.remove(this.hideAnimation + "-animation");
         overlayPanel.classList.add(this.showAnimation + "-animation");
@@ -360,6 +428,7 @@ export class AnyOverlay {
     } else {
       if (!overlayPanel) {
         this.showPanel = false;
+        this.hideTopLayer();
         return;
       }
       overlayPanel.classList.remove(this.showAnimation + "-animation");
@@ -370,7 +439,8 @@ export class AnyOverlay {
         () => {
           if (this.visible) return;
           this.showPanel = false;
-          if (!this.target) return;
+          this.hideTopLayer();
+          if (!this.target || this.inTopLayer) return;
           const targetRect = this.target.getBoundingClientRect();
           if (!this.openDown) {
             this.positionTop = targetRect.height;
@@ -691,6 +761,7 @@ export class AnyOverlay {
       <Host
         class={hostClass}
         {...modeAttributes}
+        {...(this.appendTo === "body" ? { popover: "manual" } : {})}
         style={{
           top: this.positionTop + "px",
           left: this.positionLeft + "px",

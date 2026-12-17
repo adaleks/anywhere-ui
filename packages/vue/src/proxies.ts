@@ -283,6 +283,9 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'columnWidths',
   'reorderableColumns',
   'columnOrder',
+  'editMode',
+  'readonly',
+  'disabled',
   'dataKey',
   'showSelectAll',
   'selectAllScope',
@@ -331,7 +334,10 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'rowGroupToggle',
   'rowReorder',
   'columnResize',
-  'columnReorder'
+  'columnReorder',
+  'editInit',
+  'editComplete',
+  'editCancel'
 ], [
   'sortChange',
   'rowSelectionChange',
@@ -349,7 +355,10 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'rowGroupToggle',
   'rowReorder',
   'columnResize',
-  'columnReorder'
+  'columnReorder',
+  'editInit',
+  'editComplete',
+  'editCancel'
 ]);
 
 
@@ -382,6 +391,7 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__
   'ariaLabel',
   'anyStyle',
   'styleClass',
+  'appendTo',
   'pt',
   'unstyled',
   'externalStyles',
@@ -491,6 +501,7 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'invalid',
   'helperText',
   'virtualScroll',
+  'appendTo',
   'valueChange',
   'aOnPanelShow',
   'aOnPanelShowStart',
@@ -1446,6 +1457,12 @@ export const DataTableBasic: StencilVueComponent<JSX.DataTableBasic> = /*@__PURE
 ]);
 
 
+export const DataTableCellEdit: StencilVueComponent<JSX.DataTableCellEdit> = /*@__PURE__*/ defineContainer<JSX.DataTableCellEdit>('data-table-cell-edit', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const DataTableCellSelection: StencilVueComponent<JSX.DataTableCellSelection> = /*@__PURE__*/ defineContainer<JSX.DataTableCellSelection>('data-table-cell-selection', undefined, [
   'textId',
   'textTitle'
@@ -1471,6 +1488,12 @@ export const DataTableColumns: StencilVueComponent<JSX.DataTableColumns> = /*@__
 
 
 export const DataTableDensity: StencilVueComponent<JSX.DataTableDensity> = /*@__PURE__*/ defineContainer<JSX.DataTableDensity>('data-table-density', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableEditStates: StencilVueComponent<JSX.DataTableEditStates> = /*@__PURE__*/ defineContainer<JSX.DataTableEditStates>('data-table-edit-states', undefined, [
   'textId',
   'textTitle'
 ]);
@@ -1555,6 +1578,12 @@ export const DataTableReorder: StencilVueComponent<JSX.DataTableReorder> = /*@__
 
 
 export const DataTableResize: StencilVueComponent<JSX.DataTableResize> = /*@__PURE__*/ defineContainer<JSX.DataTableResize>('data-table-resize', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableRowEdit: StencilVueComponent<JSX.DataTableRowEdit> = /*@__PURE__*/ defineContainer<JSX.DataTableRowEdit>('data-table-row-edit', undefined, [
   'textId',
   'textTitle'
 ]);

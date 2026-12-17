@@ -62,11 +62,13 @@
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
  - [data-table-basic](../../pages/data-table/data-table-basic)
+ - [data-table-cell-edit](../../pages/data-table/data-table-cell-edit)
  - [data-table-cell-selection](../../pages/data-table/data-table-cell-selection)
  - [data-table-column-groups](../../pages/data-table/data-table-column-groups)
  - [data-table-column-reorder](../../pages/data-table/data-table-column-reorder)
  - [data-table-columns](../../pages/data-table/data-table-columns)
  - [data-table-density](../../pages/data-table/data-table-density)
+ - [data-table-edit-states](../../pages/data-table/data-table-edit-states)
  - [data-table-expansion](../../pages/data-table/data-table-expansion)
  - [data-table-filter-menu](../../pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
@@ -81,6 +83,7 @@
  - [data-table-range-filters](../../pages/data-table/data-table-range-filters)
  - [data-table-reorder](../../pages/data-table/data-table-reorder)
  - [data-table-resize](../../pages/data-table/data-table-resize)
+ - [data-table-row-edit](../../pages/data-table/data-table-row-edit)
  - [data-table-row-events](../../pages/data-table/data-table-row-events)
  - [data-table-row-group](../../pages/data-table/data-table-row-group)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
@@ -237,11 +240,13 @@ graph TD;
   contextmenu-examples --> app-code
   contextmenu-table --> app-code
   data-table-basic --> app-code
+  data-table-cell-edit --> app-code
   data-table-cell-selection --> app-code
   data-table-column-groups --> app-code
   data-table-column-reorder --> app-code
   data-table-columns --> app-code
   data-table-density --> app-code
+  data-table-edit-states --> app-code
   data-table-expansion --> app-code
   data-table-filter-menu --> app-code
   data-table-filter-operators --> app-code
@@ -256,6 +261,7 @@ graph TD;
   data-table-range-filters --> app-code
   data-table-reorder --> app-code
   data-table-resize --> app-code
+  data-table-row-edit --> app-code
   data-table-row-events --> app-code
   data-table-row-group --> app-code
   data-table-scrollable --> app-code

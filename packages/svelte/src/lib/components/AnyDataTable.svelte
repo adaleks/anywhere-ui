@@ -26,6 +26,9 @@
     columnWidths = {},
     reorderableColumns = false,
     columnOrder = [],
+    editMode,
+    readonly = false,
+    disabled = false,
     showSelectAll = true,
     selectAllScope = "filtered",
     globalFilter = "",
@@ -74,6 +77,9 @@
     onRowReorder,
     onColumnResize,
     onColumnReorder,
+    onEditInit,
+    onEditComplete,
+    onEditCancel,
     ...rest
   }: any = $props();
 
@@ -95,6 +101,9 @@
     rowReorder: onRowReorder,
     columnResize: onColumnResize,
     columnReorder: onColumnReorder,
+    editInit: onEditInit,
+    editComplete: onEditComplete,
+    editCancel: onEditCancel,
   });
 </script>
 
@@ -125,6 +134,9 @@
     columnWidths,
     reorderableColumns,
     columnOrder,
+    editMode,
+    readonly,
+    disabled,
     showSelectAll,
     selectAllScope,
     globalFilter,
