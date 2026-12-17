@@ -440,6 +440,125 @@
     box-shadow: inset 3px 0 0 var(--primary-color);
   }
 
+  /* ---------- Grouped headers ---------- */
+
+  .any-data-table-header-group {
+    color: var(--text-color);
+    text-align: center;
+  }
+
+  .any-data-table-header-row th {
+    border-right: 1px solid var(--surface-border);
+  }
+
+  .any-data-table-header-row th:last-child {
+    border-right: 0;
+  }
+
+  /* ---------- Column resizing and reordering ---------- */
+
+  .any-data-table-header-cell {
+    position: relative;
+  }
+
+  .any-data-table-column-resizer {
+    position: absolute;
+    top: 0;
+    right: -0.3rem;
+    bottom: 0;
+    z-index: 2;
+    width: 0.6rem;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .any-data-table-column-resizer::after {
+    position: absolute;
+    top: 25%;
+    bottom: 25%;
+    left: 50%;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--surface-border);
+    content: "";
+    transform: translateX(-50%);
+    transition: background-color 0.15s;
+  }
+
+  .any-data-table-column-resizer:hover::after,
+  .any-data-table-column-resizer:focus-visible::after {
+    top: 0;
+    bottom: 0;
+    background: var(--primary-color);
+  }
+
+  .any-data-table-column-resizer:focus {
+    outline: none;
+  }
+
+  .any-data-table-header-reorderable {
+    cursor: grab;
+    user-select: none;
+  }
+
+  .any-data-table-header-reorderable:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+
+  .any-data-table-header-dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+  }
+
+  .any-data-table-header-drop-before {
+    box-shadow: inset 2px 0 0 var(--primary-color);
+  }
+
+  .any-data-table-header-drop-after {
+    box-shadow: inset -2px 0 0 var(--primary-color);
+  }
+
+  .any-data-table-selection-col {
+    width: 3rem;
+  }
+
+  /* ---------- Pinned columns ---------- */
+
+  .any-data-table-frozen {
+    position: sticky;
+    z-index: 1;
+  }
+
+  td.any-data-table-frozen {
+    background: linear-gradient(var(--any-data-table-row-bg, transparent), var(--any-data-table-row-bg, transparent)),
+      var(--surface-card);
+  }
+
+  .any-data-table-row:hover > td.any-data-table-frozen {
+    background: linear-gradient(var(--surface-hover), var(--surface-hover)), var(--surface-card);
+  }
+
+  .any-data-table-row-selected > td.any-data-table-frozen {
+    background: color-mix(in srgb, var(--primary-color) 10%, var(--surface-card));
+  }
+
+  td.any-data-table-frozen.any-data-table-cell-selected {
+    background: color-mix(in srgb, var(--primary-color) 14%, var(--surface-card));
+  }
+
+  .any-data-table-foot td.any-data-table-frozen {
+    background: var(--surface-section);
+  }
+
+  .any-data-table-frozen-start-edge {
+    box-shadow: inset -1px 0 0 var(--surface-border), 6px 0 8px -6px rgb(0 0 0 / 18%);
+  }
+
+  .any-data-table-frozen-end-edge {
+    box-shadow: inset 1px 0 0 var(--surface-border), -6px 0 8px -6px rgb(0 0 0 / 18%);
+  }
+
   .any-data-table-cell-selectable {
     cursor: cell;
     user-select: none;
@@ -717,6 +836,33 @@
   .any-data-table-row:focus-visible,
   .any-data-table-cell-selectable:focus-visible {
     outline: 1px dotted currentColor;
+  }
+
+  .any-data-table-header-group,
+  .any-data-table-header-row th,
+  td.any-data-table-frozen,
+  .any-data-table-row:hover > td.any-data-table-frozen,
+  .any-data-table-row-selected > td.any-data-table-frozen {
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .any-data-table-frozen-start-edge,
+  .any-data-table-frozen-end-edge {
+    box-shadow: none;
+  }
+
+  .any-data-table-column-resizer::after {
+    border-radius: 0;
+    background: currentColor;
+  }
+
+  .any-data-table-header-drop-before,
+  .any-data-table-header-drop-after {
+    box-shadow: none;
+    outline: 1px dashed currentColor;
+    outline-offset: -1px;
   }
 
   .any-data-table-cell-selected,

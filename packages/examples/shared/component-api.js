@@ -1315,6 +1315,35 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "columnOrder",
+        "type": "string[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "string[]"
+        ]
+      },
+      {
+        "name": "columnResizeMode",
+        "type": "\"expand\" | \"fit\"",
+        "default": "\"fit\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "columnWidths",
+        "type": "number | string",
+        "default": "{}",
+        "optional": false,
+        "values": [
+          "number",
+          "string"
+        ]
+      },
+      {
         "name": "columns",
         "type": "DataTableColumn[]",
         "default": "[]",
@@ -1543,6 +1572,24 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "reorderableColumns",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "resizableColumns",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "rowClass",
         "type": "(row: any, rowIndex: number) => string",
         "default": "null",
@@ -1759,6 +1806,8 @@ export const COMPONENT_API = {
     "events": [
       "aOnSelectionClear",
       "cellSelectionChange",
+      "columnReorder",
+      "columnResize",
       "columnVisibilityChange",
       "filterChange",
       "lazyLoad",

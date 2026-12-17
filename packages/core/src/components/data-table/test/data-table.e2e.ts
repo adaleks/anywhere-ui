@@ -503,6 +503,8 @@ test.describe("any-data-table", () => {
     await page.mouse.move(box.x + box.width / 2, first.y + 4, { steps: 6 });
     await page.mouse.up();
     await expect.poll(names).toEqual(["Ken", "Ada", "Grace", "Linus"]);
+    // Wait for the re-render: rows reuse their elements, so a stale handle would be Ken's.
+    await expect(table.locator(".any-data-table-row").first()).toContainText("Ken");
 
     await table.getByRole("button", { name: "Move Ada" }).focus();
     await page.keyboard.press("ArrowDown");
@@ -510,5 +512,85 @@ test.describe("any-data-table", () => {
     // Focus follows the moved row's handle.
     await expect(table.getByRole("button", { name: "Move Ada" })).toBeFocused();
     await expect(table.locator(".any-data-table-announcement")).toHaveText("Ada moved to position 3 of 4");
+  });
+  test("resizes a column by dragging its resizer", async ({ page }) => {
+    const table = await mountPeople(
+      page,
+      `table.resizableColumns = true;
+      table.columns = table.columns.map((column) => ({ ...column, minWidth: 80 }));
+      table.addEventListener("columnResize", (e) => window.log.push(e.detail.column + " " + e.detail.width));`
+    );
+    const name = table.locator('th[data-column-key="name"]');
+    const team = table.locator('th[data-column-key="team"]');
+    const before = (await name.boundingBox()).width;
+    const teamBefore = (await team.boundingBox()).width;
+    const resizer = table.getByRole("separator", { name: "Resize Name column" });
+    const box = await resizer.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 50, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+    const after = (await name.boundingBox()).width;
+    expect(after - before).toBeGreaterThan(40);
+    // Fit mode: the neighbour gave the space, the table kept its width.
+    expect(teamBefore - (await team.boundingBox()).width).toBeGreaterThan(40);
+    expect(await page.evaluate(() => (window as any).log.length)).toBe(1);
+    await expect(resizer).toHaveAttribute("aria-valuenow", String(Math.round(after)));
+    // The drag did not sort or reorder anything.
+    await expect(table.locator(".any-data-table-row").first()).toContainText("Ada");
+  });
+
+  test("reorders columns by dragging a header and with Alt+Arrow keys", async ({ page }) => {
+    const table = await mountPeople(
+      page,
+      `table.reorderableColumns = true;
+      table.columns = table.columns.map((column) => ({ ...column, sortable: true }));`
+    );
+    const keys = () =>
+      table.locator("th[data-column-key]").evaluateAll((cells) => cells.map((cell) => cell.getAttribute("data-column-key")));
+    const name = await table.locator('th[data-column-key="name"]').boundingBox();
+    const age = await table.locator('th[data-column-key="age"]').boundingBox();
+    await page.mouse.move(name.x + 20, name.y + name.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(name.x + 40, name.y + name.height / 2, { steps: 3 });
+    await page.mouse.move(age.x + age.width - 10, age.y + age.height / 2, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(keys).toEqual(["team", "age", "name"]);
+    // The click that ended the drag did not sort.
+    await expect(table.locator('th[data-column-key="name"]')).toHaveAttribute("aria-sort", "none");
+
+    await table.locator('th[data-column-key="name"] .any-data-table-sort').focus();
+    await page.keyboard.press("Alt+ArrowLeft");
+    await expect.poll(keys).toEqual(["team", "name", "age"]);
+    await expect(table.locator('th[data-column-key="name"] .any-data-table-sort')).toBeFocused();
+    await expect(table.locator(".any-data-table-announcement")).toHaveText("Name moved to position 2 of 3");
+  });
+
+  test("keeps pinned columns in view while the table scrolls", async ({ page }) => {
+    await page.setViewportSize({ width: 420, height: 800 });
+    const table = await mountPeople(
+      page,
+      `table.selectionMode = "multiple";
+      table.columns = [
+        { field: "name", header: "Name", frozen: true, minWidth: 120 },
+        { field: "team", header: "Team", minWidth: 220 },
+        { field: "id", header: "Id", minWidth: 220 },
+        { field: "age", header: "Age", frozen: "end", minWidth: 90, align: "right" },
+      ];`
+    );
+    const container = table.locator(".any-data-table-container");
+    const containerBox = await container.boundingBox();
+    expect(await container.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    await container.evaluate((el) => (el.scrollLeft = el.scrollWidth));
+    const name = table.locator(".any-data-table-row").first().locator("td").nth(1);
+    const age = table.locator(".any-data-table-row").first().locator("td").last();
+    await expect.poll(async () => Math.round((await name.boundingBox()).x - containerBox.x)).toBeLessThan(80);
+    const nameBox = await name.boundingBox();
+    // Name sits right after the pinned selection column.
+    expect(nameBox.x).toBeGreaterThanOrEqual(containerBox.x + 30);
+    const ageBox = await age.boundingBox();
+    expect(Math.abs(ageBox.x + ageBox.width - (containerBox.x + containerBox.width))).toBeLessThan(4);
+    await container.evaluate((el) => (el.scrollLeft = 0));
+    await expect(table.locator('th[data-column-key="age"]')).toBeInViewport();
   });
 });

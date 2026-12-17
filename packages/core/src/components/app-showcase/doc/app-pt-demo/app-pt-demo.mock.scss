@@ -1678,3 +1678,27 @@
 .pt-mock-datatable__handle {
   cursor: grab;
 }
+
+.pt-mock-datatable__header-group {
+  padding: 0.35rem 0.75rem;
+  border-bottom: 1px solid var(--surface-border);
+  background: var(--surface-b);
+  color: var(--text-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pt-mock-datatable__header .pt-mock-datatable__cell {
+  position: relative;
+}
+
+.pt-mock-datatable__resizer {
+  position: absolute;
+  top: 20%;
+  right: 0;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--primaryColor);
+}

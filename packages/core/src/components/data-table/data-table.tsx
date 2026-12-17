@@ -77,6 +77,28 @@ export interface DataTableColumn {
    */
   sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;
   width?: string;
+  /**
+   * Smallest width in pixels: kept when the table is narrower than its columns
+   * (it scrolls instead) and when resizing. Default 48 for resizing.
+   */
+  minWidth?: number;
+  /** Largest width in pixels when resizing. */
+  maxWidth?: number;
+  /** Whether the column can be resized when `resizableColumns` is set. Default `true`. */
+  resizable?: boolean;
+  /** Whether the column can be moved when `reorderableColumns` is set. Default `true`. */
+  reorderable?: boolean;
+  /**
+   * Keeps the column in view while the table scrolls horizontally: `start`
+   * (or `true`) pins it to the left edge, `end` to the right edge. Pinned
+   * columns move to that edge of the table.
+   */
+  frozen?: boolean | "start" | "end";
+  /**
+   * Header group(s) above the column header: consecutive columns with the
+   * same group share one header cell. An array nests groups, outermost first.
+   */
+  group?: string | string[];
   align?: "left" | "center" | "right";
   /**
    * Custom cell content: text, a DOM node (for example an `any-tag` created
@@ -204,7 +226,37 @@ export interface DataTableState {
   filters: DataTableFilters;
   globalFilter: string;
   hiddenColumns: string[];
+  /** Resized column widths in pixels, by column key. */
+  columnWidths: Record<string, number>;
+  /** Column keys in display order after reordering. */
+  columnOrder: string[];
 }
+
+export interface DataTableColumnResizeEvent {
+  /** Key of the resized column. */
+  column: string;
+  /** Its new width in pixels. */
+  width: number;
+  /** Every stored width after the change (also set as `columnWidths`). */
+  columnWidths: Record<string, number>;
+  originalEvent?: Event;
+}
+
+export interface DataTableColumnReorderEvent {
+  /** Key of the moved column. */
+  column: string;
+  /** Index in the column order before the move. */
+  dragIndex: number;
+  /** Index in the column order after the move. */
+  dropIndex: number;
+  /** Column keys in the new order (also set as `columnOrder`). */
+  columnOrder: string[];
+  originalEvent?: Event;
+}
+
+type HeaderCell =
+  | { type: "leaf"; column: DataTableColumn; rowSpan: number }
+  | { type: "group"; label: string; colSpan: number; columns: DataTableColumn[] };
 
 /** Restores `Date` values that `JSON.stringify` turned into ISO strings. */
 const reviveDates = (_key: string, value: any) =>
@@ -264,6 +316,8 @@ export interface DataTableSelectionClearEvent {
  * @part rowGroupHeader - The header row of a row group (`groupRowsBy`).
  * @part rowGroupFooter - The row after a row group (`groupFooter`).
  * @part rowReorderHandle - The drag handle of a row (column with `rowReorder: true`).
+ * @part headerGroup - A header cell above several columns (column `group`).
+ * @part columnResizer - The resize handle at the end of a header cell (`resizableColumns`).
  * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
  * @slot empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.
  * When rows exist but the filters hide them all, `emptyFilterMessage` is shown instead.
@@ -346,6 +400,30 @@ export class DataTable {
 
   /** The row a context menu was opened for; it stays highlighted until cleared. */
   @Prop({ mutable: true }) contextMenuSelection: any = null;
+
+  /**
+   * Adds a resizer to each header cell (pointer or Arrow Left/Right on the
+   * focused resizer). Widths are kept in `columnWidths`.
+   */
+  @Prop() resizableColumns: boolean = false;
+
+  /**
+   * `fit` keeps the table width: a column grows by shrinking its neighbour.
+   * `expand` changes only the column, and the table scrolls when it gets wider.
+   */
+  @Prop() columnResizeMode: "fit" | "expand" = "fit";
+
+  /** Column widths in pixels by column key, set when columns are resized. */
+  @Prop({ mutable: true }) columnWidths: Record<string, number> = {};
+
+  /**
+   * Lets the user move columns by dragging their headers, or with
+   * Alt+Arrow Left/Right on a focused header. Pinned and control columns stay put.
+   */
+  @Prop() reorderableColumns: boolean = false;
+
+  /** Column keys in display order; columns not listed keep their place after them. */
+  @Prop({ mutable: true }) columnOrder: string[] = [];
 
   /**
    * Property used to identify rows for selection. Set it when the row objects
@@ -550,6 +628,12 @@ export class DataTable {
   /** Emitted after a row was moved with its drag handle or the keyboard. */
   @Event({ composed: false }) rowReorder: EventEmitter<DataTableRowReorderEvent>;
 
+  /** Emitted when a column resize ends (pointer released, or each key press). */
+  @Event({ composed: false }) columnResize: EventEmitter<DataTableColumnResizeEvent>;
+
+  /** Emitted after a column was moved by dragging its header or with the keyboard. */
+  @Event({ composed: false }) columnReorder: EventEmitter<DataTableColumnReorderEvent>;
+
   /** Index (within the visible rows) of the row that owns the roving tab stop. */
   @State() private focusedRowIndex = 0;
 
@@ -564,6 +648,15 @@ export class DataTable {
 
   /** Text for the polite live region (sorting, paging, moved rows). */
   @State() private announcement = "";
+
+  /** Measured sticky offsets (px) of pinned columns, by column key. */
+  @State() private frozenOffsets: Record<string, number> = {};
+
+  /** Where a dragged column would land. */
+  @State() private columnDropIndicator: { key: string; after: boolean } = null;
+
+  /** The key of the column being dragged. */
+  @State() private draggingColumn: string = null;
 
   /** Field of the column whose filter menu is open. */
   @State() private menuField: string = null;
@@ -601,6 +694,15 @@ export class DataTable {
   private drag: { row: any; startY: number; active: boolean } = null;
   /** A row (and its part) to focus after the next render. */
   private pendingFocus: { row: any; handle: boolean } = null;
+  private resizeDrag: { column: DataTableColumn; startX: number; base: Record<string, number> } = null;
+  private columnDrag: { key: string; startX: number; active: boolean } = null;
+  private suppressHeaderClick = false;
+  /** A column header to focus after the next render (keyboard reordering). */
+  private pendingHeaderFocus: string = null;
+  /** Pinned-column layout of the current render. */
+  private frozenInfo: { sides: Map<string, "start" | "end">; startEdge: string; endEdge: string } = null;
+  private tableElement: HTMLTableElement;
+  private tableObserver: ResizeObserver;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -616,6 +718,11 @@ export class DataTable {
     if (this.restoredState) this.stateRestore.emit(this.restoredState);
     this.restoredState = null;
     this.scheduleLazyLoad();
+    // Pinned offsets follow the column widths when the table resizes.
+    if (typeof ResizeObserver !== "undefined" && this.tableElement) {
+      this.tableObserver = new ResizeObserver(() => this.measureFrozen());
+      this.tableObserver.observe(this.tableElement);
+    }
   }
 
   private get storage(): Storage | null {
@@ -645,6 +752,10 @@ export class DataTable {
     if (state.filters && typeof state.filters === "object") this.filters = state.filters;
     if (typeof state.globalFilter === "string") this.globalFilter = state.globalFilter;
     if (Array.isArray(state.hiddenColumns)) this.hiddenColumns = state.hiddenColumns;
+    if (state.columnWidths && typeof state.columnWidths === "object") {
+      this.columnWidths = state.columnWidths;
+    }
+    if (Array.isArray(state.columnOrder)) this.columnOrder = state.columnOrder;
     if ("sortField" in state) this.sortField = state.sortField ?? null;
     if (state.sortOrder === 1 || state.sortOrder === -1) this.sortOrder = state.sortOrder;
     if (Array.isArray(state.multiSortMeta)) this.multiSortMeta = state.multiSortMeta;
@@ -679,10 +790,15 @@ export class DataTable {
       filters: { ...this.filterMap },
       globalFilter: this.globalFilter || "",
       hiddenColumns: [...(this.hiddenColumns || [])],
+      columnWidths: { ...(this.columnWidths || {}) },
+      columnOrder: [...(Array.isArray(this.columnOrder) ? this.columnOrder : [])],
     };
   }
 
-  /** Returns the current page, rows, sorting, filters and hidden columns. */
+  /**
+   * Returns the current page, rows, sorting, filters, hidden columns, column
+   * widths and column order.
+   */
   @Method()
   async getState(): Promise<DataTableState> {
     return this.currentState();
@@ -708,6 +824,8 @@ export class DataTable {
   @Watch("filters")
   @Watch("globalFilter")
   @Watch("hiddenColumns")
+  @Watch("columnWidths")
+  @Watch("columnOrder")
   @Watch("lazy")
   protected stateChanged() {
     this.saveState();
@@ -787,6 +905,15 @@ export class DataTable {
   }
 
   componentDidRender() {
+    this.measureFrozen();
+    if (this.pendingHeaderFocus) {
+      const key = this.pendingHeaderFocus;
+      this.pendingHeaderFocus = null;
+      const th = Array.from(
+        this.element.shadowRoot?.querySelectorAll<HTMLElement>("th[data-column-key]") ?? []
+      ).find((cell) => cell.getAttribute("data-column-key") === key);
+      (th?.querySelector<HTMLElement>(".any-data-table-sort") ?? th)?.focus();
+    }
     if (this.pendingFocus) {
       const { row, handle } = this.pendingFocus;
       this.pendingFocus = null;
@@ -890,6 +1017,10 @@ export class DataTable {
   }
 
   disconnectedCallback() {
+    this.tableObserver?.disconnect();
+    this.tableObserver = undefined;
+    this.stopColumnDrag();
+    this.resizeDrag = null;
     clearTimeout(this.lazyTimer);
     this.lazyTimer = null;
     this.lastLazyRequest = null;
@@ -929,11 +1060,378 @@ export class DataTable {
     return Array.isArray(this.columns) ? this.columns : [];
   }
 
-  /** The rendered columns. At least one column always stays visible. */
+  /** The columns in display order (`columnOrder`), hidden ones included. */
+  private get orderedColumns(): DataTableColumn[] {
+    const list = this.columnList;
+    const order = Array.isArray(this.columnOrder) ? this.columnOrder : [];
+    if (!order.length) return list;
+    const rank = new Map(order.map((key, index) => [key, index]));
+    return list
+      .map((column, index) => ({
+        column,
+        rank: rank.get(this.columnKey(column)) ?? order.length + index,
+      }))
+      .sort((a, b) => a.rank - b.rank)
+      .map((item) => item.column);
+  }
+
+  private frozenSide(column: DataTableColumn): "start" | "end" | null {
+    const frozen = column?.frozen;
+    if (!frozen) return null;
+    return frozen === "end" ? "end" : "start";
+  }
+
+  /**
+   * The rendered columns, pinned ones moved to their edge. At least one column
+   * always stays visible.
+   */
   private get visibleColumns(): DataTableColumn[] {
     const hidden = new Set(Array.isArray(this.hiddenColumns) ? this.hiddenColumns : []);
-    const visible = this.columnList.filter((column) => !hidden.has(this.columnKey(column)));
-    return visible.length ? visible : this.columnList.slice(0, 1);
+    const ordered = this.orderedColumns;
+    const visible = ordered.filter((column) => !hidden.has(this.columnKey(column)));
+    const list = visible.length ? visible : ordered.slice(0, 1);
+    const start = list.filter((column) => this.frozenSide(column) === "start");
+    const end = list.filter((column) => this.frozenSide(column) === "end");
+    if (!start.length && !end.length) return list;
+    return [...start, ...list.filter((column) => !this.frozenSide(column)), ...end];
+  }
+
+  /* ---------- Pinned columns ---------- */
+
+  private computeFrozenInfo(columns: DataTableColumn[]) {
+    const sides = new Map<string, "start" | "end">();
+    let startEdge: string = null;
+    let endEdge: string = null;
+    columns.forEach((column) => {
+      const side = this.frozenSide(column);
+      if (!side) return;
+      const key = this.columnKey(column);
+      sides.set(key, side);
+      if (side === "start") startEdge = key;
+      else if (!endEdge) endEdge = key;
+    });
+    if (startEdge && this.rowSelection) sides.set("__selection", "start");
+    return { sides, startEdge, endEdge };
+  }
+
+  /** Class and sticky offset of a cell in a pinned column. */
+  private frozenCell(key: string): { class: string; style: Record<string, string> } {
+    const side = this.frozenInfo?.sides.get(key);
+    if (!side) return { class: null, style: {} };
+    const offset = this.frozenOffsets[key];
+    return {
+      class: classNames(
+        "any-data-table-frozen",
+        key === this.frozenInfo.startEdge && "any-data-table-frozen-start-edge",
+        key === this.frozenInfo.endEdge && "any-data-table-frozen-end-edge"
+      ),
+      style: offset == null ? {} : { [side === "start" ? "left" : "right"]: `${offset}px` },
+    };
+  }
+
+  /** Measures header widths and updates the sticky offsets of pinned columns. */
+  private measureFrozen() {
+    const root = this.element.shadowRoot;
+    const sides = this.frozenInfo?.sides;
+    if (!root || !sides || !sides.size) {
+      if (Object.keys(this.frozenOffsets).length) this.frozenOffsets = {};
+      return;
+    }
+    const widths = new Map<string, number>();
+    root.querySelectorAll<HTMLElement>("th[data-column-key]").forEach((th) => {
+      widths.set(th.getAttribute("data-column-key"), th.getBoundingClientRect().width);
+    });
+    const next: Record<string, number> = {};
+    const columns = this.visibleColumns;
+    let left = 0;
+    if (sides.get("__selection")) {
+      next.__selection = 0;
+      left = root.querySelector<HTMLElement>(".any-data-table-select-all")?.getBoundingClientRect().width ?? 0;
+    }
+    columns
+      .filter((column) => this.frozenSide(column) === "start")
+      .forEach((column) => {
+        const key = this.columnKey(column);
+        next[key] = Math.round(left);
+        left += widths.get(key) ?? 0;
+      });
+    let right = 0;
+    columns
+      .filter((column) => this.frozenSide(column) === "end")
+      .reverse()
+      .forEach((column) => {
+        const key = this.columnKey(column);
+        next[key] = Math.round(right);
+        right += widths.get(key) ?? 0;
+      });
+    if (JSON.stringify(next) !== JSON.stringify(this.frozenOffsets)) this.frozenOffsets = next;
+  }
+
+  /* ---------- Column resizing ---------- */
+
+  private storedWidth(column: DataTableColumn): number {
+    const width = this.columnWidths?.[this.columnKey(column)];
+    return Number.isFinite(width) ? width : null;
+  }
+
+  private widthLimits(column: DataTableColumn) {
+    const min = Number.isFinite(column.minWidth) ? column.minWidth : 48;
+    const max = Number.isFinite(column.maxWidth) ? Math.max(min, column.maxWidth) : Infinity;
+    return { min, max };
+  }
+
+  /** Current widths: the stored width of each visible column, else its measured width. */
+  private currentWidths(): Record<string, number> {
+    const measured: Record<string, number> = {};
+    this.element.shadowRoot?.querySelectorAll<HTMLElement>("th[data-column-key]").forEach((th) => {
+      measured[th.getAttribute("data-column-key")] = Math.round(th.getBoundingClientRect().width);
+    });
+    const widths = { ...(this.columnWidths || {}) };
+    this.visibleColumns.forEach((column) => {
+      const key = this.columnKey(column);
+      if (!Number.isFinite(widths[key])) widths[key] = measured[key] ?? 0;
+    });
+    return widths;
+  }
+
+  /**
+   * Applies a width change. In `fit` mode the next column gives or takes the
+   * difference, so the table keeps its width.
+   */
+  private resizeBy(column: DataTableColumn, delta: number, base: Record<string, number>) {
+    const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+    const widths = { ...base };
+    const key = this.columnKey(column);
+    const start = widths[key] ?? 0;
+    const limits = this.widthLimits(column);
+    let width = clamp(start + delta, limits.min, limits.max);
+    if (this.columnResizeMode === "fit") {
+      const columns = this.visibleColumns;
+      const next = columns[columns.indexOf(column) + 1];
+      if (next) {
+        const nextKey = this.columnKey(next);
+        const nextLimits = this.widthLimits(next);
+        const nextStart = widths[nextKey] ?? 0;
+        const wanted = nextStart - (width - start);
+        const nextWidth = clamp(wanted, nextLimits.min, nextLimits.max);
+        // What the neighbour could not take stays with this column.
+        width = clamp(width + (wanted - nextWidth), limits.min, limits.max);
+        widths[nextKey] = Math.round(nextWidth);
+      }
+    }
+    widths[key] = Math.round(width);
+    return widths;
+  }
+
+  private emitResize(column: DataTableColumn, originalEvent?: Event) {
+    const key = this.columnKey(column);
+    this.columnResize.emit({
+      column: key,
+      width: this.columnWidths[key],
+      columnWidths: { ...this.columnWidths },
+      originalEvent,
+    });
+  }
+
+  private onResizerPointerDown(event: PointerEvent, column: DataTableColumn) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    this.resizeDrag = { column, startX: event.clientX, base: this.currentWidths() };
+  }
+
+  private onResizerPointerMove(event: PointerEvent) {
+    const drag = this.resizeDrag;
+    if (!drag) return;
+    this.columnWidths = this.resizeBy(drag.column, event.clientX - drag.startX, drag.base);
+  }
+
+  private onResizerPointerUp(event: PointerEvent) {
+    const drag = this.resizeDrag;
+    this.resizeDrag = null;
+    if (drag && event.clientX !== drag.startX) this.emitResize(drag.column, event);
+  }
+
+  private onResizerKeyDown(event: KeyboardEvent, column: DataTableColumn) {
+    const step = event.shiftKey ? 32 : 8;
+    const base = this.currentWidths();
+    const current = base[this.columnKey(column)] ?? 0;
+    const { min, max } = this.widthLimits(column);
+    let delta: number;
+    switch (event.key) {
+      case "ArrowRight":
+        delta = step;
+        break;
+      case "ArrowLeft":
+        delta = -step;
+        break;
+      case "Home":
+        delta = min - current;
+        break;
+      case "End":
+        if (!Number.isFinite(max)) return;
+        delta = max - current;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    this.columnWidths = this.resizeBy(column, delta, base);
+    this.emitResize(column, event);
+  }
+
+  /* ---------- Column reordering ---------- */
+
+  private canReorder(column: DataTableColumn): boolean {
+    return (
+      this.reorderableColumns &&
+      !!column &&
+      column.reorderable !== false &&
+      !this.isControlColumn(column) &&
+      !this.frozenSide(column)
+    );
+  }
+
+  /** Moves a column before or after another one and emits `columnReorder`. */
+  private moveColumn(key: string, targetKey: string, after: boolean, originalEvent?: Event) {
+    const order = this.orderedColumns.map((column) => this.columnKey(column));
+    const from = order.indexOf(key);
+    if (from < 0 || key === targetKey || order.indexOf(targetKey) < 0) return false;
+    order.splice(from, 1);
+    let to = order.indexOf(targetKey);
+    if (after) to += 1;
+    order.splice(to, 0, key);
+    if (to === from) return false;
+    this.columnOrder = order;
+    this.columnReorder.emit({ column: key, dragIndex: from, dropIndex: to, columnOrder: order, originalEvent });
+    const columns = this.visibleColumns;
+    const index = columns.findIndex((column) => this.columnKey(column) === key);
+    const header = columns[index]?.header ?? key;
+    this.announce(`${header} moved to position ${index + 1} of ${columns.length}`);
+    return true;
+  }
+
+  private onHeaderPointerDown(event: PointerEvent, column: DataTableColumn) {
+    if (event.button !== 0 || !this.canReorder(column)) return;
+    const target = event.target as HTMLElement;
+    if (target?.closest?.(".any-data-table-column-resizer, .any-data-table-filter-menu-button")) return;
+    this.stopColumnDrag();
+    this.columnDrag = { key: this.columnKey(column), startX: event.clientX, active: false };
+    window.addEventListener("pointermove", this.onColumnDragMove);
+    window.addEventListener("pointerup", this.onColumnDragEnd);
+    window.addEventListener("pointercancel", this.onColumnDragCancel);
+  }
+
+  private onColumnDragMove = (event: PointerEvent) => {
+    const drag = this.columnDrag;
+    if (!drag) return;
+    if (!drag.active && Math.abs(event.clientX - drag.startX) < 6) return;
+    if (!drag.active) {
+      drag.active = true;
+      this.draggingColumn = drag.key;
+    }
+    event.preventDefault();
+    const root = this.element.shadowRoot as ShadowRoot & {
+      elementFromPoint?: (x: number, y: number) => Element;
+    };
+    const th = (root?.elementFromPoint?.(event.clientX, event.clientY) as HTMLElement)?.closest?.(
+      "th[data-column-key]"
+    ) as HTMLElement;
+    const key = th?.getAttribute("data-column-key");
+    const column = key && this.visibleColumns.find((item) => this.columnKey(item) === key);
+    if (!column || key === drag.key || !this.canReorder(column)) {
+      if (this.columnDropIndicator) this.columnDropIndicator = null;
+      return;
+    }
+    const rect = th.getBoundingClientRect();
+    const after = event.clientX > rect.left + rect.width / 2;
+    if (this.columnDropIndicator?.key !== key || this.columnDropIndicator?.after !== after) {
+      this.columnDropIndicator = { key, after };
+    }
+  };
+
+  private onColumnDragEnd = (event: PointerEvent) => {
+    const drag = this.columnDrag;
+    const drop = this.columnDropIndicator;
+    this.stopColumnDrag();
+    if (!drag?.active) return;
+    // The click that follows the drag must not sort the column.
+    this.suppressHeaderClick = true;
+    setTimeout(() => (this.suppressHeaderClick = false), 0);
+    if (drop) this.moveColumn(drag.key, drop.key, drop.after, event);
+  };
+
+  private onColumnDragCancel = () => this.stopColumnDrag();
+
+  private stopColumnDrag() {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("pointermove", this.onColumnDragMove);
+      window.removeEventListener("pointerup", this.onColumnDragEnd);
+      window.removeEventListener("pointercancel", this.onColumnDragCancel);
+    }
+    this.columnDrag = null;
+    if (this.columnDropIndicator) this.columnDropIndicator = null;
+    if (this.draggingColumn) this.draggingColumn = null;
+  }
+
+  /** Alt+Arrow Left/Right on a focused header moves the column one place. */
+  private onHeaderKeyDown(event: KeyboardEvent, column: DataTableColumn) {
+    if (!event.altKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+    if (!this.canReorder(column)) return;
+    const columns = this.visibleColumns;
+    const index = columns.indexOf(column);
+    const target = columns[index + (event.key === "ArrowRight" ? 1 : -1)];
+    if (!target || !this.canReorder(target)) return;
+    event.preventDefault();
+    const key = this.columnKey(column);
+    if (this.moveColumn(key, this.columnKey(target), event.key === "ArrowRight", event)) {
+      this.pendingHeaderFocus = key;
+    }
+  }
+
+  /* ---------- Grouped headers ---------- */
+
+  private groupPath(column: DataTableColumn): string[] {
+    const group = column.group;
+    if (group == null || group === "") return [];
+    return (Array.isArray(group) ? group : [group]).filter((item) => item != null && item !== "");
+  }
+
+  /**
+   * Header rows: group cells span consecutive columns with the same group
+   * path, and a column header spans the rows below its last group.
+   */
+  private headerRows(columns: DataTableColumn[]): HeaderCell[][] {
+    const paths = columns.map((column) => this.groupPath(column));
+    const depth = Math.max(0, ...paths.map((path) => path.length));
+    const rows: HeaderCell[][] = [];
+    for (let level = 0; level <= depth; level++) {
+      const row: HeaderCell[] = [];
+      let previousKey: string = null;
+      columns.forEach((column, index) => {
+        const path = paths[index];
+        if (path.length === level) {
+          row.push({ type: "leaf", column, rowSpan: depth - level + 1 });
+          previousKey = null;
+        } else if (path.length > level) {
+          const key = path.slice(0, level + 1).join("\u0000");
+          const last = row[row.length - 1];
+          if (last?.type === "group" && previousKey === key) {
+            last.colSpan += 1;
+            last.columns.push(column);
+          } else {
+            row.push({ type: "group", label: path[level], colSpan: 1, columns: [column] });
+          }
+          previousKey = key;
+        } else {
+          previousKey = null;
+        }
+      });
+      rows.push(row);
+    }
+    return rows;
   }
 
   private isColumnVisible(column: DataTableColumn): boolean {
@@ -2187,7 +2685,7 @@ export class DataTable {
   private renderColumnChooser(visibleColumns: DataTableColumn[]) {
     if (!this.showColumnChooser) return null;
     const chooserPT = this.section("columnChooser", { open: this.chooserOpen });
-    const hideable = this.columnList.filter(
+    const hideable = this.orderedColumns.filter(
       (column) => column.hideable !== false && !this.isControlColumn(column)
     );
     const lastVisible = visibleColumns.length <= 1;
@@ -2461,8 +2959,12 @@ export class DataTable {
             <td
               {...selectionPT.attrs}
               part={classNames("selection", selectionPT.part)}
-              class={classNames("any-data-table-selection-cell", selectionPT.class)}
-              style={selectionPT.style}
+              class={classNames(
+                "any-data-table-selection-cell",
+                this.frozenCell("__selection").class,
+                selectionPT.class
+              )}
+              style={mergeStyles(this.frozenCell("__selection").style, selectionPT.style)}
             >
               <any-checkbox
                 binary
@@ -2477,6 +2979,7 @@ export class DataTable {
             const control = this.isControlColumn(column);
             const cellSelected = this.cellMode && !control && this.isCellSelected(row, column);
             const cellPT = this.section("cell", { row, column, rowIndex, selected: cellSelected });
+            const frozen = this.frozenCell(this.columnKey(column));
             return (
               <td
                 {...cellPT.attrs}
@@ -2486,9 +2989,10 @@ export class DataTable {
                   control && "any-data-table-control-cell",
                   this.cellMode && !control && "any-data-table-cell-selectable",
                   cellSelected && "any-data-table-cell-selected",
+                  frozen.class,
                   cellPT.class
                 )}
-                style={mergeStyles({ textAlign: column.align }, cellPT.style)}
+                style={mergeStyles({ textAlign: column.align, ...frozen.style }, cellPT.style)}
                 data-col-index={colIndex}
                 tabindex={
                   this.cellMode
@@ -2541,6 +3045,267 @@ export class DataTable {
     return out;
   }
 
+  /** A column's header cell: sort, filter menu button and resizer. */
+  private renderLeafHeader(
+    column: DataTableColumn,
+    sortMetas: DataTableSortMeta[],
+    rowSpan: number,
+    last: boolean
+  ) {
+    const headerCellPT = this.section("headerCell", {
+      column,
+    });
+    const headerContentPT = this.section("headerContent", {
+      column,
+    });
+    const sortIndex = column.sortable
+      ? sortMetas.findIndex((meta) => meta.field === column.field)
+      : -1;
+    const sortMeta = sortMetas[sortIndex];
+    const active = sortIndex >= 0;
+    const order = sortMeta?.order;
+    const sortIconPT = this.section("sortIcon", { column, order, sortIndex });
+    const sortBadgePT = this.section("sortBadge", { column, order, sortIndex });
+    const showBadge = active && sortMetas.length > 1;
+    const key = this.columnKey(column);
+    const frozen = this.frozenCell(key);
+    const reorderable = this.canReorder(column);
+    const stored = this.storedWidth(column);
+    const drop = this.columnDropIndicator?.key === key ? this.columnDropIndicator : null;
+    return (
+      <th
+        {...headerCellPT.attrs}
+        part={classNames("headerCell", headerCellPT.part)}
+        class={classNames(
+          "any-data-table-header-cell",
+          frozen.class,
+          reorderable && "any-data-table-header-reorderable",
+          this.draggingColumn === key && "any-data-table-header-dragging",
+          drop && (drop.after ? "any-data-table-header-drop-after" : "any-data-table-header-drop-before"),
+          headerCellPT.class
+        )}
+        scope="col"
+        rowSpan={rowSpan > 1 ? rowSpan : undefined}
+        data-column-key={key}
+        tabindex={reorderable && !column.sortable ? 0 : undefined}
+        aria-describedby={reorderable ? "any-data-table-column-reorder-help" : undefined}
+        style={mergeStyles(
+          {
+            width: stored != null ? `${stored}px` : column.width,
+            minWidth: Number.isFinite(column.minWidth) ? `${column.minWidth}px` : undefined,
+            maxWidth: Number.isFinite(column.maxWidth) ? `${column.maxWidth}px` : undefined,
+            textAlign: column.align,
+          },
+          frozen.style
+        )}
+        onPointerDown={(event) => this.onHeaderPointerDown(event, column)}
+        onClickCapture={(event) => {
+          if (!this.suppressHeaderClick) return;
+          this.suppressHeaderClick = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
+        onKeyDown={(event) => this.onHeaderKeyDown(event, column)}
+        aria-sort={
+          // ARIA allows one sorted header: the primary sort column.
+          sortIndex === 0
+            ? order === 1
+              ? "ascending"
+              : "descending"
+            : column.sortable
+              ? "none"
+              : undefined
+        }
+      >
+        <div
+          {...headerContentPT.attrs}
+          part={classNames("headerContent", headerContentPT.part)}
+          class={classNames(
+            "any-data-table-header-content",
+            column.align === "right" && "any-data-table-header-content-right",
+            column.align === "center" && "any-data-table-header-content-center",
+            headerContentPT.class
+          )}
+        >
+          {column.sortable ? (
+            <button
+              type="button"
+              class="any-data-table-sort"
+              aria-describedby={reorderable ? "any-data-table-column-reorder-help" : undefined}
+              onClick={(event) => this.toggleSort(column, event)}
+            >
+              <span>{column.header}</span>
+              {showBadge && (
+                <span
+                  {...sortBadgePT.attrs}
+                  part={classNames("sortBadge", sortBadgePT.part)}
+                  class={classNames("any-data-table-sort-badge", sortBadgePT.class)}
+                  style={sortBadgePT.style}
+                >
+                  <span aria-hidden="true">{sortIndex + 1}</span>
+                  <span class="any-sr-only">
+                    {`, sort ${sortIndex + 1} of ${sortMetas.length}, ${
+                      order === 1 ? "ascending" : "descending"
+                    }`}
+                  </span>
+                </span>
+              )}
+              <span
+                {...sortIconPT.attrs}
+                part={classNames("sortIcon", sortIconPT.part)}
+                class={classNames(
+                  "any-data-table-sort-icon",
+                  active && "any-data-table-sort-icon-active",
+                  sortIconPT.class
+                )}
+                aria-hidden="true"
+              >
+                <span class="any-data-table-sort-arrows">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class={classNames(
+                      "any-data-table-sort-up",
+                      active && order === 1 && "any-data-table-sort-arrow-active"
+                    )}
+                    aria-hidden="true"
+                  >
+                    <path d="M7 10l5-5 5 5" />
+                  </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class={classNames(
+                      "any-data-table-sort-down",
+                      active && order === -1 && "any-data-table-sort-arrow-active"
+                    )}
+                    aria-hidden="true"
+                  >
+                    <path d="M7 14l5 5 5-5" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          ) : column.header || !this.isControlColumn(column) ? (
+            <span>{column.header}</span>
+          ) : (
+            <span class="any-sr-only">
+              {column.expander ? "Row details" : "Reorder"}
+            </span>
+          )}
+          {this.showsFilterMenu(column) &&
+            this.renderFilterMenuButton(column)}
+        </div>
+        {this.renderResizer(column, last)}
+      </th>
+    );
+  }
+
+  /** A header cell above several columns (`group`). */
+  private renderColumnGroupCell(cell: Extract<HeaderCell, { type: "group" }>) {
+    const groupPT = this.section("headerGroup", { group: cell.label, columns: cell.columns });
+    const sides = cell.columns.map((column) => this.frozenSide(column));
+    // A group over pinned columns only is pinned with them.
+    const side = sides.every((item) => item === "start")
+      ? "start"
+      : sides.every((item) => item === "end")
+        ? "end"
+        : null;
+    const anchor = side === "start" ? cell.columns[0] : cell.columns[cell.columns.length - 1];
+    const offset = side ? this.frozenOffsets[this.columnKey(anchor)] : null;
+    return (
+      <th
+        {...groupPT.attrs}
+        part={classNames("headerGroup", groupPT.part)}
+        class={classNames(
+          "any-data-table-header-cell",
+          "any-data-table-header-group",
+          side && "any-data-table-frozen",
+          groupPT.class
+        )}
+        style={mergeStyles(
+          side && offset != null ? { [side === "start" ? "left" : "right"]: `${offset}px` } : {},
+          groupPT.style
+        )}
+        colSpan={cell.colSpan}
+        scope="colgroup"
+      >
+        {cell.label}
+      </th>
+    );
+  }
+
+  private renderResizer(column: DataTableColumn, last: boolean) {
+    if (!this.resizableColumns || column.resizable === false) return null;
+    // In fit mode the last column has no neighbour to give width to.
+    if (this.columnResizeMode === "fit" && last) return null;
+    const width = this.storedWidth(column);
+    const { min, max } = this.widthLimits(column);
+    const resizerPT = this.section("columnResizer", { column, width });
+    return (
+      <span
+        {...resizerPT.attrs}
+        part={classNames("columnResizer", resizerPT.part)}
+        class={classNames("any-data-table-column-resizer", resizerPT.class)}
+        style={resizerPT.style}
+        role="separator"
+        aria-orientation="vertical"
+        aria-label={`Resize ${column.header || this.columnKey(column)} column`}
+        aria-valuenow={width != null ? Math.round(width) : undefined}
+        aria-valuemin={min}
+        aria-valuemax={Number.isFinite(max) ? max : undefined}
+        tabindex={0}
+        onPointerDown={(event) => this.onResizerPointerDown(event, column)}
+        onPointerMove={(event) => this.onResizerPointerMove(event)}
+        onPointerUp={(event) => this.onResizerPointerUp(event)}
+        onPointerCancel={() => (this.resizeDrag = null)}
+        onKeyDown={(event) => this.onResizerKeyDown(event, column)}
+        onClick={(event) => event.stopPropagation()}
+      ></span>
+    );
+  }
+
+  /** Column widths for `table-layout: fixed` once columns have stored widths. */
+  private renderColGroup(columns: DataTableColumn[], showSelection: boolean) {
+    if (!columns.some((column) => this.storedWidth(column) != null)) return null;
+    return (
+      <colgroup>
+        {showSelection && <col class="any-data-table-selection-col" />}
+        {columns.map((column) => {
+          const stored = this.storedWidth(column);
+          return <col style={{ width: stored != null ? `${stored}px` : column.width }} />;
+        })}
+      </colgroup>
+    );
+  }
+
+  /** Inline table sizing: fixed layout with stored widths, a set width in `expand` mode. */
+  private tableStyle(columns: DataTableColumn[], showSelection: boolean): Record<string, string> {
+    const widths = columns.map((column) => this.storedWidth(column));
+    if (!widths.some((width) => width != null)) {
+      // Auto layout squeezes columns to the container: keep their minimum widths.
+      const mins = columns.map((column) => (Number.isFinite(column.minWidth) ? column.minWidth : 0));
+      const sum = mins.reduce((total, width) => total + width, 0);
+      if (!sum) return {};
+      return { minWidth: showSelection ? `max(36rem, calc(${sum}px + 3rem))` : `max(36rem, ${sum}px)` };
+    }
+    const style: Record<string, string> = { tableLayout: "fixed" };
+    if (this.columnResizeMode === "expand" && widths.every((width) => width != null)) {
+      const sum = widths.reduce((total, width) => total + width, 0);
+      style.width = showSelection ? `calc(${sum}px + 3rem)` : `${sum}px`;
+      style.minWidth = "0";
+    }
+    return style;
+  }
+
   private renderFooter(visibleColumns: DataTableColumn[], showSelection: boolean) {
     if (!visibleColumns.some((column) => column.footer != null || column.aggregate)) {
       return null;
@@ -2555,15 +3320,31 @@ export class DataTable {
         style={footerPT.style}
       >
         <tr>
-          {showSelection && <td class="any-data-table-selection-cell any-data-table-footer-cell"></td>}
+          {showSelection && (
+            <td
+              class={classNames(
+                "any-data-table-selection-cell",
+                "any-data-table-footer-cell",
+                this.frozenCell("__selection").class
+              )}
+              style={this.frozenCell("__selection").style}
+            ></td>
+          )}
           {visibleColumns.map((column) => {
             const footerCellPT = this.section("footerCell", { column, rows });
             return (
               <td
                 {...footerCellPT.attrs}
                 part={classNames("footerCell", footerCellPT.part)}
-                class={classNames("any-data-table-footer-cell", footerCellPT.class)}
-                style={mergeStyles({ textAlign: column.align }, footerCellPT.style)}
+                class={classNames(
+                  "any-data-table-footer-cell",
+                  this.frozenCell(this.columnKey(column)).class,
+                  footerCellPT.class
+                )}
+                style={mergeStyles(
+                  { textAlign: column.align, ...this.frozenCell(this.columnKey(column)).style },
+                  footerCellPT.style
+                )}
               >
                 {this.footerContent(column, rows)}
               </td>
@@ -2592,7 +3373,10 @@ export class DataTable {
           aria-hidden="true"
         >
           {showSelection && (
-            <td class="any-data-table-selection-cell">
+            <td
+              class={classNames("any-data-table-selection-cell", this.frozenCell("__selection").class)}
+              style={this.frozenCell("__selection").style}
+            >
               <any-skeleton
                 width="1.1rem"
                 height="1.1rem"
@@ -2603,8 +3387,12 @@ export class DataTable {
           )}
           {visibleColumns.map((column, columnIndex) => (
             <td
-              class="any-data-table-cell any-data-table-loading-cell"
-              style={{ textAlign: column.align }}
+              class={classNames(
+                "any-data-table-cell",
+                "any-data-table-loading-cell",
+                this.frozenCell(this.columnKey(column)).class
+              )}
+              style={{ textAlign: column.align, ...this.frozenCell(this.columnKey(column)).style }}
             >
               <any-skeleton
                 class={classNames(
@@ -2707,6 +3495,9 @@ export class DataTable {
       this.filterDisplay !== "menu" && visibleColumns.some((column) => column.filter);
     const filteredCount = this.filteredCount;
     const sortMetas = this.sortMetas;
+    this.frozenInfo = this.computeFrozenInfo(visibleColumns);
+    const selectionFrozen = this.frozenCell("__selection");
+    const headerRows = this.headerRows(visibleColumns);
 
     return (
       <Host
@@ -2747,24 +3538,30 @@ export class DataTable {
             aria-busy={this.loading ? "true" : undefined}
             role={this.cellMode ? "grid" : undefined}
             aria-multiselectable={this.cellMode ? "true" : undefined}
+            style={mergeStyles(this.tableStyle(visibleColumns, showSelection), tablePT.style)}
+            ref={(element) => (this.tableElement = element)}
           >
+            {this.renderColGroup(visibleColumns, showSelection)}
             <thead
               {...headerPT.attrs}
               part={classNames("header", headerPT.part)}
               class={classNames("any-data-table-head", headerPT.class)}
             >
-              <tr>
-                {showSelection && (
+              {headerRows.map((cells, level) => (
+              <tr class={classNames(headerRows.length > 1 && "any-data-table-header-row")}>
+                {level === 0 && showSelection && (
                   <th
                     {...selectAllPT.attrs}
                     part={classNames("selectAll", selectAllPT.part)}
                     class={classNames(
                       "any-data-table-selection-cell",
                       "any-data-table-select-all",
+                      selectionFrozen.class,
                       selectAllPT.class
                     )}
-                    style={selectAllPT.style}
+                    style={mergeStyles(selectionFrozen.style, selectAllPT.style)}
                     scope="col"
+                    rowSpan={headerRows.length > 1 ? headerRows.length : undefined}
                   >
                     {multiple && this.showSelectAll ? (
                       <any-checkbox
@@ -2787,140 +3584,40 @@ export class DataTable {
                     )}
                   </th>
                 )}
-                {visibleColumns.map((column) => {
-                  const headerCellPT = this.section("headerCell", {
-                    column,
-                  });
-                  const headerContentPT = this.section("headerContent", {
-                    column,
-                  });
-                  const sortIndex = column.sortable
-                    ? sortMetas.findIndex((meta) => meta.field === column.field)
-                    : -1;
-                  const sortMeta = sortMetas[sortIndex];
-                  const active = sortIndex >= 0;
-                  const order = sortMeta?.order;
-                  const sortIconPT = this.section("sortIcon", { column, order, sortIndex });
-                  const sortBadgePT = this.section("sortBadge", { column, order, sortIndex });
-                  const showBadge = active && sortMetas.length > 1;
-                  return (
-                    <th
-                      {...headerCellPT.attrs}
-                      part={classNames("headerCell", headerCellPT.part)}
-                      class={classNames("any-data-table-header-cell", headerCellPT.class)}
-                      scope="col"
-                      style={{ width: column.width, textAlign: column.align }}
-                      aria-sort={
-                        // ARIA allows one sorted header: the primary sort column.
-                        sortIndex === 0
-                          ? order === 1
-                            ? "ascending"
-                            : "descending"
-                          : column.sortable
-                            ? "none"
-                            : undefined
-                      }
-                    >
-                      <div
-                        {...headerContentPT.attrs}
-                        part={classNames("headerContent", headerContentPT.part)}
-                        class={classNames(
-                          "any-data-table-header-content",
-                          column.align === "right" && "any-data-table-header-content-right",
-                          column.align === "center" && "any-data-table-header-content-center",
-                          headerContentPT.class
-                        )}
-                      >
-                        {column.sortable ? (
-                          <button
-                            type="button"
-                            class="any-data-table-sort"
-                            onClick={(event) => this.toggleSort(column, event)}
-                          >
-                            <span>{column.header}</span>
-                            {showBadge && (
-                              <span
-                                {...sortBadgePT.attrs}
-                                part={classNames("sortBadge", sortBadgePT.part)}
-                                class={classNames("any-data-table-sort-badge", sortBadgePT.class)}
-                                style={sortBadgePT.style}
-                              >
-                                <span aria-hidden="true">{sortIndex + 1}</span>
-                                <span class="any-sr-only">
-                                  {`, sort ${sortIndex + 1} of ${sortMetas.length}, ${
-                                    order === 1 ? "ascending" : "descending"
-                                  }`}
-                                </span>
-                              </span>
-                            )}
-                            <span
-                              {...sortIconPT.attrs}
-                              part={classNames("sortIcon", sortIconPT.part)}
-                              class={classNames(
-                                "any-data-table-sort-icon",
-                                active && "any-data-table-sort-icon-active",
-                                sortIconPT.class
-                              )}
-                              aria-hidden="true"
-                            >
-                              <span class="any-data-table-sort-arrows">
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  class={classNames(
-                                    "any-data-table-sort-up",
-                                    active && order === 1 && "any-data-table-sort-arrow-active"
-                                  )}
-                                  aria-hidden="true"
-                                >
-                                  <path d="M7 10l5-5 5 5" />
-                                </svg>
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  class={classNames(
-                                    "any-data-table-sort-down",
-                                    active && order === -1 && "any-data-table-sort-arrow-active"
-                                  )}
-                                  aria-hidden="true"
-                                >
-                                  <path d="M7 14l5 5 5-5" />
-                                </svg>
-                              </span>
-                            </span>
-                          </button>
-                        ) : column.header || !this.isControlColumn(column) ? (
-                          <span>{column.header}</span>
-                        ) : (
-                          <span class="any-sr-only">
-                            {column.expander ? "Row details" : "Reorder"}
-                          </span>
-                        )}
-                        {this.showsFilterMenu(column) &&
-                          this.renderFilterMenuButton(column)}
-                      </div>
-                    </th>
-                  );
-                })}
+                {cells.map((cell) =>
+                  cell.type === "group"
+                    ? this.renderColumnGroupCell(cell)
+                    : this.renderLeafHeader(
+                        cell.column,
+                        sortMetas,
+                        cell.rowSpan,
+                        cell.column === visibleColumns[visibleColumns.length - 1]
+                      )
+                )}
               </tr>
+              ))}
               {hasFilters && (
                 <tr class="any-data-table-filter-row">
-                  {showSelection && <th class="any-data-table-selection-cell"></th>}
+                  {showSelection && (
+                    <th
+                      class={classNames("any-data-table-selection-cell", selectionFrozen.class)}
+                      style={selectionFrozen.style}
+                    ></th>
+                  )}
                   {visibleColumns.map((column) => {
                     const filterPT = this.section("filter", {
                       column,
                       filter: column.filter ? this.filterOf(column) : null,
                     });
                     return (
-                      <th class="any-data-table-filter-cell" scope="col">
+                      <th
+                        class={classNames(
+                          "any-data-table-filter-cell",
+                          this.frozenCell(this.columnKey(column)).class
+                        )}
+                        style={this.frozenCell(this.columnKey(column)).style}
+                        scope="col"
+                      >
                         {column.filter ? (
                           <div
                             {...filterPT.attrs}
@@ -2966,6 +3663,11 @@ export class DataTable {
         <span class="any-sr-only any-data-table-announcement" aria-live="polite">
           {this.announcement}
         </span>
+        {visibleColumns.some((column) => this.canReorder(column)) && (
+          <span id="any-data-table-column-reorder-help" class="any-sr-only">
+            Press Alt+Arrow Left or Alt+Arrow Right to move the column.
+          </span>
+        )}
         {visibleColumns.some((column) => column.rowReorder) && (
           <span id="any-data-table-reorder-help" class="any-sr-only">
             Press Arrow Up or Arrow Down to move the row.

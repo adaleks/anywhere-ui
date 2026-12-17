@@ -11,6 +11,9 @@
 | ----------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------ |
 | `aggregateScope`        | `aggregate-scope`          | Rows the footer aggregates are computed from: every row matching the filters (`filtered`) or the rows of the current page (`page`).                                                                                                                           | `"filtered" \| "page"`                                   | `"filtered"`                   |
 | `anyStyle`              | `any-style`                | Inline style of the component.                                                                                                                                                                                                                                | `any`                                                    | `null`                         |
+| `columnOrder`           | --                         | Column keys in display order; columns not listed keep their place after them.                                                                                                                                                                                 | `string[]`                                               | `[]`                           |
+| `columnResizeMode`      | `column-resize-mode`       | `fit` keeps the table width: a column grows by shrinking its neighbour. `expand` changes only the column, and the table scrolls when it gets wider.                                                                                                           | `"expand" \| "fit"`                                      | `"fit"`                        |
+| `columnWidths`          | --                         | Column widths in pixels by column key, set when columns are resized.                                                                                                                                                                                          | `number \| string`                                       | `{}`                           |
 | `columns`               | --                         | Column definitions.                                                                                                                                                                                                                                           | `DataTableColumn[]`                                      | `[]`                           |
 | `contextMenuSelection`  | `context-menu-selection`   | The row a context menu was opened for; it stays highlighted until cleared.                                                                                                                                                                                    | `any`                                                    | `null`                         |
 | `dataKey`               | `data-key`                 | Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.                                                                                     | `string`                                                 | `null`                         |
@@ -36,6 +39,8 @@
 | `page`                  | `page`                     | Current page, 1-based.                                                                                                                                                                                                                                        | `number`                                                 | `1`                            |
 | `paginator`             | `paginator`                | Enables the paginator below the table.                                                                                                                                                                                                                        | `boolean`                                                | `false`                        |
 | `pt`                    | --                         | Pass Through options for the data table sections.                                                                                                                                                                                                             | `AnyDataTablePassThroughOptions`                         | `null`                         |
+| `reorderableColumns`    | `reorderable-columns`      | Lets the user move columns by dragging their headers, or with Alt+Arrow Left/Right on a focused header. Pinned and control columns stay put.                                                                                                                  | `boolean`                                                | `false`                        |
+| `resizableColumns`      | `resizable-columns`        | Adds a resizer to each header cell (pointer or Arrow Left/Right on the focused resizer). Widths are kept in `columnWidths`.                                                                                                                                   | `boolean`                                                | `false`                        |
 | `rowClass`              | --                         | Extra classes of a body row. Rows live in the shadow root, so style the classes through `externalStyles` (or use `rowStyle`).                                                                                                                                 | `(row: any, rowIndex: number) => string`                 | `null`                         |
 | `rowExpansion`          | --                         | Content below an expanded row: text, a DOM node or, in JSX/TSX, a virtual node. Add a column with `expander: true` for the toggle.                                                                                                                            | `(row: any, rowIndex: number) => any`                    | `null`                         |
 | `rowStyle`              | --                         | Inline style of a body row.                                                                                                                                                                                                                                   | `(row: any, rowIndex: number) => Record<string, string>` | `null`                         |
@@ -67,6 +72,8 @@
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `aOnSelectionClear`      | Emitted when the selection is cleared through `clearSelection()`.                                                                                    | `CustomEvent<DataTableSelectionClearEvent>`                                      |
 | `cellSelectionChange`    | Emitted when the cell selection changes (`selectionMode="cell"`).                                                                                    | `CustomEvent<DataTableCellSelectionEvent>`                                       |
+| `columnReorder`          | Emitted after a column was moved by dragging its header or with the keyboard.                                                                        | `CustomEvent<DataTableColumnReorderEvent>`                                       |
+| `columnResize`           | Emitted when a column resize ends (pointer released, or each key press).                                                                             | `CustomEvent<DataTableColumnResizeEvent>`                                        |
 | `columnVisibilityChange` | Emitted when the column chooser or `setColumnVisible()` shows or hides a column.                                                                     | `CustomEvent<DataTableColumnVisibilityEvent>`                                    |
 | `filterChange`           | Emitted when a column filter changes from the filter row, a filter menu, `setFilter()` or `clearFilters()`.                                          | `CustomEvent<DataTableFilterEvent>`                                              |
 | `lazyLoad`               | `lazy` mode: emitted after load and whenever the page, rows, sorting or filters change. Load the requested page into `value` and set `totalRecords`. | `CustomEvent<DataTableLazyLoadEvent>`                                            |
@@ -117,7 +124,8 @@ Type: `Promise<void>`
 
 ### `getState() => Promise<DataTableState>`
 
-Returns the current page, rows, sorting, filters and hidden columns.
+Returns the current page, rows, sorting, filters, hidden columns, column
+widths and column order.
 
 #### Returns
 
@@ -198,8 +206,10 @@ Type: `Promise<void>`
 
 | Part                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
+| `"columnResizer"`    | The resize handle at the end of a header cell (`resizableColumns`).  |
 | `"filterChip"`       | One active filter chip.                                              |
 | `"filterChips"`      | The bar of active filter chips (`showFilterChips`).                  |
+| `"headerGroup"`      | A header cell above several columns (column `group`).                |
 | `"rowExpansion"`     | The row below an expanded row that holds the `rowExpansion` content. |
 | `"rowGroupFooter"`   | The row after a row group (`groupFooter`).                           |
 | `"rowGroupHeader"`   | The header row of a row group (`groupRowsBy`).                       |
@@ -214,6 +224,8 @@ Type: `Promise<void>`
 
  - [data-table-basic](../app-showcase/pages/data-table/data-table-basic)
  - [data-table-cell-selection](../app-showcase/pages/data-table/data-table-cell-selection)
+ - [data-table-column-groups](../app-showcase/pages/data-table/data-table-column-groups)
+ - [data-table-column-reorder](../app-showcase/pages/data-table/data-table-column-reorder)
  - [data-table-columns](../app-showcase/pages/data-table/data-table-columns)
  - [data-table-density](../app-showcase/pages/data-table/data-table-density)
  - [data-table-expansion](../app-showcase/pages/data-table/data-table-expansion)
@@ -221,6 +233,7 @@ Type: `Promise<void>`
  - [data-table-filter-operators](../app-showcase/pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
  - [data-table-footer](../app-showcase/pages/data-table/data-table-footer)
+ - [data-table-frozen](../app-showcase/pages/data-table/data-table-frozen)
  - [data-table-lazy](../app-showcase/pages/data-table/data-table-lazy)
  - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
  - [data-table-multi-sort](../app-showcase/pages/data-table/data-table-multi-sort)
@@ -228,6 +241,7 @@ Type: `Promise<void>`
  - [data-table-persist](../app-showcase/pages/data-table/data-table-persist)
  - [data-table-range-filters](../app-showcase/pages/data-table/data-table-range-filters)
  - [data-table-reorder](../app-showcase/pages/data-table/data-table-reorder)
+ - [data-table-resize](../app-showcase/pages/data-table/data-table-resize)
  - [data-table-row-events](../app-showcase/pages/data-table/data-table-row-events)
  - [data-table-row-group](../app-showcase/pages/data-table/data-table-row-group)
  - [data-table-scrollable](../app-showcase/pages/data-table/data-table-scrollable)
@@ -276,6 +290,8 @@ graph TD;
   any-dropdown --> any-listbox
   data-table-basic --> any-data-table
   data-table-cell-selection --> any-data-table
+  data-table-column-groups --> any-data-table
+  data-table-column-reorder --> any-data-table
   data-table-columns --> any-data-table
   data-table-density --> any-data-table
   data-table-expansion --> any-data-table
@@ -283,6 +299,7 @@ graph TD;
   data-table-filter-operators --> any-data-table
   data-table-filtering --> any-data-table
   data-table-footer --> any-data-table
+  data-table-frozen --> any-data-table
   data-table-lazy --> any-data-table
   data-table-loading --> any-data-table
   data-table-multi-sort --> any-data-table
@@ -290,6 +307,7 @@ graph TD;
   data-table-persist --> any-data-table
   data-table-range-filters --> any-data-table
   data-table-reorder --> any-data-table
+  data-table-resize --> any-data-table
   data-table-row-events --> any-data-table
   data-table-row-group --> any-data-table
   data-table-scrollable --> any-data-table

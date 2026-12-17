@@ -19,7 +19,7 @@ export class DataTablePersist {
     basic: `<any-data-table state-key="people-table"></any-data-table>`,
     html: `<div class="full-card">
   <any-data-table id="people" state-key="people-table" state-storage="local"
-    paginator rows="3" show-column-chooser>
+    paginator rows="3" show-column-chooser resizable-columns reorderable-columns>
     <any-button slot="toolbar" id="forget" label="Forget saved state"
       style-class="any-button-secondary any-button-outlined"></any-button>
   </any-data-table>
@@ -56,9 +56,17 @@ async function showState() {
   state.textContent = \`Saved: page \${page} · sort \${sort} · filters \${JSON.stringify(filters)} · hidden \${hiddenColumns.join(", ") || "none"}\`;
 }
 
-// Page, rows, sorting, filters and hidden columns are saved on every change
-// and restored when the page loads again.
-["stateRestore", "sortChange", "filterChange", "pageChange", "columnVisibilityChange"].forEach(
+// Page, rows, sorting, filters, hidden columns, column widths and column order
+// are saved on every change and restored when the page loads again.
+[
+  "stateRestore",
+  "sortChange",
+  "filterChange",
+  "pageChange",
+  "columnVisibilityChange",
+  "columnResize",
+  "columnReorder",
+].forEach(
   (name) => table.addEventListener(name, showState)
 );
 showState();
@@ -74,7 +82,9 @@ document.querySelector("#forget").addEventListener("aOnClick", async () => {
     const state = await this.table.getState();
     const sort = describeSort(state.sortField ? [{ field: state.sortField, order: state.sortOrder }] : []);
     const hidden = state.hiddenColumns.length ? state.hiddenColumns.join(", ") : "none";
-    this.summary = `page ${state.page} · sort ${sort} · filters ${describeFilters(state.filters)} · hidden ${hidden}`;
+    const order = state.columnOrder.length ? state.columnOrder.join(", ") : "default";
+    const resized = Object.keys(state.columnWidths).length ? "resized" : "default widths";
+    this.summary = `page ${state.page} · sort ${sort} · filters ${describeFilters(state.filters)} · hidden ${hidden} · order ${order} · ${resized}`;
   }
 
   private async forget() {
@@ -94,10 +104,12 @@ document.querySelector("#forget").addEventListener("aOnClick", async () => {
           <app-docsectiontext textTitle={this.textTitle} textId={this.textId}>
             <p>
               <code>stateKey</code> saves the page, rows per page, sorting, filters, the global
-              filter and hidden columns in <code>localStorage</code> (or{" "}
+              filter, hidden columns, column widths and column order in{" "}
+              <code>localStorage</code> (or{" "}
               <code>sessionStorage</code> with <code>stateStorage="session"</code>) and restores
               them on load, emitting <code>stateRestore</code>. Sort or filter the table, reload
-              the page and it comes back the same way. <code>getState()</code> reads the state
+              the page and it comes back the same way; resize or drag a column header too.{" "}
+              <code>getState()</code> reads the state
               and <code>clearState()</code> forgets it.
             </p>
           </app-docsectiontext>
@@ -108,6 +120,8 @@ document.querySelector("#forget").addEventListener("aOnClick", async () => {
               paginator
               rows={3}
               showColumnChooser
+              resizableColumns
+              reorderableColumns
               columns={FILTER_COLUMNS}
               value={FILTER_ROWS}
               onStateRestore={async () => {
@@ -118,6 +132,8 @@ document.querySelector("#forget").addEventListener("aOnClick", async () => {
               onFilterChange={update}
               onPageChange={update}
               onColumnVisibilityChange={update}
+              onColumnResize={update}
+              onColumnReorder={update}
             >
               <any-button
                 slot="toolbar"

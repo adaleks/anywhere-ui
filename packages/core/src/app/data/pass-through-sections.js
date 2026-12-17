@@ -241,6 +241,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "rowGroupHeader", description: "Row group header" },
     { name: "rowGroupFooter", description: "Row group footer" },
     { name: "rowReorderHandle", description: "Row drag handle" },
+    { name: "headerGroup", description: "Grouped header cell over several columns" },
+    { name: "columnResizer", description: "Column resize handle" },
     { name: "loading", description: "Skeleton row while loading" },
     { name: "empty", description: "Empty state" },
     { name: "paginator", description: "Paginator wrapper" },

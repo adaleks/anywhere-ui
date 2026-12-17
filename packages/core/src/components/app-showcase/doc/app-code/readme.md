@@ -63,6 +63,8 @@
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
  - [data-table-basic](../../pages/data-table/data-table-basic)
  - [data-table-cell-selection](../../pages/data-table/data-table-cell-selection)
+ - [data-table-column-groups](../../pages/data-table/data-table-column-groups)
+ - [data-table-column-reorder](../../pages/data-table/data-table-column-reorder)
  - [data-table-columns](../../pages/data-table/data-table-columns)
  - [data-table-density](../../pages/data-table/data-table-density)
  - [data-table-expansion](../../pages/data-table/data-table-expansion)
@@ -70,6 +72,7 @@
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../../pages/data-table/data-table-filtering)
  - [data-table-footer](../../pages/data-table/data-table-footer)
+ - [data-table-frozen](../../pages/data-table/data-table-frozen)
  - [data-table-lazy](../../pages/data-table/data-table-lazy)
  - [data-table-loading](../../pages/data-table/data-table-loading)
  - [data-table-multi-sort](../../pages/data-table/data-table-multi-sort)
@@ -77,6 +80,7 @@
  - [data-table-persist](../../pages/data-table/data-table-persist)
  - [data-table-range-filters](../../pages/data-table/data-table-range-filters)
  - [data-table-reorder](../../pages/data-table/data-table-reorder)
+ - [data-table-resize](../../pages/data-table/data-table-resize)
  - [data-table-row-events](../../pages/data-table/data-table-row-events)
  - [data-table-row-group](../../pages/data-table/data-table-row-group)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
@@ -234,6 +238,8 @@ graph TD;
   contextmenu-table --> app-code
   data-table-basic --> app-code
   data-table-cell-selection --> app-code
+  data-table-column-groups --> app-code
+  data-table-column-reorder --> app-code
   data-table-columns --> app-code
   data-table-density --> app-code
   data-table-expansion --> app-code
@@ -241,6 +247,7 @@ graph TD;
   data-table-filter-operators --> app-code
   data-table-filtering --> app-code
   data-table-footer --> app-code
+  data-table-frozen --> app-code
   data-table-lazy --> app-code
   data-table-loading --> app-code
   data-table-multi-sort --> app-code
@@ -248,6 +255,7 @@ graph TD;
   data-table-persist --> app-code
   data-table-range-filters --> app-code
   data-table-reorder --> app-code
+  data-table-resize --> app-code
   data-table-row-events --> app-code
   data-table-row-group --> app-code
   data-table-scrollable --> app-code

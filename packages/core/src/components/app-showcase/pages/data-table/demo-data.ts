@@ -309,3 +309,43 @@ export const CHECKLIST_COLUMNS = [
   { field: "step", header: "Step" },
   { field: "owner", header: "Owner" },
 ];
+
+/* ---------- Column resizing, reordering, pinning and grouped headers ---------- */
+
+/** Quarterly revenue per region (thousands) for the column demos. */
+export const REVENUE_ROWS = [
+  { region: "North", manager: "Ada Lovelace", q1: 120, q2: 135, q3: 150, q4: 142 },
+  { region: "South", manager: "Grace Hopper", q1: 98, q2: 104, q3: 117, q4: 125 },
+  { region: "East", manager: "Linus Torvalds", q1: 143, q2: 139, q3: 158, q4: 166 },
+  { region: "West", manager: "Margaret Hamilton", q1: 87, q2: 92, q3: 101, q4: 99 },
+  { region: "Central", manager: "Alan Turing", q1: 110, q2: 118, q3: 109, q4: 131 },
+].map((row) => ({ ...row, total: row.q1 + row.q2 + row.q3 + row.q4 }));
+
+/** Pinned region and total around quarter columns that scroll. */
+export const PINNED_COLUMNS = [
+  { field: "region", header: "Region", frozen: true, minWidth: 120 },
+  { field: "manager", header: "Manager", minWidth: 190 },
+  { field: "q1", header: "Q1 revenue", align: "right" as const, minWidth: 140 },
+  { field: "q2", header: "Q2 revenue", align: "right" as const, minWidth: 140 },
+  { field: "q3", header: "Q3 revenue", align: "right" as const, minWidth: 140 },
+  { field: "q4", header: "Q4 revenue", align: "right" as const, minWidth: 140 },
+  { field: "total", header: "Total", align: "right" as const, frozen: "end" as const, minWidth: 110 },
+];
+
+/** Columns under nested header groups. */
+export const GROUPED_COLUMNS = [
+  { field: "region", header: "Region" },
+  { field: "manager", header: "Manager" },
+  { field: "q1", header: "Q1", align: "right" as const, group: ["Revenue", "First half"] },
+  { field: "q2", header: "Q2", align: "right" as const, group: ["Revenue", "First half"] },
+  { field: "q3", header: "Q3", align: "right" as const, group: ["Revenue", "Second half"] },
+  { field: "q4", header: "Q4", align: "right" as const, group: ["Revenue", "Second half"] },
+  { field: "total", header: "Total", align: "right" as const },
+];
+
+/** People columns with resize limits. */
+export const RESIZE_COLUMNS = [
+  { field: "name", header: "Name", minWidth: 140 },
+  { field: "role", header: "Role", minWidth: 100, maxWidth: 260 },
+  { field: "status", header: "Status", minWidth: 90 },
+];
