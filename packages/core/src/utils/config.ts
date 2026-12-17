@@ -2,6 +2,7 @@ import { /*getMode, setMode,*/ setPlatformHelpers } from "@stencil/core";
 import { Translation } from "./translation";
 import type { PTGlobalOptions } from "./pt";
 import type { AnywhereStyle } from "./styles";
+import type { DeviceMode } from "./device-mode";
 
 export interface AnywhereUIConfig {
   /**
@@ -28,7 +29,24 @@ export interface AnywhereUIConfig {
   externalStyles?: AnywhereStyle | AnywhereStyle[];
 
   /**
-   * The mode determines which platform styles to use for the whole application.
+   * Chooses between the desktop and the mobile (touch) presentation of every
+   * component: `auto` follows the viewport and pointer, `mobile` and
+   * `desktop` force one. A component's own `deviceMode` prop wins over this
+   * value. Defaults to `desktop` while the mobile mode is opt-in.
+   * Change it at runtime with `setDeviceMode()`.
+   */
+  deviceMode?: DeviceMode;
+
+  /**
+   * Viewport width in pixels up to which `deviceMode: "auto"` resolves to
+   * mobile. Touch-only devices (`(hover: none) and (pointer: coarse)`) are
+   * mobile at any width. Defaults to `768`.
+   */
+  mobileBreakpoint?: number;
+
+  /**
+   * Reserved for a future platform theme (for example iOS or Android styles).
+   * It is not used yet; use `deviceMode` for the mobile presentation.
    */
   mode?: string;
 

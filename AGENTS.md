@@ -102,7 +102,9 @@ This also applies to small or generated changes (changelog refreshes, version bu
   the tag, commit `CHANGELOG.md` and `gh release create`.
 - Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
   version follow `@anywhere-ui/core`.
-- `0.9.0` is released (tag `v0.9.0`, all packages on npm `latest`). No next milestone is open yet.
+- `0.9.0` is released (tag `v0.9.0`, all packages on npm `latest`). The next release is `0.10.0`
+  (mobile mode foundation); 0.11.0 and 0.12.0 roll the mobile mode out, 1.0.0 freezes the API and makes
+  `deviceMode: "auto"` the default.
 - GitHub release titles use the `AnywhereUI <version>` form (for example `AnywhereUI 0.9.0`), not the raw tag.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
@@ -129,6 +131,12 @@ Change the component sources or `stencil.config.ts` and rebuild instead.
   `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced
   `Element.remove()` and the vdom could no longer unmount the element. Props starting with `on`
   (`onLabel`) are treated as event listeners and break the React wrappers.
+- **Mobile mode**: components choose a desktop or mobile presentation through `deviceMode`
+  (`auto | mobile | desktop`; global config, `setDeviceMode()`, or a per-component prop that wins).
+  Use the shared resolver in `utils/device-mode.ts` (`DeviceModeController`) — never add a
+  `matchMedia` listener per component. The resolved mode is exposed as `data-any-device-mode` on
+  `<html>` and on the host (not `device-mode`, which is the prop's own attribute) and as
+  `state.deviceMode` in the PT context. The global default stays `desktop` until 1.0.0.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in
   `vueComponentModels` in `stencil.config.ts` and must match the emitted event name (`valueChange`)
   and target prop (`value` / `checked`).

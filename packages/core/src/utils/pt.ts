@@ -9,7 +9,11 @@
 export interface PTContext {
   /** Component props / instance. */
   props?: Record<string, any>;
-  /** Runtime state such as `checked`, `focused` or `disabled`. */
+  /**
+   * Runtime state such as `checked`, `focused` or `disabled`. Components
+   * with a mobile presentation also pass `deviceMode` (`"mobile"` or
+   * `"desktop"`, after `auto` is resolved).
+   */
   state?: Record<string, any>;
   /** Component instance. */
   instance?: any;

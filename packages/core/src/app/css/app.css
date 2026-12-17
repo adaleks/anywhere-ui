@@ -2830,6 +2830,10 @@ body.landing-page .landing-topbar-actions {
   color: var(--text-color-secondary);
   line-height: 1.65;
 }
+.doc-component > .surface-card {
+  max-width: 100%;
+  overflow-x: auto;
+}
 
 .full-card {
   background: var(--surface-card);

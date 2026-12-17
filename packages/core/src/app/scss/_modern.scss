@@ -15,6 +15,12 @@
     color: var(--text-color-secondary);
     line-height: 1.65;
   }
+
+  // Guide pages: long code samples scroll inside their card, not the page.
+  > .surface-card {
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 
 .full-card {
