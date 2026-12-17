@@ -8,6 +8,7 @@ import {
   Watch,
   Element,
   Method,
+  State,
 } from "@stencil/core";
 import { config } from "../../global/config";
 import {
@@ -17,6 +18,11 @@ import {
   splitPT,
 } from "../../utils/pt";
 import type { AnyInputTextPassThroughOptions } from "./input-text-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 /**
  * The InputText component is a wrapper to the HTML input element with custom styling and additional
@@ -164,6 +170,27 @@ export class AnyInputText {
   @Prop() autocomplete: string;
 
   /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch
+   * target and 16px text, which keeps iOS from zooming into the input),
+   * `desktop` the theme sizes and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  /**
    * Callback to invoke when value of input text changes
    */
   @Event() valueChange: EventEmitter;
@@ -208,6 +235,14 @@ export class AnyInputText {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
+
   componentWillLoad() {
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
@@ -220,6 +255,7 @@ export class AnyInputText {
         value: this.value,
         disabled: this.disabled,
         readonly: this.readonly,
+        deviceMode: this.resolvedDeviceMode,
       },
       instance: this,
     };
@@ -244,7 +280,10 @@ export class AnyInputText {
     );
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}

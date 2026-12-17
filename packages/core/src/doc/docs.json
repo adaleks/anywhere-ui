@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T11:31:15",
+  "timestamp": "2026-12-17T13:47:40",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -2948,6 +2948,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch\r\ntarget and 16px text), `desktop` the theme sizes and `auto` follows the\r\nviewport and touch input. Inherits the closest ancestor's `deviceMode`, then\r\nthe global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "complexType": {
@@ -3565,6 +3604,7 @@
         "button-badges",
         "button-basic",
         "button-icon-styles",
+        "button-mobile",
         "button-severities",
         "button-sizes",
         "button-styles",
@@ -3633,6 +3673,9 @@
           "any-button"
         ],
         "button-icon-styles": [
+          "any-button"
+        ],
+        "button-mobile": [
           "any-button"
         ],
         "button-severities": [
@@ -13439,6 +13482,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch\r\ntarget and 16px text, which keeps iOS from zooming into the input),\r\n`desktop` the theme sizes and `auto` follows the viewport and touch input.\r\nInherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "complexType": {
@@ -14218,6 +14300,7 @@
         "input-text-disabled",
         "input-text-float-label",
         "input-text-icons",
+        "input-text-mobile",
         "popover-examples"
       ],
       "dependencies": [],
@@ -14256,6 +14339,9 @@
           "any-input-text"
         ],
         "input-text-icons": [
+          "any-input-text"
+        ],
+        "input-text-mobile": [
           "any-input-text"
         ],
         "popover-examples": [
@@ -14363,6 +14449,45 @@
           "values": [
             {
               "type": "number"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch\r\ntarget and 16px text, which keeps iOS from zooming into the textarea),\r\n`desktop` the theme sizes and `auto` follows the viewport and touch input.\r\nInherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
             }
           ],
           "optional": true,
@@ -15102,7 +15227,8 @@
         "input-textarea-auto-resize",
         "input-textarea-basic",
         "input-textarea-disabled",
-        "input-textarea-float-label"
+        "input-textarea-float-label",
+        "input-textarea-mobile"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -15116,6 +15242,9 @@
           "any-input-textarea"
         ],
         "input-textarea-float-label": [
+          "any-input-textarea"
+        ],
+        "input-textarea-mobile": [
           "any-input-textarea"
         ]
       }
@@ -27560,6 +27689,7 @@
         "button-badges",
         "button-basic",
         "button-icon-styles",
+        "button-mobile",
         "button-severities",
         "button-sizes",
         "button-styles",
@@ -27628,10 +27758,12 @@
         "input-text-disabled",
         "input-text-float-label",
         "input-text-icons",
+        "input-text-mobile",
         "input-textarea-auto-resize",
         "input-textarea-basic",
         "input-textarea-disabled",
         "input-textarea-float-label",
+        "input-textarea-mobile",
         "listbox-basic",
         "listbox-disabled",
         "listbox-filter",
@@ -27746,6 +27878,9 @@
           "app-code"
         ],
         "button-icon-styles": [
+          "app-code"
+        ],
+        "button-mobile": [
           "app-code"
         ],
         "button-severities": [
@@ -27952,6 +28087,9 @@
         "input-text-icons": [
           "app-code"
         ],
+        "input-text-mobile": [
+          "app-code"
+        ],
         "input-textarea-auto-resize": [
           "app-code"
         ],
@@ -27962,6 +28100,9 @@
           "app-code"
         ],
         "input-textarea-float-label": [
+          "app-code"
+        ],
+        "input-textarea-mobile": [
           "app-code"
         ],
         "listbox-basic": [
@@ -28164,6 +28305,7 @@
       "filePath": "src/components/app-showcase/doc/app-device-preview/app-device-preview.tsx",
       "encapsulation": "scoped",
       "tag": "app-device-preview",
+      "readme": "# app-device-preview\n\n\n",
       "docs": "Showcase device preview: renders a showcase route in embed mode\n(`?embed=1`) inside an iframe in a neutral phone or tablet frame, so media\nqueries and `deviceMode=\"auto\"` really resolve against the device size. The\nframe simulates the safe-area insets through `--anySafeArea*`; the theme\nfollows the showcase live (localStorage).",
       "docsTags": [],
       "usage": {},
@@ -29135,6 +29277,7 @@
         "button-badges",
         "button-basic",
         "button-icon-styles",
+        "button-mobile",
         "button-severities",
         "button-sizes",
         "button-styles",
@@ -29203,10 +29346,12 @@
         "input-text-disabled",
         "input-text-float-label",
         "input-text-icons",
+        "input-text-mobile",
         "input-textarea-auto-resize",
         "input-textarea-basic",
         "input-textarea-disabled",
         "input-textarea-float-label",
+        "input-textarea-mobile",
         "listbox-basic",
         "listbox-disabled",
         "listbox-filter",
@@ -29312,6 +29457,9 @@
           "app-docsectiontext"
         ],
         "button-icon-styles": [
+          "app-docsectiontext"
+        ],
+        "button-mobile": [
           "app-docsectiontext"
         ],
         "button-severities": [
@@ -29518,6 +29666,9 @@
         "input-text-icons": [
           "app-docsectiontext"
         ],
+        "input-text-mobile": [
+          "app-docsectiontext"
+        ],
         "input-textarea-auto-resize": [
           "app-docsectiontext"
         ],
@@ -29528,6 +29679,9 @@
           "app-docsectiontext"
         ],
         "input-textarea-float-label": [
+          "app-docsectiontext"
+        ],
+        "input-textarea-mobile": [
           "app-docsectiontext"
         ],
         "listbox-basic": [
@@ -30771,6 +30925,89 @@
       ],
       "dependencyGraph": {
         "button-icon-styles": [
+          "app-docsectiontext",
+          "any-button",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/button/button-mobile/button-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "button-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "button-mobile": [
           "app-docsectiontext",
           "any-button",
           "app-code"
@@ -36787,6 +37024,89 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/input-text/input-text-mobile/input-text-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "input-text-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-input-text",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "input-text-mobile": [
+          "app-docsectiontext",
+          "any-input-text",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/input-textarea/input-textarea-auto-resize/input-textarea-auto-resize.tsx",
       "encapsulation": "scoped",
       "tag": "input-textarea-auto-resize",
@@ -37109,6 +37429,89 @@
       ],
       "dependencyGraph": {
         "input-textarea-float-label": [
+          "app-docsectiontext",
+          "any-input-textarea",
+          "app-code"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/input-textarea/input-textarea-mobile/input-textarea-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "input-textarea-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-input-textarea",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "input-textarea-mobile": [
           "app-docsectiontext",
           "any-input-textarea",
           "app-code"

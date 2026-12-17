@@ -12,6 +12,7 @@ import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
+import { DeviceMode } from "./utils/device-mode";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 import { ChipRemoveEvent } from "./components/chip/chip";
@@ -33,7 +34,6 @@ import { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-import { DeviceMode } from "./utils/device-mode";
 import { OverlayDismissReason, OverlayMobilePresentation } from "./components/overlay/overlay";
 import { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
@@ -67,6 +67,7 @@ export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
+export { DeviceMode } from "./utils/device-mode";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 export { ChipRemoveEvent } from "./components/chip/chip";
@@ -88,7 +89,6 @@ export { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-export { DeviceMode } from "./utils/device-mode";
 export { OverlayDismissReason, OverlayMobilePresentation } from "./components/overlay/overlay";
 export { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
@@ -457,6 +457,10 @@ export namespace Components {
           * @default null
          */
         "badgeClass": string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the component should be disabled.
           * @default false
@@ -1846,6 +1850,10 @@ export namespace Components {
          */
         "autocomplete": string;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text, which keeps iOS from zooming into the input), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled
           * @default false
          */
@@ -1971,6 +1979,10 @@ export namespace Components {
           * The visible width of the text control, in average character widths. If it is specified, it must be a positive integer.
          */
         "cols"?: number;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text, which keeps iOS from zooming into the textarea), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the element should be disabled.
           * @default false
@@ -3890,6 +3902,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ButtonMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ButtonSeverities {
         "textId": string;
         "textTitle": string;
@@ -4156,6 +4172,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface InputTextMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputTextareaAutoResize {
         "textId": string;
         "textTitle": string;
@@ -4169,6 +4189,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface InputTextareaFloatLabel {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputTextareaMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -5492,6 +5516,12 @@ declare global {
         prototype: HTMLButtonIconStylesElement;
         new (): HTMLButtonIconStylesElement;
     };
+    interface HTMLButtonMobileElement extends Components.ButtonMobile, HTMLStencilElement {
+    }
+    var HTMLButtonMobileElement: {
+        prototype: HTMLButtonMobileElement;
+        new (): HTMLButtonMobileElement;
+    };
     interface HTMLButtonSeveritiesElement extends Components.ButtonSeverities, HTMLStencilElement {
     }
     var HTMLButtonSeveritiesElement: {
@@ -5977,6 +6007,12 @@ declare global {
         prototype: HTMLInputTextIconsElement;
         new (): HTMLInputTextIconsElement;
     };
+    interface HTMLInputTextMobileElement extends Components.InputTextMobile, HTMLStencilElement {
+    }
+    var HTMLInputTextMobileElement: {
+        prototype: HTMLInputTextMobileElement;
+        new (): HTMLInputTextMobileElement;
+    };
     interface HTMLInputTextareaAutoResizeElement extends Components.InputTextareaAutoResize, HTMLStencilElement {
     }
     var HTMLInputTextareaAutoResizeElement: {
@@ -6000,6 +6036,12 @@ declare global {
     var HTMLInputTextareaFloatLabelElement: {
         prototype: HTMLInputTextareaFloatLabelElement;
         new (): HTMLInputTextareaFloatLabelElement;
+    };
+    interface HTMLInputTextareaMobileElement extends Components.InputTextareaMobile, HTMLStencilElement {
+    }
+    var HTMLInputTextareaMobileElement: {
+        prototype: HTMLInputTextareaMobileElement;
+        new (): HTMLInputTextareaMobileElement;
     };
     interface HTMLListboxBasicElement extends Components.ListboxBasic, HTMLStencilElement {
     }
@@ -6406,6 +6448,7 @@ declare global {
         "button-badges": HTMLButtonBadgesElement;
         "button-basic": HTMLButtonBasicElement;
         "button-icon-styles": HTMLButtonIconStylesElement;
+        "button-mobile": HTMLButtonMobileElement;
         "button-severities": HTMLButtonSeveritiesElement;
         "button-sizes": HTMLButtonSizesElement;
         "button-styles": HTMLButtonStylesElement;
@@ -6474,10 +6517,12 @@ declare global {
         "input-text-disabled": HTMLInputTextDisabledElement;
         "input-text-float-label": HTMLInputTextFloatLabelElement;
         "input-text-icons": HTMLInputTextIconsElement;
+        "input-text-mobile": HTMLInputTextMobileElement;
         "input-textarea-auto-resize": HTMLInputTextareaAutoResizeElement;
         "input-textarea-basic": HTMLInputTextareaBasicElement;
         "input-textarea-disabled": HTMLInputTextareaDisabledElement;
         "input-textarea-float-label": HTMLInputTextareaFloatLabelElement;
+        "input-textarea-mobile": HTMLInputTextareaMobileElement;
         "listbox-basic": HTMLListboxBasicElement;
         "listbox-disabled": HTMLListboxDisabledElement;
         "listbox-filter": HTMLListboxFilterElement;
@@ -6905,6 +6950,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "badgeClass"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the component should be disabled.
           * @default false
@@ -8393,6 +8442,10 @@ declare namespace LocalJSX {
          */
         "autocomplete"?: string;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text, which keeps iOS from zooming into the input), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled
           * @default false
          */
@@ -8516,6 +8569,10 @@ declare namespace LocalJSX {
           * The visible width of the text control, in average character widths. If it is specified, it must be a positive integer.
          */
         "cols"?: number;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text, which keeps iOS from zooming into the textarea), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the element should be disabled.
           * @default false
@@ -10545,6 +10602,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ButtonMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ButtonSeverities {
         "textId"?: string;
         "textTitle"?: string;
@@ -10818,6 +10879,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface InputTextMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface InputTextareaAutoResize {
         "textId"?: string;
         "textTitle"?: string;
@@ -10831,6 +10896,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface InputTextareaFloatLabel {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface InputTextareaMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -11144,6 +11213,7 @@ declare namespace LocalJSX {
         "loading": boolean;
         "anyStyle": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyCheckboxAttributes {
         "anyStyle": string;
@@ -11404,6 +11474,7 @@ declare namespace LocalJSX {
         "invalid": boolean;
         "helperText": string;
         "autocomplete": string;
+        "deviceMode": DeviceMode;
     }
     interface AnyInputTextareaAttributes {
         "inputId": string;
@@ -11424,6 +11495,7 @@ declare namespace LocalJSX {
         "autocapitalize": string;
         "inputWrapperClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
         "value": string | null;
     }
     interface AnyListboxAttributes {
@@ -11816,6 +11888,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ButtonMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ButtonSeveritiesAttributes {
         "textId": string;
         "textTitle": string;
@@ -12061,6 +12137,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface InputTextMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputTextareaAutoResizeAttributes {
         "textId": string;
         "textTitle": string;
@@ -12074,6 +12154,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface InputTextareaFloatLabelAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputTextareaMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -12326,6 +12410,7 @@ declare namespace LocalJSX {
         "button-badges": Omit<ButtonBadges, keyof ButtonBadgesAttributes> & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes]?: ButtonBadges[K] } & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes as `attr:${K}`]?: ButtonBadgesAttributes[K] } & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes as `prop:${K}`]?: ButtonBadges[K] };
         "button-basic": Omit<ButtonBasic, keyof ButtonBasicAttributes> & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes]?: ButtonBasic[K] } & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes as `attr:${K}`]?: ButtonBasicAttributes[K] } & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes as `prop:${K}`]?: ButtonBasic[K] };
         "button-icon-styles": Omit<ButtonIconStyles, keyof ButtonIconStylesAttributes> & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes]?: ButtonIconStyles[K] } & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes as `attr:${K}`]?: ButtonIconStylesAttributes[K] } & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes as `prop:${K}`]?: ButtonIconStyles[K] };
+        "button-mobile": Omit<ButtonMobile, keyof ButtonMobileAttributes> & { [K in keyof ButtonMobile & keyof ButtonMobileAttributes]?: ButtonMobile[K] } & { [K in keyof ButtonMobile & keyof ButtonMobileAttributes as `attr:${K}`]?: ButtonMobileAttributes[K] } & { [K in keyof ButtonMobile & keyof ButtonMobileAttributes as `prop:${K}`]?: ButtonMobile[K] };
         "button-severities": Omit<ButtonSeverities, keyof ButtonSeveritiesAttributes> & { [K in keyof ButtonSeverities & keyof ButtonSeveritiesAttributes]?: ButtonSeverities[K] } & { [K in keyof ButtonSeverities & keyof ButtonSeveritiesAttributes as `attr:${K}`]?: ButtonSeveritiesAttributes[K] } & { [K in keyof ButtonSeverities & keyof ButtonSeveritiesAttributes as `prop:${K}`]?: ButtonSeverities[K] };
         "button-sizes": Omit<ButtonSizes, keyof ButtonSizesAttributes> & { [K in keyof ButtonSizes & keyof ButtonSizesAttributes]?: ButtonSizes[K] } & { [K in keyof ButtonSizes & keyof ButtonSizesAttributes as `attr:${K}`]?: ButtonSizesAttributes[K] } & { [K in keyof ButtonSizes & keyof ButtonSizesAttributes as `prop:${K}`]?: ButtonSizes[K] };
         "button-styles": Omit<ButtonStyles, keyof ButtonStylesAttributes> & { [K in keyof ButtonStyles & keyof ButtonStylesAttributes]?: ButtonStyles[K] } & { [K in keyof ButtonStyles & keyof ButtonStylesAttributes as `attr:${K}`]?: ButtonStylesAttributes[K] } & { [K in keyof ButtonStyles & keyof ButtonStylesAttributes as `prop:${K}`]?: ButtonStyles[K] };
@@ -12394,10 +12479,12 @@ declare namespace LocalJSX {
         "input-text-disabled": Omit<InputTextDisabled, keyof InputTextDisabledAttributes> & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes]?: InputTextDisabled[K] } & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes as `attr:${K}`]?: InputTextDisabledAttributes[K] } & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes as `prop:${K}`]?: InputTextDisabled[K] };
         "input-text-float-label": Omit<InputTextFloatLabel, keyof InputTextFloatLabelAttributes> & { [K in keyof InputTextFloatLabel & keyof InputTextFloatLabelAttributes]?: InputTextFloatLabel[K] } & { [K in keyof InputTextFloatLabel & keyof InputTextFloatLabelAttributes as `attr:${K}`]?: InputTextFloatLabelAttributes[K] } & { [K in keyof InputTextFloatLabel & keyof InputTextFloatLabelAttributes as `prop:${K}`]?: InputTextFloatLabel[K] };
         "input-text-icons": Omit<InputTextIcons, keyof InputTextIconsAttributes> & { [K in keyof InputTextIcons & keyof InputTextIconsAttributes]?: InputTextIcons[K] } & { [K in keyof InputTextIcons & keyof InputTextIconsAttributes as `attr:${K}`]?: InputTextIconsAttributes[K] } & { [K in keyof InputTextIcons & keyof InputTextIconsAttributes as `prop:${K}`]?: InputTextIcons[K] };
+        "input-text-mobile": Omit<InputTextMobile, keyof InputTextMobileAttributes> & { [K in keyof InputTextMobile & keyof InputTextMobileAttributes]?: InputTextMobile[K] } & { [K in keyof InputTextMobile & keyof InputTextMobileAttributes as `attr:${K}`]?: InputTextMobileAttributes[K] } & { [K in keyof InputTextMobile & keyof InputTextMobileAttributes as `prop:${K}`]?: InputTextMobile[K] };
         "input-textarea-auto-resize": Omit<InputTextareaAutoResize, keyof InputTextareaAutoResizeAttributes> & { [K in keyof InputTextareaAutoResize & keyof InputTextareaAutoResizeAttributes]?: InputTextareaAutoResize[K] } & { [K in keyof InputTextareaAutoResize & keyof InputTextareaAutoResizeAttributes as `attr:${K}`]?: InputTextareaAutoResizeAttributes[K] } & { [K in keyof InputTextareaAutoResize & keyof InputTextareaAutoResizeAttributes as `prop:${K}`]?: InputTextareaAutoResize[K] };
         "input-textarea-basic": Omit<InputTextareaBasic, keyof InputTextareaBasicAttributes> & { [K in keyof InputTextareaBasic & keyof InputTextareaBasicAttributes]?: InputTextareaBasic[K] } & { [K in keyof InputTextareaBasic & keyof InputTextareaBasicAttributes as `attr:${K}`]?: InputTextareaBasicAttributes[K] } & { [K in keyof InputTextareaBasic & keyof InputTextareaBasicAttributes as `prop:${K}`]?: InputTextareaBasic[K] };
         "input-textarea-disabled": Omit<InputTextareaDisabled, keyof InputTextareaDisabledAttributes> & { [K in keyof InputTextareaDisabled & keyof InputTextareaDisabledAttributes]?: InputTextareaDisabled[K] } & { [K in keyof InputTextareaDisabled & keyof InputTextareaDisabledAttributes as `attr:${K}`]?: InputTextareaDisabledAttributes[K] } & { [K in keyof InputTextareaDisabled & keyof InputTextareaDisabledAttributes as `prop:${K}`]?: InputTextareaDisabled[K] };
         "input-textarea-float-label": Omit<InputTextareaFloatLabel, keyof InputTextareaFloatLabelAttributes> & { [K in keyof InputTextareaFloatLabel & keyof InputTextareaFloatLabelAttributes]?: InputTextareaFloatLabel[K] } & { [K in keyof InputTextareaFloatLabel & keyof InputTextareaFloatLabelAttributes as `attr:${K}`]?: InputTextareaFloatLabelAttributes[K] } & { [K in keyof InputTextareaFloatLabel & keyof InputTextareaFloatLabelAttributes as `prop:${K}`]?: InputTextareaFloatLabel[K] };
+        "input-textarea-mobile": Omit<InputTextareaMobile, keyof InputTextareaMobileAttributes> & { [K in keyof InputTextareaMobile & keyof InputTextareaMobileAttributes]?: InputTextareaMobile[K] } & { [K in keyof InputTextareaMobile & keyof InputTextareaMobileAttributes as `attr:${K}`]?: InputTextareaMobileAttributes[K] } & { [K in keyof InputTextareaMobile & keyof InputTextareaMobileAttributes as `prop:${K}`]?: InputTextareaMobile[K] };
         "listbox-basic": Omit<ListboxBasic, keyof ListboxBasicAttributes> & { [K in keyof ListboxBasic & keyof ListboxBasicAttributes]?: ListboxBasic[K] } & { [K in keyof ListboxBasic & keyof ListboxBasicAttributes as `attr:${K}`]?: ListboxBasicAttributes[K] } & { [K in keyof ListboxBasic & keyof ListboxBasicAttributes as `prop:${K}`]?: ListboxBasic[K] };
         "listbox-disabled": Omit<ListboxDisabled, keyof ListboxDisabledAttributes> & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes]?: ListboxDisabled[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `attr:${K}`]?: ListboxDisabledAttributes[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `prop:${K}`]?: ListboxDisabled[K] };
         "listbox-filter": Omit<ListboxFilter, keyof ListboxFilterAttributes> & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes]?: ListboxFilter[K] } & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes as `attr:${K}`]?: ListboxFilterAttributes[K] } & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes as `prop:${K}`]?: ListboxFilter[K] };
@@ -12643,6 +12730,7 @@ declare module "@stencil/core" {
             "button-badges": LocalJSX.IntrinsicElements["button-badges"] & JSXBase.HTMLAttributes<HTMLButtonBadgesElement>;
             "button-basic": LocalJSX.IntrinsicElements["button-basic"] & JSXBase.HTMLAttributes<HTMLButtonBasicElement>;
             "button-icon-styles": LocalJSX.IntrinsicElements["button-icon-styles"] & JSXBase.HTMLAttributes<HTMLButtonIconStylesElement>;
+            "button-mobile": LocalJSX.IntrinsicElements["button-mobile"] & JSXBase.HTMLAttributes<HTMLButtonMobileElement>;
             "button-severities": LocalJSX.IntrinsicElements["button-severities"] & JSXBase.HTMLAttributes<HTMLButtonSeveritiesElement>;
             "button-sizes": LocalJSX.IntrinsicElements["button-sizes"] & JSXBase.HTMLAttributes<HTMLButtonSizesElement>;
             "button-styles": LocalJSX.IntrinsicElements["button-styles"] & JSXBase.HTMLAttributes<HTMLButtonStylesElement>;
@@ -12711,10 +12799,12 @@ declare module "@stencil/core" {
             "input-text-disabled": LocalJSX.IntrinsicElements["input-text-disabled"] & JSXBase.HTMLAttributes<HTMLInputTextDisabledElement>;
             "input-text-float-label": LocalJSX.IntrinsicElements["input-text-float-label"] & JSXBase.HTMLAttributes<HTMLInputTextFloatLabelElement>;
             "input-text-icons": LocalJSX.IntrinsicElements["input-text-icons"] & JSXBase.HTMLAttributes<HTMLInputTextIconsElement>;
+            "input-text-mobile": LocalJSX.IntrinsicElements["input-text-mobile"] & JSXBase.HTMLAttributes<HTMLInputTextMobileElement>;
             "input-textarea-auto-resize": LocalJSX.IntrinsicElements["input-textarea-auto-resize"] & JSXBase.HTMLAttributes<HTMLInputTextareaAutoResizeElement>;
             "input-textarea-basic": LocalJSX.IntrinsicElements["input-textarea-basic"] & JSXBase.HTMLAttributes<HTMLInputTextareaBasicElement>;
             "input-textarea-disabled": LocalJSX.IntrinsicElements["input-textarea-disabled"] & JSXBase.HTMLAttributes<HTMLInputTextareaDisabledElement>;
             "input-textarea-float-label": LocalJSX.IntrinsicElements["input-textarea-float-label"] & JSXBase.HTMLAttributes<HTMLInputTextareaFloatLabelElement>;
+            "input-textarea-mobile": LocalJSX.IntrinsicElements["input-textarea-mobile"] & JSXBase.HTMLAttributes<HTMLInputTextareaMobileElement>;
             "listbox-basic": LocalJSX.IntrinsicElements["listbox-basic"] & JSXBase.HTMLAttributes<HTMLListboxBasicElement>;
             "listbox-disabled": LocalJSX.IntrinsicElements["listbox-disabled"] & JSXBase.HTMLAttributes<HTMLListboxDisabledElement>;
             "listbox-filter": LocalJSX.IntrinsicElements["listbox-filter"] & JSXBase.HTMLAttributes<HTMLListboxFilterElement>;

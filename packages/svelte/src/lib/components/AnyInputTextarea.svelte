@@ -9,6 +9,7 @@
     disabled = false,
     readonly = false,
     maxlength,
+    deviceMode,
     onValueChange,
     ...rest
   }: any = $props();
@@ -18,7 +19,7 @@
   tag="any-input-textarea"
   model="value"
   detail="value"
-  props={{ rows, autoResize, placeholder, disabled, readonly, maxlength }}
+  props={{ rows, autoResize, placeholder, disabled, readonly, maxlength, deviceMode }}
   bind:value
   onValueChange={onValueChange}
   {...rest}

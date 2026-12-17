@@ -45,6 +45,11 @@ export default class extends AbstractView {
         label: "Sizes",
         component: "button-sizes",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "button-mobile",
+      },
     ];
   }
 

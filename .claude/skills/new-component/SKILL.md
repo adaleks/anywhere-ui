@@ -46,7 +46,9 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
   `@media (prefers-reduced-motion: reduce)` rules, dark theme must look intentional.
 - Mobile mode: add the tag to `src/app/data/mobile-support.js` (`planned` + milestone, or `supported`).
   When `supported`: `@Prop() deviceMode?: DeviceMode` resolved with `DeviceModeController`
-  (`utils/device-mode.ts`, host attribute `data-any-device-mode`), sizes through the mobile tokens
+  (`utils/device-mode.ts`, host attribute `data-any-device-mode`; pass `() => this.element` so the
+  component inherits an ancestor's mode, and call `overrideChanged()` from the `deviceMode` watcher;
+  copy `any-button` / `any-input-text`), sizes through the mobile tokens
   (`themes/anywhere.mobile.scss`) and the `any-mobile` / `any-touch-target` / `any-safe-area-padding`
   mixins, mobile-only PT parts marked `mobile: true` in `pass-through-sections.js`, and an `unstyled`
   reset that also covers the mobile presentation.

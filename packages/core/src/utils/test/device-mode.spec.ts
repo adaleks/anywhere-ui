@@ -4,6 +4,7 @@ import {
   DeviceModeController,
   DEVICE_MODE_ATTRIBUTE,
   getGlobalDeviceMode,
+  inheritedDeviceMode,
   initDeviceMode,
   normalizeDeviceMode,
   resolveDeviceMode,
@@ -145,6 +146,81 @@ describe("device mode", () => {
     expect(root.getAttribute(DEVICE_MODE_ATTRIBUTE)).toBe("mobile");
     setDeviceMode("desktop");
     expect(root.getAttribute(DEVICE_MODE_ATTRIBUTE)).toBe("desktop");
+  });
+
+  it("inherits the closest ancestor's deviceMode across shadow roots", () => {
+    // A component host exposes deviceMode as a property; a plain element can set
+    // the device-mode attribute; a portaled panel carries data-any-device-mode.
+    const dialog = document.createElement("div") as any;
+    dialog.deviceMode = "mobile";
+    const shadow = dialog.attachShadow({ mode: "open" });
+    const footer = document.createElement("footer");
+    const button = document.createElement("span");
+    footer.appendChild(button);
+    shadow.appendChild(footer);
+    document.body.appendChild(dialog);
+    expect(inheritedDeviceMode(button)).toBe("mobile");
+
+    // A component without its own value is skipped, even with a resolved attribute.
+    const inner = document.createElement("div") as any;
+    inner.deviceMode = undefined;
+    inner.setAttribute(DEVICE_MODE_ATTRIBUTE, "desktop");
+    const nested = document.createElement("span");
+    inner.appendChild(nested);
+    footer.appendChild(inner);
+    expect(inheritedDeviceMode(nested)).toBe("mobile");
+
+    const region = document.createElement("section");
+    region.setAttribute("device-mode", "desktop");
+    const field = document.createElement("span");
+    region.appendChild(field);
+    shadow.appendChild(region);
+    expect(inheritedDeviceMode(field)).toBe("desktop");
+
+    const panel = document.createElement("div");
+    panel.setAttribute(DEVICE_MODE_ATTRIBUTE, "mobile");
+    const option = document.createElement("span");
+    panel.appendChild(option);
+    document.body.appendChild(panel);
+    expect(inheritedDeviceMode(option)).toBe("mobile");
+
+    const plain = document.createElement("span");
+    document.body.appendChild(plain);
+    expect(inheritedDeviceMode(plain)).toBeUndefined();
+    dialog.remove();
+    panel.remove();
+    plain.remove();
+  });
+
+  it("lets a controller inherit and follow an ancestor's override", () => {
+    const parent = document.createElement("div") as any;
+    parent.deviceMode = "mobile";
+    const child = document.createElement("span");
+    parent.appendChild(child);
+    document.body.appendChild(parent);
+
+    const own = { value: undefined as string | undefined };
+    const seen: string[] = [];
+    const controller = new DeviceModeController(
+      () => own.value,
+      (mode) => seen.push(mode),
+      () => child
+    );
+    controller.connect();
+    expect(seen.at(-1)).toBe("mobile");
+
+    // The ancestor changes: its own controller calls overrideChanged().
+    parent.deviceMode = "desktop";
+    controller.overrideChanged();
+    expect(seen.at(-1)).toBe("desktop");
+
+    // The component's own value wins over the inherited one.
+    own.value = "mobile";
+    controller.overrideChanged();
+    expect(seen.at(-1)).toBe("mobile");
+
+    controller.disconnect();
+    parent.remove();
   });
 
   it("works without matchMedia", () => {

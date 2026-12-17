@@ -11,6 +11,7 @@
     size,
     maxlength,
     inputClass,
+    deviceMode,
     onValueChange,
     ...rest
   }: any = $props();
@@ -29,6 +30,7 @@
     size,
     maxlength,
     inputClass,
+    deviceMode,
   }}
   bind:value
   onValueChange={onValueChange}

@@ -12,9 +12,9 @@
  */
 export const MOBILE_SUPPORT = [
   // 0.10.0: pilots
-  { tag: "any-button", status: "planned", milestone: "0.10.0", issue: 260, sections: [] },
-  { tag: "any-input-text", status: "planned", milestone: "0.10.0", issue: 260, sections: [] },
-  { tag: "any-input-textarea", status: "planned", milestone: "0.10.0", issue: 260, sections: [] },
+  { tag: "any-button", status: "supported", milestone: "0.10.0", issue: 260, sections: [] },
+  { tag: "any-input-text", status: "supported", milestone: "0.10.0", issue: 260, sections: [] },
+  { tag: "any-input-textarea", status: "supported", milestone: "0.10.0", issue: 260, sections: [] },
   { tag: "any-dropdown", status: "planned", milestone: "0.10.0", issue: 261, sections: [] },
   { tag: "any-dialog", status: "planned", milestone: "0.10.0", issue: 262, sections: [] },
   { tag: "any-confirm-dialog", status: "planned", milestone: "0.10.0", issue: 262, sections: [] },
