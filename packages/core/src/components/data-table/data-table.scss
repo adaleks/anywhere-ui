@@ -425,13 +425,150 @@
     cursor: pointer;
   }
 
-  .any-data-table-row-selectable:focus {
+  .any-data-table-row:focus,
+  .any-data-table-cell-selectable:focus {
     outline: none;
   }
 
-  .any-data-table-row-selectable:focus-visible {
+  .any-data-table-row:focus-visible,
+  .any-data-table-cell-selectable:focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: -2px;
+  }
+
+  .any-data-table-row-contextmenu {
+    box-shadow: inset 3px 0 0 var(--primary-color);
+  }
+
+  .any-data-table-cell-selectable {
+    cursor: cell;
+    user-select: none;
+  }
+
+  .any-data-table-cell-selected {
+    background: color-mix(in srgb, var(--primary-color) 14%, var(--surface-card));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-color) 45%, transparent);
+  }
+
+  .any-data-table-control-cell {
+    width: 2.75rem;
+    padding-right: 0.25rem;
+    text-align: center;
+  }
+
+  .any-data-table-row-toggler,
+  .any-data-table-row-group-toggle,
+  .any-data-table-row-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color-secondary);
+    font: inherit;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .any-data-table-row-toggler:hover,
+  .any-data-table-row-group-toggle:hover,
+  .any-data-table-row-handle:hover {
+    background: var(--surface-hover);
+    color: var(--text-color);
+  }
+
+  .any-data-table-row-toggler:focus-visible,
+  .any-data-table-row-group-toggle:focus-visible,
+  .any-data-table-row-handle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
+  }
+
+  .any-data-table-row-handle {
+    border-radius: 6px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .any-data-table-row-handle svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .any-data-table-chevron {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.15s;
+  }
+
+  .any-data-table-chevron-open {
+    transform: rotate(90deg);
+  }
+
+  .any-data-table-row-dragging {
+    opacity: 0.55;
+  }
+
+  .any-data-table-row-dragging,
+  .any-data-table-row-dragging .any-data-table-row-handle {
+    cursor: grabbing;
+  }
+
+  .any-data-table-row-drop-before > td {
+    box-shadow: inset 0 2px 0 var(--primary-color);
+  }
+
+  .any-data-table-row-drop-after > td {
+    box-shadow: inset 0 -2px 0 var(--primary-color);
+  }
+
+  .any-data-table-row-expansion > td {
+    padding: 0.85rem var(--any-data-table-cell-padding-x) 1rem;
+    border-bottom: 1px solid var(--surface-border);
+    background: var(--surface-ground, var(--surface-hover));
+  }
+
+  .any-data-table-row-group-header > td {
+    padding: 0.55rem var(--any-data-table-cell-padding-x);
+    border-bottom: 1px solid var(--surface-border);
+    background: var(--surface-section, var(--surface-hover));
+    color: var(--text-color);
+    font-weight: 600;
+  }
+
+  .any-data-table-row-group-toggle {
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-right: 0.35rem;
+  }
+
+  .any-data-table-row-group-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .any-data-table-row-group-count {
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+    color: var(--text-color-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35rem;
+  }
+
+  .any-data-table-row-group-footer > td {
+    padding: 0.5rem var(--any-data-table-cell-padding-x);
+    border-bottom: 1px solid var(--surface-border);
+    color: var(--text-color-secondary);
+    font-size: 0.875em;
   }
 
   .any-data-table-select-all any-checkbox,
@@ -577,8 +714,36 @@
     --any-data-table-row-bg: transparent;
   }
 
-  .any-data-table-row-selectable:focus-visible {
+  .any-data-table-row:focus-visible,
+  .any-data-table-cell-selectable:focus-visible {
     outline: 1px dotted currentColor;
+  }
+
+  .any-data-table-cell-selected,
+  .any-data-table-row-contextmenu,
+  .any-data-table-row-drop-before > td,
+  .any-data-table-row-drop-after > td {
+    background: transparent;
+    box-shadow: none;
+    outline: 1px dashed currentColor;
+    outline-offset: -1px;
+  }
+
+  .any-data-table-row-toggler,
+  .any-data-table-row-group-toggle,
+  .any-data-table-row-handle,
+  .any-data-table-row-group-count {
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .any-data-table-row-expansion > td,
+  .any-data-table-row-group-header > td,
+  .any-data-table-row-group-footer > td {
+    border: 0;
+    background: transparent;
+    color: inherit;
   }
 
   .any-data-table-filter-menu-button,

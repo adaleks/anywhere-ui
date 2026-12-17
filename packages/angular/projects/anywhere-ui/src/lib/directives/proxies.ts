@@ -485,7 +485,7 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
 
 
 @ProxyCmp({
-  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
+  inputs: ['aggregateScope', 'anyStyle', 'columns', 'contextMenuSelection', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
   methods: ['getState', 'clearState', 'reload', 'setColumnVisible', 'setFilter', 'clearFilters', 'selectAll', 'clearSelection']
 })
 @Component({
@@ -493,8 +493,8 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
-  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'lazyLoad', 'stateRestore'],
+  inputs: ['aggregateScope', 'anyStyle', 'columns', 'contextMenuSelection', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
+  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'lazyLoad', 'stateRestore', 'rowClick', 'rowDblClick', 'rowContextMenu', 'cellSelectionChange', 'rowToggle', 'rowGroupToggle', 'rowReorder'],
   standalone: false
 })
 export class AnyDataTable {
@@ -507,6 +507,13 @@ export class AnyDataTable {
   @Output() columnVisibilityChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnVisibilityEvent>>();
   @Output() lazyLoad = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>();
   @Output() stateRestore = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>();
+  @Output() rowClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
+  @Output() rowDblClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
+  @Output() rowContextMenu = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>();
+  @Output() cellSelectionChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableCellSelectionEvent>>();
+  @Output() rowToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>();
+  @Output() rowGroupToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>();
+  @Output() rowReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -522,6 +529,12 @@ import type { DataTableFilterEvent as IAnyDataTableDataTableFilterEvent } from '
 import type { DataTableColumnVisibilityEvent as IAnyDataTableDataTableColumnVisibilityEvent } from '@anywhere-ui/core';
 import type { DataTableLazyLoadEvent as IAnyDataTableDataTableLazyLoadEvent } from '@anywhere-ui/core';
 import type { DataTableState as IAnyDataTableDataTableState } from '@anywhere-ui/core';
+import type { DataTableRowEvent as IAnyDataTableDataTableRowEvent } from '@anywhere-ui/core';
+import type { DataTableRowContextMenuEvent as IAnyDataTableDataTableRowContextMenuEvent } from '@anywhere-ui/core';
+import type { DataTableCellSelectionEvent as IAnyDataTableDataTableCellSelectionEvent } from '@anywhere-ui/core';
+import type { DataTableRowToggleEvent as IAnyDataTableDataTableRowToggleEvent } from '@anywhere-ui/core';
+import type { DataTableRowGroupToggleEvent as IAnyDataTableDataTableRowGroupToggleEvent } from '@anywhere-ui/core';
+import type { DataTableRowReorderEvent as IAnyDataTableDataTableRowReorderEvent } from '@anywhere-ui/core';
 
 export declare interface AnyDataTable extends Components.AnyDataTable {
   /**
@@ -560,6 +573,35 @@ filters change. Load the requested page into `value` and set `totalRecords`.
 sync its own controls (for example a global search input).
    */
   stateRestore: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>;
+  /**
+   * Emitted when a body row is clicked (not on a button, link or input inside it).
+   */
+  rowClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
+  /**
+   * Emitted when a body row is double-clicked.
+   */
+  rowDblClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
+  /**
+   * Emitted on a right-click or the context menu key on a row. Call
+`originalEvent.preventDefault()` and open a menu at `x`/`y`.
+   */
+  rowContextMenu: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>;
+  /**
+   * Emitted when the cell selection changes (`selectionMode="cell"`).
+   */
+  cellSelectionChange: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableCellSelectionEvent>>;
+  /**
+   * Emitted when a row is expanded or collapsed.
+   */
+  rowToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>;
+  /**
+   * Emitted when a row group is expanded or collapsed.
+   */
+  rowGroupToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>;
+  /**
+   * Emitted after a row was moved with its drag handle or the keyboard.
+   */
+  rowReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>;
 }
 
 
@@ -2821,6 +2863,29 @@ export declare interface DataTableBasic extends Components.DataTableBasic {}
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'data-table-cell-selection',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableCellSelection {
+  protected el: HTMLDataTableCellSelectionElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableCellSelection extends Components.DataTableCellSelection {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'data-table-columns',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -2861,6 +2926,29 @@ export class DataTableDensity {
 
 
 export declare interface DataTableDensity extends Components.DataTableDensity {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-expansion',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableExpansion {
+  protected el: HTMLDataTableExpansionElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableExpansion extends Components.DataTableExpansion {}
 
 
 @ProxyCmp({
@@ -3091,6 +3179,75 @@ export class DataTableRangeFilters {
 
 
 export declare interface DataTableRangeFilters extends Components.DataTableRangeFilters {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-reorder',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableReorder {
+  protected el: HTMLDataTableReorderElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableReorder extends Components.DataTableReorder {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-row-events',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableRowEvents {
+  protected el: HTMLDataTableRowEventsElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableRowEvents extends Components.DataTableRowEvents {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-row-group',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableRowGroup {
+  protected el: HTMLDataTableRowGroupElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableRowGroup extends Components.DataTableRowGroup {}
 
 
 @ProxyCmp({

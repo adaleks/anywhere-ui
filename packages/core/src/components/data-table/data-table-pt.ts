@@ -46,6 +46,16 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   row?: PTSection;
   /** A body cell. */
   cell?: PTSection;
+  /** The expand/collapse button of a row (column with `expander: true`). */
+  rowToggler?: PTSection;
+  /** The row below an expanded row that holds the `rowExpansion` content. */
+  rowExpansion?: PTSection;
+  /** The header row of a row group (`groupRowsBy`). */
+  rowGroupHeader?: PTSection;
+  /** The row after a row group (`groupFooter`). */
+  rowGroupFooter?: PTSection;
+  /** The drag handle of a row (column with `rowReorder: true`). */
+  rowReorderHandle?: PTSection;
   /** The selection cell/checkbox of a body row. */
   selection?: PTSection;
   /** The header cell holding the select-all checkbox. */

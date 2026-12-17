@@ -84,6 +84,7 @@ Type: `Promise<void>`
  - [contextmenu-basic](../app-showcase/pages/contextmenu/contextmenu-basic)
  - [contextmenu-examples](../app-showcase/pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../app-showcase/pages/contextmenu/contextmenu-table)
+ - [data-table-row-events](../app-showcase/pages/data-table/data-table-row-events)
 
 ### Depends on
 
@@ -96,6 +97,7 @@ graph TD;
   contextmenu-basic --> any-contextmenu
   contextmenu-examples --> any-contextmenu
   contextmenu-table --> any-contextmenu
+  data-table-row-events --> any-contextmenu
   style any-contextmenu fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

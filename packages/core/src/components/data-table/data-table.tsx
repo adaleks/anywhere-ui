@@ -37,7 +37,8 @@ import type {
 
 export interface DataTableColumn {
   field?: string;
-  header: string;
+  /** Header text. Expander and drag-handle columns may leave it out. */
+  header?: string;
   sortable?: boolean;
   /** Makes the column filterable (filter row input and/or filter menu). */
   filter?: boolean;
@@ -82,6 +83,76 @@ export interface DataTableColumn {
    * with `document.createElement`) or, in JSX/TSX, a virtual node.
    */
   body?: (row: any, column: DataTableColumn) => any;
+  /**
+   * Renders a toggle that expands the row's `rowExpansion` content below it.
+   * The column needs no `field`.
+   */
+  expander?: boolean;
+  /**
+   * Renders a drag handle that reorders the rows in `value` (pointer, or
+   * Arrow Up/Down on the focused handle). The column needs no `field`.
+   */
+  rowReorder?: boolean;
+}
+
+export interface DataTableRowEvent {
+  row: any;
+  /** Index of the row among the rendered rows of the page. */
+  rowIndex: number;
+  originalEvent: Event;
+}
+
+export interface DataTableRowContextMenuEvent extends DataTableRowEvent {
+  /**
+   * Where to open a menu: the pointer, or the row's bottom-left corner when
+   * the menu was opened from the keyboard. Pass to `any-contextmenu`'s `openAt()`.
+   */
+  x: number;
+  y: number;
+}
+
+/** A selected cell (`selectionMode="cell"`): the row and the column key. */
+export interface DataTableCellSelection {
+  row: any;
+  field: string;
+}
+
+export interface DataTableCellSelectionEvent {
+  /** Every selected cell after the change. */
+  selection: DataTableCellSelection[];
+  /** The cell that was clicked or activated. */
+  cell: DataTableCellSelection;
+  /** Whether that cell is now selected. */
+  selected: boolean;
+  originalEvent?: Event;
+}
+
+export interface DataTableRowToggleEvent {
+  row: any;
+  expanded: boolean;
+  /** Every expanded row after the change. */
+  expandedRows: any[];
+  originalEvent?: Event;
+}
+
+export interface DataTableRowGroupToggleEvent {
+  /** The `groupRowsBy` value of the group. */
+  group: any;
+  expanded: boolean;
+  /** Every expanded group value after the change. */
+  expandedRowGroups: any[];
+  originalEvent?: Event;
+}
+
+export interface DataTableRowReorderEvent {
+  row: any;
+  /** Index in `value` before the move. */
+  dragIndex: number;
+  /** Index in `value` after the move. */
+  dropIndex: number;
+  /** The reordered rows (also set as `value`). */
+  value: any[];
+  originalEvent?: Event;
 }
 
 let dataTableIds = 0;
@@ -164,8 +235,8 @@ export interface DataTableSelectionEvent {
   rows?: any[];
   /** Whether the affected rows were selected (`true`) or unselected (`false`). */
   selected?: boolean;
-  /** What caused the change. */
-  type?: "row" | "all" | "clear";
+  /** What caused the change: a row toggle, a Shift range, select-all or a clear. */
+  type?: "row" | "range" | "all" | "clear";
   /** The DOM event that triggered the change, when it came from user input. */
   originalEvent?: Event;
 }
@@ -188,6 +259,11 @@ export interface DataTableSelectionClearEvent {
  * @part filterChips - The bar of active filter chips (`showFilterChips`).
  * @part filterChip - One active filter chip.
  * @part sortBadge - The sort priority number of a column in a multiple sort.
+ * @part rowToggler - The expand/collapse button of a row (column with `expander: true`).
+ * @part rowExpansion - The row below an expanded row that holds the `rowExpansion` content.
+ * @part rowGroupHeader - The header row of a row group (`groupRowsBy`).
+ * @part rowGroupFooter - The row after a row group (`groupFooter`).
+ * @part rowReorderHandle - The drag handle of a row (column with `rowReorder: true`).
  * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
  * @slot empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.
  * When rows exist but the filters hide them all, `emptyFilterMessage` is shown instead.
@@ -200,8 +276,8 @@ export interface DataTableSelectionClearEvent {
 export class DataTable {
   @Element() private element: HTMLElement;
 
-  /** Rows to render. */
-  @Prop() value: any[] = [];
+  /** Rows to render. Row reordering replaces it with the reordered array. */
+  @Prop({ mutable: true }) value: any[] = [];
 
   /** Column definitions. */
   @Prop() columns: DataTableColumn[] = [];
@@ -218,11 +294,58 @@ export class DataTable {
   /** Shows the current page report in the paginator. */
   @Prop() showCurrentPageReport: boolean = false;
 
-  /** Enables single or multiple row selection. */
-  @Prop() selectionMode: "single" | "multiple" = null;
+  /**
+   * Row selection (`single` or `multiple`, where Shift+click selects a
+   * range) or `cell` selection, which also moves the keyboard focus cell by
+   * cell (arrow keys, Home/End, Ctrl+Home/End; Ctrl+click toggles a cell,
+   * Shift+click or Shift+arrow selects a block).
+   */
+  @Prop() selectionMode: "single" | "multiple" | "cell" = null;
 
-  /** Selected rows. */
+  /** Selected rows, or `{ row, field }` cells when `selectionMode` is `cell`. */
   @Prop({ mutable: true }) selection: any[] = [];
+
+  /**
+   * Extra classes of a body row. Rows live in the shadow root, so style the
+   * classes through `externalStyles` (or use `rowStyle`).
+   */
+  @Prop() rowClass: (row: any, rowIndex: number) => string = null;
+
+  /** Inline style of a body row. */
+  @Prop() rowStyle: (row: any, rowIndex: number) => Record<string, string> = null;
+
+  /** Rows whose `rowExpansion` content is shown (matched like the selection). */
+  @Prop({ mutable: true }) expandedRows: any[] = [];
+
+  /**
+   * Content below an expanded row: text, a DOM node or, in JSX/TSX, a virtual
+   * node. Add a column with `expander: true` for the toggle.
+   */
+  @Prop() rowExpansion: (row: any, rowIndex: number) => any = null;
+
+  /**
+   * Field that groups consecutive rows under a group header row. The rows are
+   * sorted by it first.
+   */
+  @Prop() groupRowsBy: string = null;
+
+  /** Content of a group header: defaults to the group value and its row count. */
+  @Prop() groupHeader: (group: any, rows: any[]) => any = null;
+
+  /** Content of a row after each group, for example a subtotal. */
+  @Prop() groupFooter: (group: any, rows: any[]) => any = null;
+
+  /** Lets the group headers collapse and expand their rows. */
+  @Prop() expandableRowGroups: boolean = false;
+
+  /**
+   * Expanded group values when `expandableRowGroups` is set; `null` expands
+   * every group.
+   */
+  @Prop({ mutable: true }) expandedRowGroups: any[] = null;
+
+  /** The row a context menu was opened for; it stays highlighted until cleared. */
+  @Prop({ mutable: true }) contextMenuSelection: any = null;
 
   /**
    * Property used to identify rows for selection. Set it when the row objects
@@ -403,8 +526,44 @@ export class DataTable {
    */
   @Event({ composed: false }) stateRestore: EventEmitter<DataTableState>;
 
+  /** Emitted when a body row is clicked (not on a button, link or input inside it). */
+  @Event({ composed: false }) rowClick: EventEmitter<DataTableRowEvent>;
+
+  /** Emitted when a body row is double-clicked. */
+  @Event({ composed: false }) rowDblClick: EventEmitter<DataTableRowEvent>;
+
+  /**
+   * Emitted on a right-click or the context menu key on a row. Call
+   * `originalEvent.preventDefault()` and open a menu at `x`/`y`.
+   */
+  @Event({ composed: false }) rowContextMenu: EventEmitter<DataTableRowContextMenuEvent>;
+
+  /** Emitted when the cell selection changes (`selectionMode="cell"`). */
+  @Event({ composed: false }) cellSelectionChange: EventEmitter<DataTableCellSelectionEvent>;
+
+  /** Emitted when a row is expanded or collapsed. */
+  @Event({ composed: false }) rowToggle: EventEmitter<DataTableRowToggleEvent>;
+
+  /** Emitted when a row group is expanded or collapsed. */
+  @Event({ composed: false }) rowGroupToggle: EventEmitter<DataTableRowGroupToggleEvent>;
+
+  /** Emitted after a row was moved with its drag handle or the keyboard. */
+  @Event({ composed: false }) rowReorder: EventEmitter<DataTableRowReorderEvent>;
+
   /** Index (within the visible rows) of the row that owns the roving tab stop. */
   @State() private focusedRowIndex = 0;
+
+  /** The cell that owns the roving tab stop in cell selection mode. */
+  @State() private focusedCell = { row: 0, col: 0 };
+
+  /** Where a dragged row would land: a visible row index and its side. */
+  @State() private dropIndicator: { index: number; after: boolean } = null;
+
+  /** The visible index of the row being dragged. */
+  @State() private draggingIndex: number = null;
+
+  /** Text for the polite live region (sorting, paging, moved rows). */
+  @State() private announcement = "";
 
   /** Field of the column whose filter menu is open. */
   @State() private menuField: string = null;
@@ -433,6 +592,15 @@ export class DataTable {
   private lazyTimer: ReturnType<typeof setTimeout> = null;
   private lastLazyRequest: string = null;
   private restoredState: DataTableState = null;
+  /** Key of the last toggled row: the start of a Shift+click range. */
+  private selectionAnchor: any = undefined;
+  /** The last selected cell: the corner of a Shift block. */
+  private cellAnchor: DataTableCellSelection = null;
+  /** Whether Shift was held when the pointer went down on a row. */
+  private pointerShift = false;
+  private drag: { row: any; startY: number; active: boolean } = null;
+  /** A row (and its part) to focus after the next render. */
+  private pendingFocus: { row: any; handle: boolean } = null;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -619,6 +787,17 @@ export class DataTable {
   }
 
   componentDidRender() {
+    if (this.pendingFocus) {
+      const { row, handle } = this.pendingFocus;
+      this.pendingFocus = null;
+      const index = this.visibleRows.indexOf(row);
+      const tr = this.element.shadowRoot?.querySelector<HTMLElement>(
+        `.any-data-table-row[data-row-index="${index}"]`
+      );
+      const target = handle ? tr?.querySelector<HTMLElement>(".any-data-table-row-handle") : tr;
+      if (index >= 0 && !handle) this.focusedRowIndex = index;
+      target?.focus();
+    }
     if (this.pendingMenuOpen && this.menuPanel && this.menuAnchor) {
       this.pendingMenuOpen = false;
       this.menuOverlay?.destroy();
@@ -733,7 +912,17 @@ export class DataTable {
 
   /** Stable id of a column: `key`, then `field`, then `header`. */
   private columnKey(column: DataTableColumn): string {
-    return column.key ?? column.field ?? column.header;
+    return (
+      column.key ??
+      column.field ??
+      column.header ??
+      (column.expander ? "__expander" : column.rowReorder ? "__reorder" : undefined)
+    );
+  }
+
+  /** Expander and drag-handle columns: no data, never hidden or filtered. */
+  private isControlColumn(column: DataTableColumn): boolean {
+    return !!(column.expander || column.rowReorder);
   }
 
   private get columnList(): DataTableColumn[] {
@@ -1005,7 +1194,16 @@ export class DataTable {
   }
 
   private get sortedRows(): any[] {
-    const metas = this.sortMetas;
+    // Grouped rows sort by the group field first, so each group is contiguous.
+    const metas = this.groupRowsBy
+      ? [
+          {
+            field: this.groupRowsBy,
+            order: this.sortMetas.find((meta) => meta.field === this.groupRowsBy)?.order ?? 1,
+          },
+          ...this.sortMetas.filter((meta) => meta.field !== this.groupRowsBy),
+        ]
+      : this.sortMetas;
     // In lazy mode the server already sorted `value`.
     if (this.lazy || !metas.length) return this.filteredRows;
     return [...this.filteredRows].sort((a, b) => {
@@ -1082,8 +1280,25 @@ export class DataTable {
     this.rowSelectionChange.emit(detail);
   }
 
+  /** Row selection with checkboxes (`single` or `multiple`). */
+  private get rowSelection(): boolean {
+    return this.selectionMode === "single" || this.selectionMode === "multiple";
+  }
+
+  private get cellMode(): boolean {
+    return this.selectionMode === "cell";
+  }
+
   private toggleRow(row: any, originalEvent?: Event) {
-    if (!this.selectionMode) return;
+    if (!this.rowSelection) return;
+    // Checkbox changes arrive as CustomEvents: use the Shift key of the pointer.
+    const shift =
+      originalEvent && "shiftKey" in originalEvent
+        ? (originalEvent as MouseEvent).shiftKey
+        : this.pointerShift;
+    this.pointerShift = false;
+    if (shift && this.selectionMode === "multiple" && this.selectRange(row, originalEvent)) return;
+    this.selectionAnchor = this.rowKey(row);
     const keys = this.selectedKeys();
     const key = this.rowKey(row);
     const selected = !keys.has(key);
@@ -1096,6 +1311,316 @@ export class DataTable {
         : this.selectionArray.filter((item) => this.rowKey(item) !== key);
     }
     this.emitSelection({ selection: next, row, selected, type: "row", originalEvent });
+  }
+
+  /**
+   * Shift+click / Shift+Space: selects every row between the last toggled row
+   * and this one (in the sorted, filtered order), keeping the selection.
+   */
+  private selectRange(row: any, originalEvent?: Event): boolean {
+    const rows = this.sortedRows;
+    const from = rows.findIndex((item) => this.rowKey(item) === this.selectionAnchor);
+    const to = rows.findIndex((item) => this.rowKey(item) === this.rowKey(row));
+    if (from < 0 || to < 0) return false;
+    const range = rows.slice(Math.min(from, to), Math.max(from, to) + 1);
+    const keys = this.selectedKeys();
+    const next = [...this.selectionArray, ...range.filter((item) => !keys.has(this.rowKey(item)))];
+    this.emitSelection({ selection: next, row, rows: range, selected: true, type: "range", originalEvent });
+    return true;
+  }
+
+  private sameRow(a: any, b: any): boolean {
+    return a !== undefined && b !== undefined && this.rowKey(a) === this.rowKey(b);
+  }
+
+  private isCellSelected(row: any, column: DataTableColumn): boolean {
+    const field = this.columnKey(column);
+    return this.selectionArray.some((cell) => cell?.field === field && this.sameRow(cell.row, row));
+  }
+
+  /**
+   * Cell selection: a click selects one cell, Ctrl/Meta+click toggles a cell,
+   * Shift selects the block between the last selected cell and this one.
+   */
+  private selectCell(row: any, column: DataTableColumn, originalEvent?: Event) {
+    if (!this.cellMode) return;
+    const field = this.columnKey(column);
+    const cell = { row, field };
+    const modifiers = (originalEvent ?? {}) as KeyboardEvent;
+    const cells = this.selectionArray.filter((item) => item && "field" in item && "row" in item);
+    let next: DataTableCellSelection[] = null;
+    let selected = true;
+    if (modifiers.shiftKey && this.cellAnchor) {
+      const rows = this.sortedRows;
+      const keys = this.visibleColumns.map((item) => this.columnKey(item));
+      const r1 = rows.findIndex((item) => this.sameRow(item, this.cellAnchor.row));
+      const r2 = rows.findIndex((item) => this.sameRow(item, row));
+      const c1 = keys.indexOf(this.cellAnchor.field);
+      const c2 = keys.indexOf(field);
+      if (r1 >= 0 && r2 >= 0 && c1 >= 0 && c2 >= 0) {
+        next = [];
+        for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) {
+          for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) {
+            next.push({ row: rows[r], field: keys[c] });
+          }
+        }
+      }
+    }
+    if (!next && (modifiers.ctrlKey || modifiers.metaKey)) {
+      selected = !this.isCellSelected(row, column);
+      next = selected
+        ? [...cells, cell]
+        : cells.filter((item) => !(item.field === field && this.sameRow(item.row, row)));
+      this.cellAnchor = cell;
+    }
+    if (!next) {
+      next = [cell];
+      this.cellAnchor = cell;
+    }
+    this.selection = next;
+    this.cellSelectionChange.emit({ selection: next, cell, selected, originalEvent });
+  }
+
+  /* ---------- Row expansion ---------- */
+
+  private isExpanded(row: any): boolean {
+    return (Array.isArray(this.expandedRows) ? this.expandedRows : []).some((item) =>
+      this.sameRow(item, row)
+    );
+  }
+
+  private toggleExpansion(row: any, originalEvent?: Event) {
+    const expanded = !this.isExpanded(row);
+    const current = Array.isArray(this.expandedRows) ? this.expandedRows : [];
+    const next = expanded ? [...current, row] : current.filter((item) => !this.sameRow(item, row));
+    this.expandedRows = next;
+    this.rowToggle.emit({ row, expanded, expandedRows: next, originalEvent });
+  }
+
+  /* ---------- Row groups ---------- */
+
+  private groupValue(row: any): any {
+    return this.valueAt(row, this.groupRowsBy);
+  }
+
+  /** Comparable form of a group value (dates by time). */
+  private groupKey(value: any): any {
+    return value instanceof Date ? value.getTime() : value;
+  }
+
+  private isGroupExpanded(value: any): boolean {
+    if (!this.expandableRowGroups || !Array.isArray(this.expandedRowGroups)) return true;
+    const key = this.groupKey(value);
+    return this.expandedRowGroups.some((item) => this.groupKey(item) === key);
+  }
+
+  private toggleGroup(value: any, originalEvent?: Event) {
+    const key = this.groupKey(value);
+    const all: any[] = [];
+    for (const row of this.sortedRows) {
+      const group = this.groupValue(row);
+      if (!all.some((item) => this.groupKey(item) === this.groupKey(group))) all.push(group);
+    }
+    const current = Array.isArray(this.expandedRowGroups) ? this.expandedRowGroups : all;
+    const expanded = !this.isGroupExpanded(value);
+    const next = expanded
+      ? [...current, value]
+      : current.filter((item) => this.groupKey(item) !== key);
+    this.expandedRowGroups = next;
+    this.rowGroupToggle.emit({ group: value, expanded, expandedRowGroups: next, originalEvent });
+  }
+
+  /* ---------- Row reordering ---------- */
+
+  /** Moves `row` before or after `target` in `value` and emits `rowReorder`. */
+  private moveRow(row: any, target: any, after: boolean, originalEvent?: Event): boolean {
+    const value = this.sourceRows;
+    const from = value.indexOf(row);
+    let to = value.indexOf(target);
+    if (from < 0 || to < 0 || row === target) return false;
+    if (after) to += 1;
+    if (from < to) to -= 1;
+    if (to === from) return false;
+    const next = [...value];
+    next.splice(from, 1);
+    next.splice(to, 0, row);
+    this.value = next;
+    this.rowReorder.emit({ row, dragIndex: from, dropIndex: to, value: next, originalEvent });
+    this.announce(`${this.rowName(row, from)} moved to position ${to + 1} of ${next.length}`);
+    return true;
+  }
+
+  /** Keyboard reordering: one step up or down in the displayed order. */
+  private moveRowBy(row: any, delta: number, originalEvent: Event, handle: boolean) {
+    const order = this.sortedRows;
+    const index = order.indexOf(row);
+    const target = order[index + delta];
+    if (index < 0 || target === undefined) return;
+    if (this.moveRow(row, target, delta > 0, originalEvent)) {
+      this.pendingFocus = { row, handle };
+    }
+  }
+
+  private onHandlePointerDown(event: PointerEvent, row: any) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    this.drag = { row, startY: event.clientY, active: false };
+  }
+
+  private onHandlePointerMove(event: PointerEvent) {
+    const drag = this.drag;
+    if (!drag) return;
+    if (!drag.active && Math.abs(event.clientY - drag.startY) < 4) return;
+    drag.active = true;
+    this.draggingIndex = this.visibleRows.indexOf(drag.row);
+    const root = this.element.shadowRoot as ShadowRoot & { elementFromPoint?: (x: number, y: number) => Element };
+    const under = root?.elementFromPoint?.(event.clientX, event.clientY) as HTMLElement;
+    const tr = under?.closest?.("tr.any-data-table-row") as HTMLElement;
+    if (!tr) {
+      this.dropIndicator = null;
+      return;
+    }
+    const rect = tr.getBoundingClientRect();
+    const index = Number(tr.getAttribute("data-row-index"));
+    const after = event.clientY > rect.top + rect.height / 2;
+    if (this.dropIndicator?.index !== index || this.dropIndicator?.after !== after) {
+      this.dropIndicator = { index, after };
+    }
+  }
+
+  private onHandlePointerUp(event: PointerEvent) {
+    const drag = this.drag;
+    const drop = this.dropIndicator;
+    this.endDrag();
+    if (!drag?.active || !drop) return;
+    const target = this.visibleRows[drop.index];
+    if (target !== undefined) this.moveRow(drag.row, target, drop.after, event);
+  }
+
+  private endDrag() {
+    this.drag = null;
+    this.dropIndicator = null;
+    this.draggingIndex = null;
+  }
+
+  private onHandleKeyDown(event: KeyboardEvent, row: any) {
+    if (event.key === "Escape" && this.drag) {
+      event.stopPropagation();
+      this.endDrag();
+      return;
+    }
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.moveRowBy(row, event.key === "ArrowUp" ? -1 : 1, event, true);
+  }
+
+  /* ---------- Row events ---------- */
+
+  private onRowClick(event: MouseEvent, row: any, rowIndex: number) {
+    if (this.isInteractiveTarget(event)) return;
+    this.rowClick.emit({ row, rowIndex, originalEvent: event });
+    if (this.rowSelection) this.toggleRow(row, event);
+  }
+
+  private onRowDblClick(event: MouseEvent, row: any, rowIndex: number) {
+    if (this.isInteractiveTarget(event)) return;
+    this.rowDblClick.emit({ row, rowIndex, originalEvent: event });
+  }
+
+  private onRowContextMenu(event: MouseEvent, row: any, rowIndex: number) {
+    this.contextMenuSelection = row;
+    let x = event.clientX;
+    let y = event.clientY;
+    // The context menu key reports no pointer position: anchor to the row.
+    if (!x && !y) {
+      const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+      x = rect.left + 16;
+      y = rect.bottom;
+    }
+    this.rowContextMenu.emit({ row, rowIndex, originalEvent: event, x, y });
+  }
+
+  /** Shift+click selects a range: keep the browser from selecting text. */
+  private onRowMouseDown(event: MouseEvent) {
+    this.pointerShift = event.shiftKey;
+    if (event.shiftKey && (this.selectionMode === "multiple" || this.cellMode)) {
+      event.preventDefault();
+    }
+  }
+
+  private announce(text: string) {
+    // Re-announce identical text by clearing it first.
+    this.announcement = this.announcement === text ? `${text}\u00a0` : text;
+  }
+
+  /* ---------- Cell navigation ---------- */
+
+  private focusCell(row: number, col: number) {
+    this.focusedCell = { row, col };
+    const td = this.element.shadowRoot?.querySelector<HTMLElement>(
+      `.any-data-table-row[data-row-index="${row}"] > td[data-col-index="${col}"]`
+    );
+    td?.focus();
+  }
+
+  private onCellKeyDown(
+    event: KeyboardEvent,
+    row: any,
+    rowIndex: number,
+    column: DataTableColumn,
+    colIndex: number
+  ) {
+    if (event.target !== event.currentTarget) return;
+    const rendered = Array.from(
+      this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-row") || []
+    ).map((tr) => Number(tr.getAttribute("data-row-index")));
+    const position = rendered.indexOf(rowIndex);
+    const lastCol = this.visibleColumns.length - 1;
+    let r = position;
+    let c = colIndex;
+    switch (event.key) {
+      case "ArrowRight":
+        c = Math.min(lastCol, c + 1);
+        break;
+      case "ArrowLeft":
+        c = Math.max(0, c - 1);
+        break;
+      case "ArrowDown":
+        r = Math.min(rendered.length - 1, r + 1);
+        break;
+      case "ArrowUp":
+        r = Math.max(0, r - 1);
+        break;
+      case "Home":
+        if (event.ctrlKey || event.metaKey) r = 0;
+        c = 0;
+        break;
+      case "End":
+        if (event.ctrlKey || event.metaKey) r = rendered.length - 1;
+        c = lastCol;
+        break;
+      case " ":
+      case "Enter":
+        event.preventDefault();
+        if (column.expander) this.toggleExpansion(row, event);
+        else this.selectCell(row, column, event);
+        return;
+      default:
+        return;
+    }
+    event.preventDefault();
+    const nextIndex = rendered[r];
+    if (nextIndex === undefined) return;
+    this.focusCell(nextIndex, c);
+    // Shift+arrow grows the block from the anchor cell.
+    if (event.shiftKey && event.key.startsWith("Arrow")) {
+      const nextRow = this.visibleRows[nextIndex];
+      const nextColumn = this.visibleColumns[c];
+      if (!this.cellAnchor) this.cellAnchor = { row, field: this.columnKey(column) };
+      if (nextRow !== undefined && nextColumn) this.selectCell(nextRow, nextColumn, event);
+    }
   }
 
   private toggleAll(selected: boolean, originalEvent?: Event) {
@@ -1158,10 +1683,15 @@ export class DataTable {
     this.toggleAll(event.detail.checked, event);
   };
 
-  private rowLabel(row: any, rowIndex: number): string {
-    const first = this.visibleColumns[0];
+  /** A short name of a row for labels: its first text column, or its position. */
+  private rowName(row: any, rowIndex: number): string {
+    const first = this.visibleColumns.find((column) => column.field);
     const text = first ? this.cellText(row, first).trim() : "";
-    return text ? `Select ${text}` : `Select row ${rowIndex + 1}`;
+    return text || `row ${rowIndex + 1}`;
+  }
+
+  private rowLabel(row: any, rowIndex: number): string {
+    return `Select ${this.rowName(row, rowIndex)}`;
   }
 
   private isInteractiveTarget(event: Event): boolean {
@@ -1171,36 +1701,54 @@ export class DataTable {
     );
   }
 
-  private onRowKeyDown(event: KeyboardEvent, row: any, rowIndex: number) {
+  private onRowKeyDown(event: KeyboardEvent, row: any) {
     if (event.target !== event.currentTarget) return;
+    // Only rendered rows: collapsed groups leave gaps in the indexes.
     const rows = Array.from(
       this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-row") || []
     );
-    let nextIndex: number = null;
+    const position = rows.indexOf(event.currentTarget as HTMLElement);
+    const expandable = this.visibleColumns.some((column) => column.expander);
+    let next: number = null;
     switch (event.key) {
       case " ":
       case "Enter":
         event.preventDefault();
-        this.toggleRow(row, event);
+        if (this.rowSelection) this.toggleRow(row, event);
+        else if (expandable) this.toggleExpansion(row, event);
+        return;
+      case "ArrowRight":
+      case "ArrowLeft":
+        if (!expandable || this.isExpanded(row) === (event.key === "ArrowRight")) return;
+        event.preventDefault();
+        this.toggleExpansion(row, event);
         return;
       case "ArrowDown":
-        nextIndex = Math.min(rows.length - 1, rowIndex + 1);
+      case "ArrowUp": {
+        const delta = event.key === "ArrowDown" ? 1 : -1;
+        if (event.altKey) {
+          if (!this.visibleColumns.some((column) => column.rowReorder)) return;
+          event.preventDefault();
+          this.moveRowBy(row, delta, event, false);
+          return;
+        }
+        next = Math.min(rows.length - 1, Math.max(0, position + delta));
         break;
-      case "ArrowUp":
-        nextIndex = Math.max(0, rowIndex - 1);
-        break;
+      }
       case "Home":
-        nextIndex = 0;
+        next = 0;
         break;
       case "End":
-        nextIndex = rows.length - 1;
+        next = rows.length - 1;
         break;
       default:
         return;
     }
     event.preventDefault();
-    this.focusedRowIndex = nextIndex;
-    rows[nextIndex]?.focus();
+    const target = rows[next];
+    if (!target) return;
+    this.focusedRowIndex = Number(target.getAttribute("data-row-index"));
+    target.focus();
   }
 
   private toggleSort(column: DataTableColumn, event?: MouseEvent) {
@@ -1222,6 +1770,11 @@ export class DataTable {
       this.multiSortMeta = next;
       const meta = next.find((item) => item.field === field);
       this.sortChange.emit({ field, order: meta ? meta.order : null, multiSortMeta: next });
+      this.announce(
+        meta
+          ? `Sorted by ${column.header}, ${meta.order === 1 ? "ascending" : "descending"}`
+          : `${column.header} removed from the sort`
+      );
       return;
     }
     if (this.sortField === field) {
@@ -1231,13 +1784,16 @@ export class DataTable {
       this.sortOrder = 1;
     }
     this.sortChange.emit({ field, order: this.sortOrder });
+    this.announce(`Sorted by ${column.header}, ${this.sortOrder === 1 ? "ascending" : "descending"}`);
   }
 
   private changePage(event: CustomEvent) {
     this.page = event.detail.page;
     this.rows = event.detail.rows;
     this.focusedRowIndex = 0;
+    this.focusedCell = { row: 0, col: this.focusedCell.col };
     this.pageChange.emit(event.detail);
+    this.announce(`Page ${event.detail.page} of ${event.detail.pageCount ?? this.pageCount}`);
   }
 
   private section(name: string, state: Record<string, unknown> = {}) {
@@ -1631,7 +2187,9 @@ export class DataTable {
   private renderColumnChooser(visibleColumns: DataTableColumn[]) {
     if (!this.showColumnChooser) return null;
     const chooserPT = this.section("columnChooser", { open: this.chooserOpen });
-    const hideable = this.columnList.filter((column) => column.hideable !== false);
+    const hideable = this.columnList.filter(
+      (column) => column.hideable !== false && !this.isControlColumn(column)
+    );
     const lastVisible = visibleColumns.length <= 1;
     return (
       <div
@@ -1690,6 +2248,297 @@ export class DataTable {
       label && <span class="any-data-table-footer-label">{label}</span>,
       <span class="any-data-table-footer-value">{text}</span>,
     ];
+  }
+
+  /** The data rows that are rendered: rows of collapsed groups are left out. */
+  private get renderedRows(): { row: any; index: number }[] {
+    const rows = this.visibleRows.map((row, index) => ({ row, index }));
+    if (!this.groupRowsBy || !this.expandableRowGroups) return rows;
+    return rows.filter(({ row }) => this.isGroupExpanded(this.groupValue(row)));
+  }
+
+  /** Every filtered row of a group (the page's rows in lazy mode). */
+  private groupRows(value: any): any[] {
+    const key = this.groupKey(value);
+    return this.sortedRows.filter((row) => this.groupKey(this.groupValue(row)) === key);
+  }
+
+  private renderGroupHeader(value: any, colspan: number) {
+    const expandable = this.expandableRowGroups;
+    const expanded = this.isGroupExpanded(value);
+    const rows = this.groupRows(value);
+    const label = value == null || value === "" ? "(empty)" : value instanceof Date ? value.toLocaleDateString() : String(value);
+    const groupHeaderPT = this.section("rowGroupHeader", { group: value, expanded, rows });
+    const content = this.groupHeader
+      ? this.renderBody(this.groupHeader(value, rows))
+      : [
+          <span class="any-data-table-row-group-label">{label}</span>,
+          <span class="any-data-table-row-group-count">{rows.length}</span>,
+        ];
+    return (
+      <tr
+        {...groupHeaderPT.attrs}
+        part={classNames("rowGroupHeader", groupHeaderPT.part)}
+        class={classNames("any-data-table-row-group-header", groupHeaderPT.class)}
+        style={groupHeaderPT.style}
+      >
+        <td colSpan={colspan} class="any-data-table-row-group-cell">
+          {expandable ? (
+            <button
+              type="button"
+              class="any-data-table-row-group-toggle"
+              aria-expanded={String(expanded)}
+              aria-label={`${expanded ? "Collapse" : "Expand"} group ${label}, ${rows.length} ${rows.length === 1 ? "row" : "rows"}`}
+              onClick={(event) => this.toggleGroup(value, event)}
+            >
+              {this.renderChevron(expanded)}
+            </button>
+          ) : null}
+          <span class="any-data-table-row-group-content">{content}</span>
+        </td>
+      </tr>
+    );
+  }
+
+  private renderGroupFooter(value: any, colspan: number) {
+    if (!this.groupFooter || !this.isGroupExpanded(value)) return null;
+    const rows = this.groupRows(value);
+    const groupFooterPT = this.section("rowGroupFooter", { group: value, rows });
+    return (
+      <tr
+        {...groupFooterPT.attrs}
+        part={classNames("rowGroupFooter", groupFooterPT.part)}
+        class={classNames("any-data-table-row-group-footer", groupFooterPT.class)}
+        style={groupFooterPT.style}
+      >
+        <td colSpan={colspan}>{this.renderBody(this.groupFooter(value, rows))}</td>
+      </tr>
+    );
+  }
+
+  private renderChevron(expanded: boolean) {
+    return (
+      <svg
+        class={classNames("any-data-table-chevron", expanded && "any-data-table-chevron-open")}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 6l6 6-6 6" />
+      </svg>
+    );
+  }
+
+  /** Content of an expander or drag-handle cell. */
+  private renderControlCell(column: DataTableColumn, row: any, rowIndex: number) {
+    const name = this.rowName(row, rowIndex);
+    if (column.expander) {
+      const expanded = this.isExpanded(row);
+      const togglerPT = this.section("rowToggler", { row, rowIndex, expanded });
+      return (
+        <button
+          type="button"
+          {...togglerPT.attrs}
+          part={classNames("rowToggler", togglerPT.part)}
+          class={classNames("any-data-table-row-toggler", togglerPT.class)}
+          style={togglerPT.style}
+          tabindex={this.cellMode ? -1 : undefined}
+          aria-expanded={String(expanded)}
+          aria-label={`${expanded ? "Collapse" : "Expand"} ${name}`}
+          onClick={(event) => {
+            event.stopPropagation();
+            this.toggleExpansion(row, event);
+          }}
+        >
+          {this.renderChevron(expanded)}
+        </button>
+      );
+    }
+    const handlePT = this.section("rowReorderHandle", { row, rowIndex });
+    return (
+      <span
+        {...handlePT.attrs}
+        part={classNames("rowReorderHandle", handlePT.part)}
+        class={classNames("any-data-table-row-handle", handlePT.class)}
+        style={handlePT.style}
+        role="button"
+        tabindex={this.cellMode ? -1 : 0}
+        aria-label={`Move ${name}`}
+        aria-roledescription="drag handle"
+        aria-describedby="any-data-table-reorder-help"
+        data-any-no-select
+        onPointerDown={(event) => this.onHandlePointerDown(event, row)}
+        onPointerMove={(event) => this.onHandlePointerMove(event)}
+        onPointerUp={(event) => this.onHandlePointerUp(event)}
+        onPointerCancel={() => this.endDrag()}
+        onKeyDown={(event) => this.onHandleKeyDown(event, row)}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="9" cy="6" r="1.6" />
+          <circle cx="15" cy="6" r="1.6" />
+          <circle cx="9" cy="12" r="1.6" />
+          <circle cx="15" cy="12" r="1.6" />
+          <circle cx="9" cy="18" r="1.6" />
+          <circle cx="15" cy="18" r="1.6" />
+        </svg>
+      </span>
+    );
+  }
+
+  private renderBodyRows(
+    visibleColumns: DataTableColumn[],
+    showSelection: boolean,
+    keys: Set<any>,
+    colspan: number
+  ) {
+    const rendered = this.renderedRows;
+    const indexes = rendered.map((item) => item.index);
+    const tabRow = indexes.includes(this.focusedRowIndex) ? this.focusedRowIndex : indexes[0];
+    const tabCellRow = indexes.includes(this.focusedCell.row) ? this.focusedCell.row : indexes[0];
+    const tabCellCol = Math.min(this.focusedCell.col, visibleColumns.length - 1);
+    const rowFocusable =
+      showSelection || visibleColumns.some((column) => this.isControlColumn(column));
+    const out = [];
+    const grouped = !!this.groupRowsBy;
+    const visibleRows = this.visibleRows;
+    let previousGroup: any = undefined;
+    let first = true;
+
+    visibleRows.forEach((row, rowIndex) => {
+      if (grouped) {
+        const value = this.groupValue(row);
+        const key = this.groupKey(value);
+        if (first || key !== this.groupKey(previousGroup)) {
+          if (!first) out.push(this.renderGroupFooter(previousGroup, colspan));
+          out.push(this.renderGroupHeader(value, colspan));
+          previousGroup = value;
+          first = false;
+        }
+        if (!this.isGroupExpanded(value)) return;
+      }
+      const selected = showSelection && this.isSelected(row, keys);
+      const expanded = this.isExpanded(row);
+      const rowPT = this.section("row", { row, selected, rowIndex, expanded });
+      const selectionPT = this.section("selection", { row, selected, rowIndex });
+      const drop = this.dropIndicator?.index === rowIndex ? this.dropIndicator : null;
+      out.push(
+        <tr
+          {...rowPT.attrs}
+          part={classNames("row", rowPT.part)}
+          class={classNames(
+            "any-data-table-row",
+            showSelection && "any-data-table-row-selectable",
+            selected && "any-data-table-row-selected",
+            this.sameRow(this.contextMenuSelection, row) && "any-data-table-row-contextmenu",
+            this.draggingIndex === rowIndex && "any-data-table-row-dragging",
+            drop && (drop.after ? "any-data-table-row-drop-after" : "any-data-table-row-drop-before"),
+            this.rowClass?.(row, rowIndex),
+            rowPT.class
+          )}
+          style={mergeStyles(this.rowStyle?.(row, rowIndex) || undefined, rowPT.style)}
+          data-row-index={rowIndex}
+          tabindex={rowFocusable && !this.cellMode ? (rowIndex === tabRow ? 0 : -1) : undefined}
+          aria-selected={showSelection ? String(selected) : undefined}
+          aria-expanded={
+            visibleColumns.some((column) => column.expander) ? String(expanded) : undefined
+          }
+          onFocus={(event) => {
+            if (event.target === event.currentTarget) this.focusedRowIndex = rowIndex;
+          }}
+          onKeyDown={(event) => {
+            if (rowFocusable && !this.cellMode) this.onRowKeyDown(event, row);
+          }}
+          onMouseDown={(event) => this.onRowMouseDown(event)}
+          onClick={(event) => this.onRowClick(event, row, rowIndex)}
+          onDblClick={(event) => this.onRowDblClick(event, row, rowIndex)}
+          onContextMenu={(event) => this.onRowContextMenu(event, row, rowIndex)}
+        >
+          {showSelection && (
+            <td
+              {...selectionPT.attrs}
+              part={classNames("selection", selectionPT.part)}
+              class={classNames("any-data-table-selection-cell", selectionPT.class)}
+              style={selectionPT.style}
+            >
+              <any-checkbox
+                binary
+                checked={selected}
+                anyTabIndex={-1}
+                pt={{ input: { "aria-label": this.rowLabel(row, rowIndex) } }}
+                onValueChange={this.onRowCheckboxChange}
+              ></any-checkbox>
+            </td>
+          )}
+          {visibleColumns.map((column, colIndex) => {
+            const control = this.isControlColumn(column);
+            const cellSelected = this.cellMode && !control && this.isCellSelected(row, column);
+            const cellPT = this.section("cell", { row, column, rowIndex, selected: cellSelected });
+            return (
+              <td
+                {...cellPT.attrs}
+                part={classNames("cell", cellPT.part)}
+                class={classNames(
+                  "any-data-table-cell",
+                  control && "any-data-table-control-cell",
+                  this.cellMode && !control && "any-data-table-cell-selectable",
+                  cellSelected && "any-data-table-cell-selected",
+                  cellPT.class
+                )}
+                style={mergeStyles({ textAlign: column.align }, cellPT.style)}
+                data-col-index={colIndex}
+                tabindex={
+                  this.cellMode
+                    ? rowIndex === tabCellRow && colIndex === tabCellCol
+                      ? 0
+                      : -1
+                    : undefined
+                }
+                aria-selected={this.cellMode && !control ? String(cellSelected) : undefined}
+                onFocus={(event) => {
+                  if (this.cellMode && event.target === event.currentTarget) {
+                    this.focusedCell = { row: rowIndex, col: colIndex };
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (this.cellMode) this.onCellKeyDown(event, row, rowIndex, column, colIndex);
+                }}
+                onClick={(event) => {
+                  if (!this.cellMode || control || this.isInteractiveTarget(event)) return;
+                  // Shift+mousedown is prevented (no text selection), so focus here.
+                  (event.currentTarget as HTMLElement).focus();
+                  this.selectCell(row, column, event);
+                }}
+              >
+                {control
+                  ? this.renderControlCell(column, row, rowIndex)
+                  : column.body
+                    ? this.renderBody(column.body(row, column))
+                    : this.cellText(row, column)}
+              </td>
+            );
+          })}
+        </tr>
+      );
+      if (expanded && this.rowExpansion) {
+        const expansionPT = this.section("rowExpansion", { row, rowIndex });
+        out.push(
+          <tr
+            {...expansionPT.attrs}
+            part={classNames("rowExpansion", expansionPT.part)}
+            class={classNames("any-data-table-row-expansion", expansionPT.class)}
+            style={expansionPT.style}
+          >
+            <td colSpan={colspan}>{this.renderBody(this.rowExpansion(row, rowIndex))}</td>
+          </tr>
+        );
+      }
+    });
+    if (grouped && !first) out.push(this.renderGroupFooter(previousGroup, colspan));
+    return out;
   }
 
   private renderFooter(visibleColumns: DataTableColumn[], showSelection: boolean) {
@@ -1839,7 +2688,7 @@ export class DataTable {
     const headerPT = this.section("header");
     const bodyPT = this.section("body");
     const paginatorPT = this.section("paginator");
-    const showSelection = !!this.selectionMode;
+    const showSelection = this.rowSelection;
     const multiple = this.selectionMode === "multiple";
     const keys = this.selectedKeys();
     const visibleRows = this.visibleRows;
@@ -1852,7 +2701,6 @@ export class DataTable {
       checked: allSelected,
       indeterminate: someSelected,
     });
-    const tabRow = Math.min(this.focusedRowIndex, Math.max(0, visibleRows.length - 1));
     const visibleColumns = this.visibleColumns;
     const colspan = visibleColumns.length + (showSelection ? 1 : 0);
     const hasFilters =
@@ -1897,6 +2745,8 @@ export class DataTable {
               tablePT.class
             )}
             aria-busy={this.loading ? "true" : undefined}
+            role={this.cellMode ? "grid" : undefined}
+            aria-multiselectable={this.cellMode ? "true" : undefined}
           >
             <thead
               {...headerPT.attrs}
@@ -2047,8 +2897,12 @@ export class DataTable {
                               </span>
                             </span>
                           </button>
-                        ) : (
+                        ) : column.header || !this.isControlColumn(column) ? (
                           <span>{column.header}</span>
+                        ) : (
+                          <span class="any-sr-only">
+                            {column.expander ? "Row details" : "Reorder"}
+                          </span>
                         )}
                         {this.showsFilterMenu(column) &&
                           this.renderFilterMenuButton(column)}
@@ -2093,87 +2947,7 @@ export class DataTable {
             >
               {this.loading && this.renderLoadingRows(visibleColumns, showSelection)}
               {!this.loading &&
-                visibleRows.map((row, rowIndex) => {
-                  const selected = this.isSelected(row, keys);
-                  const rowPT = this.section("row", { row, selected, rowIndex });
-                  const selectionPT = this.section("selection", {
-                    row,
-                    selected,
-                    rowIndex,
-                  });
-                  return (
-                    <tr
-                      {...rowPT.attrs}
-                      part={classNames("row", rowPT.part)}
-                      class={classNames(
-                        "any-data-table-row",
-                        showSelection && "any-data-table-row-selectable",
-                        selected && "any-data-table-row-selected",
-                        rowPT.class
-                      )}
-                      data-row-index={rowIndex}
-                      tabindex={
-                        showSelection ? (rowIndex === tabRow ? 0 : -1) : undefined
-                      }
-                      aria-selected={showSelection ? String(selected) : undefined}
-                      onFocus={(event) => {
-                        if (showSelection && event.target === event.currentTarget) {
-                          this.focusedRowIndex = rowIndex;
-                        }
-                      }}
-                      onKeyDown={(event) => {
-                        if (showSelection) this.onRowKeyDown(event, row, rowIndex);
-                      }}
-                      onClick={(event) => {
-                        if (this.isInteractiveTarget(event)) return;
-                        this.toggleRow(row, event);
-                      }}
-                    >
-                      {showSelection && (
-                        <td
-                          {...selectionPT.attrs}
-                          part={classNames("selection", selectionPT.part)}
-                          class={classNames(
-                            "any-data-table-selection-cell",
-                            selectionPT.class
-                          )}
-                          style={selectionPT.style}
-                        >
-                          <any-checkbox
-                            binary
-                            checked={selected}
-                            anyTabIndex={-1}
-                            pt={{
-                              input: {
-                                "aria-label": this.rowLabel(row, rowIndex),
-                              },
-                            }}
-                            onValueChange={this.onRowCheckboxChange}
-                          ></any-checkbox>
-                        </td>
-                      )}
-                      {visibleColumns.map((column) => {
-                        const cellPT = this.section("cell", {
-                          row,
-                          column,
-                          rowIndex,
-                        });
-                        return (
-                          <td
-                            {...cellPT.attrs}
-                            part={classNames("cell", cellPT.part)}
-                            class={classNames("any-data-table-cell", cellPT.class)}
-                            style={{ textAlign: column.align }}
-                          >
-                            {column.body
-                              ? this.renderBody(column.body(row, column))
-                              : this.cellText(row, column)}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
+                this.renderBodyRows(visibleColumns, showSelection, keys, colspan)}
               {!this.loading && !visibleRows.length && this.renderEmpty(colspan)}
             </tbody>
             {this.renderFooter(visibleColumns, showSelection)}
@@ -2182,9 +2956,19 @@ export class DataTable {
         <span class="any-sr-only any-data-table-loading-status" aria-live="polite">
           {this.loading ? "Loading rows…" : ""}
         </span>
-        {showSelection && (
+        {(showSelection || this.cellMode) && (
           <span class="any-sr-only" aria-live="polite">
-            {`${keys.size} ${keys.size === 1 ? "row" : "rows"} selected`}
+            {this.cellMode
+              ? `${this.selectionArray.length} ${this.selectionArray.length === 1 ? "cell" : "cells"} selected`
+              : `${keys.size} ${keys.size === 1 ? "row" : "rows"} selected`}
+          </span>
+        )}
+        <span class="any-sr-only any-data-table-announcement" aria-live="polite">
+          {this.announcement}
+        </span>
+        {visibleColumns.some((column) => column.rowReorder) && (
+          <span id="any-data-table-reorder-help" class="any-sr-only">
+            Press Arrow Up or Arrow Down to move the row.
           </span>
         )}
         <span class="any-sr-only any-data-table-filter-status" aria-live="polite">

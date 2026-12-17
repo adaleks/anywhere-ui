@@ -34,6 +34,7 @@ table.value = rows;
 table.selectionMode = "multiple";
 table.dataKey = "name";
 
+// Shift+click selects a range: event.detail.type is "range".
 table.addEventListener("rowSelectionChange", (event) => {
   console.log("selected rows", event.detail.selection);
 });`,
@@ -46,7 +47,9 @@ table.addEventListener("rowSelectionChange", (event) => {
           <app-docsectiontext textTitle={this.textTitle} textId={this.textId}>
             <p>
               Enable single or multiple selection. Use <code>dataKey</code> so
-              selected rows stay identified after sorting or filtering.
+              selected rows stay identified after sorting or filtering. In multiple mode
+              Shift+click (or Shift+Space on a focused row) selects every row between the last
+              toggled row and this one.
             </p>
           </app-docsectiontext>
           <div class="full-card">

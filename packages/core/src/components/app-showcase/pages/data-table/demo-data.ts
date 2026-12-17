@@ -243,3 +243,69 @@ export const EMPLOYEE_COLUMNS = [
     body: (row: any) => row.salary.toLocaleString(),
   },
 ];
+
+/* ---------- Row events, expansion, groups and reordering ---------- */
+
+/** Projects with details for the row expansion and row events demos. */
+export const PROJECT_ROWS = [
+  { id: 1, name: "Analytical Engine", lead: "Ada Lovelace", status: "Active", budget: 120000, tasks: ["Card reader", "Mill design", "Notes G"] },
+  { id: 2, name: "COBOL", lead: "Grace Hopper", status: "Active", budget: 98000, tasks: ["Compiler", "Standard library"] },
+  { id: 3, name: "Kernel", lead: "Linus Torvalds", status: "Paused", budget: 45000, tasks: ["Scheduler", "File systems", "Drivers", "Release"] },
+  { id: 4, name: "Apollo Guidance", lead: "Margaret Hamilton", status: "Active", budget: 210000, tasks: ["Priority display", "Restart logic"] },
+  { id: 5, name: "Bombe", lead: "Alan Turing", status: "Done", budget: 64000, tasks: ["Rotor wiring", "Menus"] },
+];
+
+export const PROJECT_COLUMNS = [
+  { field: "name", header: "Project", sortable: true },
+  { field: "lead", header: "Lead", sortable: true },
+  { field: "status", header: "Status" },
+  { field: "budget", header: "Budget", align: "right" as const, sortable: true, body: (row: any) => "$" + row.budget.toLocaleString() },
+];
+
+/** Staff grouped by team in the row groups demo. */
+export const STAFF_ROWS = [
+  { name: "Ada Lovelace", team: "Engineering", role: "Lead", salary: 128000 },
+  { name: "Linus Torvalds", team: "Engineering", role: "Developer", salary: 112000 },
+  { name: "Ken Thompson", team: "Engineering", role: "Developer", salary: 109000 },
+  { name: "Grace Hopper", team: "Operations", role: "Lead", salary: 121000 },
+  { name: "Katherine Johnson", team: "Operations", role: "Analyst", salary: 94000 },
+  { name: "Margaret Hamilton", team: "Research", role: "Lead", salary: 131000 },
+  { name: "Alan Turing", team: "Research", role: "Scientist", salary: 117000 },
+];
+
+export const STAFF_COLUMNS = [
+  { field: "name", header: "Name" },
+  { field: "role", header: "Role" },
+  { field: "salary", header: "Salary", align: "right" as const, body: (row: any) => row.salary.toLocaleString() },
+];
+
+/** Monthly sales for the cell selection demo. */
+export const SALES_ROWS = [
+  { region: "North", jan: 120, feb: 135, mar: 150, apr: 142 },
+  { region: "South", jan: 98, feb: 104, mar: 117, apr: 125 },
+  { region: "East", jan: 143, feb: 139, mar: 158, apr: 166 },
+  { region: "West", jan: 87, feb: 92, mar: 101, apr: 99 },
+];
+
+export const SALES_COLUMNS = [
+  { field: "region", header: "Region" },
+  { field: "jan", header: "Jan", align: "right" as const },
+  { field: "feb", header: "Feb", align: "right" as const },
+  { field: "mar", header: "Mar", align: "right" as const },
+  { field: "apr", header: "Apr", align: "right" as const },
+];
+
+/** Release checklist for the row reorder demo. */
+export const CHECKLIST_ROWS = [
+  { id: 1, step: "Freeze the branch", owner: "Ada" },
+  { id: 2, step: "Run the full test suite", owner: "Grace" },
+  { id: 3, step: "Update the changelog", owner: "Linus" },
+  { id: 4, step: "Tag the release", owner: "Margaret" },
+  { id: 5, step: "Publish packages", owner: "Alan" },
+];
+
+export const CHECKLIST_COLUMNS = [
+  { rowReorder: true },
+  { field: "step", header: "Step" },
+  { field: "owner", header: "Owner" },
+];

@@ -1324,6 +1324,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "contextMenuSelection",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ]
+      },
+      {
         "name": "dataKey",
         "type": "string",
         "default": "null",
@@ -1359,6 +1368,33 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "expandableRowGroups",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "expandedRowGroups",
+        "type": "any[]",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any[]"
+        ]
+      },
+      {
+        "name": "expandedRows",
+        "type": "any[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "any[]"
         ]
       },
       {
@@ -1402,6 +1438,33 @@ export const COMPONENT_API = {
         "name": "globalFilter",
         "type": "string",
         "default": "\"\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "groupFooter",
+        "type": "(group: any, rows: any[]) => any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(group: any, rows: any[]) => any"
+        ]
+      },
+      {
+        "name": "groupHeader",
+        "type": "(group: any, rows: any[]) => any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(group: any, rows: any[]) => any"
+        ]
+      },
+      {
+        "name": "groupRowsBy",
+        "type": "string",
+        "default": "null",
         "optional": false,
         "values": [
           "string"
@@ -1480,6 +1543,33 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "rowClass",
+        "type": "(row: any, rowIndex: number) => string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(row: any, rowIndex: number) => string"
+        ]
+      },
+      {
+        "name": "rowExpansion",
+        "type": "(row: any, rowIndex: number) => any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(row: any, rowIndex: number) => any"
+        ]
+      },
+      {
+        "name": "rowStyle",
+        "type": "(row: any, rowIndex: number) => Record<string, string>",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(row: any, rowIndex: number) => Record<string, string>"
+        ]
+      },
+      {
         "name": "rows",
         "type": "number",
         "default": "10",
@@ -1527,10 +1617,11 @@ export const COMPONENT_API = {
       },
       {
         "name": "selectionMode",
-        "type": "\"multiple\" | \"single\"",
+        "type": "\"cell\" | \"multiple\" | \"single\"",
         "default": "null",
         "optional": false,
         "values": [
+          "string",
           "string",
           "string"
         ]
@@ -1667,11 +1758,18 @@ export const COMPONENT_API = {
     ],
     "events": [
       "aOnSelectionClear",
+      "cellSelectionChange",
       "columnVisibilityChange",
       "filterChange",
       "lazyLoad",
       "pageChange",
+      "rowClick",
+      "rowContextMenu",
+      "rowDblClick",
+      "rowGroupToggle",
+      "rowReorder",
       "rowSelectionChange",
+      "rowToggle",
       "sortChange",
       "stateRestore"
     ]
