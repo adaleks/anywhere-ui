@@ -1,0 +1,26 @@
+// Shared mixins, available in every component that imports
+// `themes/anywhere.globals.scss`.
+
+// Styles for the mobile presentation of a component that resolves its own
+// device mode (DeviceModeController sets `data-any-device-mode` on the host).
+// Use it inside a selector:
+//   .any-dropdown-item { @include any-mobile { min-height: var(--anyTouchTarget); } }
+@mixin any-mobile {
+  @at-root :host([data-any-device-mode="mobile"]) #{&} {
+    @content;
+  }
+}
+
+// Minimum hit area for anything a finger has to tap.
+@mixin any-touch-target {
+  min-width: var(--anyTouchTarget, 2.75rem);
+  min-height: var(--anyTouchTarget, 2.75rem);
+}
+
+// Adds a safe-area inset (notch, home indicator) to a padding, for surfaces
+// anchored to a screen edge. Reads --anySafeArea* so the showcase device
+// preview can simulate the insets.
+@mixin any-safe-area-padding($side, $base: 0px) {
+  $name: to-upper-case(str-slice($side, 1, 1)) + str-slice($side, 2);
+  padding-#{$side}: calc(#{$base} + var(--anySafeArea#{$name}, 0px));
+}

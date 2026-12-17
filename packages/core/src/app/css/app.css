@@ -2819,6 +2819,15 @@ body.landing-page .landing-topbar-actions {
   font-size: 0.88rem;
 }
 
+.token-row__values {
+  min-width: 15rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+.token-row__values strong {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
 .doc-component h1 {
   font-size: clamp(1.9rem, 2.6vw, 2.6rem);
   font-weight: 800;

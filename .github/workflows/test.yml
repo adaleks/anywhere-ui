@@ -87,6 +87,9 @@ jobs:
       - name: Audit Svelte wrapper parity
         run: npm run audit:svelte
 
+      - name: Audit mobile tokens
+        run: npm run audit:mobile
+
       - name: Build framework examples
         run: npm run build.examples.site
 
