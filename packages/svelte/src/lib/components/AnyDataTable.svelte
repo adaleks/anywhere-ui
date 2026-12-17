@@ -21,6 +21,14 @@
     aggregateScope = "filtered",
     sortField,
     sortOrder = 1,
+    sortMode = "single",
+    multiSortMeta = [],
+    lazy = false,
+    totalRecords,
+    filterDelay,
+    showFilterChips = false,
+    stateKey,
+    stateStorage = "local",
     loading = false,
     loadingRows,
     density = "comfortable",
@@ -40,6 +48,8 @@
     onAOnSelectionClear,
     onFilterChange,
     onColumnVisibilityChange,
+    onLazyLoad,
+    onStateRestore,
     ...rest
   }: any = $props();
 
@@ -50,6 +60,8 @@
     aOnSelectionClear: onAOnSelectionClear,
     filterChange: onFilterChange,
     columnVisibilityChange: onColumnVisibilityChange,
+    lazyLoad: onLazyLoad,
+    stateRestore: onStateRestore,
   });
 </script>
 
@@ -75,6 +87,14 @@
     aggregateScope,
     sortField,
     sortOrder,
+    sortMode,
+    multiSortMeta,
+    lazy,
+    totalRecords,
+    filterDelay,
+    showFilterChips,
+    stateKey,
+    stateStorage,
     loading,
     loadingRows,
     density,

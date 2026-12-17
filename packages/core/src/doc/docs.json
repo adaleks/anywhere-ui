@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T17:18:54",
+  "timestamp": "2026-12-17T20:21:43",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3618,6 +3618,7 @@
         "data-table-columns",
         "data-table-filter-menu",
         "data-table-loading",
+        "data-table-persist",
         "data-table-select-all",
         "date-picker-p1-demo",
         "dialog-basic",
@@ -3718,6 +3719,9 @@
           "any-button"
         ],
         "data-table-loading": [
+          "any-button"
+        ],
+        "data-table-persist": [
           "any-button"
         ],
         "data-table-select-all": [
@@ -5170,11 +5174,15 @@
       ],
       "states": [],
       "dependents": [
+        "any-data-table",
         "any-multiselect",
         "chip-demo"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-data-table": [
+          "any-chip"
+        ],
         "any-multiselect": [
           "any-chip"
         ],
@@ -6040,6 +6048,18 @@
       "docs": "",
       "docsTags": [
         {
+          "name": "part",
+          "text": "filterChips - The bar of active filter chips (`showFilterChips`)."
+        },
+        {
+          "name": "part",
+          "text": "filterChip - One active filter chip."
+        },
+        {
+          "name": "part",
+          "text": "sortBadge - The sort priority number of a column in a multiple sort."
+        },
+        {
           "name": "slot",
           "text": "toolbar - Content at the start of the toolbar above the table, next to the column chooser button."
         },
@@ -6308,6 +6328,35 @@
           "setter": false
         },
         {
+          "name": "filterDelay",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "filter-delay",
+          "reflectToAttr": false,
+          "docs": "Milliseconds the filter row waits after the last keystroke before it\napplies a text or numeric filter. Defaults to 300 in `lazy` mode and 0\n(immediate) otherwise.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "filterDisplay",
           "type": "\"menu\" | \"row\"",
           "complexType": {
@@ -6434,6 +6483,35 @@
           "setter": false
         },
         {
+          "name": "lazy",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "lazy",
+          "reflectToAttr": false,
+          "docs": "Server-side mode: `value` holds only the current page, the table does not\nsort, filter or slice it, and every page, sort or filter change emits\n`lazyLoad` (once after load as well). Set `totalRecords` for the paginator.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "loading",
           "type": "boolean",
           "complexType": {
@@ -6484,6 +6562,40 @@
           "values": [
             {
               "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "multiSortMeta",
+          "type": "DataTableSortMeta[]",
+          "complexType": {
+            "original": "DataTableSortMeta[]",
+            "resolved": "DataTableSortMeta[]",
+            "references": {
+              "DataTableSortMeta": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableSortMeta"
+              }
+            }
+          },
+          "mutable": true,
+          "reflectToAttr": false,
+          "docs": "Sorted columns in priority order when `sortMode` is `multiple`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "DataTableSortMeta[]"
             }
           ],
           "optional": false,
@@ -6826,6 +6938,35 @@
           "setter": false
         },
         {
+          "name": "showFilterChips",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-filter-chips",
+          "reflectToAttr": false,
+          "docs": "Shows the active column filters as removable chips above the table, with \"Clear all\".",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "showSelectAll",
           "type": "boolean",
           "complexType": {
@@ -6884,6 +7025,40 @@
           "setter": false
         },
         {
+          "name": "sortMode",
+          "type": "\"multiple\" | \"single\"",
+          "complexType": {
+            "original": "\"single\" | \"multiple\"",
+            "resolved": "\"multiple\" | \"single\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "sort-mode",
+          "reflectToAttr": false,
+          "docs": "`single` sorts by one column (`sortField`/`sortOrder`). `multiple` sorts by\nevery column in `multiSortMeta`: a click sorts by that column alone,\nCtrl/Meta+click adds it, flips it, then removes it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"single\""
+            }
+          ],
+          "default": "\"single\"",
+          "values": [
+            {
+              "value": "multiple",
+              "type": "string"
+            },
+            {
+              "value": "single",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "sortOrder",
           "type": "-1 | 1",
           "complexType": {
@@ -6910,6 +7085,69 @@
             {
               "value": "1",
               "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "stateKey",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "state-key",
+          "reflectToAttr": false,
+          "docs": "Saves page, rows, sorting, filters, the global filter and hidden columns\nunder this key in `stateStorage` and restores them on load.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "stateStorage",
+          "type": "\"local\" | \"session\"",
+          "complexType": {
+            "original": "\"local\" | \"session\"",
+            "resolved": "\"local\" | \"session\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "state-storage",
+          "reflectToAttr": false,
+          "docs": "Where `stateKey` keeps the state: `localStorage` or `sessionStorage`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"local\""
+            }
+          ],
+          "default": "\"local\"",
+          "values": [
+            {
+              "value": "local",
+              "type": "string"
+            },
+            {
+              "value": "session",
+              "type": "string"
             }
           ],
           "optional": false,
@@ -6968,6 +7206,35 @@
           "values": [
             {
               "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "totalRecords",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "total-records",
+          "reflectToAttr": false,
+          "docs": "Total number of rows on the server in `lazy` mode. Defaults to `value.length`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
             }
           ],
           "optional": false,
@@ -7079,6 +7346,77 @@
           "docsTags": []
         },
         {
+          "name": "clearState",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "clearState() => Promise<void>",
+          "parameters": [],
+          "docs": "Removes the state saved under `stateKey`. The current state is kept.",
+          "docsTags": []
+        },
+        {
+          "name": "getState",
+          "returns": {
+            "type": "Promise<DataTableState>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<DataTableState>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "DataTableState": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableState"
+              }
+            },
+            "return": "Promise<DataTableState>"
+          },
+          "signature": "getState() => Promise<DataTableState>",
+          "parameters": [],
+          "docs": "Returns the current page, rows, sorting, filters and hidden columns.",
+          "docsTags": []
+        },
+        {
+          "name": "reload",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "reload() => Promise<void>",
+          "parameters": [],
+          "docs": "`lazy` mode: emits `lazyLoad` again for the current page, sorting and\nfilters, for example after the data changed on the server or when the\nlistener was attached after the first request.",
+          "docsTags": []
+        },
+        {
           "name": "selectAll",
           "returns": {
             "type": "Promise<void>",
@@ -7165,7 +7503,7 @@
               },
               {
                 "name": "matchMode",
-                "type": "\"contains\" | \"equals\" | \"startsWith\" | \"endsWith\" | \"gt\" | \"gte\" | \"lt\" | \"lte\" | \"in\" | \"between\"",
+                "type": "\"contains\" | \"equals\" | \"startsWith\" | \"endsWith\" | \"gt\" | \"gte\" | \"lt\" | \"lte\" | \"in\" | \"between\" | \"dateIs\" | \"dateIsNot\" | \"dateBefore\" | \"dateAfter\"",
                 "docs": ""
               }
             ],
@@ -7197,7 +7535,7 @@
             },
             {
               "name": "matchMode",
-              "type": "\"contains\" | \"equals\" | \"startsWith\" | \"endsWith\" | \"gt\" | \"gte\" | \"lt\" | \"lte\" | \"in\" | \"between\"",
+              "type": "\"contains\" | \"equals\" | \"startsWith\" | \"endsWith\" | \"gt\" | \"gte\" | \"lt\" | \"lte\" | \"in\" | \"between\" | \"dateIs\" | \"dateIsNot\" | \"dateBefore\" | \"dateAfter\"",
               "docs": ""
             }
           ],
@@ -7268,6 +7606,26 @@
           "docsTags": []
         },
         {
+          "event": "lazyLoad",
+          "detail": "DataTableLazyLoadEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableLazyLoadEvent",
+            "resolved": "DataTableLazyLoadEvent",
+            "references": {
+              "DataTableLazyLoadEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableLazyLoadEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "`lazy` mode: emitted after load and whenever the page, rows, sorting or\nfilters change. Load the requested page into `value` and set `totalRecords`.",
+          "docsTags": []
+        },
+        {
           "event": "pageChange",
           "detail": "{ page: number; rows: number; first: number; pageCount: number; }",
           "bubbles": true,
@@ -7320,6 +7678,26 @@
           "composed": false,
           "docs": "Emitted when sorting changes.",
           "docsTags": []
+        },
+        {
+          "event": "stateRestore",
+          "detail": "DataTableState",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableState",
+            "resolved": "DataTableState",
+            "references": {
+              "DataTableState": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableState"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted after load when `stateKey` restored a saved state, so the page can\nsync its own controls (for example a global search input).",
+          "docsTags": []
         }
       ],
       "listeners": [],
@@ -7334,7 +7712,20 @@
           "docs": "Content at the start of the toolbar above the table, next to the column chooser button."
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "filterChip",
+          "docs": "One active filter chip."
+        },
+        {
+          "name": "filterChips",
+          "docs": "The bar of active filter chips (`showFilterChips`)."
+        },
+        {
+          "name": "sortBadge",
+          "docs": "The sort priority number of a column in a multiple sort."
+        }
+      ],
       "states": [],
       "dependents": [
         "data-table-basic",
@@ -7344,8 +7735,12 @@
         "data-table-filter-operators",
         "data-table-filtering",
         "data-table-footer",
+        "data-table-lazy",
         "data-table-loading",
+        "data-table-multi-sort",
         "data-table-pagination",
+        "data-table-persist",
+        "data-table-range-filters",
         "data-table-scrollable",
         "data-table-select-all",
         "data-table-selection",
@@ -7356,9 +7751,11 @@
       "dependencies": [
         "any-input-number",
         "any-input-text",
+        "any-date-picker",
         "any-listbox",
         "any-button",
         "any-dropdown",
+        "any-chip",
         "any-checkbox",
         "any-skeleton",
         "any-paginator"
@@ -7367,9 +7764,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -7381,6 +7780,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -7413,10 +7815,22 @@
         "data-table-footer": [
           "any-data-table"
         ],
+        "data-table-lazy": [
+          "any-data-table"
+        ],
         "data-table-loading": [
           "any-data-table"
         ],
+        "data-table-multi-sort": [
+          "any-data-table"
+        ],
         "data-table-pagination": [
+          "any-data-table"
+        ],
+        "data-table-persist": [
+          "any-data-table"
+        ],
+        "data-table-range-filters": [
           "any-data-table"
         ],
         "data-table-scrollable": [
@@ -8589,6 +9003,7 @@
       "parts": [],
       "states": [],
       "dependents": [
+        "any-data-table",
         "date-picker-basic",
         "date-picker-disabled",
         "date-picker-footer",
@@ -8604,6 +9019,9 @@
       "dependencyGraph": {
         "any-date-picker": [
           "any-overlay"
+        ],
+        "any-data-table": [
+          "any-date-picker"
         ],
         "date-picker-basic": [
           "any-date-picker"
@@ -28274,8 +28692,12 @@
         "data-table-filter-operators",
         "data-table-filtering",
         "data-table-footer",
+        "data-table-lazy",
         "data-table-loading",
+        "data-table-multi-sort",
         "data-table-pagination",
+        "data-table-persist",
+        "data-table-range-filters",
         "data-table-scrollable",
         "data-table-select-all",
         "data-table-selection",
@@ -28527,10 +28949,22 @@
         "data-table-footer": [
           "app-code"
         ],
+        "data-table-lazy": [
+          "app-code"
+        ],
         "data-table-loading": [
           "app-code"
         ],
+        "data-table-multi-sort": [
+          "app-code"
+        ],
         "data-table-pagination": [
+          "app-code"
+        ],
+        "data-table-persist": [
+          "app-code"
+        ],
+        "data-table-range-filters": [
           "app-code"
         ],
         "data-table-scrollable": [
@@ -29878,8 +30312,12 @@
         "data-table-filter-operators",
         "data-table-filtering",
         "data-table-footer",
+        "data-table-lazy",
         "data-table-loading",
+        "data-table-multi-sort",
         "data-table-pagination",
+        "data-table-persist",
+        "data-table-range-filters",
         "data-table-scrollable",
         "data-table-select-all",
         "data-table-selection",
@@ -30122,10 +30560,22 @@
         "data-table-footer": [
           "app-docsectiontext"
         ],
+        "data-table-lazy": [
+          "app-docsectiontext"
+        ],
         "data-table-loading": [
           "app-docsectiontext"
         ],
+        "data-table-multi-sort": [
+          "app-docsectiontext"
+        ],
         "data-table-pagination": [
+          "app-docsectiontext"
+        ],
+        "data-table-persist": [
+          "app-docsectiontext"
+        ],
+        "data-table-range-filters": [
           "app-docsectiontext"
         ],
         "data-table-scrollable": [
@@ -33502,9 +33952,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -33516,6 +33968,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -33612,9 +34067,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -33626,6 +34083,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -33727,9 +34187,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -33741,6 +34203,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -33841,9 +34306,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -33851,6 +34318,9 @@
         "any-input-number": [
           "any-input-text",
           "any-button"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -33945,9 +34415,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -33959,6 +34431,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34055,9 +34530,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34069,6 +34546,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34165,9 +34645,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34179,6 +34661,122 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-lazy/data-table-lazy.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-lazy",
+      "readme": "# data-table-lazy\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-lazy": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34279,9 +34877,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34289,6 +34889,122 @@
         "any-input-number": [
           "any-input-text",
           "any-button"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-multi-sort/data-table-multi-sort.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-multi-sort",
+      "readme": "# data-table-multi-sort\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-multi-sort": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34383,9 +35099,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34397,6 +35115,237 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-persist/data-table-persist.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-persist",
+      "readme": "# data-table-persist\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "any-button",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-persist": [
+          "app-docsectiontext",
+          "any-data-table",
+          "any-button",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-range-filters/data-table-range-filters.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-range-filters",
+      "readme": "# data-table-range-filters\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-range-filters": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34491,9 +35440,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34505,6 +35456,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34607,9 +35561,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34617,6 +35573,9 @@
         "any-input-number": [
           "any-input-text",
           "any-button"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34711,9 +35670,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34725,6 +35686,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34819,9 +35783,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34833,6 +35799,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -34927,9 +35896,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -34941,6 +35912,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -35483,6 +36457,7 @@
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-p1-demo/date-picker-p1-demo.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-p1-demo",
+      "readme": "# date-picker-p1-demo\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -41928,9 +42903,11 @@
         "any-data-table": [
           "any-input-number",
           "any-input-text",
+          "any-date-picker",
           "any-listbox",
           "any-button",
           "any-dropdown",
+          "any-chip",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -41942,6 +42919,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -42878,7 +43858,7 @@
       "path": "src/components/chip/chip.tsx"
     },
     "src/components/data-table/data-table.tsx::DataTableColumn": {
-      "declaration": "export interface DataTableColumn {\n  field?: string;\n  header: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  width?: string;\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n}",
+      "declaration": "export interface DataTableColumn {\n  field?: string;\n  header: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their rows and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;\n  width?: string;\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
@@ -42887,13 +43867,18 @@
       "docstring": "Filters by column field.",
       "path": "src/components/data-table/data-table-filter.ts"
     },
+    "src/components/data-table/data-table.tsx::DataTableSortMeta": {
+      "declaration": "export interface DataTableSortMeta {\n  field: string;\n  order: 1 | -1;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
     "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions": {
-      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
+      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
       "docstring": "Pass Through options for the data table.",
       "path": "src/components/data-table/data-table-pt.ts"
     },
     "src/components/data-table/data-table.tsx::DataTableSortEvent": {
-      "declaration": "export interface DataTableSortEvent {\n  field: string;\n  order: 1 | -1;\n}",
+      "declaration": "export interface DataTableSortEvent {\n  /** The column whose header was activated. */\n  field: string;\n  /**\n   * Its new direction; `null` when Ctrl/Meta+click removed it from a\n   * multiple sort.\n   */\n  order: 1 | -1 | null;\n  /** Every sorted column in priority order (`sortMode=\"multiple\"`). */\n  multiSortMeta?: DataTableSortMeta[];\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
@@ -42917,8 +43902,18 @@
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
+    "src/components/data-table/data-table.tsx::DataTableLazyLoadEvent": {
+      "declaration": "export interface DataTableLazyLoadEvent {\n  /** Index of the first row of the page (0-based). */\n  first: number;\n  /** Rows per page. */\n  rows: number;\n  /** Page, 1-based. */\n  page: number;\n  /** Sorted field (the first one in `multiSortMeta` with `sortMode=\"multiple\"`). */\n  sortField: string | null;\n  /** Direction of `sortField`. */\n  sortOrder: 1 | -1;\n  /** Every sorted column in priority order. */\n  multiSortMeta: DataTableSortMeta[];\n  /** Active column filters by field. */\n  filters: DataTableFilters;\n  /** The global filter text. */\n  globalFilter: string;\n}",
+      "docstring": "The request emitted by `lazyLoad`: what the server should return.",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table.tsx::DataTableState": {
+      "declaration": "export interface DataTableState {\n  page: number;\n  rows: number;\n  sortField: string | null;\n  sortOrder: 1 | -1;\n  multiSortMeta: DataTableSortMeta[];\n  filters: DataTableFilters;\n  globalFilter: string;\n  hiddenColumns: string[];\n}",
+      "docstring": "The table state saved by `stateKey` and returned by `getState()`.",
+      "path": "src/components/data-table/data-table.tsx"
+    },
     "src/components/data-table/data-table-filter.ts::DataTableFilterMatchMode": {
-      "declaration": "export type DataTableFilterMatchMode =\n  | \"contains\"\n  | \"equals\"\n  | \"startsWith\"\n  | \"endsWith\"\n  | \"gt\"\n  | \"gte\"\n  | \"lt\"\n  | \"lte\"\n  | \"in\"\n  | \"between\";",
+      "declaration": "export type DataTableFilterMatchMode =\n  | \"contains\"\n  | \"equals\"\n  | \"startsWith\"\n  | \"endsWith\"\n  | \"gt\"\n  | \"gte\"\n  | \"lt\"\n  | \"lte\"\n  | \"in\"\n  | \"between\"\n  | \"dateIs\"\n  | \"dateIsNot\"\n  | \"dateBefore\"\n  | \"dateAfter\";",
       "docstring": "",
       "path": "src/components/data-table/data-table-filter.ts"
     },

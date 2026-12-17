@@ -622,12 +622,17 @@ export class AppPtDemo {
           <div class="pt-mock-datatable__toolbar" data-pt-section="toolbar">
             <span class="pt-mock-datatable__filter" data-pt-section="columnChooserButton">Columns (2/2) ▾</span>
           </div>
+          <div class="pt-mock-datatable__chips" data-pt-section="filterChips">
+            <span class="pt-mock-datatable__chip" data-pt-section="filterChip">Status: = Ready ×</span>
+            <span class="pt-mock-datatable__chip">Size: 1 – 5 ×</span>
+            <span class="pt-mock-datatable__filter-actions">Clear all</span>
+          </div>
           <div class="pt-mock-datatable__container" data-pt-section="container">
             <div class="pt-mock-datatable__table" data-pt-section="table">
               <div class="pt-mock-datatable__header" data-pt-section="header">
                 <div class="pt-mock-datatable__cell" data-pt-section="headerCell">
                   <span class="pt-mock-datatable__selection" data-pt-section="selectAll">☐</span>
-                  <span data-pt-section="headerContent">Name <span data-pt-section="sortIcon">↕</span></span>
+                  <span data-pt-section="headerContent">Name <span class="pt-mock-datatable__sort-badge" data-pt-section="sortBadge">1</span> <span data-pt-section="sortIcon">↕</span></span>
                   <span class="pt-mock-datatable__filter" data-pt-section="filter">Filter</span>
                 </div>
                 <div class="pt-mock-datatable__cell">

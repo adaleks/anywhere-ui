@@ -74,8 +74,12 @@
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../../pages/data-table/data-table-filtering)
  - [data-table-footer](../../pages/data-table/data-table-footer)
+ - [data-table-lazy](../../pages/data-table/data-table-lazy)
  - [data-table-loading](../../pages/data-table/data-table-loading)
+ - [data-table-multi-sort](../../pages/data-table/data-table-multi-sort)
  - [data-table-pagination](../../pages/data-table/data-table-pagination)
+ - [data-table-persist](../../pages/data-table/data-table-persist)
+ - [data-table-range-filters](../../pages/data-table/data-table-range-filters)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
  - [data-table-select-all](../../pages/data-table/data-table-select-all)
  - [data-table-selection](../../pages/data-table/data-table-selection)
@@ -229,8 +233,12 @@ graph TD;
   data-table-filter-operators --> app-docsectiontext
   data-table-filtering --> app-docsectiontext
   data-table-footer --> app-docsectiontext
+  data-table-lazy --> app-docsectiontext
   data-table-loading --> app-docsectiontext
+  data-table-multi-sort --> app-docsectiontext
   data-table-pagination --> app-docsectiontext
+  data-table-persist --> app-docsectiontext
+  data-table-range-filters --> app-docsectiontext
   data-table-scrollable --> app-docsectiontext
   data-table-select-all --> app-docsectiontext
   data-table-selection --> app-docsectiontext

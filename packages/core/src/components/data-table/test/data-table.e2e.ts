@@ -220,4 +220,182 @@ test.describe("any-data-table", () => {
     );
     expect(overflow).toBeLessThanOrEqual(1);
   });
+
+  test("loads pages lazily and debounces typed filters", async ({ page }) => {
+    await page.setContent('<any-data-table lazy paginator rows="2" filter-delay="200"></any-data-table>');
+    await page.evaluate(() => {
+      const all = ["Ada", "Grace", "Linus", "Margaret", "Alan"].map((name, index) => ({ id: index + 1, name }));
+      const table = document.querySelector("any-data-table") as any;
+      (window as any).requests = [];
+      table.columns = [
+        { field: "id", header: "ID", sortable: true },
+        { field: "name", header: "Name", sortable: true, filter: true },
+      ];
+      table.addEventListener("lazyLoad", (event: any) => {
+        const { first, rows, sortField, sortOrder, filters } = event.detail;
+        (window as any).requests.push(event.detail);
+        let result = all.filter((row) =>
+          filters.name ? row.name.toLowerCase().includes(filters.name.value.toLowerCase()) : true
+        );
+        if (sortField) {
+          result = [...result].sort((a, b) => (a[sortField] > b[sortField] ? 1 : -1) * sortOrder);
+        }
+        table.value = result.slice(first, first + rows);
+        table.totalRecords = result.length;
+      });
+      // The first request went out before this listener existed: ask again.
+      table.reload();
+    });
+    const table = page.locator("any-data-table");
+    const rows = table.locator(".any-data-table-row");
+    const requests = () => page.evaluate(() => (window as any).requests);
+    await expect(rows).toHaveCount(2);
+    await expect(rows.first()).toContainText("Ada");
+    await expect(table.locator("any-paginator")).toContainText("3");
+
+    await table.locator("any-paginator").getByRole("button", { name: "Page 3" }).click();
+    await expect(rows).toHaveCount(1);
+    await expect(rows).toContainText("Alan");
+    expect((await requests()).at(-1)).toMatchObject({ page: 3, first: 4, rows: 2 });
+
+    // Typing makes one request once the user stops, and resets to page 1.
+    const before = (await requests()).length;
+    await table.locator(".any-data-table-filter input").pressSequentially("ra", { delay: 50 });
+    await expect(rows).toHaveCount(1);
+    await expect(rows).toContainText("Grace");
+    expect((await requests()).length).toBe(before + 1);
+    expect((await requests()).at(-1)).toMatchObject({
+      page: 1,
+      filters: { name: { value: "ra", matchMode: "contains" } },
+    });
+  });
+
+  test("sorts by several columns with Ctrl+click", async ({ page }) => {
+    await page.setContent('<any-data-table sort-mode="multiple"></any-data-table>');
+    await page.evaluate(() => {
+      const table = document.querySelector("any-data-table") as any;
+      table.columns = [
+        { field: "team", header: "Team", sortable: true },
+        { field: "name", header: "Name", sortable: true },
+      ];
+      table.value = [
+        { team: "B", name: "Zed" },
+        { team: "A", name: "Yan" },
+        { team: "B", name: "Amy" },
+        { team: "A", name: "Bob" },
+        { team: "A", name: "Cid" },
+      ];
+    });
+    const table = page.locator("any-data-table");
+    const names = () => table.locator(".any-data-table-row td:nth-child(2)").allTextContents();
+    const sort = table.locator(".any-data-table-sort");
+
+    await sort.nth(0).click();
+    await expect.poll(names).toEqual(["Yan", "Bob", "Cid", "Zed", "Amy"]);
+    await sort.nth(1).click({ modifiers: ["Control"] });
+    await expect.poll(names).toEqual(["Bob", "Cid", "Yan", "Amy", "Zed"]);
+    await expect(table.locator(".any-data-table-sort-badge")).toHaveCount(2);
+    await expect(table.locator("th").nth(0)).toHaveAttribute("aria-sort", "ascending");
+
+    await sort.nth(1).click({ modifiers: ["Control"] });
+    await expect.poll(names).toEqual(["Yan", "Cid", "Bob", "Zed", "Amy"]);
+
+    // A plain click sorts by that column alone.
+    await sort.nth(1).click();
+    await expect(table.locator(".any-data-table-sort-badge")).toHaveCount(0);
+    await expect.poll(names).toEqual(["Amy", "Bob", "Cid", "Yan", "Zed"]);
+  });
+
+  test("filters a date column from the menu calendar and removes filter chips", async ({ page }) => {
+    await page.setContent("<any-data-table show-filter-chips></any-data-table>");
+    await page.evaluate(() => {
+      const table = document.querySelector("any-data-table") as any;
+      table.columns = [
+        { field: "name", header: "Name", filter: true },
+        { field: "joined", header: "Joined", filter: true, filterType: "date", filterMatchMode: "between" },
+      ];
+      table.value = [
+        { name: "Ada", joined: new Date(2024, 5, 3) },
+        { name: "Grace", joined: new Date(2024, 5, 12) },
+        { name: "Linus", joined: "2024-06-20" },
+      ];
+      table.filters = { joined: { value: [new Date(2024, 5, 10), null], matchMode: "between" } };
+    });
+    const table = page.locator("any-data-table");
+    const rows = table.locator(".any-data-table-row");
+    const chips = table.locator(".any-data-table-filter-chip");
+    await expect(rows).toHaveCount(2);
+    await expect(chips).toHaveCount(1);
+    expect(await chips.first().evaluate((chip: any) => chip.label)).toMatch(/^Joined: from /);
+
+    // The row shows a summary; the calendar opens inline in the menu, focused.
+    const summary = table.locator(".any-data-table-filter-summary");
+    await expect(summary).toContainText("from");
+    await summary.click();
+    const menu = table.locator(".any-data-table-filter-menu");
+    await expect(menu).toBeVisible();
+    const calendar = menu.locator("any-date-picker");
+    await expect(calendar.locator(".any-date-picker-inline, .any-date-picker-panel").first()).toBeVisible();
+    await expect(calendar.locator('[data-date][tabindex="0"]')).toBeFocused();
+    // data-date keys are "year-monthIndex-day".
+    await calendar.locator('[data-date="2024-5-1"]').click();
+    await calendar.locator('[data-date="2024-5-5"]').click();
+    await menu.getByText("Apply").click();
+    await expect(menu).toBeHidden();
+    await expect(rows).toHaveCount(1);
+    await expect(rows).toContainText("Ada");
+
+    // Remove one filter with its chip, then all of them with "Clear all".
+    const nameFilter = table.locator(".any-data-table-filter input").first();
+    await nameFilter.fill("zz");
+    await expect(chips).toHaveCount(2);
+    await expect(rows).toHaveCount(0);
+    await chips.first().locator(".any-chip-remove-icon").click();
+    await expect(chips).toHaveCount(1);
+    await expect(rows).toHaveCount(1);
+    await nameFilter.fill("zz");
+    await expect(chips).toHaveCount(2);
+    await table.locator(".any-data-table-filter-chips-clear").click();
+    await expect(chips).toHaveCount(0);
+    await expect(rows).toHaveCount(3);
+  });
+
+  test("restores the saved state on the next load", async ({ page }) => {
+    const mount = async () => {
+      await page.setContent('<any-data-table state-key="e2e-people" paginator rows="1"></any-data-table>');
+      await page.evaluate(() => {
+        const table = document.querySelector("any-data-table") as any;
+        table.columns = [
+          { field: "name", header: "Name", sortable: true, filter: true },
+          { field: "role", header: "Role" },
+        ];
+        table.value = [
+          { name: "Ada", role: "Engineer" },
+          { name: "Grace", role: "Admiral" },
+          { name: "Linus", role: "Engineer" },
+        ];
+      });
+      await expect(page.locator("any-data-table")).toHaveClass(/hydrated/);
+    };
+    await mount();
+    await page.evaluate(() => localStorage.removeItem("e2e-people"));
+    await mount();
+    const table = page.locator("any-data-table");
+    await table.locator(".any-data-table-sort").click();
+    await table.locator(".any-data-table-sort").click();
+    await table.locator("any-paginator").getByRole("button", { name: "Page 2" }).click();
+    await expect(table.locator(".any-data-table-row")).toContainText("Grace");
+
+    // Load the table again: sorting and page come back.
+    await mount();
+    await expect(table.locator(".any-data-table-row")).toContainText("Grace");
+    await expect(table.locator("th").first()).toHaveAttribute("aria-sort", "descending");
+    expect(await page.evaluate(() => (document.querySelector("any-data-table") as any).getState())).toMatchObject({
+      page: 2,
+      sortField: "name",
+      sortOrder: -1,
+    });
+    await page.evaluate(() => (document.querySelector("any-data-table") as any).clearState());
+    expect(await page.evaluate(() => localStorage.getItem("e2e-people"))).toBeNull();
+  });
 });

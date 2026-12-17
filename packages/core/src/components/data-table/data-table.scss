@@ -193,6 +193,17 @@
     font-size: 0.8rem;
   }
 
+  // Long summaries (a date range, several options) stay on one line.
+  .any-data-table-filter-summary::part(content) {
+    min-width: 0;
+  }
+
+  .any-data-table-filter-summary::part(label) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .any-data-table-filter-menu-button {
     display: inline-flex;
     flex: none;
@@ -264,6 +275,58 @@
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
+  }
+
+  // The inline calendar of a date filter sets the menu width.
+  .any-data-table-filter-menu-date {
+    width: auto;
+    min-width: 16rem;
+  }
+
+  .any-data-table-filter-date {
+    display: block;
+  }
+
+  .any-data-table-sort-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--primary-color) 16%, transparent);
+    color: var(--primary-color);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  // Keep the badge next to the arrows, away from the label.
+  .any-data-table-sort .any-data-table-sort-badge {
+    margin-left: auto;
+  }
+
+  .any-data-table-header-content-right .any-data-table-sort .any-data-table-sort-badge {
+    margin-left: 0;
+  }
+
+  .any-data-table-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .any-data-table-filter-chip {
+    max-width: 100%;
+  }
+
+  .any-data-table-filter-chip::part(label) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .any-data-table-toolbar {
@@ -546,6 +609,12 @@
   .any-data-table-footer-label {
     color: inherit;
     text-transform: none;
+  }
+
+  .any-data-table-sort-badge {
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
   }
 }
 

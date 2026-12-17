@@ -485,16 +485,16 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
 
 
 @ProxyCmp({
-  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'loading', 'loadingRows', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'stripedRows', 'styleClass', 'unstyled', 'value'],
-  methods: ['setColumnVisible', 'setFilter', 'clearFilters', 'selectAll', 'clearSelection']
+  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
+  methods: ['getState', 'clearState', 'reload', 'setColumnVisible', 'setFilter', 'clearFilters', 'selectAll', 'clearSelection']
 })
 @Component({
   selector: 'any-data-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'loading', 'loadingRows', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showSelectAll', 'sortField', 'sortOrder', 'stripedRows', 'styleClass', 'unstyled', 'value'],
-  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange'],
+  inputs: ['aggregateScope', 'anyStyle', 'columns', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
+  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'lazyLoad', 'stateRestore'],
   standalone: false
 })
 export class AnyDataTable {
@@ -505,6 +505,8 @@ export class AnyDataTable {
   @Output() pageChange = new EventEmitter<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>();
   @Output() filterChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableFilterEvent>>();
   @Output() columnVisibilityChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnVisibilityEvent>>();
+  @Output() lazyLoad = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>();
+  @Output() stateRestore = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -518,6 +520,8 @@ import type { DataTableSelectionEvent as IAnyDataTableDataTableSelectionEvent } 
 import type { DataTableSelectionClearEvent as IAnyDataTableDataTableSelectionClearEvent } from '@anywhere-ui/core';
 import type { DataTableFilterEvent as IAnyDataTableDataTableFilterEvent } from '@anywhere-ui/core';
 import type { DataTableColumnVisibilityEvent as IAnyDataTableDataTableColumnVisibilityEvent } from '@anywhere-ui/core';
+import type { DataTableLazyLoadEvent as IAnyDataTableDataTableLazyLoadEvent } from '@anywhere-ui/core';
+import type { DataTableState as IAnyDataTableDataTableState } from '@anywhere-ui/core';
 
 export declare interface AnyDataTable extends Components.AnyDataTable {
   /**
@@ -546,6 +550,16 @@ export declare interface AnyDataTable extends Components.AnyDataTable {
    * Emitted when the column chooser or `setColumnVisible()` shows or hides a column.
    */
   columnVisibilityChange: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnVisibilityEvent>>;
+  /**
+   * `lazy` mode: emitted after load and whenever the page, rows, sorting or
+filters change. Load the requested page into `value` and set `totalRecords`.
+   */
+  lazyLoad: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>;
+  /**
+   * Emitted after load when `stateKey` restored a saved state, so the page can
+sync its own controls (for example a global search input).
+   */
+  stateRestore: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>;
 }
 
 
@@ -2945,6 +2959,29 @@ export declare interface DataTableFooter extends Components.DataTableFooter {}
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'data-table-lazy',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableLazy {
+  protected el: HTMLDataTableLazyElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableLazy extends Components.DataTableLazy {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'data-table-loading',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -2968,6 +3005,29 @@ export declare interface DataTableLoading extends Components.DataTableLoading {}
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'data-table-multi-sort',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableMultiSort {
+  protected el: HTMLDataTableMultiSortElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableMultiSort extends Components.DataTableMultiSort {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'data-table-pagination',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -2985,6 +3045,52 @@ export class DataTablePagination {
 
 
 export declare interface DataTablePagination extends Components.DataTablePagination {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-persist',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTablePersist {
+  protected el: HTMLDataTablePersistElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTablePersist extends Components.DataTablePersist {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-range-filters',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableRangeFilters {
+  protected el: HTMLDataTableRangeFiltersElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableRangeFilters extends Components.DataTableRangeFilters {}
 
 
 @ProxyCmp({

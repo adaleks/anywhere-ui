@@ -1371,6 +1371,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "filterDelay",
+        "type": "number",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
         "name": "filterDisplay",
         "type": "\"menu\" | \"row\"",
         "default": "\"row\"",
@@ -1408,6 +1417,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "lazy",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "loading",
         "type": "boolean",
         "default": "false",
@@ -1423,6 +1441,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "number"
+        ]
+      },
+      {
+        "name": "multiSortMeta",
+        "type": "DataTableSortMeta[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "DataTableSortMeta[]"
         ]
       },
       {
@@ -1527,6 +1554,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "showFilterChips",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "showSelectAll",
         "type": "boolean",
         "default": "true",
@@ -1545,6 +1581,16 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "sortMode",
+        "type": "\"multiple\" | \"single\"",
+        "default": "\"single\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "sortOrder",
         "type": "-1 | 1",
         "default": "1",
@@ -1552,6 +1598,25 @@ export const COMPONENT_API = {
         "values": [
           "number",
           "number"
+        ]
+      },
+      {
+        "name": "stateKey",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "stateStorage",
+        "type": "\"local\" | \"session\"",
+        "default": "\"local\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
         ]
       },
       {
@@ -1570,6 +1635,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "totalRecords",
+        "type": "number",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "number"
         ]
       },
       {
@@ -1595,9 +1669,11 @@ export const COMPONENT_API = {
       "aOnSelectionClear",
       "columnVisibilityChange",
       "filterChange",
+      "lazyLoad",
       "pageChange",
       "rowSelectionChange",
-      "sortChange"
+      "sortChange",
+      "stateRestore"
     ]
   },
   "any-date-picker": {

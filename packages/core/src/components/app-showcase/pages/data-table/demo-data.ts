@@ -94,3 +94,152 @@ export const ORDER_COLUMNS = [
   { field: "quantity", header: "Qty", sortable: true, align: "right" as const, aggregate: "sum" as const, footer: "Total" },
   { field: "price", header: "Price", sortable: true, align: "right" as const, aggregate: "average" as const, footer: "Avg" },
 ];
+
+/* ---------- Lazy loading: a simulated server ---------- */
+
+const LAZY_ROLES = ["Engineer", "Designer", "Manager", "Analyst"];
+
+/** 120 customers held by the fake server of the lazy demo. */
+export const LAZY_ROWS = Array.from({ length: 120 }, (_, index) => ({
+  id: index + 1,
+  name: `Customer ${String(index + 1).padStart(3, "0")}`,
+  role: LAZY_ROLES[index % LAZY_ROLES.length],
+  orders: (index * 7) % 50,
+}));
+
+export const LAZY_COLUMNS = [
+  { field: "id", header: "ID", sortable: true, align: "right" as const, width: "5rem" },
+  { field: "name", header: "Name", sortable: true, filter: true },
+  {
+    field: "role",
+    header: "Role",
+    sortable: true,
+    filter: true,
+    filterOptions: LAZY_ROLES.map((role) => ({ label: role, value: role })),
+  },
+  {
+    field: "orders",
+    header: "Orders",
+    sortable: true,
+    filter: true,
+    filterType: "numeric" as const,
+    filterMatchMode: "gte" as const,
+    filterPlaceholder: "At least",
+    align: "right" as const,
+  },
+];
+
+const lazyMatch = (cell: any, meta: { value: any; matchMode?: string }) => {
+  switch (meta.matchMode) {
+    case "in":
+      return meta.value.includes(cell);
+    case "gte":
+      return cell >= meta.value;
+    case "equals":
+      return cell === meta.value;
+    default:
+      return String(cell).toLowerCase().includes(String(meta.value).toLowerCase());
+  }
+};
+
+/** Filters, sorts and pages LAZY_ROWS like a server would, after a short delay. */
+export const fetchLazyPage = (request: {
+  first: number;
+  rows: number;
+  sortField: string | null;
+  sortOrder: 1 | -1;
+  filters: Record<string, { value: any; matchMode?: string }>;
+}): Promise<{ rows: any[]; total: number }> =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      let result = LAZY_ROWS.filter((row) =>
+        Object.entries(request.filters).every(([field, meta]) => lazyMatch(row[field], meta))
+      );
+      const { sortField, sortOrder } = request;
+      if (sortField) {
+        result = [...result].sort(
+          (a, b) => (a[sortField] > b[sortField] ? 1 : a[sortField] < b[sortField] ? -1 : 0) * sortOrder
+        );
+      }
+      resolve({ rows: result.slice(request.first, request.first + request.rows), total: result.length });
+    }, 450);
+  });
+
+/* ---------- Multiple sort ---------- */
+
+export const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
+
+export const TASK_ROWS = [
+  { task: "Release notes", owner: "Ada", priority: "Medium", due: "2025-03-14" },
+  { task: "Fix login bug", owner: "Grace", priority: "High", due: "2025-03-10" },
+  { task: "Update icons", owner: "Linus", priority: "Low", due: "2025-03-21" },
+  { task: "Security review", owner: "Ada", priority: "High", due: "2025-03-12" },
+  { task: "Write tests", owner: "Margaret", priority: "Medium", due: "2025-03-10" },
+  { task: "Polish docs", owner: "Alan", priority: "Low", due: "2025-03-12" },
+  { task: "Ship hotfix", owner: "Grace", priority: "High", due: "2025-03-10" },
+];
+
+export const TASK_COLUMNS = [
+  { field: "task", header: "Task", sortable: true },
+  { field: "owner", header: "Owner", sortable: true },
+  {
+    field: "priority",
+    header: "Priority",
+    sortable: true,
+    // Sort by rank, not alphabetically: High, Medium, Low.
+    sortCompare: (left: string, right: string) => PRIORITY_RANK[left] - PRIORITY_RANK[right],
+  },
+  { field: "due", header: "Due", sortable: true, align: "right" as const },
+];
+
+/** "priority ↑, due ↓" for the demo state lines. */
+export const describeSort = (metas: { field: string; order: number }[]) =>
+  metas?.length ? metas.map((meta) => `${meta.field} ${meta.order === 1 ? "↑" : "↓"}`).join(", ") : "none";
+
+/* ---------- Date and range filters ---------- */
+
+export const EMPLOYEE_ROWS = [
+  { name: "Ada Lovelace", department: "Engineering", joined: new Date(2018, 4, 14), salary: 82000 },
+  { name: "Grace Hopper", department: "Operations", joined: new Date(2019, 8, 2), salary: 91000 },
+  { name: "Linus Torvalds", department: "Engineering", joined: new Date(2020, 0, 20), salary: 76000 },
+  { name: "Margaret Hamilton", department: "Research", joined: new Date(2021, 6, 5), salary: 99000 },
+  { name: "Alan Turing", department: "Research", joined: new Date(2022, 2, 28), salary: 68000 },
+  { name: "Katherine Johnson", department: "Operations", joined: new Date(2023, 10, 9), salary: 72000 },
+];
+
+export const formatDay = (date: Date) =>
+  date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+
+export const EMPLOYEE_COLUMNS = [
+  { field: "name", header: "Name", filter: true },
+  {
+    field: "department",
+    header: "Department",
+    filter: true,
+    filterOptions: [
+      { label: "Engineering", value: "Engineering" },
+      { label: "Operations", value: "Operations" },
+      { label: "Research", value: "Research" },
+    ],
+  },
+  {
+    field: "joined",
+    header: "Joined",
+    sortable: true,
+    filter: true,
+    filterType: "date" as const,
+    filterMatchMode: "between" as const,
+    showFilterMenu: true,
+    body: (row: any) => formatDay(row.joined),
+  },
+  {
+    field: "salary",
+    header: "Salary",
+    sortable: true,
+    filter: true,
+    filterType: "numeric" as const,
+    filterMatchMode: "between" as const,
+    align: "right" as const,
+    body: (row: any) => row.salary.toLocaleString(),
+  },
+];
