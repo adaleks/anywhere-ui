@@ -142,6 +142,8 @@ Change the component sources or `stencil.config.ts` and rebuild instead.
   sizes through tokens, use `--anyTouchTarget` and the `any-mobile` / `any-touch-target` /
   `any-safe-area-padding` mixins, and never `env(safe-area-inset-*)` directly (the device preview
   simulates the insets through `--anySafeArea*`). `npm run audit:mobile` guards this.
+- **Mobile e2e tests** are `test/<name>.mobile.e2e.ts`; Playwright runs them only in the `mobile`
+  project (Pixel 7 emulation: touch, `isMobile`, 412px) and every other `*.e2e.ts` only in `desktop`.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in
   `vueComponentModels` in `stencil.config.ts` and must match the emitted event name (`valueChange`)
   and target prop (`value` / `checked`).
@@ -261,6 +263,9 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] No horizontal page/content scroll at 320–768px, including Drawer content and docs tabs.
 - [ ] HTML and JavaScript code tabs are present where the demo uses an API/event.
 - [ ] Light and dark themes both look intentional; reduced-motion rules exist.
+- [ ] The component is listed in `src/app/data/mobile-support.js`; if its mobile mode is `supported`:
+      mobile PT sections, `unstyled` reset, `test/<name>.mobile.e2e.ts`, a "mobile" showcase section, a
+      `deviceMode` examples option and a light/dark check in the device preview.
 - [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
@@ -286,3 +291,12 @@ These are mandatory for every new component and showcase section:
 - **Every demo needs a heading and description.** The showcase audit enforces `app-docsectiontext` with a title and non-empty text.
 - **State must be controlled and visible.** Selection, dates, filters, pagination and expansion should have a visible state line or event output in the demo.
 - **Test the disabled, empty, loading, mobile and keyboard paths**, not only the happy path.
+- **A component's mobile mode ships complete.** Every public component declares its mobile status in
+  `src/app/data/mobile-support.js` (`planned` with a milestone, or `supported`). A `supported` component
+  resolves `deviceMode` with `DeviceModeController`, lists its mobile-only Pass Through parts (`mobile: true`
+  in `pass-through-sections.js`, drawn by the mobile view of the `.pt-mock` behind the PT Desktop/Mobile
+  switch), keeps its `:host(.any-unstyled)` reset for the mobile presentation, ships
+  `test/<name>.mobile.e2e.ts` (run by the `mobile` Playwright project: emulated phone, touch; use
+  `setMobileContent()` from `utils/test/mobile.ts`, and cover `unstyled`), a "mobile" showcase section, a
+  `deviceMode` examples option, and is checked in the device preview in light and dark.
+  `npm run audit:mobile`, `audit:pt` and `test:pt` guard this.

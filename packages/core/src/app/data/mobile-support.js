@@ -1,0 +1,57 @@
+/**
+ * Mobile mode support per component, used by the showcase (Mobile Mode page,
+ * device preview) and guarded by `npm run audit:mobile`.
+ *
+ * Every public component (every tag in PASS_THROUGH_SECTIONS) is listed:
+ * - status "planned": the milestone and issue that bring its mobile presentation;
+ * - status "supported": the component resolves `deviceMode` with
+ *   DeviceModeController, ships `test/<name>.mobile.e2e.ts` (including the
+ *   `unstyled` reset), a "mobile" showcase section, a `deviceMode` option in
+ *   the examples, and lists its mobile-only Pass Through sections in
+ *   `sections` (marked `mobile: true` in pass-through-sections.js).
+ */
+export const MOBILE_SUPPORT = [
+  // 0.10.0: pilots
+  { tag: "any-button", status: "planned", milestone: "0.10.0", issue: 260, sections: [] },
+  { tag: "any-input-text", status: "planned", milestone: "0.10.0", issue: 260, sections: [] },
+  { tag: "any-input-textarea", status: "planned", milestone: "0.10.0", issue: 260, sections: [] },
+  { tag: "any-dropdown", status: "planned", milestone: "0.10.0", issue: 261, sections: [] },
+  { tag: "any-dialog", status: "planned", milestone: "0.10.0", issue: 262, sections: [] },
+  { tag: "any-confirm-dialog", status: "planned", milestone: "0.10.0", issue: 262, sections: [] },
+
+  // 0.11.0: forms and selection
+  { tag: "any-input-number", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-input-switch", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-checkbox", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-radio-button", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-radio-group", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-select-button", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-toggle-button", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-slider", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-listbox", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-multiselect", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-autocomplete", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-date-picker", status: "planned", milestone: "0.11.0", sections: [] },
+
+  // 0.12.0: navigation, overlays, data and feedback
+  { tag: "any-drawer", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-tooltip", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-popover", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-menu", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-menubar", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-contextmenu", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-breadcrumb", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-toast", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-tab-view", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-accordion", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-paginator", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-data-table", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-tree", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-virtual-scroller", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-badge", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-tag", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-chip", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-skeleton", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-progress-bar", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-ripple-effect", status: "planned", milestone: "0.12.0", sections: [] },
+];
