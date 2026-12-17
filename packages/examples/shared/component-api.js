@@ -4280,12 +4280,69 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "\"Close\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ]
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "hideAnimation",
         "type": "string",
         "default": "\"fadeScaleOut\"",
         "optional": true,
         "values": [
           "string"
+        ]
+      },
+      {
+        "name": "mobilePresentation",
+        "type": "\"fullscreen\" | \"sheet\"",
+        "default": "\"sheet\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
+        "name": "pt",
+        "type": "AnyOverlayPassThroughOptions",
+        "default": null,
+        "optional": true,
+        "values": [
+          "AnyOverlayPassThroughOptions"
         ]
       },
       {
@@ -4307,6 +4364,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
         "name": "visible",
         "type": "boolean",
         "default": "false",
@@ -4317,6 +4383,7 @@ export const COMPONENT_API = {
       }
     ],
     "events": [
+      "aOnDismiss",
       "aOnHide",
       "aOnHideStart",
       "aOnShow",

@@ -68,6 +68,231 @@
   }
 }
 
+// --- Mobile presentation: bottom sheet / full screen ---------------------------
+// The host stays out of the layout and creates no stacking context, so the
+// fixed sheet layers above the page (and the showcase topbar) through the
+// z-index OverlayController assigns to .any-overlay-sheet-root.
+:host([data-any-device-mode="mobile"]) {
+  position: static;
+  display: contents;
+}
+
+.any-overlay-sheet-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+
+  // Only an open sheet takes input; a closing one lets taps through.
+  &[data-any-overlay-state="open"] {
+    pointer-events: auto;
+  }
+}
+
+.any-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--maskbg, rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  transition: opacity 220ms ease;
+
+  [data-any-overlay-state="open"] > & {
+    opacity: 1;
+    animation: any-sheet-backdrop-in 220ms ease-out;
+  }
+}
+
+.any-overlay-sheet {
+  --any-sheet-offset: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  // A sheet stays phone-wide and centered on tablets in mobile mode.
+  max-width: var(--anySheetMaxWidth, 40rem);
+  max-height: calc(100% - var(--anySafeAreaTop, 0px) - 3rem);
+  color: var(--text-color);
+  background: var(--surface-overlay, var(--inputOverlayBg));
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.18);
+  outline: none;
+  transform: translateY(100%);
+  transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  @include any-safe-area-padding(bottom);
+  @include any-safe-area-padding(left);
+  @include any-safe-area-padding(right);
+
+  [data-any-overlay-state="open"] > & {
+    transform: translateY(var(--any-sheet-offset));
+    animation: any-sheet-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  [data-any-overlay-state="closing"] > & {
+    transition-timing-function: ease-in;
+  }
+
+  &.any-overlay-sheet-dragging {
+    transition: none;
+  }
+}
+
+.any-overlay-sheet-fullscreen {
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  @include any-safe-area-padding(top);
+}
+
+.any-overlay-sheet-handle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  cursor: grab;
+  touch-action: none;
+
+  &::before {
+    content: "";
+    width: 2.5rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: var(--surface-border, #dee2e6);
+  }
+
+  .any-overlay-sheet-dragging > & {
+    cursor: grabbing;
+  }
+}
+
+.any-overlay-sheet-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--anyTouchTarget, 2.75rem);
+  padding: 0 1rem 0.5rem;
+  touch-action: none;
+
+  .any-overlay-sheet-fullscreen > & {
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-bottom: 1px solid var(--surface-border, #dee2e6);
+    touch-action: auto;
+  }
+}
+
+.any-overlay-sheet-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.any-overlay-sheet-close {
+  @include any-touch-target;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius, 6px);
+  color: var(--text-color-secondary);
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focusShadow);
+  }
+}
+
+.any-overlay-sheet-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Unstyled keeps the sheet's layout and behaviour (position, drag, transitions)
+// and drops its look.
+:host(.any-unstyled) {
+  .any-overlay-backdrop {
+    background: transparent;
+  }
+
+  .any-overlay-sheet {
+    color: inherit;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .any-overlay-sheet-handle::before {
+    background: transparent;
+  }
+
+  .any-overlay-sheet-header {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .any-overlay-sheet-title {
+    font-weight: inherit;
+  }
+
+  .any-overlay-sheet-close {
+    min-width: 0;
+    min-height: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-overlay-backdrop,
+  .any-overlay-sheet {
+    transition: none;
+  }
+
+  [data-any-overlay-state="open"] > .any-overlay-backdrop,
+  [data-any-overlay-state="open"] > .any-overlay-sheet {
+    animation: none;
+  }
+}
+
+@keyframes any-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(var(--any-sheet-offset));
+  }
+}
+
+@keyframes any-sheet-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .fadeScaleIn-animation {
   animation: fadeScaleIn 140ms ease-out forwards;
 }

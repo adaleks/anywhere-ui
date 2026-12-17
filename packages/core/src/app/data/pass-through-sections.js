@@ -315,3 +315,18 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "closeButton", description: "Close button" },
   ],
 };
+
+/**
+ * Pass Through sections of the mobile sheet (`any-overlay` in mobile mode).
+ * Components whose mobile presentation opens a sheet spread these into their
+ * own list once their mobile mode is supported, and forward them to their
+ * `any-overlay`. `mobile: true` marks parts drawn only by the mobile view of
+ * the PT anatomy mock (behind its Desktop/Mobile switch).
+ */
+export const MOBILE_SHEET_SECTIONS = [
+  { name: "backdrop", mobile: true, description: "Dimmed layer behind the sheet; tapping it dismisses the sheet." },
+  { name: "sheet", mobile: true, description: "Bottom sheet or full-screen surface (role=\"dialog\")." },
+  { name: "sheetHandle", mobile: true, description: "Drag handle; swipe it down to dismiss the sheet." },
+  { name: "sheetHeader", mobile: true, description: "Header with the sheet title (and the close button in full screen)." },
+  { name: "sheetContent", mobile: true, description: "Scrollable content area of the sheet." },
+];

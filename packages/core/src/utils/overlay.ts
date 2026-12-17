@@ -60,6 +60,9 @@ export interface OverlayPositionOptions {
   padding?: number;
 }
 
+/** Why an overlay asks to be closed: the Escape key or a pointer outside it. */
+export type OverlayCloseReason = "escape" | "outside";
+
 export interface OverlayControllerOptions {
   /** Panel moved into the portal while open. */
   panel: HTMLElement;
@@ -86,9 +89,26 @@ export interface OverlayControllerOptions {
   closeDelay?: number;
   onOpen?: () => void;
   onClose?: () => void;
+  /**
+   * Controlled dismissal: when set, Escape and outside pointers call this
+   * instead of closing, and the owner closes the overlay itself (for example
+   * after updating its `visible` prop).
+   */
+  onRequestClose?: (reason: OverlayCloseReason) => void;
+  /**
+   * Resolved device mode of the owner. A panel moved into the portal gets it
+   * as `data-any-device-mode`, so the mobile tokens still apply outside the host.
+   */
+  deviceMode?: () => string | null | undefined;
 }
 
 const isBrowser = () => typeof window !== "undefined" && typeof document !== "undefined";
+
+/** Whether the user asked for reduced motion; overlays then skip their transitions. */
+export const prefersReducedMotion = () =>
+  isBrowser() &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const rectOf = (element: HTMLElement): OverlayRect => {
   const rect = element.getBoundingClientRect();
@@ -190,11 +210,48 @@ const FOCUSABLE_SELECTOR = [
   "[contenteditable='true']",
 ].join(",");
 
+/**
+ * Collects elements in focus order across open shadow roots and slots, so a
+ * panel that renders its content through `<slot>` (or nests `any-*`
+ * components) still traps focus on the real controls.
+ */
+const collectFocusable = (root: ParentNode, found: HTMLElement[], seen: Set<Element>) => {
+  for (const child of Array.from(root.children ?? [])) {
+    const element = child as HTMLElement;
+    if (typeof HTMLSlotElement !== "undefined" && element instanceof HTMLSlotElement) {
+      const assigned = element.assignedElements?.({ flatten: true }) ?? [];
+      for (const node of assigned) visitFocusable(node as HTMLElement, found, seen);
+      if (!assigned.length) collectFocusable(element, found, seen);
+      continue;
+    }
+    visitFocusable(element, found, seen);
+  }
+};
+
+const visitFocusable = (element: HTMLElement, found: HTMLElement[], seen: Set<Element>) => {
+  if (seen.has(element)) return;
+  seen.add(element);
+  if (element.matches?.(FOCUSABLE_SELECTOR)) found.push(element);
+  collectFocusable(element.shadowRoot ?? element, found, seen);
+};
+
+/** The focused element, looking inside open shadow roots. */
+export const getDeepActiveElement = (): HTMLElement | null => {
+  if (!isBrowser()) return null;
+  let active = document.activeElement as HTMLElement | null;
+  while (active?.shadowRoot?.activeElement) {
+    active = active.shadowRoot.activeElement as HTMLElement;
+  }
+  return active;
+};
+
 export const getFocusableElements = (container: HTMLElement): HTMLElement[] => {
   if (!isBrowser() || !container) {
     return [];
   }
-  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+  const found: HTMLElement[] = [];
+  collectFocusable(container, found, new Set());
+  return found.filter(
     (element) => {
       const style = window.getComputedStyle(element);
       return (
@@ -300,6 +357,7 @@ export class OverlayController {
   private isOpenState = false;
   private listenersAttached = false;
   private closeTimer: number | null = null;
+  private setDeviceModeAttribute = false;
 
   constructor(options: OverlayControllerOptions) {
     if (!options.panel) {
@@ -340,7 +398,7 @@ export class OverlayController {
       this.closeTimer = null;
     }
     this.isOpenState = true;
-    const active = document.activeElement as HTMLElement | null;
+    const active = getDeepActiveElement();
     this.previousFocus = active && active !== document.body ? active : null;
     this.originalParent = this.panel.parentNode;
     this.originalNextSibling = this.panel.nextSibling;
@@ -350,6 +408,11 @@ export class OverlayController {
     if (portal && this.panel.parentElement !== portal) {
       this.movedToPortal = true;
       portal.appendChild(this.panel);
+      const mode = this.options.deviceMode?.();
+      if (mode && !this.panel.hasAttribute("data-any-device-mode")) {
+        this.panel.setAttribute("data-any-device-mode", mode);
+        this.setDeviceModeAttribute = true;
+      }
     }
 
     this.panel.hidden = false;
@@ -403,6 +466,10 @@ export class OverlayController {
       this.panel.classList.add("any-overlay-hidden");
       this.panel.style.display = "none";
       this.panel.setAttribute("data-any-overlay-state", "closed");
+      if (this.setDeviceModeAttribute) {
+        this.panel.removeAttribute("data-any-device-mode");
+        this.setDeviceModeAttribute = false;
+      }
       if (this.originalParent && this.movedToPortal) {
         if (this.originalNextSibling?.parentNode === this.originalParent) {
           this.originalParent.insertBefore(this.panel, this.originalNextSibling);
@@ -426,10 +493,7 @@ export class OverlayController {
       this.options.onClose?.();
     };
 
-    const reduceMotion =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const delay = reduceMotion ? 0 : (this.options.closeDelay ?? 0);
+    const delay = prefersReducedMotion() ? 0 : (this.options.closeDelay ?? 0);
     if (delay > 0) {
       this.closeTimer = window.setTimeout(finish, delay);
     } else {
@@ -520,7 +584,7 @@ export class OverlayController {
     if (event.key === "Escape" && this.options.dismissOnEscape) {
       if (overlayStack.isTop(this)) {
         event.preventDefault();
-        this.close();
+        this.requestClose("escape");
       }
       return;
     }
@@ -531,7 +595,7 @@ export class OverlayController {
       event.preventDefault();
       return;
     }
-    const active = document.activeElement as HTMLElement | null;
+    const active = getDeepActiveElement();
     const first = elements[0];
     const last = elements[elements.length - 1];
     if (event.shiftKey && (active === first || active === this.panel)) {
@@ -549,8 +613,16 @@ export class OverlayController {
     if (path.includes(this.panel) || (this.options.anchor && path.includes(this.options.anchor))) {
       return;
     }
-    this.close();
+    this.requestClose("outside");
   };
+
+  private requestClose(reason: OverlayCloseReason) {
+    if (this.options.onRequestClose) {
+      this.options.onRequestClose(reason);
+    } else {
+      this.close();
+    }
+  }
 
   private readonly onViewportChange = () => {
     this.updatePosition();

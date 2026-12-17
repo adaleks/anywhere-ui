@@ -108,6 +108,46 @@ const pt = {
 }</code></pre>
   </div>
 
+  <h2>Bottom sheet</h2>
+  <p>
+    In mobile mode the panel of a select opens as a bottom sheet instead of
+    a panel anchored to the field. Swipe the handle down, tap the backdrop or
+    press Escape to dismiss it; content that needs the whole screen uses the
+    full-screen presentation with a close button. Focus moves into the sheet,
+    Tab stays inside it, focus returns to the trigger when it closes, and the
+    page does not scroll behind it. The sheet is <code>any-overlay</code>; its
+    owner keeps <code>visible</code> in sync and closes it on
+    <code>aOnDismiss</code>.
+  </p>
+  <div class="surface-card border-1 border-round p-4 mb-3">
+    <div class="flex flex-wrap gap-2 justify-content-center">
+      <any-button id="sheet-open" label="Open bottom sheet"></any-button>
+      <any-button id="sheet-open-fullscreen" label="Open full screen"></any-button>
+    </div>
+    <p class="text-center mt-3 mb-0" id="sheet-state">Selected: none · Last dismiss: none</p>
+    <any-overlay id="sheet-demo" device-mode="mobile" header="Choose a city">
+      <any-listbox id="sheet-list"></any-listbox>
+    </any-overlay>
+  </div>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>const overlay = document.querySelector("any-overlay");
+
+overlay.mobilePresentation = "sheet"; // or "fullscreen"
+overlay.visible = true;
+
+overlay.addEventListener("aOnDismiss", (event) =&gt; {
+  console.log(event.detail.reason); // backdrop | swipe | escape | close
+  overlay.visible = false;
+});</code></pre>
+  </div>
+  <p>
+    The sheet has its own Pass Through sections. Components whose mobile
+    presentation opens a sheet expose them next to their own sections, marked
+    <em>mobile</em>; the Desktop/Mobile switch of the anatomy preview shows
+    them on a phone screen.
+  </p>
+  <app-pttable id="sheet-pt" tag="any-overlay"></app-pttable>
+
   <h2>Roadmap</h2>
   <p>
     The mobile mode arrives in stages: the foundation, tokens, bottom sheet

@@ -55,6 +55,8 @@ disconnectedCallback() {
 | `baseZIndex` | `1000` | Starting z-index |
 | `autoZIndex` | `true` | Assigns a new z-index from the stack |
 | `closeDelay` | `0` | Wait for a leave animation before hiding |
+| `onRequestClose` | none | Controlled dismissal: Escape and outside pointers call it (`"escape"` or `"outside"`) instead of closing; the owner closes |
+| `deviceMode` | none | Getter for the owner's resolved device mode; a portaled panel gets it as `data-any-device-mode` so mobile tokens still apply |
 
 ## Rules
 
@@ -66,3 +68,24 @@ disconnectedCallback() {
 - Escape and outside-click close only that controller; the shared stack ensures
   Escape closes the topmost layer first.
 - `computeOverlayPosition` is a pure helper and can be tested independently.
+- Focus trapping and initial focus look through open shadow roots and slots
+  (`getFocusableElements`, `getDeepActiveElement`), so slotted content and
+  nested `any-*` controls are part of the trap.
+
+## Mobile sheet
+
+`any-overlay` resolves `deviceMode` with `DeviceModeController`. In mobile mode it
+renders a bottom sheet (`mobilePresentation="sheet"`) or a full-screen surface
+(`"fullscreen"`) instead of the anchored panel, driven by an `OverlayController`
+(`portal: false`, focus trap, focus restore, scroll lock, Escape through
+`onRequestClose`). It never closes itself: backdrop taps, swipes, Escape and the
+full-screen close button emit `aOnDismiss` with the reason, and the owner sets
+`visible` to `false`.
+
+Components that open a sheet in mobile mode:
+
+- pass `deviceMode` (and a `header` as the sheet's accessible name) to their
+  `any-overlay` and close it on `aOnDismiss`;
+- spread `MOBILE_SHEET_SECTIONS` (`app/data/pass-through-sections.js`) into their
+  PT sections and forward `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and
+  `sheetContent` to the overlay's `pt`.

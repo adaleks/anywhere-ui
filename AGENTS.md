@@ -142,6 +142,10 @@ Change the component sources or `stencil.config.ts` and rebuild instead.
   sizes through tokens, use `--anyTouchTarget` and the `any-mobile` / `any-touch-target` /
   `any-safe-area-padding` mixins, and never `env(safe-area-inset-*)` directly (the device preview
   simulates the insets through `--anySafeArea*`). `npm run audit:mobile` guards this.
+- **Mobile sheets**: in mobile mode `any-overlay` presents a bottom sheet or full screen (focus trap,
+  scroll lock, swipe/backdrop/Escape). It only emits `aOnDismiss`; the owner closes it by setting
+  `visible`. Owners pass `deviceMode` and `header`, spread `MOBILE_SHEET_SECTIONS` into their PT sections
+  and forward them to the overlay's `pt` (see `utils/overlay.md`).
 - **Mobile e2e tests** are `test/<name>.mobile.e2e.ts`; Playwright runs them only in the `mobile`
   project (Pixel 7 emulation: touch, `isMobile`, 412px) and every other `*.e2e.ts` only in `desktop`.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in

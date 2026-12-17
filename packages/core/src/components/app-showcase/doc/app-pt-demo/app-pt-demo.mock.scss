@@ -1452,3 +1452,88 @@
   font-size: 0.75rem;
   line-height: 1;
 }
+
+/* Mobile view: a phone screen with the component's bottom sheet. */
+.pt-mock-phone {
+  display: flex;
+  justify-content: center;
+  max-width: 28rem;
+  padding: 1rem 0;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-phone__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 15rem;
+  height: 21rem;
+  overflow: hidden;
+  border: 6px solid var(--surface-d, #334155);
+  border-radius: 1.75rem;
+  background: var(--surface-b);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+}
+
+.pt-mock-phone__page {
+  position: absolute;
+  inset: 1rem 1rem auto;
+  display: grid;
+  gap: 0.5rem;
+
+  span {
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--surface-d, #cbd5e1);
+    opacity: 0.6;
+  }
+
+  span:first-child {
+    width: 60%;
+    height: 0.9rem;
+  }
+}
+
+.pt-mock-sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--maskbg, rgba(0, 0, 0, 0.4));
+}
+
+.pt-mock-sheet {
+  position: relative;
+  max-height: 80%;
+  border-radius: 1rem 1rem 0 0;
+  background: var(--surface-overlay, var(--surface-a));
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 18%);
+  color: var(--textColor);
+}
+
+.pt-mock-sheet__handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.25rem;
+
+  span {
+    width: 2.25rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: var(--surface-border);
+  }
+}
+
+.pt-mock-sheet__header {
+  padding: 0 1rem 0.5rem;
+  font-weight: 600;
+}
+
+.pt-mock-sheet__content {
+  padding: 0 0.5rem 0.75rem;
+
+  .pt-mock-select__option {
+    min-height: 2.25rem;
+  }
+}

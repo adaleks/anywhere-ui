@@ -1091,15 +1091,15 @@ export declare interface AnyMultiselect extends Components.AnyMultiselect {
 
 
 @ProxyCmp({
-  inputs: ['autoZIndex', 'baseZIndex', 'hideAnimation', 'showAnimation', 'target', 'visible']
+  inputs: ['autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'target', 'unstyled', 'visible']
 })
 @Component({
   selector: 'any-overlay',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['autoZIndex', 'baseZIndex', 'hideAnimation', 'showAnimation', 'target', 'visible'],
-  outputs: ['aOnShow', 'aOnShowStart', 'aOnHide', 'aOnHideStart'],
+  inputs: ['autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'target', 'unstyled', 'visible'],
+  outputs: ['aOnShow', 'aOnShowStart', 'aOnHide', 'aOnHideStart', 'aOnDismiss'],
   standalone: false
 })
 export class AnyOverlay {
@@ -1108,6 +1108,7 @@ export class AnyOverlay {
   @Output() aOnShowStart = new EventEmitter<AnyOverlayCustomEvent<any>>();
   @Output() aOnHide = new EventEmitter<AnyOverlayCustomEvent<any>>();
   @Output() aOnHideStart = new EventEmitter<AnyOverlayCustomEvent<any>>();
+  @Output() aOnDismiss = new EventEmitter<AnyOverlayCustomEvent<{ reason: IAnyOverlayOverlayDismissReason }>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1116,6 +1117,7 @@ export class AnyOverlay {
 
 
 import type { AnyOverlayCustomEvent } from '@anywhere-ui/core';
+import type { OverlayDismissReason as IAnyOverlayOverlayDismissReason } from '@anywhere-ui/core';
 
 export declare interface AnyOverlay extends Components.AnyOverlay {
   /**
@@ -1134,6 +1136,12 @@ export declare interface AnyOverlay extends Components.AnyOverlay {
    * Callback to invoke when the dropdown overlay is about to become hidden.
    */
   aOnHideStart: EventEmitter<AnyOverlayCustomEvent<any>>;
+  /**
+   * Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the
+Escape key or the full-screen close button. The owner closes it by setting
+`visible` to `false`.
+   */
+  aOnDismiss: EventEmitter<AnyOverlayCustomEvent<{ reason: IAnyOverlayOverlayDismissReason }>>;
 }
 
 

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   OverlayController,
   computeOverlayPosition,
+  getFocusableElements,
   overlayStack,
 } from "../overlay";
 
@@ -181,6 +182,51 @@ describe("OverlayController", () => {
 
     pointerDown(document.body);
     expect(controller!.isOpen).toBe(false);
+  });
+
+  it("asks the owner to close when onRequestClose is set", () => {
+    const reasons: string[] = [];
+    setup({ onRequestClose: (reason) => reasons.push(reason) });
+    controller!.open();
+
+    document.dispatchEvent(
+      new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+    );
+    const event = document.createEvent("Event");
+    event.initEvent("pointerdown", true, true);
+    document.body.dispatchEvent(event);
+
+    expect(reasons).toEqual(["escape", "outside"]);
+    expect(controller!.isOpen).toBe(true);
+  });
+
+  it("gives a portaled panel the owner's device mode and removes it on close", () => {
+    const { panel } = setup({ deviceMode: () => "mobile" });
+    controller!.open();
+    expect(panel.getAttribute("data-any-device-mode")).toBe("mobile");
+
+    controller!.close();
+    expect(panel.hasAttribute("data-any-device-mode")).toBe(false);
+  });
+
+  it("finds focusable elements inside shadow roots and slots", () => {
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const inner = document.createElement("div");
+    const shadow = inner.attachShadow({ mode: "open" });
+    shadow.innerHTML = `<button id="shadow-button">Inner</button><slot></slot>`;
+    const slotted = document.createElement("button");
+    slotted.id = "slotted";
+    inner.appendChild(slotted);
+    host.appendChild(inner);
+    for (const element of [shadow.querySelector("button")!, slotted]) {
+      vi.spyOn(element, "getClientRects").mockReturnValue([{ width: 20, height: 20 } as DOMRect] as any);
+    }
+
+    expect(getFocusableElements(host).map((element) => element.id)).toEqual([
+      "shadow-button",
+      "slotted",
+    ]);
   });
 
   it("locks and restores body scroll", () => {
