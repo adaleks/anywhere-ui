@@ -57,13 +57,16 @@
     width: var(--inputSwitchHandleWidth);
     height: var(--inputSwitchHandleHeight);
     left: var(--inputSwitchSliderPadding);
-    margin-top: -0.625rem;
+    // Centered and moved from the tokens, so the mobile sizes line up too.
+    margin-top: calc(var(--inputSwitchHandleHeight) / -2);
     border-radius: var(--inputSwitchHandleBorderRadius);
     transition-duration: var(--transitionDuration);
   }
 
   .any-inputswitch.any-inputswitch-checked .any-inputswitch-slider:before {
-    transform: translateX(1.25rem);
+    transform: translateX(
+      calc(var(--inputSwitchWidth) - var(--inputSwitchHandleWidth) - 2 * var(--inputSwitchSliderPadding))
+    );
   }
 
   .any-inputswitch.any-focus .any-inputswitch-slider {

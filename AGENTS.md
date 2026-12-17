@@ -137,6 +137,11 @@ Change the component sources or `stencil.config.ts` and rebuild instead.
   `matchMedia` listener per component. The resolved mode is exposed as `data-any-device-mode` on
   `<html>` and on the host (not `device-mode`, which is the prop's own attribute) and as
   `state.deviceMode` in the PT context. The global default stays `desktop` until 1.0.0.
+- **Mobile tokens** live in `themes/anywhere.mobile.scss` (`$any-mobile-tokens`): size tokens switch to
+  touch values in a mobile scope and back to the theme's desktop values in a desktop scope. Read
+  sizes through tokens, use `--anyTouchTarget` and the `any-mobile` / `any-touch-target` /
+  `any-safe-area-padding` mixins, and never `env(safe-area-inset-*)` directly (the device preview
+  simulates the insets through `--anySafeArea*`). `npm run audit:mobile` guards this.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in
   `vueComponentModels` in `stencil.config.ts` and must match the emitted event name (`valueChange`)
   and target prop (`value` / `checked`).
@@ -256,7 +261,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] No horizontal page/content scroll at 320–768px, including Drawer content and docs tabs.
 - [ ] HTML and JavaScript code tabs are present where the demo uses an API/event.
 - [ ] Light and dark themes both look intentional; reduced-motion rules exist.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 

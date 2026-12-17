@@ -13,6 +13,20 @@ const TOKENS = [
   ["--text-color-secondary", "Muted text and helper copy."],
 ];
 
+// Size tokens that switch to touch values in mobile mode (themes/anywhere.mobile.scss).
+const MOBILE_TOKENS = [
+  ["fontSize", "Component text; 16px keeps iOS from zooming into inputs."],
+  ["inputPadding", "Text inputs, selects and pickers."],
+  ["buttonPadding", "Buttons with a label."],
+  ["buttonIconOnlyWidth", "Icon-only buttons."],
+  ["inputListItemPadding", "Rows in lists, dropdowns and menus."],
+  ["checkboxWidth", "Checkbox box."],
+  ["radiobuttonWidth", "Radio button."],
+  ["inputSwitchWidth", "Switch track."],
+];
+
+const capitalize = (name) => name.charAt(0).toUpperCase() + name.slice(1);
+
 const card = (theme) => `
       <button type="button" class="theme-card" data-theme-value="${theme.value}" data-mode="${theme.mode}">
         <span class="theme-swatch"
@@ -53,10 +67,39 @@ ${TOKENS.map(
   ([token, description]) => `    <div class="token-row"><code>${token}</code><span>${description}</span></div>`
 ).join("\n")}
   </div>
+
+  <h2 class="theming-subtitle" id="mobile-tokens">Mobile tokens</h2>
+  <p class="overview-count">
+    In <a href="/#/mobile" data-link>mobile mode</a> these size tokens switch to touch values (44px
+    targets, 16px text) and back to the theme's desktop values in desktop mode. Override
+    <code>--mobile&lt;Token&gt;</code> (for example <code>--mobileInputPadding</code>) to tune them.
+    The values below follow the selected theme.
+  </p>
+  <div class="token-list" id="mobile-token-list">
+${MOBILE_TOKENS.map(
+  ([token, description]) => `    <div class="token-row" data-token="${token}">
+      <code>--${token}</code>
+      <span class="token-row__values"><span data-desktop></span> → <strong data-mobile></strong></span>
+      <span>${description}</span>
+    </div>`
+).join("\n")}
+  </div>
 </div>`;
   }
 
   executeScript() {
+    const fillMobileTokens = () => {
+      const styles = getComputedStyle(document.documentElement);
+      document.querySelectorAll("#mobile-token-list [data-token]").forEach((row) => {
+        const name = capitalize(row.dataset.token);
+        row.querySelector("[data-desktop]").textContent =
+          styles.getPropertyValue(`--desktop${name}`).trim() || "—";
+        row.querySelector("[data-mobile]").textContent =
+          styles.getPropertyValue(`--mobile${name}`).trim() || "—";
+      });
+    };
+    fillMobileTokens();
+
     const grid = document.querySelector("#theme-grid");
     if (!grid) return;
     const cards = Array.from(grid.querySelectorAll(".theme-card"));
@@ -83,6 +126,7 @@ ${TOKENS.map(
       wrapper?.classList.toggle("layout-wrapper-dark", isDark);
       wrapper?.classList.toggle("layout-wrapper-light", !isDark);
       markActive(value);
+      fillMobileTokens();
     };
 
     cards.forEach((card) => {

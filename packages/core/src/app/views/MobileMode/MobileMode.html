@@ -89,6 +89,25 @@ const pt = {
 };</code></pre>
   </div>
 
+  <h2>Touch tokens</h2>
+  <p>
+    In mobile mode the size tokens switch to touch values: 44px targets for
+    inputs, buttons and list rows, larger checkboxes, radio buttons and
+    switches, and 16px text so iOS does not zoom into focused inputs. A
+    component forced to <code>desktop</code> inside a mobile page keeps the
+    theme's desktop sizes, and the reverse. Edge-anchored surfaces add the
+    safe-area insets through <code>--anySafeAreaTop</code>,
+    <code>--anySafeAreaRight</code>, <code>--anySafeAreaBottom</code> and
+    <code>--anySafeAreaLeft</code>. See the
+    <a href="/#/theming" data-link>Theming</a> page for the full list.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>:root {
+  --mobileInputPadding: 0.875rem 1rem;
+  --anyTouchTarget: 3rem;
+}</code></pre>
+  </div>
+
   <h2>Roadmap</h2>
   <p>
     The mobile mode arrives in stages: the foundation, tokens, bottom sheet

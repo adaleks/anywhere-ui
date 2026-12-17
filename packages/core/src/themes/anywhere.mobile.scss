@@ -1,0 +1,71 @@
+// Mobile (touch) token layer.
+//
+// The resolved device mode is set as `data-any-device-mode` on <html> (global
+// `deviceMode`) and on component hosts that override it with their own
+// `deviceMode` prop. Every size token in `$any-mobile-tokens` gets three
+// custom properties:
+//
+//   --mobile<Token>   the mobile value; themes and apps may override it
+//   --desktop<Token>  the active theme's desktop value, captured on :root
+//   --<token>         what components read: switched to the mobile value in a
+//                     mobile scope and back to the desktop value in a desktop
+//                     scope, so a desktop component inside a mobile page (and
+//                     the reverse) keeps its own sizes.
+//
+// The mobile scope starts at <body> rather than <html>: :root has to keep the
+// theme value so that --desktop<Token> can capture it.
+
+$any-mobile-tokens: (
+  // 16px text keeps iOS Safari from zooming into focused inputs.
+  fontSize: unquote("max(1rem, 16px)"),
+  // Inputs, buttons and list rows reach the 44px touch target.
+  inputPadding: 0.75rem 0.75rem,
+  buttonPadding: 0.75rem 1.125rem,
+  buttonIconOnlyWidth: 2.75rem,
+  buttonIconOnlyPadding: 0.75rem 0,
+  inputListPadding: 0.25rem 0,
+  inputListItemPadding: 0.875rem 1rem,
+  inputListHeaderPadding: 0.75rem 1rem,
+  checkboxWidth: 24px,
+  checkboxHeight: 24px,
+  radiobuttonWidth: 24px,
+  radiobuttonHeight: 24px,
+  radiobuttonIconSize: 14px,
+  inputSwitchWidth: 3.25rem,
+  inputSwitchHeight: 2rem,
+  inputSwitchHandleWidth: 1.5rem,
+  inputSwitchHandleHeight: 1.5rem,
+);
+
+@function any-capitalize($name) {
+  @return to-upper-case(str-slice($name, 1, 1)) + str-slice($name, 2);
+}
+
+:root {
+  // Minimum size of anything a finger has to hit.
+  --anyTouchTarget: 2.75rem;
+  // Safe-area insets (notch, home indicator). Components read these variables
+  // instead of env() so a device preview can simulate them inside an iframe.
+  --anySafeAreaTop: env(safe-area-inset-top, 0px);
+  --anySafeAreaRight: env(safe-area-inset-right, 0px);
+  --anySafeAreaBottom: env(safe-area-inset-bottom, 0px);
+  --anySafeAreaLeft: env(safe-area-inset-left, 0px);
+
+  @each $name, $value in $any-mobile-tokens {
+    --mobile#{any-capitalize($name)}: #{$value};
+    --desktop#{any-capitalize($name)}: var(--#{$name});
+  }
+}
+
+:root[data-any-device-mode="mobile"] > body,
+[data-any-device-mode="mobile"]:not(:root) {
+  @each $name, $value in $any-mobile-tokens {
+    --#{$name}: var(--mobile#{any-capitalize($name)});
+  }
+}
+
+[data-any-device-mode="desktop"]:not(:root) {
+  @each $name, $value in $any-mobile-tokens {
+    --#{$name}: var(--desktop#{any-capitalize($name)});
+  }
+}
