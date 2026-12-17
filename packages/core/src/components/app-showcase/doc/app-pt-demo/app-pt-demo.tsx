@@ -145,6 +145,9 @@ export class AppPtDemo {
    * sheet, marking the shared sheet sections (MOBILE_SHEET_SECTIONS).
    */
   private mobileMockMarkup(tag: string) {
+    if (tag === "any-dialog" || tag === "any-confirm-dialog") {
+      return this.mobileDialogMockMarkup(tag);
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -169,6 +172,33 @@ export class AppPtDemo {
                 )
                 .join("")}
             </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /** Mobile view of a dialog: a bottom sheet with content and a pinned footer. */
+  private mobileDialogMockMarkup(tag: string) {
+    const confirm = tag === "any-confirm-dialog";
+    const title = confirm ? "Delete file?" : "Edit profile";
+    const content = confirm
+      ? "<p>This cannot be undone.</p>"
+      : '<span class="pt-mock-input">Ana</span><p>Shown on your public profile.</p>';
+    const actions = confirm
+      ? '<span class="pt-mock-sheet__action">Cancel</span><span class="pt-mock-sheet__action pt-mock-sheet__action--danger">Delete</span>'
+      : '<span class="pt-mock-sheet__action">Cancel</span><span class="pt-mock-sheet__action pt-mock-sheet__action--primary">Save</span>';
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen">
+          <div class="pt-mock-phone__page" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">${title}<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content pt-mock-sheet__content--text" data-pt-section="sheetContent">${content}</div>
+            <div class="pt-mock-sheet__footer${confirm ? " pt-mock-sheet__footer--split" : ""}" data-pt-section="sheetFooter">${actions}</div>
           </div>
         </div>
       </div>`;

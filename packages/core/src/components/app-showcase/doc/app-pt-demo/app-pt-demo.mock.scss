@@ -1545,3 +1545,51 @@
     min-height: 2.25rem;
   }
 }
+
+.pt-mock-sheet__content--text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1rem 0.75rem;
+
+  p {
+    margin: 0;
+    color: var(--text-color-secondary);
+  }
+
+  .pt-mock-input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+  }
+}
+
+.pt-mock-sheet__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem 0.9rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.pt-mock-sheet__footer--split .pt-mock-sheet__action {
+  flex: 1 1 0;
+}
+
+.pt-mock-sheet__action {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--border-radius);
+  color: var(--primary-color);
+  text-align: center;
+  font-weight: 500;
+}
+
+.pt-mock-sheet__action--primary {
+  color: var(--primary-color-text, #fff);
+  background: var(--primary-color);
+}
+
+.pt-mock-sheet__action--danger {
+  color: #fff;
+  background: var(--red-500, #ef4444);
+}

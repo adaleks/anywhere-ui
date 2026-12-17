@@ -12,8 +12,10 @@ export interface AnyOverlayPassThroughOptions extends PTOptions {
   sheet?: PTSection;
   /** Drag handle at the top of the sheet; swipe it down to dismiss. */
   sheetHandle?: PTSection;
-  /** Header with the sheet title (and the close button in full screen). */
+  /** Header with the sheet title and the close button (`showClose`, full screen). */
   sheetHeader?: PTSection;
   /** Scrollable content area that holds the slotted panel content. */
   sheetContent?: PTSection;
+  /** Footer below the scrollable content, shown when the `footer` slot has content. */
+  sheetFooter?: PTSection;
 }

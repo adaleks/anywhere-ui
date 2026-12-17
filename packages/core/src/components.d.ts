@@ -22,6 +22,7 @@ import { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
+import { OverlayMobilePresentation } from "./components/overlay/overlay";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
@@ -34,7 +35,7 @@ import { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-import { OverlayDismissReason, OverlayMobilePresentation } from "./components/overlay/overlay";
+import { OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
 import { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
@@ -77,6 +78,7 @@ export { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
+export { OverlayMobilePresentation } from "./components/overlay/overlay";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
@@ -89,7 +91,7 @@ export { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-export { OverlayDismissReason, OverlayMobilePresentation } from "./components/overlay/overlay";
+export { OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
 export { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
@@ -732,6 +734,10 @@ export namespace Components {
          */
         "acceptLabel": string;
         /**
+          * Desktop or mobile presentation: `mobile` opens the confirmation as a bottom sheet with full-width actions, `desktop` as the centered dialog and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
@@ -1141,7 +1147,9 @@ export namespace Components {
         "visible": boolean;
     }
     /**
-     * Dialog is a modal or non-modal window positioned over the page.
+     * Dialog is a modal or non-modal window positioned over the page. In mobile
+     * mode (`deviceMode`) it opens as a bottom sheet or full screen
+     * (`mobilePresentation`) with the footer pinned below the content.
      */
     interface AnyDialog {
         /**
@@ -1184,6 +1192,10 @@ export namespace Components {
          */
         "contentStyleClass": string;
         /**
+          * Desktop or mobile presentation: `mobile` opens the dialog as a bottom sheet or full screen (`mobilePresentation`), always modal; `desktop` keeps the centered window and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * Whether the backdrop closes the dialog.
           * @default true
          */
@@ -1213,6 +1225,11 @@ export namespace Components {
           * @default null
          */
         "maskStyleClass": string;
+        /**
+          * Mobile presentation: `sheet` slides up from the bottom and fits its content (swipe down to close when `closable`); `fullscreen` covers the screen, for long forms.
+          * @default "sheet"
+         */
+        "mobilePresentation": OverlayMobilePresentation;
         /**
           * Whether the dialog is modal (focus trap and scroll lock).
           * @default true
@@ -2575,9 +2592,9 @@ export namespace Components {
           * Mobile presentation: `sheet` slides up from the bottom and fits its content (up to most of the screen); `fullscreen` covers the whole screen and shows a close button in its header.
           * @default "sheet"
          */
-        "mobilePresentation": OverlayMobilePresentation;
+        "mobilePresentation": OverlayMobilePresentation1;
         /**
-          * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and `sheetContent`.
+          * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader`, `sheetContent` and `sheetFooter`.
          */
         "pt"?: AnyOverlayPassThroughOptions;
         /**
@@ -2586,10 +2603,9 @@ export namespace Components {
          */
         "showAnimation"?: string;
         /**
-          * Shows the close button in the mobile sheet header as well; the full-screen presentation always shows it.
-          * @default false
+          * Shows the close button in the mobile sheet header. By default only the full-screen presentation shows it; `false` hides it there too.
          */
-        "showClose": boolean;
+        "showClose"?: boolean;
         /**
           * The target element to attach the dropdown to.
          */
@@ -3998,6 +4014,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ConfirmDialogMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ContextmenuBasic {
     }
     interface ContextmenuExamples {
@@ -4099,6 +4119,10 @@ export namespace Components {
           * @default "forms"
          */
         "textId": string;
+    }
+    interface DialogMobile {
+        "textId": string;
+        "textTitle": string;
     }
     interface DialogPositions {
     }
@@ -4860,7 +4884,9 @@ declare global {
         "aOnHide": void;
     }
     /**
-     * Dialog is a modal or non-modal window positioned over the page.
+     * Dialog is a modal or non-modal window positioned over the page. In mobile
+     * mode (`deviceMode`) it opens as a bottom sheet or full screen
+     * (`mobilePresentation`) with the footer pinned below the content.
      */
     interface HTMLAnyDialogElement extends Components.AnyDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDialogElementEventMap>(type: K, listener: (this: HTMLAnyDialogElement, ev: AnyDialogCustomEvent<HTMLAnyDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5730,6 +5756,12 @@ declare global {
         prototype: HTMLConfirmDialogLabelsElement;
         new (): HTMLConfirmDialogLabelsElement;
     };
+    interface HTMLConfirmDialogMobileElement extends Components.ConfirmDialogMobile, HTMLStencilElement {
+    }
+    var HTMLConfirmDialogMobileElement: {
+        prototype: HTMLConfirmDialogMobileElement;
+        new (): HTMLConfirmDialogMobileElement;
+    };
     interface HTMLContextmenuBasicElement extends Components.ContextmenuBasic, HTMLStencilElement {
     }
     var HTMLContextmenuBasicElement: {
@@ -5885,6 +5917,12 @@ declare global {
     var HTMLDialogExamplesElement: {
         prototype: HTMLDialogExamplesElement;
         new (): HTMLDialogExamplesElement;
+    };
+    interface HTMLDialogMobileElement extends Components.DialogMobile, HTMLStencilElement {
+    }
+    var HTMLDialogMobileElement: {
+        prototype: HTMLDialogMobileElement;
+        new (): HTMLDialogMobileElement;
     };
     interface HTMLDialogPositionsElement extends Components.DialogPositions, HTMLStencilElement {
     }
@@ -6501,6 +6539,7 @@ declare global {
         "confirm-dialog-controlled": HTMLConfirmDialogControlledElement;
         "confirm-dialog-danger": HTMLConfirmDialogDangerElement;
         "confirm-dialog-labels": HTMLConfirmDialogLabelsElement;
+        "confirm-dialog-mobile": HTMLConfirmDialogMobileElement;
         "contextmenu-basic": HTMLContextmenuBasicElement;
         "contextmenu-examples": HTMLContextmenuExamplesElement;
         "contextmenu-table": HTMLContextmenuTableElement;
@@ -6527,6 +6566,7 @@ declare global {
         "date-picker-range": HTMLDatePickerRangeElement;
         "dialog-basic": HTMLDialogBasicElement;
         "dialog-examples": HTMLDialogExamplesElement;
+        "dialog-mobile": HTMLDialogMobileElement;
         "dialog-positions": HTMLDialogPositionsElement;
         "drawer-basic": HTMLDrawerBasicElement;
         "drawer-examples": HTMLDrawerExamplesElement;
@@ -7280,6 +7320,10 @@ declare namespace LocalJSX {
          */
         "acceptLabel"?: string;
         /**
+          * Desktop or mobile presentation: `mobile` opens the confirmation as a bottom sheet with full-width actions, `desktop` as the centered dialog and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
@@ -7713,7 +7757,9 @@ declare namespace LocalJSX {
         "visible"?: boolean;
     }
     /**
-     * Dialog is a modal or non-modal window positioned over the page.
+     * Dialog is a modal or non-modal window positioned over the page. In mobile
+     * mode (`deviceMode`) it opens as a bottom sheet or full screen
+     * (`mobilePresentation`) with the footer pinned below the content.
      */
     interface AnyDialog {
         /**
@@ -7752,6 +7798,10 @@ declare namespace LocalJSX {
          */
         "contentStyleClass"?: string;
         /**
+          * Desktop or mobile presentation: `mobile` opens the dialog as a bottom sheet or full screen (`mobilePresentation`), always modal; `desktop` keeps the centered window and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * Whether the backdrop closes the dialog.
           * @default true
          */
@@ -7781,6 +7831,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "maskStyleClass"?: string;
+        /**
+          * Mobile presentation: `sheet` slides up from the bottom and fits its content (swipe down to close when `closable`); `fullscreen` covers the screen, for long forms.
+          * @default "sheet"
+         */
+        "mobilePresentation"?: OverlayMobilePresentation;
         /**
           * Whether the dialog is modal (focus trap and scroll lock).
           * @default true
@@ -9232,7 +9287,7 @@ declare namespace LocalJSX {
           * Mobile presentation: `sheet` slides up from the bottom and fits its content (up to most of the screen); `fullscreen` covers the whole screen and shows a close button in its header.
           * @default "sheet"
          */
-        "mobilePresentation"?: OverlayMobilePresentation;
+        "mobilePresentation"?: OverlayMobilePresentation1;
         /**
           * Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the Escape key or the full-screen close button. The owner closes it by setting `visible` to `false`.
          */
@@ -9254,7 +9309,7 @@ declare namespace LocalJSX {
          */
         "onAOnShowStart"?: (event: AnyOverlayCustomEvent<any>) => void;
         /**
-          * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and `sheetContent`.
+          * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader`, `sheetContent` and `sheetFooter`.
          */
         "pt"?: AnyOverlayPassThroughOptions;
         /**
@@ -9263,8 +9318,7 @@ declare namespace LocalJSX {
          */
         "showAnimation"?: string;
         /**
-          * Shows the close button in the mobile sheet header as well; the full-screen presentation always shows it.
-          * @default false
+          * Shows the close button in the mobile sheet header. By default only the full-screen presentation shows it; `false` hides it there too.
          */
         "showClose"?: boolean;
         /**
@@ -10741,6 +10795,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ConfirmDialogMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ContextmenuBasic {
     }
     interface ContextmenuExamples {
@@ -10842,6 +10900,10 @@ declare namespace LocalJSX {
           * @default "forms"
          */
         "textId"?: string;
+    }
+    interface DialogMobile {
+        "textId"?: string;
+        "textTitle"?: string;
     }
     interface DialogPositions {
     }
@@ -11322,6 +11384,7 @@ declare namespace LocalJSX {
         "severity": "primary" | "danger";
         "unstyled": boolean;
         "pt": string;
+        "deviceMode": DeviceMode;
     }
     interface AnyContextmenuAttributes {
         "disabled": boolean;
@@ -11402,6 +11465,8 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "ariaLabelledBy": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
+        "mobilePresentation": OverlayMobilePresentation;
     }
     interface AnyDrawerAttributes {
         "visible": boolean;
@@ -12029,6 +12094,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ConfirmDialogMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ContextmenuExamplesAttributes {
         "textId": string;
     }
@@ -12118,6 +12187,10 @@ declare namespace LocalJSX {
     }
     interface DialogExamplesAttributes {
         "textId": string;
+    }
+    interface DialogMobileAttributes {
+        "textId": string;
+        "textTitle": string;
     }
     interface DrawerExamplesAttributes {
         "textId": string;
@@ -12501,6 +12574,7 @@ declare namespace LocalJSX {
         "confirm-dialog-controlled": Omit<ConfirmDialogControlled, keyof ConfirmDialogControlledAttributes> & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes]?: ConfirmDialogControlled[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `attr:${K}`]?: ConfirmDialogControlledAttributes[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `prop:${K}`]?: ConfirmDialogControlled[K] };
         "confirm-dialog-danger": Omit<ConfirmDialogDanger, keyof ConfirmDialogDangerAttributes> & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes]?: ConfirmDialogDanger[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `attr:${K}`]?: ConfirmDialogDangerAttributes[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `prop:${K}`]?: ConfirmDialogDanger[K] };
         "confirm-dialog-labels": Omit<ConfirmDialogLabels, keyof ConfirmDialogLabelsAttributes> & { [K in keyof ConfirmDialogLabels & keyof ConfirmDialogLabelsAttributes]?: ConfirmDialogLabels[K] } & { [K in keyof ConfirmDialogLabels & keyof ConfirmDialogLabelsAttributes as `attr:${K}`]?: ConfirmDialogLabelsAttributes[K] } & { [K in keyof ConfirmDialogLabels & keyof ConfirmDialogLabelsAttributes as `prop:${K}`]?: ConfirmDialogLabels[K] };
+        "confirm-dialog-mobile": Omit<ConfirmDialogMobile, keyof ConfirmDialogMobileAttributes> & { [K in keyof ConfirmDialogMobile & keyof ConfirmDialogMobileAttributes]?: ConfirmDialogMobile[K] } & { [K in keyof ConfirmDialogMobile & keyof ConfirmDialogMobileAttributes as `attr:${K}`]?: ConfirmDialogMobileAttributes[K] } & { [K in keyof ConfirmDialogMobile & keyof ConfirmDialogMobileAttributes as `prop:${K}`]?: ConfirmDialogMobile[K] };
         "contextmenu-basic": ContextmenuBasic;
         "contextmenu-examples": Omit<ContextmenuExamples, keyof ContextmenuExamplesAttributes> & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes]?: ContextmenuExamples[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `attr:${K}`]?: ContextmenuExamplesAttributes[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `prop:${K}`]?: ContextmenuExamples[K] };
         "contextmenu-table": ContextmenuTable;
@@ -12527,6 +12601,7 @@ declare namespace LocalJSX {
         "date-picker-range": Omit<DatePickerRange, keyof DatePickerRangeAttributes> & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes]?: DatePickerRange[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `attr:${K}`]?: DatePickerRangeAttributes[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `prop:${K}`]?: DatePickerRange[K] };
         "dialog-basic": DialogBasic;
         "dialog-examples": Omit<DialogExamples, keyof DialogExamplesAttributes> & { [K in keyof DialogExamples & keyof DialogExamplesAttributes]?: DialogExamples[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `attr:${K}`]?: DialogExamplesAttributes[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `prop:${K}`]?: DialogExamples[K] };
+        "dialog-mobile": Omit<DialogMobile, keyof DialogMobileAttributes> & { [K in keyof DialogMobile & keyof DialogMobileAttributes]?: DialogMobile[K] } & { [K in keyof DialogMobile & keyof DialogMobileAttributes as `attr:${K}`]?: DialogMobileAttributes[K] } & { [K in keyof DialogMobile & keyof DialogMobileAttributes as `prop:${K}`]?: DialogMobile[K] };
         "dialog-positions": DialogPositions;
         "drawer-basic": DrawerBasic;
         "drawer-examples": Omit<DrawerExamples, keyof DrawerExamplesAttributes> & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes]?: DrawerExamples[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `attr:${K}`]?: DrawerExamplesAttributes[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `prop:${K}`]?: DrawerExamples[K] };
@@ -12662,7 +12737,9 @@ declare module "@stencil/core" {
             "any-data-table": LocalJSX.IntrinsicElements["any-data-table"] & JSXBase.HTMLAttributes<HTMLAnyDataTableElement>;
             "any-date-picker": LocalJSX.IntrinsicElements["any-date-picker"] & JSXBase.HTMLAttributes<HTMLAnyDatePickerElement>;
             /**
-             * Dialog is a modal or non-modal window positioned over the page.
+             * Dialog is a modal or non-modal window positioned over the page. In mobile
+             * mode (`deviceMode`) it opens as a bottom sheet or full screen
+             * (`mobilePresentation`) with the footer pinned below the content.
              */
             "any-dialog": LocalJSX.IntrinsicElements["any-dialog"] & JSXBase.HTMLAttributes<HTMLAnyDialogElement>;
             /**
@@ -12823,6 +12900,7 @@ declare module "@stencil/core" {
             "confirm-dialog-controlled": LocalJSX.IntrinsicElements["confirm-dialog-controlled"] & JSXBase.HTMLAttributes<HTMLConfirmDialogControlledElement>;
             "confirm-dialog-danger": LocalJSX.IntrinsicElements["confirm-dialog-danger"] & JSXBase.HTMLAttributes<HTMLConfirmDialogDangerElement>;
             "confirm-dialog-labels": LocalJSX.IntrinsicElements["confirm-dialog-labels"] & JSXBase.HTMLAttributes<HTMLConfirmDialogLabelsElement>;
+            "confirm-dialog-mobile": LocalJSX.IntrinsicElements["confirm-dialog-mobile"] & JSXBase.HTMLAttributes<HTMLConfirmDialogMobileElement>;
             "contextmenu-basic": LocalJSX.IntrinsicElements["contextmenu-basic"] & JSXBase.HTMLAttributes<HTMLContextmenuBasicElement>;
             "contextmenu-examples": LocalJSX.IntrinsicElements["contextmenu-examples"] & JSXBase.HTMLAttributes<HTMLContextmenuExamplesElement>;
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
@@ -12849,6 +12927,7 @@ declare module "@stencil/core" {
             "date-picker-range": LocalJSX.IntrinsicElements["date-picker-range"] & JSXBase.HTMLAttributes<HTMLDatePickerRangeElement>;
             "dialog-basic": LocalJSX.IntrinsicElements["dialog-basic"] & JSXBase.HTMLAttributes<HTMLDialogBasicElement>;
             "dialog-examples": LocalJSX.IntrinsicElements["dialog-examples"] & JSXBase.HTMLAttributes<HTMLDialogExamplesElement>;
+            "dialog-mobile": LocalJSX.IntrinsicElements["dialog-mobile"] & JSXBase.HTMLAttributes<HTMLDialogMobileElement>;
             "dialog-positions": LocalJSX.IntrinsicElements["dialog-positions"] & JSXBase.HTMLAttributes<HTMLDialogPositionsElement>;
             "drawer-basic": LocalJSX.IntrinsicElements["drawer-basic"] & JSXBase.HTMLAttributes<HTMLDrawerBasicElement>;
             "drawer-examples": LocalJSX.IntrinsicElements["drawer-examples"] & JSXBase.HTMLAttributes<HTMLDrawerExamplesElement>;

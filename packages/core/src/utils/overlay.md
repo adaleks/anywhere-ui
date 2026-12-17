@@ -85,8 +85,14 @@ full-screen close button emit `aOnDismiss` with the reason, and the owner sets
 Components that open a sheet in mobile mode:
 
 - pass `deviceMode` (and a `header` as the sheet's accessible name) to their
-  `any-overlay` and close it on `aOnDismiss`; `showClose` adds the close button to a
-  sheet header (the full-screen presentation always has it), as `any-dropdown` does;
+  `any-overlay` and close it on `aOnDismiss`; `showClose` shows the close button in a
+  sheet header (by default only the full-screen presentation has it; `false` hides it
+  there too), as `any-dropdown` and `any-dialog` do;
+- may fill the `header` slot (custom title markup) and the `footer` slot: actions
+  pinned below the scrolling content (`sheetFooter`), as `any-dialog` does by
+  forwarding its own `footer` slot. The sheet follows the visual viewport, so the
+  footer stays above the on-screen keyboard;
 - spread `MOBILE_SHEET_SECTIONS` (`app/data/pass-through-sections.js`) into their
-  PT sections and forward `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and
-  `sheetContent` to the overlay's `pt`.
+  PT sections (plus `MOBILE_SHEET_FOOTER_SECTION` with a footer) and forward
+  `backdrop`, `sheet`, `sheetHandle`, `sheetHeader`, `sheetContent` and
+  `sheetFooter` to the overlay's `pt`.

@@ -9,6 +9,7 @@ export default class extends AbstractView {
       { id: "danger", label: "Danger", component: "confirm-dialog-danger" },
       { id: "labels", label: "Custom labels", component: "confirm-dialog-labels" },
       { id: "controlled", label: "Controlled", component: "confirm-dialog-controlled" },
+      { id: "mobile", label: "Mobile", component: "confirm-dialog-mobile" },
     ];
   }
   async getHtml() { return fetch("app/views/ConfirmDialog/ConfirmDialog.html").then((r) => r.text()); }

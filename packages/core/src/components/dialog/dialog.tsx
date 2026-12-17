@@ -6,6 +6,7 @@ import {
   Host,
   Method,
   Prop,
+  State,
   Watch,
   h,
 } from "@stencil/core";
@@ -19,10 +20,28 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { OverlayController } from "../../utils/overlay";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
+import type { OverlayDismissReason, OverlayMobilePresentation } from "../overlay/overlay";
 import type { AnyDialogPassThroughOptions } from "./dialog-pt";
 
+/** Sections of the mobile sheet, forwarded to `any-overlay`. */
+const SHEET_SECTIONS = [
+  "backdrop",
+  "sheet",
+  "sheetHandle",
+  "sheetHeader",
+  "sheetContent",
+  "sheetFooter",
+];
+
 /**
- * Dialog is a modal or non-modal window positioned over the page.
+ * Dialog is a modal or non-modal window positioned over the page. In mobile
+ * mode (`deviceMode`) it opens as a bottom sheet or full screen
+ * (`mobilePresentation`) with the footer pinned below the content.
  *
  * @slot header - Custom header content.
  * @slot footer - Custom footer content.
@@ -155,6 +174,29 @@ export class AnyDialog {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
+   * Desktop or mobile presentation: `mobile` opens the dialog as a bottom sheet
+   * or full screen (`mobilePresentation`), always modal; `desktop` keeps the
+   * centered window and `auto` follows the viewport and touch input. Inherits
+   * the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  /**
+   * Mobile presentation: `sheet` slides up from the bottom and fits its content
+   * (swipe down to close when `closable`); `fullscreen` covers the screen, for
+   * long forms.
+   */
+  @Prop() mobilePresentation: OverlayMobilePresentation = "sheet";
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => this.applyDeviceMode(mode),
+    () => this.element
+  );
+
+  /**
    * Emitted when visibility changes.
    */
   @Event({ eventName: "visibleChange" }) visibleChange: EventEmitter<boolean>;
@@ -173,52 +215,89 @@ export class AnyDialog {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
   componentDidLoad() {
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
     });
-    if (this.panelElement) {
-      this.overlay = new OverlayController({
-        panel: this.panelElement,
-        portal: false,
-        baseZIndex: 1200,
-        modal: this.modal,
-        focusTrap: this.modal,
-        autoFocus: this.modal,
-        scrollLock: this.modal && this.blockScroll,
-        dismissOnEscape: this.closeOnEscape,
-        dismissOnOutsideClick: this.dismissableMask,
-        closeDelay: 160,
-        onOpen: () => {
-          if (!this.visible) {
-            this.visible = true;
-            this.visibleChange.emit(true);
-          }
-          this.aOnShow.emit();
-        },
-        onClose: () => {
-          if (this.visible) {
-            this.visible = false;
-            this.visibleChange.emit(false);
-          }
-          this.resetButtonRipples();
-          this.aOnHide.emit();
-        },
-      });
-      if (this.visible) {
-        this.overlay.open();
-        if (this.modal) this.focusFirst();
-      }
+    this.ensureOverlay();
+  }
+
+  componentDidRender() {
+    this.ensureOverlay();
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
+
+  /** Switches the presentation; an open dialog moves to the new one. */
+  private applyDeviceMode(mode: ResolvedDeviceMode) {
+    if (mode === this.resolvedDeviceMode) return;
+    if (mode === "mobile") {
+      // The window is replaced by the sheet: drop its controller (scroll lock,
+      // focus trap) without emitting a close.
+      this.overlay?.destroy();
+      this.overlay = undefined;
+      this.panelElement = undefined;
+    }
+    this.resolvedDeviceMode = mode;
+  }
+
+  /** Creates the desktop window's controller once its panel is rendered. */
+  private ensureOverlay() {
+    if (this.overlay || this.isMobile || !this.panelElement) return;
+    this.overlay = new OverlayController({
+      panel: this.panelElement,
+      portal: false,
+      baseZIndex: 1200,
+      modal: this.modal,
+      focusTrap: this.modal,
+      autoFocus: this.modal,
+      scrollLock: this.modal && this.blockScroll,
+      dismissOnEscape: this.closeOnEscape,
+      dismissOnOutsideClick: this.dismissableMask,
+      closeDelay: 160,
+      onOpen: () => {
+        if (!this.visible) {
+          this.visible = true;
+          this.visibleChange.emit(true);
+        }
+        this.aOnShow.emit();
+      },
+      onClose: () => {
+        if (this.visible) {
+          this.visible = false;
+          this.visibleChange.emit(false);
+        }
+        this.resetButtonRipples();
+        this.aOnHide.emit();
+      },
+    });
+    if (this.visible) {
+      this.overlay.open();
+      if (this.modal) this.focusFirst();
     }
   }
 
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     this.overlay?.destroy();
+    this.overlay = undefined;
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
   }
 
   @Watch("visible")
   visibleChanged(visible: boolean) {
+    // In mobile mode the sheet follows `visible` through any-overlay.
     if (!this.overlay) return;
     if (visible) {
       this.overlay.open();
@@ -257,19 +336,112 @@ export class AnyDialog {
   /** Closes the dialog. */
   @Method()
   async close(): Promise<void> {
-    this.overlay?.close();
+    if (this.overlay) this.overlay.close();
+    else this.hide();
   }
 
   /** Toggles the dialog. */
   @Method()
   async toggle(): Promise<void> {
-    this.overlay?.toggle();
+    if (this.overlay) this.overlay.toggle();
+    else if (this.visible) this.hide();
+    else await this.open();
+  }
+
+  /** Closes the mobile sheet (the desktop window closes through its controller). */
+  private hide() {
+    if (!this.visible) return;
+    this.visible = false;
+    this.visibleChange.emit(false);
+    this.resetButtonRipples();
   }
 
   private closeFromButton = (event: MouseEvent) => {
     event.preventDefault();
     this.overlay?.close();
   };
+
+  /** The sheet asks to close; the dialog's own options decide. */
+  private onSheetDismiss = (event: CustomEvent<{ reason: OverlayDismissReason }>) => {
+    event.stopPropagation();
+    const reason = event.detail?.reason;
+    const allowed =
+      reason === "backdrop"
+        ? this.dismissableMask
+        : reason === "escape"
+          ? this.closeOnEscape
+          : this.closable;
+    if (allowed) this.hide();
+  };
+
+  /** any-overlay's own events stay inside; the dialog emits its own. */
+  private stopOverlayEvent = (event: Event) => event.stopPropagation();
+
+  private renderSheet(ptContext: any, globalPT: any, rootPT: any) {
+    const contentPT = splitPT(
+      getPT("dialog", "content", this.pt, ptContext, globalPT)
+    );
+    const sheetPT = Object.fromEntries(
+      SHEET_SECTIONS.map((section) => [
+        section,
+        getPT("dialog", section, this.pt, ptContext, globalPT),
+      ])
+    );
+    const header = this.showHeader ? this.header ?? undefined : undefined;
+    return (
+      <Host
+        {...rootPT.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+        part={classNames("root", rootPT.part)}
+        class={classNames(
+          "any-dialog-host",
+          this.visible && "any-dialog-open",
+          this.isUnstyled && "any-unstyled",
+          rootPT.class
+        )}
+      >
+        <any-overlay
+          visible={this.visible}
+          deviceMode="mobile"
+          mobilePresentation={this.mobilePresentation}
+          header={header}
+          showClose={this.showHeader && this.closable}
+          unstyled={this.isUnstyled}
+          pt={sheetPT}
+          onAOnDismiss={this.onSheetDismiss}
+          onAOnShowStart={this.stopOverlayEvent}
+          onAOnHideStart={this.stopOverlayEvent}
+          onAOnShow={(event) => {
+            event.stopPropagation();
+            this.aOnShow.emit();
+          }}
+          onAOnHide={(event) => {
+            event.stopPropagation();
+            this.aOnHide.emit();
+          }}
+        >
+          {this.showHeader && (
+            <slot name="header" slot="header">
+              {this.header}
+            </slot>
+          )}
+          <div
+            {...contentPT.attrs}
+            part={classNames("content", contentPT.part)}
+            class={classNames(
+              "any-dialog-content",
+              this.contentStyleClass,
+              contentPT.class
+            )}
+            style={contentPT.style}
+          >
+            <slot />
+          </div>
+          <slot name="footer" slot="footer" />
+        </any-overlay>
+      </Host>
+    );
+  }
 
   private focusFirst() {
     const focus = () => {
@@ -286,11 +458,16 @@ export class AnyDialog {
   render() {
     const ptContext = {
       props: this,
-      state: { visible: this.visible, modal: this.modal },
+      state: {
+        visible: this.visible,
+        modal: this.modal,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
     const rootPT = splitPT(getPT("dialog", "root", this.pt, ptContext, globalPT));
+    if (this.isMobile) return this.renderSheet(ptContext, globalPT, rootPT);
     const maskPT = splitPT(getPT("dialog", "mask", this.pt, ptContext, globalPT));
     const wrapperPT = splitPT(
       getPT("dialog", "wrapper", this.pt, ptContext, globalPT)
@@ -317,6 +494,7 @@ export class AnyDialog {
     return (
       <Host
         {...rootPT.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         part={classNames("root", rootPT.part)}
         class={classNames(
           "any-dialog-host",

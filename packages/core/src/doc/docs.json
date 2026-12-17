@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T14:24:36",
+  "timestamp": "2026-12-17T15:17:16",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3614,12 +3614,14 @@
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
         "confirm-dialog-labels",
+        "confirm-dialog-mobile",
         "data-table-columns",
         "data-table-filter-menu",
         "data-table-loading",
         "data-table-select-all",
         "dialog-basic",
         "dialog-examples",
+        "dialog-mobile",
         "dialog-positions",
         "drawer-basic",
         "drawer-examples",
@@ -3705,6 +3707,9 @@
         "confirm-dialog-labels": [
           "any-button"
         ],
+        "confirm-dialog-mobile": [
+          "any-button"
+        ],
         "data-table-columns": [
           "any-button"
         ],
@@ -3721,6 +3726,9 @@
           "any-button"
         ],
         "dialog-examples": [
+          "any-button"
+        ],
+        "dialog-mobile": [
           "any-button"
         ],
         "dialog-positions": [
@@ -5210,6 +5218,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens the confirmation as a bottom\nsheet with full-width actions, `desktop` as the centered dialog and `auto`\nfollows the viewport and touch input. Inherits the closest ancestor's\n`deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "externalStyles",
           "type": "AnywhereStyle[]",
           "complexType": {
@@ -5507,7 +5554,8 @@
         "confirm-dialog-basic",
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
-        "confirm-dialog-labels"
+        "confirm-dialog-labels",
+        "confirm-dialog-mobile"
       ],
       "dependencies": [
         "any-dialog",
@@ -5517,6 +5565,9 @@
         "any-confirm-dialog": [
           "any-dialog",
           "any-button"
+        ],
+        "any-dialog": [
+          "any-overlay"
         ],
         "any-button": [
           "any-badge",
@@ -5532,6 +5583,9 @@
           "any-confirm-dialog"
         ],
         "confirm-dialog-labels": [
+          "any-confirm-dialog"
+        ],
+        "confirm-dialog-mobile": [
           "any-confirm-dialog"
         ]
       }
@@ -8348,7 +8402,7 @@
       "encapsulation": "shadow",
       "tag": "any-dialog",
       "readme": "# any-dialog\n\n\n",
-      "docs": "Dialog is a modal or non-modal window positioned over the page.",
+      "docs": "Dialog is a modal or non-modal window positioned over the page. In mobile\nmode (`deviceMode`) it opens as a bottom sheet or full screen\n(`mobilePresentation`) with the footer pinned below the content.",
       "docsTags": [
         {
           "name": "slot",
@@ -8601,6 +8655,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens the dialog as a bottom sheet\nor full screen (`mobilePresentation`), always modal; `desktop` keeps the\ncentered window and `auto` follows the viewport and touch input. Inherits\nthe closest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "dismissableMask",
           "type": "boolean",
           "complexType": {
@@ -8772,6 +8865,47 @@
           "default": "null",
           "values": [
             {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "mobilePresentation",
+          "type": "\"fullscreen\" | \"sheet\"",
+          "complexType": {
+            "original": "OverlayMobilePresentation",
+            "resolved": "\"fullscreen\" | \"sheet\"",
+            "references": {
+              "OverlayMobilePresentation": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayMobilePresentation",
+                "referenceLocation": "OverlayMobilePresentation"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "mobile-presentation",
+          "reflectToAttr": false,
+          "docs": "Mobile presentation: `sheet` slides up from the bottom and fits its content\n(swipe down to close when `closable`); `fullscreen` covers the screen, for\nlong forms.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"sheet\""
+            }
+          ],
+          "default": "\"sheet\"",
+          "values": [
+            {
+              "value": "fullscreen",
+              "type": "string"
+            },
+            {
+              "value": "sheet",
               "type": "string"
             }
           ],
@@ -9199,10 +9333,16 @@
         "any-confirm-dialog",
         "dialog-basic",
         "dialog-examples",
+        "dialog-mobile",
         "dialog-positions"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "any-overlay"
+      ],
       "dependencyGraph": {
+        "any-dialog": [
+          "any-overlay"
+        ],
         "any-confirm-dialog": [
           "any-dialog"
         ],
@@ -9210,6 +9350,9 @@
           "any-dialog"
         ],
         "dialog-examples": [
+          "any-dialog"
+        ],
+        "dialog-mobile": [
           "any-dialog"
         ],
         "dialog-positions": [
@@ -14389,6 +14532,7 @@
         "data-table-filtering",
         "dialog-basic",
         "dialog-examples",
+        "dialog-mobile",
         "drawer-basic",
         "drawer-examples",
         "input-text-basic",
@@ -14416,6 +14560,9 @@
           "any-input-text"
         ],
         "dialog-examples": [
+          "any-input-text"
+        ],
+        "dialog-mobile": [
           "any-input-text"
         ],
         "drawer-basic": [
@@ -18572,6 +18719,14 @@
           "text": "- The panel content."
         },
         {
+          "name": "slot",
+          "text": "header - Mobile: custom title markup of the sheet header."
+        },
+        {
+          "name": "slot",
+          "text": "footer - Mobile: actions pinned below the scrollable sheet content."
+        },
+        {
           "name": "part",
           "text": "backdrop - Mobile: the dimmed layer behind the sheet."
         },
@@ -18590,6 +18745,10 @@
         {
           "name": "part",
           "text": "sheetContent - Mobile: the scrollable content area."
+        },
+        {
+          "name": "part",
+          "text": "sheetFooter - Mobile: the footer below the content (only with a `footer` slot)."
         }
       ],
       "usage": {},
@@ -18864,7 +19023,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "Pass Through options for the mobile sections: `backdrop`, `sheet`,\n`sheetHandle`, `sheetHeader` and `sheetContent`.",
+          "docs": "Pass Through options for the mobile sections: `backdrop`, `sheet`,\n`sheetHandle`, `sheetHeader`, `sheetContent` and `sheetFooter`.",
           "docsTags": [],
           "values": [
             {
@@ -18916,20 +19075,14 @@
           "mutable": false,
           "attr": "show-close",
           "reflectToAttr": false,
-          "docs": "Shows the close button in the mobile sheet header as well; the full-screen\npresentation always shows it.",
-          "docsTags": [
-            {
-              "name": "default",
-              "text": "false"
-            }
-          ],
-          "default": "false",
+          "docs": "Shows the close button in the mobile sheet header. By default only the\nfull-screen presentation shows it; `false` hides it there too.",
+          "docsTags": [],
           "values": [
             {
               "type": "boolean"
             }
           ],
-          "optional": false,
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -19114,6 +19267,14 @@
         {
           "name": "",
           "docs": "The panel content."
+        },
+        {
+          "name": "footer",
+          "docs": "Mobile: actions pinned below the scrollable sheet content."
+        },
+        {
+          "name": "header",
+          "docs": "Mobile: custom title markup of the sheet header."
         }
       ],
       "parts": [
@@ -19130,6 +19291,10 @@
           "docs": "Mobile: the scrollable content area."
         },
         {
+          "name": "sheetFooter",
+          "docs": "Mobile: the footer below the content (only with a `footer` slot)."
+        },
+        {
           "name": "sheetHandle",
           "docs": "Mobile: the drag handle of the sheet."
         },
@@ -19142,6 +19307,7 @@
       "dependents": [
         "any-autocomplete",
         "any-date-picker",
+        "any-dialog",
         "any-dropdown",
         "any-multiselect"
       ],
@@ -19151,6 +19317,9 @@
           "any-overlay"
         ],
         "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-dialog": [
           "any-overlay"
         ],
         "any-dropdown": [
@@ -27860,6 +28029,7 @@
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
         "confirm-dialog-labels",
+        "confirm-dialog-mobile",
         "contextmenu-basic",
         "contextmenu-examples",
         "contextmenu-table",
@@ -27886,6 +28056,7 @@
         "date-picker-range",
         "dialog-basic",
         "dialog-examples",
+        "dialog-mobile",
         "dialog-positions",
         "drawer-basic",
         "drawer-examples",
@@ -28088,6 +28259,9 @@
         "confirm-dialog-labels": [
           "app-code"
         ],
+        "confirm-dialog-mobile": [
+          "app-code"
+        ],
         "contextmenu-basic": [
           "app-code"
         ],
@@ -28164,6 +28338,9 @@
           "app-code"
         ],
         "dialog-examples": [
+          "app-code"
+        ],
+        "dialog-mobile": [
           "app-code"
         ],
         "dialog-positions": [
@@ -29452,6 +29629,7 @@
         "confirm-dialog-controlled",
         "confirm-dialog-danger",
         "confirm-dialog-labels",
+        "confirm-dialog-mobile",
         "contextmenu-basic",
         "contextmenu-examples",
         "contextmenu-table",
@@ -29478,6 +29656,7 @@
         "date-picker-range",
         "dialog-basic",
         "dialog-examples",
+        "dialog-mobile",
         "dialog-positions",
         "drawer-basic",
         "drawer-examples",
@@ -29671,6 +29850,9 @@
         "confirm-dialog-labels": [
           "app-docsectiontext"
         ],
+        "confirm-dialog-mobile": [
+          "app-docsectiontext"
+        ],
         "contextmenu-basic": [
           "app-docsectiontext"
         ],
@@ -29747,6 +29929,9 @@
           "app-docsectiontext"
         ],
         "dialog-examples": [
+          "app-docsectiontext"
+        ],
+        "dialog-mobile": [
           "app-docsectiontext"
         ],
         "dialog-positions": [
@@ -32467,6 +32652,9 @@
           "any-dialog",
           "any-button"
         ],
+        "any-dialog": [
+          "any-overlay"
+        ],
         "app-code": [
           "any-button"
         ]
@@ -32556,6 +32744,9 @@
         "any-confirm-dialog": [
           "any-dialog",
           "any-button"
+        ],
+        "any-dialog": [
+          "any-overlay"
         ],
         "app-code": [
           "any-button"
@@ -32647,6 +32838,9 @@
           "any-dialog",
           "any-button"
         ],
+        "any-dialog": [
+          "any-overlay"
+        ],
         "app-code": [
           "any-button"
         ]
@@ -32736,6 +32930,101 @@
         "any-confirm-dialog": [
           "any-dialog",
           "any-button"
+        ],
+        "any-dialog": [
+          "any-overlay"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/confirm-dialog/confirm-dialog-mobile/confirm-dialog-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "confirm-dialog-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-confirm-dialog",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "confirm-dialog-mobile": [
+          "app-docsectiontext",
+          "any-button",
+          "any-confirm-dialog",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-confirm-dialog": [
+          "any-dialog",
+          "any-button"
+        ],
+        "any-dialog": [
+          "any-overlay"
         ],
         "app-code": [
           "any-button"
@@ -35070,6 +35359,9 @@
           "any-badge",
           "any-ripple-effect"
         ],
+        "any-dialog": [
+          "any-overlay"
+        ],
         "app-code": [
           "any-button"
         ]
@@ -35141,6 +35433,99 @@
           "any-badge",
           "any-ripple-effect"
         ],
+        "any-dialog": [
+          "any-overlay"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/dialog/dialog-mobile/dialog-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "dialog-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-dialog",
+        "any-input-text",
+        "any-button",
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "dialog-mobile": [
+          "any-dialog",
+          "any-input-text",
+          "any-button",
+          "app-docsectiontext",
+          "app-code"
+        ],
+        "any-dialog": [
+          "any-overlay"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
         "app-code": [
           "any-button"
         ]
@@ -35179,6 +35564,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-dialog": [
+          "any-overlay"
         ],
         "app-code": [
           "any-button"
@@ -35622,6 +36010,7 @@
       "filePath": "src/components/app-showcase/pages/dropdown/dropdown-mobile/dropdown-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "dropdown-mobile",
+      "readme": "# dropdown-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -42212,7 +42601,7 @@
       "path": "src/components/overlay/overlay.tsx"
     },
     "src/components/overlay/overlay-pt.ts::AnyOverlayPassThroughOptions": {
-      "declaration": "export interface AnyOverlayPassThroughOptions extends PTOptions {\n  /** Dimmed layer behind the sheet; tapping it dismisses the sheet. */\n  backdrop?: PTSection;\n  /** The bottom sheet or full-screen surface (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Drag handle at the top of the sheet; swipe it down to dismiss. */\n  sheetHandle?: PTSection;\n  /** Header with the sheet title (and the close button in full screen). */\n  sheetHeader?: PTSection;\n  /** Scrollable content area that holds the slotted panel content. */\n  sheetContent?: PTSection;\n}",
+      "declaration": "export interface AnyOverlayPassThroughOptions extends PTOptions {\n  /** Dimmed layer behind the sheet; tapping it dismisses the sheet. */\n  backdrop?: PTSection;\n  /** The bottom sheet or full-screen surface (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Drag handle at the top of the sheet; swipe it down to dismiss. */\n  sheetHandle?: PTSection;\n  /** Header with the sheet title and the close button (`showClose`, full screen). */\n  sheetHeader?: PTSection;\n  /** Scrollable content area that holds the slotted panel content. */\n  sheetContent?: PTSection;\n  /** Footer below the scrollable content, shown when the `footer` slot has content. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options of `any-overlay`. The sections belong to the mobile\npresentation (bottom sheet or full screen); the desktop panel is styled by\nthe owning component.",
       "path": "src/components/overlay/overlay-pt.ts"
     },
@@ -42322,7 +42711,7 @@
       "path": "src/components/date-picker/date-picker-pt.ts"
     },
     "src/components/dialog/dialog-pt.ts::AnyDialogPassThroughOptions": {
-      "declaration": "export interface AnyDialogPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel wrapper. */\n  wrapper?: PTSection;\n  /** Dialog panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n}",
+      "declaration": "export interface AnyDialogPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel wrapper. */\n  wrapper?: PTSection;\n  /** Dialog panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dialog (`dismissableMask`). */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet or full-screen surface (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet; swipe it down to close (`closable`). */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable area that holds the dialog content. */\n  sheetContent?: PTSection;\n  /** Mobile: footer pinned below the content, with the `footer` slot. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the dialog.",
       "path": "src/components/dialog/dialog-pt.ts"
     },

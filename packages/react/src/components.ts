@@ -96,6 +96,7 @@ import { ConfirmDialogBasic as ConfirmDialogBasicElement, defineCustomElement as
 import { ConfirmDialogControlled as ConfirmDialogControlledElement, defineCustomElement as defineConfirmDialogControlled } from '@anywhere-ui/core/dist/components/confirm-dialog-controlled.js';
 import { ConfirmDialogDanger as ConfirmDialogDangerElement, defineCustomElement as defineConfirmDialogDanger } from '@anywhere-ui/core/dist/components/confirm-dialog-danger.js';
 import { ConfirmDialogLabels as ConfirmDialogLabelsElement, defineCustomElement as defineConfirmDialogLabels } from '@anywhere-ui/core/dist/components/confirm-dialog-labels.js';
+import { ConfirmDialogMobile as ConfirmDialogMobileElement, defineCustomElement as defineConfirmDialogMobile } from '@anywhere-ui/core/dist/components/confirm-dialog-mobile.js';
 import { ContextmenuBasic as ContextmenuBasicElement, defineCustomElement as defineContextmenuBasic } from '@anywhere-ui/core/dist/components/contextmenu-basic.js';
 import { ContextmenuExamples as ContextmenuExamplesElement, defineCustomElement as defineContextmenuExamples } from '@anywhere-ui/core/dist/components/contextmenu-examples.js';
 import { ContextmenuTable as ContextmenuTableElement, defineCustomElement as defineContextmenuTable } from '@anywhere-ui/core/dist/components/contextmenu-table.js';
@@ -122,6 +123,7 @@ import { DatePickerP0Demo as DatePickerP0DemoElement, defineCustomElement as def
 import { DatePickerRange as DatePickerRangeElement, defineCustomElement as defineDatePickerRange } from '@anywhere-ui/core/dist/components/date-picker-range.js';
 import { DialogBasic as DialogBasicElement, defineCustomElement as defineDialogBasic } from '@anywhere-ui/core/dist/components/dialog-basic.js';
 import { DialogExamples as DialogExamplesElement, defineCustomElement as defineDialogExamples } from '@anywhere-ui/core/dist/components/dialog-examples.js';
+import { DialogMobile as DialogMobileElement, defineCustomElement as defineDialogMobile } from '@anywhere-ui/core/dist/components/dialog-mobile.js';
 import { DialogPositions as DialogPositionsElement, defineCustomElement as defineDialogPositions } from '@anywhere-ui/core/dist/components/dialog-positions.js';
 import { DrawerBasic as DrawerBasicElement, defineCustomElement as defineDrawerBasic } from '@anywhere-ui/core/dist/components/drawer-basic.js';
 import { DrawerExamples as DrawerExamplesElement, defineCustomElement as defineDrawerExamples } from '@anywhere-ui/core/dist/components/drawer-examples.js';
@@ -1451,6 +1453,17 @@ export const ConfirmDialogLabels: StencilReactComponent<ConfirmDialogLabelsEleme
     defineCustomElement: defineConfirmDialogLabels,
 });
 
+export type ConfirmDialogMobileEvents = NonNullable<unknown>;
+
+export const ConfirmDialogMobile: StencilReactComponent<ConfirmDialogMobileElement, ConfirmDialogMobileEvents, Components.ConfirmDialogMobile> = /*@__PURE__*/ createComponent<ConfirmDialogMobileElement, ConfirmDialogMobileEvents, Components.ConfirmDialogMobile>({
+    tagName: 'confirm-dialog-mobile',
+    elementClass: ConfirmDialogMobileElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ConfirmDialogMobileEvents,
+    defineCustomElement: defineConfirmDialogMobile,
+});
+
 export type ContextmenuBasicEvents = NonNullable<unknown>;
 
 export const ContextmenuBasic: StencilReactComponent<ContextmenuBasicElement, ContextmenuBasicEvents, Components.ContextmenuBasic> = /*@__PURE__*/ createComponent<ContextmenuBasicElement, ContextmenuBasicEvents, Components.ContextmenuBasic>({
@@ -1735,6 +1748,17 @@ export const DialogExamples: StencilReactComponent<DialogExamplesElement, Dialog
     react: React,
     events: {} as DialogExamplesEvents,
     defineCustomElement: defineDialogExamples,
+});
+
+export type DialogMobileEvents = NonNullable<unknown>;
+
+export const DialogMobile: StencilReactComponent<DialogMobileElement, DialogMobileEvents, Components.DialogMobile> = /*@__PURE__*/ createComponent<DialogMobileElement, DialogMobileEvents, Components.DialogMobile>({
+    tagName: 'dialog-mobile',
+    elementClass: DialogMobileElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DialogMobileEvents,
+    defineCustomElement: defineDialogMobile,
 });
 
 export type DialogPositionsEvents = NonNullable<unknown>;

@@ -115,6 +115,7 @@ The input element, or null if not found.
  - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
+ - [dialog-mobile](../app-showcase/pages/dialog/dialog-mobile)
  - [drawer-basic](../app-showcase/pages/drawer/drawer-basic)
  - [drawer-examples](../app-showcase/pages/drawer/drawer-examples)
  - [input-text-basic](../app-showcase/pages/input-text/input-text-basic)
@@ -133,6 +134,7 @@ graph TD;
   data-table-filtering --> any-input-text
   dialog-basic --> any-input-text
   dialog-examples --> any-input-text
+  dialog-mobile --> any-input-text
   drawer-basic --> any-input-text
   drawer-examples --> any-input-text
   input-text-basic --> any-input-text

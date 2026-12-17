@@ -32,6 +32,7 @@ graph TD;
   dialog-examples --> app-code
   any-button --> any-badge
   any-button --> any-ripple-effect
+  any-dialog --> any-overlay
   app-code --> any-button
   style dialog-examples fill:#f9f,stroke:#333,stroke-width:4px
 ```

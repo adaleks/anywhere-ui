@@ -22,8 +22,20 @@ export const MOBILE_SUPPORT = [
     issue: 261,
     sections: ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"],
   },
-  { tag: "any-dialog", status: "planned", milestone: "0.10.0", issue: 262, sections: [] },
-  { tag: "any-confirm-dialog", status: "planned", milestone: "0.10.0", issue: 262, sections: [] },
+  {
+    tag: "any-dialog",
+    status: "supported",
+    milestone: "0.10.0",
+    issue: 262,
+    sections: ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"],
+  },
+  {
+    tag: "any-confirm-dialog",
+    status: "supported",
+    milestone: "0.10.0",
+    issue: 262,
+    sections: ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"],
+  },
 
   // 0.11.0: forms and selection
   { tag: "any-input-number", status: "planned", milestone: "0.11.0", sections: [] },
