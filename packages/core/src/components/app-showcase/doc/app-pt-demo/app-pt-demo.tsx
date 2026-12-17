@@ -641,15 +641,31 @@ export class AppPtDemo {
                 </div>
               </div>
               <div class="pt-mock-datatable__body" data-pt-section="body">
+                <div class="pt-mock-datatable__group" data-pt-section="rowGroupHeader">
+                  <span class="pt-mock-datatable__toggler">⌄</span> Documents
+                  <span class="pt-mock-datatable__sort-badge">2</span>
+                </div>
                 <div class="pt-mock-datatable__row" data-pt-section="row">
                   <div class="pt-mock-datatable__cell" data-pt-section="cell">
+                    <span class="pt-mock-datatable__handle" data-pt-section="rowReorderHandle">⠿</span>
+                    <span class="pt-mock-datatable__toggler" data-pt-section="rowToggler">⌄</span>
                     <span class="pt-mock-datatable__selection" data-pt-section="selection">☑</span> Report.pdf
                   </div>
                   <div class="pt-mock-datatable__cell">Ready</div>
                 </div>
+                <div class="pt-mock-datatable__expansion" data-pt-section="rowExpansion">
+                  2 pages · signed by Ada
+                </div>
                 <div class="pt-mock-datatable__row">
-                  <div class="pt-mock-datatable__cell"><span class="pt-mock-datatable__selection">☐</span> Invoice.pdf</div>
+                  <div class="pt-mock-datatable__cell">
+                    <span class="pt-mock-datatable__handle">⠿</span>
+                    <span class="pt-mock-datatable__toggler">›</span>
+                    <span class="pt-mock-datatable__selection">☐</span> Invoice.pdf
+                  </div>
                   <div class="pt-mock-datatable__cell">Pending</div>
+                </div>
+                <div class="pt-mock-datatable__group-footer" data-pt-section="rowGroupFooter">
+                  2 documents
                 </div>
                 <div class="pt-mock-datatable__state pt-mock-datatable__skeleton" data-pt-section="loading"><span></span><span></span></div>
                 <div class="pt-mock-datatable__state" data-pt-section="empty">No records found</div>

@@ -1638,3 +1638,43 @@
   color: #fff;
   background: var(--red-500, #ef4444);
 }
+
+.pt-mock-datatable__group,
+.pt-mock-datatable__expansion,
+.pt-mock-datatable__group-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 0.8rem;
+}
+
+.pt-mock-datatable__group {
+  background: var(--surface-b);
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.pt-mock-datatable__expansion {
+  padding-left: 2.6rem;
+  background: var(--surface-b);
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-datatable__group-footer {
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+}
+
+.pt-mock-datatable__toggler,
+.pt-mock-datatable__handle {
+  display: inline-flex;
+  width: 1rem;
+  justify-content: center;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-datatable__handle {
+  cursor: grab;
+}

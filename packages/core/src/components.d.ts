@@ -17,7 +17,7 @@ import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 import { ChipRemoveEvent } from "./components/chip/chip";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-import { DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
+import { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
 import { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -74,7 +74,7 @@ export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 export { ChipRemoveEvent } from "./components/chip/chip";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-export { DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
+export { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
 export { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -854,6 +854,11 @@ export namespace Components {
          */
         "columns": DataTableColumn[];
         /**
+          * The row a context menu was opened for; it stays highlighted until cleared.
+          * @default null
+         */
+        "contextMenuSelection": any;
+        /**
           * Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.
           * @default null
          */
@@ -873,6 +878,21 @@ export namespace Components {
           * @default "No records found."
          */
         "emptyMessage": string;
+        /**
+          * Lets the group headers collapse and expand their rows.
+          * @default false
+         */
+        "expandableRowGroups": boolean;
+        /**
+          * Expanded group values when `expandableRowGroups` is set; `null` expands every group.
+          * @default null
+         */
+        "expandedRowGroups": any[];
+        /**
+          * Rows whose `rowExpansion` content is shown (matched like the selection).
+          * @default []
+         */
+        "expandedRows": any[];
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -902,6 +922,21 @@ export namespace Components {
           * @default ""
          */
         "globalFilter": string;
+        /**
+          * Content of a row after each group, for example a subtotal.
+          * @default null
+         */
+        "groupFooter": (group: any, rows: any[]) => any;
+        /**
+          * Content of a group header: defaults to the group value and its row count.
+          * @default null
+         */
+        "groupHeader": (group: any, rows: any[]) => any;
+        /**
+          * Field that groups consecutive rows under a group header row. The rows are sorted by it first.
+          * @default null
+         */
+        "groupRowsBy": string;
         /**
           * Keys (see `DataTableColumn.key`) of the columns that are not rendered. Updated by the column chooser and `setColumnVisible()`. At least one column always stays visible.
           * @default []
@@ -947,6 +982,21 @@ export namespace Components {
          */
         "reload": () => Promise<void>;
         /**
+          * Extra classes of a body row. Rows live in the shadow root, so style the classes through `externalStyles` (or use `rowStyle`).
+          * @default null
+         */
+        "rowClass": (row: any, rowIndex: number) => string;
+        /**
+          * Content below an expanded row: text, a DOM node or, in JSX/TSX, a virtual node. Add a column with `expander: true` for the toggle.
+          * @default null
+         */
+        "rowExpansion": (row: any, rowIndex: number) => any;
+        /**
+          * Inline style of a body row.
+          * @default null
+         */
+        "rowStyle": (row: any, rowIndex: number) => Record<string, string>;
+        /**
           * Rows per page when pagination is enabled.
           * @default 10
          */
@@ -971,15 +1021,15 @@ export namespace Components {
          */
         "selectAllScope": "filtered" | "page";
         /**
-          * Selected rows.
+          * Selected rows, or `{ row, field }` cells when `selectionMode` is `cell`.
           * @default []
          */
         "selection": any[];
         /**
-          * Enables single or multiple row selection.
+          * Row selection (`single` or `multiple`, where Shift+click selects a range) or `cell` selection, which also moves the keyboard focus cell by cell (arrow keys, Home/End, Ctrl+Home/End; Ctrl+click toggles a cell, Shift+click or Shift+arrow selects a block).
           * @default null
          */
-        "selectionMode": "single" | "multiple";
+        "selectionMode": "single" | "multiple" | "cell";
         /**
           * Shows or hides a column by key (see `DataTableColumn.key`) and emits `columnVisibilityChange`. The last visible column cannot be hidden.
          */
@@ -1054,7 +1104,7 @@ export namespace Components {
          */
         "unstyled"?: boolean;
         /**
-          * Rows to render.
+          * Rows to render. Row reordering replaces it with the reordered array.
           * @default []
          */
         "value": any[];
@@ -4126,11 +4176,19 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableCellSelection {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableColumns {
         "textId": string;
         "textTitle": string;
     }
     interface DataTableDensity {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableExpansion {
         "textId": string;
         "textTitle": string;
     }
@@ -4171,6 +4229,18 @@ export namespace Components {
         "textTitle": string;
     }
     interface DataTableRangeFilters {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableReorder {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableRowEvents {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableRowGroup {
         "textId": string;
         "textTitle": string;
     }
@@ -4961,6 +5031,13 @@ declare global {
         "columnVisibilityChange": DataTableColumnVisibilityEvent;
         "lazyLoad": DataTableLazyLoadEvent;
         "stateRestore": DataTableState;
+        "rowClick": DataTableRowEvent;
+        "rowDblClick": DataTableRowEvent;
+        "rowContextMenu": DataTableRowContextMenuEvent;
+        "cellSelectionChange": DataTableCellSelectionEvent;
+        "rowToggle": DataTableRowToggleEvent;
+        "rowGroupToggle": DataTableRowGroupToggleEvent;
+        "rowReorder": DataTableRowReorderEvent;
     }
     interface HTMLAnyDataTableElement extends Components.AnyDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDataTableElementEventMap>(type: K, listener: (this: HTMLAnyDataTableElement, ev: AnyDataTableCustomEvent<HTMLAnyDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5906,6 +5983,12 @@ declare global {
         prototype: HTMLDataTableBasicElement;
         new (): HTMLDataTableBasicElement;
     };
+    interface HTMLDataTableCellSelectionElement extends Components.DataTableCellSelection, HTMLStencilElement {
+    }
+    var HTMLDataTableCellSelectionElement: {
+        prototype: HTMLDataTableCellSelectionElement;
+        new (): HTMLDataTableCellSelectionElement;
+    };
     interface HTMLDataTableColumnsElement extends Components.DataTableColumns, HTMLStencilElement {
     }
     var HTMLDataTableColumnsElement: {
@@ -5917,6 +6000,12 @@ declare global {
     var HTMLDataTableDensityElement: {
         prototype: HTMLDataTableDensityElement;
         new (): HTMLDataTableDensityElement;
+    };
+    interface HTMLDataTableExpansionElement extends Components.DataTableExpansion, HTMLStencilElement {
+    }
+    var HTMLDataTableExpansionElement: {
+        prototype: HTMLDataTableExpansionElement;
+        new (): HTMLDataTableExpansionElement;
     };
     interface HTMLDataTableFilterMenuElement extends Components.DataTableFilterMenu, HTMLStencilElement {
     }
@@ -5977,6 +6066,24 @@ declare global {
     var HTMLDataTableRangeFiltersElement: {
         prototype: HTMLDataTableRangeFiltersElement;
         new (): HTMLDataTableRangeFiltersElement;
+    };
+    interface HTMLDataTableReorderElement extends Components.DataTableReorder, HTMLStencilElement {
+    }
+    var HTMLDataTableReorderElement: {
+        prototype: HTMLDataTableReorderElement;
+        new (): HTMLDataTableReorderElement;
+    };
+    interface HTMLDataTableRowEventsElement extends Components.DataTableRowEvents, HTMLStencilElement {
+    }
+    var HTMLDataTableRowEventsElement: {
+        prototype: HTMLDataTableRowEventsElement;
+        new (): HTMLDataTableRowEventsElement;
+    };
+    interface HTMLDataTableRowGroupElement extends Components.DataTableRowGroup, HTMLStencilElement {
+    }
+    var HTMLDataTableRowGroupElement: {
+        prototype: HTMLDataTableRowGroupElement;
+        new (): HTMLDataTableRowGroupElement;
     };
     interface HTMLDataTableScrollableElement extends Components.DataTableScrollable, HTMLStencilElement {
     }
@@ -6694,8 +6801,10 @@ declare global {
         "contextmenu-examples": HTMLContextmenuExamplesElement;
         "contextmenu-table": HTMLContextmenuTableElement;
         "data-table-basic": HTMLDataTableBasicElement;
+        "data-table-cell-selection": HTMLDataTableCellSelectionElement;
         "data-table-columns": HTMLDataTableColumnsElement;
         "data-table-density": HTMLDataTableDensityElement;
+        "data-table-expansion": HTMLDataTableExpansionElement;
         "data-table-filter-menu": HTMLDataTableFilterMenuElement;
         "data-table-filter-operators": HTMLDataTableFilterOperatorsElement;
         "data-table-filtering": HTMLDataTableFilteringElement;
@@ -6706,6 +6815,9 @@ declare global {
         "data-table-pagination": HTMLDataTablePaginationElement;
         "data-table-persist": HTMLDataTablePersistElement;
         "data-table-range-filters": HTMLDataTableRangeFiltersElement;
+        "data-table-reorder": HTMLDataTableReorderElement;
+        "data-table-row-events": HTMLDataTableRowEventsElement;
+        "data-table-row-group": HTMLDataTableRowGroupElement;
         "data-table-scrollable": HTMLDataTableScrollableElement;
         "data-table-select-all": HTMLDataTableSelectAllElement;
         "data-table-selection": HTMLDataTableSelectionElement;
@@ -7588,6 +7700,11 @@ declare namespace LocalJSX {
          */
         "columns"?: DataTableColumn[];
         /**
+          * The row a context menu was opened for; it stays highlighted until cleared.
+          * @default null
+         */
+        "contextMenuSelection"?: any;
+        /**
           * Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.
           * @default null
          */
@@ -7607,6 +7724,21 @@ declare namespace LocalJSX {
           * @default "No records found."
          */
         "emptyMessage"?: string;
+        /**
+          * Lets the group headers collapse and expand their rows.
+          * @default false
+         */
+        "expandableRowGroups"?: boolean;
+        /**
+          * Expanded group values when `expandableRowGroups` is set; `null` expands every group.
+          * @default null
+         */
+        "expandedRowGroups"?: any[];
+        /**
+          * Rows whose `rowExpansion` content is shown (matched like the selection).
+          * @default []
+         */
+        "expandedRows"?: any[];
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -7632,6 +7764,21 @@ declare namespace LocalJSX {
           * @default ""
          */
         "globalFilter"?: string;
+        /**
+          * Content of a row after each group, for example a subtotal.
+          * @default null
+         */
+        "groupFooter"?: (group: any, rows: any[]) => any;
+        /**
+          * Content of a group header: defaults to the group value and its row count.
+          * @default null
+         */
+        "groupHeader"?: (group: any, rows: any[]) => any;
+        /**
+          * Field that groups consecutive rows under a group header row. The rows are sorted by it first.
+          * @default null
+         */
+        "groupRowsBy"?: string;
         /**
           * Keys (see `DataTableColumn.key`) of the columns that are not rendered. Updated by the column chooser and `setColumnVisible()`. At least one column always stays visible.
           * @default []
@@ -7662,6 +7809,10 @@ declare namespace LocalJSX {
          */
         "onAOnSelectionClear"?: (event: AnyDataTableCustomEvent<DataTableSelectionClearEvent>) => void;
         /**
+          * Emitted when the cell selection changes (`selectionMode="cell"`).
+         */
+        "onCellSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableCellSelectionEvent>) => void;
+        /**
           * Emitted when the column chooser or `setColumnVisible()` shows or hides a column.
          */
         "onColumnVisibilityChange"?: (event: AnyDataTableCustomEvent<DataTableColumnVisibilityEvent>) => void;
@@ -7683,9 +7834,33 @@ declare namespace LocalJSX {
     pageCount: number;
   }>) => void;
         /**
+          * Emitted when a body row is clicked (not on a button, link or input inside it).
+         */
+        "onRowClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
+        /**
+          * Emitted on a right-click or the context menu key on a row. Call `originalEvent.preventDefault()` and open a menu at `x`/`y`.
+         */
+        "onRowContextMenu"?: (event: AnyDataTableCustomEvent<DataTableRowContextMenuEvent>) => void;
+        /**
+          * Emitted when a body row is double-clicked.
+         */
+        "onRowDblClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
+        /**
+          * Emitted when a row group is expanded or collapsed.
+         */
+        "onRowGroupToggle"?: (event: AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>) => void;
+        /**
+          * Emitted after a row was moved with its drag handle or the keyboard.
+         */
+        "onRowReorder"?: (event: AnyDataTableCustomEvent<DataTableRowReorderEvent>) => void;
+        /**
           * Emitted when row selection changes: a row toggle, the select-all checkbox, `selectAll()` or `clearSelection()`. `type` tells them apart.
          */
         "onRowSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableSelectionEvent>) => void;
+        /**
+          * Emitted when a row is expanded or collapsed.
+         */
+        "onRowToggle"?: (event: AnyDataTableCustomEvent<DataTableRowToggleEvent>) => void;
         /**
           * Emitted when sorting changes.
          */
@@ -7710,6 +7885,21 @@ declare namespace LocalJSX {
          */
         "pt"?: AnyDataTablePassThroughOptions;
         /**
+          * Extra classes of a body row. Rows live in the shadow root, so style the classes through `externalStyles` (or use `rowStyle`).
+          * @default null
+         */
+        "rowClass"?: (row: any, rowIndex: number) => string;
+        /**
+          * Content below an expanded row: text, a DOM node or, in JSX/TSX, a virtual node. Add a column with `expander: true` for the toggle.
+          * @default null
+         */
+        "rowExpansion"?: (row: any, rowIndex: number) => any;
+        /**
+          * Inline style of a body row.
+          * @default null
+         */
+        "rowStyle"?: (row: any, rowIndex: number) => Record<string, string>;
+        /**
           * Rows per page when pagination is enabled.
           * @default 10
          */
@@ -7730,15 +7920,15 @@ declare namespace LocalJSX {
          */
         "selectAllScope"?: "filtered" | "page";
         /**
-          * Selected rows.
+          * Selected rows, or `{ row, field }` cells when `selectionMode` is `cell`.
           * @default []
          */
         "selection"?: any[];
         /**
-          * Enables single or multiple row selection.
+          * Row selection (`single` or `multiple`, where Shift+click selects a range) or `cell` selection, which also moves the keyboard focus cell by cell (arrow keys, Home/End, Ctrl+Home/End; Ctrl+click toggles a cell, Shift+click or Shift+arrow selects a block).
           * @default null
          */
-        "selectionMode"?: "single" | "multiple";
+        "selectionMode"?: "single" | "multiple" | "cell";
         /**
           * Shows a "Columns" button above the table to show and hide columns.
           * @default false
@@ -7805,7 +7995,7 @@ declare namespace LocalJSX {
          */
         "unstyled"?: boolean;
         /**
-          * Rows to render.
+          * Rows to render. Row reordering replaces it with the reordered array.
           * @default []
          */
         "value"?: any[];
@@ -11040,11 +11230,19 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableCellSelection {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableColumns {
         "textId"?: string;
         "textTitle"?: string;
     }
     interface DataTableDensity {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableExpansion {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -11085,6 +11283,18 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface DataTableRangeFilters {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableReorder {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableRowEvents {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableRowGroup {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -11644,7 +11854,10 @@ declare namespace LocalJSX {
         "page": number;
         "paginator": boolean;
         "showCurrentPageReport": boolean;
-        "selectionMode": "single" | "multiple";
+        "selectionMode": "single" | "multiple" | "cell";
+        "groupRowsBy": string;
+        "expandableRowGroups": boolean;
+        "contextMenuSelection": string;
         "dataKey": string;
         "showSelectAll": boolean;
         "selectAllScope": "filtered" | "page";
@@ -12362,11 +12575,19 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableCellSelectionAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableColumnsAttributes {
         "textId": string;
         "textTitle": string;
     }
     interface DataTableDensityAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableExpansionAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -12407,6 +12628,18 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface DataTableRangeFiltersAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableReorderAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableRowEventsAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableRowGroupAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -12856,8 +13089,10 @@ declare namespace LocalJSX {
         "contextmenu-examples": Omit<ContextmenuExamples, keyof ContextmenuExamplesAttributes> & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes]?: ContextmenuExamples[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `attr:${K}`]?: ContextmenuExamplesAttributes[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `prop:${K}`]?: ContextmenuExamples[K] };
         "contextmenu-table": ContextmenuTable;
         "data-table-basic": Omit<DataTableBasic, keyof DataTableBasicAttributes> & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes]?: DataTableBasic[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `attr:${K}`]?: DataTableBasicAttributes[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `prop:${K}`]?: DataTableBasic[K] };
+        "data-table-cell-selection": Omit<DataTableCellSelection, keyof DataTableCellSelectionAttributes> & { [K in keyof DataTableCellSelection & keyof DataTableCellSelectionAttributes]?: DataTableCellSelection[K] } & { [K in keyof DataTableCellSelection & keyof DataTableCellSelectionAttributes as `attr:${K}`]?: DataTableCellSelectionAttributes[K] } & { [K in keyof DataTableCellSelection & keyof DataTableCellSelectionAttributes as `prop:${K}`]?: DataTableCellSelection[K] };
         "data-table-columns": Omit<DataTableColumns, keyof DataTableColumnsAttributes> & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes]?: DataTableColumns[K] } & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes as `attr:${K}`]?: DataTableColumnsAttributes[K] } & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes as `prop:${K}`]?: DataTableColumns[K] };
         "data-table-density": Omit<DataTableDensity, keyof DataTableDensityAttributes> & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes]?: DataTableDensity[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `attr:${K}`]?: DataTableDensityAttributes[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `prop:${K}`]?: DataTableDensity[K] };
+        "data-table-expansion": Omit<DataTableExpansion, keyof DataTableExpansionAttributes> & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes]?: DataTableExpansion[K] } & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes as `attr:${K}`]?: DataTableExpansionAttributes[K] } & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes as `prop:${K}`]?: DataTableExpansion[K] };
         "data-table-filter-menu": Omit<DataTableFilterMenu, keyof DataTableFilterMenuAttributes> & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes]?: DataTableFilterMenu[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `attr:${K}`]?: DataTableFilterMenuAttributes[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `prop:${K}`]?: DataTableFilterMenu[K] };
         "data-table-filter-operators": Omit<DataTableFilterOperators, keyof DataTableFilterOperatorsAttributes> & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes]?: DataTableFilterOperators[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `attr:${K}`]?: DataTableFilterOperatorsAttributes[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `prop:${K}`]?: DataTableFilterOperators[K] };
         "data-table-filtering": Omit<DataTableFiltering, keyof DataTableFilteringAttributes> & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes]?: DataTableFiltering[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `attr:${K}`]?: DataTableFilteringAttributes[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `prop:${K}`]?: DataTableFiltering[K] };
@@ -12868,6 +13103,9 @@ declare namespace LocalJSX {
         "data-table-pagination": Omit<DataTablePagination, keyof DataTablePaginationAttributes> & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes]?: DataTablePagination[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `attr:${K}`]?: DataTablePaginationAttributes[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `prop:${K}`]?: DataTablePagination[K] };
         "data-table-persist": Omit<DataTablePersist, keyof DataTablePersistAttributes> & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes]?: DataTablePersist[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `attr:${K}`]?: DataTablePersistAttributes[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `prop:${K}`]?: DataTablePersist[K] };
         "data-table-range-filters": Omit<DataTableRangeFilters, keyof DataTableRangeFiltersAttributes> & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes]?: DataTableRangeFilters[K] } & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes as `attr:${K}`]?: DataTableRangeFiltersAttributes[K] } & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes as `prop:${K}`]?: DataTableRangeFilters[K] };
+        "data-table-reorder": Omit<DataTableReorder, keyof DataTableReorderAttributes> & { [K in keyof DataTableReorder & keyof DataTableReorderAttributes]?: DataTableReorder[K] } & { [K in keyof DataTableReorder & keyof DataTableReorderAttributes as `attr:${K}`]?: DataTableReorderAttributes[K] } & { [K in keyof DataTableReorder & keyof DataTableReorderAttributes as `prop:${K}`]?: DataTableReorder[K] };
+        "data-table-row-events": Omit<DataTableRowEvents, keyof DataTableRowEventsAttributes> & { [K in keyof DataTableRowEvents & keyof DataTableRowEventsAttributes]?: DataTableRowEvents[K] } & { [K in keyof DataTableRowEvents & keyof DataTableRowEventsAttributes as `attr:${K}`]?: DataTableRowEventsAttributes[K] } & { [K in keyof DataTableRowEvents & keyof DataTableRowEventsAttributes as `prop:${K}`]?: DataTableRowEvents[K] };
+        "data-table-row-group": Omit<DataTableRowGroup, keyof DataTableRowGroupAttributes> & { [K in keyof DataTableRowGroup & keyof DataTableRowGroupAttributes]?: DataTableRowGroup[K] } & { [K in keyof DataTableRowGroup & keyof DataTableRowGroupAttributes as `attr:${K}`]?: DataTableRowGroupAttributes[K] } & { [K in keyof DataTableRowGroup & keyof DataTableRowGroupAttributes as `prop:${K}`]?: DataTableRowGroup[K] };
         "data-table-scrollable": Omit<DataTableScrollable, keyof DataTableScrollableAttributes> & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes]?: DataTableScrollable[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `attr:${K}`]?: DataTableScrollableAttributes[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `prop:${K}`]?: DataTableScrollable[K] };
         "data-table-select-all": Omit<DataTableSelectAll, keyof DataTableSelectAllAttributes> & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes]?: DataTableSelectAll[K] } & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes as `attr:${K}`]?: DataTableSelectAllAttributes[K] } & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes as `prop:${K}`]?: DataTableSelectAll[K] };
         "data-table-selection": Omit<DataTableSelection, keyof DataTableSelectionAttributes> & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes]?: DataTableSelection[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `attr:${K}`]?: DataTableSelectionAttributes[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `prop:${K}`]?: DataTableSelection[K] };
@@ -13191,8 +13429,10 @@ declare module "@stencil/core" {
             "contextmenu-examples": LocalJSX.IntrinsicElements["contextmenu-examples"] & JSXBase.HTMLAttributes<HTMLContextmenuExamplesElement>;
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
             "data-table-basic": LocalJSX.IntrinsicElements["data-table-basic"] & JSXBase.HTMLAttributes<HTMLDataTableBasicElement>;
+            "data-table-cell-selection": LocalJSX.IntrinsicElements["data-table-cell-selection"] & JSXBase.HTMLAttributes<HTMLDataTableCellSelectionElement>;
             "data-table-columns": LocalJSX.IntrinsicElements["data-table-columns"] & JSXBase.HTMLAttributes<HTMLDataTableColumnsElement>;
             "data-table-density": LocalJSX.IntrinsicElements["data-table-density"] & JSXBase.HTMLAttributes<HTMLDataTableDensityElement>;
+            "data-table-expansion": LocalJSX.IntrinsicElements["data-table-expansion"] & JSXBase.HTMLAttributes<HTMLDataTableExpansionElement>;
             "data-table-filter-menu": LocalJSX.IntrinsicElements["data-table-filter-menu"] & JSXBase.HTMLAttributes<HTMLDataTableFilterMenuElement>;
             "data-table-filter-operators": LocalJSX.IntrinsicElements["data-table-filter-operators"] & JSXBase.HTMLAttributes<HTMLDataTableFilterOperatorsElement>;
             "data-table-filtering": LocalJSX.IntrinsicElements["data-table-filtering"] & JSXBase.HTMLAttributes<HTMLDataTableFilteringElement>;
@@ -13203,6 +13443,9 @@ declare module "@stencil/core" {
             "data-table-pagination": LocalJSX.IntrinsicElements["data-table-pagination"] & JSXBase.HTMLAttributes<HTMLDataTablePaginationElement>;
             "data-table-persist": LocalJSX.IntrinsicElements["data-table-persist"] & JSXBase.HTMLAttributes<HTMLDataTablePersistElement>;
             "data-table-range-filters": LocalJSX.IntrinsicElements["data-table-range-filters"] & JSXBase.HTMLAttributes<HTMLDataTableRangeFiltersElement>;
+            "data-table-reorder": LocalJSX.IntrinsicElements["data-table-reorder"] & JSXBase.HTMLAttributes<HTMLDataTableReorderElement>;
+            "data-table-row-events": LocalJSX.IntrinsicElements["data-table-row-events"] & JSXBase.HTMLAttributes<HTMLDataTableRowEventsElement>;
+            "data-table-row-group": LocalJSX.IntrinsicElements["data-table-row-group"] & JSXBase.HTMLAttributes<HTMLDataTableRowGroupElement>;
             "data-table-scrollable": LocalJSX.IntrinsicElements["data-table-scrollable"] & JSXBase.HTMLAttributes<HTMLDataTableScrollableElement>;
             "data-table-select-all": LocalJSX.IntrinsicElements["data-table-select-all"] & JSXBase.HTMLAttributes<HTMLDataTableSelectAllElement>;
             "data-table-selection": LocalJSX.IntrinsicElements["data-table-selection"] & JSXBase.HTMLAttributes<HTMLDataTableSelectionElement>;

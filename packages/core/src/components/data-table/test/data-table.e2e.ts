@@ -398,4 +398,117 @@ test.describe("any-data-table", () => {
     await page.evaluate(() => (document.querySelector("any-data-table") as any).clearState());
     expect(await page.evaluate(() => localStorage.getItem("e2e-people"))).toBeNull();
   });
+  const mountPeople = async (page: any, extra: string) => {
+    await page.setContent("<any-data-table></any-data-table>");
+    await page.evaluate((extraProps: string) => {
+      const table = document.querySelector("any-data-table") as any;
+      (window as any).log = [];
+      Object.assign(table, {
+        columns: [
+          { field: "name", header: "Name" },
+          { field: "team", header: "Team" },
+          { field: "age", header: "Age", align: "right" },
+        ],
+        value: [
+          { id: 1, name: "Ada", team: "Core", age: 36 },
+          { id: 2, name: "Grace", team: "Ops", age: 45 },
+          { id: 3, name: "Linus", team: "Core", age: 28 },
+          { id: 4, name: "Ken", team: "Ops", age: 51 },
+        ],
+        dataKey: "id",
+      });
+      // eslint-disable-next-line no-new-func
+      new Function("table", extraProps)(table);
+    }, extra);
+    await expect(page.locator("any-data-table")).toHaveClass(/hydrated/);
+    return page.locator("any-data-table");
+  };
+
+  test("selects a row range with Shift+click and reports row events", async ({ page }) => {
+    const table = await mountPeople(
+      page,
+      `table.selectionMode = "multiple";
+      table.addEventListener("rowDblClick", (e) => window.log.push("dbl " + e.detail.row.name));
+      table.addEventListener("rowContextMenu", (e) => {
+        e.detail.originalEvent.preventDefault();
+        window.log.push("ctx " + e.detail.row.name);
+      });`
+    );
+    const rows = table.locator(".any-data-table-row");
+    await rows.nth(0).click();
+    await rows.nth(2).click({ modifiers: ["Shift"] });
+    await expect(rows.nth(1)).toHaveAttribute("aria-selected", "true");
+    expect(
+      await page.evaluate(() =>
+        (document.querySelector("any-data-table") as any).selection.map((row: any) => row.name)
+      )
+    ).toEqual(["Ada", "Grace", "Linus"]);
+
+    await rows.nth(3).click({ button: "right" });
+    await expect(rows.nth(3)).toHaveClass(/any-data-table-row-contextmenu/);
+    await rows.nth(3).dblclick();
+    expect(await page.evaluate(() => (window as any).log)).toEqual(["ctx Ken", "dbl Ken"]);
+  });
+
+  test("moves and selects cells with the keyboard", async ({ page }) => {
+    const table = await mountPeople(page, `table.selectionMode = "cell";`);
+    const cell = (row: number, col: number) =>
+      table.locator(".any-data-table-row").nth(row).locator("td").nth(col);
+    await cell(0, 0).click();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Shift+ArrowDown");
+    await expect(cell(1, 1)).toBeFocused();
+    await expect(cell(1, 1)).toHaveAttribute("aria-selected", "true");
+    await expect(cell(0, 0)).toHaveAttribute("aria-selected", "true");
+    await expect(cell(0, 2)).toHaveAttribute("aria-selected", "false");
+    await page.keyboard.press("Control+End");
+    await expect(cell(3, 2)).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(table.locator('td[aria-selected="true"]')).toHaveCount(1);
+  });
+
+  test("expands rows and collapses row groups", async ({ page }) => {
+    const table = await mountPeople(
+      page,
+      `table.columns = [{ expander: true }, ...table.columns];
+      table.rowExpansion = (row) => "Details of " + row.name;
+      table.groupRowsBy = "team";
+      table.expandableRowGroups = true;`
+    );
+    await table.getByRole("button", { name: "Expand Linus" }).click();
+    await expect(table.locator(".any-data-table-row-expansion")).toHaveText("Details of Linus");
+    await table.locator(".any-data-table-row").first().focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(table.locator(".any-data-table-row-expansion")).toHaveCount(2);
+
+    await table.getByRole("button", { name: /Collapse group Core/ }).click();
+    await expect(table.locator(".any-data-table-row")).toHaveCount(2);
+    await expect(table.locator(".any-data-table-row-expansion")).toHaveCount(0);
+    await table.getByRole("button", { name: /Expand group Core/ }).click();
+    await expect(table.locator(".any-data-table-row")).toHaveCount(4);
+  });
+
+  test("reorders rows by dragging the handle and with the keyboard", async ({ page }) => {
+    const table = await mountPeople(page, `table.columns = [{ rowReorder: true }, ...table.columns];`);
+    const names = () =>
+      page.evaluate(() =>
+        (document.querySelector("any-data-table") as any).value.map((row: any) => row.name)
+      );
+    const handle = table.getByRole("button", { name: "Move Ken" });
+    const box = await handle.boundingBox();
+    const first = await table.locator(".any-data-table-row").first().boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y - 10, { steps: 3 });
+    await page.mouse.move(box.x + box.width / 2, first.y + 4, { steps: 6 });
+    await page.mouse.up();
+    await expect.poll(names).toEqual(["Ken", "Ada", "Grace", "Linus"]);
+
+    await table.getByRole("button", { name: "Move Ada" }).focus();
+    await page.keyboard.press("ArrowDown");
+    await expect.poll(names).toEqual(["Ken", "Grace", "Ada", "Linus"]);
+    // Focus follows the moved row's handle.
+    await expect(table.getByRole("button", { name: "Move Ada" })).toBeFocused();
+    await expect(table.locator(".any-data-table-announcement")).toHaveText("Ada moved to position 3 of 4");
+  });
 });

@@ -268,6 +268,16 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'showCurrentPageReport',
   'selectionMode',
   'selection',
+  'rowClass',
+  'rowStyle',
+  'expandedRows',
+  'rowExpansion',
+  'groupRowsBy',
+  'groupHeader',
+  'groupFooter',
+  'expandableRowGroups',
+  'expandedRowGroups',
+  'contextMenuSelection',
   'dataKey',
   'showSelectAll',
   'selectAllScope',
@@ -307,7 +317,14 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'filterChange',
   'columnVisibilityChange',
   'lazyLoad',
-  'stateRestore'
+  'stateRestore',
+  'rowClick',
+  'rowDblClick',
+  'rowContextMenu',
+  'cellSelectionChange',
+  'rowToggle',
+  'rowGroupToggle',
+  'rowReorder'
 ], [
   'sortChange',
   'rowSelectionChange',
@@ -316,7 +333,14 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'filterChange',
   'columnVisibilityChange',
   'lazyLoad',
-  'stateRestore'
+  'stateRestore',
+  'rowClick',
+  'rowDblClick',
+  'rowContextMenu',
+  'cellSelectionChange',
+  'rowToggle',
+  'rowGroupToggle',
+  'rowReorder'
 ]);
 
 
@@ -1413,6 +1437,12 @@ export const DataTableBasic: StencilVueComponent<JSX.DataTableBasic> = /*@__PURE
 ]);
 
 
+export const DataTableCellSelection: StencilVueComponent<JSX.DataTableCellSelection> = /*@__PURE__*/ defineContainer<JSX.DataTableCellSelection>('data-table-cell-selection', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const DataTableColumns: StencilVueComponent<JSX.DataTableColumns> = /*@__PURE__*/ defineContainer<JSX.DataTableColumns>('data-table-columns', undefined, [
   'textId',
   'textTitle'
@@ -1420,6 +1450,12 @@ export const DataTableColumns: StencilVueComponent<JSX.DataTableColumns> = /*@__
 
 
 export const DataTableDensity: StencilVueComponent<JSX.DataTableDensity> = /*@__PURE__*/ defineContainer<JSX.DataTableDensity>('data-table-density', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableExpansion: StencilVueComponent<JSX.DataTableExpansion> = /*@__PURE__*/ defineContainer<JSX.DataTableExpansion>('data-table-expansion', undefined, [
   'textId',
   'textTitle'
 ]);
@@ -1480,6 +1516,24 @@ export const DataTablePersist: StencilVueComponent<JSX.DataTablePersist> = /*@__
 
 
 export const DataTableRangeFilters: StencilVueComponent<JSX.DataTableRangeFilters> = /*@__PURE__*/ defineContainer<JSX.DataTableRangeFilters>('data-table-range-filters', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableReorder: StencilVueComponent<JSX.DataTableReorder> = /*@__PURE__*/ defineContainer<JSX.DataTableReorder>('data-table-reorder', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableRowEvents: StencilVueComponent<JSX.DataTableRowEvents> = /*@__PURE__*/ defineContainer<JSX.DataTableRowEvents>('data-table-row-events', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableRowGroup: StencilVueComponent<JSX.DataTableRowGroup> = /*@__PURE__*/ defineContainer<JSX.DataTableRowGroup>('data-table-row-group', undefined, [
   'textId',
   'textTitle'
 ]);

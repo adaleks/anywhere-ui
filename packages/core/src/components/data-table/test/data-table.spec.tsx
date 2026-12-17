@@ -891,4 +891,219 @@ describe("any-data-table", () => {
       });
     });
   });
+  describe("rows", () => {
+    const people = [
+      { id: 1, name: "Ada", team: "Core", age: 36 },
+      { id: 2, name: "Grace", team: "Ops", age: 45 },
+      { id: 3, name: "Linus", team: "Core", age: 28 },
+      { id: 4, name: "Ken", team: "Ops", age: 51 },
+    ];
+    const peopleColumns = [
+      { field: "name", header: "Name" },
+      { field: "team", header: "Team" },
+      { field: "age", header: "Age" },
+    ];
+    const key = (type: string, init: KeyboardEventInit = {}) =>
+      new KeyboardEvent("keydown", { key: type, bubbles: true, ...init });
+
+    it("emits row click, double-click and context menu events and styles rows", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        columns: peopleColumns,
+        value: people,
+        dataKey: "id",
+        rowClass: (row: any) => (row.age > 50 ? "senior" : ""),
+        rowStyle: (row: any) => (row.team === "Ops" ? { fontWeight: "600" } : null),
+      });
+      await waitForChanges();
+      const log: string[] = [];
+      root.addEventListener("rowClick", (event: any) => log.push("click " + event.detail.row.name));
+      root.addEventListener("rowDblClick", (event: any) => log.push("dbl " + event.detail.rowIndex));
+      root.addEventListener("rowContextMenu", (event: any) => {
+        log.push("ctx " + event.detail.row.name);
+        event.detail.originalEvent.preventDefault();
+      });
+
+      rowsOf(root)[1].click();
+      rowsOf(root)[2].dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+      const menu = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 50 });
+      rowsOf(root)[3].dispatchEvent(menu);
+      await waitForChanges();
+
+      expect(log).toEqual(["click Grace", "dbl 2", "ctx Ken"]);
+      expect(menu.defaultPrevented).toBe(true);
+      expect((root as any).contextMenuSelection.name).toBe("Ken");
+      expect(rowsOf(root)[3].classList.contains("any-data-table-row-contextmenu")).toBe(true);
+      expect(rowsOf(root)[3].classList.contains("senior")).toBe(true);
+      expect(rowsOf(root)[0].classList.contains("senior")).toBe(false);
+      expect(rowsOf(root)[1].style.fontWeight).toBe("600");
+    });
+
+    it("selects a range with Shift+click in multiple mode", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({ columns: peopleColumns, value: people, dataKey: "id", selectionMode: "multiple" });
+      await waitForChanges();
+      const events: any[] = [];
+      root.addEventListener("rowSelectionChange", (event: any) => events.push(event.detail));
+
+      rowsOf(root)[0].click();
+      await waitForChanges();
+      rowsOf(root)[2].dispatchEvent(new MouseEvent("click", { bubbles: true, shiftKey: true }));
+      await waitForChanges();
+
+      expect(events.at(-1).type).toBe("range");
+      expect((root as any).selection.map((row: any) => row.name)).toEqual(["Ada", "Grace", "Linus"]);
+
+      // Shift+Space on a focused row extends the range too.
+      rowsOf(root)[3].dispatchEvent(key(" ", { shiftKey: true }));
+      await waitForChanges();
+      expect((root as any).selection.map((row: any) => row.name)).toEqual(["Ada", "Grace", "Linus", "Ken"]);
+    });
+
+    it("selects cells by click, Ctrl+click, Shift+click and the keyboard", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({ columns: peopleColumns, value: people, dataKey: "id", selectionMode: "cell" });
+      await waitForChanges();
+      const events: any[] = [];
+      root.addEventListener("cellSelectionChange", (event: any) => events.push(event.detail));
+      const cell = (row: number, col: number) =>
+        rowsOf(root)[row].querySelectorAll<HTMLElement>("td.any-data-table-cell")[col];
+      const selected = () =>
+        (root as any).selection.map((item: any) => `${item.row.name}:${item.field}`);
+
+      // No checkbox column; the table is a grid with one tab stop.
+      expect(root.shadowRoot.querySelector(".any-data-table-selection-cell")).toBeNull();
+      expect(root.shadowRoot.querySelector("table").getAttribute("role")).toBe("grid");
+      expect(root.shadowRoot.querySelectorAll('td[tabindex="0"]')).toHaveLength(1);
+
+      cell(0, 0).click();
+      await waitForChanges();
+      expect(selected()).toEqual(["Ada:name"]);
+      cell(1, 1).dispatchEvent(new MouseEvent("click", { bubbles: true, shiftKey: true }));
+      await waitForChanges();
+      expect(selected()).toEqual(["Ada:name", "Ada:team", "Grace:name", "Grace:team"]);
+      cell(3, 2).dispatchEvent(new MouseEvent("click", { bubbles: true, ctrlKey: true }));
+      await waitForChanges();
+      expect(selected()).toHaveLength(5);
+      expect(events.at(-1)).toMatchObject({ selected: true, cell: { field: "age" } });
+      expect(cell(3, 2).getAttribute("aria-selected")).toBe("true");
+
+      // Arrow keys move the tab stop; Enter selects the focused cell.
+      cell(0, 0).dispatchEvent(key("ArrowRight"));
+      await waitForChanges();
+      expect(cell(0, 1).getAttribute("tabindex")).toBe("0");
+      cell(0, 1).dispatchEvent(key("End", { ctrlKey: true }));
+      await waitForChanges();
+      expect(cell(3, 2).getAttribute("tabindex")).toBe("0");
+      cell(3, 2).dispatchEvent(key("Enter"));
+      await waitForChanges();
+      expect(selected()).toEqual(["Ken:age"]);
+    });
+
+    it("expands rows with the toggler and the keyboard", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        columns: [{ expander: true }, ...peopleColumns],
+        value: people,
+        dataKey: "id",
+        rowExpansion: (row: any) => `Details of ${row.name}`,
+      });
+      await waitForChanges();
+      const toggles: any[] = [];
+      root.addEventListener("rowToggle", (event: any) => toggles.push(event.detail));
+      const expansions = () =>
+        Array.from(root.shadowRoot.querySelectorAll(".any-data-table-row-expansion")).map((row) =>
+          row.textContent.trim()
+        );
+      const toggler = (index: number) =>
+        rowsOf(root)[index].querySelector<HTMLButtonElement>(".any-data-table-row-toggler");
+
+      expect(toggler(0).getAttribute("aria-label")).toBe("Expand Ada");
+      // The expander column is not offered in the column chooser and is focusable.
+      expect(rowsOf(root)[0].getAttribute("tabindex")).toBe("0");
+
+      toggler(1).click();
+      await waitForChanges();
+      expect(expansions()).toEqual(["Details of Grace"]);
+      expect(toggles.at(-1)).toMatchObject({ expanded: true, row: { name: "Grace" } });
+      expect(toggler(1).getAttribute("aria-expanded")).toBe("true");
+
+      rowsOf(root)[0].dispatchEvent(key("ArrowRight"));
+      await waitForChanges();
+      expect(expansions()).toEqual(["Details of Ada", "Details of Grace"]);
+      rowsOf(root)[1].dispatchEvent(key("ArrowLeft"));
+      await waitForChanges();
+      expect(expansions()).toEqual(["Details of Ada"]);
+      expect((root as any).expandedRows.map((row: any) => row.name)).toEqual(["Ada"]);
+    });
+
+    it("groups rows with headers, footers and collapsible groups", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        columns: peopleColumns,
+        value: people,
+        groupRowsBy: "team",
+        expandableRowGroups: true,
+        groupFooter: (team: string, rows: any[]) => `${team}: ${rows.length}`,
+      });
+      await waitForChanges();
+      const toggles: any[] = [];
+      root.addEventListener("rowGroupToggle", (event: any) => toggles.push(event.detail));
+      const headers = () =>
+        Array.from(root.shadowRoot.querySelectorAll(".any-data-table-row-group-label")).map(
+          (label) => label.textContent
+        );
+      const footers = () =>
+        Array.from(root.shadowRoot.querySelectorAll(".any-data-table-row-group-footer")).map(
+          (row) => row.textContent
+        );
+
+      expect(headers()).toEqual(["Core", "Ops"]);
+      expect(footers()).toEqual(["Core: 2", "Ops: 2"]);
+      // Rows are sorted by the group field, so each group is contiguous.
+      expect(rowsOf(root).map((row) => row.querySelector("td").textContent)).toEqual([
+        "Ada",
+        "Linus",
+        "Grace",
+        "Ken",
+      ]);
+
+      root.shadowRoot.querySelector<HTMLButtonElement>(".any-data-table-row-group-toggle").click();
+      await waitForChanges();
+      expect(toggles.at(-1)).toMatchObject({ group: "Core", expanded: false, expandedRowGroups: ["Ops"] });
+      expect(rowsOf(root).map((row) => row.querySelector("td").textContent)).toEqual(["Grace", "Ken"]);
+      expect(footers()).toEqual(["Ops: 2"]);
+      expect(
+        root.shadowRoot.querySelector(".any-data-table-row-group-toggle").getAttribute("aria-expanded")
+      ).toBe("false");
+    });
+
+    it("reorders rows from the drag handle with the keyboard and announces the move", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({ columns: [{ rowReorder: true }, ...peopleColumns], value: people.slice() });
+      await waitForChanges();
+      const moves: any[] = [];
+      root.addEventListener("rowReorder", (event: any) => moves.push(event.detail));
+      const order = () => (root as any).value.map((row: any) => row.name);
+      const handle = (index: number) =>
+        rowsOf(root)[index].querySelector<HTMLElement>(".any-data-table-row-handle");
+
+      expect(handle(0).getAttribute("aria-label")).toBe("Move Ada");
+      handle(0).dispatchEvent(key("ArrowDown"));
+      await waitForChanges();
+      expect(order()).toEqual(["Grace", "Ada", "Linus", "Ken"]);
+      expect(moves.at(-1)).toMatchObject({ dragIndex: 0, dropIndex: 1, row: { name: "Ada" } });
+      expect(root.shadowRoot.querySelector(".any-data-table-announcement").textContent).toBe(
+        "Ada moved to position 2 of 4"
+      );
+
+      // Alt+Arrow on a focused row moves it too; the first row cannot move up.
+      rowsOf(root)[3].dispatchEvent(key("ArrowUp", { altKey: true }));
+      await waitForChanges();
+      expect(order()).toEqual(["Grace", "Ada", "Ken", "Linus"]);
+      handle(0).dispatchEvent(key("ArrowUp"));
+      await waitForChanges();
+      expect(moves).toHaveLength(2);
+    });
+  });
 });

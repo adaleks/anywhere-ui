@@ -385,6 +385,13 @@
                   onColumnVisibilityChange={(event) => append(section.id, "columnVisibilityChange", event.detail)}
                   onLazyLoad={(event) => append(section.id, "lazyLoad", event.detail)}
                   onStateRestore={(event) => append(section.id, "stateRestore", event.detail)}
+                  onRowClick={(event) => append(section.id, "rowClick", event.detail)}
+                  onRowDblClick={(event) => append(section.id, "rowDblClick", event.detail)}
+                  onRowContextMenu={(event) => append(section.id, "rowContextMenu", event.detail)}
+                  onCellSelectionChange={(event) => append(section.id, "cellSelectionChange", event.detail)}
+                  onRowToggle={(event) => append(section.id, "rowToggle", event.detail)}
+                  onRowGroupToggle={(event) => append(section.id, "rowGroupToggle", event.detail)}
+                  onRowReorder={(event) => append(section.id, "rowReorder", event.detail)}
                 />
               {:else if section.id === "paginator"}
                 <AnyPaginator

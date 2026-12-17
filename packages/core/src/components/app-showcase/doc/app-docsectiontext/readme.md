@@ -68,8 +68,10 @@
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
  - [data-table-basic](../../pages/data-table/data-table-basic)
+ - [data-table-cell-selection](../../pages/data-table/data-table-cell-selection)
  - [data-table-columns](../../pages/data-table/data-table-columns)
  - [data-table-density](../../pages/data-table/data-table-density)
+ - [data-table-expansion](../../pages/data-table/data-table-expansion)
  - [data-table-filter-menu](../../pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../../pages/data-table/data-table-filtering)
@@ -80,6 +82,9 @@
  - [data-table-pagination](../../pages/data-table/data-table-pagination)
  - [data-table-persist](../../pages/data-table/data-table-persist)
  - [data-table-range-filters](../../pages/data-table/data-table-range-filters)
+ - [data-table-reorder](../../pages/data-table/data-table-reorder)
+ - [data-table-row-events](../../pages/data-table/data-table-row-events)
+ - [data-table-row-group](../../pages/data-table/data-table-row-group)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
  - [data-table-select-all](../../pages/data-table/data-table-select-all)
  - [data-table-selection](../../pages/data-table/data-table-selection)
@@ -227,8 +232,10 @@ graph TD;
   contextmenu-examples --> app-docsectiontext
   contextmenu-table --> app-docsectiontext
   data-table-basic --> app-docsectiontext
+  data-table-cell-selection --> app-docsectiontext
   data-table-columns --> app-docsectiontext
   data-table-density --> app-docsectiontext
+  data-table-expansion --> app-docsectiontext
   data-table-filter-menu --> app-docsectiontext
   data-table-filter-operators --> app-docsectiontext
   data-table-filtering --> app-docsectiontext
@@ -239,6 +246,9 @@ graph TD;
   data-table-pagination --> app-docsectiontext
   data-table-persist --> app-docsectiontext
   data-table-range-filters --> app-docsectiontext
+  data-table-reorder --> app-docsectiontext
+  data-table-row-events --> app-docsectiontext
+  data-table-row-group --> app-docsectiontext
   data-table-scrollable --> app-docsectiontext
   data-table-select-all --> app-docsectiontext
   data-table-selection --> app-docsectiontext
