@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T10:49:14",
+  "timestamp": "2026-12-17T11:31:15",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3559,6 +3559,7 @@
         "any-data-table",
         "any-input-number",
         "app-code",
+        "app-device-preview",
         "app-doc",
         "badge-inline",
         "button-badges",
@@ -3614,6 +3615,9 @@
           "any-button"
         ],
         "app-code": [
+          "any-button"
+        ],
+        "app-device-preview": [
           "any-button"
         ],
         "app-doc": [
@@ -22304,6 +22308,7 @@
       ],
       "states": [],
       "dependents": [
+        "app-device-preview",
         "data-table-density",
         "select-button-demo",
         "tag-demo"
@@ -22314,6 +22319,9 @@
       "dependencyGraph": {
         "any-select-button": [
           "any-toggle-button"
+        ],
+        "app-device-preview": [
+          "any-select-button"
         ],
         "data-table-density": [
           "any-select-button"
@@ -28153,6 +28161,98 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/doc/app-device-preview/app-device-preview.tsx",
+      "encapsulation": "scoped",
+      "tag": "app-device-preview",
+      "docs": "Showcase device preview: renders a showcase route in embed mode\n(`?embed=1`) inside an iframe in a neutral phone or tablet frame, so media\nqueries and `deviceMode=\"auto\"` really resolve against the device size. The\nframe simulates the safe-area insets through `--anySafeArea*`; the theme\nfollows the showcase live (localStorage).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "path",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "path",
+          "reflectToAttr": false,
+          "docs": "Showcase route to preview, for example `/dropdown`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"/mobile\""
+            }
+          ],
+          "default": "\"/mobile\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "section",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "section",
+          "reflectToAttr": false,
+          "docs": "Id of the section to scroll to inside the preview.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "app-doc"
+      ],
+      "dependencies": [
+        "any-select-button",
+        "any-button"
+      ],
+      "dependencyGraph": {
+        "app-device-preview": [
+          "any-select-button",
+          "any-button"
+        ],
+        "any-select-button": [
+          "any-toggle-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-doc": [
+          "app-device-preview"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/doc/app-doc/app-doc.tsx",
       "encapsulation": "scoped",
       "tag": "app-doc",
@@ -28311,7 +28411,8 @@
         "app-docsection",
         "app-docsection-nav",
         "app-docapisection",
-        "app-pttable"
+        "app-pttable",
+        "app-device-preview"
       ],
       "dependencyGraph": {
         "app-doc": [
@@ -28319,7 +28420,8 @@
           "app-docsection",
           "app-docsection-nav",
           "app-docapisection",
-          "app-pttable"
+          "app-pttable",
+          "app-device-preview"
         ],
         "any-button": [
           "any-badge",
@@ -28337,6 +28439,13 @@
         ],
         "app-code": [
           "any-button"
+        ],
+        "app-device-preview": [
+          "any-select-button",
+          "any-button"
+        ],
+        "any-select-button": [
+          "any-toggle-button"
         ]
       }
     },

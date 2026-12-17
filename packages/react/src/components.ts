@@ -58,6 +58,7 @@ import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from 
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 import { AppCode as AppCodeElement, defineCustomElement as defineAppCode } from '@anywhere-ui/core/dist/components/app-code.js';
 import { AppConfig as AppConfigElement, defineCustomElement as defineAppConfig } from '@anywhere-ui/core/dist/components/app-config.js';
+import { AppDevicePreview as AppDevicePreviewElement, defineCustomElement as defineAppDevicePreview } from '@anywhere-ui/core/dist/components/app-device-preview.js';
 import { AppDoc as AppDocElement, defineCustomElement as defineAppDoc } from '@anywhere-ui/core/dist/components/app-doc.js';
 import { AppDocapisection as AppDocapisectionElement, defineCustomElement as defineAppDocapisection } from '@anywhere-ui/core/dist/components/app-docapisection.js';
 import { AppDocapitable as AppDocapitableElement, defineCustomElement as defineAppDocapitable } from '@anywhere-ui/core/dist/components/app-docapitable.js';
@@ -998,6 +999,17 @@ export const AppConfig: StencilReactComponent<AppConfigElement, AppConfigEvents,
     react: React,
     events: {} as AppConfigEvents,
     defineCustomElement: defineAppConfig,
+});
+
+export type AppDevicePreviewEvents = NonNullable<unknown>;
+
+export const AppDevicePreview: StencilReactComponent<AppDevicePreviewElement, AppDevicePreviewEvents, Components.AppDevicePreview> = /*@__PURE__*/ createComponent<AppDevicePreviewElement, AppDevicePreviewEvents, Components.AppDevicePreview>({
+    tagName: 'app-device-preview',
+    elementClass: AppDevicePreviewElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AppDevicePreviewEvents,
+    defineCustomElement: defineAppDevicePreview,
 });
 
 export type AppDocEvents = NonNullable<unknown>;

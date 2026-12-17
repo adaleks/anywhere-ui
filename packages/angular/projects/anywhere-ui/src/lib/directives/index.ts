@@ -50,6 +50,7 @@ export const DIRECTIVES = [
   d.AnyVirtualScroller,
   d.AppCode,
   d.AppConfig,
+  d.AppDevicePreview,
   d.AppDoc,
   d.AppDocapisection,
   d.AppDocapitable,

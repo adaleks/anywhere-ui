@@ -2,6 +2,7 @@ import { Component, h, Host, Prop, State } from "@stencil/core";
 import { findComponentByName } from "../../../../app/data/components-meta";
 import { PASS_THROUGH_SECTIONS } from "../../../../app/data/pass-through-sections";
 import { PT_DEMOS } from "../../../../app/data/pt-demos";
+import { MOBILE_SUPPORT } from "../../../../app/data/mobile-support";
 
 @Component({
   tag: "app-doc",
@@ -22,13 +23,29 @@ export class AppDoc {
   componentWillLoad() {
     const currentURL = window.location.href;
 
+    const tab = window.location.hash.split("?")[0].split("/")[2];
     if (currentURL.includes("/api")) {
       this.activeTab = 1;
     } else if (currentURL.includes("/pt")) {
       this.activeTab = 2;
+    } else if (tab === "mobile" && this.hasMobileMode) {
+      this.activeTab = 3;
     } else {
       this.activeTab = 0;
     }
+  }
+
+  /** The Mobile tab is shown for components whose mobile mode is supported. */
+  private get hasMobileMode() {
+    const tag = this.apiDocs?.[0];
+    return (MOBILE_SUPPORT as any[]).some(
+      (entry) => entry.tag === tag && entry.status === "supported"
+    );
+  }
+
+  /** The page route without its tab or section, for example `/dropdown`. */
+  private get route() {
+    return `/${window.location.hash.replace(/^#\/?/, "").split(/[/?]/)[0]}`;
   }
 
   activateTab(index: number) {
@@ -68,6 +85,13 @@ export class AppDoc {
                 <li class={this.activeTab === 2 ? "doc-tabmenu-active" : ""}>
                   <button type="button" onClick={() => this.activateTab(2)}>
                     PASS THROUGH
+                  </button>
+                </li>
+              )}
+              {this.hasMobileMode && (
+                <li class={this.activeTab === 3 ? "doc-tabmenu-active" : ""}>
+                  <button type="button" onClick={() => this.activateTab(3)}>
+                    MOBILE
                   </button>
                 </li>
               )}
@@ -136,6 +160,11 @@ export class AppDoc {
                   sections={ptSections}
                   demo={ptDemo}
                 ></app-pttable>
+              </div>
+            )}
+            {this.hasMobileMode && this.activeTab === 3 && (
+              <div class="doc-mobile">
+                <app-device-preview path={this.route}></app-device-preview>
               </div>
             )}
           </div>

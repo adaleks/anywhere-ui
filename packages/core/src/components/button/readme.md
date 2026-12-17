@@ -94,6 +94,7 @@ Type: `Promise<void>`
  - [any-data-table](../data-table)
  - [any-input-number](../input-number)
  - [app-code](../app-showcase/doc/app-code)
+ - [app-device-preview](../app-showcase/doc/app-device-preview)
  - [app-doc](../app-showcase/doc/app-doc)
  - [badge-inline](../app-showcase/pages/badge/badge-inline)
  - [button-badges](../app-showcase/pages/button/button-badges)
@@ -144,6 +145,7 @@ graph TD;
   any-data-table --> any-button
   any-input-number --> any-button
   app-code --> any-button
+  app-device-preview --> any-button
   app-doc --> any-button
   badge-inline --> any-button
   button-badges --> any-button

@@ -1104,6 +1104,12 @@ export const AppCode: StencilVueComponent<JSX.AppCode> = /*@__PURE__*/ defineCon
 export const AppConfig: StencilVueComponent<JSX.AppConfig> = /*@__PURE__*/ defineContainer<JSX.AppConfig>('app-config', undefined);
 
 
+export const AppDevicePreview: StencilVueComponent<JSX.AppDevicePreview> = /*@__PURE__*/ defineContainer<JSX.AppDevicePreview>('app-device-preview', undefined, [
+  'path',
+  'section'
+]);
+
+
 export const AppDoc: StencilVueComponent<JSX.AppDoc> = /*@__PURE__*/ defineContainer<JSX.AppDoc>('app-doc', undefined, [
   'docs',
   'apiDocs',

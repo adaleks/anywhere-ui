@@ -1,0 +1,137 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.device-preview__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.device-preview__group {
+  display: inline-flex;
+}
+
+.device-preview__stage {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.device-preview__holder {
+  position: relative;
+  flex: none;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.device-preview__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 3rem;
+  background: #1f2937;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 8%) inset,
+    0 18px 48px rgb(0 0 0 / 28%);
+  transform-origin: top left;
+}
+
+.device-preview__frame--tablet {
+  border-radius: 2rem;
+}
+
+.device-preview__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.25rem;
+  background: var(--surface-ground, #fff);
+}
+
+.device-preview__frame--tablet .device-preview__screen {
+  border-radius: 1.25rem;
+}
+
+.device-preview__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--surface-ground, #fff);
+}
+
+.device-preview__status {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.75rem;
+  color: var(--text-color);
+  background: color-mix(in srgb, var(--surface-ground, #fff) 88%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.device-preview__island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 7rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: #111827;
+  transform: translateX(-50%);
+}
+
+.device-preview__signal {
+  width: 1.5rem;
+  height: 0.7rem;
+  border: 1.5px solid currentColor;
+  border-radius: 0.2rem;
+  background: linear-gradient(currentColor, currentColor) 1px 1px / 70% calc(100% - 2px) no-repeat;
+  opacity: 0.85;
+}
+
+.device-preview__home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 8rem;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--text-color);
+  opacity: 0.55;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.device-preview__frameless {
+  width: 100%;
+  height: min(75vh, 44rem);
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+}
+
+.device-preview__nested {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-preview__holder {
+    transition: none;
+  }
+}

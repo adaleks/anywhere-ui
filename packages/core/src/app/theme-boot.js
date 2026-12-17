@@ -177,6 +177,32 @@
   var primary = read(STORAGE.primary);
   if (primary) applyPrimary(primary);
 
+  // Device mode chosen in the settings panel; the components read it from
+  // window.AnywhereUI.config when they load (a URL parameter still wins).
+  var deviceMode = read("anywhereDeviceMode");
+  if (deviceMode === "auto" || deviceMode === "mobile" || deviceMode === "desktop") {
+    window.AnywhereUI = window.AnywhereUI || {};
+    var preset = window.AnywhereUI.config || {};
+    preset.deviceMode = deviceMode;
+    window.AnywhereUI.config = preset;
+  }
+
+  // Embed mode (the device preview iframe): only the demos are shown, and the
+  // frame simulates the safe-area insets of the previewed device.
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("embed") === "1") {
+    root.classList.add("embed-mode");
+    ["top", "right", "bottom", "left"].forEach(function (side) {
+      var value = Number(params.get("safe-" + side));
+      if (value > 0) {
+        set(
+          "--anySafeArea" + side.charAt(0).toUpperCase() + side.slice(1),
+          value + "px"
+        );
+      }
+    });
+  }
+
   window.AnywhereThemeBoot = {
     applyPrimary: applyPrimary,
     tokens: PRIMARY_TOKENS,

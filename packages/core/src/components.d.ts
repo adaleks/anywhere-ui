@@ -3750,6 +3750,24 @@ export namespace Components {
     }
     interface AppConfig {
     }
+    /**
+     * Showcase device preview: renders a showcase route in embed mode
+     * (`?embed=1`) inside an iframe in a neutral phone or tablet frame, so media
+     * queries and `deviceMode="auto"` really resolve against the device size. The
+     * frame simulates the safe-area insets through `--anySafeArea*`; the theme
+     * follows the showcase live (localStorage).
+     */
+    interface AppDevicePreview {
+        /**
+          * Showcase route to preview, for example `/dropdown`.
+          * @default "/mobile"
+         */
+        "path": string;
+        /**
+          * Id of the section to scroll to inside the preview.
+         */
+        "section"?: string;
+    }
     interface AppDoc {
         "apiDocs": string[];
         "description": string;
@@ -5340,6 +5358,19 @@ declare global {
         prototype: HTMLAppConfigElement;
         new (): HTMLAppConfigElement;
     };
+    /**
+     * Showcase device preview: renders a showcase route in embed mode
+     * (`?embed=1`) inside an iframe in a neutral phone or tablet frame, so media
+     * queries and `deviceMode="auto"` really resolve against the device size. The
+     * frame simulates the safe-area insets through `--anySafeArea*`; the theme
+     * follows the showcase live (localStorage).
+     */
+    interface HTMLAppDevicePreviewElement extends Components.AppDevicePreview, HTMLStencilElement {
+    }
+    var HTMLAppDevicePreviewElement: {
+        prototype: HTMLAppDevicePreviewElement;
+        new (): HTMLAppDevicePreviewElement;
+    };
     interface HTMLAppDocElement extends Components.AppDoc, HTMLStencilElement {
     }
     var HTMLAppDocElement: {
@@ -6355,6 +6386,7 @@ declare global {
         "any-virtual-scroller": HTMLAnyVirtualScrollerElement;
         "app-code": HTMLAppCodeElement;
         "app-config": HTMLAppConfigElement;
+        "app-device-preview": HTMLAppDevicePreviewElement;
         "app-doc": HTMLAppDocElement;
         "app-docapisection": HTMLAppDocapisectionElement;
         "app-docapitable": HTMLAppDocapitableElement;
@@ -10373,6 +10405,24 @@ declare namespace LocalJSX {
     }
     interface AppConfig {
     }
+    /**
+     * Showcase device preview: renders a showcase route in embed mode
+     * (`?embed=1`) inside an iframe in a neutral phone or tablet frame, so media
+     * queries and `deviceMode="auto"` really resolve against the device size. The
+     * frame simulates the safe-area insets through `--anySafeArea*`; the theme
+     * follows the showcase live (localStorage).
+     */
+    interface AppDevicePreview {
+        /**
+          * Showcase route to preview, for example `/dropdown`.
+          * @default "/mobile"
+         */
+        "path"?: string;
+        /**
+          * Id of the section to scroll to inside the preview.
+         */
+        "section"?: string;
+    }
     interface AppDoc {
         "apiDocs": string[];
         "description": string;
@@ -11690,6 +11740,10 @@ declare namespace LocalJSX {
         "hideCodeSandbox": boolean;
         "hideStackBlitz": boolean;
     }
+    interface AppDevicePreviewAttributes {
+        "path": string;
+        "section": string;
+    }
     interface AppDocAttributes {
         "docTitle": string;
         "header": string;
@@ -12252,6 +12306,7 @@ declare namespace LocalJSX {
         "any-virtual-scroller": Omit<AnyVirtualScroller, keyof AnyVirtualScrollerAttributes> & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes]?: AnyVirtualScroller[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `attr:${K}`]?: AnyVirtualScrollerAttributes[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `prop:${K}`]?: AnyVirtualScroller[K] };
         "app-code": Omit<AppCode, keyof AppCodeAttributes> & { [K in keyof AppCode & keyof AppCodeAttributes]?: AppCode[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `attr:${K}`]?: AppCodeAttributes[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `prop:${K}`]?: AppCode[K] } & OneOf<"code", AppCode["code"], AppCodeAttributes["code"]> & OneOf<"selector", AppCode["selector"], AppCodeAttributes["selector"]>;
         "app-config": AppConfig;
+        "app-device-preview": Omit<AppDevicePreview, keyof AppDevicePreviewAttributes> & { [K in keyof AppDevicePreview & keyof AppDevicePreviewAttributes]?: AppDevicePreview[K] } & { [K in keyof AppDevicePreview & keyof AppDevicePreviewAttributes as `attr:${K}`]?: AppDevicePreviewAttributes[K] } & { [K in keyof AppDevicePreview & keyof AppDevicePreviewAttributes as `prop:${K}`]?: AppDevicePreview[K] };
         "app-doc": Omit<AppDoc, keyof AppDocAttributes> & { [K in keyof AppDoc & keyof AppDocAttributes]?: AppDoc[K] } & { [K in keyof AppDoc & keyof AppDocAttributes as `attr:${K}`]?: AppDocAttributes[K] } & { [K in keyof AppDoc & keyof AppDocAttributes as `prop:${K}`]?: AppDoc[K] } & OneOf<"header", AppDoc["header"], AppDocAttributes["header"]> & OneOf<"description", AppDoc["description"], AppDocAttributes["description"]> & OneOf<"githubPage", AppDoc["githubPage"], AppDocAttributes["githubPage"]>;
         "app-docapisection": Omit<AppDocapisection, keyof AppDocapisectionAttributes> & { [K in keyof AppDocapisection & keyof AppDocapisectionAttributes]?: AppDocapisection[K] } & { [K in keyof AppDocapisection & keyof AppDocapisectionAttributes as `attr:${K}`]?: AppDocapisectionAttributes[K] } & { [K in keyof AppDocapisection & keyof AppDocapisectionAttributes as `prop:${K}`]?: AppDocapisection[K] };
         "app-docapitable": Omit<AppDocapitable, keyof AppDocapitableAttributes> & { [K in keyof AppDocapitable & keyof AppDocapitableAttributes]?: AppDocapitable[K] } & { [K in keyof AppDocapitable & keyof AppDocapitableAttributes as `attr:${K}`]?: AppDocapitableAttributes[K] } & { [K in keyof AppDocapitable & keyof AppDocapitableAttributes as `prop:${K}`]?: AppDocapitable[K] };
@@ -12554,6 +12609,14 @@ declare module "@stencil/core" {
             "any-virtual-scroller": LocalJSX.IntrinsicElements["any-virtual-scroller"] & JSXBase.HTMLAttributes<HTMLAnyVirtualScrollerElement>;
             "app-code": LocalJSX.IntrinsicElements["app-code"] & JSXBase.HTMLAttributes<HTMLAppCodeElement>;
             "app-config": LocalJSX.IntrinsicElements["app-config"] & JSXBase.HTMLAttributes<HTMLAppConfigElement>;
+            /**
+             * Showcase device preview: renders a showcase route in embed mode
+             * (`?embed=1`) inside an iframe in a neutral phone or tablet frame, so media
+             * queries and `deviceMode="auto"` really resolve against the device size. The
+             * frame simulates the safe-area insets through `--anySafeArea*`; the theme
+             * follows the showcase live (localStorage).
+             */
+            "app-device-preview": LocalJSX.IntrinsicElements["app-device-preview"] & JSXBase.HTMLAttributes<HTMLAppDevicePreviewElement>;
             "app-doc": LocalJSX.IntrinsicElements["app-doc"] & JSXBase.HTMLAttributes<HTMLAppDocElement>;
             "app-docapisection": LocalJSX.IntrinsicElements["app-docapisection"] & JSXBase.HTMLAttributes<HTMLAppDocapisectionElement>;
             "app-docapitable": LocalJSX.IntrinsicElements["app-docapitable"] & JSXBase.HTMLAttributes<HTMLAppDocapitableElement>;
