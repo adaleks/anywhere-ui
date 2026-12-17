@@ -362,3 +362,18 @@
     transform: translateY(3px) scale(0.985);
   }
 }
+
+// appendTo="body": the panel sits in the top layer, fixed to the viewport.
+// Undo the user-agent popover box (inset, margin, border, padding, colours).
+:host([popover]:not([data-any-device-mode="mobile"])) {
+  position: fixed;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+  background: transparent;
+}

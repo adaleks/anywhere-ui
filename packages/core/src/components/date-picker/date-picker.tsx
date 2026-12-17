@@ -174,6 +174,13 @@ export class DatePicker {
   /** Style class of the component. */
   @Prop() styleClass: string = null;
 
+  /**
+   * Where the calendar panel is shown: `self` next to the input, `body` in the
+   * browser's top layer, so a scroll container (a table cell, a dialog body)
+   * does not clip it.
+   */
+  @Prop() appendTo: "self" | "body" = "self";
+
   /** Pass Through options for the date picker sections. */
   @Prop() pt?: AnyDatePickerPassThroughOptions = null;
 
@@ -1402,7 +1409,11 @@ export class DatePicker {
             required={this.required}
             onClick={() => this.toggle()}
             onKeyDown={(event) => {
-              if (event.key === "Escape") this.close();
+              if (event.key === "Escape" && this.visible) {
+                // Handled: an editor around the picker must not cancel too.
+                event.preventDefault();
+                this.close();
+              }
               if (event.key === "Enter" || event.key === "ArrowDown") {
                 event.preventDefault();
                 this.show();
@@ -1447,6 +1458,7 @@ export class DatePicker {
           <any-overlay
             target={this.element}
             visible={this.visible}
+            appendTo={this.appendTo}
             showAnimation="fadeScaleIn"
             hideAnimation="fadeScaleOut"
           >

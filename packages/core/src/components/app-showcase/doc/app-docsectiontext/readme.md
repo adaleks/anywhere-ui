@@ -68,11 +68,13 @@
  - [contextmenu-examples](../../pages/contextmenu/contextmenu-examples)
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
  - [data-table-basic](../../pages/data-table/data-table-basic)
+ - [data-table-cell-edit](../../pages/data-table/data-table-cell-edit)
  - [data-table-cell-selection](../../pages/data-table/data-table-cell-selection)
  - [data-table-column-groups](../../pages/data-table/data-table-column-groups)
  - [data-table-column-reorder](../../pages/data-table/data-table-column-reorder)
  - [data-table-columns](../../pages/data-table/data-table-columns)
  - [data-table-density](../../pages/data-table/data-table-density)
+ - [data-table-edit-states](../../pages/data-table/data-table-edit-states)
  - [data-table-expansion](../../pages/data-table/data-table-expansion)
  - [data-table-filter-menu](../../pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
@@ -87,6 +89,7 @@
  - [data-table-range-filters](../../pages/data-table/data-table-range-filters)
  - [data-table-reorder](../../pages/data-table/data-table-reorder)
  - [data-table-resize](../../pages/data-table/data-table-resize)
+ - [data-table-row-edit](../../pages/data-table/data-table-row-edit)
  - [data-table-row-events](../../pages/data-table/data-table-row-events)
  - [data-table-row-group](../../pages/data-table/data-table-row-group)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
@@ -236,11 +239,13 @@ graph TD;
   contextmenu-examples --> app-docsectiontext
   contextmenu-table --> app-docsectiontext
   data-table-basic --> app-docsectiontext
+  data-table-cell-edit --> app-docsectiontext
   data-table-cell-selection --> app-docsectiontext
   data-table-column-groups --> app-docsectiontext
   data-table-column-reorder --> app-docsectiontext
   data-table-columns --> app-docsectiontext
   data-table-density --> app-docsectiontext
+  data-table-edit-states --> app-docsectiontext
   data-table-expansion --> app-docsectiontext
   data-table-filter-menu --> app-docsectiontext
   data-table-filter-operators --> app-docsectiontext
@@ -255,6 +260,7 @@ graph TD;
   data-table-range-filters --> app-docsectiontext
   data-table-reorder --> app-docsectiontext
   data-table-resize --> app-docsectiontext
+  data-table-row-edit --> app-docsectiontext
   data-table-row-events --> app-docsectiontext
   data-table-row-group --> app-docsectiontext
   data-table-scrollable --> app-docsectiontext

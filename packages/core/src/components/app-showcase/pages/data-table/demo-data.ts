@@ -349,3 +349,79 @@ export const RESIZE_COLUMNS = [
   { field: "role", header: "Role", minWidth: 100, maxWidth: 260 },
   { field: "status", header: "Status", minWidth: 90 },
 ];
+
+/* ---------- Editing ---------- */
+
+export const ROLE_OPTIONS = ["Engineer", "Designer", "Manager", "Analyst"].map((role) => ({
+  label: role,
+  value: role,
+}));
+
+/** Rows for the editing demos: every field has an editor. */
+export const EDIT_ROWS = [
+  { id: 1, name: "Ada Lovelace", role: "Engineer", salary: 82000, start: new Date(2018, 4, 14), remote: true },
+  { id: 2, name: "Grace Hopper", role: "Manager", salary: 91000, start: new Date(2019, 8, 2), remote: false },
+  { id: 3, name: "Linus Torvalds", role: "Engineer", salary: 76000, start: new Date(2020, 0, 20), remote: true },
+  { id: 4, name: "Margaret Hamilton", role: "Analyst", salary: 99000, start: new Date(2021, 6, 5), remote: false },
+];
+
+export const formatSalary = (value: number) =>
+  typeof value === "number" ? value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }) : "";
+
+const positiveSalary = (value: number) =>
+  typeof value === "number" && value > 0 ? null : "Salary must be above 0";
+
+export const CELL_EDIT_COLUMNS = [
+  { field: "name", header: "Name", editor: "text" as const, required: true, minWidth: 160 },
+  {
+    field: "role",
+    header: "Role",
+    editor: "dropdown" as const,
+    editorProps: { options: ROLE_OPTIONS },
+    minWidth: 140,
+  },
+  {
+    field: "salary",
+    header: "Salary",
+    editor: "number" as const,
+    editorProps: { mode: "currency", currency: "USD", locale: "en-US", maxFractionDigits: 0 },
+    validator: positiveSalary,
+    align: "right" as const,
+    minWidth: 130,
+    body: (row: any) => formatSalary(row.salary),
+  },
+  {
+    field: "start",
+    header: "Start date",
+    editor: "date" as const,
+    minWidth: 150,
+    body: (row: any) => formatDay(row.start),
+  },
+  {
+    field: "remote",
+    header: "Remote",
+    editor: "checkbox" as const,
+    align: "center" as const,
+    minWidth: 90,
+    body: (row: any) => (row.remote ? "Yes" : "No"),
+  },
+];
+
+export const ROW_EDIT_COLUMNS = [
+  ...CELL_EDIT_COLUMNS.filter((column) => column.field !== "start"),
+  // Pinned, so Save and Cancel stay in view on narrow screens.
+  { rowEditor: true, frozen: "end" as const },
+];
+
+/** Describes the changes of an `editComplete` event. */
+export const describeChanges = (changes: Record<string, any>) => {
+  const entries = Object.entries(changes || {});
+  if (!entries.length) return "no changes";
+  return entries
+    .map(([field, value]) => {
+      if (value instanceof Date) return `${field} → ${formatDay(value)}`;
+      if (field === "salary") return `${field} → ${formatSalary(value)}`;
+      return `${field} → ${value}`;
+    })
+    .join(", ");
+};

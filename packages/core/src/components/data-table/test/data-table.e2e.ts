@@ -593,4 +593,124 @@ test.describe("any-data-table", () => {
     await container.evaluate((el) => (el.scrollLeft = 0));
     await expect(table.locator('th[data-column-key="age"]')).toBeInViewport();
   });
+  const editColumns = `table.columns = [
+    { field: "name", header: "Name", editor: "text", required: true },
+    {
+      field: "team",
+      header: "Team",
+      editor: "dropdown",
+      editorProps: { options: ["Core", "Ops", "Design"].map((value) => ({ label: value, value })) },
+    },
+    { field: "age", header: "Age", align: "right", editor: "number", validator: (v) => (v < 18 ? "Too young" : null) },
+  ];
+  ["editInit", "editComplete", "editCancel"].forEach((name) =>
+    table.addEventListener(name, (e) => window.log.push(name + " " + (e.detail.field || "") + " " + JSON.stringify(e.detail.changes || {})))
+  );`;
+  const names = (page: any) =>
+    page.evaluate(() => (document.querySelector("any-data-table") as any).value.map((row: any) => [row.name, row.team, row.age]));
+
+  test("edits cells from the keyboard: Enter, Tab, validation and Escape", async ({ page }) => {
+    const table = await mountPeople(page, `table.editMode = "cell";` + editColumns);
+    const nameCell = table.locator('.any-data-table-row[data-row-index="0"] > td').first();
+    await nameCell.click();
+    const input = table.locator(".any-data-table-cell-editing > .any-data-table-editor > any-input-text input");
+    await expect(input).toBeFocused();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type("Ada Lovelace");
+    await page.keyboard.press("Enter");
+    await expect(nameCell).toBeFocused();
+    await expect(nameCell).toHaveText("Ada Lovelace");
+
+    // F2 opens the focused cell; Tab saves and moves on (Team, then Age).
+    await page.keyboard.press("F2");
+    await expect(input).toBeFocused();
+    await page.keyboard.press("Tab");
+    // Focus moves into each editor once it has rendered.
+    await expect(table.locator(".any-data-table-cell-editing any-dropdown [role=combobox]")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Tab");
+    const age = table.locator(".any-data-table-cell-editing any-input-number input");
+    await expect(age).toBeFocused();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type("12");
+    await page.keyboard.press("Enter");
+    await expect(table.locator(".any-data-table-cell-editing")).toContainText("Too young");
+    await page.keyboard.press("Escape");
+    await expect(table.locator(".any-data-table-cell-editing")).toHaveCount(0);
+    await expect(table.locator('.any-data-table-row[data-row-index="0"] > td').nth(2)).toBeFocused();
+
+    expect(await names(page)).toEqual([
+      ["Ada Lovelace", "Ops", 36],
+      ["Grace", "Ops", 45],
+      ["Linus", "Core", 28],
+      ["Ken", "Ops", 51],
+    ]);
+    expect(await page.evaluate(() => (window as any).log)).toEqual([
+      'editInit name {}',
+      'editComplete name {"name":"Ada Lovelace"}',
+      "editInit name {}",
+      "editComplete name {}",
+      "editInit team {}",
+      'editComplete team {"team":"Ops"}',
+      "editInit age {}",
+      "editCancel age {}",
+    ]);
+  });
+
+  test("opens a dropdown editor above the table and saves the picked option", async ({ page }) => {
+    const table = await mountPeople(page, `table.editMode = "cell";` + editColumns);
+    await table.locator('.any-data-table-row[data-row-index="3"] > td').nth(1).click();
+    const dropdown = table.locator(".any-data-table-cell-editing any-dropdown");
+    await expect(dropdown.getByRole("combobox")).toBeFocused();
+    await dropdown.click();
+    await expect(dropdown.getByRole("combobox")).toHaveAttribute("aria-expanded", "true");
+    const overlay = dropdown.locator("any-overlay");
+    // In the top layer: the table's scroll container does not clip the options.
+    await expect.poll(() => overlay.evaluate((el) => el.matches(":popover-open"))).toBe(true);
+    const container = await table.locator(".any-data-table-container").boundingBox();
+    const design = dropdown.locator(".any-listbox-item", { hasText: "Design" });
+    await expect(design).toBeVisible();
+    const box = await design.boundingBox();
+    expect(box.y + box.height).toBeGreaterThan(container.y + container.height);
+    await design.click();
+    await expect(table.locator(".any-data-table-cell-editing")).toHaveCount(0);
+    expect((await names(page))[3]).toEqual(["Ken", "Design", 51]);
+    await expect(table.locator('.any-data-table-row[data-row-index="3"] > td').nth(1)).toBeFocused();
+  });
+
+  test("edits a row with Save and Cancel, and a disabled table takes no input", async ({ page }) => {
+    const table = await mountPeople(
+      page,
+      `table.editMode = "row"; table.selectionMode = "multiple";` +
+        editColumns +
+        ` table.columns = [...table.columns, { rowEditor: true }];`
+    );
+    await table.getByRole("button", { name: "Edit Grace" }).click();
+    const name = table.locator(".any-data-table-row-editing .any-data-table-editor > any-input-text input");
+    await expect(name).toBeFocused();
+    await page.keyboard.press("Control+A");
+    await page.keyboard.press("Backspace");
+    await table.getByRole("button", { name: "Save Grace" }).click();
+    // Required: the row stays open and says why.
+    await expect(table.locator(".any-data-table-row-editing")).toContainText("Name is required");
+    await expect(name).toBeFocused();
+    await page.keyboard.type("Grace Hopper");
+    await page.keyboard.press("Enter");
+    await expect(table.locator(".any-data-table-row-editing")).toHaveCount(0);
+    await expect(table.getByRole("button", { name: "Edit Grace Hopper" })).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await expect(name).toBeFocused();
+    await page.keyboard.type(" X");
+    await page.keyboard.press("Escape");
+    await expect(table.locator(".any-data-table-row-editing")).toHaveCount(0);
+    expect((await names(page))[1]).toEqual(["Grace Hopper", "Ops", 45]);
+
+    await page.evaluate(() => ((document.querySelector("any-data-table") as any).disabled = true));
+    await table.getByRole("button", { name: "Edit Ada" }).click({ force: true });
+    await table.locator(".any-data-table-row").first().click({ force: true });
+    await table.locator(".any-data-table-row").first().press("Space");
+    await expect(table.locator(".any-data-table-row-editing")).toHaveCount(0);
+    expect(await page.evaluate(() => (document.querySelector("any-data-table") as any).selection)).toEqual([]);
+  });
 });

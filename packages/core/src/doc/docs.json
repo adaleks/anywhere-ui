@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T21:30:39",
+  "timestamp": "2026-12-17T22:46:07",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -6092,6 +6092,22 @@
           "text": "columnResizer - The resize handle at the end of a header cell (`resizableColumns`)."
         },
         {
+          "name": "part",
+          "text": "editor - The editor in an edited cell (`editMode`, column `editor`)."
+        },
+        {
+          "name": "part",
+          "text": "rowEditorInit - The Edit button of a row (column `rowEditor`)."
+        },
+        {
+          "name": "part",
+          "text": "rowEditorSave - The Save button of an edited row."
+        },
+        {
+          "name": "part",
+          "text": "rowEditorCancel - The Cancel button of an edited row."
+        },
+        {
           "name": "slot",
           "text": "toolbar - Content at the start of the toolbar above the table, next to the column chooser button."
         },
@@ -6385,6 +6401,69 @@
             },
             {
               "value": "spacious",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the table: no editing, selection, sorting, filtering, paging or\nresizing and reordering, from the pointer, the keyboard or the methods.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "editMode",
+          "type": "\"cell\" | \"row\"",
+          "complexType": {
+            "original": "\"cell\" | \"row\"",
+            "resolved": "\"cell\" | \"row\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "edit-mode",
+          "reflectToAttr": false,
+          "docs": "Inline editing of the columns with an `editor`. `cell` edits one cell at\na time: click it, or press Enter or F2 on a focused cell; Tab saves and\nmoves to the next editable cell. `row` edits every editable cell of a row\nthrough the `rowEditor` column's Edit, Save and Cancel buttons. Enter\nsaves, Escape cancels, and a saved row is replaced by an edited copy in\n`value` (`editComplete`).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "value": "cell",
+              "type": "string"
+            },
+            {
+              "value": "row",
               "type": "string"
             }
           ],
@@ -7021,6 +7100,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Shows the data without editing: no editor opens from any entry point.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -7782,6 +7890,28 @@
       ],
       "methods": [
         {
+          "name": "cancelEdit",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "cancelEdit() => Promise<void>",
+          "parameters": [],
+          "docs": "Closes the open editor without saving and emits `editCancel`.",
+          "docsTags": []
+        },
+        {
           "name": "clearFilters",
           "returns": {
             "type": "Promise<void>",
@@ -7894,6 +8024,28 @@
           "signature": "reload() => Promise<void>",
           "parameters": [],
           "docs": "`lazy` mode: emits `lazyLoad` again for the current page, sorting and\nfilters, for example after the data changed on the server or when the\nlistener was attached after the first request.",
+          "docsTags": []
+        },
+        {
+          "name": "saveEdit",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<boolean>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<boolean>"
+          },
+          "signature": "saveEdit() => Promise<boolean>",
+          "parameters": [],
+          "docs": "Saves the open editor and emits `editComplete`. Resolves `false` when a\nvalue is invalid or the event was prevented (the editor stays open).",
           "docsTags": []
         },
         {
@@ -8021,6 +8173,50 @@
           ],
           "docs": "Sets the filter of a column. Pass `null` or an empty value to clear it.\n`matchMode` defaults to the column's current operator.",
           "docsTags": []
+        },
+        {
+          "name": "startEdit",
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "(row: any, field?: string) => Promise<boolean>",
+            "parameters": [
+              {
+                "name": "row",
+                "type": "any",
+                "docs": ""
+              },
+              {
+                "name": "field",
+                "type": "string",
+                "docs": ""
+              }
+            ],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<boolean>"
+          },
+          "signature": "startEdit(row: any, field?: string) => Promise<boolean>",
+          "parameters": [
+            {
+              "name": "row",
+              "type": "any",
+              "docs": ""
+            },
+            {
+              "name": "field",
+              "type": "string",
+              "docs": ""
+            }
+          ],
+          "docs": "Opens the editor of a row (`editMode=\"row\"`) or of one of its cells\n(`editMode=\"cell\"`, `field` required). An open editor is saved first.\nResolves `false` when editing is off or blocked (`readonly`, `disabled`,\ncolumn `editable`), or when the open editor is invalid.",
+          "docsTags": []
         }
       ],
       "events": [
@@ -8122,6 +8318,66 @@
           "cancelable": true,
           "composed": false,
           "docs": "Emitted when the column chooser or `setColumnVisible()` shows or hides a column.",
+          "docsTags": []
+        },
+        {
+          "event": "editCancel",
+          "detail": "DataTableEditEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableEditEvent",
+            "resolved": "DataTableEditEvent",
+            "references": {
+              "DataTableEditEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableEditEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).",
+          "docsTags": []
+        },
+        {
+          "event": "editComplete",
+          "detail": "DataTableEditCompleteEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableEditCompleteEvent",
+            "resolved": "DataTableEditCompleteEvent",
+            "references": {
+              "DataTableEditCompleteEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableEditCompleteEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "A valid edit is saved: `newRow` replaces the row in `value`. Call\n`preventDefault()` to reject it; the editor then stays open.",
+          "docsTags": []
+        },
+        {
+          "event": "editInit",
+          "detail": "DataTableEditEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableEditEvent",
+            "resolved": "DataTableEditEvent",
+            "references": {
+              "DataTableEditEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableEditEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "A cell or row editor opened (`editMode`).",
           "docsTags": []
         },
         {
@@ -8378,6 +8634,10 @@
           "docs": "The resize handle at the end of a header cell (`resizableColumns`)."
         },
         {
+          "name": "editor",
+          "docs": "The editor in an edited cell (`editMode`, column `editor`)."
+        },
+        {
           "name": "filterChip",
           "docs": "One active filter chip."
         },
@@ -8388,6 +8648,18 @@
         {
           "name": "headerGroup",
           "docs": "A header cell above several columns (column `group`)."
+        },
+        {
+          "name": "rowEditorCancel",
+          "docs": "The Cancel button of an edited row."
+        },
+        {
+          "name": "rowEditorInit",
+          "docs": "The Edit button of a row (column `rowEditor`)."
+        },
+        {
+          "name": "rowEditorSave",
+          "docs": "The Save button of an edited row."
         },
         {
           "name": "rowExpansion",
@@ -8417,11 +8689,13 @@
       "states": [],
       "dependents": [
         "data-table-basic",
+        "data-table-cell-edit",
         "data-table-cell-selection",
         "data-table-column-groups",
         "data-table-column-reorder",
         "data-table-columns",
         "data-table-density",
+        "data-table-edit-states",
         "data-table-expansion",
         "data-table-filter-menu",
         "data-table-filter-operators",
@@ -8436,6 +8710,7 @@
         "data-table-range-filters",
         "data-table-reorder",
         "data-table-resize",
+        "data-table-row-edit",
         "data-table-row-events",
         "data-table-row-group",
         "data-table-scrollable",
@@ -8494,6 +8769,9 @@
         "data-table-basic": [
           "any-data-table"
         ],
+        "data-table-cell-edit": [
+          "any-data-table"
+        ],
         "data-table-cell-selection": [
           "any-data-table"
         ],
@@ -8507,6 +8785,9 @@
           "any-data-table"
         ],
         "data-table-density": [
+          "any-data-table"
+        ],
+        "data-table-edit-states": [
           "any-data-table"
         ],
         "data-table-expansion": [
@@ -8549,6 +8830,9 @@
           "any-data-table"
         ],
         "data-table-resize": [
+          "any-data-table"
+        ],
+        "data-table-row-edit": [
           "any-data-table"
         ],
         "data-table-row-events": [
@@ -8613,6 +8897,40 @@
           "values": [
             {
               "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "appendTo",
+          "type": "\"body\" | \"self\"",
+          "complexType": {
+            "original": "\"self\" | \"body\"",
+            "resolved": "\"body\" | \"self\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "append-to",
+          "reflectToAttr": false,
+          "docs": "Where the calendar panel is shown: `self` next to the input, `body` in the\nbrowser's top layer, so a scroll container (a table cell, a dialog body)\ndoes not clip it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"self\""
+            }
+          ],
+          "default": "\"self\"",
+          "values": [
+            {
+              "value": "body",
+              "type": "string"
+            },
+            {
+              "value": "self",
+              "type": "string"
             }
           ],
           "optional": false,
@@ -11649,6 +11967,40 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "appendTo",
+          "type": "\"body\" | \"self\"",
+          "complexType": {
+            "original": "\"self\" | \"body\"",
+            "resolved": "\"body\" | \"self\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "append-to",
+          "reflectToAttr": false,
+          "docs": "Where the options panel is shown: `self` next to the dropdown, `body` in\r\nthe browser's top layer, so a scroll container (a table cell, a dialog\r\nbody) does not clip it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"self\""
+            }
+          ],
+          "default": "\"self\"",
+          "values": [
+            {
+              "value": "body",
+              "type": "string"
+            },
+            {
+              "value": "self",
+              "type": "string"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -20130,6 +20482,40 @@
       "usage": {},
       "props": [
         {
+          "name": "appendTo",
+          "type": "\"body\" | \"self\"",
+          "complexType": {
+            "original": "\"self\" | \"body\"",
+            "resolved": "\"body\" | \"self\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "append-to",
+          "reflectToAttr": false,
+          "docs": "Where the desktop panel is shown: `self` positions it next to the target\ninside the page, `body` lifts it into the browser's top layer (fixed to the\nviewport), so a scroll container such as a table cell or a dialog body does\nnot clip it. The mobile sheet is always fixed.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"self\""
+            }
+          ],
+          "default": "\"self\"",
+          "values": [
+            {
+              "value": "body",
+              "type": "string"
+            },
+            {
+              "value": "self",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "autoZIndex",
           "type": "boolean",
           "complexType": {
@@ -24137,6 +24523,7 @@
       "dependents": [
         "app-device-preview",
         "data-table-density",
+        "data-table-edit-states",
         "data-table-resize",
         "select-button-demo",
         "tag-demo"
@@ -24152,6 +24539,9 @@
           "any-select-button"
         ],
         "data-table-density": [
+          "any-select-button"
+        ],
+        "data-table-edit-states": [
           "any-select-button"
         ],
         "data-table-resize": [
@@ -29414,11 +29804,13 @@
         "contextmenu-examples",
         "contextmenu-table",
         "data-table-basic",
+        "data-table-cell-edit",
         "data-table-cell-selection",
         "data-table-column-groups",
         "data-table-column-reorder",
         "data-table-columns",
         "data-table-density",
+        "data-table-edit-states",
         "data-table-expansion",
         "data-table-filter-menu",
         "data-table-filter-operators",
@@ -29433,6 +29825,7 @@
         "data-table-range-filters",
         "data-table-reorder",
         "data-table-resize",
+        "data-table-row-edit",
         "data-table-row-events",
         "data-table-row-group",
         "data-table-scrollable",
@@ -29668,6 +30061,9 @@
         "data-table-basic": [
           "app-code"
         ],
+        "data-table-cell-edit": [
+          "app-code"
+        ],
         "data-table-cell-selection": [
           "app-code"
         ],
@@ -29681,6 +30077,9 @@
           "app-code"
         ],
         "data-table-density": [
+          "app-code"
+        ],
+        "data-table-edit-states": [
           "app-code"
         ],
         "data-table-expansion": [
@@ -29723,6 +30122,9 @@
           "app-code"
         ],
         "data-table-resize": [
+          "app-code"
+        ],
+        "data-table-row-edit": [
           "app-code"
         ],
         "data-table-row-events": [
@@ -31070,11 +31472,13 @@
         "contextmenu-examples",
         "contextmenu-table",
         "data-table-basic",
+        "data-table-cell-edit",
         "data-table-cell-selection",
         "data-table-column-groups",
         "data-table-column-reorder",
         "data-table-columns",
         "data-table-density",
+        "data-table-edit-states",
         "data-table-expansion",
         "data-table-filter-menu",
         "data-table-filter-operators",
@@ -31089,6 +31493,7 @@
         "data-table-range-filters",
         "data-table-reorder",
         "data-table-resize",
+        "data-table-row-edit",
         "data-table-row-events",
         "data-table-row-group",
         "data-table-scrollable",
@@ -31315,6 +31720,9 @@
         "data-table-basic": [
           "app-docsectiontext"
         ],
+        "data-table-cell-edit": [
+          "app-docsectiontext"
+        ],
         "data-table-cell-selection": [
           "app-docsectiontext"
         ],
@@ -31328,6 +31736,9 @@
           "app-docsectiontext"
         ],
         "data-table-density": [
+          "app-docsectiontext"
+        ],
+        "data-table-edit-states": [
           "app-docsectiontext"
         ],
         "data-table-expansion": [
@@ -31370,6 +31781,9 @@
           "app-docsectiontext"
         ],
         "data-table-resize": [
+          "app-docsectiontext"
+        ],
+        "data-table-row-edit": [
           "app-docsectiontext"
         ],
         "data-table-row-events": [
@@ -34788,6 +35202,118 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-cell-edit/data-table-cell-edit.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-cell-edit",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-cell-edit": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/data-table/data-table-cell-selection/data-table-cell-selection.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-cell-selection",
@@ -34904,6 +35430,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-column-groups/data-table-column-groups.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-column-groups",
+      "readme": "# data-table-column-groups\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -35016,6 +35543,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-column-reorder/data-table-column-reorder.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-column-reorder",
+      "readme": "# data-table-column-reorder\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -35315,6 +35843,123 @@
           "app-docsectiontext",
           "any-select-button",
           "any-checkbox",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-select-button": [
+          "any-toggle-button"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-edit-states/data-table-edit-states.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-edit-states",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-select-button",
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-edit-states": [
+          "any-select-button",
+          "app-docsectiontext",
           "any-data-table",
           "app-code"
         ],
@@ -35934,6 +36579,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-frozen/data-table-frozen.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-frozen",
+      "readme": "# data-table-frozen\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -36841,6 +37487,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-resize/data-table-resize.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-resize",
+      "readme": "# data-table-resize\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -36915,6 +37562,118 @@
         ],
         "any-select-button": [
           "any-toggle-button"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-row-edit/data-table-row-edit.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-row-edit",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-row-edit": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
         ],
         "any-data-table": [
           "any-input-number",
@@ -45681,7 +46440,7 @@
       "path": "src/components/chip/chip.tsx"
     },
     "src/components/data-table/data-table.tsx::DataTableColumn": {
-      "declaration": "export interface DataTableColumn {\n  field?: string;\n  /** Header text. Expander and drag-handle columns may leave it out. */\n  header?: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their rows and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;\n  width?: string;\n  /**\n   * Smallest width in pixels: kept when the table is narrower than its columns\n   * (it scrolls instead) and when resizing. Default 48 for resizing.\n   */\n  minWidth?: number;\n  /** Largest width in pixels when resizing. */\n  maxWidth?: number;\n  /** Whether the column can be resized when `resizableColumns` is set. Default `true`. */\n  resizable?: boolean;\n  /** Whether the column can be moved when `reorderableColumns` is set. Default `true`. */\n  reorderable?: boolean;\n  /**\n   * Keeps the column in view while the table scrolls horizontally: `start`\n   * (or `true`) pins it to the left edge, `end` to the right edge. Pinned\n   * columns move to that edge of the table.\n   */\n  frozen?: boolean | \"start\" | \"end\";\n  /**\n   * Header group(s) above the column header: consecutive columns with the\n   * same group share one header cell. An array nests groups, outermost first.\n   */\n  group?: string | string[];\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n  /**\n   * Renders a toggle that expands the row's `rowExpansion` content below it.\n   * The column needs no `field`.\n   */\n  expander?: boolean;\n  /**\n   * Renders a drag handle that reorders the rows in `value` (pointer, or\n   * Arrow Up/Down on the focused handle). The column needs no `field`.\n   */\n  rowReorder?: boolean;\n}",
+      "declaration": "export interface DataTableColumn {\n  field?: string;\n  /** Header text. Expander and drag-handle columns may leave it out. */\n  header?: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their rows and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;\n  width?: string;\n  /**\n   * Smallest width in pixels: kept when the table is narrower than its columns\n   * (it scrolls instead) and when resizing. Default 48 for resizing.\n   */\n  minWidth?: number;\n  /** Largest width in pixels when resizing. */\n  maxWidth?: number;\n  /** Whether the column can be resized when `resizableColumns` is set. Default `true`. */\n  resizable?: boolean;\n  /** Whether the column can be moved when `reorderableColumns` is set. Default `true`. */\n  reorderable?: boolean;\n  /**\n   * Keeps the column in view while the table scrolls horizontally: `start`\n   * (or `true`) pins it to the left edge, `end` to the right edge. Pinned\n   * columns move to that edge of the table.\n   */\n  frozen?: boolean | \"start\" | \"end\";\n  /**\n   * Header group(s) above the column header: consecutive columns with the\n   * same group share one header cell. An array nests groups, outermost first.\n   */\n  group?: string | string[];\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n  /**\n   * Renders a toggle that expands the row's `rowExpansion` content below it.\n   * The column needs no `field`.\n   */\n  expander?: boolean;\n  /**\n   * Renders a drag handle that reorders the rows in `value` (pointer, or\n   * Arrow Up/Down on the focused handle). The column needs no `field`.\n   */\n  rowReorder?: boolean;\n  /**\n   * Renders the Edit button of a row, and Save and Cancel while the row is\n   * edited (`editMode=\"row\"`). The column needs no `field`.\n   */\n  rowEditor?: boolean;\n  /**\n   * Makes the column's cells editable when `editMode` is set: a built-in\n   * editor (`text`, `number`, `dropdown`, `date`, `checkbox`) or a function\n   * that returns custom editor content (text, a DOM node or, in JSX/TSX, a\n   * virtual node) from a `DataTableEditorContext`. Needs `field`.\n   */\n  editor?: DataTableEditorType | ((context: DataTableEditorContext) => any);\n  /**\n   * Properties set on the built-in editor element, for example `options` of\n   * the `dropdown` editor, `mode`/`currency` of `number` or `dateFormat` of `date`.\n   */\n  editorProps?: Record<string, any>;\n  /** Whether a row's cell in this column can be edited. Default: every row. */\n  editable?: (row: any) => boolean;\n  /** Blocks saving an empty value (\"Header is required\"). */\n  required?: boolean;\n  /**\n   * Validates an edited value: return an error message to block saving (it\n   * is shown under the editor and announced), or nothing when the value is valid.\n   */\n  validator?: (value: any, row: any, column: DataTableColumn) => string | null | undefined | void;\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
@@ -45696,7 +46455,7 @@
       "path": "src/components/data-table/data-table.tsx"
     },
     "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions": {
-      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** A header cell above several columns (column `group`). */\n  headerGroup?: PTSection;\n  /** The resize handle at the end of a header cell (`resizableColumns`). */\n  columnResizer?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
+      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** A header cell above several columns (column `group`). */\n  headerGroup?: PTSection;\n  /** The resize handle at the end of a header cell (`resizableColumns`). */\n  columnResizer?: PTSection;\n  /** The editor wrapper in an edited cell (`editMode`). */\n  editor?: PTSection;\n  /** The Edit button of a row (column `rowEditor`). */\n  rowEditorInit?: PTSection;\n  /** The Save button of an edited row. */\n  rowEditorSave?: PTSection;\n  /** The Cancel button of an edited row. */\n  rowEditorCancel?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
       "docstring": "Pass Through options for the data table.",
       "path": "src/components/data-table/data-table-pt.ts"
     },
@@ -45772,6 +46531,16 @@
     },
     "src/components/data-table/data-table.tsx::DataTableColumnReorderEvent": {
       "declaration": "export interface DataTableColumnReorderEvent {\n  /** Key of the moved column. */\n  column: string;\n  /** Index in the column order before the move. */\n  dragIndex: number;\n  /** Index in the column order after the move. */\n  dropIndex: number;\n  /** Column keys in the new order (also set as `columnOrder`). */\n  columnOrder: string[];\n  originalEvent?: Event;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table.tsx::DataTableEditEvent": {
+      "declaration": "export interface DataTableEditEvent {\n  /** The `editMode`: `cell` or `row`. */\n  mode: \"cell\" | \"row\";\n  /** The row as it was before the edit. */\n  row: any;\n  /** Index of the row among the rendered rows of the page. */\n  rowIndex: number;\n  /** The edited column's field (cell mode). */\n  field?: string;\n  originalEvent?: Event;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table.tsx::DataTableEditCompleteEvent": {
+      "declaration": "export interface DataTableEditCompleteEvent extends DataTableEditEvent {\n  /** The edited copy of the row (`row` itself when nothing changed). */\n  newRow: any;\n  /** The changed fields and their new values. */\n  changes: Record<string, any>;\n  /** The rows after the edit (set as `value` unless the event is prevented). */\n  value: any[];\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },

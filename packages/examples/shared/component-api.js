@@ -1382,6 +1382,25 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "editMode",
+        "type": "\"cell\" | \"row\"",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "emptyFilterMessage",
         "type": "string",
         "default": "\"No rows match the filters.\"",
@@ -1569,6 +1588,15 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "AnyDataTablePassThroughOptions"
+        ]
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ]
       },
       {
@@ -1809,6 +1837,9 @@ export const COMPONENT_API = {
       "columnReorder",
       "columnResize",
       "columnVisibilityChange",
+      "editCancel",
+      "editComplete",
+      "editInit",
       "filterChange",
       "lazyLoad",
       "pageChange",
@@ -1832,6 +1863,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "any"
+        ]
+      },
+      {
+        "name": "appendTo",
+        "type": "\"body\" | \"self\"",
+        "default": "\"self\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
         ]
       },
       {
@@ -2559,6 +2600,16 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "number"
+        ]
+      },
+      {
+        "name": "appendTo",
+        "type": "\"body\" | \"self\"",
+        "default": "\"self\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
         ]
       },
       {
@@ -4624,6 +4675,16 @@ export const COMPONENT_API = {
   },
   "any-overlay": {
     "props": [
+      {
+        "name": "appendTo",
+        "type": "\"body\" | \"self\"",
+        "default": "\"self\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ]
+      },
       {
         "name": "autoZIndex",
         "type": "boolean",

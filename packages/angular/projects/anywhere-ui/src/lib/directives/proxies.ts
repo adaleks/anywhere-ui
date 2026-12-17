@@ -485,16 +485,16 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
 
 
 @ProxyCmp({
-  inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
-  methods: ['getState', 'clearState', 'reload', 'setColumnVisible', 'setFilter', 'clearFilters', 'selectAll', 'clearSelection']
+  inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'dataKey', 'density', 'disabled', 'editMode', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'readonly', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
+  methods: ['getState', 'clearState', 'reload', 'setColumnVisible', 'setFilter', 'clearFilters', 'startEdit', 'saveEdit', 'cancelEdit', 'selectAll', 'clearSelection']
 })
 @Component({
   selector: 'any-data-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'dataKey', 'density', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
-  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'lazyLoad', 'stateRestore', 'rowClick', 'rowDblClick', 'rowContextMenu', 'cellSelectionChange', 'rowToggle', 'rowGroupToggle', 'rowReorder', 'columnResize', 'columnReorder'],
+  inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'dataKey', 'density', 'disabled', 'editMode', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'readonly', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value'],
+  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'lazyLoad', 'stateRestore', 'rowClick', 'rowDblClick', 'rowContextMenu', 'cellSelectionChange', 'rowToggle', 'rowGroupToggle', 'rowReorder', 'columnResize', 'columnReorder', 'editInit', 'editComplete', 'editCancel'],
   standalone: false
 })
 export class AnyDataTable {
@@ -516,6 +516,9 @@ export class AnyDataTable {
   @Output() rowReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>();
   @Output() columnResize = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>();
   @Output() columnReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>();
+  @Output() editInit = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
+  @Output() editComplete = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>();
+  @Output() editCancel = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -539,6 +542,8 @@ import type { DataTableRowGroupToggleEvent as IAnyDataTableDataTableRowGroupTogg
 import type { DataTableRowReorderEvent as IAnyDataTableDataTableRowReorderEvent } from '@anywhere-ui/core';
 import type { DataTableColumnResizeEvent as IAnyDataTableDataTableColumnResizeEvent } from '@anywhere-ui/core';
 import type { DataTableColumnReorderEvent as IAnyDataTableDataTableColumnReorderEvent } from '@anywhere-ui/core';
+import type { DataTableEditEvent as IAnyDataTableDataTableEditEvent } from '@anywhere-ui/core';
+import type { DataTableEditCompleteEvent as IAnyDataTableDataTableEditCompleteEvent } from '@anywhere-ui/core';
 
 export declare interface AnyDataTable extends Components.AnyDataTable {
   /**
@@ -614,11 +619,24 @@ sync its own controls (for example a global search input).
    * Emitted after a column was moved by dragging its header or with the keyboard.
    */
   columnReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>;
+  /**
+   * A cell or row editor opened (`editMode`).
+   */
+  editInit: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
+  /**
+   * A valid edit is saved: `newRow` replaces the row in `value`. Call
+`preventDefault()` to reject it; the editor then stays open.
+   */
+  editComplete: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>;
+  /**
+   * An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).
+   */
+  editCancel: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
 }
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
+  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   methods: ['show', 'hide', 'toggle', 'clear']
 })
 @Component({
@@ -626,7 +644,7 @@ sync its own controls (for example a global search input).
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
+  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   outputs: ['valueChange', 'visibleChange'],
   standalone: false
 })
@@ -742,7 +760,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
   methods: ['open', 'close']
 })
 @Component({
@@ -750,7 +768,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
   standalone: false
 })
@@ -1160,14 +1178,14 @@ export declare interface AnyMultiselect extends Components.AnyMultiselect {
 
 
 @ProxyCmp({
-  inputs: ['autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'showClose', 'target', 'unstyled', 'visible']
+  inputs: ['appendTo', 'autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'showClose', 'target', 'unstyled', 'visible']
 })
 @Component({
   selector: 'any-overlay',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'showClose', 'target', 'unstyled', 'visible'],
+  inputs: ['appendTo', 'autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'showClose', 'target', 'unstyled', 'visible'],
   outputs: ['aOnShow', 'aOnShowStart', 'aOnHide', 'aOnHideStart', 'aOnDismiss'],
   standalone: false
 })
@@ -2875,6 +2893,29 @@ export declare interface DataTableBasic extends Components.DataTableBasic {}
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'data-table-cell-edit',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableCellEdit {
+  protected el: HTMLDataTableCellEditElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableCellEdit extends Components.DataTableCellEdit {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'data-table-cell-selection',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -2984,6 +3025,29 @@ export class DataTableDensity {
 
 
 export declare interface DataTableDensity extends Components.DataTableDensity {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-edit-states',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableEditStates {
+  protected el: HTMLDataTableEditStatesElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableEditStates extends Components.DataTableEditStates {}
 
 
 @ProxyCmp({
@@ -3306,6 +3370,29 @@ export class DataTableResize {
 
 
 export declare interface DataTableResize extends Components.DataTableResize {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'data-table-row-edit',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class DataTableRowEdit {
+  protected el: HTMLDataTableRowEditElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface DataTableRowEdit extends Components.DataTableRowEdit {}
 
 
 @ProxyCmp({

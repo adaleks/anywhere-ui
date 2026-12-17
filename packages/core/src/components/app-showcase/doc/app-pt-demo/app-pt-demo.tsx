@@ -653,7 +653,10 @@ export class AppPtDemo {
                     <span class="pt-mock-datatable__toggler" data-pt-section="rowToggler">⌄</span>
                     <span class="pt-mock-datatable__selection" data-pt-section="selection">☑</span> Report.pdf
                   </div>
-                  <div class="pt-mock-datatable__cell">Ready</div>
+                  <div class="pt-mock-datatable__cell">
+                    Ready
+                    <span class="pt-mock-datatable__row-editor" data-pt-section="rowEditorInit">✎</span>
+                  </div>
                 </div>
                 <div class="pt-mock-datatable__expansion" data-pt-section="rowExpansion">
                   2 pages · signed by Ada
@@ -664,7 +667,11 @@ export class AppPtDemo {
                     <span class="pt-mock-datatable__toggler">›</span>
                     <span class="pt-mock-datatable__selection">☐</span> Invoice.pdf
                   </div>
-                  <div class="pt-mock-datatable__cell">Pending</div>
+                  <div class="pt-mock-datatable__cell pt-mock-datatable__cell--editing">
+                    <span class="pt-mock-datatable__editor" data-pt-section="editor">Pending ▾</span>
+                    <span class="pt-mock-datatable__row-editor" data-pt-section="rowEditorSave">✓</span>
+                    <span class="pt-mock-datatable__row-editor" data-pt-section="rowEditorCancel">✕</span>
+                  </div>
                 </div>
                 <div class="pt-mock-datatable__group-footer" data-pt-section="rowGroupFooter">
                   2 documents

@@ -238,6 +238,13 @@ export class AnyDropdown {
   @Prop() virtualScroll: boolean = false;
 
   /**
+   * Where the options panel is shown: `self` next to the dropdown, `body` in
+   * the browser's top layer, so a scroll container (a table cell, a dialog
+   * body) does not clip it.
+   */
+  @Prop() appendTo: "self" | "body" = "self";
+
+  /**
    * Callback to invoke when value of dropdown changes.
    */
   @Event() valueChange?: EventEmitter;
@@ -434,9 +441,11 @@ export class AnyDropdown {
     await loadIcons([this.dropdownIcon, this.clearIcon]).catch((err) => {
       console.error("Failed to load icons:", err.missing);
     });
-    const dropdownTriggerElement = this.element.shadowRoot.querySelector(
+    const dropdownTriggerElement = this.element.shadowRoot?.querySelector(
       ".any-dropdown-trigger-icon"
     );
+    // The dropdown may be gone (a closed table editor) before the icons load.
+    if (!dropdownTriggerElement) return;
     dropdownTriggerElement.innerHTML = Iconify.renderHTML(
       this.dropdownIcon,
       {}
@@ -543,6 +552,82 @@ export class AnyDropdown {
     const newNode = findAndReplaceInnerHtml(node, itemData);
 
     return newNode.innerHTML;
+  }
+
+  private optionValueOf(option: any) {
+    if (option === null || typeof option !== "object") return option;
+    const value = get(this.optionValue.split("."), option);
+    return value === undefined ? option.value : value;
+  }
+
+  private optionLabelOf(option: any) {
+    if (option === null || typeof option !== "object") return option;
+    return get(this.optionLabel.split("."), option);
+  }
+
+  /**
+   * Keyboard: Arrow Up/Down pick the previous/next option (open or closed),
+   * Space or Alt+Arrow Down opens, Enter, Escape and Alt+Arrow Up close the
+   * open panel. Enter and Escape on a closed dropdown are left to the page
+   * (a form or a table editor), so they are only handled while it is open.
+   */
+  private onKeyDown = (event: KeyboardEvent) => {
+    if (this.disabled || this.readonly || this.isMobile) return;
+    const open = this.isOpened;
+    switch (event.key) {
+      case "ArrowDown":
+      case "ArrowUp":
+        event.preventDefault();
+        if (event.altKey) {
+          this.isOpened = event.key === "ArrowDown";
+          return;
+        }
+        this.selectByOffset(event.key === "ArrowDown" ? 1 : -1, event);
+        return;
+      case " ":
+        event.preventDefault();
+        this.isOpened = !open;
+        return;
+      case "Enter":
+      case "Escape":
+        if (!open) return;
+        event.preventDefault();
+        this.isOpened = false;
+        return;
+      case "Tab":
+        if (open) this.isOpened = false;
+        return;
+    }
+  };
+
+  /** Selects the option `delta` steps from the current one and emits `valueChange`. */
+  private selectByOffset(delta: number, originalEvent: Event) {
+    const options = (Array.isArray(this.options) ? this.options : []).filter(
+      (option) => !(option && typeof option === "object" && option.disabled)
+    );
+    if (!options.length) return;
+    const index = options.findIndex((option) =>
+      _.isEqual(this.optionValueOf(option), this.value)
+    );
+    const nextIndex =
+      index < 0
+        ? delta > 0
+          ? 0
+          : options.length - 1
+        : Math.max(0, Math.min(options.length - 1, index + delta));
+    if (nextIndex === index) return;
+    const option = options[nextIndex];
+    this.selectedOptionLabel = this.optionLabelOf(option) ?? null;
+    this.value = this.optionValueOf(option);
+    this.valueChange.emit({ originalEvent, value: this.value });
+    if (this.isOpened) {
+      requestAnimationFrame(() => {
+        const listbox = this.element.shadowRoot?.querySelector("any-listbox");
+        listbox?.shadowRoot
+          ?.querySelector(".any-listbox-item.any-highlight, .any-listbox-item[aria-selected='true']")
+          ?.scrollIntoView?.({ block: "nearest" });
+      });
+    }
   }
 
   /** The sheet asks to close (backdrop, swipe, Escape or the close button). */
@@ -676,12 +761,18 @@ export class AnyDropdown {
             rootPT.class
           )}
           tabindex={this.anyTabIndex}
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={String(!!this.isOpened)}
+          aria-disabled={disabled ? "true" : undefined}
+          aria-invalid={this.invalid ? "true" : undefined}
           onFocus={(e) => {
             this.onFocusCallback(e);
           }}
           onBlur={(e) => {
             this.onFocusOutCallback(e);
           }}
+          onKeyDown={this.onKeyDown}
           onClick={(e) => this.handleElementClick(e)}
         >
           {this.hasSelectedItemSlot && this.selectedItem ? (
@@ -764,6 +855,7 @@ export class AnyDropdown {
             )}
             target={this.element}
             visible={this.isOpened}
+            appendTo={this.appendTo}
             deviceMode={this.resolvedDeviceMode}
             header={mobile ? this.header ?? this.placeholder ?? undefined : undefined}
             showClose={mobile}

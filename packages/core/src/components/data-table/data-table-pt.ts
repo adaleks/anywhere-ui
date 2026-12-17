@@ -60,6 +60,14 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   headerGroup?: PTSection;
   /** The resize handle at the end of a header cell (`resizableColumns`). */
   columnResizer?: PTSection;
+  /** The editor wrapper in an edited cell (`editMode`). */
+  editor?: PTSection;
+  /** The Edit button of a row (column `rowEditor`). */
+  rowEditorInit?: PTSection;
+  /** The Save button of an edited row. */
+  rowEditorSave?: PTSection;
+  /** The Cancel button of an edited row. */
+  rowEditorCancel?: PTSection;
   /** The selection cell/checkbox of a body row. */
   selection?: PTSection;
   /** The header cell holding the select-all checkbox. */

@@ -101,11 +101,13 @@ import { ContextmenuBasic as ContextmenuBasicElement, defineCustomElement as def
 import { ContextmenuExamples as ContextmenuExamplesElement, defineCustomElement as defineContextmenuExamples } from '@anywhere-ui/core/dist/components/contextmenu-examples.js';
 import { ContextmenuTable as ContextmenuTableElement, defineCustomElement as defineContextmenuTable } from '@anywhere-ui/core/dist/components/contextmenu-table.js';
 import { DataTableBasic as DataTableBasicElement, defineCustomElement as defineDataTableBasic } from '@anywhere-ui/core/dist/components/data-table-basic.js';
+import { DataTableCellEdit as DataTableCellEditElement, defineCustomElement as defineDataTableCellEdit } from '@anywhere-ui/core/dist/components/data-table-cell-edit.js';
 import { DataTableCellSelection as DataTableCellSelectionElement, defineCustomElement as defineDataTableCellSelection } from '@anywhere-ui/core/dist/components/data-table-cell-selection.js';
 import { DataTableColumnGroups as DataTableColumnGroupsElement, defineCustomElement as defineDataTableColumnGroups } from '@anywhere-ui/core/dist/components/data-table-column-groups.js';
 import { DataTableColumnReorder as DataTableColumnReorderElement, defineCustomElement as defineDataTableColumnReorder } from '@anywhere-ui/core/dist/components/data-table-column-reorder.js';
 import { DataTableColumns as DataTableColumnsElement, defineCustomElement as defineDataTableColumns } from '@anywhere-ui/core/dist/components/data-table-columns.js';
 import { DataTableDensity as DataTableDensityElement, defineCustomElement as defineDataTableDensity } from '@anywhere-ui/core/dist/components/data-table-density.js';
+import { DataTableEditStates as DataTableEditStatesElement, defineCustomElement as defineDataTableEditStates } from '@anywhere-ui/core/dist/components/data-table-edit-states.js';
 import { DataTableExpansion as DataTableExpansionElement, defineCustomElement as defineDataTableExpansion } from '@anywhere-ui/core/dist/components/data-table-expansion.js';
 import { DataTableFilterMenu as DataTableFilterMenuElement, defineCustomElement as defineDataTableFilterMenu } from '@anywhere-ui/core/dist/components/data-table-filter-menu.js';
 import { DataTableFilterOperators as DataTableFilterOperatorsElement, defineCustomElement as defineDataTableFilterOperators } from '@anywhere-ui/core/dist/components/data-table-filter-operators.js';
@@ -120,6 +122,7 @@ import { DataTablePersist as DataTablePersistElement, defineCustomElement as def
 import { DataTableRangeFilters as DataTableRangeFiltersElement, defineCustomElement as defineDataTableRangeFilters } from '@anywhere-ui/core/dist/components/data-table-range-filters.js';
 import { DataTableReorder as DataTableReorderElement, defineCustomElement as defineDataTableReorder } from '@anywhere-ui/core/dist/components/data-table-reorder.js';
 import { DataTableResize as DataTableResizeElement, defineCustomElement as defineDataTableResize } from '@anywhere-ui/core/dist/components/data-table-resize.js';
+import { DataTableRowEdit as DataTableRowEditElement, defineCustomElement as defineDataTableRowEdit } from '@anywhere-ui/core/dist/components/data-table-row-edit.js';
 import { DataTableRowEvents as DataTableRowEventsElement, defineCustomElement as defineDataTableRowEvents } from '@anywhere-ui/core/dist/components/data-table-row-events.js';
 import { DataTableRowGroup as DataTableRowGroupElement, defineCustomElement as defineDataTableRowGroup } from '@anywhere-ui/core/dist/components/data-table-row-group.js';
 import { DataTableScrollable as DataTableScrollableElement, defineCustomElement as defineDataTableScrollable } from '@anywhere-ui/core/dist/components/data-table-scrollable.js';
@@ -226,7 +229,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -467,7 +470,10 @@ export type AnyDataTableEvents = {
   onRowGroupToggle: EventName<AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>>,
   onRowReorder: EventName<AnyDataTableCustomEvent<DataTableRowReorderEvent>>,
   onColumnResize: EventName<AnyDataTableCustomEvent<DataTableColumnResizeEvent>>,
-  onColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>
+  onColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
+  onEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
+  onEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
+  onEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>
 };
 
 export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable> = /*@__PURE__*/ createComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable>({
@@ -492,7 +498,10 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
       onRowGroupToggle: 'rowGroupToggle',
       onRowReorder: 'rowReorder',
       onColumnResize: 'columnResize',
-      onColumnReorder: 'columnReorder'
+      onColumnReorder: 'columnReorder',
+      onEditInit: 'editInit',
+      onEditComplete: 'editComplete',
+      onEditCancel: 'editCancel'
     } as AnyDataTableEvents,
     defineCustomElement: defineAnyDataTable,
 });
@@ -1544,6 +1553,17 @@ export const DataTableBasic: StencilReactComponent<DataTableBasicElement, DataTa
     defineCustomElement: defineDataTableBasic,
 });
 
+export type DataTableCellEditEvents = NonNullable<unknown>;
+
+export const DataTableCellEdit: StencilReactComponent<DataTableCellEditElement, DataTableCellEditEvents, Components.DataTableCellEdit> = /*@__PURE__*/ createComponent<DataTableCellEditElement, DataTableCellEditEvents, Components.DataTableCellEdit>({
+    tagName: 'data-table-cell-edit',
+    elementClass: DataTableCellEditElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableCellEditEvents,
+    defineCustomElement: defineDataTableCellEdit,
+});
+
 export type DataTableCellSelectionEvents = NonNullable<unknown>;
 
 export const DataTableCellSelection: StencilReactComponent<DataTableCellSelectionElement, DataTableCellSelectionEvents, Components.DataTableCellSelection> = /*@__PURE__*/ createComponent<DataTableCellSelectionElement, DataTableCellSelectionEvents, Components.DataTableCellSelection>({
@@ -1597,6 +1617,17 @@ export const DataTableDensity: StencilReactComponent<DataTableDensityElement, Da
     react: React,
     events: {} as DataTableDensityEvents,
     defineCustomElement: defineDataTableDensity,
+});
+
+export type DataTableEditStatesEvents = NonNullable<unknown>;
+
+export const DataTableEditStates: StencilReactComponent<DataTableEditStatesElement, DataTableEditStatesEvents, Components.DataTableEditStates> = /*@__PURE__*/ createComponent<DataTableEditStatesElement, DataTableEditStatesEvents, Components.DataTableEditStates>({
+    tagName: 'data-table-edit-states',
+    elementClass: DataTableEditStatesElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableEditStatesEvents,
+    defineCustomElement: defineDataTableEditStates,
 });
 
 export type DataTableExpansionEvents = NonNullable<unknown>;
@@ -1751,6 +1782,17 @@ export const DataTableResize: StencilReactComponent<DataTableResizeElement, Data
     react: React,
     events: {} as DataTableResizeEvents,
     defineCustomElement: defineDataTableResize,
+});
+
+export type DataTableRowEditEvents = NonNullable<unknown>;
+
+export const DataTableRowEdit: StencilReactComponent<DataTableRowEditElement, DataTableRowEditEvents, Components.DataTableRowEdit> = /*@__PURE__*/ createComponent<DataTableRowEditElement, DataTableRowEditEvents, Components.DataTableRowEdit>({
+    tagName: 'data-table-row-edit',
+    elementClass: DataTableRowEditElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableRowEditEvents,
+    defineCustomElement: defineDataTableRowEdit,
 });
 
 export type DataTableRowEventsEvents = NonNullable<unknown>;

@@ -115,6 +115,32 @@ export interface DataTableColumn {
    * Arrow Up/Down on the focused handle). The column needs no `field`.
    */
   rowReorder?: boolean;
+  /**
+   * Renders the Edit button of a row, and Save and Cancel while the row is
+   * edited (`editMode="row"`). The column needs no `field`.
+   */
+  rowEditor?: boolean;
+  /**
+   * Makes the column's cells editable when `editMode` is set: a built-in
+   * editor (`text`, `number`, `dropdown`, `date`, `checkbox`) or a function
+   * that returns custom editor content (text, a DOM node or, in JSX/TSX, a
+   * virtual node) from a `DataTableEditorContext`. Needs `field`.
+   */
+  editor?: DataTableEditorType | ((context: DataTableEditorContext) => any);
+  /**
+   * Properties set on the built-in editor element, for example `options` of
+   * the `dropdown` editor, `mode`/`currency` of `number` or `dateFormat` of `date`.
+   */
+  editorProps?: Record<string, any>;
+  /** Whether a row's cell in this column can be edited. Default: every row. */
+  editable?: (row: any) => boolean;
+  /** Blocks saving an empty value ("Header is required"). */
+  required?: boolean;
+  /**
+   * Validates an edited value: return an error message to block saving (it
+   * is shown under the editor and announced), or nothing when the value is valid.
+   */
+  validator?: (value: any, row: any, column: DataTableColumn) => string | null | undefined | void;
 }
 
 export interface DataTableRowEvent {
@@ -175,6 +201,59 @@ export interface DataTableRowReorderEvent {
   /** The reordered rows (also set as `value`). */
   value: any[];
   originalEvent?: Event;
+}
+
+/** A built-in cell editor (column `editor`). */
+export type DataTableEditorType = "text" | "number" | "dropdown" | "date" | "checkbox";
+
+/** What a custom editor function (column `editor`) receives. */
+export interface DataTableEditorContext {
+  row: any;
+  /** Index of the row among the rendered rows of the page. */
+  rowIndex: number;
+  column: DataTableColumn;
+  field: string;
+  /** The edited value (not saved yet). */
+  value: any;
+  /** The validation error of the value, or `null`. */
+  error: string | null;
+  /** Updates the edited value. */
+  setValue: (value: any) => void;
+  /** Saves the edit: the cell, or the whole row in row mode. */
+  save: () => void;
+  /** Cancels the edit. */
+  cancel: () => void;
+}
+
+export interface DataTableEditEvent {
+  /** The `editMode`: `cell` or `row`. */
+  mode: "cell" | "row";
+  /** The row as it was before the edit. */
+  row: any;
+  /** Index of the row among the rendered rows of the page. */
+  rowIndex: number;
+  /** The edited column's field (cell mode). */
+  field?: string;
+  originalEvent?: Event;
+}
+
+export interface DataTableEditCompleteEvent extends DataTableEditEvent {
+  /** The edited copy of the row (`row` itself when nothing changed). */
+  newRow: any;
+  /** The changed fields and their new values. */
+  changes: Record<string, any>;
+  /** The rows after the edit (set as `value` unless the event is prevented). */
+  value: any[];
+}
+
+/** Equal values for the editor: dates by time, objects by content. */
+function sameEditValue(a: any, b: any): boolean {
+  if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
+  if (a === b) return true;
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+  return false;
 }
 
 let dataTableIds = 0;
@@ -318,6 +397,10 @@ export interface DataTableSelectionClearEvent {
  * @part rowReorderHandle - The drag handle of a row (column with `rowReorder: true`).
  * @part headerGroup - A header cell above several columns (column `group`).
  * @part columnResizer - The resize handle at the end of a header cell (`resizableColumns`).
+ * @part editor - The editor in an edited cell (`editMode`, column `editor`).
+ * @part rowEditorInit - The Edit button of a row (column `rowEditor`).
+ * @part rowEditorSave - The Save button of an edited row.
+ * @part rowEditorCancel - The Cancel button of an edited row.
  * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
  * @slot empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.
  * When rows exist but the filters hide them all, `emptyFilterMessage` is shown instead.
@@ -424,6 +507,25 @@ export class DataTable {
 
   /** Column keys in display order; columns not listed keep their place after them. */
   @Prop({ mutable: true }) columnOrder: string[] = [];
+
+  /**
+   * Inline editing of the columns with an `editor`. `cell` edits one cell at
+   * a time: click it, or press Enter or F2 on a focused cell; Tab saves and
+   * moves to the next editable cell. `row` edits every editable cell of a row
+   * through the `rowEditor` column's Edit, Save and Cancel buttons. Enter
+   * saves, Escape cancels, and a saved row is replaced by an edited copy in
+   * `value` (`editComplete`).
+   */
+  @Prop() editMode: "cell" | "row" = null;
+
+  /** Shows the data without editing: no editor opens from any entry point. */
+  @Prop() readonly: boolean = false;
+
+  /**
+   * Disables the table: no editing, selection, sorting, filtering, paging or
+   * resizing and reordering, from the pointer, the keyboard or the methods.
+   */
+  @Prop() disabled: boolean = false;
 
   /**
    * Property used to identify rows for selection. Set it when the row objects
@@ -634,6 +736,18 @@ export class DataTable {
   /** Emitted after a column was moved by dragging its header or with the keyboard. */
   @Event({ composed: false }) columnReorder: EventEmitter<DataTableColumnReorderEvent>;
 
+  /** A cell or row editor opened (`editMode`). */
+  @Event({ composed: false }) editInit: EventEmitter<DataTableEditEvent>;
+
+  /**
+   * A valid edit is saved: `newRow` replaces the row in `value`. Call
+   * `preventDefault()` to reject it; the editor then stays open.
+   */
+  @Event({ composed: false }) editComplete: EventEmitter<DataTableEditCompleteEvent>;
+
+  /** An edit was cancelled (Escape, the Cancel button or `cancelEdit()`). */
+  @Event({ composed: false }) editCancel: EventEmitter<DataTableEditEvent>;
+
   /** Index (within the visible rows) of the row that owns the roving tab stop. */
   @State() private focusedRowIndex = 0;
 
@@ -697,6 +811,19 @@ export class DataTable {
   private resizeDrag: { column: DataTableColumn; startX: number; base: Record<string, number> } = null;
   private columnDrag: { key: string; startX: number; active: boolean } = null;
   private suppressHeaderClick = false;
+  /** The open editor: its row, the cell (cell mode), edited values and errors. */
+  @State() private editing: {
+    row: any;
+    field?: string;
+    draft: Record<string, any>;
+    errors: Record<string, string>;
+  } = null;
+  /** Field whose editor takes focus after the next render. */
+  private pendingEditorFocus: string = null;
+  /** Cell (cell mode) or Edit button (row mode) to focus after an editor closed. */
+  private pendingEditFocus: { row: any; field?: string } = null;
+  private outsidePointerWatched = false;
+  private saveTimer: ReturnType<typeof setTimeout> = null;
   /** A column header to focus after the next render (keyboard reordering). */
   private pendingHeaderFocus: string = null;
   /** Pinned-column layout of the current render. */
@@ -906,6 +1033,16 @@ export class DataTable {
 
   componentDidRender() {
     this.measureFrozen();
+    if (this.pendingEditorFocus && this.editing) {
+      const field = this.pendingEditorFocus;
+      this.pendingEditorFocus = null;
+      this.focusEditor(field);
+    }
+    if (this.pendingEditFocus && !this.editing) {
+      const { row, field } = this.pendingEditFocus;
+      this.pendingEditFocus = null;
+      this.focusAfterEdit(row, field);
+    }
     if (this.pendingHeaderFocus) {
       const key = this.pendingHeaderFocus;
       this.pendingHeaderFocus = null;
@@ -1016,7 +1153,48 @@ export class DataTable {
     (day ?? input ?? panel).focus();
   }
 
+  connectedCallback() {
+    // A disabled table takes no input: stop it before any inner handler.
+    ["pointerdown", "mousedown", "click", "dblclick", "keydown", "contextmenu"].forEach((type) =>
+      this.element.addEventListener(type, this.blockWhenDisabled, true)
+    );
+  }
+
+  @Watch("disabled")
+  @Watch("readonly")
+  @Watch("editMode")
+  editingLockChanged() {
+    if (this.editing && !this.canEdit) this.closeEditor();
+    if (this.disabled) {
+      this.menuOverlay?.close();
+      this.chooserOverlay?.close();
+      this.stopColumnDrag();
+      this.resizeDrag = null;
+    }
+  }
+
+  @Watch("value")
+  editedRowReplaced() {
+    if (this.editing && !this.sourceRows.some((row) => this.sameRow(row, this.editing.row))) {
+      this.closeEditor();
+    }
+  }
+
+  /** Disabled: swallow pointer and key input (Tab still moves focus on). */
+  private blockWhenDisabled = (event: Event) => {
+    if (!this.disabled) return;
+    if (event.type === "keydown" && (event as KeyboardEvent).key === "Tab") return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
   disconnectedCallback() {
+    ["pointerdown", "mousedown", "click", "dblclick", "keydown", "contextmenu"].forEach((type) =>
+      this.element.removeEventListener(type, this.blockWhenDisabled, true)
+    );
+    this.watchOutsidePointer(false);
+    clearTimeout(this.saveTimer);
+    this.saveTimer = null;
     this.tableObserver?.disconnect();
     this.tableObserver = undefined;
     this.stopColumnDrag();
@@ -1047,13 +1225,19 @@ export class DataTable {
       column.key ??
       column.field ??
       column.header ??
-      (column.expander ? "__expander" : column.rowReorder ? "__reorder" : undefined)
+      (column.expander
+        ? "__expander"
+        : column.rowReorder
+          ? "__reorder"
+          : column.rowEditor
+            ? "__rowEditor"
+            : undefined)
     );
   }
 
-  /** Expander and drag-handle columns: no data, never hidden or filtered. */
+  /** Expander, drag-handle and row-editor columns: no data, never hidden or filtered. */
   private isControlColumn(column: DataTableColumn): boolean {
-    return !!(column.expander || column.rowReorder);
+    return !!(column.expander || column.rowReorder || column.rowEditor);
   }
 
   private get columnList(): DataTableColumn[] {
@@ -1449,6 +1633,7 @@ export class DataTable {
    */
   @Method()
   async setColumnVisible(key: string, visible: boolean): Promise<void> {
+    if (this.disabled) return;
     const column = this.columnList.find((item) => this.columnKey(item) === key);
     if (!column || this.isColumnVisible(column) === visible) return;
     if (!visible && this.visibleColumns.length <= 1) return;
@@ -1603,6 +1788,7 @@ export class DataTable {
     value: any,
     matchMode?: DataTableFilterMatchMode
   ): Promise<void> {
+    if (this.disabled) return;
     const column = this.columnList.find((item) => item.field === field);
     const mode = matchMode ?? (column ? this.filterOf(column).matchMode : "contains");
     this.updateFilter(field, value === null || value === undefined ? null : { value, matchMode: mode });
@@ -1611,6 +1797,7 @@ export class DataTable {
   /** Clears every column filter and emits `filterChange`. The global filter is kept. */
   @Method()
   async clearFilters(): Promise<void> {
+    if (this.disabled) return;
     this.menuOverlay?.close();
     Array.from(this.rowDrafts.keys()).forEach((field) => this.discardRowDraft(field));
     this.filters = {};
@@ -2019,7 +2206,9 @@ export class DataTable {
   private onRowClick(event: MouseEvent, row: any, rowIndex: number) {
     if (this.isInteractiveTarget(event)) return;
     this.rowClick.emit({ row, rowIndex, originalEvent: event });
-    if (this.rowSelection) this.toggleRow(row, event);
+    // A click that opens a cell editor does not toggle the row.
+    const editCell = (event.target as HTMLElement)?.closest?.(".any-data-table-cell-editable");
+    if (this.rowSelection && !editCell) this.toggleRow(row, event);
   }
 
   private onRowDblClick(event: MouseEvent, row: any, rowIndex: number) {
@@ -2051,6 +2240,367 @@ export class DataTable {
   private announce(text: string) {
     // Re-announce identical text by clearing it first.
     this.announcement = this.announcement === text ? `${text}\u00a0` : text;
+  }
+
+  /* ---------- Editing ---------- */
+
+  /** Editing is on and not blocked by `readonly` or `disabled`. */
+  private get canEdit(): boolean {
+    return (this.editMode === "cell" || this.editMode === "row") && !this.readonly && !this.disabled;
+  }
+
+  /** Cells take focus and arrow keys: cell selection or cell editing. */
+  private get cellNavigation(): boolean {
+    return this.cellMode || this.editMode === "cell";
+  }
+
+  private isEditableCell(row: any, column: DataTableColumn): boolean {
+    if (!this.canEdit || !column?.editor || !column.field || this.isControlColumn(column)) {
+      return false;
+    }
+    return typeof column.editable === "function" ? !!column.editable(row) : true;
+  }
+
+  private isEditingRow(row: any): boolean {
+    return !!this.editing && this.sameRow(this.editing.row, row);
+  }
+
+  private isEditingCell(row: any, column: DataTableColumn): boolean {
+    if (!column.field || !this.isEditingRow(row)) return false;
+    return this.editMode === "row"
+      ? column.field in this.editing.draft
+      : this.editing.field === column.field;
+  }
+
+  /** Rows the user sees: the page, without rows of collapsed groups. */
+  private get editableRowOrder(): any[] {
+    const rows = this.visibleRows;
+    if (!this.groupRowsBy) return rows;
+    return rows.filter((row) => this.isGroupExpanded(this.groupValue(row)));
+  }
+
+  /** Opens the editor of a cell (cell mode) or a row (row mode). */
+  private startEditing(row: any, field?: string, originalEvent?: Event): boolean {
+    if (!this.canEdit || row === undefined) return false;
+    const columns = this.visibleColumns.filter((column) => this.isEditableCell(row, column));
+    const targets =
+      this.editMode === "row" ? columns : columns.filter((column) => column.field === field);
+    if (!targets.length) return false;
+    if (this.editing) {
+      if (
+        this.isEditingRow(row) &&
+        (this.editMode === "row" || this.editing.field === targets[0].field)
+      ) {
+        return true;
+      }
+      // One editor at a time: the open one is saved first (and stays when invalid).
+      if (!this.saveEditing(originalEvent)) return false;
+      row = this.pendingEditFocus && this.sameRow(this.pendingEditFocus.row, row)
+        ? this.pendingEditFocus.row
+        : row;
+      this.pendingEditFocus = null;
+    }
+    const draft: Record<string, any> = {};
+    targets.forEach((column) => (draft[column.field] = this.valueAt(row, column.field)));
+    const cellField = this.editMode === "cell" ? targets[0].field : undefined;
+    this.editing = { row, field: cellField, draft, errors: {} };
+    this.pendingEditorFocus =
+      this.editMode === "row" && field && field in draft ? field : targets[0].field;
+    this.watchOutsidePointer(this.editMode === "cell");
+    this.editInit.emit({
+      mode: this.editMode,
+      row,
+      rowIndex: this.visibleRows.indexOf(row),
+      field: cellField,
+      originalEvent,
+    });
+    return true;
+  }
+
+  private validateValue(column: DataTableColumn, value: any, row: any): string | null {
+    if (!column) return null;
+    const empty =
+      value === null ||
+      value === undefined ||
+      (typeof value === "string" && !value.trim()) ||
+      (typeof value === "number" && Number.isNaN(value));
+    if (column.required && empty) return `${column.header ?? column.field} is required`;
+    const result = column.validator?.(value, row, column);
+    return typeof result === "string" && result ? result : null;
+  }
+
+  private setDraft(field: string, value: any) {
+    const editing = this.editing;
+    if (!editing) return;
+    const errors = { ...editing.errors };
+    // A shown error is re-checked while the user fixes the value.
+    if (errors[field]) {
+      const column = this.columnList.find((item) => item.field === field);
+      const error = this.validateValue(column, value, editing.row);
+      if (error) errors[field] = error;
+      else delete errors[field];
+    }
+    this.editing = { ...editing, draft: { ...editing.draft, [field]: value }, errors };
+  }
+
+  /** A copy of `row` with `field` (a dot path) set to `value`. */
+  private withValue(row: any, field: string, value: any): any {
+    const [key, ...rest] = field.split(".");
+    const base = row && typeof row === "object" ? row : {};
+    return {
+      ...base,
+      [key]: rest.length ? this.withValue(base[key], rest.join("."), value) : value,
+    };
+  }
+
+  /**
+   * Validates and saves the open editor. Returns `false` when it stays open:
+   * a value is invalid, or `editComplete` was prevented.
+   */
+  private saveEditing(originalEvent?: Event, refocus = false): boolean {
+    clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+    const editing = this.editing;
+    if (!editing) return true;
+    const { row } = editing;
+    const errors: Record<string, string> = {};
+    Object.keys(editing.draft).forEach((field) => {
+      const column = this.columnList.find((item) => item.field === field);
+      const error = this.validateValue(column, editing.draft[field], row);
+      if (error) errors[field] = error;
+    });
+    const invalid = Object.keys(errors);
+    if (invalid.length) {
+      this.editing = { ...editing, errors };
+      this.pendingEditorFocus = invalid[0];
+      this.announce(errors[invalid[0]]);
+      return false;
+    }
+    const changes: Record<string, any> = {};
+    let newRow = row;
+    Object.keys(editing.draft).forEach((field) => {
+      const value = editing.draft[field];
+      if (sameEditValue(value, this.valueAt(row, field))) return;
+      changes[field] = value;
+      newRow = this.withValue(newRow, field, value);
+    });
+    const changed = Object.keys(changes).length > 0;
+    const source = this.sourceRows;
+    let index = source.indexOf(row);
+    if (index < 0) index = source.findIndex((item) => this.sameRow(item, row));
+    const value =
+      changed && index >= 0 ? source.map((item, i) => (i === index ? newRow : item)) : source;
+    const rowIndex = this.visibleRows.indexOf(row);
+    const event = this.editComplete.emit({
+      mode: this.editMode,
+      row,
+      rowIndex,
+      field: editing.field,
+      newRow,
+      changes,
+      value,
+      originalEvent,
+    });
+    if (event.defaultPrevented) return false;
+    this.closeEditor(refocus ? { row: newRow, field: editing.field } : undefined);
+    if (changed && index >= 0) {
+      this.value = value;
+      this.replaceRowReferences(row, newRow);
+    }
+    this.announce(changed ? `${this.rowName(newRow, rowIndex)} saved` : "No changes");
+    return true;
+  }
+
+  private cancelEditing(originalEvent?: Event, refocus = false) {
+    const editing = this.editing;
+    if (!editing) return;
+    this.closeEditor(refocus ? { row: editing.row, field: editing.field } : undefined);
+    this.editCancel.emit({
+      mode: this.editMode,
+      row: editing.row,
+      rowIndex: this.visibleRows.indexOf(editing.row),
+      field: editing.field,
+      originalEvent,
+    });
+    this.announce("Edit cancelled");
+  }
+
+  private closeEditor(focus?: { row: any; field?: string }) {
+    clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+    this.editing = null;
+    this.pendingEditorFocus = null;
+    this.watchOutsidePointer(false);
+    this.pendingEditFocus = focus ?? null;
+  }
+
+  /** Saves after the editor finished handling its own event (a pick in a list). */
+  private saveSoon(originalEvent?: Event) {
+    clearTimeout(this.saveTimer);
+    const editing = this.editing;
+    this.saveTimer = setTimeout(() => {
+      this.saveTimer = null;
+      if (this.editing === editing || this.editing?.row === editing?.row) {
+        this.saveEditing(originalEvent, true);
+      }
+    });
+  }
+
+  /** The edited copy keeps the row's selection, expansion and anchors. */
+  private replaceRowReferences(previous: any, next: any) {
+    const swap = (item: any) => (item === previous ? next : item);
+    if (Array.isArray(this.selection)) {
+      if (this.cellMode) {
+        if (this.selection.some((cell) => cell?.row === previous)) {
+          this.selection = this.selection.map((cell) =>
+            cell?.row === previous ? { ...cell, row: next } : cell
+          );
+        }
+      } else if (this.selection.includes(previous)) {
+        this.selection = this.selection.map(swap);
+      }
+    } else if ((this.selection as any) === previous) {
+      this.selection = next;
+    }
+    if (Array.isArray(this.expandedRows) && this.expandedRows.includes(previous)) {
+      this.expandedRows = this.expandedRows.map(swap);
+    }
+    if (this.contextMenuSelection === previous) this.contextMenuSelection = next;
+    if (this.selectionAnchor === previous) this.selectionAnchor = next;
+    if (this.cellAnchor?.row === previous) this.cellAnchor = { ...this.cellAnchor, row: next };
+  }
+
+  private watchOutsidePointer(on: boolean) {
+    if (on === this.outsidePointerWatched || typeof document === "undefined") return;
+    this.outsidePointerWatched = on;
+    if (on) document.addEventListener("pointerdown", this.onOutsidePointer, true);
+    else document.removeEventListener("pointerdown", this.onOutsidePointer, true);
+  }
+
+  /** Cell mode: a press outside the edited cell saves it (it stays open when invalid). */
+  private onOutsidePointer = (event: PointerEvent) => {
+    if (!this.editing || this.editMode !== "cell") return;
+    const cell = this.element.shadowRoot?.querySelector(".any-data-table-cell-editing");
+    if (cell && event.composedPath().includes(cell)) return;
+    this.saveEditing(event);
+  };
+
+  /** Enter saves, Escape cancels; in cell mode Tab moves to the next editable cell. */
+  private onEditorKeyDown(event: KeyboardEvent, row: any, column: DataTableColumn) {
+    // The editor used the key itself (an open list or calendar).
+    if (event.defaultPrevented || event.isComposing) return;
+    switch (event.key) {
+      case "Enter":
+        if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        this.saveEditing(event, true);
+        return;
+      case "Escape":
+        event.preventDefault();
+        this.cancelEditing(event, true);
+        return;
+      case "Tab":
+        if (this.editMode !== "cell") return;
+        event.preventDefault();
+        this.editNextCell(row, column, event.shiftKey ? -1 : 1, event);
+        return;
+    }
+  }
+
+  /** Tab in cell mode: save, then edit the next (or previous) editable cell. */
+  private editNextCell(row: any, column: DataTableColumn, delta: number, event: Event) {
+    const rows = this.editableRowOrder;
+    const columns = this.visibleColumns;
+    let r = rows.indexOf(row);
+    let c = columns.indexOf(column);
+    let target: { row: any; field: string } = null;
+    while (r >= 0 && r < rows.length) {
+      c += delta;
+      if (c < 0 || c >= columns.length) {
+        r += delta;
+        c = delta > 0 ? -1 : columns.length;
+        continue;
+      }
+      if (this.isEditableCell(rows[r], columns[c])) {
+        target = { row: rows[r], field: columns[c].field };
+        break;
+      }
+    }
+    if (!this.saveEditing(event, true)) return;
+    if (!target) return;
+    // The next cell may be in the row that was just saved (now an edited copy).
+    const next =
+      this.pendingEditFocus && target.row === row ? this.pendingEditFocus.row : target.row;
+    this.pendingEditFocus = null;
+    this.startEditing(next, target.field, event);
+  }
+
+  /** Focuses the editor of `field` (its inner input once it has rendered). */
+  private async focusEditor(field: string) {
+    const cells = Array.from(
+      this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-cell-editing") ?? []
+    );
+    const cell = cells.find((item) => item.getAttribute("data-field") === field);
+    const editor = cell?.querySelector<HTMLElement>(".any-data-table-editor > *");
+    if (!editor) return;
+    await (editor as any).componentOnReady?.().catch(() => undefined);
+    if (!editor.isConnected) return;
+    const selector =
+      "input:not([type='hidden']):not([tabindex='-1']):not([disabled]), textarea, select, button:not([tabindex='-1']), [tabindex='0']";
+    const inner =
+      editor.shadowRoot?.querySelector<HTMLElement>(selector) ??
+      editor.querySelector<HTMLElement>(selector) ??
+      (editor.matches(selector) ? editor : null);
+    if (!inner) return;
+    inner.focus();
+    if (inner instanceof HTMLInputElement && ["text", "search", ""].includes(inner.type)) {
+      inner.select();
+    }
+  }
+
+  /** After an editor closed: the cell (cell mode) or the row's Edit button. */
+  private focusAfterEdit(row: any, field?: string) {
+    const index = this.visibleRows.findIndex((item) => this.sameRow(item, row));
+    if (index < 0) return;
+    const tr = this.element.shadowRoot?.querySelector<HTMLElement>(
+      `.any-data-table-row[data-row-index="${index}"]`
+    );
+    if (!tr) return;
+    if (this.editMode === "row" || !field) {
+      tr.querySelector<HTMLElement>(".any-data-table-row-editor-init")?.focus();
+      return;
+    }
+    const col = this.visibleColumns.findIndex((column) => column.field === field);
+    if (col >= 0) this.focusCell(index, col);
+  }
+
+  /**
+   * Opens the editor of a row (`editMode="row"`) or of one of its cells
+   * (`editMode="cell"`, `field` required). An open editor is saved first.
+   * Resolves `false` when editing is off or blocked (`readonly`, `disabled`,
+   * column `editable`), or when the open editor is invalid.
+   */
+  @Method()
+  async startEdit(row: any, field?: string): Promise<boolean> {
+    const source = this.sourceRows;
+    const target = source.includes(row) ? row : source.find((item) => this.sameRow(item, row));
+    return this.startEditing(target, field);
+  }
+
+  /**
+   * Saves the open editor and emits `editComplete`. Resolves `false` when a
+   * value is invalid or the event was prevented (the editor stays open).
+   */
+  @Method()
+  async saveEdit(): Promise<boolean> {
+    if (this.disabled) return false;
+    return this.saveEditing();
+  }
+
+  /** Closes the open editor without saving and emits `editCancel`. */
+  @Method()
+  async cancelEdit(): Promise<void> {
+    this.cancelEditing();
   }
 
   /* ---------- Cell navigation ---------- */
@@ -2099,8 +2649,16 @@ export class DataTable {
         if (event.ctrlKey || event.metaKey) r = rendered.length - 1;
         c = lastCol;
         break;
-      case " ":
+      case "F2":
       case "Enter":
+        if (this.editMode === "cell" && this.isEditableCell(row, column)) {
+          event.preventDefault();
+          this.startEditing(row, column.field, event);
+          return;
+        }
+        if (event.key === "F2") return;
+      // falls through
+      case " ":
         event.preventDefault();
         if (column.expander) this.toggleExpansion(row, event);
         else this.selectCell(row, column, event);
@@ -2145,6 +2703,7 @@ export class DataTable {
    */
   @Method()
   async selectAll(): Promise<void> {
+    if (this.disabled) return;
     this.toggleAll(true);
   }
 
@@ -2154,6 +2713,7 @@ export class DataTable {
    */
   @Method()
   async clearSelection(): Promise<void> {
+    if (this.disabled) return;
     const previous = this.selectionArray;
     if (!previous.length) return;
     this.emitSelection({ selection: [], rows: previous, selected: false, type: "clear" });
@@ -2195,7 +2755,7 @@ export class DataTable {
   private isInteractiveTarget(event: Event): boolean {
     const target = event.target as HTMLElement;
     return !!target?.closest?.(
-      "input, button, a, select, textarea, any-checkbox, any-button, any-input-text, [data-any-no-select]"
+      "input, button, a, select, textarea, any-checkbox, any-button, any-input-text, any-input-number, any-dropdown, any-date-picker, .any-data-table-editor, [data-any-no-select]"
     );
   }
 
@@ -2832,7 +3392,245 @@ export class DataTable {
   }
 
   /** Content of an expander or drag-handle cell. */
+  /** The Edit button of a row, or Save and Cancel while the row is edited. */
+  private renderRowEditor(row: any, rowIndex: number) {
+    const name = this.rowName(row, rowIndex);
+    const tabindex = this.cellNavigation ? -1 : undefined;
+    if (this.editMode === "row" && this.isEditingRow(row)) {
+      const savePT = this.section("rowEditorSave", { row, rowIndex });
+      const cancelPT = this.section("rowEditorCancel", { row, rowIndex });
+      return (
+        <span
+          class="any-data-table-row-editor"
+          onKeyDown={(event: KeyboardEvent) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            this.cancelEditing(event, true);
+          }}
+        >
+          <button
+            type="button"
+            {...savePT.attrs}
+            part={classNames("rowEditorSave", savePT.part)}
+            class={classNames(
+              "any-data-table-row-editor-button",
+              "any-data-table-row-editor-save",
+              savePT.class
+            )}
+            style={savePT.style}
+            tabindex={tabindex}
+            aria-label={`Save ${name}`}
+            onClick={(event) => {
+              event.stopPropagation();
+              this.saveEditing(event, true);
+            }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            {...cancelPT.attrs}
+            part={classNames("rowEditorCancel", cancelPT.part)}
+            class={classNames(
+              "any-data-table-row-editor-button",
+              "any-data-table-row-editor-cancel",
+              cancelPT.class
+            )}
+            style={cancelPT.style}
+            tabindex={tabindex}
+            aria-label={`Cancel editing ${name}`}
+            onClick={(event) => {
+              event.stopPropagation();
+              this.cancelEditing(event, true);
+            }}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M7 7l10 10M17 7L7 17" />
+            </svg>
+          </button>
+        </span>
+      );
+    }
+    const initPT = this.section("rowEditorInit", { row, rowIndex });
+    const blocked =
+      this.editMode !== "row" ||
+      !this.visibleColumns.some((column) => this.isEditableCell(row, column));
+    return (
+      <button
+        type="button"
+        {...initPT.attrs}
+        part={classNames("rowEditorInit", initPT.part)}
+        class={classNames(
+          "any-data-table-row-editor-button",
+          "any-data-table-row-editor-init",
+          initPT.class
+        )}
+        style={initPT.style}
+        tabindex={tabindex}
+        disabled={blocked}
+        aria-label={`Edit ${name}`}
+        onClick={(event) => {
+          event.stopPropagation();
+          this.startEditing(row, undefined, event);
+        }}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20h4L19 9l-4-4L4 16z" />
+          <path d="M13.5 6.5l4 4" />
+        </svg>
+      </button>
+    );
+  }
+
+  /** The editor of a cell: a built-in `any-*` control or a custom one. */
+  private renderEditor(row: any, rowIndex: number, column: DataTableColumn) {
+    const editing = this.editing;
+    const field = column.field;
+    const value = editing.draft[field];
+    const error = editing.errors[field] ?? null;
+    const label = `${column.header ?? field}`;
+    const editorPT = this.section("editor", { row, column, rowIndex, invalid: !!error });
+    const setValue = (next: any) => this.setDraft(field, next);
+    const props = column.editorProps || {};
+    const cellMode = this.editMode === "cell";
+    const helper = error ?? undefined;
+    let content: any;
+    if (typeof column.editor === "function") {
+      content = this.renderBody(
+        column.editor({
+          row,
+          rowIndex,
+          column,
+          field,
+          value,
+          error,
+          setValue,
+          save: () => this.saveEditing(undefined, true),
+          cancel: () => this.cancelEditing(undefined, true),
+        })
+      );
+    } else if (column.editor === "number") {
+      const number = typeof value === "number" ? value : value === null || value === undefined || value === "" ? null : Number(value);
+      content = (
+        <any-input-number
+          value={Number.isFinite(number) ? number : null}
+          aTitle={label}
+          inputStyle={{ width: "100%" }}
+          invalid={!!error}
+          helperText={helper}
+          {...props}
+          onAOnInput={(event: CustomEvent) => {
+            event.stopPropagation();
+            const next = event.detail?.value;
+            setValue(next === null || next === undefined || next === "" ? null : Number(next));
+          }}
+          onValueChange={(event: CustomEvent) => event.stopPropagation()}
+        ></any-input-number>
+      );
+    } else if (column.editor === "dropdown") {
+      content = (
+        <any-dropdown
+          value={value ?? null}
+          appendTo="body"
+          anyStyle={{ width: "100%" }}
+          invalid={!!error}
+          helperText={helper}
+          pt={{ root: { "aria-label": label } }}
+          {...props}
+          onValueChange={(event: CustomEvent) => {
+            event.stopPropagation();
+            setValue(event.detail?.value ?? null);
+            const origin: Event = event.detail?.originalEvent;
+            // A picked option saves the cell; arrow keys only change the value.
+            if (cellMode && origin && origin.type !== "keydown") this.saveSoon(origin);
+          }}
+        ></any-dropdown>
+      );
+    } else if (column.editor === "date") {
+      content = (
+        <any-date-picker
+          value={value ?? null}
+          appendTo="body"
+          ariaLabel={label}
+          invalid={!!error}
+          helperText={helper}
+          {...props}
+          onValueChange={(event: CustomEvent) => {
+            event.stopPropagation();
+            setValue(event.detail ?? null);
+          }}
+          onVisibleChange={(event: CustomEvent) => {
+            event.stopPropagation();
+            // The calendar closed after a pick: save the cell.
+            if (
+              cellMode &&
+              event.detail === false &&
+              this.editing &&
+              !sameEditValue(this.editing.draft[field], this.valueAt(row, field))
+            ) {
+              this.saveSoon(event);
+            }
+          }}
+        ></any-date-picker>
+      );
+    } else if (column.editor === "checkbox") {
+      content = (
+        <any-checkbox
+          binary
+          checked={!!value}
+          invalid={!!error}
+          helperText={helper}
+          pt={{ input: { "aria-label": label } }}
+          {...props}
+          onValueChange={(event: CustomEvent) => {
+            event.stopPropagation();
+            const next = !!event.detail?.checked;
+            // any-checkbox also reports the `checked` the table set.
+            if (next === !!this.editing?.draft[field]) return;
+            setValue(next);
+            if (cellMode) this.saveSoon(event);
+          }}
+        ></any-checkbox>
+      );
+    } else {
+      content = (
+        <any-input-text
+          value={value ?? ""}
+          inputStyle={{ width: "100%" }}
+          invalid={!!error}
+          helperText={helper}
+          pt={{ input: { "aria-label": label } }}
+          {...props}
+          onValueChange={(event: CustomEvent) => {
+            event.stopPropagation();
+            setValue(event.detail ?? "");
+          }}
+        ></any-input-text>
+      );
+    }
+    return (
+      <div
+        {...editorPT.attrs}
+        part={classNames("editor", editorPT.part)}
+        class={classNames(
+          "any-data-table-editor",
+          error && "any-data-table-editor-invalid",
+          editorPT.class
+        )}
+        style={editorPT.style}
+      >
+        {content}
+        {error && typeof column.editor === "function" && (
+          <small class="any-data-table-editor-error">{error}</small>
+        )}
+      </div>
+    );
+  }
+
   private renderControlCell(column: DataTableColumn, row: any, rowIndex: number) {
+    if (column.rowEditor) return this.renderRowEditor(row, rowIndex);
     const name = this.rowName(row, rowIndex);
     if (column.expander) {
       const expanded = this.isExpanded(row);
@@ -2844,7 +3642,7 @@ export class DataTable {
           part={classNames("rowToggler", togglerPT.part)}
           class={classNames("any-data-table-row-toggler", togglerPT.class)}
           style={togglerPT.style}
-          tabindex={this.cellMode ? -1 : undefined}
+          tabindex={this.cellNavigation ? -1 : undefined}
           aria-expanded={String(expanded)}
           aria-label={`${expanded ? "Collapse" : "Expand"} ${name}`}
           onClick={(event) => {
@@ -2864,7 +3662,7 @@ export class DataTable {
         class={classNames("any-data-table-row-handle", handlePT.class)}
         style={handlePT.style}
         role="button"
-        tabindex={this.cellMode ? -1 : 0}
+        tabindex={this.cellNavigation ? -1 : 0}
         aria-label={`Move ${name}`}
         aria-roledescription="drag handle"
         aria-describedby="any-data-table-reorder-help"
@@ -2933,13 +3731,14 @@ export class DataTable {
             selected && "any-data-table-row-selected",
             this.sameRow(this.contextMenuSelection, row) && "any-data-table-row-contextmenu",
             this.draggingIndex === rowIndex && "any-data-table-row-dragging",
+            this.editMode === "row" && this.isEditingRow(row) && "any-data-table-row-editing",
             drop && (drop.after ? "any-data-table-row-drop-after" : "any-data-table-row-drop-before"),
             this.rowClass?.(row, rowIndex),
             rowPT.class
           )}
           style={mergeStyles(this.rowStyle?.(row, rowIndex) || undefined, rowPT.style)}
           data-row-index={rowIndex}
-          tabindex={rowFocusable && !this.cellMode ? (rowIndex === tabRow ? 0 : -1) : undefined}
+          tabindex={rowFocusable && !this.cellNavigation ? (rowIndex === tabRow ? 0 : -1) : undefined}
           aria-selected={showSelection ? String(selected) : undefined}
           aria-expanded={
             visibleColumns.some((column) => column.expander) ? String(expanded) : undefined
@@ -2948,7 +3747,7 @@ export class DataTable {
             if (event.target === event.currentTarget) this.focusedRowIndex = rowIndex;
           }}
           onKeyDown={(event) => {
-            if (rowFocusable && !this.cellMode) this.onRowKeyDown(event, row);
+            if (rowFocusable && !this.cellNavigation) this.onRowKeyDown(event, row);
           }}
           onMouseDown={(event) => this.onRowMouseDown(event)}
           onClick={(event) => this.onRowClick(event, row, rowIndex)}
@@ -2978,7 +3777,15 @@ export class DataTable {
           {visibleColumns.map((column, colIndex) => {
             const control = this.isControlColumn(column);
             const cellSelected = this.cellMode && !control && this.isCellSelected(row, column);
-            const cellPT = this.section("cell", { row, column, rowIndex, selected: cellSelected });
+            const editable = !control && this.isEditableCell(row, column);
+            const editing = editable && this.isEditingCell(row, column);
+            const cellPT = this.section("cell", {
+              row,
+              column,
+              rowIndex,
+              selected: cellSelected,
+              editing,
+            });
             const frozen = this.frozenCell(this.columnKey(column));
             return (
               <td
@@ -2989,13 +3796,16 @@ export class DataTable {
                   control && "any-data-table-control-cell",
                   this.cellMode && !control && "any-data-table-cell-selectable",
                   cellSelected && "any-data-table-cell-selected",
+                  this.editMode === "cell" && editable && !editing && "any-data-table-cell-editable",
+                  editing && "any-data-table-cell-editing",
                   frozen.class,
                   cellPT.class
                 )}
                 style={mergeStyles({ textAlign: column.align, ...frozen.style }, cellPT.style)}
                 data-col-index={colIndex}
+                data-field={editing ? column.field : undefined}
                 tabindex={
-                  this.cellMode
+                  this.cellNavigation
                     ? rowIndex === tabCellRow && colIndex === tabCellCol
                       ? 0
                       : -1
@@ -3003,15 +3813,25 @@ export class DataTable {
                 }
                 aria-selected={this.cellMode && !control ? String(cellSelected) : undefined}
                 onFocus={(event) => {
-                  if (this.cellMode && event.target === event.currentTarget) {
+                  if (this.cellNavigation && event.target === event.currentTarget) {
                     this.focusedCell = { row: rowIndex, col: colIndex };
                   }
                 }}
                 onKeyDown={(event) => {
-                  if (this.cellMode) this.onCellKeyDown(event, row, rowIndex, column, colIndex);
+                  if (editing) this.onEditorKeyDown(event, row, column);
+                  else if (this.cellNavigation) {
+                    this.onCellKeyDown(event, row, rowIndex, column, colIndex);
+                  }
                 }}
                 onClick={(event) => {
-                  if (!this.cellMode || control || this.isInteractiveTarget(event)) return;
+                  if (control || this.isInteractiveTarget(event)) return;
+                  const modified = event.shiftKey || event.ctrlKey || event.metaKey;
+                  if (this.editMode === "cell" && editable && !editing && !modified) {
+                    this.focusedCell = { row: rowIndex, col: colIndex };
+                    this.startEditing(row, column.field, event);
+                    return;
+                  }
+                  if (!this.cellMode) return;
                   // Shift+mousedown is prevented (no text selection), so focus here.
                   (event.currentTarget as HTMLElement).focus();
                   this.selectCell(row, column, event);
@@ -3019,7 +3839,9 @@ export class DataTable {
               >
                 {control
                   ? this.renderControlCell(column, row, rowIndex)
-                  : column.body
+                  : editing
+                    ? this.renderEditor(row, rowIndex, column)
+                    : column.body
                     ? this.renderBody(column.body(row, column))
                     : this.cellText(row, column)}
               </td>
@@ -3198,7 +4020,7 @@ export class DataTable {
             <span>{column.header}</span>
           ) : (
             <span class="any-sr-only">
-              {column.expander ? "Row details" : "Reorder"}
+              {column.expander ? "Row details" : column.rowEditor ? "Edit" : "Reorder"}
             </span>
           )}
           {this.showsFilterMenu(column) &&
@@ -3508,6 +4330,7 @@ export class DataTable {
           "any-component",
           this.isUnstyled && "any-unstyled",
           `any-data-table-${this.density || "comfortable"}`,
+          this.disabled && "any-data-table-disabled",
           rootPT.class,
           this.styleClass
         )}
@@ -3536,7 +4359,9 @@ export class DataTable {
               tablePT.class
             )}
             aria-busy={this.loading ? "true" : undefined}
-            role={this.cellMode ? "grid" : undefined}
+            aria-disabled={this.disabled ? "true" : undefined}
+            aria-readonly={this.cellNavigation && this.readonly ? "true" : undefined}
+            role={this.cellNavigation ? "grid" : undefined}
             aria-multiselectable={this.cellMode ? "true" : undefined}
             style={mergeStyles(this.tableStyle(visibleColumns, showSelection), tablePT.style)}
             ref={(element) => (this.tableElement = element)}

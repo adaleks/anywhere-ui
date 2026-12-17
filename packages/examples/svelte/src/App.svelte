@@ -394,6 +394,9 @@
                   onRowReorder={(event) => append(section.id, "rowReorder", event.detail)}
                   onColumnResize={(event) => append(section.id, "columnResize", event.detail)}
                   onColumnReorder={(event) => append(section.id, "columnReorder", event.detail)}
+                  onEditInit={(event) => append(section.id, "editInit", event.detail)}
+                  onEditComplete={(event) => append(section.id, "editComplete", event.detail)}
+                  onEditCancel={(event) => append(section.id, "editCancel", event.detail)}
                 />
               {:else if section.id === "paginator"}
                 <AnyPaginator
