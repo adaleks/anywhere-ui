@@ -17,7 +17,7 @@ import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 import { ChipRemoveEvent } from "./components/chip/chip";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-import { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
+import { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnReorderEvent, DataTableColumnResizeEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
 import { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -74,7 +74,7 @@ export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 export { ChipRemoveEvent } from "./components/chip/chip";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-export { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
+export { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnReorderEvent, DataTableColumnResizeEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
 export { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -849,6 +849,21 @@ export namespace Components {
          */
         "clearState": () => Promise<void>;
         /**
+          * Column keys in display order; columns not listed keep their place after them.
+          * @default []
+         */
+        "columnOrder": string[];
+        /**
+          * `fit` keeps the table width: a column grows by shrinking its neighbour. `expand` changes only the column, and the table scrolls when it gets wider.
+          * @default "fit"
+         */
+        "columnResizeMode": "fit" | "expand";
+        /**
+          * Column widths in pixels by column key, set when columns are resized.
+          * @default {}
+         */
+        "columnWidths": Record<string, number>;
+        /**
           * Column definitions.
           * @default []
          */
@@ -914,7 +929,7 @@ export namespace Components {
          */
         "filters": DataTableFilters;
         /**
-          * Returns the current page, rows, sorting, filters and hidden columns.
+          * Returns the current page, rows, sorting, filters, hidden columns, column widths and column order.
          */
         "getState": () => Promise<DataTableState>;
         /**
@@ -981,6 +996,16 @@ export namespace Components {
           * `lazy` mode: emits `lazyLoad` again for the current page, sorting and filters, for example after the data changed on the server or when the listener was attached after the first request.
          */
         "reload": () => Promise<void>;
+        /**
+          * Lets the user move columns by dragging their headers, or with Alt+Arrow Left/Right on a focused header. Pinned and control columns stay put.
+          * @default false
+         */
+        "reorderableColumns": boolean;
+        /**
+          * Adds a resizer to each header cell (pointer or Arrow Left/Right on the focused resizer). Widths are kept in `columnWidths`.
+          * @default false
+         */
+        "resizableColumns": boolean;
         /**
           * Extra classes of a body row. Rows live in the shadow root, so style the classes through `externalStyles` (or use `rowStyle`).
           * @default null
@@ -4180,6 +4205,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableColumnGroups {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableColumnReorder {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableColumns {
         "textId": string;
         "textTitle": string;
@@ -4208,6 +4241,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableFrozen {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableLazy {
         "textId": string;
         "textTitle": string;
@@ -4233,6 +4270,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface DataTableReorder {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableResize {
         "textId": string;
         "textTitle": string;
     }
@@ -5038,6 +5079,8 @@ declare global {
         "rowToggle": DataTableRowToggleEvent;
         "rowGroupToggle": DataTableRowGroupToggleEvent;
         "rowReorder": DataTableRowReorderEvent;
+        "columnResize": DataTableColumnResizeEvent;
+        "columnReorder": DataTableColumnReorderEvent;
     }
     interface HTMLAnyDataTableElement extends Components.AnyDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDataTableElementEventMap>(type: K, listener: (this: HTMLAnyDataTableElement, ev: AnyDataTableCustomEvent<HTMLAnyDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5989,6 +6032,18 @@ declare global {
         prototype: HTMLDataTableCellSelectionElement;
         new (): HTMLDataTableCellSelectionElement;
     };
+    interface HTMLDataTableColumnGroupsElement extends Components.DataTableColumnGroups, HTMLStencilElement {
+    }
+    var HTMLDataTableColumnGroupsElement: {
+        prototype: HTMLDataTableColumnGroupsElement;
+        new (): HTMLDataTableColumnGroupsElement;
+    };
+    interface HTMLDataTableColumnReorderElement extends Components.DataTableColumnReorder, HTMLStencilElement {
+    }
+    var HTMLDataTableColumnReorderElement: {
+        prototype: HTMLDataTableColumnReorderElement;
+        new (): HTMLDataTableColumnReorderElement;
+    };
     interface HTMLDataTableColumnsElement extends Components.DataTableColumns, HTMLStencilElement {
     }
     var HTMLDataTableColumnsElement: {
@@ -6031,6 +6086,12 @@ declare global {
         prototype: HTMLDataTableFooterElement;
         new (): HTMLDataTableFooterElement;
     };
+    interface HTMLDataTableFrozenElement extends Components.DataTableFrozen, HTMLStencilElement {
+    }
+    var HTMLDataTableFrozenElement: {
+        prototype: HTMLDataTableFrozenElement;
+        new (): HTMLDataTableFrozenElement;
+    };
     interface HTMLDataTableLazyElement extends Components.DataTableLazy, HTMLStencilElement {
     }
     var HTMLDataTableLazyElement: {
@@ -6072,6 +6133,12 @@ declare global {
     var HTMLDataTableReorderElement: {
         prototype: HTMLDataTableReorderElement;
         new (): HTMLDataTableReorderElement;
+    };
+    interface HTMLDataTableResizeElement extends Components.DataTableResize, HTMLStencilElement {
+    }
+    var HTMLDataTableResizeElement: {
+        prototype: HTMLDataTableResizeElement;
+        new (): HTMLDataTableResizeElement;
     };
     interface HTMLDataTableRowEventsElement extends Components.DataTableRowEvents, HTMLStencilElement {
     }
@@ -6802,6 +6869,8 @@ declare global {
         "contextmenu-table": HTMLContextmenuTableElement;
         "data-table-basic": HTMLDataTableBasicElement;
         "data-table-cell-selection": HTMLDataTableCellSelectionElement;
+        "data-table-column-groups": HTMLDataTableColumnGroupsElement;
+        "data-table-column-reorder": HTMLDataTableColumnReorderElement;
         "data-table-columns": HTMLDataTableColumnsElement;
         "data-table-density": HTMLDataTableDensityElement;
         "data-table-expansion": HTMLDataTableExpansionElement;
@@ -6809,6 +6878,7 @@ declare global {
         "data-table-filter-operators": HTMLDataTableFilterOperatorsElement;
         "data-table-filtering": HTMLDataTableFilteringElement;
         "data-table-footer": HTMLDataTableFooterElement;
+        "data-table-frozen": HTMLDataTableFrozenElement;
         "data-table-lazy": HTMLDataTableLazyElement;
         "data-table-loading": HTMLDataTableLoadingElement;
         "data-table-multi-sort": HTMLDataTableMultiSortElement;
@@ -6816,6 +6886,7 @@ declare global {
         "data-table-persist": HTMLDataTablePersistElement;
         "data-table-range-filters": HTMLDataTableRangeFiltersElement;
         "data-table-reorder": HTMLDataTableReorderElement;
+        "data-table-resize": HTMLDataTableResizeElement;
         "data-table-row-events": HTMLDataTableRowEventsElement;
         "data-table-row-group": HTMLDataTableRowGroupElement;
         "data-table-scrollable": HTMLDataTableScrollableElement;
@@ -7695,6 +7766,21 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
+          * Column keys in display order; columns not listed keep their place after them.
+          * @default []
+         */
+        "columnOrder"?: string[];
+        /**
+          * `fit` keeps the table width: a column grows by shrinking its neighbour. `expand` changes only the column, and the table scrolls when it gets wider.
+          * @default "fit"
+         */
+        "columnResizeMode"?: "fit" | "expand";
+        /**
+          * Column widths in pixels by column key, set when columns are resized.
+          * @default {}
+         */
+        "columnWidths"?: Record<string, number>;
+        /**
           * Column definitions.
           * @default []
          */
@@ -7813,6 +7899,14 @@ declare namespace LocalJSX {
          */
         "onCellSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableCellSelectionEvent>) => void;
         /**
+          * Emitted after a column was moved by dragging its header or with the keyboard.
+         */
+        "onColumnReorder"?: (event: AnyDataTableCustomEvent<DataTableColumnReorderEvent>) => void;
+        /**
+          * Emitted when a column resize ends (pointer released, or each key press).
+         */
+        "onColumnResize"?: (event: AnyDataTableCustomEvent<DataTableColumnResizeEvent>) => void;
+        /**
           * Emitted when the column chooser or `setColumnVisible()` shows or hides a column.
          */
         "onColumnVisibilityChange"?: (event: AnyDataTableCustomEvent<DataTableColumnVisibilityEvent>) => void;
@@ -7884,6 +7978,16 @@ declare namespace LocalJSX {
           * @default null
          */
         "pt"?: AnyDataTablePassThroughOptions;
+        /**
+          * Lets the user move columns by dragging their headers, or with Alt+Arrow Left/Right on a focused header. Pinned and control columns stay put.
+          * @default false
+         */
+        "reorderableColumns"?: boolean;
+        /**
+          * Adds a resizer to each header cell (pointer or Arrow Left/Right on the focused resizer). Widths are kept in `columnWidths`.
+          * @default false
+         */
+        "resizableColumns"?: boolean;
         /**
           * Extra classes of a body row. Rows live in the shadow root, so style the classes through `externalStyles` (or use `rowStyle`).
           * @default null
@@ -11234,6 +11338,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableColumnGroups {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableColumnReorder {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableColumns {
         "textId"?: string;
         "textTitle"?: string;
@@ -11262,6 +11374,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableFrozen {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableLazy {
         "textId"?: string;
         "textTitle"?: string;
@@ -11287,6 +11403,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface DataTableReorder {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableResize {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -11858,6 +11978,9 @@ declare namespace LocalJSX {
         "groupRowsBy": string;
         "expandableRowGroups": boolean;
         "contextMenuSelection": string;
+        "resizableColumns": boolean;
+        "columnResizeMode": "fit" | "expand";
+        "reorderableColumns": boolean;
         "dataKey": string;
         "showSelectAll": boolean;
         "selectAllScope": "filtered" | "page";
@@ -12579,6 +12702,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableColumnGroupsAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableColumnReorderAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableColumnsAttributes {
         "textId": string;
         "textTitle": string;
@@ -12607,6 +12738,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableFrozenAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableLazyAttributes {
         "textId": string;
         "textTitle": string;
@@ -12632,6 +12767,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface DataTableReorderAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableResizeAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13090,6 +13229,8 @@ declare namespace LocalJSX {
         "contextmenu-table": ContextmenuTable;
         "data-table-basic": Omit<DataTableBasic, keyof DataTableBasicAttributes> & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes]?: DataTableBasic[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `attr:${K}`]?: DataTableBasicAttributes[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `prop:${K}`]?: DataTableBasic[K] };
         "data-table-cell-selection": Omit<DataTableCellSelection, keyof DataTableCellSelectionAttributes> & { [K in keyof DataTableCellSelection & keyof DataTableCellSelectionAttributes]?: DataTableCellSelection[K] } & { [K in keyof DataTableCellSelection & keyof DataTableCellSelectionAttributes as `attr:${K}`]?: DataTableCellSelectionAttributes[K] } & { [K in keyof DataTableCellSelection & keyof DataTableCellSelectionAttributes as `prop:${K}`]?: DataTableCellSelection[K] };
+        "data-table-column-groups": Omit<DataTableColumnGroups, keyof DataTableColumnGroupsAttributes> & { [K in keyof DataTableColumnGroups & keyof DataTableColumnGroupsAttributes]?: DataTableColumnGroups[K] } & { [K in keyof DataTableColumnGroups & keyof DataTableColumnGroupsAttributes as `attr:${K}`]?: DataTableColumnGroupsAttributes[K] } & { [K in keyof DataTableColumnGroups & keyof DataTableColumnGroupsAttributes as `prop:${K}`]?: DataTableColumnGroups[K] };
+        "data-table-column-reorder": Omit<DataTableColumnReorder, keyof DataTableColumnReorderAttributes> & { [K in keyof DataTableColumnReorder & keyof DataTableColumnReorderAttributes]?: DataTableColumnReorder[K] } & { [K in keyof DataTableColumnReorder & keyof DataTableColumnReorderAttributes as `attr:${K}`]?: DataTableColumnReorderAttributes[K] } & { [K in keyof DataTableColumnReorder & keyof DataTableColumnReorderAttributes as `prop:${K}`]?: DataTableColumnReorder[K] };
         "data-table-columns": Omit<DataTableColumns, keyof DataTableColumnsAttributes> & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes]?: DataTableColumns[K] } & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes as `attr:${K}`]?: DataTableColumnsAttributes[K] } & { [K in keyof DataTableColumns & keyof DataTableColumnsAttributes as `prop:${K}`]?: DataTableColumns[K] };
         "data-table-density": Omit<DataTableDensity, keyof DataTableDensityAttributes> & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes]?: DataTableDensity[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `attr:${K}`]?: DataTableDensityAttributes[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `prop:${K}`]?: DataTableDensity[K] };
         "data-table-expansion": Omit<DataTableExpansion, keyof DataTableExpansionAttributes> & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes]?: DataTableExpansion[K] } & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes as `attr:${K}`]?: DataTableExpansionAttributes[K] } & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes as `prop:${K}`]?: DataTableExpansion[K] };
@@ -13097,6 +13238,7 @@ declare namespace LocalJSX {
         "data-table-filter-operators": Omit<DataTableFilterOperators, keyof DataTableFilterOperatorsAttributes> & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes]?: DataTableFilterOperators[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `attr:${K}`]?: DataTableFilterOperatorsAttributes[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `prop:${K}`]?: DataTableFilterOperators[K] };
         "data-table-filtering": Omit<DataTableFiltering, keyof DataTableFilteringAttributes> & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes]?: DataTableFiltering[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `attr:${K}`]?: DataTableFilteringAttributes[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `prop:${K}`]?: DataTableFiltering[K] };
         "data-table-footer": Omit<DataTableFooter, keyof DataTableFooterAttributes> & { [K in keyof DataTableFooter & keyof DataTableFooterAttributes]?: DataTableFooter[K] } & { [K in keyof DataTableFooter & keyof DataTableFooterAttributes as `attr:${K}`]?: DataTableFooterAttributes[K] } & { [K in keyof DataTableFooter & keyof DataTableFooterAttributes as `prop:${K}`]?: DataTableFooter[K] };
+        "data-table-frozen": Omit<DataTableFrozen, keyof DataTableFrozenAttributes> & { [K in keyof DataTableFrozen & keyof DataTableFrozenAttributes]?: DataTableFrozen[K] } & { [K in keyof DataTableFrozen & keyof DataTableFrozenAttributes as `attr:${K}`]?: DataTableFrozenAttributes[K] } & { [K in keyof DataTableFrozen & keyof DataTableFrozenAttributes as `prop:${K}`]?: DataTableFrozen[K] };
         "data-table-lazy": Omit<DataTableLazy, keyof DataTableLazyAttributes> & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes]?: DataTableLazy[K] } & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes as `attr:${K}`]?: DataTableLazyAttributes[K] } & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes as `prop:${K}`]?: DataTableLazy[K] };
         "data-table-loading": Omit<DataTableLoading, keyof DataTableLoadingAttributes> & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes]?: DataTableLoading[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `attr:${K}`]?: DataTableLoadingAttributes[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `prop:${K}`]?: DataTableLoading[K] };
         "data-table-multi-sort": Omit<DataTableMultiSort, keyof DataTableMultiSortAttributes> & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes]?: DataTableMultiSort[K] } & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes as `attr:${K}`]?: DataTableMultiSortAttributes[K] } & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes as `prop:${K}`]?: DataTableMultiSort[K] };
@@ -13104,6 +13246,7 @@ declare namespace LocalJSX {
         "data-table-persist": Omit<DataTablePersist, keyof DataTablePersistAttributes> & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes]?: DataTablePersist[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `attr:${K}`]?: DataTablePersistAttributes[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `prop:${K}`]?: DataTablePersist[K] };
         "data-table-range-filters": Omit<DataTableRangeFilters, keyof DataTableRangeFiltersAttributes> & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes]?: DataTableRangeFilters[K] } & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes as `attr:${K}`]?: DataTableRangeFiltersAttributes[K] } & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes as `prop:${K}`]?: DataTableRangeFilters[K] };
         "data-table-reorder": Omit<DataTableReorder, keyof DataTableReorderAttributes> & { [K in keyof DataTableReorder & keyof DataTableReorderAttributes]?: DataTableReorder[K] } & { [K in keyof DataTableReorder & keyof DataTableReorderAttributes as `attr:${K}`]?: DataTableReorderAttributes[K] } & { [K in keyof DataTableReorder & keyof DataTableReorderAttributes as `prop:${K}`]?: DataTableReorder[K] };
+        "data-table-resize": Omit<DataTableResize, keyof DataTableResizeAttributes> & { [K in keyof DataTableResize & keyof DataTableResizeAttributes]?: DataTableResize[K] } & { [K in keyof DataTableResize & keyof DataTableResizeAttributes as `attr:${K}`]?: DataTableResizeAttributes[K] } & { [K in keyof DataTableResize & keyof DataTableResizeAttributes as `prop:${K}`]?: DataTableResize[K] };
         "data-table-row-events": Omit<DataTableRowEvents, keyof DataTableRowEventsAttributes> & { [K in keyof DataTableRowEvents & keyof DataTableRowEventsAttributes]?: DataTableRowEvents[K] } & { [K in keyof DataTableRowEvents & keyof DataTableRowEventsAttributes as `attr:${K}`]?: DataTableRowEventsAttributes[K] } & { [K in keyof DataTableRowEvents & keyof DataTableRowEventsAttributes as `prop:${K}`]?: DataTableRowEvents[K] };
         "data-table-row-group": Omit<DataTableRowGroup, keyof DataTableRowGroupAttributes> & { [K in keyof DataTableRowGroup & keyof DataTableRowGroupAttributes]?: DataTableRowGroup[K] } & { [K in keyof DataTableRowGroup & keyof DataTableRowGroupAttributes as `attr:${K}`]?: DataTableRowGroupAttributes[K] } & { [K in keyof DataTableRowGroup & keyof DataTableRowGroupAttributes as `prop:${K}`]?: DataTableRowGroup[K] };
         "data-table-scrollable": Omit<DataTableScrollable, keyof DataTableScrollableAttributes> & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes]?: DataTableScrollable[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `attr:${K}`]?: DataTableScrollableAttributes[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `prop:${K}`]?: DataTableScrollable[K] };
@@ -13430,6 +13573,8 @@ declare module "@stencil/core" {
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
             "data-table-basic": LocalJSX.IntrinsicElements["data-table-basic"] & JSXBase.HTMLAttributes<HTMLDataTableBasicElement>;
             "data-table-cell-selection": LocalJSX.IntrinsicElements["data-table-cell-selection"] & JSXBase.HTMLAttributes<HTMLDataTableCellSelectionElement>;
+            "data-table-column-groups": LocalJSX.IntrinsicElements["data-table-column-groups"] & JSXBase.HTMLAttributes<HTMLDataTableColumnGroupsElement>;
+            "data-table-column-reorder": LocalJSX.IntrinsicElements["data-table-column-reorder"] & JSXBase.HTMLAttributes<HTMLDataTableColumnReorderElement>;
             "data-table-columns": LocalJSX.IntrinsicElements["data-table-columns"] & JSXBase.HTMLAttributes<HTMLDataTableColumnsElement>;
             "data-table-density": LocalJSX.IntrinsicElements["data-table-density"] & JSXBase.HTMLAttributes<HTMLDataTableDensityElement>;
             "data-table-expansion": LocalJSX.IntrinsicElements["data-table-expansion"] & JSXBase.HTMLAttributes<HTMLDataTableExpansionElement>;
@@ -13437,6 +13582,7 @@ declare module "@stencil/core" {
             "data-table-filter-operators": LocalJSX.IntrinsicElements["data-table-filter-operators"] & JSXBase.HTMLAttributes<HTMLDataTableFilterOperatorsElement>;
             "data-table-filtering": LocalJSX.IntrinsicElements["data-table-filtering"] & JSXBase.HTMLAttributes<HTMLDataTableFilteringElement>;
             "data-table-footer": LocalJSX.IntrinsicElements["data-table-footer"] & JSXBase.HTMLAttributes<HTMLDataTableFooterElement>;
+            "data-table-frozen": LocalJSX.IntrinsicElements["data-table-frozen"] & JSXBase.HTMLAttributes<HTMLDataTableFrozenElement>;
             "data-table-lazy": LocalJSX.IntrinsicElements["data-table-lazy"] & JSXBase.HTMLAttributes<HTMLDataTableLazyElement>;
             "data-table-loading": LocalJSX.IntrinsicElements["data-table-loading"] & JSXBase.HTMLAttributes<HTMLDataTableLoadingElement>;
             "data-table-multi-sort": LocalJSX.IntrinsicElements["data-table-multi-sort"] & JSXBase.HTMLAttributes<HTMLDataTableMultiSortElement>;
@@ -13444,6 +13590,7 @@ declare module "@stencil/core" {
             "data-table-persist": LocalJSX.IntrinsicElements["data-table-persist"] & JSXBase.HTMLAttributes<HTMLDataTablePersistElement>;
             "data-table-range-filters": LocalJSX.IntrinsicElements["data-table-range-filters"] & JSXBase.HTMLAttributes<HTMLDataTableRangeFiltersElement>;
             "data-table-reorder": LocalJSX.IntrinsicElements["data-table-reorder"] & JSXBase.HTMLAttributes<HTMLDataTableReorderElement>;
+            "data-table-resize": LocalJSX.IntrinsicElements["data-table-resize"] & JSXBase.HTMLAttributes<HTMLDataTableResizeElement>;
             "data-table-row-events": LocalJSX.IntrinsicElements["data-table-row-events"] & JSXBase.HTMLAttributes<HTMLDataTableRowEventsElement>;
             "data-table-row-group": LocalJSX.IntrinsicElements["data-table-row-group"] & JSXBase.HTMLAttributes<HTMLDataTableRowGroupElement>;
             "data-table-scrollable": LocalJSX.IntrinsicElements["data-table-scrollable"] & JSXBase.HTMLAttributes<HTMLDataTableScrollableElement>;

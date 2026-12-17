@@ -21,6 +21,11 @@
     expandableRowGroups = false,
     expandedRowGroups,
     contextMenuSelection,
+    resizableColumns = false,
+    columnResizeMode = "fit",
+    columnWidths = {},
+    reorderableColumns = false,
+    columnOrder = [],
     showSelectAll = true,
     selectAllScope = "filtered",
     globalFilter = "",
@@ -67,6 +72,8 @@
     onRowToggle,
     onRowGroupToggle,
     onRowReorder,
+    onColumnResize,
+    onColumnReorder,
     ...rest
   }: any = $props();
 
@@ -86,6 +93,8 @@
     rowToggle: onRowToggle,
     rowGroupToggle: onRowGroupToggle,
     rowReorder: onRowReorder,
+    columnResize: onColumnResize,
+    columnReorder: onColumnReorder,
   });
 </script>
 
@@ -111,6 +120,11 @@
     expandableRowGroups,
     expandedRowGroups,
     contextMenuSelection,
+    resizableColumns,
+    columnResizeMode,
+    columnWidths,
+    reorderableColumns,
+    columnOrder,
     showSelectAll,
     selectAllScope,
     globalFilter,

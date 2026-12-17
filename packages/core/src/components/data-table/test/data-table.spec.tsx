@@ -1106,4 +1106,182 @@ describe("any-data-table", () => {
       expect(moves).toHaveLength(2);
     });
   });
+  describe("columns", () => {
+    const people = [
+      { id: 1, name: "Ada", team: "Core", q1: 1, q2: 2, total: 3 },
+      { id: 2, name: "Grace", team: "Ops", q1: 4, q2: 5, total: 9 },
+    ];
+    const headerKeys = (root: HTMLElement) =>
+      Array.from(root.shadowRoot.querySelectorAll("th[data-column-key]")).map((th) =>
+        th.getAttribute("data-column-key")
+      );
+    const key = (type: string, init: KeyboardEventInit = {}) =>
+      new KeyboardEvent("keydown", { key: type, bubbles: true, ...init });
+
+    it("renders grouped headers with colspan and rowspan that follow hidden columns", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        value: people,
+        selectionMode: "multiple",
+        columns: [
+          { field: "name", header: "Name" },
+          { field: "q1", header: "Q1", group: ["Sales", "H1"] },
+          { field: "q2", header: "Q2", group: ["Sales", "H1"] },
+          { field: "total", header: "Total", group: "Sales" },
+        ],
+      });
+      await waitForChanges();
+      const headRows = () => Array.from(root.shadowRoot.querySelectorAll("thead tr:not(.any-data-table-filter-row)"));
+      const groups = () =>
+        Array.from(root.shadowRoot.querySelectorAll<HTMLTableCellElement>(".any-data-table-header-group")).map(
+          (th) => `${th.textContent}:${th.colSpan}`
+        );
+
+      expect(headRows()).toHaveLength(3);
+      expect(groups()).toEqual(["Sales:3", "H1:2"]);
+      const name = root.shadowRoot.querySelector<HTMLTableCellElement>('th[data-column-key="name"]');
+      const total = root.shadowRoot.querySelector<HTMLTableCellElement>('th[data-column-key="total"]');
+      expect(name.rowSpan).toBe(3);
+      expect(total.rowSpan).toBe(2);
+      expect(root.shadowRoot.querySelector<HTMLTableCellElement>(".any-data-table-select-all").rowSpan).toBe(3);
+      expect(root.shadowRoot.querySelector(".any-data-table-header-group").getAttribute("scope")).toBe("colgroup");
+
+      await setProps({ hiddenColumns: ["q2"] });
+      await waitForChanges();
+      expect(groups()).toEqual(["Sales:2", "H1:1"]);
+    });
+
+    it("resizes columns from the keyboard in fit and expand mode", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        value: people,
+        resizableColumns: true,
+        columns: [
+          { field: "name", header: "Name", minWidth: 150 },
+          { field: "team", header: "Team", minWidth: 120 },
+          { field: "total", header: "Total" },
+        ],
+        columnWidths: { name: 200, team: 200, total: 200 },
+      });
+      await waitForChanges();
+      const events: any[] = [];
+      root.addEventListener("columnResize", (event: any) => events.push(event.detail));
+      const resizers = () =>
+        Array.from(root.shadowRoot.querySelectorAll<HTMLElement>(".any-data-table-column-resizer"));
+
+      // Fit mode: no resizer on the last column, and the table switches to a fixed layout.
+      expect(resizers()).toHaveLength(2);
+      expect(resizers()[0].getAttribute("role")).toBe("separator");
+      expect(resizers()[0].getAttribute("aria-valuenow")).toBe("200");
+      expect(root.shadowRoot.querySelector("table").style.tableLayout).toBe("fixed");
+      expect(root.shadowRoot.querySelectorAll("colgroup col")).toHaveLength(3);
+
+      resizers()[0].dispatchEvent(key("ArrowRight"));
+      await waitForChanges();
+      expect((root as any).columnWidths).toEqual({ name: 208, team: 192, total: 200 });
+      expect(events.at(-1)).toMatchObject({ column: "name", width: 208 });
+
+      // The neighbour stops at its minimum width; the column keeps the rest.
+      resizers()[0].dispatchEvent(key("ArrowRight", { shiftKey: true }));
+      resizers()[0].dispatchEvent(key("ArrowRight", { shiftKey: true }));
+      resizers()[0].dispatchEvent(key("ArrowRight", { shiftKey: true }));
+      await waitForChanges();
+      expect((root as any).columnWidths).toEqual({ name: 280, team: 120, total: 200 });
+
+      resizers()[0].dispatchEvent(key("Home"));
+      await waitForChanges();
+      expect((root as any).columnWidths.name).toBe(150);
+
+      // Expand mode: only the column changes and the table gets a set width.
+      await setProps({ columnResizeMode: "expand", columnWidths: { name: 200, team: 200, total: 200 } });
+      await waitForChanges();
+      expect(resizers()).toHaveLength(3);
+      resizers()[2].dispatchEvent(key("ArrowLeft"));
+      await waitForChanges();
+      expect((root as any).columnWidths).toEqual({ name: 200, team: 200, total: 192 });
+      expect(root.shadowRoot.querySelector("table").style.width).toBe("592px");
+    });
+
+    it("reorders columns with Alt+Arrow keys and keeps pinned columns at their edges", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        value: people,
+        selectionMode: "multiple",
+        reorderableColumns: true,
+        columns: [
+          { field: "total", header: "Total", frozen: "end" },
+          { field: "team", header: "Team" },
+          { field: "q1", header: "Q1" },
+          { field: "name", header: "Name", frozen: true },
+        ],
+      });
+      await waitForChanges();
+      const events: any[] = [];
+      root.addEventListener("columnReorder", (event: any) => events.push(event.detail));
+      const header = (field: string) =>
+        root.shadowRoot.querySelector<HTMLElement>(`th[data-column-key="${field}"]`);
+
+      expect(headerKeys(root)).toEqual(["name", "team", "q1", "total"]);
+      expect(header("name").classList.contains("any-data-table-frozen-start-edge")).toBe(true);
+      expect(header("total").classList.contains("any-data-table-frozen-end-edge")).toBe(true);
+      // The selection column is pinned with the start columns.
+      expect(root.shadowRoot.querySelector(".any-data-table-select-all").classList.contains("any-data-table-frozen")).toBe(true);
+      expect(root.shadowRoot.querySelector("td.any-data-table-frozen")).not.toBeNull();
+      // Pinned headers cannot be moved; the others are focusable.
+      expect(header("name").getAttribute("tabindex")).toBeNull();
+      expect(header("team").getAttribute("tabindex")).toBe("0");
+
+      header("team").dispatchEvent(key("ArrowRight", { altKey: true }));
+      await waitForChanges();
+      expect(headerKeys(root)).toEqual(["name", "q1", "team", "total"]);
+      expect(events.at(-1)).toMatchObject({ column: "team", columnOrder: ["total", "q1", "team", "name"] });
+      expect(root.shadowRoot.querySelector(".any-data-table-announcement").textContent).toBe(
+        "Team moved to position 3 of 4"
+      );
+
+      // Moving onto a pinned column does nothing.
+      header("team").dispatchEvent(key("ArrowRight", { altKey: true }));
+      header("q1").dispatchEvent(key("ArrowLeft", { altKey: true }));
+      await waitForChanges();
+      expect(events).toHaveLength(1);
+    });
+
+    it("saves and restores column widths and order with the state", async () => {
+      const storage = new Map<string, string>();
+      const mock = {
+        getItem: (name: string) => storage.get(name) ?? null,
+        setItem: (name: string, value: string) => storage.set(name, value),
+        removeItem: (name: string) => storage.delete(name),
+      };
+      const previous = Object.getOwnPropertyDescriptor(window, "localStorage");
+      Object.defineProperty(window, "localStorage", { configurable: true, value: mock });
+
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        value: people,
+        columns: [
+          { field: "name", header: "Name" },
+          { field: "team", header: "Team" },
+        ],
+        stateKey: "spec-columns",
+      });
+      await setProps({ columnOrder: ["team", "name"], columnWidths: { name: 180 } });
+      await waitForChanges();
+      expect(JSON.parse(storage.get("spec-columns"))).toMatchObject({
+        columnOrder: ["team", "name"],
+        columnWidths: { name: 180 },
+      });
+
+      storage.set(
+        "spec-columns-2",
+        JSON.stringify({ columnOrder: ["team", "name"], columnWidths: { team: 150 } })
+      );
+      await setProps({ stateKey: "spec-columns-2" });
+      await waitForChanges();
+      expect(headerKeys(root)).toEqual(["team", "name"]);
+      expect((root as any).columnWidths).toEqual({ team: 150 });
+      if (previous) Object.defineProperty(window, "localStorage", previous);
+      else delete (window as any).localStorage;
+    });
+  });
 });

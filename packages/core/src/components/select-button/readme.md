@@ -83,6 +83,7 @@ Type: `Promise<void>`
 
  - [app-device-preview](../app-showcase/doc/app-device-preview)
  - [data-table-density](../app-showcase/pages/data-table/data-table-density)
+ - [data-table-resize](../app-showcase/pages/data-table/data-table-resize)
  - [select-button-demo](../app-showcase/pages/select-button/select-button-demo)
  - [tag-demo](../app-showcase/pages/tag/tag-demo)
 
@@ -96,6 +97,7 @@ graph TD;
   any-select-button --> any-toggle-button
   app-device-preview --> any-select-button
   data-table-density --> any-select-button
+  data-table-resize --> any-select-button
   select-button-demo --> any-select-button
   tag-demo --> any-select-button
   style any-select-button fill:#f9f,stroke:#333,stroke-width:4px

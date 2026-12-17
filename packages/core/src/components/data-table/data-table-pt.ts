@@ -56,6 +56,10 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   rowGroupFooter?: PTSection;
   /** The drag handle of a row (column with `rowReorder: true`). */
   rowReorderHandle?: PTSection;
+  /** A header cell above several columns (column `group`). */
+  headerGroup?: PTSection;
+  /** The resize handle at the end of a header cell (`resizableColumns`). */
+  columnResizer?: PTSection;
   /** The selection cell/checkbox of a body row. */
   selection?: PTSection;
   /** The header cell holding the select-all checkbox. */

@@ -278,6 +278,11 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'expandableRowGroups',
   'expandedRowGroups',
   'contextMenuSelection',
+  'resizableColumns',
+  'columnResizeMode',
+  'columnWidths',
+  'reorderableColumns',
+  'columnOrder',
   'dataKey',
   'showSelectAll',
   'selectAllScope',
@@ -324,7 +329,9 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'cellSelectionChange',
   'rowToggle',
   'rowGroupToggle',
-  'rowReorder'
+  'rowReorder',
+  'columnResize',
+  'columnReorder'
 ], [
   'sortChange',
   'rowSelectionChange',
@@ -340,7 +347,9 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'cellSelectionChange',
   'rowToggle',
   'rowGroupToggle',
-  'rowReorder'
+  'rowReorder',
+  'columnResize',
+  'columnReorder'
 ]);
 
 
@@ -1443,6 +1452,18 @@ export const DataTableCellSelection: StencilVueComponent<JSX.DataTableCellSelect
 ]);
 
 
+export const DataTableColumnGroups: StencilVueComponent<JSX.DataTableColumnGroups> = /*@__PURE__*/ defineContainer<JSX.DataTableColumnGroups>('data-table-column-groups', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableColumnReorder: StencilVueComponent<JSX.DataTableColumnReorder> = /*@__PURE__*/ defineContainer<JSX.DataTableColumnReorder>('data-table-column-reorder', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const DataTableColumns: StencilVueComponent<JSX.DataTableColumns> = /*@__PURE__*/ defineContainer<JSX.DataTableColumns>('data-table-columns', undefined, [
   'textId',
   'textTitle'
@@ -1485,6 +1506,12 @@ export const DataTableFooter: StencilVueComponent<JSX.DataTableFooter> = /*@__PU
 ]);
 
 
+export const DataTableFrozen: StencilVueComponent<JSX.DataTableFrozen> = /*@__PURE__*/ defineContainer<JSX.DataTableFrozen>('data-table-frozen', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const DataTableLazy: StencilVueComponent<JSX.DataTableLazy> = /*@__PURE__*/ defineContainer<JSX.DataTableLazy>('data-table-lazy', undefined, [
   'textId',
   'textTitle'
@@ -1522,6 +1549,12 @@ export const DataTableRangeFilters: StencilVueComponent<JSX.DataTableRangeFilter
 
 
 export const DataTableReorder: StencilVueComponent<JSX.DataTableReorder> = /*@__PURE__*/ defineContainer<JSX.DataTableReorder>('data-table-reorder', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableResize: StencilVueComponent<JSX.DataTableResize> = /*@__PURE__*/ defineContainer<JSX.DataTableResize>('data-table-resize', undefined, [
   'textId',
   'textTitle'
 ]);

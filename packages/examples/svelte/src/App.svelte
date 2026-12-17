@@ -392,6 +392,8 @@
                   onRowToggle={(event) => append(section.id, "rowToggle", event.detail)}
                   onRowGroupToggle={(event) => append(section.id, "rowGroupToggle", event.detail)}
                   onRowReorder={(event) => append(section.id, "rowReorder", event.detail)}
+                  onColumnResize={(event) => append(section.id, "columnResize", event.detail)}
+                  onColumnReorder={(event) => append(section.id, "columnReorder", event.detail)}
                 />
               {:else if section.id === "paginator"}
                 <AnyPaginator

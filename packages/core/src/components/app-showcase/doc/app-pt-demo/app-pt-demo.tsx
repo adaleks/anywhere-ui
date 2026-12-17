@@ -629,11 +629,13 @@ export class AppPtDemo {
           </div>
           <div class="pt-mock-datatable__container" data-pt-section="container">
             <div class="pt-mock-datatable__table" data-pt-section="table">
+              <div class="pt-mock-datatable__header-group" data-pt-section="headerGroup">File details</div>
               <div class="pt-mock-datatable__header" data-pt-section="header">
                 <div class="pt-mock-datatable__cell" data-pt-section="headerCell">
                   <span class="pt-mock-datatable__selection" data-pt-section="selectAll">☐</span>
                   <span data-pt-section="headerContent">Name <span class="pt-mock-datatable__sort-badge" data-pt-section="sortBadge">1</span> <span data-pt-section="sortIcon">↕</span></span>
                   <span class="pt-mock-datatable__filter" data-pt-section="filter">Filter</span>
+                  <span class="pt-mock-datatable__resizer" data-pt-section="columnResizer"></span>
                 </div>
                 <div class="pt-mock-datatable__cell">
                   <span data-pt-section="headerContent">Status</span>

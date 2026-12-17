@@ -69,6 +69,8 @@
  - [contextmenu-table](../../pages/contextmenu/contextmenu-table)
  - [data-table-basic](../../pages/data-table/data-table-basic)
  - [data-table-cell-selection](../../pages/data-table/data-table-cell-selection)
+ - [data-table-column-groups](../../pages/data-table/data-table-column-groups)
+ - [data-table-column-reorder](../../pages/data-table/data-table-column-reorder)
  - [data-table-columns](../../pages/data-table/data-table-columns)
  - [data-table-density](../../pages/data-table/data-table-density)
  - [data-table-expansion](../../pages/data-table/data-table-expansion)
@@ -76,6 +78,7 @@
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../../pages/data-table/data-table-filtering)
  - [data-table-footer](../../pages/data-table/data-table-footer)
+ - [data-table-frozen](../../pages/data-table/data-table-frozen)
  - [data-table-lazy](../../pages/data-table/data-table-lazy)
  - [data-table-loading](../../pages/data-table/data-table-loading)
  - [data-table-multi-sort](../../pages/data-table/data-table-multi-sort)
@@ -83,6 +86,7 @@
  - [data-table-persist](../../pages/data-table/data-table-persist)
  - [data-table-range-filters](../../pages/data-table/data-table-range-filters)
  - [data-table-reorder](../../pages/data-table/data-table-reorder)
+ - [data-table-resize](../../pages/data-table/data-table-resize)
  - [data-table-row-events](../../pages/data-table/data-table-row-events)
  - [data-table-row-group](../../pages/data-table/data-table-row-group)
  - [data-table-scrollable](../../pages/data-table/data-table-scrollable)
@@ -233,6 +237,8 @@ graph TD;
   contextmenu-table --> app-docsectiontext
   data-table-basic --> app-docsectiontext
   data-table-cell-selection --> app-docsectiontext
+  data-table-column-groups --> app-docsectiontext
+  data-table-column-reorder --> app-docsectiontext
   data-table-columns --> app-docsectiontext
   data-table-density --> app-docsectiontext
   data-table-expansion --> app-docsectiontext
@@ -240,6 +246,7 @@ graph TD;
   data-table-filter-operators --> app-docsectiontext
   data-table-filtering --> app-docsectiontext
   data-table-footer --> app-docsectiontext
+  data-table-frozen --> app-docsectiontext
   data-table-lazy --> app-docsectiontext
   data-table-loading --> app-docsectiontext
   data-table-multi-sort --> app-docsectiontext
@@ -247,6 +254,7 @@ graph TD;
   data-table-persist --> app-docsectiontext
   data-table-range-filters --> app-docsectiontext
   data-table-reorder --> app-docsectiontext
+  data-table-resize --> app-docsectiontext
   data-table-row-events --> app-docsectiontext
   data-table-row-group --> app-docsectiontext
   data-table-scrollable --> app-docsectiontext

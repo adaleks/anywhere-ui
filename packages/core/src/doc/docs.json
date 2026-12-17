@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T20:56:33",
+  "timestamp": "2026-12-17T21:30:39",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -6084,6 +6084,14 @@
           "text": "rowReorderHandle - The drag handle of a row (column with `rowReorder: true`)."
         },
         {
+          "name": "part",
+          "text": "headerGroup - A header cell above several columns (column `group`)."
+        },
+        {
+          "name": "part",
+          "text": "columnResizer - The resize handle at the end of a header cell (`resizableColumns`)."
+        },
+        {
           "name": "slot",
           "text": "toolbar - Content at the start of the toolbar above the table, next to the column chooser button."
         },
@@ -6150,6 +6158,104 @@
           "values": [
             {
               "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "columnOrder",
+          "type": "string[]",
+          "complexType": {
+            "original": "string[]",
+            "resolved": "string[]",
+            "references": {}
+          },
+          "mutable": true,
+          "reflectToAttr": false,
+          "docs": "Column keys in display order; columns not listed keep their place after them.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "string[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "columnResizeMode",
+          "type": "\"expand\" | \"fit\"",
+          "complexType": {
+            "original": "\"fit\" | \"expand\"",
+            "resolved": "\"expand\" | \"fit\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "column-resize-mode",
+          "reflectToAttr": false,
+          "docs": "`fit` keeps the table width: a column grows by shrinking its neighbour.\n`expand` changes only the column, and the table scrolls when it gets wider.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"fit\""
+            }
+          ],
+          "default": "\"fit\"",
+          "values": [
+            {
+              "value": "expand",
+              "type": "string"
+            },
+            {
+              "value": "fit",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "columnWidths",
+          "type": "number | string",
+          "complexType": {
+            "original": "Record<string, number>",
+            "resolved": "number | string",
+            "references": {
+              "Record": {
+                "location": "global",
+                "id": "global::Record"
+              }
+            }
+          },
+          "mutable": true,
+          "reflectToAttr": false,
+          "docs": "Column widths in pixels by column key, set when columns are resized.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "{}"
+            }
+          ],
+          "default": "{}",
+          "values": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -6915,6 +7021,64 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "reorderableColumns",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "reorderable-columns",
+          "reflectToAttr": false,
+          "docs": "Lets the user move columns by dragging their headers, or with\nAlt+Arrow Left/Right on a focused header. Pinned and control columns stay put.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "resizableColumns",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "resizable-columns",
+          "reflectToAttr": false,
+          "docs": "Adds a resizer to each header cell (pointer or Arrow Left/Right on the\nfocused resizer). Widths are kept in `columnWidths`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -7707,7 +7871,7 @@
           },
           "signature": "getState() => Promise<DataTableState>",
           "parameters": [],
-          "docs": "Returns the current page, rows, sorting, filters and hidden columns.",
+          "docs": "Returns the current page, rows, sorting, filters, hidden columns, column\nwidths and column order.",
           "docsTags": []
         },
         {
@@ -7898,6 +8062,46 @@
           "cancelable": true,
           "composed": false,
           "docs": "Emitted when the cell selection changes (`selectionMode=\"cell\"`).",
+          "docsTags": []
+        },
+        {
+          "event": "columnReorder",
+          "detail": "DataTableColumnReorderEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableColumnReorderEvent",
+            "resolved": "DataTableColumnReorderEvent",
+            "references": {
+              "DataTableColumnReorderEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableColumnReorderEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted after a column was moved by dragging its header or with the keyboard.",
+          "docsTags": []
+        },
+        {
+          "event": "columnResize",
+          "detail": "DataTableColumnResizeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableColumnResizeEvent",
+            "resolved": "DataTableColumnResizeEvent",
+            "references": {
+              "DataTableColumnResizeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableColumnResizeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Emitted when a column resize ends (pointer released, or each key press).",
           "docsTags": []
         },
         {
@@ -8170,12 +8374,20 @@
       ],
       "parts": [
         {
+          "name": "columnResizer",
+          "docs": "The resize handle at the end of a header cell (`resizableColumns`)."
+        },
+        {
           "name": "filterChip",
           "docs": "One active filter chip."
         },
         {
           "name": "filterChips",
           "docs": "The bar of active filter chips (`showFilterChips`)."
+        },
+        {
+          "name": "headerGroup",
+          "docs": "A header cell above several columns (column `group`)."
         },
         {
           "name": "rowExpansion",
@@ -8206,6 +8418,8 @@
       "dependents": [
         "data-table-basic",
         "data-table-cell-selection",
+        "data-table-column-groups",
+        "data-table-column-reorder",
         "data-table-columns",
         "data-table-density",
         "data-table-expansion",
@@ -8213,6 +8427,7 @@
         "data-table-filter-operators",
         "data-table-filtering",
         "data-table-footer",
+        "data-table-frozen",
         "data-table-lazy",
         "data-table-loading",
         "data-table-multi-sort",
@@ -8220,6 +8435,7 @@
         "data-table-persist",
         "data-table-range-filters",
         "data-table-reorder",
+        "data-table-resize",
         "data-table-row-events",
         "data-table-row-group",
         "data-table-scrollable",
@@ -8281,6 +8497,12 @@
         "data-table-cell-selection": [
           "any-data-table"
         ],
+        "data-table-column-groups": [
+          "any-data-table"
+        ],
+        "data-table-column-reorder": [
+          "any-data-table"
+        ],
         "data-table-columns": [
           "any-data-table"
         ],
@@ -8302,6 +8524,9 @@
         "data-table-footer": [
           "any-data-table"
         ],
+        "data-table-frozen": [
+          "any-data-table"
+        ],
         "data-table-lazy": [
           "any-data-table"
         ],
@@ -8321,6 +8546,9 @@
           "any-data-table"
         ],
         "data-table-reorder": [
+          "any-data-table"
+        ],
+        "data-table-resize": [
           "any-data-table"
         ],
         "data-table-row-events": [
@@ -23909,6 +24137,7 @@
       "dependents": [
         "app-device-preview",
         "data-table-density",
+        "data-table-resize",
         "select-button-demo",
         "tag-demo"
       ],
@@ -23923,6 +24152,9 @@
           "any-select-button"
         ],
         "data-table-density": [
+          "any-select-button"
+        ],
+        "data-table-resize": [
           "any-select-button"
         ],
         "select-button-demo": [
@@ -29183,6 +29415,8 @@
         "contextmenu-table",
         "data-table-basic",
         "data-table-cell-selection",
+        "data-table-column-groups",
+        "data-table-column-reorder",
         "data-table-columns",
         "data-table-density",
         "data-table-expansion",
@@ -29190,6 +29424,7 @@
         "data-table-filter-operators",
         "data-table-filtering",
         "data-table-footer",
+        "data-table-frozen",
         "data-table-lazy",
         "data-table-loading",
         "data-table-multi-sort",
@@ -29197,6 +29432,7 @@
         "data-table-persist",
         "data-table-range-filters",
         "data-table-reorder",
+        "data-table-resize",
         "data-table-row-events",
         "data-table-row-group",
         "data-table-scrollable",
@@ -29435,6 +29671,12 @@
         "data-table-cell-selection": [
           "app-code"
         ],
+        "data-table-column-groups": [
+          "app-code"
+        ],
+        "data-table-column-reorder": [
+          "app-code"
+        ],
         "data-table-columns": [
           "app-code"
         ],
@@ -29456,6 +29698,9 @@
         "data-table-footer": [
           "app-code"
         ],
+        "data-table-frozen": [
+          "app-code"
+        ],
         "data-table-lazy": [
           "app-code"
         ],
@@ -29475,6 +29720,9 @@
           "app-code"
         ],
         "data-table-reorder": [
+          "app-code"
+        ],
+        "data-table-resize": [
           "app-code"
         ],
         "data-table-row-events": [
@@ -30823,6 +31071,8 @@
         "contextmenu-table",
         "data-table-basic",
         "data-table-cell-selection",
+        "data-table-column-groups",
+        "data-table-column-reorder",
         "data-table-columns",
         "data-table-density",
         "data-table-expansion",
@@ -30830,6 +31080,7 @@
         "data-table-filter-operators",
         "data-table-filtering",
         "data-table-footer",
+        "data-table-frozen",
         "data-table-lazy",
         "data-table-loading",
         "data-table-multi-sort",
@@ -30837,6 +31088,7 @@
         "data-table-persist",
         "data-table-range-filters",
         "data-table-reorder",
+        "data-table-resize",
         "data-table-row-events",
         "data-table-row-group",
         "data-table-scrollable",
@@ -31066,6 +31318,12 @@
         "data-table-cell-selection": [
           "app-docsectiontext"
         ],
+        "data-table-column-groups": [
+          "app-docsectiontext"
+        ],
+        "data-table-column-reorder": [
+          "app-docsectiontext"
+        ],
         "data-table-columns": [
           "app-docsectiontext"
         ],
@@ -31087,6 +31345,9 @@
         "data-table-footer": [
           "app-docsectiontext"
         ],
+        "data-table-frozen": [
+          "app-docsectiontext"
+        ],
         "data-table-lazy": [
           "app-docsectiontext"
         ],
@@ -31106,6 +31367,9 @@
           "app-docsectiontext"
         ],
         "data-table-reorder": [
+          "app-docsectiontext"
+        ],
+        "data-table-resize": [
           "app-docsectiontext"
         ],
         "data-table-row-events": [
@@ -34527,6 +34791,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-cell-selection/data-table-cell-selection.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-cell-selection",
+      "readme": "# data-table-cell-selection\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -34593,6 +34858,230 @@
       ],
       "dependencyGraph": {
         "data-table-cell-selection": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-column-groups/data-table-column-groups.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-column-groups",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-column-groups": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-column-reorder/data-table-column-reorder.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-column-reorder",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-column-reorder": [
           "app-docsectiontext",
           "any-data-table",
           "app-code"
@@ -34874,6 +35363,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-expansion/data-table-expansion.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-expansion",
+      "readme": "# data-table-expansion\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -35399,6 +35889,118 @@
         "data-table-footer": [
           "app-docsectiontext",
           "any-checkbox",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-frozen/data-table-frozen.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-frozen",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-frozen": [
+          "app-docsectiontext",
           "any-data-table",
           "app-code"
         ],
@@ -36126,6 +36728,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-reorder/data-table-reorder.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-reorder",
+      "readme": "# data-table-reorder\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -36235,9 +36838,127 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-resize/data-table-resize.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-resize",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-select-button",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-resize": [
+          "app-docsectiontext",
+          "any-select-button",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-select-button": [
+          "any-toggle-button"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/data-table/data-table-row-events/data-table-row-events.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-row-events",
+      "readme": "# data-table-row-events\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -36355,6 +37076,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-row-group/data-table-row-group.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-row-group",
+      "readme": "# data-table-row-group\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -44959,7 +45681,7 @@
       "path": "src/components/chip/chip.tsx"
     },
     "src/components/data-table/data-table.tsx::DataTableColumn": {
-      "declaration": "export interface DataTableColumn {\n  field?: string;\n  /** Header text. Expander and drag-handle columns may leave it out. */\n  header?: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their rows and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;\n  width?: string;\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n  /**\n   * Renders a toggle that expands the row's `rowExpansion` content below it.\n   * The column needs no `field`.\n   */\n  expander?: boolean;\n  /**\n   * Renders a drag handle that reorders the rows in `value` (pointer, or\n   * Arrow Up/Down on the focused handle). The column needs no `field`.\n   */\n  rowReorder?: boolean;\n}",
+      "declaration": "export interface DataTableColumn {\n  field?: string;\n  /** Header text. Expander and drag-handle columns may leave it out. */\n  header?: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their rows and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;\n  width?: string;\n  /**\n   * Smallest width in pixels: kept when the table is narrower than its columns\n   * (it scrolls instead) and when resizing. Default 48 for resizing.\n   */\n  minWidth?: number;\n  /** Largest width in pixels when resizing. */\n  maxWidth?: number;\n  /** Whether the column can be resized when `resizableColumns` is set. Default `true`. */\n  resizable?: boolean;\n  /** Whether the column can be moved when `reorderableColumns` is set. Default `true`. */\n  reorderable?: boolean;\n  /**\n   * Keeps the column in view while the table scrolls horizontally: `start`\n   * (or `true`) pins it to the left edge, `end` to the right edge. Pinned\n   * columns move to that edge of the table.\n   */\n  frozen?: boolean | \"start\" | \"end\";\n  /**\n   * Header group(s) above the column header: consecutive columns with the\n   * same group share one header cell. An array nests groups, outermost first.\n   */\n  group?: string | string[];\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n  /**\n   * Renders a toggle that expands the row's `rowExpansion` content below it.\n   * The column needs no `field`.\n   */\n  expander?: boolean;\n  /**\n   * Renders a drag handle that reorders the rows in `value` (pointer, or\n   * Arrow Up/Down on the focused handle). The column needs no `field`.\n   */\n  rowReorder?: boolean;\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
@@ -44974,7 +45696,7 @@
       "path": "src/components/data-table/data-table.tsx"
     },
     "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions": {
-      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
+      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** A header cell above several columns (column `group`). */\n  headerGroup?: PTSection;\n  /** The resize handle at the end of a header cell (`resizableColumns`). */\n  columnResizer?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
       "docstring": "Pass Through options for the data table.",
       "path": "src/components/data-table/data-table-pt.ts"
     },
@@ -45009,7 +45731,7 @@
       "path": "src/components/data-table/data-table.tsx"
     },
     "src/components/data-table/data-table.tsx::DataTableState": {
-      "declaration": "export interface DataTableState {\n  page: number;\n  rows: number;\n  sortField: string | null;\n  sortOrder: 1 | -1;\n  multiSortMeta: DataTableSortMeta[];\n  filters: DataTableFilters;\n  globalFilter: string;\n  hiddenColumns: string[];\n}",
+      "declaration": "export interface DataTableState {\n  page: number;\n  rows: number;\n  sortField: string | null;\n  sortOrder: 1 | -1;\n  multiSortMeta: DataTableSortMeta[];\n  filters: DataTableFilters;\n  globalFilter: string;\n  hiddenColumns: string[];\n  /** Resized column widths in pixels, by column key. */\n  columnWidths: Record<string, number>;\n  /** Column keys in display order after reordering. */\n  columnOrder: string[];\n}",
       "docstring": "The table state saved by `stateKey` and returned by `getState()`.",
       "path": "src/components/data-table/data-table.tsx"
     },
@@ -45040,6 +45762,16 @@
     },
     "src/components/data-table/data-table.tsx::DataTableRowReorderEvent": {
       "declaration": "export interface DataTableRowReorderEvent {\n  row: any;\n  /** Index in `value` before the move. */\n  dragIndex: number;\n  /** Index in `value` after the move. */\n  dropIndex: number;\n  /** The reordered rows (also set as `value`). */\n  value: any[];\n  originalEvent?: Event;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table.tsx::DataTableColumnResizeEvent": {
+      "declaration": "export interface DataTableColumnResizeEvent {\n  /** Key of the resized column. */\n  column: string;\n  /** Its new width in pixels. */\n  width: number;\n  /** Every stored width after the change (also set as `columnWidths`). */\n  columnWidths: Record<string, number>;\n  originalEvent?: Event;\n}",
+      "docstring": "",
+      "path": "src/components/data-table/data-table.tsx"
+    },
+    "src/components/data-table/data-table.tsx::DataTableColumnReorderEvent": {
+      "declaration": "export interface DataTableColumnReorderEvent {\n  /** Key of the moved column. */\n  column: string;\n  /** Index in the column order before the move. */\n  dragIndex: number;\n  /** Index in the column order after the move. */\n  dropIndex: number;\n  /** Column keys in the new order (also set as `columnOrder`). */\n  columnOrder: string[];\n  originalEvent?: Event;\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
