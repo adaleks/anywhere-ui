@@ -413,8 +413,51 @@ const router = async () => {
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       document.documentElement.style.visibility = "visible";
+      scrollEmbedSection();
     })
   );
+};
+
+const isEmbed = () => document.documentElement.classList.contains("embed-mode");
+
+/**
+ * The device preview iframe follows the showcase theme live: the parent page
+ * writes the settings to localStorage, which fires "storage" here.
+ */
+const syncThemeFromStorage = () => {
+  const root = document.documentElement;
+  const read = (key) => localStorage.getItem(key);
+  const theme = read("anywhereTheme");
+  if (theme) root.setAttribute("data-theme", theme);
+  else root.removeAttribute("data-theme");
+  const design = read("anywhereDesign");
+  if (design && design !== "default") root.setAttribute("data-design", design);
+  else root.removeAttribute("data-design");
+  const style = read("anywhereStyle");
+  root.classList.toggle("style-compact", style === "compact");
+  root.classList.toggle("style-editorial", style === "editorial");
+  const primary = read("anywherePrimaryColor");
+  const boot = window.AnywhereThemeBoot;
+  if (primary) boot?.applyPrimary(primary);
+  else boot?.tokens.forEach((token) => root.style.removeProperty(token));
+  const wrapper = document.querySelector(".layout-wrapper");
+  const dark = (theme || "").includes("dark");
+  wrapper?.classList.toggle("layout-wrapper-dark", dark);
+  wrapper?.classList.toggle("layout-wrapper-light", !dark);
+};
+
+if (isEmbed()) {
+  window.addEventListener("storage", (event) => {
+    if (!event.key || event.key.startsWith("anywhere")) syncThemeFromStorage();
+  });
+}
+
+/** In the device preview, scrolls to the section named by ?section=. */
+const scrollEmbedSection = () => {
+  const section = new URLSearchParams(location.search).get("section");
+  if (!isEmbed() || !section) return;
+  const target = document.getElementById(section);
+  target?.scrollIntoView({ block: "start" });
 };
 
 // Event listener when the DOM content is loaded

@@ -256,6 +256,13 @@ export class AppConfig {
         if (mode) this.setMode(mode);
       });
     });
+
+    this.element.querySelectorAll("[data-device-mode]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const mode = el.getAttribute("data-device-mode");
+        if (mode) this.applyDeviceMode(mode);
+      });
+    });
   }
 
   toggleConfigPanel() {
@@ -501,6 +508,17 @@ export class AppConfig {
     this.updatePanelState();
   }
 
+  /**
+   * Device mode of the whole showcase (Auto / Mobile / Desktop), saved like the
+   * theme; theme-boot.js passes it to the components on the next load.
+   */
+  private applyDeviceMode(mode: string) {
+    if (!["auto", "mobile", "desktop"].includes(mode)) return;
+    (window as any).AnywhereUI?.setDeviceMode?.(mode);
+    this.storage?.setItem("anywhereDeviceMode", mode);
+    this.updatePanelState();
+  }
+
   private updatePanelState() {
     const current = document.documentElement.getAttribute("data-theme") || "";
     const family = THEME_FAMILIES.find(
@@ -527,6 +545,10 @@ export class AppConfig {
     const style = localStorage.getItem("anywhereStyle") || "default";
     this.element.querySelectorAll("[data-style]").forEach((el) => {
       el.classList.toggle("active", el.getAttribute("data-style") === style);
+    });
+    const deviceMode = localStorage.getItem("anywhereDeviceMode") || "desktop";
+    this.element.querySelectorAll("[data-device-mode]").forEach((el) => {
+      el.classList.toggle("active", el.getAttribute("data-device-mode") === deviceMode);
     });
     const surface = localStorage.getItem("anywhereSurface") || "default";
     this.element.querySelectorAll("[data-surface]").forEach((el) => {
@@ -724,6 +746,17 @@ export class AppConfig {
                     data-style={style.id}
                   >
                     {style.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="layout-config-section">
+              <h5>Device mode</h5>
+              <div class="segmented">
+                {["auto", "mobile", "desktop"].map((mode) => (
+                  <button type="button" class="segmented__item" data-device-mode={mode}>
+                    {mode.charAt(0).toUpperCase() + mode.slice(1)}
                   </button>
                 ))}
               </div>

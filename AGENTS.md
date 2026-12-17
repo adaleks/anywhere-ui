@@ -146,6 +146,11 @@ Change the component sources or `stencil.config.ts` and rebuild instead.
   scroll lock, swipe/backdrop/Escape). It only emits `aOnDismiss`; the owner closes it by setting
   `visible`. Owners pass `deviceMode` and `header`, spread `MOBILE_SHEET_SECTIONS` into their PT sections
   and forward them to the overlay's `pt` (see `utils/overlay.md`).
+- **Device preview**: `app-device-preview` renders a showcase route in an iframe inside a phone/tablet
+  frame (`?embed=1` hides the showcase chrome, `section=` scrolls to a demo, `safe-*` sets
+  `--anySafeArea*`; the frame raises `mobileBreakpoint` so `auto` behaves like on a touch device). It is
+  the "Mobile" tab of every `supported` component and the gallery on `/#/mobile`; the settings panel's
+  Device mode (`anywhereDeviceMode` in localStorage) switches the whole showcase.
 - **Mobile e2e tests** are `test/<name>.mobile.e2e.ts`; Playwright runs them only in the `mobile`
   project (Pixel 7 emulation: touch, `isMobile`, 412px) and every other `*.e2e.ts` only in `desktop`.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in

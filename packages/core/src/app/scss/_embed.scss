@@ -1,0 +1,37 @@
+/*
+ * Embed mode: the page rendered inside the device preview iframe
+ * (?embed=1, set on <html> by theme-boot.js). Only the demos are shown and the
+ * content keeps clear of the simulated safe-area insets (--anySafeArea*).
+ */
+.embed-mode {
+  .layout-topbar,
+  .layout-sidebar,
+  .layout-footer,
+  .layout-mask,
+  app-config,
+  .doc-component-top,
+  .doc-intro,
+  app-docsection-nav {
+    display: none !important;
+  }
+
+  .layout-content {
+    margin-left: 0;
+    padding-bottom: 0;
+  }
+
+  .doc-component {
+    margin: 0;
+  }
+
+  .layout-content .layout-content-inner {
+    padding: calc(1rem + var(--anySafeAreaTop, 0px)) calc(1rem + var(--anySafeAreaRight, 0px))
+      calc(1rem + var(--anySafeAreaBottom, 0px)) calc(1rem + var(--anySafeAreaLeft, 0px));
+  }
+
+  // Guide pages pick the parts worth previewing with data-embed.
+  // !important: utility classes such as .flex set display with !important.
+  .mobile-guide > :not([data-embed]) {
+    display: none !important;
+  }
+}

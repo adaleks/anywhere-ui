@@ -1769,6 +1769,29 @@ export declare interface AppConfig extends Components.AppConfig {}
 
 
 @ProxyCmp({
+  inputs: ['path', 'section']
+})
+@Component({
+  selector: 'app-device-preview',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['path', 'section'],
+  standalone: false
+})
+export class AppDevicePreview {
+  protected el: HTMLAppDevicePreviewElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AppDevicePreview extends Components.AppDevicePreview {}
+
+
+@ProxyCmp({
   inputs: ['apiDocs', 'description', 'docTitle', 'docs', 'githubPage', 'header']
 })
 @Component({

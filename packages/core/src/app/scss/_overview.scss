@@ -271,3 +271,52 @@
     font-weight: 700;
   }
 }
+
+/* Mobile Mode guide: support status per component */
+.mobile-support {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  &__group {
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 0.75rem;
+    background: var(--surface-card);
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    line-height: 1.8;
+  }
+
+  &__count {
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--highlightBg, rgba(99, 102, 241, 0.12));
+    color: var(--highlightTextColor, var(--primaryColor));
+    font-size: 0.75rem;
+  }
+
+  &__issue {
+    color: var(--text-color-secondary);
+    font-size: 0.8rem;
+  }
+
+  &__empty {
+    margin-left: -1.1rem;
+    list-style: none;
+    color: var(--text-color-secondary);
+  }
+}

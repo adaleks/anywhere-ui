@@ -81,6 +81,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [app-device-preview](../app-showcase/doc/app-device-preview)
  - [data-table-density](../app-showcase/pages/data-table/data-table-density)
  - [select-button-demo](../app-showcase/pages/select-button/select-button-demo)
  - [tag-demo](../app-showcase/pages/tag/tag-demo)
@@ -93,6 +94,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   any-select-button --> any-toggle-button
+  app-device-preview --> any-select-button
   data-table-density --> any-select-button
   select-button-demo --> any-select-button
   tag-demo --> any-select-button
