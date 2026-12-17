@@ -4,6 +4,7 @@ import {
   Event,
   EventEmitter,
   Host,
+  Method,
   Prop,
   State,
   Watch,
@@ -14,9 +15,17 @@ import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDatePickerPassThroughOptions } from "./date-picker-pt";
+import type {
+  DatePickerDateMeta,
+  DatePickerDateTemplate,
+  DatePickerPreset,
+  DatePickerPresetDate,
+} from "./date-picker-types";
 
 type DateValue = Date | string | null;
-type DatePreset = { label: string; start: Date | string; end?: Date | string };
+type PanelView = "days" | "months" | "years";
+
+const MAX_MONTHS = 12;
 
 const startOfDay = (date: Date) =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -40,6 +49,33 @@ const toDate = (value: DateValue): Date | null => {
 const dateKey = (date: Date) =>
   `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 
+const firstOfMonth = (year: number, month: number) => new Date(year, month, 1);
+
+/** Adds months and keeps the day inside the target month (Jan 31 + 1 month is Feb 29, not Mar 2). */
+const addMonths = (date: Date, months: number) => {
+  const target = firstOfMonth(date.getFullYear(), date.getMonth() + months);
+  const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  return new Date(target.getFullYear(), target.getMonth(), Math.min(date.getDate(), lastDay));
+};
+
+/** ISO 8601 week number. */
+const isoWeek = (date: Date) => {
+  const day = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  day.setUTCDate(day.getUTCDate() + 4 - (day.getUTCDay() || 7));
+  const yearStart = Date.UTC(day.getUTCFullYear(), 0, 1);
+  return Math.ceil(((day.getTime() - yearStart) / 86400000 + 1) / 7);
+};
+
+const resolvePresetDate = (value: DatePickerPresetDate | undefined): Date | null =>
+  toDate(typeof value === "function" ? value() : value ?? null);
+
+/**
+ * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
+ * calendar.
+ *
+ * @slot footer - Custom content rendered at the bottom of the calendar panel, below the Today and
+ * Clear actions.
+ */
 @Component({
   tag: "any-date-picker",
   styleUrl: "date-picker.scss",
@@ -105,8 +141,26 @@ export class DatePicker {
   /** Hour format. When omitted, the locale decides between 12h with AM/PM and 24h. */
   @Prop() hourFormat: "12" | "24" | undefined = undefined;
 
-  /** Quick presets shown above the calendar. In range mode a preset can provide an end date. */
-  @Prop() presets: DatePreset[] = [];
+  /**
+   * Quick presets shown above the calendar. In range mode a preset can provide an end date.
+   * `start` and `end` may be functions, so relative ranges are computed when the preset is clicked.
+   */
+  @Prop() presets: DatePickerPreset[] = [];
+
+  /** Number of months shown side by side (1–12). */
+  @Prop() numberOfMonths: number = 1;
+
+  /** Shows the ISO 8601 week number in front of every calendar row. */
+  @Prop() showWeek: boolean = false;
+
+  /** Header of the week number column. */
+  @Prop() weekHeader: string = "Wk";
+
+  /**
+   * Renders the content of every day button. It receives the day and its state and returns text,
+   * a new DOM node, or `null` for the default day number.
+   */
+  @Prop() dateTemplate: DatePickerDateTemplate = null;
 
   /** Input id used by an optional external label. */
   @Prop() inputId: string = `any-date-picker-${Math.random().toString(36).slice(2, 9)}`;
@@ -140,13 +194,14 @@ export class DatePicker {
   @State() private viewDate = new Date();
   @State() private pendingStart: Date | null = null;
   @State() private hoverDate: Date | null = null;
-  @State() private viewMode: "days" | "months" | "years" = "days";
+  @State() private viewMode: PanelView = "days";
   @State() private focusedDate: Date | null = null;
+  @State() private hasFooterContent = false;
 
   private isUnstyled = false;
   private focusPending = false;
 
-  private initialViewMode(): "days" | "months" | "years" {
+  private initialViewMode(): PanelView {
     if (this.view === "month") return "months";
     if (this.view === "year") return "years";
     return "days";
@@ -162,7 +217,15 @@ export class DatePicker {
     if (start) this.viewDate = start;
     this.viewMode = this.initialViewMode();
     this.focusedDate = this.defaultFocusDate();
+    this.hasFooterContent = !!this.element.querySelector(':scope > [slot="footer"]');
   }
+
+  private onFooterSlotChange = (event: Event) => {
+    const slot = event.target as HTMLSlotElement;
+    this.hasFooterContent = slot
+      .assignedNodes({ flatten: true })
+      .some((node) => node.nodeType === 1 || !!node.textContent?.trim());
+  };
 
   componentDidRender() {
     if (this.focusPending) {
@@ -215,7 +278,7 @@ export class DatePicker {
   @Watch("value")
   valueChanged() {
     const start = this.rangeValue()[0];
-    if (start) this.viewDate = start;
+    if (start) this.ensureVisible(start);
   }
 
   @Watch("view")
@@ -224,6 +287,7 @@ export class DatePicker {
   }
 
   /** Opens the calendar. */
+  @Method()
   async show() {
     if (this.disabled || this.readonly || this.inline || this.visible) return;
     this.visible = true;
@@ -237,11 +301,13 @@ export class DatePicker {
   }
 
   /** Closes the calendar. */
+  @Method()
   async hide() {
     this.close();
   }
 
   /** Toggles the calendar. */
+  @Method()
   async toggle() {
     if (this.disabled || this.readonly || this.inline) return;
     if (this.visible) this.close();
@@ -249,6 +315,7 @@ export class DatePicker {
   }
 
   /** Clears the selected value. */
+  @Method()
   async clear() {
     if (this.disabled || this.readonly) return;
     this.pendingStart = null;
@@ -303,9 +370,10 @@ export class DatePicker {
     if (this.isDisabledDate(date)) return;
     const day = startOfDay(date);
     const selected = this.withTime(day);
+    this.focusedDate = day;
     if (this.selectionMode === "single") {
       this.value = selected;
-      this.viewDate = day;
+      this.ensureVisible(day);
       this.valueChange.emit(this.value);
       this.close();
       return;
@@ -314,8 +382,9 @@ export class DatePicker {
     const current = this.rangeValue();
     if (!this.pendingStart || current.length === 2) {
       this.pendingStart = day;
+      this.hoverDate = null;
       this.value = [selected];
-      this.viewDate = day;
+      this.ensureVisible(day);
       return;
     }
 
@@ -323,8 +392,9 @@ export class DatePicker {
     const end = selected;
     const range = start <= end ? [start, end] : [end, start];
     this.pendingStart = null;
+    this.hoverDate = null;
     this.value = range;
-    this.viewDate = day;
+    this.ensureVisible(day);
     this.valueChange.emit(this.value);
     this.close();
   }
@@ -358,7 +428,7 @@ export class DatePicker {
     } else {
       this.value = next;
     }
-    this.viewDate = startOfDay(next);
+    this.ensureVisible(startOfDay(next));
     this.valueChange.emit(this.value);
   }
 
@@ -371,11 +441,29 @@ export class DatePicker {
     return [date.getHours(), date.getMinutes()];
   }
 
-  private selectPreset(preset: DatePreset) {
+  private presetRange(preset: DatePickerPreset): Date[] {
+    const start = resolvePresetDate(preset?.start);
+    if (!start) return [];
+    const end = this.selectionMode === "range" ? resolvePresetDate(preset.end) : null;
+    if (!end) return [start];
+    return start <= end ? [start, end] : [end, start];
+  }
+
+  private isActivePreset(preset: DatePickerPreset): boolean {
+    const range = this.presetRange(preset);
+    const value = this.rangeValue();
+    return (
+      range.length > 0 &&
+      range.length === value.length &&
+      range.every((date, index) => sameDay(date, value[index]))
+    );
+  }
+
+  private selectPreset(preset: DatePickerPreset) {
     if (this.disabled || this.readonly) return;
-    const start = toDate(preset.start);
+    const start = resolvePresetDate(preset.start);
     if (!start) return;
-    const end = preset.end ? toDate(preset.end) : null;
+    const end = preset.end ? resolvePresetDate(preset.end) : null;
     const startValue = this.withTime(start);
     const endValue = end ? this.withTime(end) : null;
     this.pendingStart = null;
@@ -439,7 +527,7 @@ export class DatePicker {
     }
   }
 
-  private titleLabel(): string {
+  private titleLabel(month: Date): string {
     if (this.viewMode === "months") {
       return String(this.viewDate.getFullYear());
     }
@@ -447,16 +535,65 @@ export class DatePicker {
       const start = Math.floor(this.viewDate.getFullYear() / 10) * 10;
       return `${start} – ${start + 9}`;
     }
-    return this.monthYearLabel();
+    return this.monthYearLabel(month);
   }
 
-  private cycleView() {
+  private cycleView(month: Date) {
+    // The month and year grids replace the calendars; start them from the clicked month.
+    if (this.viewMode === "days") this.viewDate = month;
     this.viewMode =
       this.viewMode === "days"
         ? "months"
         : this.viewMode === "months"
           ? "years"
           : "days";
+  }
+
+  /** How many months the day view shows. */
+  private monthCount(): number {
+    const count = Math.floor(Number(this.numberOfMonths));
+    return Number.isFinite(count) && count > 1 ? Math.min(count, MAX_MONTHS) : 1;
+  }
+
+  /** The first day of every month the day view shows. */
+  private visibleMonths(): Date[] {
+    return Array.from({ length: this.monthCount() }, (_, index) =>
+      firstOfMonth(this.viewDate.getFullYear(), this.viewDate.getMonth() + index)
+    );
+  }
+
+  private monthOffset(date: Date): number {
+    return (
+      (date.getFullYear() - this.viewDate.getFullYear()) * 12 +
+      date.getMonth() -
+      this.viewDate.getMonth()
+    );
+  }
+
+  private isVisibleMonth(date: Date): boolean {
+    const offset = this.monthOffset(date);
+    return offset >= 0 && offset < this.monthCount();
+  }
+
+  /** Scrolls the calendars only when the date is outside the visible months. */
+  private ensureVisible(date: Date) {
+    const offset = this.monthOffset(date);
+    if (offset < 0) {
+      this.viewDate = firstOfMonth(date.getFullYear(), date.getMonth());
+    } else if (offset >= this.monthCount()) {
+      this.viewDate = firstOfMonth(date.getFullYear(), date.getMonth() - this.monthCount() + 1);
+    }
+  }
+
+  /** The day that owns the grid's single tab stop. */
+  private rovingDate(): Date {
+    const focused = this.focusedDate;
+    if (focused && this.isVisibleMonth(focused)) return focused;
+    const value = this.rangeValue().find((date) => this.isVisibleMonth(date));
+    if (value) return value;
+    const today = startOfDay(new Date());
+    if (this.isVisibleMonth(today)) return today;
+    return firstOfMonth(this.viewDate.getFullYear(), this.viewDate.getMonth());
   }
 
   private chooseMonth(month: number) {
@@ -483,11 +620,11 @@ export class DatePicker {
     return Array.from({ length: 12 }, (_, index) => start - 1 + index);
   }
 
-  private monthYearLabel(): string {
+  private monthYearLabel(month: Date): string {
     return new Intl.DateTimeFormat(this.locale, {
       month: "long",
       year: "numeric",
-    }).format(this.viewDate);
+    }).format(month);
   }
 
   private weekdayLabels(): string[] {
@@ -500,8 +637,8 @@ export class DatePicker {
     );
   }
 
-  private calendarDays(): Date[] {
-    const first = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth(), 1);
+  private calendarDays(month: Date): Date[] {
+    const first = firstOfMonth(month.getFullYear(), month.getMonth());
     const offset =
       (first.getDay() - this.firstDayOfWeek + 7) % 7;
     return Array.from(
@@ -623,8 +760,12 @@ export class DatePicker {
 
   private focusFocusedDay() {
     const focus = () => {
-      const target = this.element.shadowRoot?.querySelector(
-        `[data-date="${dateKey(this.focusedDate ?? this.defaultFocusDate())}"]`
+      const target = (
+        this.viewMode === "days"
+          ? this.element.shadowRoot?.querySelector(
+              `[data-date="${dateKey(this.focusedDate ?? this.defaultFocusDate())}"]`
+            )
+          : this.element.shadowRoot?.querySelector('.any-date-picker-grid-item[tabindex="0"]')
       ) as HTMLElement;
       if (!target || target.offsetParent === null) return false;
       target.focus();
@@ -634,20 +775,68 @@ export class DatePicker {
   }
 
   private moveFocusedDay(date: Date, days = 0, months = 0) {
-    const target = new Date(
-      date.getFullYear(),
-      date.getMonth() + months,
-      date.getDate() + days
-    );
+    let target = months
+      ? addMonths(date, months)
+      : new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+    // Arrow keys skip disabled days in the same direction; stop at min/max.
+    if (days) {
+      const min = toDate(this.minDate);
+      const max = toDate(this.maxDate);
+      for (let step = 0; step < 62 && this.isDisabledDate(target); step++) {
+        if ((min && target < min) || (max && target > max)) break;
+        target = new Date(target.getFullYear(), target.getMonth(), target.getDate() + days);
+      }
+    }
     if (this.isDisabledDate(target)) return;
     this.focusedDate = target;
-    if (
-      target.getMonth() !== this.viewDate.getMonth() ||
-      target.getFullYear() !== this.viewDate.getFullYear()
-    ) {
-      this.viewDate = new Date(target.getFullYear(), target.getMonth(), 1);
-    }
+    this.ensureVisible(target);
+    this.previewRange(target);
+    this.focusPending = true;
     this.focusFocusedDay();
+  }
+
+  /** While a range is half selected, the hovered or focused day previews its end. */
+  private previewRange(date: Date) {
+    if (
+      this.selectionMode === "range" &&
+      this.pendingStart &&
+      this.rangeValue().length < 2
+    ) {
+      this.hoverDate = date;
+    }
+  }
+
+  private closeFromPanel() {
+    this.close();
+    (this.element.shadowRoot?.querySelector(".any-date-picker-input") as HTMLElement)?.focus();
+  }
+
+  /** Arrow keys, Home and End move between the month or year buttons. */
+  private handleGridKeyDown(event: KeyboardEvent, columns: number) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      this.closeFromPanel();
+      return;
+    }
+    const items = Array.from(
+      (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>(
+        ".any-date-picker-grid-item"
+      )
+    );
+    const index = items.indexOf(event.target as HTMLButtonElement);
+    if (index < 0) return;
+    const moves: Record<string, number> = {
+      ArrowLeft: index - 1,
+      ArrowRight: index + 1,
+      ArrowUp: index - columns,
+      ArrowDown: index + columns,
+      Home: 0,
+      End: items.length - 1,
+    };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    const next = moves[event.key];
+    if (next >= 0 && next < items.length) items[next].focus();
   }
 
   private handleDayKeyDown(event: KeyboardEvent, date: Date) {
@@ -657,8 +846,7 @@ export class DatePicker {
     switch (event.key) {
       case "Escape":
         event.preventDefault();
-        this.close();
-        (this.element.shadowRoot?.querySelector(".any-date-picker-input") as HTMLElement)?.focus();
+        this.closeFromPanel();
         break;
       case "ArrowLeft":
         event.preventDefault();
@@ -686,11 +874,11 @@ export class DatePicker {
         break;
       case "PageUp":
         event.preventDefault();
-        this.moveFocusedDay(date, 0, -1);
+        this.moveFocusedDay(date, 0, event.shiftKey ? -12 : -1);
         break;
       case "PageDown":
         event.preventDefault();
-        this.moveFocusedDay(date, 0, 1);
+        this.moveFocusedDay(date, 0, event.shiftKey ? 12 : 1);
         break;
     }
   }
@@ -706,32 +894,322 @@ export class DatePicker {
     );
   }
 
-  private renderPanel() {
-    const panelPT = this.section("panel");
+  private dateMeta(date: Date, month: Date): DatePickerDateMeta {
+    return {
+      date,
+      day: date.getDate(),
+      month: date.getMonth(),
+      year: date.getFullYear(),
+      today: sameDay(date, new Date()),
+      selected: this.isSelected(date),
+      inRange: this.isInRange(date),
+      disabled: this.isDisabledDate(date),
+      otherMonth: date.getMonth() !== month.getMonth(),
+    };
+  }
+
+  private renderDayContent(meta: DatePickerDateMeta) {
+    const content = this.dateTemplate ? this.dateTemplate(meta) : null;
+    if (content === null || content === undefined || content === "") {
+      return meta.day;
+    }
+    if (typeof Node !== "undefined" && content instanceof Node) {
+      return (
+        <span
+          key="node"
+          class="any-date-picker-day-content"
+          ref={(element) => element?.replaceChildren(content)}
+        ></span>
+      );
+    }
+    return (
+      <span key="text" class="any-date-picker-day-content">
+        {String(content)}
+      </span>
+    );
+  }
+
+  private renderHeader(month: Date, first: boolean, last: boolean) {
     const headerPT = this.section("header");
     const titlePT = this.section("title");
     const navPT = this.section("navButton");
+    const unit = this.viewMode === "years" ? "decade" : this.viewMode === "months" ? "year" : "month";
+    return (
+      <div
+        {...headerPT.attrs}
+        part={classNames("header", headerPT.part)}
+        class={classNames("any-date-picker-header", headerPT.class)}
+      >
+        {first ? (
+          <button
+            {...navPT.attrs}
+            type="button"
+            part={classNames("navButton", navPT.part)}
+            class={classNames("any-date-picker-nav", navPT.class)}
+            aria-label={`Previous ${unit}`}
+            onClick={() => this.goPrev()}
+          >
+            ‹
+          </button>
+        ) : (
+          <span class="any-date-picker-nav any-date-picker-nav-spacer" aria-hidden="true"></span>
+        )}
+        <button
+          {...titlePT.attrs}
+          type="button"
+          part={classNames("title", titlePT.part)}
+          class={classNames("any-date-picker-title", titlePT.class)}
+          aria-label={this.viewMode === "days" ? `${this.monthYearLabel(month)}, choose month and year` : "Choose month and year"}
+          onClick={() => this.cycleView(month)}
+        >
+          {this.titleLabel(month)}
+        </button>
+        {last ? (
+          <button
+            {...navPT.attrs}
+            type="button"
+            part={classNames("navButton", navPT.part)}
+            class={classNames("any-date-picker-nav", navPT.class)}
+            aria-label={`Next ${unit}`}
+            onClick={() => this.goNext()}
+          >
+            ›
+          </button>
+        ) : (
+          <span class="any-date-picker-nav any-date-picker-nav-spacer" aria-hidden="true"></span>
+        )}
+      </div>
+    );
+  }
+
+  private renderDays(month: Date) {
     const tablePT = this.section("table");
     const weekdayPT = this.section("weekday");
+    const weekHeaderPT = this.section("weekHeader");
+    const weekNumberPT = this.section("weekNumber");
     const dayPT = this.section("day");
     const daySelectedPT = this.section("daySelected");
     const dayRangePT = this.section("dayRange");
+    const multiple = this.monthCount() > 1;
+    const roving = this.rovingDate();
+    const days = this.calendarDays(month);
+
+    return (
+      <table
+        {...tablePT.attrs}
+        part={classNames("table", tablePT.part)}
+        class={classNames("any-date-picker-table", tablePT.class)}
+        role="grid"
+        aria-label={this.monthYearLabel(month)}
+        onMouseLeave={() => (this.hoverDate = null)}
+      >
+        <thead>
+          <tr>
+            {this.showWeek && (
+              <th
+                {...weekHeaderPT.attrs}
+                part={classNames("weekHeader", weekHeaderPT.part)}
+                class={classNames("any-date-picker-weekday any-date-picker-week-header", weekHeaderPT.class)}
+                scope="col"
+              >
+                {this.weekHeader}
+              </th>
+            )}
+            {this.weekdayLabels().map((label, index) => (
+              <th
+                {...weekdayPT.attrs}
+                key={label + index}
+                part={classNames("weekday", weekdayPT.part)}
+                class={classNames("any-date-picker-weekday", weekdayPT.class)}
+                scope="col"
+              >
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {Array.from({ length: 6 }, (_, week) => {
+            const row = days.slice(week * 7, week * 7 + 7);
+            const thursday = row.find((date) => date.getDay() === 4) ?? row[0];
+            const emptyRow = multiple && row.every((date) => date.getMonth() !== month.getMonth());
+            return (
+              <tr key={week}>
+                {this.showWeek && (
+                  <th
+                    {...weekNumberPT.attrs}
+                    part={classNames("weekNumber", weekNumberPT.part)}
+                    class={classNames("any-date-picker-week-number", weekNumberPT.class)}
+                    scope="row"
+                    aria-label={emptyRow ? undefined : `Week ${isoWeek(thursday)}`}
+                  >
+                    {emptyRow ? "" : isoWeek(thursday)}
+                  </th>
+                )}
+                {row.map((date) => {
+                  const meta = this.dateMeta(date, month);
+                  // Next to another month the adjacent days are already shown there.
+                  if (multiple && meta.otherMonth) {
+                    return <td key={dateKey(date)} class="any-date-picker-day-empty" aria-hidden="true"></td>;
+                  }
+                  const { selected, inRange, today, otherMonth } = meta;
+                  return (
+                    <td key={dateKey(date)}>
+                      <button
+                        {...dayPT.attrs}
+                        {...(selected ? daySelectedPT.attrs : {})}
+                        type="button"
+                        part={classNames(
+                          "day",
+                          dayPT.part,
+                          selected ? "daySelected" : undefined,
+                          selected ? daySelectedPT.part : undefined,
+                          inRange ? "dayRange" : undefined,
+                          inRange ? dayRangePT.part : undefined
+                        )}
+                        class={classNames(
+                          "any-date-picker-day",
+                          dayPT.class,
+                          otherMonth && "any-date-picker-day-other",
+                          selected && "any-date-picker-day-selected",
+                          selected ? daySelectedPT.class : undefined,
+                          inRange && "any-date-picker-day-range",
+                          inRange ? dayRangePT.class : undefined,
+                          today && "any-date-picker-day-today",
+                          this.dateTemplate && "any-date-picker-day-templated"
+                        )}
+                        disabled={meta.disabled}
+                        data-date={dateKey(date)}
+                        tabIndex={sameDay(date, roving) ? 0 : -1}
+                        aria-label={this.formatDate(date)}
+                        aria-current={today ? "date" : undefined}
+                        aria-selected={`${selected || inRange}`}
+                        onFocus={() => {
+                          this.focusedDate = date;
+                          this.previewRange(date);
+                        }}
+                        onKeyDown={(event) => this.handleDayKeyDown(event, date)}
+                        onMouseEnter={() => this.previewRange(date)}
+                        onClick={() => this.selectDate(date)}
+                      >
+                        {this.renderDayContent(meta)}
+                      </button>
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    );
+  }
+
+  private renderMonths() {
+    const monthPT = this.section("monthButton");
+    const active = this.viewDate.getMonth();
+    return (
+      <div
+        class="any-date-picker-grid any-date-picker-months"
+        onKeyDown={(event) => this.handleGridKeyDown(event, 3)}
+      >
+        {Array.from({ length: 12 }, (_, month) => (
+          <button
+            {...monthPT.attrs}
+            type="button"
+            part={classNames("monthButton", monthPT.part)}
+            class={classNames(
+              "any-date-picker-grid-item",
+              monthPT.class,
+              month === active && "any-date-picker-grid-item-active"
+            )}
+            tabIndex={month === active ? 0 : -1}
+            aria-label={new Intl.DateTimeFormat(this.locale, {
+              month: "long",
+              year: "numeric",
+            }).format(new Date(this.viewDate.getFullYear(), month, 1))}
+            onClick={() => this.chooseMonth(month)}
+          >
+            {new Intl.DateTimeFormat(this.locale, {
+              month: "short",
+            }).format(new Date(2024, month, 1))}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  private renderYears() {
+    const yearPT = this.section("yearButton");
+    const active = this.viewDate.getFullYear();
+    return (
+      <div
+        class="any-date-picker-grid any-date-picker-years"
+        onKeyDown={(event) => this.handleGridKeyDown(event, 4)}
+      >
+        {this.years().map((year) => (
+          <button
+            {...yearPT.attrs}
+            type="button"
+            part={classNames("yearButton", yearPT.part)}
+            class={classNames(
+              "any-date-picker-grid-item",
+              yearPT.class,
+              year === active && "any-date-picker-grid-item-active"
+            )}
+            tabIndex={year === active ? 0 : -1}
+            onClick={() => this.chooseYear(year)}
+          >
+            {year}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  private renderGroup(month: Date, index: number, count: number) {
+    const first = index === 0;
+    const last = index === count - 1;
+    const groupPT = this.section("group");
+    return (
+      <div
+        {...groupPT.attrs}
+        key={index}
+        part={classNames("group", groupPT.part)}
+        class={classNames("any-date-picker-group", groupPT.class)}
+      >
+        {this.renderHeader(month, first, last)}
+        {this.viewMode === "days" && this.renderDays(month)}
+        {this.viewMode === "months" && this.renderMonths()}
+        {this.viewMode === "years" && this.renderYears()}
+      </div>
+    );
+  }
+
+  private renderPanel() {
+    const panelPT = this.section("panel");
+    const presetsPT = this.section("presets");
+    const presetPT = this.section("presetButton");
+    const groupsPT = this.section("groups");
     const footerPT = this.section("footer");
     const todayPT = this.section("todayButton");
     const clearPT = this.section("clearButton");
-    const presetsPT = this.section("presets");
-    const presetPT = this.section("presetButton");
+    const footerContentPT = this.section("footerContent");
     const timePT = this.section("time");
     const timeSelectPT = this.section("timeSelect");
-    const monthPT = this.section("monthButton");
-    const yearPT = this.section("yearButton");
-    const [timeHour, timeMinute] = this.timeParts();
+    const [, timeMinute] = this.timeParts();
+    const months = this.viewMode === "days" ? this.visibleMonths() : [this.viewDate];
 
     return (
           <div
             {...panelPT.attrs}
             part={classNames("panel", panelPT.part)}
-            class={classNames("any-date-picker-panel", panelPT.class)}
+            class={classNames(
+              "any-date-picker-panel",
+              months.length > 1 && "any-date-picker-panel-multiple",
+              this.showWeek && "any-date-picker-panel-week",
+              panelPT.class
+            )}
             role="dialog"
             aria-modal="false"
             aria-label={this.timeOnly ? "Choose a time" : this.selectionMode === "range" ? "Choose a date range" : "Choose a date"}
@@ -742,188 +1220,37 @@ export class DatePicker {
                 part={classNames("presets", presetsPT.part)}
                 class={classNames("any-date-picker-presets", presetsPT.class)}
               >
-                {this.presets.map((preset) => (
-                  <button
-                    {...presetPT.attrs}
-                    type="button"
-                    part={classNames("presetButton", presetPT.part)}
-                    class={classNames("any-date-picker-preset", presetPT.class)}
-                    onClick={() => this.selectPreset(preset)}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-            )}
-            {!this.timeOnly && (
-            <div
-              {...headerPT.attrs}
-              part={classNames("header", headerPT.part)}
-              class={classNames("any-date-picker-header", headerPT.class)}
-            >
-              <button
-                {...navPT.attrs}
-                type="button"
-                class="any-date-picker-nav"
-                aria-label={this.viewMode === "years" ? "Previous decade" : this.viewMode === "months" ? "Previous year" : "Previous month"}
-                onClick={() => this.goPrev()}
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                class={classNames("any-date-picker-title", titlePT.class)}
-                aria-label="Choose month and year"
-                onClick={() => this.cycleView()}
-              >
-                {this.titleLabel()}
-              </button>
-              <button
-                {...navPT.attrs}
-                type="button"
-                class="any-date-picker-nav"
-                aria-label={this.viewMode === "years" ? "Next decade" : this.viewMode === "months" ? "Next year" : "Next month"}
-                onClick={() => this.goNext()}
-              >
-                ›
-              </button>
-            </div>
-            )}
-
-            {!this.timeOnly && this.viewMode === "days" && (
-              <table
-              {...tablePT.attrs}
-              part={classNames("table", tablePT.part)}
-              class={classNames("any-date-picker-table", tablePT.class)}
-              role="grid"
-              aria-label={this.timeOnly ? "Choose a time" : this.selectionMode === "range" ? "Choose a date range" : "Choose a date"}
-              onMouseLeave={() => (this.hoverDate = null)}
-            >
-              <thead>
-                <tr>
-                  {this.weekdayLabels().map((label, index) => (
-                    <th
-                      {...weekdayPT.attrs}
-                      key={label + index}
-                      part={classNames("weekday", weekdayPT.part)}
-                      class={classNames("any-date-picker-weekday", weekdayPT.class)}
-                      scope="col"
+                {this.presets.map((preset) => {
+                  const active = this.isActivePreset(preset);
+                  return (
+                    <button
+                      {...presetPT.attrs}
+                      type="button"
+                      part={classNames("presetButton", presetPT.part)}
+                      class={classNames(
+                        "any-date-picker-preset",
+                        active && "any-date-picker-preset-active",
+                        presetPT.class
+                      )}
+                      aria-pressed={`${active}`}
+                      onClick={() => this.selectPreset(preset)}
                     >
-                      {label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {Array.from({ length: 6 }, (_, week) => (
-                  <tr key={week}>
-                    {this.calendarDays()
-                      .slice(week * 7, week * 7 + 7)
-                      .map((date) => {
-                        const selected = this.isSelected(date);
-                        const inRange = this.isInRange(date);
-                        const otherMonth =
-                          date.getMonth() !== this.viewDate.getMonth();
-                        return (
-                          <td key={dateKey(date)}>
-                            <button
-                              {...dayPT.attrs}
-                              {...(selected ? daySelectedPT.attrs : {})}
-                              type="button"
-                              part={classNames(
-                                "day",
-                                dayPT.part,
-                                selected ? "daySelected" : undefined,
-                                selected ? daySelectedPT.part : undefined,
-                                inRange ? "dayRange" : undefined,
-                                inRange ? dayRangePT.part : undefined
-                              )}
-                              class={classNames(
-                                "any-date-picker-day",
-                                dayPT.class,
-                                otherMonth && "any-date-picker-day-other",
-                                selected && "any-date-picker-day-selected",
-                                selected ? daySelectedPT.class : undefined,
-                                inRange && "any-date-picker-day-range",
-                                inRange ? dayRangePT.class : undefined,
-                                sameDay(date, new Date()) &&
-                                  "any-date-picker-day-today"
-                              )}
-                              disabled={this.isDisabledDate(date)}
-                              data-date={dateKey(date)}
-                              tabIndex={this.focusedDate && sameDay(date, this.focusedDate) ? 0 : -1}
-                              aria-label={this.formatDate(date)}
-                              aria-current={sameDay(date, new Date()) ? "date" : undefined}
-                              aria-selected={`${selected}`}
-                              onFocus={() => (this.focusedDate = date)}
-                              onKeyDown={(event) => this.handleDayKeyDown(event, date)}
-                              onMouseEnter={() => {
-                                if (
-                                  this.selectionMode === "range" &&
-                                  this.pendingStart &&
-                                  this.rangeValue().length < 2
-                                ) {
-                                  this.hoverDate = date;
-                                }
-                              }}
-                              onClick={() => this.selectDate(date)}
-                            >
-                              {date.getDate()}
-                            </button>
-                          </td>
-                        );
-                      })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            )}
-
-            {!this.timeOnly && this.viewMode === "months" && (
-              <div class="any-date-picker-grid any-date-picker-months">
-                {Array.from({ length: 12 }, (_, month) => (
-                  <button
-                    {...monthPT.attrs}
-                    type="button"
-                    part={classNames("monthButton", monthPT.part)}
-                    class={classNames(
-                      "any-date-picker-grid-item",
-                      monthPT.class,
-                      month === this.viewDate.getMonth() &&
-                        "any-date-picker-grid-item-active"
-                    )}
-                    aria-label={new Intl.DateTimeFormat(this.locale, {
-                      month: "long",
-                      year: "numeric",
-                    }).format(new Date(this.viewDate.getFullYear(), month, 1))}
-                    onClick={() => this.chooseMonth(month)}
-                  >
-                    {new Intl.DateTimeFormat(this.locale, {
-                      month: "short",
-                    }).format(new Date(2024, month, 1))}
-                  </button>
-                ))}
+                      {preset.label}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
-            {!this.timeOnly && this.viewMode === "years" && (
-              <div class="any-date-picker-grid any-date-picker-years">
-                {this.years().map((year) => (
-                  <button
-                    {...yearPT.attrs}
-                    type="button"
-                    part={classNames("yearButton", yearPT.part)}
-                    class={classNames(
-                      "any-date-picker-grid-item",
-                      yearPT.class,
-                      year === this.viewDate.getFullYear() &&
-                        "any-date-picker-grid-item-active"
-                    )}
-                    onClick={() => this.chooseYear(year)}
-                  >
-                    {year}
-                  </button>
-                ))}
+            {!this.timeOnly && (
+              <div
+                {...groupsPT.attrs}
+                part={classNames("groups", groupsPT.part)}
+                class={classNames("any-date-picker-groups", groupsPT.class)}
+              >
+                {months.map((month, index) =>
+                  this.renderGroup(month, index, months.length)
+                )}
               </div>
             )}
 
@@ -1005,6 +1332,7 @@ export class DatePicker {
                 <button
                   {...todayPT.attrs}
                   type="button"
+                  part={classNames("todayButton", todayPT.part)}
                   class={classNames("any-date-picker-action", todayPT.class)}
                   onClick={() => this.selectToday()}
                 >
@@ -1014,6 +1342,7 @@ export class DatePicker {
                 <button
                   {...clearPT.attrs}
                   type="button"
+                  part={classNames("clearButton", clearPT.part)}
                   class={classNames("any-date-picker-action", clearPT.class)}
                   onClick={() => this.clear()}
                 >
@@ -1021,30 +1350,24 @@ export class DatePicker {
                 </button>
               </div>
             )}
+
+            <div
+              {...footerContentPT.attrs}
+              part={classNames("footerContent", footerContentPT.part)}
+              class={classNames("any-date-picker-footer-content", footerContentPT.class)}
+              hidden={!this.hasFooterContent}
+            >
+              <slot name="footer" onSlotchange={this.onFooterSlotChange} />
+            </div>
           </div>
     );
   }
+
   render() {
     const rootPT = this.section("root");
     const inputPT = this.section("input");
-    const panelPT = this.section("panel");
-    const headerPT = this.section("header");
-    const titlePT = this.section("title");
-    const navPT = this.section("navButton");
-    const tablePT = this.section("table");
-    const weekdayPT = this.section("weekday");
-    const dayPT = this.section("day");
-    const daySelectedPT = this.section("daySelected");
-    const dayRangePT = this.section("dayRange");
-    const footerPT = this.section("footer");
-    const todayPT = this.section("todayButton");
-    const clearPT = this.section("clearButton");
-    const presetsPT = this.section("presets");
-    const presetPT = this.section("presetButton");
-    const timePT = this.section("time");
-    const timeSelectPT = this.section("timeSelect");
-    const monthPT = this.section("monthButton");
     const inlinePT = this.section("inline");
+    const helperPT = this.section("helper");
 
     return (
       <Host
@@ -1103,8 +1426,10 @@ export class DatePicker {
         )}
         {this.helperText && (
           <small
+            {...helperPT.attrs}
             id={`${this.inputId}-helper`}
-            class={classNames("any-date-picker-helper", this.invalid && "any-invalid-helper")}
+            part={classNames("helper", helperPT.part)}
+            class={classNames("any-date-picker-helper", this.invalid && "any-invalid-helper", helperPT.class)}
           >
             {this.helperText}
           </small>

@@ -1621,6 +1621,16 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "dateTemplate",
+        "type": "(meta: DatePickerDateMeta) => string | Node",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "(meta: DatePickerDateMeta) => string",
+          "Node"
+        ]
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -1732,6 +1742,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "numberOfMonths",
+        "type": "number",
+        "default": "1",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
         "name": "placeholder",
         "type": "string",
         "default": "\"Select a date\"",
@@ -1742,11 +1761,11 @@ export const COMPONENT_API = {
       },
       {
         "name": "presets",
-        "type": "DatePreset[]",
+        "type": "DatePickerPreset[]",
         "default": "[]",
         "optional": false,
         "values": [
-          "DatePreset[]"
+          "DatePickerPreset[]"
         ]
       },
       {
@@ -1797,6 +1816,15 @@ export const COMPONENT_API = {
       },
       {
         "name": "showTime",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "showWeek",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -1860,6 +1888,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ]
+      },
+      {
+        "name": "weekHeader",
+        "type": "string",
+        "default": "\"Wk\"",
+        "optional": false,
+        "values": [
+          "string"
         ]
       }
     ],

@@ -76,7 +76,8 @@ Every wrapper supports:
 `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyTree`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnySkeleton` and `AnyConfirmDialog`.
 
-`AnyDatePicker` supports `bind:value` and `bind:visible`; `AnyConfirmDialog` supports
+`AnyDatePicker` supports `bind:value` and `bind:visible`, and its children can fill the
+`footer` slot (`<div slot="footer">…</div>`); `AnyConfirmDialog` supports
 `bind:visible`. Dropdown and MultiSelect expose the controlled `isOpened` prop and `open()` /
 `close()` methods. Overlay animation names are shared (`showAnimation` / `hideAnimation`, default
 `fadeScaleIn` / `fadeScaleOut`).

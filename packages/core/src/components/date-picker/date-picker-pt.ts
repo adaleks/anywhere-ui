@@ -12,6 +12,10 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   input?: PTSection;
   /** The calendar panel. */
   panel?: PTSection;
+  /** The container of the month calendars. */
+  groups?: PTSection;
+  /** One month: its header and day grid. */
+  group?: PTSection;
   /** The panel header. */
   header?: PTSection;
   /** The month/year title. */
@@ -22,6 +26,10 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   table?: PTSection;
   /** A weekday label. */
   weekday?: PTSection;
+  /** The week number column header. */
+  weekHeader?: PTSection;
+  /** A week number cell. */
+  weekNumber?: PTSection;
   /** A day cell. */
   day?: PTSection;
   /** A selected day. */
@@ -34,6 +42,8 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   todayButton?: PTSection;
   /** The clear button. */
   clearButton?: PTSection;
+  /** The container of the custom footer slot. */
+  footerContent?: PTSection;
   /** Quick preset container. */
   presets?: PTSection;
   /** A quick preset button. */
@@ -46,4 +56,6 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   monthButton?: PTSection;
   /** A year picker option. */
   yearButton?: PTSection;
+  /** The helper or error message. */
+  helper?: PTSection;
 }

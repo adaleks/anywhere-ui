@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T15:17:16",
+  "timestamp": "2026-12-17T17:18:54",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3619,6 +3619,7 @@
         "data-table-filter-menu",
         "data-table-loading",
         "data-table-select-all",
+        "date-picker-p1-demo",
         "dialog-basic",
         "dialog-examples",
         "dialog-mobile",
@@ -3720,6 +3721,9 @@
           "any-button"
         ],
         "data-table-select-all": [
+          "any-button"
+        ],
+        "date-picker-p1-demo": [
           "any-button"
         ],
         "dialog-basic": [
@@ -7440,8 +7444,13 @@
       "encapsulation": "shadow",
       "tag": "any-date-picker",
       "readme": "# any-date-picker\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline\ncalendar.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "footer - Custom content rendered at the bottom of the calendar panel, below the Today and\nClear actions."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -7495,6 +7504,44 @@
           "values": [
             {
               "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dateTemplate",
+          "type": "(meta: DatePickerDateMeta) => string | Node",
+          "complexType": {
+            "original": "DatePickerDateTemplate",
+            "resolved": "(meta: DatePickerDateMeta) => string | Node",
+            "references": {
+              "DatePickerDateTemplate": {
+                "location": "import",
+                "path": "./date-picker-types",
+                "id": "src/components/date-picker/date-picker-types.ts::DatePickerDateTemplate",
+                "referenceLocation": "DatePickerDateTemplate"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Renders the content of every day button. It receives the day and its state and returns text,\na new DOM node, or `null` for the default day number.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "(meta: DatePickerDateMeta) => string"
+            },
+            {
+              "type": "Node"
             }
           ],
           "optional": false,
@@ -7876,6 +7923,35 @@
           "setter": false
         },
         {
+          "name": "numberOfMonths",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "number-of-months",
+          "reflectToAttr": false,
+          "docs": "Number of months shown side by side (1–12).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "1"
+            }
+          ],
+          "default": "1",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "complexType": {
@@ -7906,20 +7982,22 @@
         },
         {
           "name": "presets",
-          "type": "DatePreset[]",
+          "type": "DatePickerPreset[]",
           "complexType": {
-            "original": "DatePreset[]",
-            "resolved": "DatePreset[]",
+            "original": "DatePickerPreset[]",
+            "resolved": "DatePickerPreset[]",
             "references": {
-              "DatePreset": {
-                "location": "global",
-                "id": "global::DatePreset"
+              "DatePickerPreset": {
+                "location": "import",
+                "path": "./date-picker-types",
+                "id": "src/components/date-picker/date-picker-types.ts::DatePickerPreset",
+                "referenceLocation": "DatePickerPreset"
               }
             }
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "Quick presets shown above the calendar. In range mode a preset can provide an end date.",
+          "docs": "Quick presets shown above the calendar. In range mode a preset can provide an end date.\n`start` and `end` may be functions, so relative ranges are computed when the preset is clicked.",
           "docsTags": [
             {
               "name": "default",
@@ -7929,7 +8007,7 @@
           "default": "[]",
           "values": [
             {
-              "type": "DatePreset[]"
+              "type": "DatePickerPreset[]"
             }
           ],
           "optional": false,
@@ -8105,6 +8183,35 @@
           "attr": "show-time",
           "reflectToAttr": false,
           "docs": "Shows a time picker below the calendar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showWeek",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-week",
+          "reflectToAttr": false,
+          "docs": "Shows the ISO 8601 week number in front of every calendar row.",
           "docsTags": [
             {
               "name": "default",
@@ -8315,9 +8422,127 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "weekHeader",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "week-header",
+          "reflectToAttr": false,
+          "docs": "Header of the week number column.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Wk\""
+            }
+          ],
+          "default": "\"Wk\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
-      "methods": [],
+      "methods": [
+        {
+          "name": "clear",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "clear() => Promise<void>",
+          "parameters": [],
+          "docs": "Clears the selected value.",
+          "docsTags": []
+        },
+        {
+          "name": "hide",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "hide() => Promise<void>",
+          "parameters": [],
+          "docs": "Closes the calendar.",
+          "docsTags": []
+        },
+        {
+          "name": "show",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "show() => Promise<void>",
+          "parameters": [],
+          "docs": "Opens the calendar.",
+          "docsTags": []
+        },
+        {
+          "name": "toggle",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "toggle() => Promise<void>",
+          "parameters": [],
+          "docs": "Toggles the calendar.",
+          "docsTags": []
+        }
+      ],
       "events": [
         {
           "event": "valueChange",
@@ -8355,7 +8580,12 @@
       ],
       "listeners": [],
       "styles": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "footer",
+          "docs": "Custom content rendered at the bottom of the calendar panel, below the Today and\nClear actions."
+        }
+      ],
       "parts": [],
       "states": [],
       "dependents": [
@@ -8365,6 +8595,7 @@
         "date-picker-locale",
         "date-picker-minmax",
         "date-picker-p0-demo",
+        "date-picker-p1-demo",
         "date-picker-range"
       ],
       "dependencies": [
@@ -8390,6 +8621,9 @@
           "any-date-picker"
         ],
         "date-picker-p0-demo": [
+          "any-date-picker"
+        ],
+        "date-picker-p1-demo": [
           "any-date-picker"
         ],
         "date-picker-range": [
@@ -28053,6 +28287,7 @@
         "date-picker-locale",
         "date-picker-minmax",
         "date-picker-p0-demo",
+        "date-picker-p1-demo",
         "date-picker-range",
         "dialog-basic",
         "dialog-examples",
@@ -28329,6 +28564,9 @@
           "app-code"
         ],
         "date-picker-p0-demo": [
+          "app-code"
+        ],
+        "date-picker-p1-demo": [
           "app-code"
         ],
         "date-picker-range": [
@@ -29653,6 +29891,7 @@
         "date-picker-locale",
         "date-picker-minmax",
         "date-picker-p0-demo",
+        "date-picker-p1-demo",
         "date-picker-range",
         "dialog-basic",
         "dialog-examples",
@@ -29920,6 +30159,9 @@
           "app-docsectiontext"
         ],
         "date-picker-p0-demo": [
+          "app-docsectiontext"
+        ],
+        "date-picker-p1-demo": [
           "app-docsectiontext"
         ],
         "date-picker-range": [
@@ -32943,6 +33185,7 @@
       "filePath": "src/components/app-showcase/pages/confirm-dialog/confirm-dialog-mobile/confirm-dialog-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "confirm-dialog-mobile",
+      "readme": "# confirm-dialog-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -35237,6 +35480,94 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-p1-demo/date-picker-p1-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-p1-demo",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-date-picker",
+        "any-button",
+        "app-docsectiontext",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "date-picker-p1-demo": [
+          "any-date-picker",
+          "any-button",
+          "app-docsectiontext",
+          "app-code"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/date-picker/date-picker-range/date-picker-range.tsx",
       "encapsulation": "scoped",
       "tag": "date-picker-range",
@@ -35445,6 +35776,7 @@
       "filePath": "src/components/app-showcase/pages/dialog/dialog-mobile/dialog-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "dialog-mobile",
+      "readme": "# dialog-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -42705,8 +43037,18 @@
       "docstring": "Pass Through options for the context menu.",
       "path": "src/components/contextmenu/contextmenu-pt.ts"
     },
+    "src/components/date-picker/date-picker-types.ts::DatePickerPreset": {
+      "declaration": "export interface DatePickerPreset {\n  label: string;\n  start: DatePickerPresetDate;\n  end?: DatePickerPresetDate;\n}",
+      "docstring": "A quick preset shown above the calendar. `start` and `end` may be functions, so relative ranges\n(\"Last 7 days\") are computed when the preset is clicked instead of when the page loads.",
+      "path": "src/components/date-picker/date-picker-types.ts"
+    },
+    "src/components/date-picker/date-picker-types.ts::DatePickerDateTemplate": {
+      "declaration": "(meta: DatePickerDateMeta) => string | Node | null | undefined",
+      "docstring": "",
+      "path": "src/components/date-picker/date-picker-types.ts"
+    },
     "src/components/date-picker/date-picker-pt.ts::AnyDatePickerPassThroughOptions": {
-      "declaration": "export interface AnyDatePickerPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** The inline calendar wrapper. */\n  inline?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The calendar panel. */\n  panel?: PTSection;\n  /** The panel header. */\n  header?: PTSection;\n  /** The month/year title. */\n  title?: PTSection;\n  /** Previous/next navigation buttons. */\n  navButton?: PTSection;\n  /** The calendar table. */\n  table?: PTSection;\n  /** A weekday label. */\n  weekday?: PTSection;\n  /** A day cell. */\n  day?: PTSection;\n  /** A selected day. */\n  daySelected?: PTSection;\n  /** A day inside the selected range. */\n  dayRange?: PTSection;\n  /** The footer with today/clear actions. */\n  footer?: PTSection;\n  /** The today button. */\n  todayButton?: PTSection;\n  /** The clear button. */\n  clearButton?: PTSection;\n  /** Quick preset container. */\n  presets?: PTSection;\n  /** A quick preset button. */\n  presetButton?: PTSection;\n  /** The time controls container. */\n  time?: PTSection;\n  /** An hour or minute select. */\n  timeSelect?: PTSection;\n  /** A month picker option. */\n  monthButton?: PTSection;\n  /** A year picker option. */\n  yearButton?: PTSection;\n}",
+      "declaration": "export interface AnyDatePickerPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** The inline calendar wrapper. */\n  inline?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The calendar panel. */\n  panel?: PTSection;\n  /** The container of the month calendars. */\n  groups?: PTSection;\n  /** One month: its header and day grid. */\n  group?: PTSection;\n  /** The panel header. */\n  header?: PTSection;\n  /** The month/year title. */\n  title?: PTSection;\n  /** Previous/next navigation buttons. */\n  navButton?: PTSection;\n  /** The calendar table. */\n  table?: PTSection;\n  /** A weekday label. */\n  weekday?: PTSection;\n  /** The week number column header. */\n  weekHeader?: PTSection;\n  /** A week number cell. */\n  weekNumber?: PTSection;\n  /** A day cell. */\n  day?: PTSection;\n  /** A selected day. */\n  daySelected?: PTSection;\n  /** A day inside the selected range. */\n  dayRange?: PTSection;\n  /** The footer with today/clear actions. */\n  footer?: PTSection;\n  /** The today button. */\n  todayButton?: PTSection;\n  /** The clear button. */\n  clearButton?: PTSection;\n  /** The container of the custom footer slot. */\n  footerContent?: PTSection;\n  /** Quick preset container. */\n  presets?: PTSection;\n  /** A quick preset button. */\n  presetButton?: PTSection;\n  /** The time controls container. */\n  time?: PTSection;\n  /** An hour or minute select. */\n  timeSelect?: PTSection;\n  /** A month picker option. */\n  monthButton?: PTSection;\n  /** A year picker option. */\n  yearButton?: PTSection;\n  /** The helper or error message. */\n  helper?: PTSection;\n}",
       "docstring": "Pass Through options for the date picker.",
       "path": "src/components/date-picker/date-picker-pt.ts"
     },

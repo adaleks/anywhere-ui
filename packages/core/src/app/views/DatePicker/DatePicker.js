@@ -20,6 +20,10 @@ export default class extends AbstractView {
       { id: "time-only", label: "Time only", component: "date-picker-p0-demo" },
       { id: "month-year", label: "Month and year", component: "date-picker-p0-demo" },
       { id: "inline", label: "Inline", component: "date-picker-p0-demo" },
+      { id: "multiple-months", label: "Multiple months", component: "date-picker-p1-demo" },
+      { id: "week-numbers", label: "Week numbers", component: "date-picker-p1-demo" },
+      { id: "date-template", label: "Date template", component: "date-picker-p1-demo" },
+      { id: "footer-template", label: "Footer template", component: "date-picker-p1-demo" },
       { id: "presets", label: "Presets", component: "date-picker-p0-demo" },
       { id: "keyboard", label: "Keyboard", component: "date-picker-p0-demo" },
       {

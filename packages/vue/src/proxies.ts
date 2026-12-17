@@ -329,6 +329,10 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__
   'timeOnly',
   'hourFormat',
   'presets',
+  'numberOfMonths',
+  'showWeek',
+  'weekHeader',
+  'dateTemplate',
   'inputId',
   'ariaLabel',
   'anyStyle',
@@ -1506,6 +1510,12 @@ export const DatePickerMinmax: StencilVueComponent<JSX.DatePickerMinmax> = /*@__
 
 
 export const DatePickerP0Demo: StencilVueComponent<JSX.DatePickerP0Demo> = /*@__PURE__*/ defineContainer<JSX.DatePickerP0Demo>('date-picker-p0-demo', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DatePickerP1Demo: StencilVueComponent<JSX.DatePickerP1Demo> = /*@__PURE__*/ defineContainer<JSX.DatePickerP1Demo>('date-picker-p1-demo', undefined, [
   'textId',
   'textTitle'
 ]);

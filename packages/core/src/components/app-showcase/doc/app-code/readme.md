@@ -81,6 +81,7 @@
  - [date-picker-locale](../../pages/date-picker/date-picker-locale)
  - [date-picker-minmax](../../pages/date-picker/date-picker-minmax)
  - [date-picker-p0-demo](../../pages/date-picker/date-picker-p0-demo)
+ - [date-picker-p1-demo](../../pages/date-picker/date-picker-p1-demo)
  - [date-picker-range](../../pages/date-picker/date-picker-range)
  - [dialog-basic](../../pages/dialog/dialog-basic)
  - [dialog-examples](../../pages/dialog/dialog-examples)
@@ -242,6 +243,7 @@ graph TD;
   date-picker-locale --> app-code
   date-picker-minmax --> app-code
   date-picker-p0-demo --> app-code
+  date-picker-p1-demo --> app-code
   date-picker-range --> app-code
   dialog-basic --> app-code
   dialog-examples --> app-code

@@ -102,7 +102,7 @@ for (const [name, tag, path] of audited) {
       "any-progress-bar",
     ]);
     if (strictDemoTags.has(tag)) {
-      const js = source.match(/javascript:\s*`([\s\S]*?)`,\s*\n  \};/)?.[1]?.trim() || "";
+      const js = source.match(/javascript:\s*`([\s\S]*?)`,?\s*\n\s*\};/)?.[1]?.trim() || "";
       const html = source.match(/html:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";      const basic = source.match(/basic:\s*`([\s\S]*?)`/)?.[1]?.trim() || "";
       if (!basic || basic === html || basic.length >= html.length) {
         problems.push(`${name}: ${file} needs a short basic and a fuller html example`);

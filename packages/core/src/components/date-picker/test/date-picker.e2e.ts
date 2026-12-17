@@ -213,4 +213,124 @@ test.describe("any-date-picker", () => {
     await picker.locator('select[aria-label="Hour"]').selectOption("3");
     await expect(picker.locator(".any-date-picker-input")).toHaveValue(/03:30 PM/);
     expect(await picker.evaluate((el: any) => el.value.getHours())).toBe(15);
-  });});
+  });
+
+  const focusedDate = (page: any) =>
+    page.evaluate(() =>
+      document.querySelector("any-date-picker").shadowRoot.activeElement?.getAttribute("data-date")
+    );
+
+  test("selects a range across two months without moving the view", async ({ page }) => {
+    await setup(page, { selectionMode: "range", numberOfMonths: 2, locale: "en-US", value: null });
+    const picker = page.locator("any-date-picker");
+    await picker.locator(".any-date-picker-input").click();
+
+    const titles = picker.locator(".any-date-picker-title");
+    await expect(titles).toHaveCount(2);
+    const first = await titles.first().textContent();
+    await picker.locator(".any-date-picker-day").filter({ hasText: /^20$/ }).first().click();
+    const second = picker.locator(".any-date-picker-group").nth(1);
+    await second.locator(".any-date-picker-day").filter({ hasText: /^5$/ }).hover();
+    await expect(picker.locator(".any-date-picker-day-range").first()).toBeVisible();
+    await second.locator(".any-date-picker-day").filter({ hasText: /^5$/ }).click();
+
+    await expect(picker.locator(".any-date-picker-panel")).toBeHidden();
+    expect(await picker.evaluate((el: any) => el.value.map((date: Date) => date.getDate()))).toEqual([20, 5]);
+    await picker.locator(".any-date-picker-input").click();
+    await expect(titles.first()).toHaveText(first);
+  });
+
+  test("moves keyboard focus across months, years and month ends", async ({ page }) => {
+    await setup(page, { numberOfMonths: 2, value: new Date(2024, 0, 31) });
+    const picker = page.locator("any-date-picker");
+    await picker.locator(".any-date-picker-input").click();
+    await expect.poll(() => focusedDate(page)).toBe("2024-0-31");
+
+    // Jan 31 + 1 month is the last day of February, not March 2.
+    await page.keyboard.press("PageDown");
+    await expect.poll(() => focusedDate(page)).toBe("2024-1-29");
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => focusedDate(page)).toBe("2024-2-1");
+    await expect(picker.locator(".any-date-picker-title").nth(1)).toHaveText(/March 2024/);
+    await page.keyboard.press("Shift+PageUp");
+    await expect.poll(() => focusedDate(page)).toBe("2023-2-1");
+    await expect(picker.locator('.any-date-picker-day[tabindex="0"]')).toHaveCount(1);
+  });
+
+  test("skips disabled days with the arrow keys", async ({ page }) => {
+    await setup(page, { value: new Date(2024, 5, 14) });
+    const picker = page.locator("any-date-picker");
+    // Functions do not survive evaluate() arguments, so the predicate is set in the page.
+    await picker.evaluate((el: any) => {
+      el.disabledDates = (date: Date) => date.getDay() === 0 || date.getDay() === 6;
+    });
+    await picker.locator(".any-date-picker-input").click();
+    await expect.poll(() => focusedDate(page)).toBe("2024-5-14");
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => focusedDate(page)).toBe("2024-5-17");
+  });
+
+  test("previews a range end with the keyboard", async ({ page }) => {
+    await setup(page, { selectionMode: "range", value: null, inline: true });
+    const picker = page.locator("any-date-picker");
+    await picker.locator('[data-date="2024-5-10"]').click();
+    await page.keyboard.press("ArrowDown");
+    await expect(picker.locator(".any-date-picker-day-range")).toHaveCount(6);
+    await page.keyboard.press("Enter");
+    expect(await picker.evaluate((el: any) => el.value.map((date: Date) => date.getDate()))).toEqual([10, 17]);
+  });
+
+  test("moves between months in the month grid with the arrow keys", async ({ page }) => {
+    await setup(page, { view: "month", locale: "en-US" });
+    const picker = page.locator("any-date-picker");
+    await picker.locator(".any-date-picker-input").click();
+    const june = picker.locator(".any-date-picker-grid-item", { hasText: "Jun" });
+    await expect(june).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(picker.locator(".any-date-picker-grid-item", { hasText: "Sep" })).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("Enter");
+    expect(await picker.evaluate((el: any) => el.value.getMonth())).toBe(7);
+  });
+
+  test("shows week numbers, a day template and footer content", async ({ page }) => {
+    await page.setContent(
+      '<any-date-picker><button slot="footer" id="done">Done</button></any-date-picker>'
+    );
+    await page.evaluate(() => {
+      const picker = document.querySelector("any-date-picker") as any;
+      picker.value = new Date(2024, 5, 10);
+      picker.showWeek = true;
+      picker.firstDayOfWeek = 1;
+      picker.dateTemplate = ({ day, otherMonth }: any) => {
+        if (otherMonth || day !== 12) return null;
+        const mark = document.createElement("span");
+        mark.className = "event-dot";
+        mark.textContent = "12";
+        return mark;
+      };
+      document.getElementById("done").addEventListener("click", () => picker.hide());
+    });
+    const picker = page.locator("any-date-picker");
+    await expect(picker).toHaveClass(/hydrated/);
+    await picker.locator(".any-date-picker-input").click();
+
+    await expect(picker.locator(".any-date-picker-week-number").first()).toHaveText("22");
+    await expect(picker.locator('[data-date="2024-5-12"] .event-dot')).toBeVisible();
+    await expect(picker.locator(".any-date-picker-footer-content")).toBeVisible();
+    await page.locator("#done").click();
+    await expect(picker.locator(".any-date-picker-panel")).toBeHidden();
+  });
+
+  test("keeps two months inside a 320px viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await setup(page, { numberOfMonths: 2, showWeek: true });
+    const picker = page.locator("any-date-picker");
+    await picker.locator(".any-date-picker-input").click();
+    await expect(picker.locator(".any-date-picker-panel")).toBeVisible();
+    await expect(picker.locator(".any-date-picker-table")).toHaveCount(2);
+    const box = await picker.locator(".any-date-picker-panel").boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  });
+});
