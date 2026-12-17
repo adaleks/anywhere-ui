@@ -155,6 +155,7 @@ export const AnyButton: StencilVueComponent<JSX.AnyButton> = /*@__PURE__*/ defin
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'aOnClick',
   'aOnFocus',
   'aOnBlur'
@@ -572,6 +573,7 @@ export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputTex
   'invalid',
   'helperText',
   'autocomplete',
+  'deviceMode',
   'valueChange'
 ], [
   'valueChange'
@@ -599,6 +601,7 @@ export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.Any
   'inputWrapperClass',
   'pt',
   'unstyled',
+  'deviceMode',
   'value',
   'aOnBlur',
   'aOnFocus',
@@ -1235,6 +1238,12 @@ export const ButtonIconStyles: StencilVueComponent<JSX.ButtonIconStyles> = /*@__
 ]);
 
 
+export const ButtonMobile: StencilVueComponent<JSX.ButtonMobile> = /*@__PURE__*/ defineContainer<JSX.ButtonMobile>('button-mobile', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const ButtonSeverities: StencilVueComponent<JSX.ButtonSeverities> = /*@__PURE__*/ defineContainer<JSX.ButtonSeverities>('button-severities', undefined, [
   'textId',
   'textTitle'
@@ -1643,6 +1652,12 @@ export const InputTextIcons: StencilVueComponent<JSX.InputTextIcons> = /*@__PURE
 ]);
 
 
+export const InputTextMobile: StencilVueComponent<JSX.InputTextMobile> = /*@__PURE__*/ defineContainer<JSX.InputTextMobile>('input-text-mobile', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const InputTextareaAutoResize: StencilVueComponent<JSX.InputTextareaAutoResize> = /*@__PURE__*/ defineContainer<JSX.InputTextareaAutoResize>('input-textarea-auto-resize', undefined, [
   'textId',
   'textTitle'
@@ -1662,6 +1677,12 @@ export const InputTextareaDisabled: StencilVueComponent<JSX.InputTextareaDisable
 
 
 export const InputTextareaFloatLabel: StencilVueComponent<JSX.InputTextareaFloatLabel> = /*@__PURE__*/ defineContainer<JSX.InputTextareaFloatLabel>('input-textarea-float-label', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const InputTextareaMobile: StencilVueComponent<JSX.InputTextareaMobile> = /*@__PURE__*/ defineContainer<JSX.InputTextareaMobile>('input-textarea-mobile', undefined, [
   'textId',
   'textTitle'
 ]);

@@ -26,6 +26,7 @@ export const SECTIONS = [
       { key: "disabled", type: "toggle", value: false },
       { key: "loading", type: "toggle", value: false },
       { key: "ripple", type: "toggle", value: true },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {
@@ -42,6 +43,7 @@ export const SECTIONS = [
       { key: "floatLabel", type: "toggle", value: true },
       { key: "disabled", type: "toggle", value: false },
       { key: "readonly", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {
@@ -57,6 +59,7 @@ export const SECTIONS = [
       { key: "placeholder", type: "text", value: "Message" },
       { key: "autoResize", type: "toggle", value: true },
       { key: "disabled", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {

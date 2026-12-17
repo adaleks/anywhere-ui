@@ -284,7 +284,7 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
+  inputs: ['anyStyle', 'badge', 'badgeClass', 'deviceMode', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
   methods: ['getButtonRef', 'resetRipple']
 })
 @Component({
@@ -292,7 +292,7 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'badge', 'badgeClass', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
+  inputs: ['anyStyle', 'badge', 'badgeClass', 'deviceMode', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
   outputs: ['aOnClick', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -835,7 +835,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 
 
 @ProxyCmp({
-  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   methods: ['getInputRef']
 })
 @Component({
@@ -843,7 +843,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   outputs: ['valueChange'],
   standalone: false
 })
@@ -868,7 +868,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
 
 
 @ProxyCmp({
-  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
+  inputs: ['autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   methods: ['setFocus', 'getInputElement']
 })
 @Component({
@@ -876,7 +876,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['autoResize', 'autocapitalize', 'cols', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
+  inputs: ['autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   outputs: ['aOnBlur', 'aOnFocus', 'aOnResize', 'aOnInput', 'valueChange'],
   standalone: false
 })
@@ -2224,6 +2224,29 @@ export class ButtonIconStyles {
 
 
 export declare interface ButtonIconStyles extends Components.ButtonIconStyles {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'button-mobile',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class ButtonMobile {
+  protected el: HTMLButtonMobileElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface ButtonMobile extends Components.ButtonMobile {}
 
 
 @ProxyCmp({
@@ -3837,6 +3860,29 @@ export declare interface InputTextIcons extends Components.InputTextIcons {}
   inputs: ['textId', 'textTitle']
 })
 @Component({
+  selector: 'input-text-mobile',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class InputTextMobile {
+  protected el: HTMLInputTextMobileElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface InputTextMobile extends Components.InputTextMobile {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
   selector: 'input-textarea-auto-resize',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
@@ -3923,6 +3969,29 @@ export class InputTextareaFloatLabel {
 
 
 export declare interface InputTextareaFloatLabel extends Components.InputTextareaFloatLabel {}
+
+
+@ProxyCmp({
+  inputs: ['textId', 'textTitle']
+})
+@Component({
+  selector: 'input-textarea-mobile',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['textId', 'textTitle'],
+  standalone: false
+})
+export class InputTextareaMobile {
+  protected el: HTMLInputTextareaMobileElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface InputTextareaMobile extends Components.InputTextareaMobile {}
 
 
 @ProxyCmp({

@@ -830,3 +830,25 @@
     border-color: transparent;
   }
 }
+
+// Mobile presentation (deviceMode). The mobile scope switches --buttonPadding,
+// --buttonIconOnlyWidth and --fontSize to the touch values; the button also
+// reaches the touch target whatever its size class. Unstyled buttons keep no
+// touch sizing (the reset sheet neutralises the rest).
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-button {
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-button.any-button-icon-only {
+    min-width: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-button.any-button-icon-only.any-button-rounded {
+    height: var(--buttonIconOnlyWidth);
+  }
+
+  .any-fluid .any-button-icon-only {
+    width: var(--buttonIconOnlyWidth);
+  }
+}

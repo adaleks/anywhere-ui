@@ -8,6 +8,7 @@ import {
   EventEmitter,
   Watch,
   Method,
+  State,
 } from "@stencil/core";
 import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
@@ -22,6 +23,11 @@ import {
 } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { AnyButtonPassThroughOptions } from "./button-pt";
 
 /**
@@ -139,6 +145,22 @@ export class AnyButton {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch
+   * target and 16px text), `desktop` the theme sizes and `auto` follows the
+   * viewport and touch input. Inherits the closest ancestor's `deviceMode`, then
+   * the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  /**
    * Callback to execute when button is clicked.
    */
   @Event() aOnClick?: EventEmitter;
@@ -160,6 +182,11 @@ export class AnyButton {
         this.renderIcon(icon);
       }
     );
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
   }
 
   @Watch("unstyled")
@@ -188,6 +215,14 @@ export class AnyButton {
       this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasContentSlot = !!this.element.querySelector('[slot="content"]');
     this.loadIcons();
+  }
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
   }
 
   componentDidLoad() {
@@ -277,7 +312,11 @@ export class AnyButton {
   render() {
     const ptContext = {
       props: this,
-      state: { disabled: this.disabled, loading: this.loading },
+      state: {
+        disabled: this.disabled,
+        loading: this.loading,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -321,7 +360,10 @@ export class AnyButton {
     );
 
     return (
-      <Host class={classNames("any-element", this.isUnstyled && "any-unstyled")}>
+      <Host
+        class={classNames("any-element", this.isUnstyled && "any-unstyled")}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div style={{ display: "none" }}>
           <slot name="content" />
         </div>

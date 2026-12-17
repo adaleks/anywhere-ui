@@ -9,6 +9,7 @@
     loading = false,
     styleClass,
     badge,
+    deviceMode,
     onAOnClick,
     children,
     ...rest
@@ -17,7 +18,7 @@
 
 <AnyElement
   tag="any-button"
-  props={{ label, icon, iconPos, disabled, loading, styleClass, badge }}
+  props={{ label, icon, iconPos, disabled, loading, styleClass, badge, deviceMode }}
   events={{ aOnClick: onAOnClick }}
   {...rest}
 >

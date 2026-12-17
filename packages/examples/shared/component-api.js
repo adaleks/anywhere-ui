@@ -631,6 +631,17 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -3125,6 +3136,17 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -3345,6 +3367,17 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "number"
+        ]
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
         ]
       },
       {

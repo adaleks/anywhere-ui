@@ -33,7 +33,7 @@ export class InputTextIcons {
 
     html: `
 
-<div class="full-card flex justify-content-center gap-3">
+<div class="full-card flex flex-wrap justify-content-center gap-3">
     <span>
         <any-input-text id="inputTextIconsLeft">
             <i slot="iconLeft"
@@ -84,7 +84,7 @@ inputTextIconsRight.addEventListener("valueChange", (event) => {
               .any-input-icon-left or .any-input-icon-right class.
             </p>
           </app-docsectiontext>
-          <div class="full-card flex justify-content-center gap-3">
+          <div class="full-card flex flex-wrap justify-content-center gap-3">
             <span>
               <any-input-text
                 id="inputTextIconsLeft"

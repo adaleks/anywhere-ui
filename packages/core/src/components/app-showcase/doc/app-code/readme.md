@@ -39,6 +39,7 @@
  - [button-badges](../../pages/button/button-badges)
  - [button-basic](../../pages/button/button-basic)
  - [button-icon-styles](../../pages/button/button-icon-styles)
+ - [button-mobile](../../pages/button/button-mobile)
  - [button-severities](../../pages/button/button-severities)
  - [button-sizes](../../pages/button/button-sizes)
  - [button-styles](../../pages/button/button-styles)
@@ -107,10 +108,12 @@
  - [input-text-disabled](../../pages/input-text/input-text-disabled)
  - [input-text-float-label](../../pages/input-text/input-text-float-label)
  - [input-text-icons](../../pages/input-text/input-text-icons)
+ - [input-text-mobile](../../pages/input-text/input-text-mobile)
  - [input-textarea-auto-resize](../../pages/input-textarea/input-textarea-auto-resize)
  - [input-textarea-basic](../../pages/input-textarea/input-textarea-basic)
  - [input-textarea-disabled](../../pages/input-textarea/input-textarea-disabled)
  - [input-textarea-float-label](../../pages/input-textarea/input-textarea-float-label)
+ - [input-textarea-mobile](../../pages/input-textarea/input-textarea-mobile)
  - [listbox-basic](../../pages/listbox/listbox-basic)
  - [listbox-disabled](../../pages/listbox/listbox-disabled)
  - [listbox-filter](../../pages/listbox/listbox-filter)
@@ -194,6 +197,7 @@ graph TD;
   button-badges --> app-code
   button-basic --> app-code
   button-icon-styles --> app-code
+  button-mobile --> app-code
   button-severities --> app-code
   button-sizes --> app-code
   button-styles --> app-code
@@ -262,10 +266,12 @@ graph TD;
   input-text-disabled --> app-code
   input-text-float-label --> app-code
   input-text-icons --> app-code
+  input-text-mobile --> app-code
   input-textarea-auto-resize --> app-code
   input-textarea-basic --> app-code
   input-textarea-disabled --> app-code
   input-textarea-float-label --> app-code
+  input-textarea-mobile --> app-code
   listbox-basic --> app-code
   listbox-disabled --> app-code
   listbox-filter --> app-code

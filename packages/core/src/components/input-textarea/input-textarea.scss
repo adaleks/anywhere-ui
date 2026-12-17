@@ -27,3 +27,12 @@
 .any-input-textarea-helper.any-invalid-helper {
   color: var(--error-color, #dc3545);
 }
+
+// Mobile presentation (deviceMode): the shared input skin gives the touch
+// padding, 16px text and touch target; longer text reads better with more
+// line height. Unstyled textareas keep the native look.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-inputtextarea {
+    line-height: 1.5;
+  }
+}

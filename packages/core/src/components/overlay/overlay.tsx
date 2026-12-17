@@ -176,7 +176,8 @@ export class AnyOverlay {
   private drag?: { id: number; startY: number; startTime: number; offset: number };
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
-    (mode) => this.applyDeviceMode(mode)
+    (mode) => this.applyDeviceMode(mode),
+    () => this.element
   );
 
   @Watch("visible")
@@ -195,7 +196,7 @@ export class AnyOverlay {
 
   @Watch("deviceMode")
   deviceModeChanged() {
-    this.deviceModeController.update();
+    this.deviceModeController.overrideChanged();
   }
 
   @Watch("unstyled")

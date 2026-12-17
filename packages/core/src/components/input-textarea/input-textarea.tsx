@@ -8,6 +8,7 @@ import {
   Method,
   Event,
   EventEmitter,
+  State,
 } from "@stencil/core";
 import { Attributes, inheritAttributes, raf } from "../../utils/helpers";
 import { TextareaChangeEventDetail } from "./input-textarea-interface";
@@ -19,6 +20,11 @@ import {
   splitPT,
 } from "../../utils/pt";
 import type { AnyInputTextareaPassThroughOptions } from "./input-textarea-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 /**
  * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
@@ -131,6 +137,27 @@ export class InputTextarea {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch
+   * target and 16px text, which keeps iOS from zooming into the textarea),
+   * `desktop` the theme sizes and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  /**
    * The value of the textarea.
    */
   @Prop({ mutable: true }) value?: string | null = "";
@@ -206,7 +233,12 @@ export class InputTextarea {
     if (this.autoResize) raf(() => this.resize());
   }
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     this.resizeOb?.disconnect();
   }
 
@@ -287,6 +319,7 @@ export class InputTextarea {
         disabled: this.disabled,
         readonly: this.readonly,
         autoResize: this.autoResize,
+        deviceMode: this.resolvedDeviceMode,
       },
       instance: this,
     };
@@ -305,7 +338,10 @@ export class InputTextarea {
     );
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}

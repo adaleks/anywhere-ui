@@ -78,6 +78,7 @@ import { BreadcrumbIcons as BreadcrumbIconsElement, defineCustomElement as defin
 import { ButtonBadges as ButtonBadgesElement, defineCustomElement as defineButtonBadges } from '@anywhere-ui/core/dist/components/button-badges.js';
 import { ButtonBasic as ButtonBasicElement, defineCustomElement as defineButtonBasic } from '@anywhere-ui/core/dist/components/button-basic.js';
 import { ButtonIconStyles as ButtonIconStylesElement, defineCustomElement as defineButtonIconStyles } from '@anywhere-ui/core/dist/components/button-icon-styles.js';
+import { ButtonMobile as ButtonMobileElement, defineCustomElement as defineButtonMobile } from '@anywhere-ui/core/dist/components/button-mobile.js';
 import { ButtonSeverities as ButtonSeveritiesElement, defineCustomElement as defineButtonSeverities } from '@anywhere-ui/core/dist/components/button-severities.js';
 import { ButtonSizes as ButtonSizesElement, defineCustomElement as defineButtonSizes } from '@anywhere-ui/core/dist/components/button-sizes.js';
 import { ButtonStyles as ButtonStylesElement, defineCustomElement as defineButtonStyles } from '@anywhere-ui/core/dist/components/button-styles.js';
@@ -146,10 +147,12 @@ import { InputTextBasic as InputTextBasicElement, defineCustomElement as defineI
 import { InputTextDisabled as InputTextDisabledElement, defineCustomElement as defineInputTextDisabled } from '@anywhere-ui/core/dist/components/input-text-disabled.js';
 import { InputTextFloatLabel as InputTextFloatLabelElement, defineCustomElement as defineInputTextFloatLabel } from '@anywhere-ui/core/dist/components/input-text-float-label.js';
 import { InputTextIcons as InputTextIconsElement, defineCustomElement as defineInputTextIcons } from '@anywhere-ui/core/dist/components/input-text-icons.js';
+import { InputTextMobile as InputTextMobileElement, defineCustomElement as defineInputTextMobile } from '@anywhere-ui/core/dist/components/input-text-mobile.js';
 import { InputTextareaAutoResize as InputTextareaAutoResizeElement, defineCustomElement as defineInputTextareaAutoResize } from '@anywhere-ui/core/dist/components/input-textarea-auto-resize.js';
 import { InputTextareaBasic as InputTextareaBasicElement, defineCustomElement as defineInputTextareaBasic } from '@anywhere-ui/core/dist/components/input-textarea-basic.js';
 import { InputTextareaDisabled as InputTextareaDisabledElement, defineCustomElement as defineInputTextareaDisabled } from '@anywhere-ui/core/dist/components/input-textarea-disabled.js';
 import { InputTextareaFloatLabel as InputTextareaFloatLabelElement, defineCustomElement as defineInputTextareaFloatLabel } from '@anywhere-ui/core/dist/components/input-textarea-float-label.js';
+import { InputTextareaMobile as InputTextareaMobileElement, defineCustomElement as defineInputTextareaMobile } from '@anywhere-ui/core/dist/components/input-textarea-mobile.js';
 import { ListboxBasic as ListboxBasicElement, defineCustomElement as defineListboxBasic } from '@anywhere-ui/core/dist/components/listbox-basic.js';
 import { ListboxDisabled as ListboxDisabledElement, defineCustomElement as defineListboxDisabled } from '@anywhere-ui/core/dist/components/listbox-disabled.js';
 import { ListboxFilter as ListboxFilterElement, defineCustomElement as defineListboxFilter } from '@anywhere-ui/core/dist/components/listbox-filter.js';
@@ -1221,6 +1224,17 @@ export const ButtonIconStyles: StencilReactComponent<ButtonIconStylesElement, Bu
     defineCustomElement: defineButtonIconStyles,
 });
 
+export type ButtonMobileEvents = NonNullable<unknown>;
+
+export const ButtonMobile: StencilReactComponent<ButtonMobileElement, ButtonMobileEvents, Components.ButtonMobile> = /*@__PURE__*/ createComponent<ButtonMobileElement, ButtonMobileEvents, Components.ButtonMobile>({
+    tagName: 'button-mobile',
+    elementClass: ButtonMobileElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as ButtonMobileEvents,
+    defineCustomElement: defineButtonMobile,
+});
+
 export type ButtonSeveritiesEvents = NonNullable<unknown>;
 
 export const ButtonSeverities: StencilReactComponent<ButtonSeveritiesElement, ButtonSeveritiesEvents, Components.ButtonSeverities> = /*@__PURE__*/ createComponent<ButtonSeveritiesElement, ButtonSeveritiesEvents, Components.ButtonSeverities>({
@@ -1997,6 +2011,17 @@ export const InputTextIcons: StencilReactComponent<InputTextIconsElement, InputT
     defineCustomElement: defineInputTextIcons,
 });
 
+export type InputTextMobileEvents = NonNullable<unknown>;
+
+export const InputTextMobile: StencilReactComponent<InputTextMobileElement, InputTextMobileEvents, Components.InputTextMobile> = /*@__PURE__*/ createComponent<InputTextMobileElement, InputTextMobileEvents, Components.InputTextMobile>({
+    tagName: 'input-text-mobile',
+    elementClass: InputTextMobileElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as InputTextMobileEvents,
+    defineCustomElement: defineInputTextMobile,
+});
+
 export type InputTextareaAutoResizeEvents = NonNullable<unknown>;
 
 export const InputTextareaAutoResize: StencilReactComponent<InputTextareaAutoResizeElement, InputTextareaAutoResizeEvents, Components.InputTextareaAutoResize> = /*@__PURE__*/ createComponent<InputTextareaAutoResizeElement, InputTextareaAutoResizeEvents, Components.InputTextareaAutoResize>({
@@ -2039,6 +2064,17 @@ export const InputTextareaFloatLabel: StencilReactComponent<InputTextareaFloatLa
     react: React,
     events: {} as InputTextareaFloatLabelEvents,
     defineCustomElement: defineInputTextareaFloatLabel,
+});
+
+export type InputTextareaMobileEvents = NonNullable<unknown>;
+
+export const InputTextareaMobile: StencilReactComponent<InputTextareaMobileElement, InputTextareaMobileEvents, Components.InputTextareaMobile> = /*@__PURE__*/ createComponent<InputTextareaMobileElement, InputTextareaMobileEvents, Components.InputTextareaMobile>({
+    tagName: 'input-textarea-mobile',
+    elementClass: InputTextareaMobileElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as InputTextareaMobileEvents,
+    defineCustomElement: defineInputTextareaMobile,
 });
 
 export type ListboxBasicEvents = NonNullable<unknown>;

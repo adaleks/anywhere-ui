@@ -158,3 +158,18 @@
 .any-input-text-helper.any-invalid-helper {
   color: var(--error-color, #dc3545);
 }
+
+// Mobile presentation (deviceMode). The mobile scope switches --inputPadding and
+// --fontSize (16px keeps iOS from zooming into a focused field); the field also
+// reaches the touch target and the helper text grows a little. Shared with the
+// components that import this skin. Unstyled fields keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-inputtext {
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-input-text-helper,
+  .any-input-textarea-helper {
+    font-size: 0.8125rem;
+  }
+}
