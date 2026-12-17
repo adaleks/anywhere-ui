@@ -27,6 +27,20 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDropdownPassThroughOptions } from "./dropdown-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
+
+/** Pass Through sections forwarded to the mobile sheet of `any-overlay`. */
+const SHEET_SECTIONS = [
+  "backdrop",
+  "sheet",
+  "sheetHandle",
+  "sheetHeader",
+  "sheetContent",
+] as const;
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -40,6 +54,7 @@ const parseValue = (value: any) => {
 
 /**
  * Dropdown, also known as Select, is used to choose an item from a collection of options.
+ * In mobile mode (`deviceMode`) the options open in a bottom sheet.
  *
  * @part any-dropdown - This refers to the actual component.
  * @slot item - Represents individual items in the dropdown list.
@@ -152,6 +167,31 @@ export class AnyDropdown {
    * External styles adopted into this component's shadow root.
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
+   * Desktop or mobile presentation: `mobile` opens the options in a bottom sheet
+   * with touch-sized rows, `desktop` in the anchored panel and `auto` follows the
+   * viewport and touch input. Inherits the closest ancestor's `deviceMode`, then
+   * the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  /**
+   * Title of the mobile bottom sheet, also its accessible name. Falls back to
+   * the placeholder.
+   */
+  @Prop() header?: string;
+
+  /** Accessible label of the close button in the mobile sheet header. */
+  @Prop() closeLabel: string = "Close";
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
 
   /**
    * Height of the viewport in pixels, a scrollbar is defined if height of list exceeds this value.
@@ -289,6 +329,29 @@ export class AnyDropdown {
   isOpenedChanged(opened: boolean) {
     if (opened) this.openedAt = Date.now();
   }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  @Watch("disabled")
+  @Watch("readonly")
+  lockedChanged() {
+    if (this.disabled || this.readonly) this.isOpened = false;
+  }
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
   @Watch("unstyled")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -382,6 +445,17 @@ export class AnyDropdown {
 
   private handleElementClick(e) {
     if (this.disabled || this.readonly) return;
+    const overlay = this.element.shadowRoot.querySelector("any-overlay");
+    const path = e.composedPath() as Element[];
+    if (this.isMobile && overlay && path.includes(overlay)) {
+      // In the sheet only a chosen option closes it; the backdrop, swipe,
+      // Escape and the close button arrive as aOnDismiss.
+      if (path.some((node) => node.classList?.contains("any-listbox-item"))) {
+        this.isOpened = false;
+        this.textInput?.focus();
+      }
+      return;
+    }
     const multiselectClearElement = this.element.shadowRoot.querySelector(
       ".any-dropdown-clear-icon"
     );
@@ -437,6 +511,9 @@ export class AnyDropdown {
   }
 
   private onValueChangeCallback(event) {
+    // The inner listbox's event is composed: keep it inside, the dropdown
+    // emits its own valueChange below.
+    event.stopPropagation();
     if (!event.detail.value || _.isEmpty(event.detail.originalEvent)) return;
     const label = event.detail.originalEvent.currentTarget.ariaLabel;
     const labelEl = this.element.shadowRoot.querySelector(
@@ -468,7 +545,30 @@ export class AnyDropdown {
     return newNode.innerHTML;
   }
 
+  /** The sheet asks to close (backdrop, swipe, Escape or the close button). */
+  private onOverlayDismiss() {
+    this.isOpened = false;
+  }
+
+  /** Scrolls the sheet so the selected option is in view. */
+  private scrollSheetToSelected() {
+    const overlay = this.element.shadowRoot.querySelector("any-overlay");
+    const content = overlay?.shadowRoot?.querySelector(
+      ".any-overlay-sheet-content"
+    ) as HTMLElement;
+    const selected = this.element.shadowRoot
+      .querySelector("any-listbox")
+      ?.shadowRoot?.querySelector(".any-listbox-item.any-highlight") as HTMLElement;
+    if (!content || !selected) return;
+    const box = content.getBoundingClientRect();
+    const row = selected.getBoundingClientRect();
+    content.scrollTop += row.top - box.top - (box.height - row.height) / 2;
+  }
+
   onOverlayShowStart(e: CustomEvent) {
+    if (this.isMobile) {
+      requestAnimationFrame(() => this.scrollSheetToSelected());
+    }
     if (this.filter) {
       const listbox = this.element.shadowRoot.querySelector(
         "any-listbox"
@@ -530,7 +630,11 @@ export class AnyDropdown {
 
     const ptContext = {
       props: this,
-      state: { disabled, opened: this.isOpened },
+      state: {
+        disabled,
+        opened: this.isOpened,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -546,9 +650,21 @@ export class AnyDropdown {
     const panelPT = splitPT(
       getPT("dropdown", "panel", this.pt, ptContext, globalPT)
     );
+    const mobile = this.isMobile;
+    const sheetPT = mobile
+      ? Object.fromEntries(
+          SHEET_SECTIONS.map((section) => [
+            section,
+            getPT("dropdown", section, this.pt, ptContext, globalPT),
+          ])
+        )
+      : undefined;
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div
           {...rootPT.attrs}
           part={classNames("any-dropdown", "root", rootPT.part)}
@@ -641,13 +757,20 @@ export class AnyDropdown {
             part={classNames("panel", panelPT.part)}
             class={panelPT.class}
             style={mergeStyles(
-              !this.virtualScroll
+              !this.virtualScroll && !mobile
                 ? { "max-height": this.panelScrollHeight }
                 : undefined,
               panelPT.style
             )}
             target={this.element}
             visible={this.isOpened}
+            deviceMode={this.resolvedDeviceMode}
+            header={mobile ? this.header ?? this.placeholder ?? undefined : undefined}
+            showClose={mobile}
+            closeLabel={this.closeLabel}
+            pt={sheetPT}
+            unstyled={mobile ? this.isUnstyled : undefined}
+            onAOnDismiss={() => this.onOverlayDismiss()}
             hideAnimation={this.hideAnimation}
             showAnimation={this.showAnimation}
             onAOnShowStart={(e) => this.onOverlayShowStart(e)}
@@ -665,6 +788,7 @@ export class AnyDropdown {
               optionValue={this.optionValue}
               value={value}
               filter={this.filter}
+              checkmark={mobile}
               scrollerHeight={
                 this.virtualScroll ? this.panelScrollHeight : undefined
               }

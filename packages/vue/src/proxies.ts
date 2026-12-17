@@ -426,6 +426,9 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
+  'header',
+  'closeLabel',
   'panelScrollHeight',
   'showClear',
   'autoZIndex',
@@ -636,6 +639,7 @@ export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["val
   'virtualScroll',
   'multiple',
   'checkbox',
+  'checkmark',
   'dataKey',
   'metaKeySelection',
   'showToggleAll',
@@ -1539,6 +1543,12 @@ export const DropdownDisabled: StencilVueComponent<JSX.DropdownDisabled> = /*@__
 
 
 export const DropdownFilter: StencilVueComponent<JSX.DropdownFilter> = /*@__PURE__*/ defineContainer<JSX.DropdownFilter>('dropdown-filter', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DropdownMobile: StencilVueComponent<JSX.DropdownMobile> = /*@__PURE__*/ defineContainer<JSX.DropdownMobile>('dropdown-mobile', undefined, [
   'textId',
   'textTitle'
 ]);

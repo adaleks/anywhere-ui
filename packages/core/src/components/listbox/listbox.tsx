@@ -168,6 +168,12 @@ export class AnyListbox {
   @Prop() checkbox: boolean = false;
 
   /**
+   * Shows a checkmark at the end of the selected options (used by the mobile
+   * Dropdown sheet).
+   */
+  @Prop() checkmark: boolean = false;
+
+  /**
    * A property to uniquely identify a value in options.
    */
   @Prop() dataKey: string = null;
@@ -917,6 +923,7 @@ export class AnyListbox {
             class={classNames(
               "any-component any-listbox any-corner-all",
               disabled && "any-disabled",
+              this.checkmark && "any-listbox-checkmark",
               rootPT.class
             )}
             style={mergeStyles(this.anyStyle, rootPT.style)}

@@ -143,3 +143,29 @@
 .any-dropdown-helper.any-invalid-helper {
   color: var(--error-color, #dc3545);
 }
+
+// Mobile presentation (deviceMode). The label reaches the touch target through
+// the shared input skin; the options open in the any-overlay bottom sheet with
+// touch-sized rows (mobile tokens), a checkmark on the selected option and the
+// filter kept at the top. Unstyled dropdowns keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-dropdown .any-dropdown-trigger {
+    width: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-dropdown .any-dropdown-clear-icon {
+    right: var(--anyTouchTarget, 2.75rem);
+  }
+
+  any-listbox {
+    // The sheet already frames the list.
+    --inputListBorder: 0;
+    display: block;
+  }
+
+  any-listbox::part(header) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}

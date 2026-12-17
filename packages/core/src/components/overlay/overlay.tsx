@@ -120,8 +120,14 @@ export class AnyOverlay {
    */
   @Prop() header?: string;
 
-  /** Accessible label of the full-screen close button. */
+  /** Accessible label of the close button in the mobile sheet header. */
   @Prop() closeLabel: string = "Close";
+
+  /**
+   * Shows the close button in the mobile sheet header as well; the full-screen
+   * presentation always shows it.
+   */
+  @Prop() showClose: boolean = false;
 
   /**
    * Pass Through options for the mobile sections: `backdrop`, `sheet`,
@@ -458,6 +464,10 @@ export class AnyOverlay {
   private onDragStart = (event: PointerEvent) => {
     if (this.mobilePresentation !== "sheet" || !this.sheetElement) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    // A press on a control in the header (the close button) is a click, not a
+    // drag: capturing the pointer would send the click to the header instead.
+    const origin = event.composedPath()[0] as Element;
+    if (origin?.closest?.("button, a, input, select, textarea, [role='button']")) return;
     this.drag = {
       id: event.pointerId,
       startY: event.clientY,
@@ -574,7 +584,7 @@ export class AnyOverlay {
               {...drag}
             ></div>
           )}
-          {(this.header || fullscreen) && (
+          {(this.header || fullscreen || this.showClose) && (
             <div
               {...headerPT.attrs}
               part={classNames("sheetHeader", headerPT.part)}
@@ -585,7 +595,7 @@ export class AnyOverlay {
               <span class="any-overlay-sheet-title" id={titleId}>
                 {this.header}
               </span>
-              {fullscreen && (
+              {(fullscreen || this.showClose) && (
                 <button
                   type="button"
                   class="any-overlay-sheet-close"

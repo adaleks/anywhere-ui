@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T13:47:40",
+  "timestamp": "2026-12-17T14:24:36",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -10059,7 +10059,7 @@
       "encapsulation": "shadow",
       "tag": "any-dropdown",
       "readme": "# AnyDropdown\r\n\r\n\r\n\r",
-      "docs": "Dropdown, also known as Select, is used to choose an item from a collection of options.",
+      "docs": "Dropdown, also known as Select, is used to choose an item from a collection of options.\r\nIn mobile mode (`deviceMode`) the options open in a bottom sheet.",
       "docsTags": [
         {
           "name": "part",
@@ -10222,6 +10222,74 @@
           "setter": false
         },
         {
+          "name": "closeLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the close button in the mobile sheet header.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Close\""
+            }
+          ],
+          "default": "\"Close\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens the options in a bottom sheet\r\nwith touch-sized rows, `desktop` in the anchored panel and `auto` follows the\r\nviewport and touch input. Inherits the closest ancestor's `deviceMode`, then\r\nthe global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "complexType": {
@@ -10339,6 +10407,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Title of the mobile bottom sheet, also its accessible name. Falls back to\r\nthe placeholder.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -11161,6 +11252,7 @@
         "dropdown-basic",
         "dropdown-disabled",
         "dropdown-filter",
+        "dropdown-mobile",
         "dropdown-template",
         "dropdown-virtual-scroll",
         "vs-prepopulated"
@@ -11190,6 +11282,9 @@
           "any-dropdown"
         ],
         "dropdown-filter": [
+          "any-dropdown"
+        ],
+        "dropdown-mobile": [
           "any-dropdown"
         ],
         "dropdown-template": [
@@ -15334,6 +15429,35 @@
           "setter": false
         },
         {
+          "name": "checkmark",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "checkmark",
+          "reflectToAttr": false,
+          "docs": "Shows a checkmark at the end of the selected options (used by the mobile\r\nDropdown sheet).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "dataKey",
           "type": "string",
           "complexType": {
@@ -18539,7 +18663,7 @@
           "mutable": false,
           "attr": "close-label",
           "reflectToAttr": false,
-          "docs": "Accessible label of the full-screen close button.",
+          "docs": "Accessible label of the close button in the mobile sheet header.",
           "docsTags": [
             {
               "name": "default",
@@ -18777,6 +18901,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showClose",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-close",
+          "reflectToAttr": false,
+          "docs": "Shows the close button in the mobile sheet header as well; the full-screen\npresentation always shows it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -27740,6 +27893,7 @@
         "dropdown-basic",
         "dropdown-disabled",
         "dropdown-filter",
+        "dropdown-mobile",
         "dropdown-template",
         "dropdown-virtual-scroll",
         "form-validation-demo",
@@ -28031,6 +28185,9 @@
           "app-code"
         ],
         "dropdown-filter": [
+          "app-code"
+        ],
+        "dropdown-mobile": [
           "app-code"
         ],
         "dropdown-template": [
@@ -29328,6 +29485,7 @@
         "dropdown-basic",
         "dropdown-disabled",
         "dropdown-filter",
+        "dropdown-mobile",
         "dropdown-template",
         "dropdown-virtual-scroll",
         "form-validation-demo",
@@ -29610,6 +29768,9 @@
           "app-docsectiontext"
         ],
         "dropdown-filter": [
+          "app-docsectiontext"
+        ],
+        "dropdown-mobile": [
           "app-docsectiontext"
         ],
         "dropdown-template": [
@@ -30942,6 +31103,7 @@
       "filePath": "src/components/app-showcase/pages/button/button-mobile/button-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "button-mobile",
+      "readme": "# button-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -35457,6 +35619,99 @@
       }
     },
     {
+      "filePath": "src/components/app-showcase/pages/dropdown/dropdown-mobile/dropdown-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "dropdown-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-dropdown",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "dropdown-mobile": [
+          "app-docsectiontext",
+          "any-dropdown",
+          "app-code"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "app-code": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/app-showcase/pages/dropdown/dropdown-template/dropdown-template.tsx",
       "encapsulation": "scoped",
       "tag": "dropdown-template",
@@ -37027,6 +37282,7 @@
       "filePath": "src/components/app-showcase/pages/input-text/input-text-mobile/input-text-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "input-text-mobile",
+      "readme": "# input-text-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -37446,6 +37702,7 @@
       "filePath": "src/components/app-showcase/pages/input-textarea/input-textarea-mobile/input-textarea-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "input-textarea-mobile",
+      "readme": "# input-textarea-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -42075,7 +42332,7 @@
       "path": "src/components/drawer/drawer-pt.ts"
     },
     "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
-      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n}",
+      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; swipe it down to close the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the dropdown.",
       "path": "src/components/dropdown/dropdown-pt.ts"
     },

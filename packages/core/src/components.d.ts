@@ -1381,6 +1381,7 @@ export namespace Components {
     }
     /**
      * Dropdown, also known as Select, is used to choose an item from a collection of options.
+     * In mobile mode (`deviceMode`) the options open in a bottom sheet.
      */
     interface AnyDropdown {
         /**
@@ -1413,6 +1414,15 @@ export namespace Components {
          */
         "close": () => Promise<void>;
         /**
+          * Accessible label of the close button in the mobile sheet header.
+          * @default "Close"
+         */
+        "closeLabel": string;
+        /**
+          * Desktop or mobile presentation: `mobile` opens the options in a bottom sheet with touch-sized rows, `desktop` in the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -1432,6 +1442,10 @@ export namespace Components {
           * @default false
          */
         "filter": boolean;
+        /**
+          * Title of the mobile bottom sheet, also its accessible name. Falls back to the placeholder.
+         */
+        "header"?: string;
         /**
           * Helper or error message shown below the dropdown.
          */
@@ -2093,6 +2107,11 @@ export namespace Components {
          */
         "checkbox": boolean;
         /**
+          * Shows a checkmark at the end of the selected options (used by the mobile Dropdown sheet).
+          * @default false
+         */
+        "checkmark": boolean;
+        /**
           * A property to uniquely identify a value in options.
           * @default null
          */
@@ -2530,7 +2549,7 @@ export namespace Components {
          */
         "baseZIndex"?: string;
         /**
-          * Accessible label of the full-screen close button.
+          * Accessible label of the close button in the mobile sheet header.
           * @default "Close"
          */
         "closeLabel": string;
@@ -2566,6 +2585,11 @@ export namespace Components {
           * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
+        /**
+          * Shows the close button in the mobile sheet header as well; the full-screen presentation always shows it.
+          * @default false
+         */
+        "showClose": boolean;
         /**
           * The target element to attach the dropdown to.
          */
@@ -4100,6 +4124,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DropdownMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DropdownTemplate {
         "textId": string;
         "textTitle": string;
@@ -4882,6 +4910,7 @@ declare global {
     }
     /**
      * Dropdown, also known as Select, is used to choose an item from a collection of options.
+     * In mobile mode (`deviceMode`) the options open in a bottom sheet.
      */
     interface HTMLAnyDropdownElement extends Components.AnyDropdown, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDropdownElementEventMap>(type: K, listener: (this: HTMLAnyDropdownElement, ev: AnyDropdownCustomEvent<HTMLAnyDropdownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5899,6 +5928,12 @@ declare global {
         prototype: HTMLDropdownFilterElement;
         new (): HTMLDropdownFilterElement;
     };
+    interface HTMLDropdownMobileElement extends Components.DropdownMobile, HTMLStencilElement {
+    }
+    var HTMLDropdownMobileElement: {
+        prototype: HTMLDropdownMobileElement;
+        new (): HTMLDropdownMobileElement;
+    };
     interface HTMLDropdownTemplateElement extends Components.DropdownTemplate, HTMLStencilElement {
     }
     var HTMLDropdownTemplateElement: {
@@ -6499,6 +6534,7 @@ declare global {
         "dropdown-basic": HTMLDropdownBasicElement;
         "dropdown-disabled": HTMLDropdownDisabledElement;
         "dropdown-filter": HTMLDropdownFilterElement;
+        "dropdown-mobile": HTMLDropdownMobileElement;
         "dropdown-template": HTMLDropdownTemplateElement;
         "dropdown-virtual-scroll": HTMLDropdownVirtualScrollElement;
         "form-validation-demo": HTMLFormValidationDemoElement;
@@ -7917,6 +7953,7 @@ declare namespace LocalJSX {
     }
     /**
      * Dropdown, also known as Select, is used to choose an item from a collection of options.
+     * In mobile mode (`deviceMode`) the options open in a bottom sheet.
      */
     interface AnyDropdown {
         /**
@@ -7945,6 +7982,15 @@ declare namespace LocalJSX {
          */
         "clearIcon"?: string;
         /**
+          * Accessible label of the close button in the mobile sheet header.
+          * @default "Close"
+         */
+        "closeLabel"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` opens the options in a bottom sheet with touch-sized rows, `desktop` in the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -7964,6 +8010,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "filter"?: boolean;
+        /**
+          * Title of the mobile bottom sheet, also its accessible name. Falls back to the placeholder.
+         */
+        "header"?: string;
         /**
           * Helper or error message shown below the dropdown.
          */
@@ -8691,6 +8741,11 @@ declare namespace LocalJSX {
          */
         "checkbox"?: boolean;
         /**
+          * Shows a checkmark at the end of the selected options (used by the mobile Dropdown sheet).
+          * @default false
+         */
+        "checkmark"?: boolean;
+        /**
           * A property to uniquely identify a value in options.
           * @default null
          */
@@ -9151,7 +9206,7 @@ declare namespace LocalJSX {
          */
         "baseZIndex"?: string;
         /**
-          * Accessible label of the full-screen close button.
+          * Accessible label of the close button in the mobile sheet header.
           * @default "Close"
          */
         "closeLabel"?: string;
@@ -9207,6 +9262,11 @@ declare namespace LocalJSX {
           * @default "fadeScaleIn"
          */
         "showAnimation"?: string;
+        /**
+          * Shows the close button in the mobile sheet header as well; the full-screen presentation always shows it.
+          * @default false
+         */
+        "showClose"?: boolean;
         /**
           * The target element to attach the dropdown to.
          */
@@ -10807,6 +10867,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DropdownMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DropdownTemplate {
         "textId"?: string;
         "textTitle"?: string;
@@ -11375,6 +11439,9 @@ declare namespace LocalJSX {
         "anyTabIndex": number;
         "anyStyle": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
+        "header": string;
+        "closeLabel": string;
         "panelScrollHeight": string;
         "showClear": boolean;
         "autoZIndex": boolean;
@@ -11513,6 +11580,7 @@ declare namespace LocalJSX {
         "virtualScroll": boolean;
         "multiple": boolean;
         "checkbox": boolean;
+        "checkmark": boolean;
         "dataKey": string;
         "metaKeySelection": boolean;
         "showToggleAll": boolean;
@@ -11584,6 +11652,7 @@ declare namespace LocalJSX {
         "mobilePresentation": OverlayMobilePresentation;
         "header": string;
         "closeLabel": string;
+        "showClose": boolean;
         "unstyled": boolean;
     }
     interface AnyPaginatorAttributes {
@@ -12065,6 +12134,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DropdownMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DropdownTemplateAttributes {
         "textId": string;
         "textTitle": string;
@@ -12461,6 +12534,7 @@ declare namespace LocalJSX {
         "dropdown-basic": Omit<DropdownBasic, keyof DropdownBasicAttributes> & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes]?: DropdownBasic[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `attr:${K}`]?: DropdownBasicAttributes[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `prop:${K}`]?: DropdownBasic[K] };
         "dropdown-disabled": Omit<DropdownDisabled, keyof DropdownDisabledAttributes> & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes]?: DropdownDisabled[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `attr:${K}`]?: DropdownDisabledAttributes[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `prop:${K}`]?: DropdownDisabled[K] };
         "dropdown-filter": Omit<DropdownFilter, keyof DropdownFilterAttributes> & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes]?: DropdownFilter[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `attr:${K}`]?: DropdownFilterAttributes[K] } & { [K in keyof DropdownFilter & keyof DropdownFilterAttributes as `prop:${K}`]?: DropdownFilter[K] };
+        "dropdown-mobile": Omit<DropdownMobile, keyof DropdownMobileAttributes> & { [K in keyof DropdownMobile & keyof DropdownMobileAttributes]?: DropdownMobile[K] } & { [K in keyof DropdownMobile & keyof DropdownMobileAttributes as `attr:${K}`]?: DropdownMobileAttributes[K] } & { [K in keyof DropdownMobile & keyof DropdownMobileAttributes as `prop:${K}`]?: DropdownMobile[K] };
         "dropdown-template": Omit<DropdownTemplate, keyof DropdownTemplateAttributes> & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes]?: DropdownTemplate[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `attr:${K}`]?: DropdownTemplateAttributes[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `prop:${K}`]?: DropdownTemplate[K] };
         "dropdown-virtual-scroll": Omit<DropdownVirtualScroll, keyof DropdownVirtualScrollAttributes> & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes]?: DropdownVirtualScroll[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `attr:${K}`]?: DropdownVirtualScrollAttributes[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `prop:${K}`]?: DropdownVirtualScroll[K] };
         "form-validation-demo": Omit<FormValidationDemo, keyof FormValidationDemoAttributes> & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes]?: FormValidationDemo[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `attr:${K}`]?: FormValidationDemoAttributes[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `prop:${K}`]?: FormValidationDemo[K] };
@@ -12597,6 +12671,7 @@ declare module "@stencil/core" {
             "any-drawer": LocalJSX.IntrinsicElements["any-drawer"] & JSXBase.HTMLAttributes<HTMLAnyDrawerElement>;
             /**
              * Dropdown, also known as Select, is used to choose an item from a collection of options.
+             * In mobile mode (`deviceMode`) the options open in a bottom sheet.
              */
             "any-dropdown": LocalJSX.IntrinsicElements["any-dropdown"] & JSXBase.HTMLAttributes<HTMLAnyDropdownElement>;
             /**
@@ -12781,6 +12856,7 @@ declare module "@stencil/core" {
             "dropdown-basic": LocalJSX.IntrinsicElements["dropdown-basic"] & JSXBase.HTMLAttributes<HTMLDropdownBasicElement>;
             "dropdown-disabled": LocalJSX.IntrinsicElements["dropdown-disabled"] & JSXBase.HTMLAttributes<HTMLDropdownDisabledElement>;
             "dropdown-filter": LocalJSX.IntrinsicElements["dropdown-filter"] & JSXBase.HTMLAttributes<HTMLDropdownFilterElement>;
+            "dropdown-mobile": LocalJSX.IntrinsicElements["dropdown-mobile"] & JSXBase.HTMLAttributes<HTMLDropdownMobileElement>;
             "dropdown-template": LocalJSX.IntrinsicElements["dropdown-template"] & JSXBase.HTMLAttributes<HTMLDropdownTemplateElement>;
             "dropdown-virtual-scroll": LocalJSX.IntrinsicElements["dropdown-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLDropdownVirtualScrollElement>;
             "form-validation-demo": LocalJSX.IntrinsicElements["form-validation-demo"] & JSXBase.HTMLAttributes<HTMLFormValidationDemoElement>;

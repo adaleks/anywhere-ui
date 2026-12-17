@@ -68,6 +68,16 @@
         color: var(--text-color-secondary);
       }
 
+      // The filter spans the header: its icon wrapper is inline-block by default.
+      .any-listbox-filter-container {
+        flex: 1 1 auto;
+        min-width: 0;
+
+        .any-input-icon-right {
+          display: block;
+        }
+      }
+
       .any-listbox-filter {
         width: 100%;
       }
@@ -142,3 +152,24 @@
     background-color: var(--surface-100, var(--inputListHeaderBg, transparent));
     border-bottom: 1px solid var(--surface-border, transparent);
   }
+
+// checkmark: a check at the end of the selected rows, drawn with a mask so it
+// takes the row's text color.
+:host .any-listbox-checkmark .any-listbox-item {
+  &::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+    padding-left: 0.75rem;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.2 11.6 2.6 8l1.1-1.1 2.5 2.5 6.1-6.1 1.1 1.1z'/%3E%3C/svg%3E") right center / 1rem no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.2 11.6 2.6 8l1.1-1.1 2.5 2.5 6.1-6.1 1.1 1.1z'/%3E%3C/svg%3E") right center / 1rem no-repeat;
+    visibility: hidden;
+  }
+
+  &.any-highlight::after {
+    visibility: visible;
+  }
+}
