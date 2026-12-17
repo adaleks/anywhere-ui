@@ -6,6 +6,7 @@ import "../../checkbox/checkbox";
 import "../../button/button";
 import "../../input-number/input-number";
 import "../../skeleton/skeleton";
+import "../../chip/chip";
 
 const columns = [
   { field: "name", header: "Name", sortable: true, filter: true },
@@ -608,6 +609,286 @@ describe("any-data-table", () => {
       await waitForChanges();
       expect(names(root)).toHaveLength(4);
       expect(events.at(-1)).toEqual({ filters: {}, filteredCount: 4 });
+    });
+
+    describe("multiple sort", () => {
+      const tasks = [
+        { task: "B", priority: "Low", due: 2 },
+        { task: "A", priority: "High", due: 3 },
+        { task: "C", priority: "High", due: 1 },
+        { task: "D", priority: "Medium", due: 1 },
+      ];
+      const rank = { High: 0, Medium: 1, Low: 2 };
+      const taskColumns = [
+        { field: "task", header: "Task", sortable: true },
+        {
+          field: "priority",
+          header: "Priority",
+          sortable: true,
+          sortCompare: (left: string, right: string) => rank[left] - rank[right],
+        },
+        { field: "due", header: "Due", sortable: true },
+      ];
+      const tasksOf = (root: HTMLElement) =>
+        Array.from(root.shadowRoot.querySelectorAll(".any-data-table-row")).map(
+          (row) => row.querySelector(".any-data-table-cell").textContent
+        );
+
+      it("sorts by every column in multiSortMeta with custom comparators", async () => {
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        await setProps({
+          columns: taskColumns,
+          value: tasks,
+          sortMode: "multiple",
+          multiSortMeta: [
+            { field: "priority", order: 1 },
+            { field: "due", order: -1 },
+          ],
+        });
+        await waitForChanges();
+        expect(tasksOf(root)).toEqual(["A", "C", "D", "B"]);
+        const badges = Array.from(root.shadowRoot.querySelectorAll(".any-data-table-sort-badge"));
+        expect(badges.map((badge) => badge.querySelector("[aria-hidden]").textContent)).toEqual(["1", "2"]);
+        const headers = Array.from(root.shadowRoot.querySelectorAll("th[aria-sort]")).map((th) =>
+          th.getAttribute("aria-sort")
+        );
+        // Only the primary sort column announces a direction.
+        expect(headers).toEqual(["none", "ascending", "none"]);
+      });
+
+      it("adds, flips and removes columns with Ctrl+click and resets with a plain click", async () => {
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        await setProps({ columns: taskColumns, value: tasks, sortMode: "multiple" });
+        await waitForChanges();
+        const events: any[] = [];
+        root.addEventListener("sortChange", (event: any) => events.push(event.detail));
+        const sortButton = (index: number) =>
+          root.shadowRoot.querySelectorAll<HTMLButtonElement>(".any-data-table-sort")[index];
+        const click = async (index: number, ctrlKey = false) => {
+          sortButton(index).dispatchEvent(new MouseEvent("click", { bubbles: true, ctrlKey }));
+          await waitForChanges();
+        };
+
+        await click(1);
+        await click(2, true);
+        expect(events.at(-1).multiSortMeta).toEqual([
+          { field: "priority", order: 1 },
+          { field: "due", order: 1 },
+        ]);
+        expect(tasksOf(root)).toEqual(["C", "A", "D", "B"]);
+
+        await click(2, true);
+        expect(events.at(-1)).toMatchObject({ field: "due", order: -1 });
+        await click(2, true);
+        expect(events.at(-1)).toMatchObject({ field: "due", order: null });
+        expect((root as any).multiSortMeta).toEqual([{ field: "priority", order: 1 }]);
+
+        await click(0);
+        expect((root as any).multiSortMeta).toEqual([{ field: "task", order: 1 }]);
+        expect(tasksOf(root)).toEqual(["A", "B", "C", "D"]);
+      });
+
+      it("keeps empty values last in both directions", async () => {
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        const rows = [{ task: "x", due: 2 }, { task: "y", due: null }, { task: "z", due: 10 }];
+        await setProps({ columns: taskColumns, value: rows, sortField: "due", sortOrder: 1 });
+        await waitForChanges();
+        expect(tasksOf(root)).toEqual(["x", "z", "y"]);
+        await setProps({ sortOrder: -1 });
+        await waitForChanges();
+        expect(tasksOf(root)).toEqual(["z", "x", "y"]);
+      });
+    });
+
+    describe("lazy mode", () => {
+      const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      it("emits one lazyLoad per change and leaves paging, sorting and filtering to the server", async () => {
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        const requests: any[] = [];
+        root.addEventListener("lazyLoad", (event: any) => requests.push(event.detail));
+        await setProps({
+          columns,
+          value: [{ name: "Zed", role: "Server" }, { name: "Amy", role: "Server" }],
+          totalRecords: 42,
+          paginator: true,
+          rows: 2,
+          lazy: true,
+        });
+        await waitForChanges();
+        await wait();
+        expect(requests).toHaveLength(1);
+        expect(requests[0]).toEqual({
+          first: 0,
+          rows: 2,
+          page: 1,
+          sortField: null,
+          sortOrder: 1,
+          multiSortMeta: [],
+          filters: {},
+          globalFilter: "",
+        });
+        // The server's order and page are rendered as they are.
+        expect(names(root)).toEqual(["Zed", "Amy"]);
+
+        root.shadowRoot.querySelector<HTMLButtonElement>(".any-data-table-sort").click();
+        await waitForChanges();
+        await wait();
+        expect(requests.at(-1)).toMatchObject({ sortField: "name", sortOrder: 1, first: 0 });
+        expect(names(root)).toEqual(["Zed", "Amy"]);
+
+        await setProps({ page: 3 });
+        await waitForChanges();
+        await wait();
+        expect(requests.at(-1)).toMatchObject({ page: 3, first: 4 });
+
+        // A filter resets the page: both changes make one request.
+        const count = requests.length;
+        await (root as any).setFilter("name", "a");
+        await waitForChanges();
+        await wait();
+        expect(requests).toHaveLength(count + 1);
+        expect(requests.at(-1)).toMatchObject({
+          page: 1,
+          filters: { name: { value: "a", matchMode: "contains" } },
+        });
+
+        // Setting the same state again does not repeat the request.
+        await setProps({ page: 1 });
+        await waitForChanges();
+        await wait();
+        expect(requests).toHaveLength(count + 1);
+      });
+
+      it("debounces the filter row by filterDelay", async () => {
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        await setProps({ columns, value, filterDelay: 40 });
+        await waitForChanges();
+        const events: any[] = [];
+        root.addEventListener("filterChange", (event: any) => events.push(event.detail));
+        const input = root.shadowRoot.querySelector("any-input-text.any-data-table-filter");
+        input.dispatchEvent(new CustomEvent("valueChange", { detail: "a" }));
+        input.dispatchEvent(new CustomEvent("valueChange", { detail: "ad" }));
+        // Nothing is applied while the user is still typing.
+        expect(events).toHaveLength(0);
+        expect((root as any).filters).toEqual({});
+        await wait(80);
+        await waitForChanges();
+        expect(events).toHaveLength(1);
+        expect(events[0].filters.name.value).toBe("ad");
+        expect(names(root)).toEqual(["Ada"]);
+      });
+    });
+
+    describe("filter chips", () => {
+      it("lists the active filters and removes them one by one or all at once", async () => {
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        await setProps({
+          columns: [
+            { field: "name", header: "Name", filter: true },
+            { field: "age", header: "Age", filter: true, filterType: "numeric" },
+          ],
+          value: people,
+          showFilterChips: true,
+          filters: {
+            name: { value: "a", matchMode: "contains" },
+            age: { value: [80, null], matchMode: "between" },
+          },
+        });
+        await waitForChanges();
+        const chips = () =>
+          Array.from(root.shadowRoot.querySelectorAll<any>(".any-data-table-filter-chip"));
+        expect(chips().map((chip) => chip.label)).toEqual(['Name: contains "a"', "Age: ≥ 80"]);
+        expect(root.shadowRoot.querySelector(".any-data-table-filter-chips-clear")).not.toBeNull();
+
+        const remove = new CustomEvent("aOnRemove", { cancelable: true });
+        chips()[0].dispatchEvent(remove);
+        await waitForChanges();
+        expect(remove.defaultPrevented).toBe(true);
+        expect(Object.keys((root as any).filters)).toEqual(["age"]);
+        expect(chips()).toHaveLength(1);
+        // A single filter needs no "Clear all".
+        expect(root.shadowRoot.querySelector(".any-data-table-filter-chips-clear")).toBeNull();
+
+        await (root as any).clearFilters();
+        await waitForChanges();
+        expect(root.shadowRoot.querySelector(".any-data-table-filter-chips")).toBeNull();
+      });
+    });
+
+    describe("state persistence", () => {
+      it("saves the state under stateKey and clears it", async () => {
+        // Node 26 shadows the jsdom storage; give the window a working one.
+        const items = new Map<string, string>();
+        const storage = {
+          getItem: (key: string) => (items.has(key) ? items.get(key) : null),
+          setItem: (key: string, value: string) => void items.set(key, String(value)),
+          removeItem: (key: string) => void items.delete(key),
+        };
+        const previous = Object.getOwnPropertyDescriptor(window, "localStorage");
+        Object.defineProperty(window, "localStorage", { configurable: true, value: storage });
+        const saved = () => JSON.parse(storage.getItem("spec-table"));
+
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        await setProps({ columns, value, paginator: true, rows: 1, stateKey: "spec-table" });
+        await waitForChanges();
+        root.shadowRoot.querySelector<HTMLButtonElement>(".any-data-table-sort").click();
+        await waitForChanges();
+        expect(saved()).toMatchObject({ sortField: "name", sortOrder: 1, rows: 1 });
+
+        await (root as any).setFilter("name", "a");
+        await (root as any).setColumnVisible("role", false);
+        await waitForChanges();
+        expect(saved()).toMatchObject({
+          page: 1,
+          filters: { name: { value: "a", matchMode: "contains" } },
+          hiddenColumns: ["role"],
+        });
+        expect(await (root as any).getState()).toEqual(saved());
+
+        await (root as any).clearState();
+        expect(storage.getItem("spec-table")).toBeNull();
+        if (previous) Object.defineProperty(window, "localStorage", previous);
+        else delete (window as any).localStorage;
+      });
+
+      it("restores a saved state when stateKey is set and emits stateRestore", async () => {
+        const items = new Map<string, string>([
+          [
+            "spec-restore",
+            JSON.stringify({
+              page: 2,
+              rows: 1,
+              sortField: "name",
+              sortOrder: -1,
+              filters: { name: { value: "a", matchMode: "contains" } },
+              hiddenColumns: ["role"],
+            }),
+          ],
+        ]);
+        const storage = {
+          getItem: (key: string) => (items.has(key) ? items.get(key) : null),
+          setItem: (key: string, value: string) => void items.set(key, String(value)),
+          removeItem: (key: string) => void items.delete(key),
+        };
+        const previous = Object.getOwnPropertyDescriptor(window, "sessionStorage");
+        Object.defineProperty(window, "sessionStorage", { configurable: true, value: storage });
+
+        const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+        const restored: any[] = [];
+        root.addEventListener("stateRestore", (event: any) => restored.push(event.detail));
+        await setProps({ columns, value, paginator: true, stateStorage: "session" });
+        await setProps({ stateKey: "spec-restore" });
+        await waitForChanges();
+
+        expect(restored).toHaveLength(1);
+        expect(restored[0]).toMatchObject({ page: 2, rows: 1, sortField: "name", sortOrder: -1 });
+        expect((root as any).hiddenColumns).toEqual(["role"]);
+        // Names containing "a", descending, one per page: page 2 is "Ada".
+        expect(names(root)).toEqual(["Ada"]);
+        if (previous) Object.defineProperty(window, "sessionStorage", previous);
+        else delete (window as any).sessionStorage;
+      });
     });
   });
 });

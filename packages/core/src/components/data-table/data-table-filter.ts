@@ -13,10 +13,14 @@ export type DataTableFilterMatchMode =
   | "lt"
   | "lte"
   | "in"
-  | "between";
+  | "between"
+  | "dateIs"
+  | "dateIsNot"
+  | "dateBefore"
+  | "dateAfter";
 
 /** How a column's filter value is edited and compared. */
-export type DataTableFilterType = "text" | "numeric";
+export type DataTableFilterType = "text" | "numeric" | "date";
 
 export interface DataTableFilterMeta {
   /**
@@ -56,10 +60,28 @@ export const FILTER_MATCH_MODE_LABELS: Record<DataTableFilterMatchMode, string> 
   lte: "Less than or equal to",
   in: "Is one of",
   between: "Between",
+  dateIs: "Date is",
+  dateIsNot: "Date is not",
+  dateBefore: "Date is before",
+  dateAfter: "Date is after",
+};
+
+/** Short operator symbols used in filter chips. */
+const MATCH_MODE_SYMBOLS: Partial<Record<DataTableFilterMatchMode, string>> = {
+  equals: "=",
+  gt: ">",
+  gte: "≥",
+  lt: "<",
+  lte: "≤",
+  dateIs: "on",
+  dateIsNot: "not on",
+  dateBefore: "before",
+  dateAfter: "after",
 };
 
 const TEXT_MODES: DataTableFilterMatchMode[] = ["contains", "startsWith", "endsWith", "equals"];
 const NUMERIC_MODES: DataTableFilterMatchMode[] = ["equals", "gt", "gte", "lt", "lte", "between"];
+const DATE_MODES: DataTableFilterMatchMode[] = ["dateIs", "dateIsNot", "dateBefore", "dateAfter", "between"];
 
 interface FilterColumnLike {
   filterType?: DataTableFilterType;
@@ -71,7 +93,12 @@ interface FilterColumnLike {
 /** The operators offered for a column, in menu order. */
 export const matchModesFor = (column: FilterColumnLike): DataTableFilterMatchMode[] => {
   if (column.filterMatchModes?.length) return column.filterMatchModes;
-  const modes = column.filterType === "numeric" ? NUMERIC_MODES : TEXT_MODES;
+  const modes =
+    column.filterType === "numeric"
+      ? NUMERIC_MODES
+      : column.filterType === "date"
+        ? DATE_MODES
+        : TEXT_MODES;
   return column.filterOptions?.length ? ["in", ...modes] : modes;
 };
 
@@ -103,6 +130,25 @@ const toNumber = (value: any): number | null => {
   return null;
 };
 
+/**
+ * A date as the timestamp of its local midnight, so date filters compare
+ * calendar days. Accepts Date objects, timestamps and date strings; a
+ * date-only ISO string (`2024-06-10`) is read as a local date, not UTC.
+ */
+export const toDay = (value: any): number | null => {
+  if (value === null || value === undefined || value === "") return null;
+  let date: Date;
+  if (value instanceof Date) date = value;
+  else if (typeof value === "number") date = new Date(value);
+  else if (typeof value === "string") {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+    date = match ? new Date(+match[1], +match[2] - 1, +match[3]) : new Date(value);
+  } else return null;
+  const time = date.getTime();
+  if (!Number.isFinite(time)) return null;
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+};
+
 const toText = (value: any) =>
   value === null || value === undefined ? "" : String(value).trim().toLocaleLowerCase();
 
@@ -124,11 +170,54 @@ const equalsValue = (cell: any, value: any) => {
   return toText(cell) === toText(value);
 };
 
-/** Whether a cell value passes one column filter. Inactive filters always pass. */
-export const matchesFilter = (cell: any, meta: DataTableFilterMeta | undefined): boolean => {
+const matchesDate = (
+  cell: any,
+  value: any,
+  matchMode: DataTableFilterMatchMode
+): boolean => {
+  const day = toDay(cell);
+  if (matchMode === "between") {
+    if (day === null) return false;
+    const from = toDay(value[0]);
+    const to = toDay(value[1]);
+    return (from === null || day >= from) && (to === null || day <= to);
+  }
+  const target = toDay(value);
+  if (target === null) return true;
+  switch (matchMode) {
+    case "dateIsNot":
+      return day !== target;
+    case "dateBefore":
+      return day !== null && day < target;
+    case "dateAfter":
+      return day !== null && day > target;
+    default:
+      return day === target;
+  }
+};
+
+const DATE_MATCH_MODES = new Set<DataTableFilterMatchMode>([
+  "dateIs",
+  "dateIsNot",
+  "dateBefore",
+  "dateAfter",
+]);
+
+/**
+ * Whether a cell value passes one column filter. Inactive filters always pass.
+ * Pass the column's `filterType` so `date` columns compare calendar days.
+ */
+export const matchesFilter = (
+  cell: any,
+  meta: DataTableFilterMeta | undefined,
+  type?: DataTableFilterType
+): boolean => {
   if (!isFilterActive(meta)) return true;
   const { value } = meta;
   const matchMode = meta.matchMode ?? "contains";
+  if (DATE_MATCH_MODES.has(matchMode) || (type === "date" && matchMode === "between")) {
+    return matchesDate(cell, value, matchMode);
+  }
   const missing = cell === null || cell === undefined || cell === "";
   switch (matchMode) {
     case "contains":
@@ -159,4 +248,47 @@ export const matchesFilter = (cell: any, meta: DataTableFilterMeta | undefined):
     default:
       return true;
   }
+};
+
+const formatDay = (value: any, locale?: string): string => {
+  const day = toDay(value);
+  if (day === null) return "";
+  return new Date(day).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" });
+};
+
+/**
+ * A short readable description of a filter, used by the filter chips:
+ * `contains "ada"`, `≥ 1900`, `1900 – 1950`, `Engineer, Admiral`.
+ */
+export const describeFilter = (
+  meta: DataTableFilterMeta,
+  column: FilterColumnLike = {},
+  locale?: string
+): string => {
+  const date = column.filterType === "date";
+  const show = (value: any) =>
+    date
+      ? formatDay(value, locale)
+      : typeof value === "number"
+        ? value.toLocaleString(locale)
+        : String(value);
+  const matchMode = meta.matchMode ?? "contains";
+  if (matchMode === "in") {
+    const values: any[] = Array.isArray(meta.value) ? meta.value : [];
+    const labels = values.map(
+      (value) => column.filterOptions?.find((option) => option.value === value)?.label ?? String(value)
+    );
+    return labels.length > 2 ? `${labels.length} selected` : labels.join(", ");
+  }
+  if (matchMode === "between") {
+    const [from, to] = Array.isArray(meta.value) ? meta.value : [null, null];
+    // An open range reads as a bound.
+    if (isBlank(to)) return date ? `from ${show(from)}` : `≥ ${show(from)}`;
+    if (isBlank(from)) return date ? `until ${show(to)}` : `≤ ${show(to)}`;
+    return `${show(from)} – ${show(to)}`;
+  }
+  const symbol = MATCH_MODE_SYMBOLS[matchMode];
+  if (symbol) return `${symbol} ${show(meta.value)}`;
+  const label = FILTER_MATCH_MODE_LABELS[matchMode]?.toLowerCase() ?? matchMode;
+  return `${label} "${meta.value}"`;
 };

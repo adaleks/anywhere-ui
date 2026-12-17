@@ -110,6 +110,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [any-data-table](../data-table)
  - [date-picker-basic](../app-showcase/pages/date-picker/date-picker-basic)
  - [date-picker-disabled](../app-showcase/pages/date-picker/date-picker-disabled)
  - [date-picker-footer](../app-showcase/pages/date-picker/date-picker-footer)
@@ -127,6 +128,7 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   any-date-picker --> any-overlay
+  any-data-table --> any-date-picker
   date-picker-basic --> any-date-picker
   date-picker-disabled --> any-date-picker
   date-picker-footer --> any-date-picker

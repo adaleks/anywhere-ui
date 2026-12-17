@@ -18,6 +18,8 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   headerContent?: PTSection;
   /** Sort icon. */
   sortIcon?: PTSection;
+  /** The sort priority number of a column in a multiple sort. */
+  sortBadge?: PTSection;
   /** The filter field of a column in the filter row (input, range or summary). */
   filter?: PTSection;
   /** The filter menu button in a header cell. */
@@ -26,6 +28,10 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   filterMenu?: PTSection;
   /** The toolbar above the table (holds the column chooser button). */
   toolbar?: PTSection;
+  /** The bar of active filter chips (`showFilterChips`). */
+  filterChips?: PTSection;
+  /** One active filter chip. */
+  filterChip?: PTSection;
   /** The "Columns" button that opens the column chooser. */
   columnChooserButton?: PTSection;
   /** The column chooser panel. */

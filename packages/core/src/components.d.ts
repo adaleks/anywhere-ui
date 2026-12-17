@@ -17,7 +17,7 @@ import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 import { ChipRemoveEvent } from "./components/chip/chip";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-import { DataTableColumn, DataTableColumnVisibilityEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+import { DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
 import { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -74,7 +74,7 @@ export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 export { ChipRemoveEvent } from "./components/chip/chip";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-export { DataTableColumn, DataTableColumnVisibilityEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent } from "./components/data-table/data-table";
+export { DataTableColumn, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
 export { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -845,6 +845,10 @@ export namespace Components {
          */
         "clearSelection": () => Promise<void>;
         /**
+          * Removes the state saved under `stateKey`. The current state is kept.
+         */
+        "clearState": () => Promise<void>;
+        /**
           * Column definitions.
           * @default []
          */
@@ -875,6 +879,11 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Milliseconds the filter row waits after the last keystroke before it applies a text or numeric filter. Defaults to 300 in `lazy` mode and 0 (immediate) otherwise.
+          * @default null
+         */
+        "filterDelay": number;
+        /**
           * Where filterable columns are edited: an input row below the header (`row`) or a menu button in each header cell (`menu`). A column can add the menu to the row with `showFilterMenu`.
           * @default "row"
          */
@@ -884,6 +893,10 @@ export namespace Components {
           * @default {}
          */
         "filters": DataTableFilters;
+        /**
+          * Returns the current page, rows, sorting, filters and hidden columns.
+         */
+        "getState": () => Promise<DataTableState>;
         /**
           * Global filter applied to the visible columns.
           * @default ""
@@ -895,6 +908,11 @@ export namespace Components {
          */
         "hiddenColumns": string[];
         /**
+          * Server-side mode: `value` holds only the current page, the table does not sort, filter or slice it, and every page, sort or filter change emits `lazyLoad` (once after load as well). Set `totalRecords` for the paginator.
+          * @default false
+         */
+        "lazy": boolean;
+        /**
           * Loading state: Skeleton rows replace the body and the table is marked `aria-busy`.
           * @default false
          */
@@ -904,6 +922,11 @@ export namespace Components {
           * @default null
          */
         "loadingRows": number;
+        /**
+          * Sorted columns in priority order when `sortMode` is `multiple`.
+          * @default []
+         */
+        "multiSortMeta": DataTableSortMeta[];
         /**
           * Current page, 1-based.
           * @default 1
@@ -919,6 +942,10 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyDataTablePassThroughOptions;
+        /**
+          * `lazy` mode: emits `lazyLoad` again for the current page, sorting and filters, for example after the data changed on the server or when the listener was attached after the first request.
+         */
+        "reload": () => Promise<void>;
         /**
           * Rows per page when pagination is enabled.
           * @default 10
@@ -972,6 +999,11 @@ export namespace Components {
          */
         "showCurrentPageReport": boolean;
         /**
+          * Shows the active column filters as removable chips above the table, with "Clear all".
+          * @default false
+         */
+        "showFilterChips": boolean;
+        /**
           * Shows the select-all checkbox in the header when `selectionMode` is `multiple`.
           * @default true
          */
@@ -982,10 +1014,25 @@ export namespace Components {
          */
         "sortField": string;
         /**
+          * `single` sorts by one column (`sortField`/`sortOrder`). `multiple` sorts by every column in `multiSortMeta`: a click sorts by that column alone, Ctrl/Meta+click adds it, flips it, then removes it.
+          * @default "single"
+         */
+        "sortMode": "single" | "multiple";
+        /**
           * Sort direction: 1 ascending, -1 descending.
           * @default 1
          */
         "sortOrder": 1 | -1;
+        /**
+          * Saves page, rows, sorting, filters, the global filter and hidden columns under this key in `stateStorage` and restores them on load.
+          * @default null
+         */
+        "stateKey": string;
+        /**
+          * Where `stateKey` keeps the state: `localStorage` or `sessionStorage`.
+          * @default "local"
+         */
+        "stateStorage": "local" | "session";
         /**
           * Alternates the background of the body rows.
           * @default false
@@ -996,6 +1043,11 @@ export namespace Components {
           * @default null
          */
         "styleClass": string;
+        /**
+          * Total number of rows on the server in `lazy` mode. Defaults to `value.length`.
+          * @default null
+         */
+        "totalRecords": number;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -4098,11 +4150,27 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableLazy {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableLoading {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableMultiSort {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTablePagination {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTablePersist {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableRangeFilters {
         "textId": string;
         "textTitle": string;
     }
@@ -4891,6 +4959,8 @@ declare global {
   };
         "filterChange": DataTableFilterEvent;
         "columnVisibilityChange": DataTableColumnVisibilityEvent;
+        "lazyLoad": DataTableLazyLoadEvent;
+        "stateRestore": DataTableState;
     }
     interface HTMLAnyDataTableElement extends Components.AnyDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDataTableElementEventMap>(type: K, listener: (this: HTMLAnyDataTableElement, ev: AnyDataTableCustomEvent<HTMLAnyDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5872,17 +5942,41 @@ declare global {
         prototype: HTMLDataTableFooterElement;
         new (): HTMLDataTableFooterElement;
     };
+    interface HTMLDataTableLazyElement extends Components.DataTableLazy, HTMLStencilElement {
+    }
+    var HTMLDataTableLazyElement: {
+        prototype: HTMLDataTableLazyElement;
+        new (): HTMLDataTableLazyElement;
+    };
     interface HTMLDataTableLoadingElement extends Components.DataTableLoading, HTMLStencilElement {
     }
     var HTMLDataTableLoadingElement: {
         prototype: HTMLDataTableLoadingElement;
         new (): HTMLDataTableLoadingElement;
     };
+    interface HTMLDataTableMultiSortElement extends Components.DataTableMultiSort, HTMLStencilElement {
+    }
+    var HTMLDataTableMultiSortElement: {
+        prototype: HTMLDataTableMultiSortElement;
+        new (): HTMLDataTableMultiSortElement;
+    };
     interface HTMLDataTablePaginationElement extends Components.DataTablePagination, HTMLStencilElement {
     }
     var HTMLDataTablePaginationElement: {
         prototype: HTMLDataTablePaginationElement;
         new (): HTMLDataTablePaginationElement;
+    };
+    interface HTMLDataTablePersistElement extends Components.DataTablePersist, HTMLStencilElement {
+    }
+    var HTMLDataTablePersistElement: {
+        prototype: HTMLDataTablePersistElement;
+        new (): HTMLDataTablePersistElement;
+    };
+    interface HTMLDataTableRangeFiltersElement extends Components.DataTableRangeFilters, HTMLStencilElement {
+    }
+    var HTMLDataTableRangeFiltersElement: {
+        prototype: HTMLDataTableRangeFiltersElement;
+        new (): HTMLDataTableRangeFiltersElement;
     };
     interface HTMLDataTableScrollableElement extends Components.DataTableScrollable, HTMLStencilElement {
     }
@@ -6606,8 +6700,12 @@ declare global {
         "data-table-filter-operators": HTMLDataTableFilterOperatorsElement;
         "data-table-filtering": HTMLDataTableFilteringElement;
         "data-table-footer": HTMLDataTableFooterElement;
+        "data-table-lazy": HTMLDataTableLazyElement;
         "data-table-loading": HTMLDataTableLoadingElement;
+        "data-table-multi-sort": HTMLDataTableMultiSortElement;
         "data-table-pagination": HTMLDataTablePaginationElement;
+        "data-table-persist": HTMLDataTablePersistElement;
+        "data-table-range-filters": HTMLDataTableRangeFiltersElement;
         "data-table-scrollable": HTMLDataTableScrollableElement;
         "data-table-select-all": HTMLDataTableSelectAllElement;
         "data-table-selection": HTMLDataTableSelectionElement;
@@ -7515,6 +7613,11 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Milliseconds the filter row waits after the last keystroke before it applies a text or numeric filter. Defaults to 300 in `lazy` mode and 0 (immediate) otherwise.
+          * @default null
+         */
+        "filterDelay"?: number;
+        /**
           * Where filterable columns are edited: an input row below the header (`row`) or a menu button in each header cell (`menu`). A column can add the menu to the row with `showFilterMenu`.
           * @default "row"
          */
@@ -7535,6 +7638,11 @@ declare namespace LocalJSX {
          */
         "hiddenColumns"?: string[];
         /**
+          * Server-side mode: `value` holds only the current page, the table does not sort, filter or slice it, and every page, sort or filter change emits `lazyLoad` (once after load as well). Set `totalRecords` for the paginator.
+          * @default false
+         */
+        "lazy"?: boolean;
+        /**
           * Loading state: Skeleton rows replace the body and the table is marked `aria-busy`.
           * @default false
          */
@@ -7544,6 +7652,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "loadingRows"?: number;
+        /**
+          * Sorted columns in priority order when `sortMode` is `multiple`.
+          * @default []
+         */
+        "multiSortMeta"?: DataTableSortMeta[];
         /**
           * Emitted when the selection is cleared through `clearSelection()`.
          */
@@ -7556,6 +7669,10 @@ declare namespace LocalJSX {
           * Emitted when a column filter changes from the filter row, a filter menu, `setFilter()` or `clearFilters()`.
          */
         "onFilterChange"?: (event: AnyDataTableCustomEvent<DataTableFilterEvent>) => void;
+        /**
+          * `lazy` mode: emitted after load and whenever the page, rows, sorting or filters change. Load the requested page into `value` and set `totalRecords`.
+         */
+        "onLazyLoad"?: (event: AnyDataTableCustomEvent<DataTableLazyLoadEvent>) => void;
         /**
           * Emitted when the page changes.
          */
@@ -7573,6 +7690,10 @@ declare namespace LocalJSX {
           * Emitted when sorting changes.
          */
         "onSortChange"?: (event: AnyDataTableCustomEvent<DataTableSortEvent>) => void;
+        /**
+          * Emitted after load when `stateKey` restored a saved state, so the page can sync its own controls (for example a global search input).
+         */
+        "onStateRestore"?: (event: AnyDataTableCustomEvent<DataTableState>) => void;
         /**
           * Current page, 1-based.
           * @default 1
@@ -7629,6 +7750,11 @@ declare namespace LocalJSX {
          */
         "showCurrentPageReport"?: boolean;
         /**
+          * Shows the active column filters as removable chips above the table, with "Clear all".
+          * @default false
+         */
+        "showFilterChips"?: boolean;
+        /**
           * Shows the select-all checkbox in the header when `selectionMode` is `multiple`.
           * @default true
          */
@@ -7639,10 +7765,25 @@ declare namespace LocalJSX {
          */
         "sortField"?: string;
         /**
+          * `single` sorts by one column (`sortField`/`sortOrder`). `multiple` sorts by every column in `multiSortMeta`: a click sorts by that column alone, Ctrl/Meta+click adds it, flips it, then removes it.
+          * @default "single"
+         */
+        "sortMode"?: "single" | "multiple";
+        /**
           * Sort direction: 1 ascending, -1 descending.
           * @default 1
          */
         "sortOrder"?: 1 | -1;
+        /**
+          * Saves page, rows, sorting, filters, the global filter and hidden columns under this key in `stateStorage` and restores them on load.
+          * @default null
+         */
+        "stateKey"?: string;
+        /**
+          * Where `stateKey` keeps the state: `localStorage` or `sessionStorage`.
+          * @default "local"
+         */
+        "stateStorage"?: "local" | "session";
         /**
           * Alternates the background of the body rows.
           * @default false
@@ -7653,6 +7794,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "styleClass"?: string;
+        /**
+          * Total number of rows on the server in `lazy` mode. Defaults to `value.length`.
+          * @default null
+         */
+        "totalRecords"?: number;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -10918,11 +11064,27 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableLazy {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableLoading {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableMultiSort {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTablePagination {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTablePersist {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableRangeFilters {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -11492,6 +11654,13 @@ declare namespace LocalJSX {
         "aggregateScope": "filtered" | "page";
         "sortField": string;
         "sortOrder": 1 | -1;
+        "sortMode": "single" | "multiple";
+        "lazy": boolean;
+        "totalRecords": number;
+        "filterDelay": number;
+        "showFilterChips": boolean;
+        "stateKey": string;
+        "stateStorage": "local" | "session";
         "loading": boolean;
         "loadingRows": number;
         "density": "compact" | "comfortable" | "spacious";
@@ -12217,11 +12386,27 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableLazyAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableLoadingAttributes {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableMultiSortAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTablePaginationAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTablePersistAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableRangeFiltersAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -12677,8 +12862,12 @@ declare namespace LocalJSX {
         "data-table-filter-operators": Omit<DataTableFilterOperators, keyof DataTableFilterOperatorsAttributes> & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes]?: DataTableFilterOperators[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `attr:${K}`]?: DataTableFilterOperatorsAttributes[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `prop:${K}`]?: DataTableFilterOperators[K] };
         "data-table-filtering": Omit<DataTableFiltering, keyof DataTableFilteringAttributes> & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes]?: DataTableFiltering[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `attr:${K}`]?: DataTableFilteringAttributes[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `prop:${K}`]?: DataTableFiltering[K] };
         "data-table-footer": Omit<DataTableFooter, keyof DataTableFooterAttributes> & { [K in keyof DataTableFooter & keyof DataTableFooterAttributes]?: DataTableFooter[K] } & { [K in keyof DataTableFooter & keyof DataTableFooterAttributes as `attr:${K}`]?: DataTableFooterAttributes[K] } & { [K in keyof DataTableFooter & keyof DataTableFooterAttributes as `prop:${K}`]?: DataTableFooter[K] };
+        "data-table-lazy": Omit<DataTableLazy, keyof DataTableLazyAttributes> & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes]?: DataTableLazy[K] } & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes as `attr:${K}`]?: DataTableLazyAttributes[K] } & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes as `prop:${K}`]?: DataTableLazy[K] };
         "data-table-loading": Omit<DataTableLoading, keyof DataTableLoadingAttributes> & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes]?: DataTableLoading[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `attr:${K}`]?: DataTableLoadingAttributes[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `prop:${K}`]?: DataTableLoading[K] };
+        "data-table-multi-sort": Omit<DataTableMultiSort, keyof DataTableMultiSortAttributes> & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes]?: DataTableMultiSort[K] } & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes as `attr:${K}`]?: DataTableMultiSortAttributes[K] } & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes as `prop:${K}`]?: DataTableMultiSort[K] };
         "data-table-pagination": Omit<DataTablePagination, keyof DataTablePaginationAttributes> & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes]?: DataTablePagination[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `attr:${K}`]?: DataTablePaginationAttributes[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `prop:${K}`]?: DataTablePagination[K] };
+        "data-table-persist": Omit<DataTablePersist, keyof DataTablePersistAttributes> & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes]?: DataTablePersist[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `attr:${K}`]?: DataTablePersistAttributes[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `prop:${K}`]?: DataTablePersist[K] };
+        "data-table-range-filters": Omit<DataTableRangeFilters, keyof DataTableRangeFiltersAttributes> & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes]?: DataTableRangeFilters[K] } & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes as `attr:${K}`]?: DataTableRangeFiltersAttributes[K] } & { [K in keyof DataTableRangeFilters & keyof DataTableRangeFiltersAttributes as `prop:${K}`]?: DataTableRangeFilters[K] };
         "data-table-scrollable": Omit<DataTableScrollable, keyof DataTableScrollableAttributes> & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes]?: DataTableScrollable[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `attr:${K}`]?: DataTableScrollableAttributes[K] } & { [K in keyof DataTableScrollable & keyof DataTableScrollableAttributes as `prop:${K}`]?: DataTableScrollable[K] };
         "data-table-select-all": Omit<DataTableSelectAll, keyof DataTableSelectAllAttributes> & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes]?: DataTableSelectAll[K] } & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes as `attr:${K}`]?: DataTableSelectAllAttributes[K] } & { [K in keyof DataTableSelectAll & keyof DataTableSelectAllAttributes as `prop:${K}`]?: DataTableSelectAll[K] };
         "data-table-selection": Omit<DataTableSelection, keyof DataTableSelectionAttributes> & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes]?: DataTableSelection[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `attr:${K}`]?: DataTableSelectionAttributes[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `prop:${K}`]?: DataTableSelection[K] };
@@ -13008,8 +13197,12 @@ declare module "@stencil/core" {
             "data-table-filter-operators": LocalJSX.IntrinsicElements["data-table-filter-operators"] & JSXBase.HTMLAttributes<HTMLDataTableFilterOperatorsElement>;
             "data-table-filtering": LocalJSX.IntrinsicElements["data-table-filtering"] & JSXBase.HTMLAttributes<HTMLDataTableFilteringElement>;
             "data-table-footer": LocalJSX.IntrinsicElements["data-table-footer"] & JSXBase.HTMLAttributes<HTMLDataTableFooterElement>;
+            "data-table-lazy": LocalJSX.IntrinsicElements["data-table-lazy"] & JSXBase.HTMLAttributes<HTMLDataTableLazyElement>;
             "data-table-loading": LocalJSX.IntrinsicElements["data-table-loading"] & JSXBase.HTMLAttributes<HTMLDataTableLoadingElement>;
+            "data-table-multi-sort": LocalJSX.IntrinsicElements["data-table-multi-sort"] & JSXBase.HTMLAttributes<HTMLDataTableMultiSortElement>;
             "data-table-pagination": LocalJSX.IntrinsicElements["data-table-pagination"] & JSXBase.HTMLAttributes<HTMLDataTablePaginationElement>;
+            "data-table-persist": LocalJSX.IntrinsicElements["data-table-persist"] & JSXBase.HTMLAttributes<HTMLDataTablePersistElement>;
+            "data-table-range-filters": LocalJSX.IntrinsicElements["data-table-range-filters"] & JSXBase.HTMLAttributes<HTMLDataTableRangeFiltersElement>;
             "data-table-scrollable": LocalJSX.IntrinsicElements["data-table-scrollable"] & JSXBase.HTMLAttributes<HTMLDataTableScrollableElement>;
             "data-table-select-all": LocalJSX.IntrinsicElements["data-table-select-all"] & JSXBase.HTMLAttributes<HTMLDataTableSelectAllElement>;
             "data-table-selection": LocalJSX.IntrinsicElements["data-table-selection"] & JSXBase.HTMLAttributes<HTMLDataTableSelectionElement>;

@@ -279,6 +279,14 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'aggregateScope',
   'sortField',
   'sortOrder',
+  'sortMode',
+  'multiSortMeta',
+  'lazy',
+  'totalRecords',
+  'filterDelay',
+  'showFilterChips',
+  'stateKey',
+  'stateStorage',
   'loading',
   'loadingRows',
   'density',
@@ -297,14 +305,18 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'aOnSelectionClear',
   'pageChange',
   'filterChange',
-  'columnVisibilityChange'
+  'columnVisibilityChange',
+  'lazyLoad',
+  'stateRestore'
 ], [
   'sortChange',
   'rowSelectionChange',
   'aOnSelectionClear',
   'pageChange',
   'filterChange',
-  'columnVisibilityChange'
+  'columnVisibilityChange',
+  'lazyLoad',
+  'stateRestore'
 ]);
 
 
@@ -1437,13 +1449,37 @@ export const DataTableFooter: StencilVueComponent<JSX.DataTableFooter> = /*@__PU
 ]);
 
 
+export const DataTableLazy: StencilVueComponent<JSX.DataTableLazy> = /*@__PURE__*/ defineContainer<JSX.DataTableLazy>('data-table-lazy', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const DataTableLoading: StencilVueComponent<JSX.DataTableLoading> = /*@__PURE__*/ defineContainer<JSX.DataTableLoading>('data-table-loading', undefined, [
   'textId',
   'textTitle'
 ]);
 
 
+export const DataTableMultiSort: StencilVueComponent<JSX.DataTableMultiSort> = /*@__PURE__*/ defineContainer<JSX.DataTableMultiSort>('data-table-multi-sort', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const DataTablePagination: StencilVueComponent<JSX.DataTablePagination> = /*@__PURE__*/ defineContainer<JSX.DataTablePagination>('data-table-pagination', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTablePersist: StencilVueComponent<JSX.DataTablePersist> = /*@__PURE__*/ defineContainer<JSX.DataTablePersist>('data-table-persist', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableRangeFilters: StencilVueComponent<JSX.DataTableRangeFilters> = /*@__PURE__*/ defineContainer<JSX.DataTableRangeFilters>('data-table-range-filters', undefined, [
   'textId',
   'textTitle'
 ]);

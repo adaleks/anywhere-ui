@@ -21,6 +21,7 @@ import type { DataTableAggregate } from "./data-table-aggregate";
 import {
   FILTER_MATCH_MODE_LABELS,
   defaultMatchMode,
+  describeFilter,
   isFilterActive,
   matchModesFor,
   matchesFilter,
@@ -68,6 +69,12 @@ export interface DataTableColumn {
   aggregate?: DataTableAggregate;
   /** Formats the aggregate value. Defaults to locale number formatting. */
   aggregateFormat?: (value: any, column: DataTableColumn) => string;
+  /**
+   * Custom comparator for sorting this column: receives the two cell values
+   * and their rows and returns a negative, zero or positive number for
+   * ascending order. Empty values are always sorted last.
+   */
+  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;
   width?: string;
   align?: "left" | "center" | "right";
   /**
@@ -79,10 +86,74 @@ export interface DataTableColumn {
 
 let dataTableIds = 0;
 
-export interface DataTableSortEvent {
+export interface DataTableSortMeta {
   field: string;
   order: 1 | -1;
 }
+
+export interface DataTableSortEvent {
+  /** The column whose header was activated. */
+  field: string;
+  /**
+   * Its new direction; `null` when Ctrl/Meta+click removed it from a
+   * multiple sort.
+   */
+  order: 1 | -1 | null;
+  /** Every sorted column in priority order (`sortMode="multiple"`). */
+  multiSortMeta?: DataTableSortMeta[];
+}
+
+/** The request emitted by `lazyLoad`: what the server should return. */
+export interface DataTableLazyLoadEvent {
+  /** Index of the first row of the page (0-based). */
+  first: number;
+  /** Rows per page. */
+  rows: number;
+  /** Page, 1-based. */
+  page: number;
+  /** Sorted field (the first one in `multiSortMeta` with `sortMode="multiple"`). */
+  sortField: string | null;
+  /** Direction of `sortField`. */
+  sortOrder: 1 | -1;
+  /** Every sorted column in priority order. */
+  multiSortMeta: DataTableSortMeta[];
+  /** Active column filters by field. */
+  filters: DataTableFilters;
+  /** The global filter text. */
+  globalFilter: string;
+}
+
+/** The table state saved by `stateKey` and returned by `getState()`. */
+export interface DataTableState {
+  page: number;
+  rows: number;
+  sortField: string | null;
+  sortOrder: 1 | -1;
+  multiSortMeta: DataTableSortMeta[];
+  filters: DataTableFilters;
+  globalFilter: string;
+  hiddenColumns: string[];
+}
+
+/** Restores `Date` values that `JSON.stringify` turned into ISO strings. */
+const reviveDates = (_key: string, value: any) =>
+  typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(value)
+    ? new Date(value)
+    : value;
+
+/**
+ * Orders two cell values: numbers and dates numerically, booleans false
+ * first, everything else as text with numeric collation.
+ */
+const compareSortValues = (left: any, right: any): number => {
+  if (typeof left === "number" && typeof right === "number") return left - right;
+  if (left instanceof Date && right instanceof Date) return left.getTime() - right.getTime();
+  if (typeof left === "boolean" && typeof right === "boolean") return Number(left) - Number(right);
+  return String(left).localeCompare(String(right), undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+};
 
 export interface DataTableSelectionEvent {
   /** The complete selection after the change. */
@@ -114,6 +185,9 @@ export interface DataTableSelectionClearEvent {
 }
 
 /**
+ * @part filterChips - The bar of active filter chips (`showFilterChips`).
+ * @part filterChip - One active filter chip.
+ * @part sortBadge - The sort priority number of a column in a multiple sort.
  * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
  * @slot empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.
  * When rows exist but the filters hide them all, `emptyFilterMessage` is shown instead.
@@ -204,6 +278,45 @@ export class DataTable {
   /** Sort direction: 1 ascending, -1 descending. */
   @Prop({ mutable: true }) sortOrder: 1 | -1 = 1;
 
+  /**
+   * `single` sorts by one column (`sortField`/`sortOrder`). `multiple` sorts by
+   * every column in `multiSortMeta`: a click sorts by that column alone,
+   * Ctrl/Meta+click adds it, flips it, then removes it.
+   */
+  @Prop() sortMode: "single" | "multiple" = "single";
+
+  /** Sorted columns in priority order when `sortMode` is `multiple`. */
+  @Prop({ mutable: true }) multiSortMeta: DataTableSortMeta[] = [];
+
+  /**
+   * Server-side mode: `value` holds only the current page, the table does not
+   * sort, filter or slice it, and every page, sort or filter change emits
+   * `lazyLoad` (once after load as well). Set `totalRecords` for the paginator.
+   */
+  @Prop() lazy: boolean = false;
+
+  /** Total number of rows on the server in `lazy` mode. Defaults to `value.length`. */
+  @Prop() totalRecords: number = null;
+
+  /**
+   * Milliseconds the filter row waits after the last keystroke before it
+   * applies a text or numeric filter. Defaults to 300 in `lazy` mode and 0
+   * (immediate) otherwise.
+   */
+  @Prop() filterDelay: number = null;
+
+  /** Shows the active column filters as removable chips above the table, with "Clear all". */
+  @Prop() showFilterChips: boolean = false;
+
+  /**
+   * Saves page, rows, sorting, filters, the global filter and hidden columns
+   * under this key in `stateStorage` and restores them on load.
+   */
+  @Prop() stateKey: string = null;
+
+  /** Where `stateKey` keeps the state: `localStorage` or `sessionStorage`. */
+  @Prop() stateStorage: "local" | "session" = "local";
+
   /** Loading state: Skeleton rows replace the body and the table is marked `aria-busy`. */
   @Prop() loading: boolean = false;
 
@@ -278,6 +391,18 @@ export class DataTable {
   /** Emitted when the column chooser or `setColumnVisible()` shows or hides a column. */
   @Event({ composed: false }) columnVisibilityChange: EventEmitter<DataTableColumnVisibilityEvent>;
 
+  /**
+   * `lazy` mode: emitted after load and whenever the page, rows, sorting or
+   * filters change. Load the requested page into `value` and set `totalRecords`.
+   */
+  @Event({ composed: false }) lazyLoad: EventEmitter<DataTableLazyLoadEvent>;
+
+  /**
+   * Emitted after load when `stateKey` restored a saved state, so the page can
+   * sync its own controls (for example a global search input).
+   */
+  @Event({ composed: false }) stateRestore: EventEmitter<DataTableState>;
+
   /** Index (within the visible rows) of the row that owns the roving tab stop. */
   @State() private focusedRowIndex = 0;
 
@@ -302,10 +427,17 @@ export class DataTable {
 
   private isUnstyled = false;
   private hasToolbarSlot = false;
+  /** Filter row values typed but not applied yet (`filterDelay`). */
+  private rowDrafts = new Map<string, DataTableFilterMeta>();
+  private rowTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  private lazyTimer: ReturnType<typeof setTimeout> = null;
+  private lastLazyRequest: string = null;
+  private restoredState: DataTableState = null;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasToolbarSlot = !!this.element.querySelector(":scope > [slot='toolbar']");
+    this.restoreState();
   }
 
   componentDidLoad() {
@@ -313,6 +445,168 @@ export class DataTable {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
     });
+    if (this.restoredState) this.stateRestore.emit(this.restoredState);
+    this.restoredState = null;
+    this.scheduleLazyLoad();
+  }
+
+  private get storage(): Storage | null {
+    try {
+      if (typeof window === "undefined") return null;
+      return this.stateStorage === "session" ? window.sessionStorage : window.localStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Applies the state saved under `stateKey` (before the first render, or when
+   * `stateKey` is set later). Returns whether a state was found.
+   */
+  private restoreState(): boolean {
+    if (!this.stateKey) return false;
+    let state: Partial<DataTableState>;
+    try {
+      const raw = this.storage?.getItem(this.stateKey);
+      state = raw ? JSON.parse(raw, reviveDates) : null;
+    } catch {
+      state = null;
+    }
+    if (!state || typeof state !== "object") return false;
+    // Filters first: changing them resets the page, which comes last.
+    if (state.filters && typeof state.filters === "object") this.filters = state.filters;
+    if (typeof state.globalFilter === "string") this.globalFilter = state.globalFilter;
+    if (Array.isArray(state.hiddenColumns)) this.hiddenColumns = state.hiddenColumns;
+    if ("sortField" in state) this.sortField = state.sortField ?? null;
+    if (state.sortOrder === 1 || state.sortOrder === -1) this.sortOrder = state.sortOrder;
+    if (Array.isArray(state.multiSortMeta)) this.multiSortMeta = state.multiSortMeta;
+    if (Number.isFinite(state.rows) && state.rows >= 1) this.rows = state.rows;
+    if (Number.isFinite(state.page) && state.page >= 1) this.page = state.page;
+    this.restoredState = this.currentState();
+    return true;
+  }
+
+  @Watch("stateKey")
+  protected stateKeyChanged() {
+    if (!this.stateKey) return;
+    // A key set after load: restore what it holds, or start saving under it.
+    if (this.restoreState()) {
+      const restored = this.restoredState;
+      this.restoredState = null;
+      this.stateRestore.emit(restored);
+    } else {
+      this.saveState();
+    }
+  }
+
+  private currentState(): DataTableState {
+    return {
+      page: this.page,
+      rows: this.rows,
+      sortField: this.sortField ?? null,
+      sortOrder: this.sortOrder === -1 ? -1 : 1,
+      multiSortMeta: (Array.isArray(this.multiSortMeta) ? this.multiSortMeta : []).map((meta) => ({
+        ...meta,
+      })),
+      filters: { ...this.filterMap },
+      globalFilter: this.globalFilter || "",
+      hiddenColumns: [...(this.hiddenColumns || [])],
+    };
+  }
+
+  /** Returns the current page, rows, sorting, filters and hidden columns. */
+  @Method()
+  async getState(): Promise<DataTableState> {
+    return this.currentState();
+  }
+
+  /** Removes the state saved under `stateKey`. The current state is kept. */
+  @Method()
+  async clearState(): Promise<void> {
+    if (!this.stateKey) return;
+    try {
+      this.storage?.removeItem(this.stateKey);
+    } catch {
+      // Storage can be unavailable (privacy mode, sandboxed frames).
+    }
+  }
+
+  @Watch("page")
+  @Watch("rows")
+  @Watch("sortField")
+  @Watch("sortOrder")
+  @Watch("sortMode")
+  @Watch("multiSortMeta")
+  @Watch("filters")
+  @Watch("globalFilter")
+  @Watch("hiddenColumns")
+  @Watch("lazy")
+  protected stateChanged() {
+    this.saveState();
+    this.scheduleLazyLoad();
+  }
+
+  private saveState() {
+    if (!this.stateKey) return;
+    try {
+      this.storage?.setItem(this.stateKey, JSON.stringify(this.currentState()));
+    } catch {
+      // Quota exceeded or storage unavailable: the table keeps working.
+    }
+  }
+
+  private lazyRequest(): DataTableLazyLoadEvent {
+    const rows = Math.max(1, this.rows || 1);
+    const page = Math.max(1, this.page || 1);
+    const metas = this.sortMetas.map((meta) => ({ ...meta }));
+    return {
+      first: (page - 1) * rows,
+      rows,
+      page,
+      sortField: metas[0]?.field ?? null,
+      sortOrder: metas[0]?.order ?? 1,
+      multiSortMeta: metas,
+      filters: Object.fromEntries(
+        this.activeFilters.map(({ column, meta }) => [column.field, meta])
+      ),
+      globalFilter: (this.globalFilter || "").trim(),
+    };
+  }
+
+  /**
+   * Emits `lazyLoad` on the next task, so several changes in one turn (a
+   * filter that resets the page) make one request. A request equal to the
+   * last one is not repeated.
+   */
+  private scheduleLazyLoad() {
+    if (!this.lazy) return;
+    clearTimeout(this.lazyTimer);
+    this.lazyTimer = setTimeout(() => {
+      this.lazyTimer = null;
+      if (!this.lazy || !this.element.isConnected) return;
+      const request = this.lazyRequest();
+      const key = JSON.stringify(request);
+      if (key === this.lastLazyRequest) return;
+      this.lastLazyRequest = key;
+      this.lazyLoad.emit(request);
+    }, 0);
+  }
+
+  /**
+   * `lazy` mode: emits `lazyLoad` again for the current page, sorting and
+   * filters, for example after the data changed on the server or when the
+   * listener was attached after the first request.
+   */
+  @Method()
+  async reload(): Promise<void> {
+    if (!this.lazy) return;
+    this.lastLazyRequest = null;
+    this.scheduleLazyLoad();
+  }
+
+  private get effectiveFilterDelay(): number {
+    const delay = this.filterDelay ?? (this.lazy ? 300 : 0);
+    return Number.isFinite(delay) && delay > 0 ? delay : 0;
   }
 
   @Watch("unstyled")
@@ -408,11 +702,21 @@ export class DataTable {
     ).filter((element) => element.tagName.startsWith("ANY-"));
     await Promise.all(editors.map(ready));
     if (!overlay?.isOpen || overlay !== this.menuOverlay) return;
+    // A date filter: the calendar's focusable day.
+    const day = panel
+      .querySelector("any-date-picker")
+      ?.shadowRoot?.querySelector<HTMLElement>("[data-date][tabindex='0']");
     const input = panel.querySelector<HTMLElement>(".any-data-table-filter-menu-value input");
-    (input ?? panel).focus();
+    (day ?? input ?? panel).focus();
   }
 
   disconnectedCallback() {
+    clearTimeout(this.lazyTimer);
+    this.lazyTimer = null;
+    this.lastLazyRequest = null;
+    this.rowTimers.forEach((timer) => clearTimeout(timer));
+    this.rowTimers.clear();
+    this.rowDrafts.clear();
     this.menuOverlay?.destroy();
     this.menuOverlay = undefined;
     this.chooserOverlay?.destroy();
@@ -530,6 +834,8 @@ export class DataTable {
   }
 
   private get filteredRows(): any[] {
+    // In lazy mode the server already filtered `value`.
+    if (this.lazy) return this.sourceRows;
     const global = (this.globalFilter || "").trim().toLowerCase();
     const active = this.activeFilters;
     // The global filter searches what the user can see.
@@ -542,13 +848,23 @@ export class DataTable {
         );
       if (!matchesGlobal) return false;
       return active.every(({ column, meta }) =>
-        matchesFilter(this.valueAt(row, column.field), meta)
+        matchesFilter(this.valueAt(row, column.field), meta, column.filterType)
       );
     });
   }
 
+  /**
+   * Rows matching the filters: counted locally, or the server's
+   * `totalRecords` in lazy mode.
+   */
+  private get filteredCount(): number {
+    if (!this.lazy) return this.filteredRows.length;
+    return Number.isFinite(this.totalRecords) ? this.totalRecords : this.sourceRows.length;
+  }
+
   /** Replaces one column filter (or removes it with `null`) and emits `filterChange`. */
   private updateFilter(field: string, meta: DataTableFilterMeta | null) {
+    this.discardRowDraft(field);
     const next = { ...this.filterMap };
     if (meta) next[field] = meta;
     else delete next[field];
@@ -556,8 +872,38 @@ export class DataTable {
     this.filterChange.emit({
       filters: next,
       field,
-      filteredCount: this.filteredRows.length,
+      filteredCount: this.filteredCount,
     });
+  }
+
+  private discardRowDraft(field: string) {
+    clearTimeout(this.rowTimers.get(field));
+    this.rowTimers.delete(field);
+    this.rowDrafts.delete(field);
+  }
+
+  /**
+   * Applies a filter row value now, or after `filterDelay` for typed text and
+   * numbers. The draft keeps the typed value on screen until then.
+   */
+  private changeRowFilter(column: DataTableColumn, meta: DataTableFilterMeta, value: any) {
+    const field = column.field;
+    const next = { matchMode: meta.matchMode, value };
+    const delay = this.effectiveFilterDelay;
+    if (!delay) {
+      this.updateFilter(field, next);
+      return;
+    }
+    this.rowDrafts.set(field, next);
+    clearTimeout(this.rowTimers.get(field));
+    this.rowTimers.set(
+      field,
+      setTimeout(() => {
+        const draft = this.rowDrafts.get(field);
+        this.rowTimers.delete(field);
+        if (draft) this.updateFilter(field, draft);
+      }, delay)
+    );
   }
 
   /**
@@ -579,8 +925,9 @@ export class DataTable {
   @Method()
   async clearFilters(): Promise<void> {
     this.menuOverlay?.close();
+    Array.from(this.rowDrafts.keys()).forEach((field) => this.discardRowDraft(field));
     this.filters = {};
-    this.filterChange.emit({ filters: {}, filteredCount: this.filteredRows.length });
+    this.filterChange.emit({ filters: {}, filteredCount: this.filteredCount });
   }
 
   private showsFilterMenu(column: DataTableColumn): boolean {
@@ -634,29 +981,54 @@ export class DataTable {
     this.applyMenu();
   };
 
+  /** The active sort: `multiSortMeta` in multiple mode, otherwise `sortField`. */
+  private get sortMetas(): DataTableSortMeta[] {
+    if (this.sortMode === "multiple") {
+      return (Array.isArray(this.multiSortMeta) ? this.multiSortMeta : []).filter(
+        (meta) => meta?.field
+      );
+    }
+    return this.sortField ? [{ field: this.sortField, order: this.sortOrder === -1 ? -1 : 1 }] : [];
+  }
+
+  private compareBy(a: any, b: any, meta: DataTableSortMeta): number {
+    const left = this.valueAt(a, meta.field);
+    const right = this.valueAt(b, meta.field);
+    const empty = (value: any) => value === null || value === undefined || value === "";
+    // Empty values go last in both directions.
+    if (empty(left) || empty(right)) return empty(left) === empty(right) ? 0 : empty(left) ? 1 : -1;
+    const column = this.columnList.find((item) => item.field === meta.field);
+    const result = column?.sortCompare
+      ? column.sortCompare(left, right, a, b)
+      : compareSortValues(left, right);
+    return (Number(result) || 0) * (meta.order === -1 ? -1 : 1);
+  }
+
   private get sortedRows(): any[] {
-    if (!this.sortField) return this.filteredRows;
-    const field = this.sortField;
-    const order = this.sortOrder || 1;
+    const metas = this.sortMetas;
+    // In lazy mode the server already sorted `value`.
+    if (this.lazy || !metas.length) return this.filteredRows;
     return [...this.filteredRows].sort((a, b) => {
-      const left = this.valueAt(a, field);
-      const right = this.valueAt(b, field);
-      if (left == null && right == null) return 0;
-      if (left == null) return 1;
-      if (right == null) return -1;
-      return String(left).localeCompare(String(right), undefined, {
-        numeric: true,
-        sensitivity: "base",
-      }) * order;
+      for (const meta of metas) {
+        const result = this.compareBy(a, b, meta);
+        if (result) return result;
+      }
+      return 0;
     });
   }
 
+  /** Rows the paginator pages through. */
+  private get totalRows(): number {
+    return this.lazy ? this.filteredCount : this.sortedRows.length;
+  }
+
   private get pageCount(): number {
-    return Math.max(1, Math.ceil(this.sortedRows.length / Math.max(1, this.rows)));
+    return Math.max(1, Math.ceil(this.totalRows / Math.max(1, this.rows)));
   }
 
   private get visibleRows(): any[] {
-    if (!this.paginator) return this.sortedRows;
+    // In lazy mode `value` is the current page.
+    if (!this.paginator || this.lazy) return this.sortedRows;
     const page = Math.min(this.pageCount, Math.max(1, this.page));
     const start = (page - 1) * Math.max(1, this.rows);
     return this.sortedRows.slice(start, start + this.rows);
@@ -831,9 +1203,27 @@ export class DataTable {
     rows[nextIndex]?.focus();
   }
 
-  private toggleSort(column: DataTableColumn) {
+  private toggleSort(column: DataTableColumn, event?: MouseEvent) {
     if (!column.sortable) return;
     const field = column.field;
+    if (this.sortMode === "multiple") {
+      const metas = this.sortMetas;
+      const index = metas.findIndex((meta) => meta.field === field);
+      let next: DataTableSortMeta[];
+      if (event?.ctrlKey || event?.metaKey) {
+        // Add the column, flip it, then remove it.
+        if (index < 0) next = [...metas, { field, order: 1 }];
+        else if (metas[index].order === 1) {
+          next = metas.map((meta, i) => (i === index ? { field, order: -1 } : meta));
+        } else next = metas.filter((_, i) => i !== index);
+      } else {
+        next = [{ field, order: index >= 0 && metas[index].order === 1 ? -1 : 1 }];
+      }
+      this.multiSortMeta = next;
+      const meta = next.find((item) => item.field === field);
+      this.sortChange.emit({ field, order: meta ? meta.order : null, multiSortMeta: next });
+      return;
+    }
     if (this.sortField === field) {
       this.sortOrder = this.sortOrder === 1 ? -1 : 1;
     } else {
@@ -937,8 +1327,41 @@ export class DataTable {
   }
 
   /**
-   * The value editor for a filter: one input, a from/to pair for `between`,
-   * or a checkbox list for `in` (menu only).
+   * A date filter editor: an inline calendar in the filter menu (one day, or a
+   * from–to range for `between`). Inline, it cannot be clipped by the table.
+   */
+  private renderDateInput(
+    value: any,
+    label: string,
+    selectionMode: "single" | "range",
+    onValue: (value: any) => void
+  ) {
+    return (
+      <any-date-picker
+        class="any-data-table-filter-date"
+        inline
+        showButtonBar={false}
+        value={value ?? null}
+        selectionMode={selectionMode}
+        ariaLabel={label}
+        onValueChange={(event: CustomEvent) => {
+          event.stopPropagation();
+          const next = event.detail;
+          if (selectionMode === "range") {
+            const [from, to] = Array.isArray(next) ? next : [null, null];
+            onValue([from ?? null, to ?? null]);
+          } else {
+            onValue(next ?? null);
+          }
+        }}
+        onVisibleChange={(event: CustomEvent) => event.stopPropagation()}
+      ></any-date-picker>
+    );
+  }
+
+  /**
+   * The value editor for a filter: one input, a from/to pair for `between`
+   * (one range calendar for dates), or a checkbox list for `in` (menu only).
    */
   private renderValueEditor(
     column: DataTableColumn,
@@ -947,6 +1370,15 @@ export class DataTable {
     onChange: (value: any) => void
   ) {
     const header = column.header;
+    if (column.filterType === "date") {
+      if (meta.matchMode === "between") {
+        const range = (Array.isArray(meta.value) ? meta.value : []).filter(
+          (item) => item !== null && item !== undefined && item !== ""
+        );
+        return this.renderDateInput(range.length ? range : null, `${header} between`, "range", onChange);
+      }
+      return this.renderDateInput(meta.value, `${header} date`, "single", onChange);
+    }
     if (meta.matchMode === "between") {
       const [from, to] = Array.isArray(meta.value) ? meta.value : [null, null];
       return (
@@ -991,19 +1423,16 @@ export class DataTable {
   }
 
   private filterSummary(column: DataTableColumn, meta: DataTableFilterMeta): string {
-    if (!isFilterActive(meta)) return "Any";
-    const labels = (meta.value as any[]).map(
-      (value) =>
-        column.filterOptions?.find((option) => option.value === value)?.label ?? String(value)
-    );
-    return labels.length > 2 ? `${labels.length} selected` : labels.join(", ");
+    if (!isFilterActive(meta)) return column.filterType === "date" ? "Any date" : "Any";
+    return describeFilter(meta, column);
   }
 
   /** The filter input of a column in the filter row. */
   private renderRowFilter(column: DataTableColumn) {
-    const meta = this.filterOf(column);
-    if (meta.matchMode === "in") {
-      // A checkbox list does not fit in a header cell: summarise it and edit it in the menu.
+    const meta = this.rowDrafts.get(column.field) ?? this.filterOf(column);
+    if (meta.matchMode === "in" || column.filterType === "date") {
+      // A checkbox list or a calendar does not fit in a header cell (and the
+      // table would clip a calendar popup): summarise it and edit it in the menu.
       return (
         <any-button
           class="any-data-table-filter-summary"
@@ -1023,7 +1452,7 @@ export class DataTable {
       );
     }
     return this.renderValueEditor(column, meta, "row", (value) =>
-      this.updateFilter(column.field, { matchMode: meta.matchMode, value })
+      this.changeRowFilter(column, meta, value)
     );
   }
 
@@ -1067,7 +1496,11 @@ export class DataTable {
         ref={(element) => (this.menuPanel = element)}
         id={`${this.tableId}-filter-menu`}
         part={classNames("filterMenu", menuPT.part)}
-        class={classNames("any-data-table-filter-menu", menuPT.class)}
+        class={classNames(
+          "any-data-table-filter-menu",
+          column?.filterType === "date" && "any-data-table-filter-menu-date",
+          menuPT.class
+        )}
         style={menuPT.style}
         role="dialog"
         aria-label={column ? `Filter ${column.header}` : "Filter"}
@@ -1105,6 +1538,53 @@ export class DataTable {
             <any-button label="Apply" onAOnClick={() => this.applyMenu()}></any-button>
           </div>,
         ]}
+      </div>
+    );
+  }
+
+  private renderFilterChips() {
+    const active = this.showFilterChips ? this.activeFilters : [];
+    if (!active.length) return null;
+    const chipsPT = this.section("filterChips", { filters: this.filterMap });
+    return (
+      <div
+        {...chipsPT.attrs}
+        part={classNames("filterChips", chipsPT.part)}
+        class={classNames("any-data-table-filter-chips", chipsPT.class)}
+        style={chipsPT.style}
+        role="group"
+        aria-label="Active filters"
+      >
+        {active.map(({ column, meta }) => {
+          const chipPT = this.section("filterChip", { column, filter: meta });
+          const text = `${column.header}: ${describeFilter(meta, column)}`;
+          return (
+            <any-chip
+              {...chipPT.attrs}
+              key={column.field}
+              part={classNames("filterChip", chipPT.part)}
+              class={classNames("any-data-table-filter-chip", chipPT.class)}
+              style={chipPT.style}
+              label={text}
+              removable
+              removeAriaLabel={`Remove filter ${column.header}`}
+              onAOnRemove={(event: CustomEvent) => {
+                // The chip list re-renders; the chip must not hide itself.
+                event.preventDefault();
+                event.stopPropagation();
+                this.updateFilter(column.field, null);
+              }}
+            ></any-chip>
+          );
+        })}
+        {active.length > 1 && (
+          <any-button
+            class="any-data-table-filter-chips-clear"
+            label="Clear all"
+            styleClass="any-button-text any-button-sm"
+            onAOnClick={() => this.clearFilters()}
+          ></any-button>
+        )}
       </div>
     );
   }
@@ -1296,7 +1776,8 @@ export class DataTable {
 
   private renderEmpty(colspan: number) {
     const emptyPT = this.section("empty");
-    const filtered = this.hasActiveFilters && (this.value || []).length > 0;
+    // Lazy tables only get the filtered rows, so any active filter explains an empty page.
+    const filtered = this.hasActiveFilters && (this.lazy || (this.value || []).length > 0);
     const content = this.renderEmptyContent(filtered);
     return (
       <tr>
@@ -1376,7 +1857,8 @@ export class DataTable {
     const colspan = visibleColumns.length + (showSelection ? 1 : 0);
     const hasFilters =
       this.filterDisplay !== "menu" && visibleColumns.some((column) => column.filter);
-    const filteredCount = this.sortedRows.length;
+    const filteredCount = this.filteredCount;
+    const sortMetas = this.sortMetas;
 
     return (
       <Host
@@ -1393,6 +1875,7 @@ export class DataTable {
         style={rootPT.style || this.anyStyle}
       >
         {this.renderToolbar(visibleColumns)}
+        {this.renderFilterChips()}
         <div
           {...containerPT.attrs}
           part={classNames("container", containerPT.part)}
@@ -1461,8 +1944,15 @@ export class DataTable {
                   const headerContentPT = this.section("headerContent", {
                     column,
                   });
-                  const sortIconPT = this.section("sortIcon", { column });
-                  const active = this.sortField === column.field;
+                  const sortIndex = column.sortable
+                    ? sortMetas.findIndex((meta) => meta.field === column.field)
+                    : -1;
+                  const sortMeta = sortMetas[sortIndex];
+                  const active = sortIndex >= 0;
+                  const order = sortMeta?.order;
+                  const sortIconPT = this.section("sortIcon", { column, order, sortIndex });
+                  const sortBadgePT = this.section("sortBadge", { column, order, sortIndex });
+                  const showBadge = active && sortMetas.length > 1;
                   return (
                     <th
                       {...headerCellPT.attrs}
@@ -1471,8 +1961,9 @@ export class DataTable {
                       scope="col"
                       style={{ width: column.width, textAlign: column.align }}
                       aria-sort={
-                        active
-                          ? this.sortOrder === 1
+                        // ARIA allows one sorted header: the primary sort column.
+                        sortIndex === 0
+                          ? order === 1
                             ? "ascending"
                             : "descending"
                           : column.sortable
@@ -1494,9 +1985,24 @@ export class DataTable {
                           <button
                             type="button"
                             class="any-data-table-sort"
-                            onClick={() => this.toggleSort(column)}
+                            onClick={(event) => this.toggleSort(column, event)}
                           >
                             <span>{column.header}</span>
+                            {showBadge && (
+                              <span
+                                {...sortBadgePT.attrs}
+                                part={classNames("sortBadge", sortBadgePT.part)}
+                                class={classNames("any-data-table-sort-badge", sortBadgePT.class)}
+                                style={sortBadgePT.style}
+                              >
+                                <span aria-hidden="true">{sortIndex + 1}</span>
+                                <span class="any-sr-only">
+                                  {`, sort ${sortIndex + 1} of ${sortMetas.length}, ${
+                                    order === 1 ? "ascending" : "descending"
+                                  }`}
+                                </span>
+                              </span>
+                            )}
                             <span
                               {...sortIconPT.attrs}
                               part={classNames("sortIcon", sortIconPT.part)}
@@ -1517,9 +2023,7 @@ export class DataTable {
                                   stroke-linejoin="round"
                                   class={classNames(
                                     "any-data-table-sort-up",
-                                    active &&
-                                      this.sortOrder === 1 &&
-                                      "any-data-table-sort-arrow-active"
+                                    active && order === 1 && "any-data-table-sort-arrow-active"
                                   )}
                                   aria-hidden="true"
                                 >
@@ -1534,9 +2038,7 @@ export class DataTable {
                                   stroke-linejoin="round"
                                   class={classNames(
                                     "any-data-table-sort-down",
-                                    active &&
-                                      this.sortOrder === -1 &&
-                                      "any-data-table-sort-arrow-active"
+                                    active && order === -1 && "any-data-table-sort-arrow-active"
                                   )}
                                   aria-hidden="true"
                                 >
@@ -1699,7 +2201,7 @@ export class DataTable {
             class={classNames("any-data-table-paginator", paginatorPT.class)}
           >
             <any-paginator
-              totalRecords={this.sortedRows.length}
+              totalRecords={this.totalRows}
               rows={this.rows}
               page={this.page}
               showCurrentPageReport={this.showCurrentPageReport}

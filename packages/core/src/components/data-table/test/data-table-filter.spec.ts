@@ -2,9 +2,11 @@ import { describe, it, expect } from "vitest";
 import {
   compareFilterValues,
   defaultMatchMode,
+  describeFilter,
   isFilterActive,
   matchModesFor,
   matchesFilter,
+  toDay,
 } from "../data-table-filter";
 
 describe("data table filter operators", () => {
@@ -59,5 +61,43 @@ describe("data table filter operators", () => {
     expect(matchModesFor({ filterMatchModes: ["between"] })).toEqual(["between"]);
     expect(defaultMatchMode({ filterType: "numeric", filterMatchMode: "gte" })).toBe("gte");
     expect(defaultMatchMode({ filterType: "numeric" })).toBe("equals");
+  });
+
+  it("compares date columns by calendar day", () => {
+    const day = new Date(2024, 5, 10, 18, 30);
+    expect(toDay("2024-06-10")).toBe(new Date(2024, 5, 10).getTime());
+    expect(toDay("nope")).toBeNull();
+    expect(matchesFilter(day, { value: new Date(2024, 5, 10), matchMode: "dateIs" }, "date")).toBe(true);
+    expect(matchesFilter("2024-06-10", { value: day, matchMode: "dateIs" }, "date")).toBe(true);
+    expect(matchesFilter(day, { value: new Date(2024, 5, 10), matchMode: "dateIsNot" }, "date")).toBe(false);
+    expect(matchesFilter(day, { value: new Date(2024, 5, 11), matchMode: "dateBefore" }, "date")).toBe(true);
+    expect(matchesFilter(day, { value: new Date(2024, 5, 10), matchMode: "dateAfter" }, "date")).toBe(false);
+    // between includes both days, and either end can be open.
+    const range = { value: [new Date(2024, 5, 10), new Date(2024, 5, 12)], matchMode: "between" as const };
+    expect(matchesFilter(day, range, "date")).toBe(true);
+    expect(matchesFilter(new Date(2024, 5, 12, 23, 59), range, "date")).toBe(true);
+    expect(matchesFilter(new Date(2024, 5, 13), range, "date")).toBe(false);
+    expect(matchesFilter(new Date(2030, 0, 1), { value: [new Date(2024, 5, 10), null], matchMode: "between" }, "date")).toBe(true);
+    expect(matchesFilter(null, { value: new Date(2024, 5, 10), matchMode: "dateBefore" }, "date")).toBe(false);
+    expect(matchModesFor({ filterType: "date" })).toEqual(["dateIs", "dateIsNot", "dateBefore", "dateAfter", "between"]);
+  });
+
+  it("describes filters for the chips", () => {
+    expect(describeFilter({ value: "ada", matchMode: "contains" })).toBe("contains \"ada\"");
+    expect(describeFilter({ value: 1900, matchMode: "gte" })).toBe("≥ " + (1900).toLocaleString());
+    expect(describeFilter({ value: [1900, 1950], matchMode: "between" })).toBe(
+      (1900).toLocaleString() + " – " + (1950).toLocaleString()
+    );
+    expect(describeFilter({ value: [70, null], matchMode: "between" })).toBe("≥ 70");
+    expect(describeFilter({ value: [null, 70], matchMode: "between" })).toBe("≤ 70");
+    expect(
+      describeFilter(
+        { value: ["a", "b"], matchMode: "in" },
+        { filterOptions: [{ label: "Alpha", value: "a" }, { label: "Beta", value: "b" }] }
+      )
+    ).toBe("Alpha, Beta");
+    expect(describeFilter({ value: ["a", "b", "c"], matchMode: "in" })).toBe("3 selected");
+    expect(describeFilter({ value: [new Date(2024, 0, 2), null], matchMode: "between" }, { filterType: "date" }, "en-US")).toBe("from Jan 2, 2024");
+    expect(describeFilter({ value: new Date(2024, 0, 2), matchMode: "dateBefore" }, { filterType: "date" }, "en-US")).toBe("before Jan 2, 2024");
   });
 });
