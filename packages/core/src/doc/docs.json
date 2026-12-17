@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T08:59:28",
+  "timestamp": "2026-12-17T10:49:14",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -18308,8 +18308,33 @@
       "encapsulation": "shadow",
       "tag": "any-overlay",
       "readme": "# any-overlay\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the\nother anchored selects. On desktop it is anchored to `target`; in mobile mode\n(`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a\ndrag handle (swipe down to dismiss), focus trap, focus restore, Escape and\nscroll lock. The owner keeps `visible` in sync and closes the sheet when it\nreceives `aOnDismiss`.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- The panel content."
+        },
+        {
+          "name": "part",
+          "text": "backdrop - Mobile: the dimmed layer behind the sheet."
+        },
+        {
+          "name": "part",
+          "text": "sheet - Mobile: the bottom sheet or full-screen surface."
+        },
+        {
+          "name": "part",
+          "text": "sheetHandle - Mobile: the drag handle of the sheet."
+        },
+        {
+          "name": "part",
+          "text": "sheetHeader - Mobile: the header with the sheet title."
+        },
+        {
+          "name": "part",
+          "text": "sheetContent - Mobile: the scrollable content area."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -18371,6 +18396,132 @@
           "setter": false
         },
         {
+          "name": "closeLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the full-screen close button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Close\""
+            }
+          ],
+          "default": "\"Close\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `auto` follows the viewport and touch input,\n`mobile` opens a bottom sheet (or full screen, see `mobilePresentation`),\n`desktop` keeps the anchored panel. Falls back to the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Extra stylesheets adopted by the shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Title shown in the mobile sheet header; also the accessible name of the sheet.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "hideAnimation",
           "type": "string",
           "complexType": {
@@ -18392,6 +18543,75 @@
           "values": [
             {
               "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "mobilePresentation",
+          "type": "\"fullscreen\" | \"sheet\"",
+          "complexType": {
+            "original": "OverlayMobilePresentation",
+            "resolved": "\"fullscreen\" | \"sheet\"",
+            "references": {
+              "OverlayMobilePresentation": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/overlay/overlay.tsx",
+                "id": "src/components/overlay/overlay.tsx::OverlayMobilePresentation"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "mobile-presentation",
+          "reflectToAttr": false,
+          "docs": "Mobile presentation: `sheet` slides up from the bottom and fits its content\n(up to most of the screen); `fullscreen` covers the whole screen and shows a\nclose button in its header.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"sheet\""
+            }
+          ],
+          "default": "\"sheet\"",
+          "values": [
+            {
+              "value": "fullscreen",
+              "type": "string"
+            },
+            {
+              "value": "sheet",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyOverlayPassThroughOptions",
+          "complexType": {
+            "original": "AnyOverlayPassThroughOptions",
+            "resolved": "AnyOverlayPassThroughOptions",
+            "references": {
+              "AnyOverlayPassThroughOptions": {
+                "location": "import",
+                "path": "./overlay-pt",
+                "id": "src/components/overlay/overlay-pt.ts::AnyOverlayPassThroughOptions",
+                "referenceLocation": "AnyOverlayPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the mobile sections: `backdrop`, `sheet`,\n`sheetHandle`, `sheetHeader` and `sheetContent`.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "AnyOverlayPassThroughOptions"
             }
           ],
           "optional": true,
@@ -18452,6 +18672,35 @@
           "setter": false
         },
         {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default look of the mobile sheet (colors, radius, shadow, handle\nbar) and keeps its behaviour. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "visible",
           "type": "boolean",
           "complexType": {
@@ -18483,6 +18732,26 @@
       ],
       "methods": [],
       "events": [
+        {
+          "event": "aOnDismiss",
+          "detail": "{ reason: OverlayDismissReason; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ reason: OverlayDismissReason }",
+            "resolved": "{ reason: OverlayDismissReason; }",
+            "references": {
+              "OverlayDismissReason": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/overlay/overlay.tsx",
+                "id": "src/components/overlay/overlay.tsx::OverlayDismissReason"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the\nEscape key or the full-screen close button. The owner closes it by setting\n`visible` to `false`.",
+          "docsTags": []
+        },
         {
           "event": "aOnHide",
           "detail": "any",
@@ -18558,10 +18827,31 @@
       "slots": [
         {
           "name": "",
-          "docs": "The default slot"
+          "docs": "The panel content."
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "backdrop",
+          "docs": "Mobile: the dimmed layer behind the sheet."
+        },
+        {
+          "name": "sheet",
+          "docs": "Mobile: the bottom sheet or full-screen surface."
+        },
+        {
+          "name": "sheetContent",
+          "docs": "Mobile: the scrollable content area."
+        },
+        {
+          "name": "sheetHandle",
+          "docs": "Mobile: the drag handle of the sheet."
+        },
+        {
+          "name": "sheetHeader",
+          "docs": "Mobile: the header with the sheet title."
+        }
+      ],
       "states": [],
       "dependents": [
         "any-autocomplete",
@@ -41141,6 +41431,26 @@
       "declaration": "export type DataTableFilterMatchMode =\n  | \"contains\"\n  | \"equals\"\n  | \"startsWith\"\n  | \"endsWith\"\n  | \"gt\"\n  | \"gte\"\n  | \"lt\"\n  | \"lte\"\n  | \"in\"\n  | \"between\";",
       "docstring": "",
       "path": "src/components/data-table/data-table-filter.ts"
+    },
+    "src/utils/device-mode.ts::DeviceMode": {
+      "declaration": "export type DeviceMode = \"auto\" | \"mobile\" | \"desktop\";",
+      "docstring": "",
+      "path": "src/utils/device-mode.ts"
+    },
+    "src/components/overlay/overlay.tsx::OverlayMobilePresentation": {
+      "declaration": "export type OverlayMobilePresentation = \"sheet\" | \"fullscreen\";",
+      "docstring": "",
+      "path": "src/components/overlay/overlay.tsx"
+    },
+    "src/components/overlay/overlay-pt.ts::AnyOverlayPassThroughOptions": {
+      "declaration": "export interface AnyOverlayPassThroughOptions extends PTOptions {\n  /** Dimmed layer behind the sheet; tapping it dismisses the sheet. */\n  backdrop?: PTSection;\n  /** The bottom sheet or full-screen surface (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Drag handle at the top of the sheet; swipe it down to dismiss. */\n  sheetHandle?: PTSection;\n  /** Header with the sheet title (and the close button in full screen). */\n  sheetHeader?: PTSection;\n  /** Scrollable content area that holds the slotted panel content. */\n  sheetContent?: PTSection;\n}",
+      "docstring": "Pass Through options of `any-overlay`. The sections belong to the mobile\npresentation (bottom sheet or full screen); the desktop panel is styled by\nthe owning component.",
+      "path": "src/components/overlay/overlay-pt.ts"
+    },
+    "src/components/overlay/overlay.tsx::OverlayDismissReason": {
+      "declaration": "export type OverlayDismissReason = \"backdrop\" | \"swipe\" | \"escape\" | \"close\";",
+      "docstring": "",
+      "path": "src/components/overlay/overlay.tsx"
     },
     "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions": {
       "declaration": "export interface AnyPaginatorPassThroughOptions extends PTOptions {\n  /** The paginator host. */\n  root?: PTSection;\n  /** The paginator content container. */\n  container?: PTSection;\n  /** The first-page button. */\n  first?: PTSection;\n  /** The previous-page button. */\n  previous?: PTSection;\n  /** The page-number list. */\n  pages?: PTSection;\n  /** A page-number button. */\n  page?: PTSection;\n  /** The active page-number button. */\n  current?: PTSection;\n  /** The next-page button. */\n  next?: PTSection;\n  /** The last-page button. */\n  last?: PTSection;\n  /** The rows-per-page container. */\n  rowsPerPage?: PTSection;\n  /** The rows-per-page select. */\n  rowsPerPageDropdown?: PTSection;\n  /** The current-page report. */\n  report?: PTSection;\n}",

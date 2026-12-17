@@ -5,33 +5,61 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
+other anchored selects. On desktop it is anchored to `target`; in mobile mode
+(`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
+drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
+scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+receives `aOnDismiss`.
+
 ## Properties
 
-| Property        | Attribute        | Description                                          | Type      | Default          |
-| --------------- | ---------------- | ---------------------------------------------------- | --------- | ---------------- |
-| `autoZIndex`    | `auto-z-index`   | Whether to automatically manage layering             | `boolean` | `true`           |
-| `baseZIndex`    | `base-z-index`   | Base zIndex value to use in layering                 | `string`  | `"0"`            |
-| `hideAnimation` | `hide-animation` | Transition options for the hide animation.           | `string`  | `"fadeScaleOut"` |
-| `showAnimation` | `show-animation` | Keyframe name for the show animation.                | `string`  | `"fadeScaleIn"`  |
-| `target`        | `target`         | The target element to attach the dropdown to.        | `any`     | `undefined`      |
-| `visible`       | `visible`        | Whether the dropdown is currently visible or hidden. | `boolean` | `false`          |
+| Property             | Attribute             | Description                                                                                                                                                                                                                              | Type                              | Default          |
+| -------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------- |
+| `autoZIndex`         | `auto-z-index`        | Whether to automatically manage layering                                                                                                                                                                                                 | `boolean`                         | `true`           |
+| `baseZIndex`         | `base-z-index`        | Base zIndex value to use in layering                                                                                                                                                                                                     | `string`                          | `"0"`            |
+| `closeLabel`         | `close-label`         | Accessible label of the full-screen close button.                                                                                                                                                                                        | `string`                          | `"Close"`        |
+| `deviceMode`         | `device-mode`         | Desktop or mobile presentation: `auto` follows the viewport and touch input, `mobile` opens a bottom sheet (or full screen, see `mobilePresentation`), `desktop` keeps the anchored panel. Falls back to the global `deviceMode` config. | `"auto" \| "desktop" \| "mobile"` | `undefined`      |
+| `externalStyles`     | --                    | Extra stylesheets adopted by the shadow root.                                                                                                                                                                                            | `AnywhereStyle[]`                 | `null`           |
+| `header`             | `header`              | Title shown in the mobile sheet header; also the accessible name of the sheet.                                                                                                                                                           | `string`                          | `undefined`      |
+| `hideAnimation`      | `hide-animation`      | Transition options for the hide animation.                                                                                                                                                                                               | `string`                          | `"fadeScaleOut"` |
+| `mobilePresentation` | `mobile-presentation` | Mobile presentation: `sheet` slides up from the bottom and fits its content (up to most of the screen); `fullscreen` covers the whole screen and shows a close button in its header.                                                     | `"fullscreen" \| "sheet"`         | `"sheet"`        |
+| `pt`                 | --                    | Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and `sheetContent`.                                                                                                                      | `AnyOverlayPassThroughOptions`    | `undefined`      |
+| `showAnimation`      | `show-animation`      | Keyframe name for the show animation.                                                                                                                                                                                                    | `string`                          | `"fadeScaleIn"`  |
+| `target`             | `target`              | The target element to attach the dropdown to.                                                                                                                                                                                            | `any`                             | `undefined`      |
+| `unstyled`           | `unstyled`            | Removes the default look of the mobile sheet (colors, radius, shadow, handle bar) and keeps its behaviour. Falls back to the global `unstyled` config.                                                                                   | `boolean`                         | `undefined`      |
+| `visible`            | `visible`             | Whether the dropdown is currently visible or hidden.                                                                                                                                                                                     | `boolean`                         | `false`          |
 
 
 ## Events
 
-| Event          | Description                                                              | Type               |
-| -------------- | ------------------------------------------------------------------------ | ------------------ |
-| `aOnHide`      | Callback to invoke when the dropdown overlay becomes hidden.             | `CustomEvent<any>` |
-| `aOnHideStart` | Callback to invoke when the dropdown overlay is about to become hidden.  | `CustomEvent<any>` |
-| `aOnShow`      | Callback to invoke when the dropdown overlay becomes visible.            | `CustomEvent<any>` |
-| `aOnShowStart` | Callback to invoke when the dropdown overlay is about to become visible. | `CustomEvent<any>` |
+| Event          | Description                                                                                                                                                                  | Type                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `aOnDismiss`   | Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the Escape key or the full-screen close button. The owner closes it by setting `visible` to `false`. | `CustomEvent<{ reason: OverlayDismissReason; }>` |
+| `aOnHide`      | Callback to invoke when the dropdown overlay becomes hidden.                                                                                                                 | `CustomEvent<any>`                               |
+| `aOnHideStart` | Callback to invoke when the dropdown overlay is about to become hidden.                                                                                                      | `CustomEvent<any>`                               |
+| `aOnShow`      | Callback to invoke when the dropdown overlay becomes visible.                                                                                                                | `CustomEvent<any>`                               |
+| `aOnShowStart` | Callback to invoke when the dropdown overlay is about to become visible.                                                                                                     | `CustomEvent<any>`                               |
 
 
 ## Slots
 
-| Slot | Description      |
-| ---- | ---------------- |
-|      | The default slot |
+| Slot | Description        |
+| ---- | ------------------ |
+|      | The panel content. |
+
+
+## Shadow Parts
+
+| Part             | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| `"backdrop"`     | Mobile: the dimmed layer behind the sheet.       |
+| `"sheet"`        | Mobile: the bottom sheet or full-screen surface. |
+| `"sheetContent"` | Mobile: the scrollable content area.             |
+| `"sheetHandle"`  | Mobile: the drag handle of the sheet.            |
+| `"sheetHeader"`  | Mobile: the header with the sheet title.         |
 
 
 ## Dependencies

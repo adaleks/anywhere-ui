@@ -3,6 +3,8 @@ import { Component, h, Host, Prop } from "@stencil/core";
 interface PtSection {
   name: string;
   description: string;
+  /** Part of the mobile presentation only. */
+  mobile?: boolean;
 }
 
 /**
@@ -74,6 +76,9 @@ export class AppPttable {
                   <tr>
                     <td>
                       <code>{section.name}</code>
+                      {section.mobile && (
+                        <span class="pt-reference__badge">mobile</span>
+                      )}
                     </td>
                     <td>{section.description}</td>
                   </tr>

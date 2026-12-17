@@ -3,6 +3,7 @@ import {
   Element,
   Host,
   Prop,
+  State,
   Watch,
   h,
 } from "@stencil/core";
@@ -10,7 +11,11 @@ import {
 interface PtSection {
   name: string;
   description: string;
+  /** Drawn only by the mobile view of the mock (behind the Desktop/Mobile switch). */
+  mobile?: boolean;
 }
+
+type PtDevice = "desktop" | "mobile";
 
 /**
  * Generic live Pass Through demo: component preview + section list with
@@ -34,6 +39,9 @@ export class AppPtDemo {
     setup?: (target: HTMLElement) => void;
   } = null;
 
+  /** Desktop or mobile view of the anatomy mock; shown when a section is mobile-only. */
+  @State() device: PtDevice = "desktop";
+
   activeSection: string = "";
   private previewHost!: HTMLElement;
   private target: HTMLElement | null = null;
@@ -43,6 +51,10 @@ export class AppPtDemo {
   private previousOpacity = "";
   private renderedTag: string = "";
   private setupDoneFor: string = "";
+
+  componentWillLoad() {
+    this.device = this.defaultDevice();
+  }
 
   componentDidLoad() {
     this.renderPreview();
@@ -57,7 +69,25 @@ export class AppPtDemo {
   }
 
   @Watch("tag")
+  @Watch("sections")
   tagChanged() {
+    this.device = this.defaultDevice();
+    this.renderPreview();
+  }
+
+  private get hasMobileSections() {
+    return (this.sections || []).some((section) => section.mobile);
+  }
+
+  /** Desktop first; mobile when every section belongs to the mobile presentation. */
+  private defaultDevice(): PtDevice {
+    const sections = this.sections || [];
+    return sections.length && sections.every((section) => section.mobile) ? "mobile" : "desktop";
+  }
+
+  private setDevice(device: PtDevice) {
+    if (device === this.device) return;
+    this.device = device;
     this.renderPreview();
   }
 
@@ -73,8 +103,11 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip"].includes(this.tag)) {
-      this.previewHost.innerHTML = this.mockMarkup(this.tag);
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-overlay"].includes(this.tag)) {
+      this.previewHost.innerHTML =
+        this.hasMobileSections && this.device === "mobile"
+          ? this.mobileMockMarkup(this.tag)
+          : this.mockMarkup(this.tag);
       this.target = this.previewHost.querySelector(".pt-mock") as HTMLElement;
       return;
     }
@@ -107,7 +140,54 @@ export class AppPtDemo {
     this.demo?.setup?.(target);
   }
 
+  /**
+   * Mobile view of the anatomy: a phone screen with the component's bottom
+   * sheet, marking the shared sheet sections (MOBILE_SHEET_SECTIONS).
+   */
+  private mobileMockMarkup(tag: string) {
+    const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
+    const options = tag === "any-overlay"
+      ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
+      : ["React", "Vue", "Angular", "Svelte"];
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen">
+          <div class="pt-mock-phone__page" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">${title}</div>
+            <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
+              ${options
+                .map(
+                  (option, index) =>
+                    `<div class="pt-mock-select__option${index === 0 ? " pt-mock-select__option--active" : ""}">${option}${index === 0 ? " <span>✓</span>" : ""}</div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
   private mockMarkup(tag: string) {
+    if (tag === "any-overlay") {
+      return `
+        <div class="pt-mock pt-mock-select">
+          <div class="pt-mock-select__control">
+            <span class="pt-mock-select__label">Belgrade</span>
+            <span class="pt-mock-select__trigger">▾</span>
+          </div>
+          <div class="pt-mock-select__panel">
+            <div class="pt-mock-select__option pt-mock-select__option--active">Belgrade <span>✓</span></div>
+            <div class="pt-mock-select__option">Novi Sad</div>
+            <div class="pt-mock-select__option">Nis</div>
+          </div>
+          <span class="pt-mock-helper">Desktop: anchored panel. Switch to Mobile for the sheet.</span>
+        </div>`;
+    }
     if (tag === "any-confirm-dialog") {
       return `
         <div class="pt-mock pt-mock-dialog" data-pt-section="root">
@@ -686,6 +766,8 @@ export class AppPtDemo {
   }
 
   private setActive(section: string) {
+    const mobile = !!(this.sections || []).find((item) => item.name === section)?.mobile;
+    if (this.hasMobileSections) this.setDevice(mobile ? "mobile" : "desktop");
     this.clearHighlight();
     this.activeSection = section;
     this.syncActiveClasses(section);
@@ -855,6 +937,24 @@ element.pt = {
             ></span>
           </div>
           <aside class="pt-demo__sections surface-card border-1 border-round p-3">
+            {this.hasMobileSections && (
+              <div class="pt-demo__devices" role="group" aria-label="Preview presentation">
+                {(["desktop", "mobile"] as PtDevice[]).map((device) => (
+                  <button
+                    type="button"
+                    data-pt-device={device}
+                    class={{
+                      "pt-demo__device": true,
+                      "pt-demo__device--active": this.device === device,
+                    }}
+                    aria-pressed={this.device === device ? "true" : "false"}
+                    onClick={() => this.setDevice(device)}
+                  >
+                    {device === "desktop" ? "Desktop" : "Mobile"}
+                  </button>
+                ))}
+              </div>
+            )}
             <div class="pt-demo__title">PT sections</div>
             {(this.sections || []).map((section) => (
               <button
@@ -870,7 +970,10 @@ element.pt = {
                 onFocus={() => this.setActive(section.name)}
                 onBlur={() => this.clearHighlight()}
               >
-                <span class="pt-demo__section-name">{section.name}</span>
+                <span class="pt-demo__section-name">
+                  {section.name}
+                  {section.mobile && <span class="pt-demo__section-badge">mobile</span>}
+                </span>
                 <span class="pt-demo__section-hint">
                   {section.description}
                 </span>

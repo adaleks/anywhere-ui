@@ -33,6 +33,9 @@ import { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+import { DeviceMode } from "./utils/device-mode";
+import { OverlayDismissReason, OverlayMobilePresentation } from "./components/overlay/overlay";
+import { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
 import { OverlayPlacement } from "./utils/overlay";
@@ -85,6 +88,9 @@ export { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
+export { DeviceMode } from "./utils/device-mode";
+export { OverlayDismissReason, OverlayMobilePresentation } from "./components/overlay/overlay";
+export { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
 export { OverlayPlacement } from "./utils/overlay";
@@ -2492,6 +2498,14 @@ export namespace Components {
          */
         "virtualScroll": boolean;
     }
+    /**
+     * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
+     * other anchored selects. On desktop it is anchored to `target`; in mobile mode
+     * (`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
+     * drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
+     * scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+     * receives `aOnDismiss`.
+     */
     interface AnyOverlay {
         /**
           * Whether to automatically manage layering
@@ -2504,10 +2518,37 @@ export namespace Components {
          */
         "baseZIndex"?: string;
         /**
+          * Accessible label of the full-screen close button.
+          * @default "Close"
+         */
+        "closeLabel": string;
+        /**
+          * Desktop or mobile presentation: `auto` follows the viewport and touch input, `mobile` opens a bottom sheet (or full screen, see `mobilePresentation`), `desktop` keeps the anchored panel. Falls back to the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Extra stylesheets adopted by the shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Title shown in the mobile sheet header; also the accessible name of the sheet.
+         */
+        "header"?: string;
+        /**
           * Transition options for the hide animation.
           * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
+        /**
+          * Mobile presentation: `sheet` slides up from the bottom and fits its content (up to most of the screen); `fullscreen` covers the whole screen and shows a close button in its header.
+          * @default "sheet"
+         */
+        "mobilePresentation": OverlayMobilePresentation;
+        /**
+          * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and `sheetContent`.
+         */
+        "pt"?: AnyOverlayPassThroughOptions;
         /**
           * Keyframe name for the show animation.
           * @default "fadeScaleIn"
@@ -2517,6 +2558,11 @@ export namespace Components {
           * The target element to attach the dropdown to.
          */
         "target": any;
+        /**
+          * Removes the default look of the mobile sheet (colors, radius, shadow, handle bar) and keeps its behaviour. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Whether the dropdown is currently visible or hidden.
           * @default false
@@ -4995,7 +5041,16 @@ declare global {
         "aOnShowStart": any;
         "aOnHide": any;
         "aOnHideStart": any;
+        "aOnDismiss": { reason: OverlayDismissReason };
     }
+    /**
+     * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
+     * other anchored selects. On desktop it is anchored to `target`; in mobile mode
+     * (`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
+     * drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
+     * scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+     * receives `aOnDismiss`.
+     */
     interface HTMLAnyOverlayElement extends Components.AnyOverlay, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyOverlayElementEventMap>(type: K, listener: (this: HTMLAnyOverlayElement, ev: AnyOverlayCustomEvent<HTMLAnyOverlayElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8987,6 +9042,14 @@ declare namespace LocalJSX {
          */
         "virtualScroll"?: boolean;
     }
+    /**
+     * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
+     * other anchored selects. On desktop it is anchored to `target`; in mobile mode
+     * (`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
+     * drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
+     * scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+     * receives `aOnDismiss`.
+     */
     interface AnyOverlay {
         /**
           * Whether to automatically manage layering
@@ -8999,10 +9062,37 @@ declare namespace LocalJSX {
          */
         "baseZIndex"?: string;
         /**
+          * Accessible label of the full-screen close button.
+          * @default "Close"
+         */
+        "closeLabel"?: string;
+        /**
+          * Desktop or mobile presentation: `auto` follows the viewport and touch input, `mobile` opens a bottom sheet (or full screen, see `mobilePresentation`), `desktop` keeps the anchored panel. Falls back to the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Extra stylesheets adopted by the shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Title shown in the mobile sheet header; also the accessible name of the sheet.
+         */
+        "header"?: string;
+        /**
           * Transition options for the hide animation.
           * @default "fadeScaleOut"
          */
         "hideAnimation"?: string;
+        /**
+          * Mobile presentation: `sheet` slides up from the bottom and fits its content (up to most of the screen); `fullscreen` covers the whole screen and shows a close button in its header.
+          * @default "sheet"
+         */
+        "mobilePresentation"?: OverlayMobilePresentation;
+        /**
+          * Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the Escape key or the full-screen close button. The owner closes it by setting `visible` to `false`.
+         */
+        "onAOnDismiss"?: (event: AnyOverlayCustomEvent<{ reason: OverlayDismissReason }>) => void;
         /**
           * Callback to invoke when the dropdown overlay becomes hidden.
          */
@@ -9020,6 +9110,10 @@ declare namespace LocalJSX {
          */
         "onAOnShowStart"?: (event: AnyOverlayCustomEvent<any>) => void;
         /**
+          * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader` and `sheetContent`.
+         */
+        "pt"?: AnyOverlayPassThroughOptions;
+        /**
           * Keyframe name for the show animation.
           * @default "fadeScaleIn"
          */
@@ -9028,6 +9122,11 @@ declare namespace LocalJSX {
           * The target element to attach the dropdown to.
          */
         "target"?: any;
+        /**
+          * Removes the default look of the mobile sheet (colors, radius, shadow, handle bar) and keeps its behaviour. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
         /**
           * Whether the dropdown is currently visible or hidden.
           * @default false
@@ -11359,6 +11458,11 @@ declare namespace LocalJSX {
         "showAnimation": string;
         "hideAnimation": string;
         "visible": boolean;
+        "deviceMode": DeviceMode;
+        "mobilePresentation": OverlayMobilePresentation;
+        "header": string;
+        "closeLabel": string;
+        "unstyled": boolean;
     }
     interface AnyPaginatorAttributes {
         "page": number;
@@ -12389,6 +12493,14 @@ declare module "@stencil/core" {
              * MultiSelect is used to select multiple items from a collection.
              */
             "any-multiselect": LocalJSX.IntrinsicElements["any-multiselect"] & JSXBase.HTMLAttributes<HTMLAnyMultiselectElement>;
+            /**
+             * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
+             * other anchored selects. On desktop it is anchored to `target`; in mobile mode
+             * (`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
+             * drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
+             * scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+             * receives `aOnDismiss`.
+             */
             "any-overlay": LocalJSX.IntrinsicElements["any-overlay"] & JSXBase.HTMLAttributes<HTMLAnyOverlayElement>;
             "any-paginator": LocalJSX.IntrinsicElements["any-paginator"] & JSXBase.HTMLAttributes<HTMLAnyPaginatorElement>;
             /**

@@ -151,3 +151,17 @@
     justify-content: flex-start;
   }
 }
+
+.pt-reference__badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--highlightBg, rgba(99, 102, 241, 0.12));
+  color: var(--highlightTextColor, var(--primaryColor));
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}

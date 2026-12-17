@@ -1,6 +1,5 @@
 import { chromium } from "playwright";
 import { COMPONENTS } from "../packages/core/src/app/data/components-meta.js";
-import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
@@ -51,24 +50,43 @@ for (const component of COMPONENTS) {
       problems.push(`${component.name}: PT preview is too narrow (${JSON.stringify(widths)})`);
     }
   }
+  await checkSections(component.name);
+}
+
+// The sheet sections (MOBILE_SHEET_SECTIONS) are previewed on the Mobile Mode page.
+await page.goto("http://127.0.0.1:3333/#/mobile", { waitUntil: "networkidle", timeout: 30000 });
+await page.locator("#sheet-pt .pt-demo").waitFor({ state: "visible", timeout: 10000 });
+await page.locator("#sheet-pt .pt-demo").scrollIntoViewIfNeeded();
+await page.waitForTimeout(600);
+await checkSections("Mobile Mode sheet");
+
+/**
+ * Checks the PT preview on the current page: every section has a specific,
+ * visible, framed part. Mobile-only sections (mobile: true) are checked in the
+ * mobile view of the anatomy mock, reached through its Desktop/Mobile switch.
+ */
+async function checkSections(name) {
   // Mobile-only sections (mobile: true) are drawn by the mobile view of the anatomy mock,
   // reached through the preview's Desktop/Mobile switch; the rest by the desktop view.
-  const tag = await page.evaluate(() => document.querySelector("app-pt-demo")?.tag ?? null);
   const mobileSections = new Set(
-    (PASS_THROUGH_SECTIONS[tag] ?? []).filter((section) => section.mobile).map((section) => section.name)
+    await page.evaluate(() =>
+      (document.querySelector("app-pt-demo")?.sections ?? [])
+        .filter((section) => section.mobile)
+        .map((section) => section.name)
+    )
   );
   const views = [["desktop", (name) => !mobileSections.has(name)]];
   if (mobileSections.size) {
     const toggle = page.locator('.pt-demo [data-pt-device="mobile"]');
     if (await toggle.count()) views.push(["mobile", (name) => mobileSections.has(name), toggle.first()]);
-    else problems.push(`${component.name}: has mobile PT sections but no Desktop/Mobile switch ([data-pt-device="mobile"])`);
+    else problems.push(`${name}: has mobile PT sections but no Desktop/Mobile switch ([data-pt-device="mobile"])`);
   }
   for (const [view, include, toggle] of views) {
   if (toggle) {
     await toggle.click();
     await page.waitForTimeout(300);
   }
-  const label = view === "mobile" ? `${component.name} (mobile)` : component.name;
+  const label = view === "mobile" ? `${name} (mobile)` : name;
   const names = (await page.locator(".pt-demo__section").evaluateAll((buttons) =>
     buttons.map((button) => button.getAttribute("data-section"))
   )).filter(include);
@@ -152,11 +170,10 @@ for (const component of COMPONENTS) {
   }
   }
 }
-
 await browser.close();
 if (problems.length) {
   console.error(`[pt-preview] ${problems.length} problem(s):`);
   for (const problem of problems) console.error(` - ${problem}`);
   process.exit(1);
 }
-console.log(`[pt-preview] OK: ${COMPONENTS.length} component pages`);
+console.log(`[pt-preview] OK: ${COMPONENTS.length} component pages and the Mobile Mode sheet`);

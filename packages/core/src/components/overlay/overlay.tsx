@@ -10,8 +10,45 @@ import {
   Watch,
   h,
 } from "@stencil/core";
+import { config } from "../../global/config";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
+import { OverlayController, prefersReducedMotion } from "../../utils/overlay";
+import { classNames, getPT, splitPT } from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
 import { getNodeIndex } from "../../utils/utils";
+import type { AnyOverlayPassThroughOptions } from "./overlay-pt";
 
+/** How the overlay is shown in mobile mode. */
+export type OverlayMobilePresentation = "sheet" | "fullscreen";
+
+/** What dismissed the mobile sheet. */
+export type OverlayDismissReason = "backdrop" | "swipe" | "escape" | "close";
+
+/** Duration of the sheet enter/leave transition, in milliseconds. */
+const SHEET_TRANSITION_MS = 220;
+
+let sheetIds = 0;
+
+/**
+ * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
+ * other anchored selects. On desktop it is anchored to `target`; in mobile mode
+ * (`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
+ * drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
+ * scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+ * receives `aOnDismiss`.
+ *
+ * @slot - The panel content.
+ * @part backdrop - Mobile: the dimmed layer behind the sheet.
+ * @part sheet - Mobile: the bottom sheet or full-screen surface.
+ * @part sheetHandle - Mobile: the drag handle of the sheet.
+ * @part sheetHeader - Mobile: the header with the sheet title.
+ * @part sheetContent - Mobile: the scrollable content area.
+ */
 @Component({
   tag: "any-overlay",
   styleUrl: "overlay.scss",
@@ -27,6 +64,12 @@ export class AnyOverlay {
   @State() positionTop: number = 0;
 
   @State() showPanel: boolean = false;
+
+  /** Whether the mobile sheet is rendered (open or animating out). */
+  @State() showSheet: boolean = false;
+
+  /** The resolved presentation: `mobile` (sheet) or `desktop` (anchored panel). */
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
   /**
    * Whether to automatically manage layering
@@ -59,6 +102,43 @@ export class AnyOverlay {
   @Prop() visible: boolean = false;
 
   /**
+   * Desktop or mobile presentation: `auto` follows the viewport and touch input,
+   * `mobile` opens a bottom sheet (or full screen, see `mobilePresentation`),
+   * `desktop` keeps the anchored panel. Falls back to the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  /**
+   * Mobile presentation: `sheet` slides up from the bottom and fits its content
+   * (up to most of the screen); `fullscreen` covers the whole screen and shows a
+   * close button in its header.
+   */
+  @Prop() mobilePresentation: OverlayMobilePresentation = "sheet";
+
+  /**
+   * Title shown in the mobile sheet header; also the accessible name of the sheet.
+   */
+  @Prop() header?: string;
+
+  /** Accessible label of the full-screen close button. */
+  @Prop() closeLabel: string = "Close";
+
+  /**
+   * Pass Through options for the mobile sections: `backdrop`, `sheet`,
+   * `sheetHandle`, `sheetHeader` and `sheetContent`.
+   */
+  @Prop() pt?: AnyOverlayPassThroughOptions;
+
+  /**
+   * Removes the default look of the mobile sheet (colors, radius, shadow, handle
+   * bar) and keeps its behaviour. Falls back to the global `unstyled` config.
+   */
+  @Prop() unstyled?: boolean = undefined;
+
+  /** Extra stylesheets adopted by the shadow root. */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
    * Callback to invoke when the dropdown overlay becomes visible.
    */
   @Event() aOnShow?: EventEmitter;
@@ -78,8 +158,34 @@ export class AnyOverlay {
    */
   @Event() aOnHideStart?: EventEmitter;
 
+  /**
+   * Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the
+   * Escape key or the full-screen close button. The owner closes it by setting
+   * `visible` to `false`.
+   */
+  @Event() aOnDismiss: EventEmitter<{ reason: OverlayDismissReason }>;
+
+  private readonly sheetId = `any-overlay-sheet-${++sheetIds}`;
+  private isUnstyled = false;
+  private sheetRoot?: HTMLElement;
+  private sheetElement?: HTMLElement;
+  private sheetController?: OverlayController;
+  private pendingSheetOpen = false;
+  private showTimer?: number;
+  private snapTimer?: number;
+  private drag?: { id: number; startY: number; startTime: number; offset: number };
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => this.applyDeviceMode(mode)
+  );
+
   @Watch("visible")
   visibleChanged(visible: boolean) {
+    if (this.isMobile) {
+      if (visible) this.openSheet();
+      else this.closeSheet();
+      return;
+    }
     if (visible) {
       this.animatePanelAppearance("open");
     } else {
@@ -87,29 +193,89 @@ export class AnyOverlay {
     }
   }
 
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.update();
+  }
+
+  @Watch("unstyled")
+  @Watch("externalStyles")
+  stylesChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
   @Listen("resize", { target: "window" })
   handleViewportSizeChange(_event: Event) {
+    if (this.isMobile) return;
     this.calculatePosition();
     this.calculateSize();
   }
 
   @Listen("scroll", { target: "window" })
   handleScroll(_ev: Event) {
+    if (this.isMobile) return;
     this.calculatePosition();
     this.calculateSize();
   }
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+    this.clearTimers();
+    this.pendingSheetOpen = false;
+    this.sheetController?.destroy();
+    this.sheetController = undefined;
+  }
+
   componentDidLoad() {
-    if (this.visible) this.animatePanelAppearance("open");
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+    if (!this.visible) return;
+    if (this.isMobile) this.openSheet();
+    else this.animatePanelAppearance("open");
   }
 
   componentWillLoad() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
     if (!this.target) return;
     const targetRect = this.target.getBoundingClientRect();
     this.positionTop = targetRect.height;
   }
 
-  componentDidUpdate() {}
+  componentDidRender() {
+    if (this.pendingSheetOpen && this.sheetRoot) {
+      this.startSheet();
+    }
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
+
+  private applyDeviceMode(mode: ResolvedDeviceMode) {
+    if (mode === this.resolvedDeviceMode) return;
+    const wasOpen = this.visible && !!this.element.shadowRoot;
+    if (wasOpen && this.isMobile) {
+      this.closeSheet(true);
+    } else if (wasOpen) {
+      this.showPanel = false;
+    }
+    this.resolvedDeviceMode = mode;
+    if (mode === "mobile") this.element.style.zIndex = "";
+    if (wasOpen) {
+      if (mode === "mobile") this.openSheet();
+      else this.animatePanelAppearance("open");
+    }
+  }
 
   calculatePosition() {
     const overlayPanel = this.element.shadowRoot.querySelector(
@@ -156,7 +322,7 @@ export class AnyOverlay {
     if (action === "open") {
       if (!overlayPanel) {
         window.requestAnimationFrame(() => {
-          if (!this.visible) return;
+          if (!this.visible || this.isMobile) return;
           this.calculatePosition();
           this.calculateSize();
           this.showPanel = true;
@@ -203,6 +369,125 @@ export class AnyOverlay {
     }
   }
 
+  private openSheet() {
+    if (this.sheetController?.isOpen || this.pendingSheetOpen) return;
+    if (this.sheetController) {
+      // Reopened while the leave transition was still running.
+      this.sheetController.destroy();
+      this.sheetController = undefined;
+    }
+    this.clearTimers();
+    this.aOnShowStart.emit({ presentation: this.mobilePresentation });
+    this.pendingSheetOpen = true;
+    if (this.showSheet && this.sheetRoot) {
+      this.startSheet();
+    } else {
+      this.showSheet = true;
+    }
+  }
+
+  private startSheet() {
+    this.pendingSheetOpen = false;
+    this.sheetElement?.style.removeProperty("--any-sheet-offset");
+    const controller = new OverlayController({
+      panel: this.sheetRoot,
+      portal: false,
+      scrollLock: true,
+      focusTrap: true,
+      autoFocus: true,
+      initialFocus: () => this.sheetElement,
+      restoreFocus: true,
+      dismissOnEscape: true,
+      dismissOnOutsideClick: false,
+      baseZIndex: 1200,
+      closeDelay: SHEET_TRANSITION_MS,
+      onRequestClose: () => this.dismiss("escape"),
+      onClose: () => {
+        if (this.sheetController === controller) this.sheetController = undefined;
+        if (this.pendingSheetOpen || this.sheetController) return;
+        this.showSheet = false;
+        this.aOnHide.emit({ presentation: this.mobilePresentation });
+      },
+    });
+    this.sheetController = controller;
+    controller.open();
+    this.showTimer = window.setTimeout(
+      () => this.aOnShow.emit({ presentation: this.mobilePresentation }),
+      prefersReducedMotion() ? 0 : SHEET_TRANSITION_MS
+    );
+  }
+
+  private closeSheet(immediate = false) {
+    this.clearTimers();
+    if (this.pendingSheetOpen) {
+      this.pendingSheetOpen = false;
+      this.showSheet = false;
+      return;
+    }
+    const controller = this.sheetController;
+    if (!controller?.isOpen) return;
+    this.drag = undefined;
+    this.aOnHideStart.emit({ presentation: this.mobilePresentation });
+    if (immediate) {
+      this.sheetController = undefined;
+      controller.destroy();
+      this.showSheet = false;
+      return;
+    }
+    controller.close();
+  }
+
+  private dismiss(reason: OverlayDismissReason) {
+    if (!this.sheetController?.isOpen) return;
+    this.aOnDismiss.emit({ reason });
+    // Snap a dragged sheet back when the owner keeps it open.
+    window.clearTimeout(this.snapTimer);
+    this.snapTimer = window.setTimeout(() => {
+      if (this.visible && this.sheetController?.isOpen) {
+        this.sheetElement?.style.setProperty("--any-sheet-offset", "0px");
+      }
+    }, 300);
+  }
+
+  private clearTimers() {
+    window.clearTimeout(this.showTimer);
+    window.clearTimeout(this.snapTimer);
+  }
+
+  private onDragStart = (event: PointerEvent) => {
+    if (this.mobilePresentation !== "sheet" || !this.sheetElement) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    this.drag = {
+      id: event.pointerId,
+      startY: event.clientY,
+      startTime: event.timeStamp,
+      offset: 0,
+    };
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    this.sheetElement.classList.add("any-overlay-sheet-dragging");
+  };
+
+  private onDragMove = (event: PointerEvent) => {
+    const drag = this.drag;
+    if (!drag || drag.id !== event.pointerId) return;
+    drag.offset = Math.max(0, event.clientY - drag.startY);
+    this.sheetElement?.style.setProperty("--any-sheet-offset", `${drag.offset}px`);
+  };
+
+  private onDragEnd = (event: PointerEvent) => {
+    const drag = this.drag;
+    if (!drag || drag.id !== event.pointerId) return;
+    this.drag = undefined;
+    this.sheetElement?.classList.remove("any-overlay-sheet-dragging");
+    const height = this.sheetElement?.offsetHeight || 1;
+    const velocity = drag.offset / Math.max(1, event.timeStamp - drag.startTime);
+    if (drag.offset > Math.min(120, height * 0.3) || (velocity > 0.5 && drag.offset > 24)) {
+      this.dismiss("swipe");
+    } else {
+      this.sheetElement?.style.setProperty("--any-sheet-offset", "0px");
+    }
+  };
+
   onAnimationEndCallback(e: AnimationEvent) {
     // console.log('event anim', e);
     if (e.animationName === this.showAnimation) {
@@ -222,9 +507,124 @@ export class AnyOverlay {
     }
   }
 
+  private renderSheet() {
+    const ptContext = {
+      props: this,
+      state: {
+        deviceMode: this.resolvedDeviceMode,
+        presentation: this.mobilePresentation,
+      },
+      instance: this,
+    };
+    const globalPT = config.get("pt", {});
+    const section = (name: string) =>
+      splitPT(getPT("overlay", name, this.pt, ptContext, globalPT));
+    const backdropPT = section("backdrop");
+    const sheetPT = section("sheet");
+    const handlePT = section("sheetHandle");
+    const headerPT = section("sheetHeader");
+    const contentPT = section("sheetContent");
+    const fullscreen = this.mobilePresentation === "fullscreen";
+    const titleId = `${this.sheetId}-title`;
+    const drag = fullscreen
+      ? {}
+      : {
+          onPointerDown: this.onDragStart,
+          onPointerMove: this.onDragMove,
+          onPointerUp: this.onDragEnd,
+          onPointerCancel: this.onDragEnd,
+        };
+
+    return (
+      <div
+        class="any-overlay-sheet-root"
+        ref={(el) => (this.sheetRoot = el)}
+      >
+        <div
+          {...backdropPT.attrs}
+          part={classNames("backdrop", backdropPT.part)}
+          class={classNames("any-overlay-backdrop", backdropPT.class)}
+          style={backdropPT.style}
+          aria-hidden="true"
+          onClick={() => this.dismiss("backdrop")}
+        ></div>
+        <div
+          {...sheetPT.attrs}
+          part={classNames("sheet", sheetPT.part)}
+          class={classNames(
+            "any-overlay-sheet",
+            fullscreen && "any-overlay-sheet-fullscreen",
+            sheetPT.class
+          )}
+          style={sheetPT.style}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={this.header ? titleId : undefined}
+          tabindex="-1"
+          ref={(el) => (this.sheetElement = el)}
+        >
+          {!fullscreen && (
+            <div
+              {...handlePT.attrs}
+              part={classNames("sheetHandle", handlePT.part)}
+              class={classNames("any-overlay-sheet-handle", handlePT.class)}
+              style={handlePT.style}
+              aria-hidden="true"
+              {...drag}
+            ></div>
+          )}
+          {(this.header || fullscreen) && (
+            <div
+              {...headerPT.attrs}
+              part={classNames("sheetHeader", headerPT.part)}
+              class={classNames("any-overlay-sheet-header", headerPT.class)}
+              style={headerPT.style}
+              {...drag}
+            >
+              <span class="any-overlay-sheet-title" id={titleId}>
+                {this.header}
+              </span>
+              {fullscreen && (
+                <button
+                  type="button"
+                  class="any-overlay-sheet-close"
+                  aria-label={this.closeLabel}
+                  onClick={() => this.dismiss("close")}
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
+              )}
+            </div>
+          )}
+          <div
+            {...contentPT.attrs}
+            part={classNames("sheetContent", contentPT.part)}
+            class={classNames("any-overlay-sheet-content", contentPT.class)}
+            style={contentPT.style}
+          >
+            <slot></slot>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   render() {
+    const hostClass = classNames(this.isUnstyled && "any-unstyled");
+    const modeAttributes = this.deviceModeController.hostAttributes(
+      this.resolvedDeviceMode
+    );
+    if (this.isMobile) {
+      return (
+        <Host class={hostClass} {...modeAttributes}>
+          {this.showSheet && this.renderSheet()}
+        </Host>
+      );
+    }
     return (
       <Host
+        class={hostClass}
+        {...modeAttributes}
         style={{
           top: this.positionTop + "px",
           left: this.positionLeft + "px",
