@@ -35,6 +35,11 @@ for (const tag of tags) {
       problems.push(`${tag}: no mock part is marked data-pt-section="${section.name}"`);
     }
   }
+  // Mobile-only parts (mobile: true) are shown by the mobile view of the mock, so the
+  // preview needs its Desktop/Mobile switch (test:pt checks them in that view).
+  if (sections.some((section) => section.mobile) && !ptDemoSource.includes("data-pt-device")) {
+    problems.push(`${tag}: has mobile PT sections, but app-pt-demo has no Desktop/Mobile switch (data-pt-device)`);
+  }
 }
 
 if (problems.length) {

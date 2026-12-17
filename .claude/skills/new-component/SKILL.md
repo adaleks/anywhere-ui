@@ -44,6 +44,12 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
   for inputs); only theme tokens (`--inputBgColor`, `--inputBorder`, `--inputPadding`,
   `--inputFocusBorderColor`, `--inputIconColor`, `--text-color`…), a `:host(.any-unstyled)` reset,
   `@media (prefers-reduced-motion: reduce)` rules, dark theme must look intentional.
+- Mobile mode: add the tag to `src/app/data/mobile-support.js` (`planned` + milestone, or `supported`).
+  When `supported`: `@Prop() deviceMode?: DeviceMode` resolved with `DeviceModeController`
+  (`utils/device-mode.ts`, host attribute `data-any-device-mode`), sizes through the mobile tokens
+  (`themes/anywhere.mobile.scss`) and the `any-mobile` / `any-touch-target` / `any-safe-area-padding`
+  mixins, mobile-only PT parts marked `mobile: true` in `pass-through-sections.js`, and an `unstyled`
+  reset that also covers the mobile presentation.
 - If it is a form control with v-model, add it to `vueComponentModels` (and the Angular
   `valueAccessorConfigs`) in `packages/core/stencil.config.ts`.
 
@@ -54,6 +60,9 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
 - `test/<name>.e2e.ts` — Playwright via `@stencil/playwright`: `page.setContent`, wait for
   `toHaveClass(/hydrated/)`, set props with `page.evaluate(Object.assign…)`. Cover the happy path,
   keyboard, disabled (regression), empty/loading, and a 320px viewport when layout matters.
+- `test/<name>.mobile.e2e.ts` (when the mobile mode is `supported`) — runs in the `mobile` Playwright
+  project (emulated phone, touch). Start with `setMobileContent(page, html)` from `utils/test/mobile.ts`;
+  cover tap, the mobile presentation, disabled, keyboard and `unstyled`.
 
 ## 3. Showcase (`packages/core/src/`)
 

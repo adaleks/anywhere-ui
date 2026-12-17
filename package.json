@@ -36,7 +36,7 @@
     "audit:demo-code": "node scripts/audit-demo-code.mjs",
     "audit:pt": "node scripts/audit-pt.mjs",
     "audit:inputs": "node scripts/audit-input-tokens.mjs",
-    "audit:mobile": "node scripts/audit-mobile-tokens.mjs",
+    "audit:mobile": "node scripts/audit-mobile.mjs",
     "audit:packages": "node scripts/audit-packages.mjs",
     "audit:svelte": "node scripts/audit-svelte-parity.mjs",
     "test:pt": "node scripts/test-pt-previews.mjs",

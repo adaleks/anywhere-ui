@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { COMPONENTS } from "../packages/core/src/app/data/components-meta.js";
+import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
@@ -50,7 +51,28 @@ for (const component of COMPONENTS) {
       problems.push(`${component.name}: PT preview is too narrow (${JSON.stringify(widths)})`);
     }
   }
-  const coverage = await page.evaluate(() => {
+  // Mobile-only sections (mobile: true) are drawn by the mobile view of the anatomy mock,
+  // reached through the preview's Desktop/Mobile switch; the rest by the desktop view.
+  const tag = await page.evaluate(() => document.querySelector("app-pt-demo")?.tag ?? null);
+  const mobileSections = new Set(
+    (PASS_THROUGH_SECTIONS[tag] ?? []).filter((section) => section.mobile).map((section) => section.name)
+  );
+  const views = [["desktop", (name) => !mobileSections.has(name)]];
+  if (mobileSections.size) {
+    const toggle = page.locator('.pt-demo [data-pt-device="mobile"]');
+    if (await toggle.count()) views.push(["mobile", (name) => mobileSections.has(name), toggle.first()]);
+    else problems.push(`${component.name}: has mobile PT sections but no Desktop/Mobile switch ([data-pt-device="mobile"])`);
+  }
+  for (const [view, include, toggle] of views) {
+  if (toggle) {
+    await toggle.click();
+    await page.waitForTimeout(300);
+  }
+  const label = view === "mobile" ? `${component.name} (mobile)` : component.name;
+  const names = (await page.locator(".pt-demo__section").evaluateAll((buttons) =>
+    buttons.map((button) => button.getAttribute("data-section"))
+  )).filter(include);
+  const coverage = await page.evaluate((wanted) => {
     const preview = document.querySelector(".pt-demo__preview");
     const mock = !!preview?.querySelector(".pt-mock");
     const find = (root, section) => {
@@ -61,20 +83,20 @@ for (const component of COMPONENTS) {
       }
       return false;
     };
-    return [...document.querySelectorAll(".pt-demo__section")]
-      .map((button) => button.getAttribute("data-section"))
-      .filter((section) => mock
-        ? !preview.querySelector(`[data-pt-section="${section}"]`)
-        : !find(preview, section));
-  });
+    return wanted.filter((section) => mock
+      ? !preview.querySelector(`[data-pt-section="${section}"]`)
+      : !find(preview, section));
+  }, names);
   if (coverage.length) {
-    problems.push(`${component.name}: sections without a specific part (${coverage.join(", ")})`);
-  }  const sections = page.locator(".pt-demo__section");
+    problems.push(`${label}: sections without a specific part (${coverage.join(", ")})`);
+  }
+  const sections = page.locator(".pt-demo__section");
   const sectionCount = await sections.count();
   for (let index = 0; index < sectionCount; index++) {
+    const sectionName = await sections.nth(index).getAttribute("data-section");
+    if (!include(sectionName)) continue;
     await sections.nth(index).hover();
     await page.waitForTimeout(40);
-    const sectionName = await sections.nth(index).getAttribute("data-section");
     const highlight = await page.evaluate((section) => {
       const find = (root) => {
         if (!root) return null;
@@ -121,12 +143,13 @@ for (const component of COMPONENTS) {
       };
     }, sectionName);
     if (!highlight.match) {
-      problems.push(`${component.name}: PT section ${sectionName} is not highlighted on hover`);
+      problems.push(`${label}: PT section ${sectionName} is not highlighted on hover`);
     } else if (!highlight.visible) {
-      problems.push(`${component.name}: PT section ${sectionName} is not visible (${highlight.reason})`);
+      problems.push(`${label}: PT section ${sectionName} is not visible (${highlight.reason})`);
     } else if (!highlight.framed) {
-      problems.push(`${component.name}: PT section ${sectionName} has no highlight box around it`);
+      problems.push(`${label}: PT section ${sectionName} has no highlight box around it`);
     }
+  }
   }
 }
 

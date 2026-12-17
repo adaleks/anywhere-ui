@@ -29,11 +29,16 @@ Check, with evidence:
    `define-elements.ts`, Svelte wrapper + export, `vueComponentModels` for v-model components.
 5. **Tests** — spec uses HTML-string `render()` + `setProps()`; e2e covers disabled, empty/loading,
    keyboard and mobile where relevant.
-6. **Generated files** — flag hand edits to `components.d.ts`, `docs.json`, readmes, proxies,
+6. **Mobile mode** — the tag is in `src/app/data/mobile-support.js`; for `supported`: `deviceMode` via
+   `DeviceModeController` (no own `matchMedia`), sizes through mobile tokens (no `env(safe-area-inset-*)`),
+   mobile-only PT sections `mobile: true` and drawn in the mobile `.pt-mock` view, `unstyled` reset,
+   `test/<name>.mobile.e2e.ts` covering touch and `unstyled`, a "mobile" showcase section and a
+   `deviceMode` examples option.
+7. **Generated files** — flag hand edits to `components.d.ts`, `docs.json`, readmes, proxies,
    `component-api.js` (compare with what the source change implies).
 
 You may run the static audits (`npm run audit:showcase`, `audit:demo-code`, `audit:pt`,
-`audit:inputs`, `audit:svelte`, `audit:examples`) — they are read-only — but not builds or servers.
+`audit:inputs`, `audit:mobile`, `audit:svelte`, `audit:examples`) — they are read-only — but not builds or servers.
 
 Output: findings ordered by severity (`blocker` / `should-fix` / `nit`), each with `file:line`, the rule
 it breaks and a one-line fix. End with what you checked and found fine, in one short list. No praise,
