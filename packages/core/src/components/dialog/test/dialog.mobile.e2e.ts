@@ -88,6 +88,12 @@ const focusIsInDialog = (page: Page) =>
     return !!active && (active === dialog || dialog.contains(active));
   });
 
+/** Bottom edge of the sheet, rounded to whole pixels. */
+const sheetBottom = async (page: Page) => {
+  const box = await sheet(page).boundingBox();
+  return box ? Math.round(box.y + box.height) : null;
+};
+
 test.describe("any-dialog mobile", () => {
   test("opens a bottom sheet with the header, close button and a pinned footer", async ({ page }) => {
     await setup(page);
@@ -98,9 +104,10 @@ test.describe("any-dialog mobile", () => {
     await expect(footer(page)).toBeVisible();
     await expect(page.locator("#dialog #save")).toBeVisible();
     // The sheet sits at the bottom edge and spans the width of the phone.
-    const box = await sheet(page).boundingBox();
     const viewport = page.viewportSize();
-    expect(Math.round(box.y + box.height)).toBe(viewport.height);
+    // Wait for the open animation to settle before measuring.
+    await expect.poll(() => sheetBottom(page)).toBe(viewport.height);
+    const box = await sheet(page).boundingBox();
     expect(Math.round(box.width)).toBe(viewport.width);
     // The sheet is a modal dialog named by the header.
     await expect(sheet(page)).toHaveAttribute("role", "dialog");
@@ -146,9 +153,8 @@ test.describe("any-dialog mobile", () => {
     await page.waitForTimeout(500);
     expect(await isVisible(page)).toBe(true);
     await expect(sheet(page)).toBeVisible();
-    // The swiped sheet snaps back.
-    const box = await sheet(page).boundingBox();
-    expect(Math.round(box.y + box.height)).toBe(page.viewportSize().height);
+    // The swiped sheet snaps back (polled: the snap-back is animated).
+    await expect.poll(() => sheetBottom(page)).toBe(page.viewportSize().height);
     // The footer and the public API still close it.
     await page.evaluate(() => (document.querySelector("#dialog") as any).close());
     await expectClosed(page);
