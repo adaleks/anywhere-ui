@@ -311,6 +311,10 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'stripedRows',
   'scrollable',
   'scrollViewportHeight',
+  'virtualScroll',
+  'virtualRowHeight',
+  'exportFilename',
+  'csvSeparator',
   'emptyMessage',
   'emptyFilterMessage',
   'anyStyle',
@@ -337,7 +341,8 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'columnReorder',
   'editInit',
   'editComplete',
-  'editCancel'
+  'editCancel',
+  'virtualRangeChange'
 ], [
   'sortChange',
   'rowSelectionChange',
@@ -358,7 +363,8 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'columnReorder',
   'editInit',
   'editComplete',
-  'editCancel'
+  'editCancel',
+  'virtualRangeChange'
 ]);
 
 
@@ -1505,6 +1511,12 @@ export const DataTableExpansion: StencilVueComponent<JSX.DataTableExpansion> = /
 ]);
 
 
+export const DataTableExport: StencilVueComponent<JSX.DataTableExport> = /*@__PURE__*/ defineContainer<JSX.DataTableExport>('data-table-export', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
 export const DataTableFilterMenu: StencilVueComponent<JSX.DataTableFilterMenu> = /*@__PURE__*/ defineContainer<JSX.DataTableFilterMenu>('data-table-filter-menu', undefined, [
   'textId',
   'textTitle'
@@ -1626,6 +1638,18 @@ export const DataTableSorting: StencilVueComponent<JSX.DataTableSorting> = /*@__
 
 
 export const DataTableTemplates: StencilVueComponent<JSX.DataTableTemplates> = /*@__PURE__*/ defineContainer<JSX.DataTableTemplates>('data-table-templates', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableVirtual: StencilVueComponent<JSX.DataTableVirtual> = /*@__PURE__*/ defineContainer<JSX.DataTableVirtual>('data-table-virtual', undefined, [
+  'textId',
+  'textTitle'
+]);
+
+
+export const DataTableVirtualLazy: StencilVueComponent<JSX.DataTableVirtualLazy> = /*@__PURE__*/ defineContainer<JSX.DataTableVirtualLazy>('data-table-virtual-lazy', undefined, [
   'textId',
   'textTitle'
 ]);

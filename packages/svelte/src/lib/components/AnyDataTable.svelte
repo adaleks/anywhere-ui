@@ -53,6 +53,10 @@
     stripedRows = false,
     scrollable = false,
     scrollViewportHeight = "20rem",
+    virtualScroll = false,
+    virtualRowHeight,
+    exportFilename = "data",
+    csvSeparator = ",",
     emptyMessage = "No records found.",
     emptyFilterMessage = "No rows match the filters.",
     anyStyle,
@@ -80,6 +84,7 @@
     onEditInit,
     onEditComplete,
     onEditCancel,
+    onVirtualRangeChange,
     ...rest
   }: any = $props();
 
@@ -104,6 +109,7 @@
     editInit: onEditInit,
     editComplete: onEditComplete,
     editCancel: onEditCancel,
+    virtualRangeChange: onVirtualRangeChange,
   });
 </script>
 
@@ -161,6 +167,10 @@
     stripedRows,
     scrollable,
     scrollViewportHeight,
+    virtualScroll,
+    virtualRowHeight,
+    exportFilename,
+    csvSeparator,
     emptyMessage,
     emptyFilterMessage,
     anyStyle,

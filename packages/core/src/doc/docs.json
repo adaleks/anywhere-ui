@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T22:46:07",
+  "timestamp": "2026-12-18T05:19:01",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3616,6 +3616,7 @@
         "confirm-dialog-labels",
         "confirm-dialog-mobile",
         "data-table-columns",
+        "data-table-export",
         "data-table-filter-menu",
         "data-table-loading",
         "data-table-persist",
@@ -3713,6 +3714,9 @@
           "any-button"
         ],
         "data-table-columns": [
+          "any-button"
+        ],
+        "data-table-export": [
           "any-button"
         ],
         "data-table-filter-menu": [
@@ -6343,6 +6347,35 @@
           "setter": false
         },
         {
+          "name": "csvSeparator",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "csv-separator",
+          "reflectToAttr": false,
+          "docs": "Field separator of `exportCSV()`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\",\""
+            }
+          ],
+          "default": "\",\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "dataKey",
           "type": "string",
           "complexType": {
@@ -6608,6 +6641,35 @@
           "values": [
             {
               "type": "any[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "exportFilename",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "export-filename",
+          "reflectToAttr": false,
+          "docs": "File name of `exportCSV()` (`.csv` is added).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"data\""
+            }
+          ],
+          "default": "\"data\"",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -7886,6 +7948,64 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "virtualRowHeight",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "virtual-row-height",
+          "reflectToAttr": false,
+          "docs": "Height of a row in pixels with `virtualScroll`. Measured from the first row when not set.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "virtualScroll",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "virtual-scroll",
+          "reflectToAttr": false,
+          "docs": "Renders only the rows in view (and a few around them) in a scroll\ncontainer of `scrollViewportHeight`, for large data sets. Every row has\nthe same height and keeps its text on one line; the paginator is not\nused. With `lazy`, rows load in blocks of `rows` as they scroll into\nview (set `totalRecords`). Row groups and row expansion render without\nvirtualization.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "methods": [
@@ -7978,6 +8098,45 @@
           "docsTags": []
         },
         {
+          "name": "exportCSV",
+          "returns": {
+            "type": "Promise<string>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "(options?: DataTableExportOptions) => Promise<string>",
+            "parameters": [
+              {
+                "name": "options",
+                "type": "DataTableExportOptions",
+                "docs": ""
+              }
+            ],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "DataTableExportOptions": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableExportOptions"
+              }
+            },
+            "return": "Promise<string>"
+          },
+          "signature": "exportCSV(options?: DataTableExportOptions) => Promise<string>",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "DataTableExportOptions",
+              "docs": ""
+            }
+          ],
+          "docs": "Exports the rows as CSV: the visible columns in their order (without\nselection, expander, handle and row editor columns, and columns with\n`exportable: false`), every filtered and sorted row (the loaded rows in\n`lazy` mode), or only the selected ones. Saves `<exportFilename>.csv`\nunless `download` is `false`, and resolves to the CSV text.",
+          "docsTags": []
+        },
+        {
           "name": "getState",
           "returns": {
             "type": "Promise<DataTableState>",
@@ -8002,6 +8161,28 @@
           "signature": "getState() => Promise<DataTableState>",
           "parameters": [],
           "docs": "Returns the current page, rows, sorting, filters, hidden columns, column\nwidths and column order.",
+          "docsTags": []
+        },
+        {
+          "name": "print",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "print() => Promise<void>",
+          "parameters": [],
+          "docs": "Prints the table on its own: every filtered and sorted row (the loaded\nrows in `lazy` mode) without the paginator, toolbar and filter row, and\nwithout the rest of the page. Resolves when the print dialog has opened.",
           "docsTags": []
         },
         {
@@ -8614,6 +8795,26 @@
           "composed": false,
           "docs": "Emitted after load when `stateKey` restored a saved state, so the page can\nsync its own controls (for example a global search input).",
           "docsTags": []
+        },
+        {
+          "event": "virtualRangeChange",
+          "detail": "DataTableVirtualRangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableVirtualRangeEvent",
+            "resolved": "DataTableVirtualRangeEvent",
+            "references": {
+              "DataTableVirtualRangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableVirtualRangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": false,
+          "docs": "Virtual scrolling rendered another range of rows (`virtualScroll`).",
+          "docsTags": []
         }
       ],
       "listeners": [],
@@ -8697,6 +8898,7 @@
         "data-table-density",
         "data-table-edit-states",
         "data-table-expansion",
+        "data-table-export",
         "data-table-filter-menu",
         "data-table-filter-operators",
         "data-table-filtering",
@@ -8718,6 +8920,8 @@
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates",
+        "data-table-virtual",
+        "data-table-virtual-lazy",
         "tag-demo"
       ],
       "dependencies": [
@@ -8793,6 +8997,9 @@
         "data-table-expansion": [
           "any-data-table"
         ],
+        "data-table-export": [
+          "any-data-table"
+        ],
         "data-table-filter-menu": [
           "any-data-table"
         ],
@@ -8854,6 +9061,12 @@
           "any-data-table"
         ],
         "data-table-templates": [
+          "any-data-table"
+        ],
+        "data-table-virtual": [
+          "any-data-table"
+        ],
+        "data-table-virtual-lazy": [
           "any-data-table"
         ],
         "tag-demo": [
@@ -16258,6 +16471,7 @@
         "any-input-number",
         "any-listbox",
         "data-table-filtering",
+        "data-table-virtual",
         "dialog-basic",
         "dialog-examples",
         "dialog-mobile",
@@ -16282,6 +16496,9 @@
           "any-input-text"
         ],
         "data-table-filtering": [
+          "any-input-text"
+        ],
+        "data-table-virtual": [
           "any-input-text"
         ],
         "dialog-basic": [
@@ -29812,6 +30029,7 @@
         "data-table-density",
         "data-table-edit-states",
         "data-table-expansion",
+        "data-table-export",
         "data-table-filter-menu",
         "data-table-filter-operators",
         "data-table-filtering",
@@ -29833,6 +30051,8 @@
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates",
+        "data-table-virtual",
+        "data-table-virtual-lazy",
         "date-picker-basic",
         "date-picker-disabled",
         "date-picker-footer",
@@ -30085,6 +30305,9 @@
         "data-table-expansion": [
           "app-code"
         ],
+        "data-table-export": [
+          "app-code"
+        ],
         "data-table-filter-menu": [
           "app-code"
         ],
@@ -30146,6 +30369,12 @@
           "app-code"
         ],
         "data-table-templates": [
+          "app-code"
+        ],
+        "data-table-virtual": [
+          "app-code"
+        ],
+        "data-table-virtual-lazy": [
           "app-code"
         ],
         "date-picker-basic": [
@@ -31480,6 +31709,7 @@
         "data-table-density",
         "data-table-edit-states",
         "data-table-expansion",
+        "data-table-export",
         "data-table-filter-menu",
         "data-table-filter-operators",
         "data-table-filtering",
@@ -31501,6 +31731,8 @@
         "data-table-selection",
         "data-table-sorting",
         "data-table-templates",
+        "data-table-virtual",
+        "data-table-virtual-lazy",
         "date-picker-basic",
         "date-picker-disabled",
         "date-picker-footer",
@@ -31744,6 +31976,9 @@
         "data-table-expansion": [
           "app-docsectiontext"
         ],
+        "data-table-export": [
+          "app-docsectiontext"
+        ],
         "data-table-filter-menu": [
           "app-docsectiontext"
         ],
@@ -31805,6 +32040,12 @@
           "app-docsectiontext"
         ],
         "data-table-templates": [
+          "app-docsectiontext"
+        ],
+        "data-table-virtual": [
+          "app-docsectiontext"
+        ],
+        "data-table-virtual-lazy": [
           "app-docsectiontext"
         ],
         "date-picker-basic": [
@@ -35205,6 +35446,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-cell-edit/data-table-cell-edit.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-cell-edit",
+      "readme": "# data-table-cell-edit\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -35891,6 +36133,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-edit-states/data-table-edit-states.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-edit-states",
+      "readme": "# data-table-edit-states\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -36098,6 +36341,120 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-export/data-table-export.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-export",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-button",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-export": [
+          "app-docsectiontext",
+          "any-button",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
         ],
         "any-date-picker": [
           "any-overlay"
@@ -37605,6 +37962,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-row-edit/data-table-row-edit.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-row-edit",
+      "readme": "# data-table-row-edit\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -38471,6 +38829,232 @@
       ],
       "dependencyGraph": {
         "data-table-templates": [
+          "app-docsectiontext",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-virtual/data-table-virtual.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-virtual",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-input-text",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-virtual": [
+          "app-docsectiontext",
+          "any-input-text",
+          "any-data-table",
+          "app-code"
+        ],
+        "any-data-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-date-picker",
+          "any-listbox",
+          "any-button",
+          "any-dropdown",
+          "any-chip",
+          "any-checkbox",
+          "any-skeleton",
+          "any-paginator"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ],
+        "any-date-picker": [
+          "any-overlay"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "app-code": [
+          "any-button"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-virtual-lazy/data-table-virtual-lazy.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-virtual-lazy",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "app-docsectiontext",
+        "any-data-table",
+        "app-code"
+      ],
+      "dependencyGraph": {
+        "data-table-virtual-lazy": [
           "app-docsectiontext",
           "any-data-table",
           "app-code"
@@ -46440,7 +47024,7 @@
       "path": "src/components/chip/chip.tsx"
     },
     "src/components/data-table/data-table.tsx::DataTableColumn": {
-      "declaration": "export interface DataTableColumn {\n  field?: string;\n  /** Header text. Expander and drag-handle columns may leave it out. */\n  header?: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their rows and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;\n  width?: string;\n  /**\n   * Smallest width in pixels: kept when the table is narrower than its columns\n   * (it scrolls instead) and when resizing. Default 48 for resizing.\n   */\n  minWidth?: number;\n  /** Largest width in pixels when resizing. */\n  maxWidth?: number;\n  /** Whether the column can be resized when `resizableColumns` is set. Default `true`. */\n  resizable?: boolean;\n  /** Whether the column can be moved when `reorderableColumns` is set. Default `true`. */\n  reorderable?: boolean;\n  /**\n   * Keeps the column in view while the table scrolls horizontally: `start`\n   * (or `true`) pins it to the left edge, `end` to the right edge. Pinned\n   * columns move to that edge of the table.\n   */\n  frozen?: boolean | \"start\" | \"end\";\n  /**\n   * Header group(s) above the column header: consecutive columns with the\n   * same group share one header cell. An array nests groups, outermost first.\n   */\n  group?: string | string[];\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n  /**\n   * Renders a toggle that expands the row's `rowExpansion` content below it.\n   * The column needs no `field`.\n   */\n  expander?: boolean;\n  /**\n   * Renders a drag handle that reorders the rows in `value` (pointer, or\n   * Arrow Up/Down on the focused handle). The column needs no `field`.\n   */\n  rowReorder?: boolean;\n  /**\n   * Renders the Edit button of a row, and Save and Cancel while the row is\n   * edited (`editMode=\"row\"`). The column needs no `field`.\n   */\n  rowEditor?: boolean;\n  /**\n   * Makes the column's cells editable when `editMode` is set: a built-in\n   * editor (`text`, `number`, `dropdown`, `date`, `checkbox`) or a function\n   * that returns custom editor content (text, a DOM node or, in JSX/TSX, a\n   * virtual node) from a `DataTableEditorContext`. Needs `field`.\n   */\n  editor?: DataTableEditorType | ((context: DataTableEditorContext) => any);\n  /**\n   * Properties set on the built-in editor element, for example `options` of\n   * the `dropdown` editor, `mode`/`currency` of `number` or `dateFormat` of `date`.\n   */\n  editorProps?: Record<string, any>;\n  /** Whether a row's cell in this column can be edited. Default: every row. */\n  editable?: (row: any) => boolean;\n  /** Blocks saving an empty value (\"Header is required\"). */\n  required?: boolean;\n  /**\n   * Validates an edited value: return an error message to block saving (it\n   * is shown under the editor and announced), or nothing when the value is valid.\n   */\n  validator?: (value: any, row: any, column: DataTableColumn) => string | null | undefined | void;\n}",
+      "declaration": "export interface DataTableColumn {\n  field?: string;\n  /** Header text. Expander and drag-handle columns may leave it out. */\n  header?: string;\n  sortable?: boolean;\n  /** Makes the column filterable (filter row input and/or filter menu). */\n  filter?: boolean;\n  /** How the filter value is edited and compared. Default `text`. */\n  filterType?: DataTableFilterType;\n  /** Initial operator. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Operators offered in the filter menu. Defaults depend on `filterType`. */\n  filterMatchModes?: DataTableFilterMatchMode[];\n  /** Options for the `in` operator; adds it to the default operators. */\n  filterOptions?: DataTableFilterOption[];\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Shows the filter menu button in the header even when `filterDisplay` is `row`. */\n  showFilterMenu?: boolean;\n  /**\n   * Stable id of the column for `hiddenColumns` and the column chooser.\n   * Defaults to `field`, then `header`.\n   */\n  key?: string;\n  /** Whether the column chooser lists the column so it can be hidden. Default `true`. */\n  hideable?: boolean;\n  /** Footer text, or the label shown before the aggregate. */\n  footer?: string;\n  /**\n   * Footer aggregate over the rows in `aggregateScope`: `count`, `sum`,\n   * `average`, `min`, `max` or a function `(rows, field) => value`.\n   */\n  aggregate?: DataTableAggregate;\n  /** Formats the aggregate value. Defaults to locale number formatting. */\n  aggregateFormat?: (value: any, column: DataTableColumn) => string;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their rows and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, rowA: any, rowB: any) => number;\n  width?: string;\n  /**\n   * Smallest width in pixels: kept when the table is narrower than its columns\n   * (it scrolls instead) and when resizing. Default 48 for resizing.\n   */\n  minWidth?: number;\n  /** Largest width in pixels when resizing. */\n  maxWidth?: number;\n  /** Whether the column can be resized when `resizableColumns` is set. Default `true`. */\n  resizable?: boolean;\n  /** Whether the column can be moved when `reorderableColumns` is set. Default `true`. */\n  reorderable?: boolean;\n  /**\n   * Keeps the column in view while the table scrolls horizontally: `start`\n   * (or `true`) pins it to the left edge, `end` to the right edge. Pinned\n   * columns move to that edge of the table.\n   */\n  frozen?: boolean | \"start\" | \"end\";\n  /**\n   * Header group(s) above the column header: consecutive columns with the\n   * same group share one header cell. An array nests groups, outermost first.\n   */\n  group?: string | string[];\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node (for example an `any-tag` created\n   * with `document.createElement`) or, in JSX/TSX, a virtual node.\n   */\n  body?: (row: any, column: DataTableColumn) => any;\n  /**\n   * Renders a toggle that expands the row's `rowExpansion` content below it.\n   * The column needs no `field`.\n   */\n  expander?: boolean;\n  /**\n   * Renders a drag handle that reorders the rows in `value` (pointer, or\n   * Arrow Up/Down on the focused handle). The column needs no `field`.\n   */\n  rowReorder?: boolean;\n  /**\n   * Renders the Edit button of a row, and Save and Cancel while the row is\n   * edited (`editMode=\"row\"`). The column needs no `field`.\n   */\n  rowEditor?: boolean;\n  /**\n   * Makes the column's cells editable when `editMode` is set: a built-in\n   * editor (`text`, `number`, `dropdown`, `date`, `checkbox`) or a function\n   * that returns custom editor content (text, a DOM node or, in JSX/TSX, a\n   * virtual node) from a `DataTableEditorContext`. Needs `field`.\n   */\n  editor?: DataTableEditorType | ((context: DataTableEditorContext) => any);\n  /**\n   * Properties set on the built-in editor element, for example `options` of\n   * the `dropdown` editor, `mode`/`currency` of `number` or `dateFormat` of `date`.\n   */\n  editorProps?: Record<string, any>;\n  /** Whether a row's cell in this column can be edited. Default: every row. */\n  editable?: (row: any) => boolean;\n  /** Blocks saving an empty value (\"Header is required\"). */\n  required?: boolean;\n  /**\n   * Validates an edited value: return an error message to block saving (it\n   * is shown under the editor and announced), or nothing when the value is valid.\n   */\n  validator?: (value: any, row: any, column: DataTableColumn) => string | null | undefined | void;\n  /** `false` leaves the column out of `exportCSV()`. Control columns are never exported. */\n  exportable?: boolean;\n  /** Header of the column in the exported file. Defaults to `header`, then `field`. */\n  exportHeader?: string;\n  /**\n   * Text of a cell in the exported file, from the cell value. Defaults to the\n   * value itself (dates as `YYYY-MM-DD`, arrays joined with `; `).\n   */\n  exportFormatter?: (value: any, row: any, column: DataTableColumn) => any;\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
@@ -46544,10 +47128,20 @@
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },
+    "src/components/data-table/data-table.tsx::DataTableVirtualRangeEvent": {
+      "declaration": "export interface DataTableVirtualRangeEvent {\n  /** Index of the first rendered row (0-based). */\n  first: number;\n  /** Index after the last rendered row. */\n  last: number;\n  /** Number of rows the scroll height stands for. */\n  total: number;\n}",
+      "docstring": "Detail of `virtualRangeChange`: the rows virtual scrolling renders.",
+      "path": "src/components/data-table/data-table.tsx"
+    },
     "src/components/data-table/data-table-filter.ts::DataTableFilterMatchMode": {
       "declaration": "export type DataTableFilterMatchMode =\n  | \"contains\"\n  | \"equals\"\n  | \"startsWith\"\n  | \"endsWith\"\n  | \"gt\"\n  | \"gte\"\n  | \"lt\"\n  | \"lte\"\n  | \"in\"\n  | \"between\"\n  | \"dateIs\"\n  | \"dateIsNot\"\n  | \"dateBefore\"\n  | \"dateAfter\";",
       "docstring": "",
       "path": "src/components/data-table/data-table-filter.ts"
+    },
+    "src/components/data-table/data-table.tsx::DataTableExportOptions": {
+      "declaration": "export interface DataTableExportOptions {\n  /**\n   * Only the selected rows (with `selectionMode=\"cell\"`, the rows that hold a\n   * selected cell).\n   */\n  selectionOnly?: boolean;\n  /** File name, `.csv` is added. Defaults to `exportFilename`. */\n  filename?: string;\n  /** Field separator. Defaults to `csvSeparator`. */\n  separator?: string;\n  /** Saves the file. Default `true`; with `false` the method only returns the text. */\n  download?: boolean;\n}",
+      "docstring": "Options of `exportCSV()`.",
+      "path": "src/components/data-table/data-table.tsx"
     },
     "src/utils/device-mode.ts::DeviceMode": {
       "declaration": "export type DeviceMode = \"auto\" | \"mobile\" | \"desktop\";",

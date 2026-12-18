@@ -1527,4 +1527,209 @@ describe("any-data-table", () => {
       expect(await (root as any).startEdit((root as any).value[0], "name")).toBe(false);
     });
   });
+  describe("virtual scrolling, export and print", () => {
+    const many = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({ id: index + 1, name: `Row ${index + 1}` }));
+    const rowsOf = (root: HTMLElement) =>
+      Array.from(root.shadowRoot.querySelectorAll<HTMLElement>(".any-data-table-row"));
+    const spacers = (root: HTMLElement) =>
+      Array.from(root.shadowRoot.querySelectorAll<HTMLElement>(".any-data-table-virtual-spacer"));
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    it("renders a window of rows between spacers and moves through every row", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      const ranges: any[] = [];
+      root.addEventListener("virtualRangeChange", (event: CustomEvent) => ranges.push(event.detail));
+      await setProps({
+        columns: [{ field: "id", header: "ID" }, { field: "name", header: "Name" }],
+        value: many(1000),
+        dataKey: "id",
+        selectionMode: "multiple",
+        virtualScroll: true,
+        virtualRowHeight: 30,
+        paginator: true,
+        rows: 5,
+      });
+      await waitForChanges();
+      const rows = rowsOf(root);
+      expect(rows).toHaveLength(30);
+      expect(rows[0].getAttribute("aria-rowindex")).toBe("2");
+      expect(rows[0].style.height).toBe("30px");
+      expect(root.shadowRoot.querySelector("table").getAttribute("aria-rowcount")).toBe("1001");
+      expect(spacers(root).map((spacer) => spacer.style.height)).toEqual([`${970 * 30}px`]);
+      // Every row is reachable: the paginator is not used.
+      expect(root.shadowRoot.querySelector("any-paginator")).toBeNull();
+      expect(ranges.at(-1)).toEqual({ first: 0, last: 30, total: 1000 });
+
+      rows[0].focus();
+      rows[0].dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }));
+      await waitForChanges();
+      await waitForChanges();
+      const last = root.shadowRoot.querySelector<HTMLElement>('.any-data-table-row[data-row-index="999"]');
+      expect(last).not.toBeNull();
+      expect(root.shadowRoot.activeElement).toBe(last);
+      expect(spacers(root).map((spacer) => spacer.style.height)).toEqual([`${970 * 30}px`]);
+      // Space selects the focused row, which was not rendered before.
+      last.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }));
+      await waitForChanges();
+      expect((root as any).selection.map((row: any) => row.id)).toEqual([1000]);
+
+      // A filter starts over at the top with the matching rows.
+      await setProps({ globalFilter: "Row 99" });
+      await waitForChanges();
+      expect(rowsOf(root).map((row) => row.textContent)).toContain("99Row 99");
+      expect(root.shadowRoot.querySelector("table").getAttribute("aria-rowcount")).toBe("12");
+      expect(spacers(root)).toHaveLength(0);
+    });
+
+    it("loads lazy rows in blocks as they come into view", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      const requests: any[] = [];
+      root.addEventListener("lazyLoad", (event: CustomEvent) => requests.push(event.detail));
+      await setProps({
+        columns: [{ field: "id", header: "ID", sortable: true }, { field: "name", header: "Name" }],
+        lazy: true,
+        virtualScroll: true,
+        virtualRowHeight: 30,
+        rows: 20,
+        totalRecords: 100,
+      });
+      await waitForChanges();
+      await tick();
+      expect(requests.map((request) => [request.first, request.rows])).toEqual([[0, 20]]);
+      const placeholders = () =>
+        root.shadowRoot.querySelectorAll(".any-data-table-row-placeholder").length;
+      expect(placeholders()).toBe(30);
+
+      await setProps({ value: many(20) });
+      await waitForChanges();
+      await tick();
+      expect(rowsOf(root)).toHaveLength(20);
+      expect(placeholders()).toBe(10);
+      // The next missing block in view is requested once the previous one arrived.
+      expect(requests.map((request) => request.first)).toEqual([0, 20]);
+      await setProps({ value: many(40).slice(20) });
+      await waitForChanges();
+      expect(rowsOf(root)).toHaveLength(30);
+      expect(rowsOf(root)[25].textContent).toBe("26Row 26");
+
+      // Sorting drops the loaded blocks and starts over at the top.
+      await setProps({ sortField: "id", sortOrder: -1 });
+      await waitForChanges();
+      await tick();
+      expect(requests.at(-1)).toMatchObject({ first: 0, sortField: "id", sortOrder: -1 });
+      expect(rowsOf(root)).toHaveLength(0);
+      expect(placeholders()).toBe(30);
+    });
+
+    it("exports the visible columns of every filtered and sorted row as CSV", async () => {
+      const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
+      await setProps({
+        columns: [
+          { field: "id", header: "#", exportHeader: "ID" },
+          { field: "name", header: "Name", filter: true },
+          { field: "team", header: "Team" },
+          { field: "salary", header: "Salary", exportFormatter: (value: number) => value.toFixed(2) },
+          { field: "start", header: "Start" },
+          { field: "tags", header: "Tags" },
+          { field: "notes", header: "Notes", exportable: false },
+          { field: "secret", header: "Secret" },
+          { rowEditor: true },
+        ],
+        value: [
+          { id: 1, name: "Ada", team: "Core, Infra", salary: 1, start: new Date(2020, 0, 2), tags: ["a", "b"], notes: "x", secret: 1 },
+          { id: 2, name: 'Grace "G"', team: "=SUM(A1)", salary: 2.5, start: null, tags: [], notes: "y", secret: 2 },
+          { id: 3, name: "Linus", team: "+381 11 123", salary: 3, start: new Date(2021, 5, 7, 9, 30), tags: [], notes: "z", secret: 3 },
+        ],
+        hiddenColumns: ["secret"],
+        dataKey: "id",
+        selectionMode: "multiple",
+        paginator: true,
+        rows: 1,
+        sortField: "id",
+        sortOrder: -1,
+      });
+      await waitForChanges();
+      const csv = await (root as any).exportCSV({ download: false });
+      expect(csv.split("\r\n")).toEqual([
+        "ID,Name,Team,Salary,Start,Tags",
+        "3,Linus,+381 11 123,3.00,2021-06-07 09:30,",
+        '2,"Grace ""G""",\'=SUM(A1),2.50,,',
+        '1,Ada,"Core, Infra",1.00,2020-01-02,a; b',
+      ]);
+
+      await setProps({ filters: { name: { value: "a", matchMode: "contains" } }, selection: [{ id: 1 }] });
+      await waitForChanges();
+      expect((await (root as any).exportCSV({ download: false, separator: ";" })).split("\r\n")).toEqual([
+        "ID;Name;Team;Salary;Start;Tags",
+        '2;"Grace ""G""";\'=SUM(A1);2.50;;',
+        '1;Ada;Core, Infra;1.00;2020-01-02;"a; b"',
+      ]);
+      expect(await (root as any).exportCSV({ download: false, selectionOnly: true })).toBe(
+        'ID,Name,Team,Salary,Start,Tags\r\n1,Ada,"Core, Infra",1.00,2020-01-02,a; b'
+      );
+
+      // Saves the file with a byte order mark.
+      const created: Blob[] = [];
+      const saved: string[] = [];
+      const originalCreate = URL.createObjectURL;
+      const originalRevoke = URL.revokeObjectURL;
+      const originalClick = HTMLAnchorElement.prototype.click;
+      URL.createObjectURL = (blob: Blob) => {
+        created.push(blob);
+        return "blob:csv";
+      };
+      URL.revokeObjectURL = () => undefined;
+      HTMLAnchorElement.prototype.click = function () {
+        saved.push(this.download);
+      };
+      try {
+        await setProps({ exportFilename: "people" });
+        await (root as any).exportCSV();
+        await (root as any).exportCSV({ filename: "picked.csv", selectionOnly: true });
+      } finally {
+        URL.createObjectURL = originalCreate;
+        URL.revokeObjectURL = originalRevoke;
+        HTMLAnchorElement.prototype.click = originalClick;
+      }
+      expect(saved).toEqual(["people.csv", "picked.csv"]);
+      expect(created[0].type).toBe("text/csv;charset=utf-8");
+    });
+
+    it("prints every filtered row on its own and restores the page afterwards", async () => {
+      const { root, setProps, waitForChanges } = await render(
+        "<div><h1 id='title'>Title</h1><section><any-data-table></any-data-table><p id='after'>After</p></section></div>"
+      );
+      const table = root.querySelector("any-data-table") as any;
+      table.columns = [{ field: "name", header: "Name" }];
+      table.value = many(7);
+      table.paginator = true;
+      table.rows = 2;
+      await waitForChanges();
+      expect(rowsOf(table)).toHaveLength(2);
+      const seen: any[] = [];
+      const originalPrint = window.print;
+      window.print = () =>
+        seen.push({
+          rows: rowsOf(table).length,
+          paginator: !!table.shadowRoot.querySelector("any-paginator"),
+          hidden: Array.from(document.querySelectorAll("[data-any-print-hidden]")).map((el) => el.id),
+          printing: table.hasAttribute("data-any-printing"),
+          style: !!document.getElementById("any-data-table-print-style"),
+        });
+      try {
+        await table.print();
+      } finally {
+        window.print = originalPrint;
+      }
+      expect(seen).toEqual([
+        { rows: 7, paginator: false, hidden: expect.arrayContaining(["title", "after"]), printing: true, style: true },
+      ]);
+      window.dispatchEvent(new CustomEvent("afterprint"));
+      await waitForChanges();
+      expect(rowsOf(table)).toHaveLength(2);
+      expect(document.querySelectorAll("[data-any-print-hidden], [data-any-print-path], [data-any-printing]")).toHaveLength(0);
+      void setProps;
+    });
+  });
 });

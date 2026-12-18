@@ -397,6 +397,7 @@
                   onEditInit={(event) => append(section.id, "editInit", event.detail)}
                   onEditComplete={(event) => append(section.id, "editComplete", event.detail)}
                   onEditCancel={(event) => append(section.id, "editCancel", event.detail)}
+                  onVirtualRangeChange={(event) => append(section.id, "virtualRangeChange", event.detail)}
                 />
               {:else if section.id === "paginator"}
                 <AnyPaginator

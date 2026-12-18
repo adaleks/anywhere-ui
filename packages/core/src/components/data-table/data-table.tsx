@@ -18,6 +18,7 @@ import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDataTablePassThroughOptions } from "./data-table-pt";
 import { AGGREGATE_LABELS, computeAggregate, formatAggregate } from "./data-table-aggregate";
 import type { DataTableAggregate } from "./data-table-aggregate";
+import { csvField, downloadCsv, markPrint, unmarkPrint } from "./data-table-export";
 import {
   FILTER_MATCH_MODE_LABELS,
   defaultMatchMode,
@@ -141,6 +142,15 @@ export interface DataTableColumn {
    * is shown under the editor and announced), or nothing when the value is valid.
    */
   validator?: (value: any, row: any, column: DataTableColumn) => string | null | undefined | void;
+  /** `false` leaves the column out of `exportCSV()`. Control columns are never exported. */
+  exportable?: boolean;
+  /** Header of the column in the exported file. Defaults to `header`, then `field`. */
+  exportHeader?: string;
+  /**
+   * Text of a cell in the exported file, from the cell value. Defaults to the
+   * value itself (dates as `YYYY-MM-DD`, arrays joined with `; `).
+   */
+  exportFormatter?: (value: any, row: any, column: DataTableColumn) => any;
 }
 
 export interface DataTableRowEvent {
@@ -245,6 +255,38 @@ export interface DataTableEditCompleteEvent extends DataTableEditEvent {
   /** The rows after the edit (set as `value` unless the event is prevented). */
   value: any[];
 }
+
+/** Options of `exportCSV()`. */
+export interface DataTableExportOptions {
+  /**
+   * Only the selected rows (with `selectionMode="cell"`, the rows that hold a
+   * selected cell).
+   */
+  selectionOnly?: boolean;
+  /** File name, `.csv` is added. Defaults to `exportFilename`. */
+  filename?: string;
+  /** Field separator. Defaults to `csvSeparator`. */
+  separator?: string;
+  /** Saves the file. Default `true`; with `false` the method only returns the text. */
+  download?: boolean;
+}
+
+/** Detail of `virtualRangeChange`: the rows virtual scrolling renders. */
+export interface DataTableVirtualRangeEvent {
+  /** Index of the first rendered row (0-based). */
+  first: number;
+  /** Index after the last rendered row. */
+  last: number;
+  /** Number of rows the scroll height stands for. */
+  total: number;
+}
+
+/** Rows rendered before virtual scrolling has measured the viewport. */
+const VIRTUAL_INITIAL_ROWS = 30;
+/** Rows rendered above and below the viewport. */
+const VIRTUAL_OVERSCAN = 6;
+/** Row height used until the first row has been measured. */
+const VIRTUAL_DEFAULT_ROW_HEIGHT = 40;
 
 /** Equal values for the editor: dates by time, objects by content. */
 function sameEditValue(a: any, b: any): boolean {
@@ -641,6 +683,25 @@ export class DataTable {
   /** Max height of the scroll container when scrollable is enabled. */
   @Prop() scrollViewportHeight: string = "20rem";
 
+  /**
+   * Renders only the rows in view (and a few around them) in a scroll
+   * container of `scrollViewportHeight`, for large data sets. Every row has
+   * the same height and keeps its text on one line; the paginator is not
+   * used. With `lazy`, rows load in blocks of `rows` as they scroll into
+   * view (set `totalRecords`). Row groups and row expansion render without
+   * virtualization.
+   */
+  @Prop() virtualScroll: boolean = false;
+
+  /** Height of a row in pixels with `virtualScroll`. Measured from the first row when not set. */
+  @Prop() virtualRowHeight: number = null;
+
+  /** File name of `exportCSV()` (`.csv` is added). */
+  @Prop() exportFilename: string = "data";
+
+  /** Field separator of `exportCSV()`. */
+  @Prop() csvSeparator: string = ",";
+
   /** Message shown when there are no rows. */
   @Prop() emptyMessage: string = "No records found.";
 
@@ -748,6 +809,9 @@ export class DataTable {
   /** An edit was cancelled (Escape, the Cancel button or `cancelEdit()`). */
   @Event({ composed: false }) editCancel: EventEmitter<DataTableEditEvent>;
 
+  /** Virtual scrolling rendered another range of rows (`virtualScroll`). */
+  @Event({ composed: false }) virtualRangeChange: EventEmitter<DataTableVirtualRangeEvent>;
+
   /** Index (within the visible rows) of the row that owns the roving tab stop. */
   @State() private focusedRowIndex = 0;
 
@@ -830,11 +894,36 @@ export class DataTable {
   private frozenInfo: { sides: Map<string, "start" | "end">; startEdge: string; endEdge: string } = null;
   private tableElement: HTMLTableElement;
   private tableObserver: ResizeObserver;
+  private containerElement: HTMLElement;
+  /** Rows virtual scrolling renders: `[start, end)` of the visible rows. */
+  @State() private virtualRange = { start: 0, end: VIRTUAL_INITIAL_ROWS };
+  /** Row height measured from the first row (`virtualRowHeight` not set). */
+  @State() private measuredRowHeight: number = null;
+  /** `print()` renders every filtered row until the print dialog closes. */
+  @State() private printing = false;
+  /** Lazy virtual scrolling: changes whenever a block of rows loads. */
+  @State() private virtualPagesVersion = 0;
+  /** Lazy virtual scrolling: the loaded blocks by page (1-based). */
+  private virtualPages = new Map<number, any[]>();
+  /** Lazy virtual scrolling: the page whose rows the next `value` holds. */
+  private virtualRequested: number = null;
+  private virtualRowsCache: { version: number; total: number; rows: any[] } = null;
+  private virtualFrame: number = null;
+  private lastVirtualRange: string = null;
+  /** A row (and cell) to focus once virtual scrolling has rendered it. */
+  private pendingVirtualFocus: { row: number; col?: number } = null;
+  /** Header rows above the body, for `aria-rowindex`. */
+  private headRowCount = 1;
+  private printMarks: Element[] = [];
+  private renderWaiters: (() => void)[] = [];
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasToolbarSlot = !!this.element.querySelector(":scope > [slot='toolbar']");
     this.restoreState();
+    if (this.lazyVirtual && this.sourceRows.length) {
+      this.virtualPages.set(Math.max(1, this.page || 1), this.sourceRows);
+    }
   }
 
   componentDidLoad() {
@@ -1001,6 +1090,8 @@ export class DataTable {
       const key = JSON.stringify(request);
       if (key === this.lastLazyRequest) return;
       this.lastLazyRequest = key;
+      // Lazy virtual scrolling: the next `value` holds this page.
+      if (this.lazyVirtual) this.virtualRequested = request.page;
       this.lazyLoad.emit(request);
     }, 0);
   }
@@ -1014,6 +1105,11 @@ export class DataTable {
   async reload(): Promise<void> {
     if (!this.lazy) return;
     this.lastLazyRequest = null;
+    if (this.lazyVirtual) {
+      this.clearVirtualPages();
+      this.queueVirtualLoad();
+      return;
+    }
     this.scheduleLazyLoad();
   }
 
@@ -1033,6 +1129,16 @@ export class DataTable {
 
   componentDidRender() {
     this.measureFrozen();
+    if (this.virtualActive) {
+      this.measureVirtualRow();
+      this.updateVirtualRange();
+      this.focusPendingVirtualRow();
+    }
+    if (this.renderWaiters.length) {
+      const waiters = this.renderWaiters;
+      this.renderWaiters = [];
+      waiters.forEach((resolve) => resolve());
+    }
     if (this.pendingEditorFocus && this.editing) {
       const field = this.pendingEditorFocus;
       this.pendingEditorFocus = null;
@@ -1175,9 +1281,49 @@ export class DataTable {
 
   @Watch("value")
   editedRowReplaced() {
-    if (this.editing && !this.sourceRows.some((row) => this.sameRow(row, this.editing.row))) {
+    // Lazy virtual scrolling keeps the other loaded blocks: `value` is one of them.
+    const rows = this.lazyVirtual ? this.visibleRows : this.sourceRows;
+    if (this.editing && !rows.some((row) => this.sameRow(row, this.editing.row))) {
       this.closeEditor();
     }
+  }
+
+  /** Lazy virtual scrolling: `value` is the block of the last request. */
+  @Watch("value")
+  protected virtualValueChanged() {
+    if (!this.lazyVirtual) return;
+    const page = this.virtualRequested ?? Math.max(1, this.page || 1);
+    this.virtualRequested = null;
+    this.virtualPages.set(page, this.sourceRows);
+    this.virtualPagesVersion++;
+    this.queueVirtualLoad();
+  }
+
+  /** The order, the matching rows or the block size changed: start over at the top. */
+  @Watch("sortField")
+  @Watch("sortOrder")
+  @Watch("sortMode")
+  @Watch("multiSortMeta")
+  @Watch("filters")
+  @Watch("globalFilter")
+  @Watch("rows")
+  @Watch("lazy")
+  @Watch("virtualScroll")
+  protected virtualDataReset() {
+    if (!this.virtualScroll && !this.virtualPages.size) return;
+    this.clearVirtualPages();
+    if (this.containerElement) this.containerElement.scrollTop = 0;
+    this.virtualRange = { start: 0, end: Math.max(VIRTUAL_INITIAL_ROWS, this.virtualRange.end - this.virtualRange.start) };
+    this.pendingVirtualFocus = null;
+    // The request scheduled by the same change reads the page when it is sent.
+    if (this.lazyVirtual && this.page !== 1) this.page = 1;
+    this.queueVirtualLoad();
+  }
+
+  @Watch("density")
+  @Watch("virtualRowHeight")
+  protected virtualRowHeightChanged() {
+    this.measuredRowHeight = null;
   }
 
   /** Disabled: swallow pointer and key input (Tab still moves focus on). */
@@ -1195,6 +1341,12 @@ export class DataTable {
     this.watchOutsidePointer(false);
     clearTimeout(this.saveTimer);
     this.saveTimer = null;
+    if (this.virtualFrame !== null && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(this.virtualFrame);
+    }
+    this.virtualFrame = null;
+    unmarkPrint(this.printMarks);
+    this.printMarks = [];
     this.tableObserver?.disconnect();
     this.tableObserver = undefined;
     this.stopColumnDrag();
@@ -1910,11 +2062,301 @@ export class DataTable {
   }
 
   private get visibleRows(): any[] {
-    // In lazy mode `value` is the current page.
-    if (!this.paginator || this.lazy) return this.sortedRows;
+    // Lazy virtual scrolling: every row of `totalRecords`, loaded or not.
+    if (this.lazyVirtual) return this.lazyVirtualRows;
+    // In lazy mode `value` is the current page; virtual scrolling and print show every row.
+    if (!this.paginator || this.lazy || this.virtualActive || this.printing) return this.sortedRows;
     const page = Math.min(this.pageCount, Math.max(1, this.page));
     const start = (page - 1) * Math.max(1, this.rows);
     return this.sortedRows.slice(start, start + this.rows);
+  }
+
+  // ---------------------------------------------------------------- Virtual scrolling
+
+  /** `virtualScroll` applies: not with row groups or row expansion. */
+  private get virtualData(): boolean {
+    return this.virtualScroll && !this.groupRowsBy && !this.rowExpansion;
+  }
+
+  /** Only the rows in view are rendered (always every row while printing). */
+  private get virtualActive(): boolean {
+    return this.virtualData && !this.printing;
+  }
+
+  /** Lazy virtual scrolling: rows load in blocks of `rows` as they come into view. */
+  private get lazyVirtual(): boolean {
+    return this.lazy && this.virtualData;
+  }
+
+  private get virtualRowHeightPx(): number {
+    if (this.virtualRowHeight > 0) return this.virtualRowHeight;
+    return this.measuredRowHeight > 0 ? this.measuredRowHeight : VIRTUAL_DEFAULT_ROW_HEIGHT;
+  }
+
+  private get virtualBlockSize(): number {
+    return Math.max(1, Math.floor(this.rows) || 1);
+  }
+
+  /**
+   * Lazy virtual scrolling: an array as long as `totalRecords` with the
+   * loaded blocks in place and holes for the rows that are not loaded.
+   */
+  private get lazyVirtualRows(): any[] {
+    const total =
+      Number.isFinite(this.totalRecords) && this.totalRecords >= 0 ? Math.floor(this.totalRecords) : null;
+    const version = this.virtualPagesVersion;
+    const cache = this.virtualRowsCache;
+    if (cache && cache.version === version && cache.total === total) return cache.rows;
+    const size = this.virtualBlockSize;
+    let length = total ?? 0;
+    if (total === null) {
+      this.virtualPages.forEach((rows, page) => {
+        length = Math.max(length, (page - 1) * size + rows.length);
+      });
+    }
+    const out = new Array(length);
+    this.virtualPages.forEach((rows, page) => {
+      const offset = (page - 1) * size;
+      rows.forEach((row, index) => {
+        if (offset + index < length) out[offset + index] = row;
+      });
+    });
+    this.virtualRowsCache = { version, total, rows: out };
+    return out;
+  }
+
+  private clearVirtualPages() {
+    this.virtualPages.clear();
+    this.virtualRequested = null;
+    this.virtualPagesVersion++;
+  }
+
+  /** The rendered range, kept inside the rows. */
+  private virtualWindow(total = this.visibleRows.length): { start: number; end: number } {
+    const count = Math.max(1, this.virtualRange.end - this.virtualRange.start);
+    const end = Math.min(total, this.virtualRange.end);
+    const start = Math.max(0, Math.min(this.virtualRange.start, end - (end < this.virtualRange.end ? count : 0)));
+    return { start, end };
+  }
+
+  private measureVirtualRow() {
+    if (this.virtualRowHeight > 0 || this.measuredRowHeight) return;
+    const tr = this.element.shadowRoot?.querySelector<HTMLElement>(
+      ".any-data-table-row:not(.any-data-table-row-editing)"
+    );
+    const height = tr?.getBoundingClientRect().height;
+    if (height > 0) this.measuredRowHeight = Math.round(height * 100) / 100;
+  }
+
+  /** Rows of the viewport below the sticky header. */
+  private virtualViewport(): { top: number; height: number } {
+    const container = this.containerElement;
+    const head = this.tableElement?.tHead?.offsetHeight || 0;
+    const rowHeight = this.virtualRowHeightPx;
+    if (!container || !(container.clientHeight > 0)) {
+      return { top: 0, height: VIRTUAL_INITIAL_ROWS * rowHeight };
+    }
+    return {
+      top: Math.max(0, container.scrollTop),
+      height: Math.max(rowHeight, container.clientHeight - head),
+    };
+  }
+
+  private onContainerScroll = () => {
+    if (!this.virtualActive || this.virtualFrame !== null) return;
+    if (typeof requestAnimationFrame !== "function") {
+      this.updateVirtualRange();
+      return;
+    }
+    this.virtualFrame = requestAnimationFrame(() => {
+      this.virtualFrame = null;
+      this.updateVirtualRange();
+    });
+  };
+
+  /** Renders the rows of the viewport and loads missing blocks (lazy). */
+  private updateVirtualRange() {
+    if (!this.virtualActive) return;
+    const rowHeight = this.virtualRowHeightPx;
+    const total = this.visibleRows.length;
+    let start: number;
+    let end: number;
+    if (this.containerElement && !(this.containerElement.clientHeight > 0)) {
+      // Not laid out (hidden, or no layout engine): keep the range in the rows.
+      ({ start, end } = this.virtualWindow(total));
+    } else {
+      const { top, height } = this.virtualViewport();
+      start = Math.max(0, Math.min(total, Math.floor(top / rowHeight) - VIRTUAL_OVERSCAN));
+      end = Math.max(start, Math.min(total, Math.ceil((top + height) / rowHeight) + VIRTUAL_OVERSCAN));
+    }
+    if (start !== this.virtualRange.start || end !== this.virtualRange.end) {
+      this.virtualRange = { start, end };
+    }
+    this.queueVirtualLoad();
+    const key = `${start}:${end}:${total}`;
+    if (key !== this.lastVirtualRange) {
+      this.lastVirtualRange = key;
+      this.virtualRangeChange.emit({ first: start, last: end, total });
+    }
+  }
+
+  /** Lazy virtual scrolling: requests the first block in view that is not loaded yet. */
+  private queueVirtualLoad() {
+    if (!this.lazyVirtual || this.printing || this.virtualRequested !== null || this.lazyTimer) return;
+    const size = this.virtualBlockSize;
+    const total = this.visibleRows.length;
+    const { start, end } = this.virtualWindow(total);
+    const firstPage = Math.floor(start / size) + 1;
+    const lastPage = Math.max(firstPage, Math.floor(Math.max(start, end - 1) / size) + 1);
+    const knownTotal = Number.isFinite(this.totalRecords);
+    for (let page = firstPage; page <= lastPage; page++) {
+      if (this.virtualPages.has(page)) continue;
+      if (page > 1 && knownTotal && (page - 1) * size >= total) break;
+      this.lastLazyRequest = null;
+      // The page watcher schedules the request.
+      if (this.page !== page) this.page = page;
+      else this.scheduleLazyLoad();
+      return;
+    }
+  }
+
+  /** Rows a Page Up/Page Down moves by. */
+  private get virtualPageStep(): number {
+    return Math.max(1, Math.floor(this.virtualViewport().height / this.virtualRowHeightPx) - 1);
+  }
+
+  /**
+   * Scrolls row `index` into view. Returns `false` when it is not rendered
+   * yet: `focus` then moves to it after the next render.
+   */
+  private revealRow(index: number, focus: { row: number; col?: number }): boolean {
+    const container = this.containerElement;
+    const rowHeight = this.virtualRowHeightPx;
+    if (container && container.clientHeight > 0) {
+      const { height } = this.virtualViewport();
+      const top = index * rowHeight;
+      if (top < container.scrollTop) container.scrollTop = top;
+      else if (top + rowHeight > container.scrollTop + height) {
+        container.scrollTop = top + rowHeight - height;
+      }
+    }
+    const rendered = this.element.shadowRoot?.querySelector(
+      `.any-data-table-row[data-row-index="${index}"]`
+    );
+    if (rendered && index >= this.virtualRange.start && index < this.virtualRange.end) return true;
+    this.pendingVirtualFocus = focus;
+    if (!container || !(container.clientHeight > 0)) {
+      const count = Math.max(1, this.virtualRange.end - this.virtualRange.start);
+      const start = Math.max(0, index - Math.floor(count / 2));
+      this.virtualRange = { start, end: start + count };
+    }
+    this.updateVirtualRange();
+    return false;
+  }
+
+  private focusPendingVirtualRow() {
+    if (!this.pendingVirtualFocus) return;
+    const { row, col } = this.pendingVirtualFocus;
+    const tr = this.element.shadowRoot?.querySelector<HTMLElement>(
+      `.any-data-table-row[data-row-index="${row}"]`
+    );
+    if (!tr) return;
+    this.pendingVirtualFocus = null;
+    const target =
+      col === undefined ? tr : tr.querySelector<HTMLElement>(`td[data-col-index="${col}"]`);
+    target?.focus({ preventScroll: true });
+  }
+
+  // ---------------------------------------------------------------- Export and print
+
+  /** Columns `exportCSV()` writes: the visible data columns in their order. */
+  private get exportColumns(): DataTableColumn[] {
+    return this.visibleColumns.filter(
+      (column) =>
+        !this.isControlColumn(column) &&
+        column.exportable !== false &&
+        (column.field || column.exportFormatter)
+    );
+  }
+
+  /** Rows `exportCSV()` writes: every filtered and sorted row (the loaded ones in lazy mode). */
+  private exportRows(selectionOnly: boolean): any[] {
+    // `filter` drops the holes of lazy virtual scrolling.
+    const rows = this.lazy ? this.visibleRows.filter(() => true) : this.sortedRows;
+    if (!selectionOnly) return rows;
+    if (this.cellMode) {
+      const cells = this.selectionArray as DataTableCellSelection[];
+      return rows.filter((row) => cells.some((cell) => this.sameRow(cell?.row, row)));
+    }
+    const keys = this.selectedKeys();
+    const selected = rows.filter((row) => keys.has(this.rowKey(row)));
+    if (this.lazy) {
+      // Selected rows of pages that are not loaded follow in selection order.
+      const written = new Set(selected.map((row) => this.rowKey(row)));
+      this.selectionArray.forEach((row) => {
+        if (!written.has(this.rowKey(row))) selected.push(row);
+      });
+    }
+    return selected;
+  }
+
+  /**
+   * Exports the rows as CSV: the visible columns in their order (without
+   * selection, expander, handle and row editor columns, and columns with
+   * `exportable: false`), every filtered and sorted row (the loaded rows in
+   * `lazy` mode), or only the selected ones. Saves `<exportFilename>.csv`
+   * unless `download` is `false`, and resolves to the CSV text.
+   */
+  @Method()
+  async exportCSV(options: DataTableExportOptions = {}): Promise<string> {
+    const separator = options.separator || this.csvSeparator || ",";
+    const columns = this.exportColumns;
+    const lines = [
+      columns
+        .map((column) => csvField(column.exportHeader ?? column.header ?? column.field ?? "", separator))
+        .join(separator),
+    ];
+    this.exportRows(!!options.selectionOnly).forEach((row) => {
+      lines.push(
+        columns
+          .map((column) => {
+            const value = this.valueAt(row, column.field);
+            return csvField(
+              column.exportFormatter ? column.exportFormatter(value, row, column) : value,
+              separator
+            );
+          })
+          .join(separator)
+      );
+    });
+    const csv = lines.join("\r\n");
+    if (options.download !== false) downloadCsv(csv, options.filename || this.exportFilename || "data");
+    return csv;
+  }
+
+  /**
+   * Prints the table on its own: every filtered and sorted row (the loaded
+   * rows in `lazy` mode) without the paginator, toolbar and filter row, and
+   * without the rest of the page. Resolves when the print dialog has opened.
+   */
+  @Method()
+  async print(): Promise<void> {
+    if (typeof window === "undefined" || typeof window.print !== "function" || this.printing) return;
+    this.printing = true;
+    await new Promise<void>((resolve) => this.renderWaiters.push(resolve));
+    this.printMarks = markPrint(this.element);
+    const done = () => {
+      window.removeEventListener("afterprint", done);
+      unmarkPrint(this.printMarks);
+      this.printMarks = [];
+      this.printing = false;
+    };
+    window.addEventListener("afterprint", done);
+    try {
+      window.print();
+    } catch {
+      done();
+    }
   }
 
   private valueAt(row: any, field: string): any {
@@ -2385,7 +2827,9 @@ export class DataTable {
       newRow = this.withValue(newRow, field, value);
     });
     const changed = Object.keys(changes).length > 0;
-    const source = this.sourceRows;
+    // Lazy virtual scrolling: the edited row may belong to another loaded block.
+    const block = this.lazyVirtual ? this.virtualBlockOf(row) : null;
+    const source = block ? block.rows : this.sourceRows;
     let index = source.indexOf(row);
     if (index < 0) index = source.findIndex((item) => this.sameRow(item, row));
     const value =
@@ -2404,11 +2848,29 @@ export class DataTable {
     if (event.defaultPrevented) return false;
     this.closeEditor(refocus ? { row: newRow, field: editing.field } : undefined);
     if (changed && index >= 0) {
-      this.value = value;
+      if (block) {
+        this.virtualPages.set(block.page, value);
+        this.virtualPagesVersion++;
+        // `value` is the block of the current page; other blocks change in place.
+        if (block.page === Math.max(1, this.page || 1)) {
+          this.virtualRequested = block.page;
+          this.value = value;
+        }
+      } else {
+        this.value = value;
+      }
       this.replaceRowReferences(row, newRow);
     }
     this.announce(changed ? `${this.rowName(newRow, rowIndex)} saved` : "No changes");
     return true;
+  }
+
+  /** Lazy virtual scrolling: the loaded block that holds `row`. */
+  private virtualBlockOf(row: any): { page: number; rows: any[] } | null {
+    for (const [page, rows] of this.virtualPages) {
+      if (rows.some((item) => item === row || this.sameRow(item, row))) return { page, rows };
+    }
+    return null;
   }
 
   private cancelEditing(originalEvent?: Event, refocus = false) {
@@ -2607,6 +3069,7 @@ export class DataTable {
 
   private focusCell(row: number, col: number) {
     this.focusedCell = { row, col };
+    if (this.virtualActive && !this.revealRow(row, { row, col })) return;
     const td = this.element.shadowRoot?.querySelector<HTMLElement>(
       `.any-data-table-row[data-row-index="${row}"] > td[data-col-index="${col}"]`
     );
@@ -2621,10 +3084,15 @@ export class DataTable {
     colIndex: number
   ) {
     if (event.target !== event.currentTarget) return;
-    const rendered = Array.from(
-      this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-row") || []
-    ).map((tr) => Number(tr.getAttribute("data-row-index")));
-    const position = rendered.indexOf(rowIndex);
+    // Virtual scrolling moves through every row, rendered or not.
+    const virtual = this.virtualActive;
+    const rendered = virtual
+      ? null
+      : Array.from(
+          this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-row") || []
+        ).map((tr) => Number(tr.getAttribute("data-row-index")));
+    const count = virtual ? this.visibleRows.length : rendered.length;
+    const position = virtual ? rowIndex : rendered.indexOf(rowIndex);
     const lastCol = this.visibleColumns.length - 1;
     let r = position;
     let c = colIndex;
@@ -2636,17 +3104,22 @@ export class DataTable {
         c = Math.max(0, c - 1);
         break;
       case "ArrowDown":
-        r = Math.min(rendered.length - 1, r + 1);
+        r = Math.min(count - 1, r + 1);
         break;
       case "ArrowUp":
         r = Math.max(0, r - 1);
+        break;
+      case "PageDown":
+      case "PageUp":
+        if (!virtual) return;
+        r = Math.min(count - 1, Math.max(0, r + (event.key === "PageDown" ? 1 : -1) * this.virtualPageStep));
         break;
       case "Home":
         if (event.ctrlKey || event.metaKey) r = 0;
         c = 0;
         break;
       case "End":
-        if (event.ctrlKey || event.metaKey) r = rendered.length - 1;
+        if (event.ctrlKey || event.metaKey) r = count - 1;
         c = lastCol;
         break;
       case "F2":
@@ -2667,8 +3140,8 @@ export class DataTable {
         return;
     }
     event.preventDefault();
-    const nextIndex = rendered[r];
-    if (nextIndex === undefined) return;
+    const nextIndex = virtual ? r : rendered[r];
+    if (nextIndex === undefined || nextIndex < 0) return;
     this.focusCell(nextIndex, c);
     // Shift+arrow grows the block from the anchor cell.
     if (event.shiftKey && event.key.startsWith("Arrow")) {
@@ -2761,11 +3234,18 @@ export class DataTable {
 
   private onRowKeyDown(event: KeyboardEvent, row: any) {
     if (event.target !== event.currentTarget) return;
-    // Only rendered rows: collapsed groups leave gaps in the indexes.
-    const rows = Array.from(
-      this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-row") || []
-    );
-    const position = rows.indexOf(event.currentTarget as HTMLElement);
+    // Only rendered rows: collapsed groups leave gaps in the indexes. Virtual
+    // scrolling moves through every row, rendered or not.
+    const virtual = this.virtualActive;
+    const rows = virtual
+      ? []
+      : Array.from(
+          this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-row") || []
+        );
+    const count = virtual ? this.visibleRows.length : rows.length;
+    const position = virtual
+      ? Number((event.currentTarget as HTMLElement).getAttribute("data-row-index"))
+      : rows.indexOf(event.currentTarget as HTMLElement);
     const expandable = this.visibleColumns.some((column) => column.expander);
     let next: number = null;
     switch (event.key) {
@@ -2790,19 +3270,36 @@ export class DataTable {
           this.moveRowBy(row, delta, event, false);
           return;
         }
-        next = Math.min(rows.length - 1, Math.max(0, position + delta));
+        next = Math.min(count - 1, Math.max(0, position + delta));
         break;
       }
+      case "PageDown":
+      case "PageUp":
+        if (!virtual) return;
+        next = Math.min(
+          count - 1,
+          Math.max(0, position + (event.key === "PageDown" ? 1 : -1) * this.virtualPageStep)
+        );
+        break;
       case "Home":
         next = 0;
         break;
       case "End":
-        next = rows.length - 1;
+        next = count - 1;
         break;
       default:
         return;
     }
     event.preventDefault();
+    if (virtual) {
+      if (next < 0) return;
+      this.focusedRowIndex = next;
+      if (!this.revealRow(next, { row: next })) return;
+      this.element.shadowRoot
+        ?.querySelector<HTMLElement>(`.any-data-table-row[data-row-index="${next}"]`)
+        ?.focus();
+      return;
+    }
     const target = rows[next];
     if (!target) return;
     this.focusedRowIndex = Number(target.getAttribute("data-row-index"));
@@ -3310,6 +3807,15 @@ export class DataTable {
 
   /** The data rows that are rendered: rows of collapsed groups are left out. */
   private get renderedRows(): { row: any; index: number }[] {
+    if (this.virtualActive) {
+      const visibleRows = this.visibleRows;
+      const { start, end } = this.virtualWindow(visibleRows.length);
+      const out: { row: any; index: number }[] = [];
+      for (let index = start; index < end; index++) {
+        if (index in visibleRows) out.push({ row: visibleRows[index], index });
+      }
+      return out;
+    }
     const rows = this.visibleRows.map((row, index) => ({ row, index }));
     if (!this.groupRowsBy || !this.expandableRowGroups) return rows;
     return rows.filter(({ row }) => this.isGroupExpanded(this.groupValue(row)));
@@ -3703,8 +4209,26 @@ export class DataTable {
     const visibleRows = this.visibleRows;
     let previousGroup: any = undefined;
     let first = true;
+    // Virtual scrolling renders a window of rows between two spacers.
+    const virtual = this.virtualActive;
+    const { start, end } = virtual
+      ? this.virtualWindow(visibleRows.length)
+      : { start: 0, end: visibleRows.length };
+    const rowHeight =
+      virtual && (this.virtualRowHeight > 0 || this.measuredRowHeight) ? this.virtualRowHeightPx : null;
+    if (virtual && start > 0) {
+      out.push(this.renderVirtualSpacer("top", start * this.virtualRowHeightPx, colspan));
+    }
 
-    visibleRows.forEach((row, rowIndex) => {
+    for (let rowIndex = start; rowIndex < end; rowIndex++) {
+      if (!(rowIndex in visibleRows)) {
+        // Lazy virtual scrolling: a row that is not loaded yet.
+        if (virtual) {
+          out.push(this.renderSkeletonRow(rowIndex, visibleColumns, showSelection, rowHeight));
+        }
+        continue;
+      }
+      const row = visibleRows[rowIndex];
       if (grouped) {
         const value = this.groupValue(row);
         const key = this.groupKey(value);
@@ -3714,7 +4238,7 @@ export class DataTable {
           previousGroup = value;
           first = false;
         }
-        if (!this.isGroupExpanded(value)) return;
+        if (!this.isGroupExpanded(value)) continue;
       }
       const selected = showSelection && this.isSelected(row, keys);
       const expanded = this.isExpanded(row);
@@ -3736,8 +4260,14 @@ export class DataTable {
             this.rowClass?.(row, rowIndex),
             rowPT.class
           )}
-          style={mergeStyles(this.rowStyle?.(row, rowIndex) || undefined, rowPT.style)}
+          style={mergeStyles(
+            this.rowStyle?.(row, rowIndex) || undefined,
+            rowHeight ? { height: `${rowHeight}px` } : undefined,
+            rowPT.style
+          )}
+          key={virtual ? `row-${rowIndex}` : undefined}
           data-row-index={rowIndex}
+          aria-rowindex={virtual ? this.headRowCount + rowIndex + 1 : undefined}
           tabindex={rowFocusable && !this.cellNavigation ? (rowIndex === tabRow ? 0 : -1) : undefined}
           aria-selected={showSelection ? String(selected) : undefined}
           aria-expanded={
@@ -3862,9 +4392,28 @@ export class DataTable {
           </tr>
         );
       }
-    });
+    }
     if (grouped && !first) out.push(this.renderGroupFooter(previousGroup, colspan));
+    if (virtual && end < visibleRows.length) {
+      out.push(
+        this.renderVirtualSpacer("bottom", (visibleRows.length - end) * this.virtualRowHeightPx, colspan)
+      );
+    }
     return out;
+  }
+
+  /** Keeps the scroll height of the rows virtual scrolling does not render. */
+  private renderVirtualSpacer(position: "top" | "bottom", height: number, colspan: number) {
+    return (
+      <tr
+        key={`spacer-${position}`}
+        class="any-data-table-virtual-spacer"
+        aria-hidden="true"
+        style={{ height: `${height}px` }}
+      >
+        <td colSpan={colspan}></td>
+      </tr>
+    );
   }
 
   /** A column's header cell: sort, filter menu button and resizer. */
@@ -4133,7 +4682,9 @@ export class DataTable {
       return null;
     }
     const footerPT = this.section("footer");
-    const rows = this.aggregateScope === "page" ? this.visibleRows : this.sortedRows;
+    // `filter` drops the holes of lazy virtual scrolling.
+    const rows =
+      this.aggregateScope === "page" ? this.visibleRows.filter(() => true) : this.sortedRows;
     return (
       <tfoot
         {...footerPT.attrs}
@@ -4183,15 +4734,41 @@ export class DataTable {
   }
 
   private renderLoadingRows(visibleColumns: DataTableColumn[], showSelection: boolean) {
+    return Array.from({ length: this.skeletonRowCount }, (_, rowIndex) =>
+      this.renderSkeletonRow(rowIndex, visibleColumns, showSelection)
+    );
+  }
+
+  /**
+   * A Skeleton row: in the loading state, or for a row lazy virtual
+   * scrolling has not loaded yet (`placeholderHeight` set, or `null` before
+   * the row height is known).
+   */
+  private renderSkeletonRow(
+    rowIndex: number,
+    visibleColumns: DataTableColumn[],
+    showSelection: boolean,
+    placeholderHeight?: number | null
+  ) {
     const widths = ["72%", "54%", "86%", "63%", "45%"];
-    return Array.from({ length: this.skeletonRowCount }, (_, rowIndex) => {
+    const placeholder = placeholderHeight !== undefined;
+    {
       const loadingPT = this.section("loading", { rowIndex });
       return (
         <tr
           {...loadingPT.attrs}
           part={classNames("loading", loadingPT.part)}
-          class={classNames("any-data-table-loading-row", loadingPT.class)}
-          style={loadingPT.style}
+          class={classNames(
+            "any-data-table-loading-row",
+            placeholder && "any-data-table-row-placeholder",
+            loadingPT.class
+          )}
+          style={mergeStyles(
+            placeholderHeight ? { height: `${placeholderHeight}px` } : undefined,
+            loadingPT.style
+          )}
+          key={placeholder ? `placeholder-${rowIndex}` : undefined}
+          data-placeholder-index={placeholder ? rowIndex : undefined}
           aria-hidden="true"
         >
           {showSelection && (
@@ -4230,7 +4807,7 @@ export class DataTable {
           ))}
         </tr>
       );
-    });
+    }
   }
 
   private renderEmpty(colspan: number) {
@@ -4320,6 +4897,10 @@ export class DataTable {
     this.frozenInfo = this.computeFrozenInfo(visibleColumns);
     const selectionFrozen = this.frozenCell("__selection");
     const headerRows = this.headerRows(visibleColumns);
+    this.headRowCount = headerRows.length + (hasFilters ? 1 : 0);
+    const virtual = this.virtualActive;
+    // Lazy virtual scrolling keeps its rows (and their placeholders) while a block loads.
+    const showLoading = this.loading && !(this.lazyVirtual && visibleRows.length > 0);
 
     return (
       <Host
@@ -4343,12 +4924,16 @@ export class DataTable {
           part={classNames("container", containerPT.part)}
           class={classNames(
             "any-data-table-container",
-            this.scrollable && "any-data-table-scrollable",
+            (this.scrollable || this.virtualScroll) && "any-data-table-scrollable",
+            virtual && "any-data-table-virtual",
             containerPT.class
           )}
           style={{
-            maxHeight: this.scrollable ? this.scrollViewportHeight : undefined,
+            maxHeight:
+              this.scrollable || this.virtualScroll ? this.scrollViewportHeight : undefined,
           }}
+          ref={(element) => (this.containerElement = element)}
+          onScroll={this.onContainerScroll}
         >
           <table
             {...tablePT.attrs}
@@ -4363,6 +4948,7 @@ export class DataTable {
             aria-readonly={this.cellNavigation && this.readonly ? "true" : undefined}
             role={this.cellNavigation ? "grid" : undefined}
             aria-multiselectable={this.cellMode ? "true" : undefined}
+            aria-rowcount={virtual ? this.headRowCount + visibleRows.length : undefined}
             style={mergeStyles(this.tableStyle(visibleColumns, showSelection), tablePT.style)}
             ref={(element) => (this.tableElement = element)}
           >
@@ -4467,10 +5053,10 @@ export class DataTable {
               part={classNames("body", bodyPT.part)}
               class={classNames("any-data-table-body", bodyPT.class)}
             >
-              {this.loading && this.renderLoadingRows(visibleColumns, showSelection)}
-              {!this.loading &&
+              {showLoading && this.renderLoadingRows(visibleColumns, showSelection)}
+              {!showLoading &&
                 this.renderBodyRows(visibleColumns, showSelection, keys, colspan)}
-              {!this.loading && !visibleRows.length && this.renderEmpty(colspan)}
+              {!showLoading && !visibleRows.length && this.renderEmpty(colspan)}
             </tbody>
             {this.renderFooter(visibleColumns, showSelection)}
           </table>
@@ -4505,7 +5091,7 @@ export class DataTable {
         </span>
         {this.renderFilterMenu()}
         {this.renderColumnChooser(visibleColumns)}
-        {this.paginator && (
+        {this.paginator && !this.virtualData && !this.printing && (
           <div
             {...paginatorPT.attrs}
             part={classNames("paginator", paginatorPT.part)}

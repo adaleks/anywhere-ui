@@ -718,4 +718,142 @@ test.describe("any-data-table", () => {
     await expect(table.locator(".any-data-table-row-editing")).toHaveCount(0);
     expect(await page.evaluate(() => (document.querySelector("any-data-table") as any).selection)).toEqual([]);
   });
+  const mountMany = async (page: any, extra: string) => {
+    await page.setContent("<h1>Report</h1><any-data-table></any-data-table><p>Footer text</p>");
+    await page.evaluate((extraProps: string) => {
+      const table = document.querySelector("any-data-table") as any;
+      (window as any).log = [];
+      Object.assign(table, {
+        columns: [
+          { field: "id", header: "ID", sortable: true, align: "right" },
+          { field: "name", header: "Name" },
+        ],
+        dataKey: "id",
+        scrollViewportHeight: "300px",
+        virtualScroll: true,
+      });
+      // eslint-disable-next-line no-new-func
+      new Function("table", extraProps)(table);
+    }, extra);
+    await expect(page.locator("any-data-table")).toHaveClass(/hydrated/);
+    return page.locator("any-data-table");
+  };
+  const people = (count: number) =>
+    `Array.from({ length: ${count} }, (_, i) => ({ id: i + 1, name: "Person " + (i + 1) }))`;
+
+  test("virtual scrolling renders the rows in view and reaches every row from the keyboard", async ({ page }) => {
+    const table = await mountMany(page, `table.selectionMode = "multiple"; table.value = ${people(5000)};`);
+    const rows = table.locator(".any-data-table-row");
+    await expect(rows.first()).toContainText("Person 1");
+    const rendered = await rows.count();
+    expect(rendered).toBeGreaterThan(5);
+    expect(rendered).toBeLessThan(40);
+    const container = table.locator(".any-data-table-container");
+    expect(await container.evaluate((el) => el.scrollHeight)).toBeGreaterThan(5000 * 20);
+
+    // Scrolling renders the rows of the new position.
+    await container.evaluate((el) => (el.scrollTop = el.scrollHeight));
+    await expect(table.locator('.any-data-table-row[data-row-index="4999"]')).toBeVisible();
+    expect(await rows.count()).toBeLessThan(40);
+
+    // The keyboard reaches rows that are not rendered yet.
+    await container.evaluate((el) => (el.scrollTop = 0));
+    await table.locator('.any-data-table-row[data-row-index="1"]').click();
+    await page.keyboard.press("End");
+    const last = table.locator('.any-data-table-row[data-row-index="4999"]');
+    await expect(last).toBeFocused();
+    await expect(last).toBeInViewport();
+    await expect(last).toHaveAttribute("aria-rowindex", "5001");
+    await page.keyboard.press("PageUp");
+    const focused = await table.evaluate((el) =>
+      Number(el.shadowRoot.activeElement?.getAttribute("data-row-index"))
+    );
+    expect(focused).toBeLessThan(4999);
+    expect(focused).toBeGreaterThan(4980);
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Home");
+    await expect(table.locator('.any-data-table-row[data-row-index="0"]')).toBeFocused();
+    expect(await table.evaluate((el: any) => el.selection.map((row: any) => row.id))).toEqual([2, focused + 1]);
+  });
+
+  test("lazy virtual scrolling requests one block at a time and keeps the loaded ones", async ({ page }) => {
+    const table = await mountMany(
+      page,
+      `table.lazy = true; table.rows = 50; table.totalRecords = 2000;
+      table.addEventListener("lazyLoad", (e) => {
+        const { first, rows } = e.detail;
+        window.log.push(first);
+        setTimeout(() => {
+          table.value = Array.from({ length: rows }, (_, i) => ({ id: first + i + 1, name: "Server " + (first + i + 1) }));
+        }, 200);
+      });`
+    );
+    await expect(table.locator(".any-data-table-row").first()).toContainText("Server 1");
+    const container = table.locator(".any-data-table-container");
+    await container.evaluate((el) => (el.scrollTop = el.scrollHeight / 2));
+    // Skeleton rows stand in until the block arrives.
+    await expect(table.locator(".any-data-table-row-placeholder").first()).toBeAttached();
+    await expect(table.locator(".any-data-table-row-placeholder")).toHaveCount(0);
+    await expect(table.locator(".any-data-table-row").first()).toContainText("Server 9");
+    const requests = await page.evaluate(() => (window as any).log);
+    expect(requests[0]).toBe(0);
+    expect(requests.length).toBeLessThanOrEqual(3);
+    // Scrolling back needs no new request.
+    await container.evaluate((el) => (el.scrollTop = 0));
+    await expect(table.locator(".any-data-table-row").first()).toContainText("Server 1");
+    expect(await page.evaluate(() => (window as any).log)).toEqual(requests);
+  });
+
+  test("exports CSV and prints the table on its own", async ({ page }) => {
+    const table = await mountMany(
+      page,
+      `table.virtualScroll = false; table.paginator = true; table.rows = 2; table.exportFilename = "people";
+      table.value = ${people(5)}; table.sortField = "id"; table.sortOrder = -1;`
+    );
+    await expect(table.locator(".any-data-table-row")).toHaveCount(2);
+    // Keep the saved file's content (reading the download needs a writable temp folder).
+    await page.evaluate(() => {
+      const create = URL.createObjectURL;
+      URL.createObjectURL = (blob: Blob) => {
+        // ignoreBOM keeps the byte order mark in the text.
+        (window as any).saved = blob
+          .arrayBuffer()
+          .then((bytes) => new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes));
+        return create.call(URL, blob);
+      };
+    });
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      table.evaluate((el: any) => el.exportCSV()),
+    ]);
+    expect(download.suggestedFilename()).toBe("people.csv");
+    const text = await page.evaluate(() => (window as any).saved);
+    expect(text).toBe(
+      "\ufeffID,Name\r\n5,Person 5\r\n4,Person 4\r\n3,Person 3\r\n2,Person 2\r\n1,Person 1"
+    );
+
+    await page.emulateMedia({ media: "print" });
+    await page.evaluate(() => {
+      window.print = () => {
+        const host = document.querySelector("any-data-table") as any;
+        (window as any).printed = {
+          rows: host.shadowRoot.querySelectorAll(".any-data-table-row").length,
+          heading: getComputedStyle(document.querySelector("h1")).display,
+          footer: getComputedStyle(document.querySelector("p")).display,
+          paginator: !!host.shadowRoot.querySelector(".any-data-table-paginator"),
+        };
+      };
+    });
+    await table.evaluate((el: any) => el.print());
+    expect(await page.evaluate(() => (window as any).printed)).toEqual({
+      rows: 5,
+      heading: "none",
+      footer: "none",
+      paginator: false,
+    });
+    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    await page.emulateMedia({ media: "screen" });
+    await expect(table.locator(".any-data-table-row")).toHaveCount(2);
+    await expect(page.locator("h1")).toBeVisible();
+  });
 });

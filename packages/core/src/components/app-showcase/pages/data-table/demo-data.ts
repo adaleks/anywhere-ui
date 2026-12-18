@@ -425,3 +425,79 @@ export const describeChanges = (changes: Record<string, any>) => {
     })
     .join(", ");
 };
+
+/* ---------- Virtual scrolling ---------- */
+
+const FIRST_NAMES = ["Ada", "Grace", "Linus", "Margaret", "Alan", "Barbara", "Dennis", "Frances", "Ken", "Radia"];
+const LAST_NAMES = ["Lovelace", "Hopper", "Torvalds", "Hamilton", "Turing", "Liskov", "Ritchie", "Allen", "Thompson", "Perlman"];
+const CITIES = ["Belgrade", "Berlin", "Lisbon", "Oslo", "Toronto", "Austin", "Kyoto"];
+
+/** `count` generated people, the same on every load. */
+export const makePeople = (count: number) =>
+  Array.from({ length: count }, (_, index) => ({
+    id: index + 1,
+    name: `${FIRST_NAMES[index % 10]} ${LAST_NAMES[Math.floor(index / 10) % 10]}`,
+    city: CITIES[(index * 7) % CITIES.length],
+    score: (index * 37) % 101,
+  }));
+
+export const VIRTUAL_ROWS = makePeople(10000);
+
+export const VIRTUAL_COLUMNS = [
+  { field: "id", header: "ID", sortable: true, align: "right" as const, width: "6rem" },
+  { field: "name", header: "Name", sortable: true },
+  { field: "city", header: "City", sortable: true },
+  { field: "score", header: "Score", sortable: true, align: "right" as const },
+];
+
+const SERVER_PEOPLE = makePeople(50000);
+
+/** A fake server for lazy virtual scrolling: 50,000 people, sorted and sliced per request. */
+export const fetchPeopleBlock = (request: {
+  first: number;
+  rows: number;
+  sortField: string | null;
+  sortOrder: 1 | -1;
+}): Promise<{ rows: any[]; total: number }> =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      const { first, rows, sortField, sortOrder } = request;
+      const sorted = sortField
+        ? [...SERVER_PEOPLE].sort(
+            (a, b) => (a[sortField] > b[sortField] ? 1 : a[sortField] < b[sortField] ? -1 : 0) * sortOrder
+          )
+        : SERVER_PEOPLE;
+      resolve({ rows: sorted.slice(first, first + rows), total: SERVER_PEOPLE.length });
+    }, 350);
+  });
+
+/* ---------- Export and print ---------- */
+
+export const EXPORT_ROWS = [
+  { id: 1, name: "Ada Lovelace", team: "Core, Infra", salary: 82000, start: new Date(2018, 4, 14), remote: true },
+  { id: 2, name: "Grace Hopper", team: "Compilers", salary: 91000, start: new Date(2019, 8, 2), remote: false },
+  { id: 3, name: "Linus Torvalds", team: "Kernel", salary: 76000, start: new Date(2020, 0, 20), remote: true },
+  { id: 4, name: 'Margaret "Maggie" Hamilton', team: "Flight software", salary: 99000, start: new Date(2021, 6, 5), remote: false },
+  { id: 5, name: "Alan Turing", team: "Research", salary: 88000, start: new Date(2017, 2, 1), remote: true },
+  { id: 6, name: "Barbara Liskov", team: "Core, Languages", salary: 95000, start: new Date(2016, 10, 7), remote: false },
+];
+
+export const EXPORT_COLUMNS = [
+  { field: "id", header: "#", exportHeader: "Employee ID", align: "right" as const, width: "4rem" },
+  { field: "name", header: "Name", sortable: true, filter: true },
+  { field: "team", header: "Team", sortable: true },
+  {
+    field: "salary",
+    header: "Salary",
+    sortable: true,
+    align: "right" as const,
+    body: (row: any) => formatSalary(row.salary),
+  },
+  { field: "start", header: "Start date", sortable: true, body: (row: any) => formatDay(row.start) },
+  {
+    field: "remote",
+    header: "Remote",
+    body: (row: any) => (row.remote ? "Yes" : "No"),
+    exportFormatter: (value: boolean) => (value ? "yes" : "no"),
+  },
+];

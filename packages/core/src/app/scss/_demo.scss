@@ -219,6 +219,20 @@
   font-size: 0.875rem;
 }
 
+.data-table-export-preview {
+  max-height: 12rem;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-ground);
+  color: var(--text-color);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
 .data-table-select-all-toolbar {
   display: flex;
   flex-wrap: wrap;
