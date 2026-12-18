@@ -113,6 +113,7 @@ Type: `Promise<void>`
  - [confirm-dialog-labels](../app-showcase/pages/confirm-dialog/confirm-dialog-labels)
  - [confirm-dialog-mobile](../app-showcase/pages/confirm-dialog/confirm-dialog-mobile)
  - [data-table-columns](../app-showcase/pages/data-table/data-table-columns)
+ - [data-table-export](../app-showcase/pages/data-table/data-table-export)
  - [data-table-filter-menu](../app-showcase/pages/data-table/data-table-filter-menu)
  - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
  - [data-table-persist](../app-showcase/pages/data-table/data-table-persist)
@@ -169,6 +170,7 @@ graph TD;
   confirm-dialog-labels --> any-button
   confirm-dialog-mobile --> any-button
   data-table-columns --> any-button
+  data-table-export --> any-button
   data-table-filter-menu --> any-button
   data-table-loading --> any-button
   data-table-persist --> any-button

@@ -70,6 +70,7 @@
  - [data-table-density](../../pages/data-table/data-table-density)
  - [data-table-edit-states](../../pages/data-table/data-table-edit-states)
  - [data-table-expansion](../../pages/data-table/data-table-expansion)
+ - [data-table-export](../../pages/data-table/data-table-export)
  - [data-table-filter-menu](../../pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../../pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../../pages/data-table/data-table-filtering)
@@ -91,6 +92,8 @@
  - [data-table-selection](../../pages/data-table/data-table-selection)
  - [data-table-sorting](../../pages/data-table/data-table-sorting)
  - [data-table-templates](../../pages/data-table/data-table-templates)
+ - [data-table-virtual](../../pages/data-table/data-table-virtual)
+ - [data-table-virtual-lazy](../../pages/data-table/data-table-virtual-lazy)
  - [date-picker-basic](../../pages/date-picker/date-picker-basic)
  - [date-picker-disabled](../../pages/date-picker/date-picker-disabled)
  - [date-picker-footer](../../pages/date-picker/date-picker-footer)
@@ -248,6 +251,7 @@ graph TD;
   data-table-density --> app-code
   data-table-edit-states --> app-code
   data-table-expansion --> app-code
+  data-table-export --> app-code
   data-table-filter-menu --> app-code
   data-table-filter-operators --> app-code
   data-table-filtering --> app-code
@@ -269,6 +273,8 @@ graph TD;
   data-table-selection --> app-code
   data-table-sorting --> app-code
   data-table-templates --> app-code
+  data-table-virtual --> app-code
+  data-table-virtual-lazy --> app-code
   date-picker-basic --> app-code
   date-picker-disabled --> app-code
   date-picker-footer --> app-code

@@ -113,6 +113,7 @@ The input element, or null if not found.
  - [any-input-number](../input-number)
  - [any-listbox](../listbox)
  - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
+ - [data-table-virtual](../app-showcase/pages/data-table/data-table-virtual)
  - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
  - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
  - [dialog-mobile](../app-showcase/pages/dialog/dialog-mobile)
@@ -132,6 +133,7 @@ graph TD;
   any-input-number --> any-input-text
   any-listbox --> any-input-text
   data-table-filtering --> any-input-text
+  data-table-virtual --> any-input-text
   dialog-basic --> any-input-text
   dialog-examples --> any-input-text
   dialog-mobile --> any-input-text

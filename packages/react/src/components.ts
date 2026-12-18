@@ -109,6 +109,7 @@ import { DataTableColumns as DataTableColumnsElement, defineCustomElement as def
 import { DataTableDensity as DataTableDensityElement, defineCustomElement as defineDataTableDensity } from '@anywhere-ui/core/dist/components/data-table-density.js';
 import { DataTableEditStates as DataTableEditStatesElement, defineCustomElement as defineDataTableEditStates } from '@anywhere-ui/core/dist/components/data-table-edit-states.js';
 import { DataTableExpansion as DataTableExpansionElement, defineCustomElement as defineDataTableExpansion } from '@anywhere-ui/core/dist/components/data-table-expansion.js';
+import { DataTableExport as DataTableExportElement, defineCustomElement as defineDataTableExport } from '@anywhere-ui/core/dist/components/data-table-export.js';
 import { DataTableFilterMenu as DataTableFilterMenuElement, defineCustomElement as defineDataTableFilterMenu } from '@anywhere-ui/core/dist/components/data-table-filter-menu.js';
 import { DataTableFilterOperators as DataTableFilterOperatorsElement, defineCustomElement as defineDataTableFilterOperators } from '@anywhere-ui/core/dist/components/data-table-filter-operators.js';
 import { DataTableFiltering as DataTableFilteringElement, defineCustomElement as defineDataTableFiltering } from '@anywhere-ui/core/dist/components/data-table-filtering.js';
@@ -130,6 +131,8 @@ import { DataTableSelectAll as DataTableSelectAllElement, defineCustomElement as
 import { DataTableSelection as DataTableSelectionElement, defineCustomElement as defineDataTableSelection } from '@anywhere-ui/core/dist/components/data-table-selection.js';
 import { DataTableSorting as DataTableSortingElement, defineCustomElement as defineDataTableSorting } from '@anywhere-ui/core/dist/components/data-table-sorting.js';
 import { DataTableTemplates as DataTableTemplatesElement, defineCustomElement as defineDataTableTemplates } from '@anywhere-ui/core/dist/components/data-table-templates.js';
+import { DataTableVirtual as DataTableVirtualElement, defineCustomElement as defineDataTableVirtual } from '@anywhere-ui/core/dist/components/data-table-virtual.js';
+import { DataTableVirtualLazy as DataTableVirtualLazyElement, defineCustomElement as defineDataTableVirtualLazy } from '@anywhere-ui/core/dist/components/data-table-virtual-lazy.js';
 import { DatePickerBasic as DatePickerBasicElement, defineCustomElement as defineDatePickerBasic } from '@anywhere-ui/core/dist/components/date-picker-basic.js';
 import { DatePickerDisabled as DatePickerDisabledElement, defineCustomElement as defineDatePickerDisabled } from '@anywhere-ui/core/dist/components/date-picker-disabled.js';
 import { DatePickerFooter as DatePickerFooterElement, defineCustomElement as defineDatePickerFooter } from '@anywhere-ui/core/dist/components/date-picker-footer.js';
@@ -229,7 +232,7 @@ import { TreeDisabled as TreeDisabledElement, defineCustomElement as defineTreeD
 import { TreeSelection as TreeSelectionElement, defineCustomElement as defineTreeSelection } from '@anywhere-ui/core/dist/components/tree-selection.js';
 import { VsLazy as VsLazyElement, defineCustomElement as defineVsLazy } from '@anywhere-ui/core/dist/components/vs-lazy.js';
 import { VsPrepopulated as VsPrepopulatedElement, defineCustomElement as defineVsPrepopulated } from '@anywhere-ui/core/dist/components/vs-prepopulated.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent, CheckboxBasicCustomEvent, CheckboxDisabledCustomEvent, CheckboxDynamicCustomEvent, CheckboxGroupCustomEvent, CheckboxLabelCustomEvent, CheckboxPtDemoCustomEvent, CheckboxReadonlyCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AccordionBasicEvents = NonNullable<unknown>;
@@ -473,7 +476,8 @@ export type AnyDataTableEvents = {
   onColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
   onEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
-  onEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>
+  onEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
+  onVirtualRangeChange: EventName<AnyDataTableCustomEvent<DataTableVirtualRangeEvent>>
 };
 
 export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable> = /*@__PURE__*/ createComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable>({
@@ -501,7 +505,8 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
       onColumnReorder: 'columnReorder',
       onEditInit: 'editInit',
       onEditComplete: 'editComplete',
-      onEditCancel: 'editCancel'
+      onEditCancel: 'editCancel',
+      onVirtualRangeChange: 'virtualRangeChange'
     } as AnyDataTableEvents,
     defineCustomElement: defineAnyDataTable,
 });
@@ -1641,6 +1646,17 @@ export const DataTableExpansion: StencilReactComponent<DataTableExpansionElement
     defineCustomElement: defineDataTableExpansion,
 });
 
+export type DataTableExportEvents = NonNullable<unknown>;
+
+export const DataTableExport: StencilReactComponent<DataTableExportElement, DataTableExportEvents, Components.DataTableExport> = /*@__PURE__*/ createComponent<DataTableExportElement, DataTableExportEvents, Components.DataTableExport>({
+    tagName: 'data-table-export',
+    elementClass: DataTableExportElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableExportEvents,
+    defineCustomElement: defineDataTableExport,
+});
+
 export type DataTableFilterMenuEvents = NonNullable<unknown>;
 
 export const DataTableFilterMenu: StencilReactComponent<DataTableFilterMenuElement, DataTableFilterMenuEvents, Components.DataTableFilterMenu> = /*@__PURE__*/ createComponent<DataTableFilterMenuElement, DataTableFilterMenuEvents, Components.DataTableFilterMenu>({
@@ -1870,6 +1886,28 @@ export const DataTableTemplates: StencilReactComponent<DataTableTemplatesElement
     react: React,
     events: {} as DataTableTemplatesEvents,
     defineCustomElement: defineDataTableTemplates,
+});
+
+export type DataTableVirtualEvents = NonNullable<unknown>;
+
+export const DataTableVirtual: StencilReactComponent<DataTableVirtualElement, DataTableVirtualEvents, Components.DataTableVirtual> = /*@__PURE__*/ createComponent<DataTableVirtualElement, DataTableVirtualEvents, Components.DataTableVirtual>({
+    tagName: 'data-table-virtual',
+    elementClass: DataTableVirtualElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableVirtualEvents,
+    defineCustomElement: defineDataTableVirtual,
+});
+
+export type DataTableVirtualLazyEvents = NonNullable<unknown>;
+
+export const DataTableVirtualLazy: StencilReactComponent<DataTableVirtualLazyElement, DataTableVirtualLazyEvents, Components.DataTableVirtualLazy> = /*@__PURE__*/ createComponent<DataTableVirtualLazyElement, DataTableVirtualLazyEvents, Components.DataTableVirtualLazy>({
+    tagName: 'data-table-virtual-lazy',
+    elementClass: DataTableVirtualLazyElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as DataTableVirtualLazyEvents,
+    defineCustomElement: defineDataTableVirtualLazy,
 });
 
 export type DatePickerBasicEvents = NonNullable<unknown>;

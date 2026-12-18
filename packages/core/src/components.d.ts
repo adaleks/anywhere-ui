@@ -17,7 +17,7 @@ import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 import { ChipRemoveEvent } from "./components/chip/chip";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-import { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnReorderEvent, DataTableColumnResizeEvent, DataTableColumnVisibilityEvent, DataTableEditCompleteEvent, DataTableEditEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
+import { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnReorderEvent, DataTableColumnResizeEvent, DataTableColumnVisibilityEvent, DataTableEditCompleteEvent, DataTableEditEvent, DataTableExportOptions, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState, DataTableVirtualRangeEvent } from "./components/data-table/data-table";
 import { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 import { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 import { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -74,7 +74,7 @@ export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 export { ChipRemoveEvent } from "./components/chip/chip";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
-export { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnReorderEvent, DataTableColumnResizeEvent, DataTableColumnVisibilityEvent, DataTableEditCompleteEvent, DataTableEditEvent, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState } from "./components/data-table/data-table";
+export { DataTableCellSelectionEvent, DataTableColumn, DataTableColumnReorderEvent, DataTableColumnResizeEvent, DataTableColumnVisibilityEvent, DataTableEditCompleteEvent, DataTableEditEvent, DataTableExportOptions, DataTableLazyLoadEvent, DataTableRowContextMenuEvent, DataTableRowEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableRowToggleEvent, DataTableSelectionClearEvent, DataTableSelectionEvent, DataTableSortEvent, DataTableSortMeta, DataTableState, DataTableVirtualRangeEvent } from "./components/data-table/data-table";
 export { DataTableFilterEvent, DataTableFilterMatchMode, DataTableFilters } from "./components/data-table/data-table-filter";
 export { AnyDataTablePassThroughOptions } from "./components/data-table/data-table-pt";
 export { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
@@ -878,6 +878,11 @@ export namespace Components {
          */
         "contextMenuSelection": any;
         /**
+          * Field separator of `exportCSV()`.
+          * @default ","
+         */
+        "csvSeparator": string;
+        /**
           * Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.
           * @default null
          */
@@ -922,6 +927,15 @@ export namespace Components {
           * @default []
          */
         "expandedRows": any[];
+        /**
+          * Exports the rows as CSV: the visible columns in their order (without selection, expander, handle and row editor columns, and columns with `exportable: false`), every filtered and sorted row (the loaded rows in `lazy` mode), or only the selected ones. Saves `<exportFilename>.csv` unless `download` is `false`, and resolves to the CSV text.
+         */
+        "exportCSV": (options?: DataTableExportOptions) => Promise<string>;
+        /**
+          * File name of `exportCSV()` (`.csv` is added).
+          * @default "data"
+         */
+        "exportFilename": string;
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -1001,6 +1015,10 @@ export namespace Components {
           * @default false
          */
         "paginator": boolean;
+        /**
+          * Prints the table on its own: every filtered and sorted row (the loaded rows in `lazy` mode) without the paginator, toolbar and filter row, and without the rest of the page. Resolves when the print dialog has opened.
+         */
+        "print": () => Promise<void>;
         /**
           * Pass Through options for the data table sections.
           * @default null
@@ -1160,6 +1178,16 @@ export namespace Components {
           * @default []
          */
         "value": any[];
+        /**
+          * Height of a row in pixels with `virtualScroll`. Measured from the first row when not set.
+          * @default null
+         */
+        "virtualRowHeight": number;
+        /**
+          * Renders only the rows in view (and a few around them) in a scroll container of `scrollViewportHeight`, for large data sets. Every row has the same height and keeps its text on one line; the paginator is not used. With `lazy`, rows load in blocks of `rows` as they scroll into view (set `totalRecords`). Row groups and row expansion render without virtualization.
+          * @default false
+         */
+        "virtualScroll": boolean;
     }
     /**
      * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
@@ -4275,6 +4303,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableExport {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableFilterMenu {
         "textId": string;
         "textTitle": string;
@@ -4356,6 +4388,14 @@ export namespace Components {
         "textTitle": string;
     }
     interface DataTableTemplates {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableVirtual {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableVirtualLazy {
         "textId": string;
         "textTitle": string;
     }
@@ -5138,6 +5178,7 @@ declare global {
         "editInit": DataTableEditEvent;
         "editComplete": DataTableEditCompleteEvent;
         "editCancel": DataTableEditEvent;
+        "virtualRangeChange": DataTableVirtualRangeEvent;
     }
     interface HTMLAnyDataTableElement extends Components.AnyDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDataTableElementEventMap>(type: K, listener: (this: HTMLAnyDataTableElement, ev: AnyDataTableCustomEvent<HTMLAnyDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6131,6 +6172,12 @@ declare global {
         prototype: HTMLDataTableExpansionElement;
         new (): HTMLDataTableExpansionElement;
     };
+    interface HTMLDataTableExportElement extends Components.DataTableExport, HTMLStencilElement {
+    }
+    var HTMLDataTableExportElement: {
+        prototype: HTMLDataTableExportElement;
+        new (): HTMLDataTableExportElement;
+    };
     interface HTMLDataTableFilterMenuElement extends Components.DataTableFilterMenu, HTMLStencilElement {
     }
     var HTMLDataTableFilterMenuElement: {
@@ -6256,6 +6303,18 @@ declare global {
     var HTMLDataTableTemplatesElement: {
         prototype: HTMLDataTableTemplatesElement;
         new (): HTMLDataTableTemplatesElement;
+    };
+    interface HTMLDataTableVirtualElement extends Components.DataTableVirtual, HTMLStencilElement {
+    }
+    var HTMLDataTableVirtualElement: {
+        prototype: HTMLDataTableVirtualElement;
+        new (): HTMLDataTableVirtualElement;
+    };
+    interface HTMLDataTableVirtualLazyElement extends Components.DataTableVirtualLazy, HTMLStencilElement {
+    }
+    var HTMLDataTableVirtualLazyElement: {
+        prototype: HTMLDataTableVirtualLazyElement;
+        new (): HTMLDataTableVirtualLazyElement;
     };
     interface HTMLDatePickerBasicElement extends Components.DatePickerBasic, HTMLStencilElement {
     }
@@ -6951,6 +7010,7 @@ declare global {
         "data-table-density": HTMLDataTableDensityElement;
         "data-table-edit-states": HTMLDataTableEditStatesElement;
         "data-table-expansion": HTMLDataTableExpansionElement;
+        "data-table-export": HTMLDataTableExportElement;
         "data-table-filter-menu": HTMLDataTableFilterMenuElement;
         "data-table-filter-operators": HTMLDataTableFilterOperatorsElement;
         "data-table-filtering": HTMLDataTableFilteringElement;
@@ -6972,6 +7032,8 @@ declare global {
         "data-table-selection": HTMLDataTableSelectionElement;
         "data-table-sorting": HTMLDataTableSortingElement;
         "data-table-templates": HTMLDataTableTemplatesElement;
+        "data-table-virtual": HTMLDataTableVirtualElement;
+        "data-table-virtual-lazy": HTMLDataTableVirtualLazyElement;
         "date-picker-basic": HTMLDatePickerBasicElement;
         "date-picker-disabled": HTMLDatePickerDisabledElement;
         "date-picker-footer": HTMLDatePickerFooterElement;
@@ -7869,6 +7931,11 @@ declare namespace LocalJSX {
          */
         "contextMenuSelection"?: any;
         /**
+          * Field separator of `exportCSV()`.
+          * @default ","
+         */
+        "csvSeparator"?: string;
+        /**
           * Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.
           * @default null
          */
@@ -7913,6 +7980,11 @@ declare namespace LocalJSX {
           * @default []
          */
         "expandedRows"?: any[];
+        /**
+          * File name of `exportCSV()` (`.csv` is added).
+          * @default "data"
+         */
+        "exportFilename"?: string;
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -8064,6 +8136,10 @@ declare namespace LocalJSX {
          */
         "onStateRestore"?: (event: AnyDataTableCustomEvent<DataTableState>) => void;
         /**
+          * Virtual scrolling rendered another range of rows (`virtualScroll`).
+         */
+        "onVirtualRangeChange"?: (event: AnyDataTableCustomEvent<DataTableVirtualRangeEvent>) => void;
+        /**
           * Current page, 1-based.
           * @default 1
          */
@@ -8208,6 +8284,16 @@ declare namespace LocalJSX {
           * @default []
          */
         "value"?: any[];
+        /**
+          * Height of a row in pixels with `virtualScroll`. Measured from the first row when not set.
+          * @default null
+         */
+        "virtualRowHeight"?: number;
+        /**
+          * Renders only the rows in view (and a few around them) in a scroll container of `scrollViewportHeight`, for large data sets. Every row has the same height and keeps its text on one line; the paginator is not used. With `lazy`, rows load in blocks of `rows` as they scroll into view (set `totalRecords`). Row groups and row expansion render without virtualization.
+          * @default false
+         */
+        "virtualScroll"?: boolean;
     }
     /**
      * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
@@ -11486,6 +11572,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableExport {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableFilterMenu {
         "textId"?: string;
         "textTitle"?: string;
@@ -11567,6 +11657,14 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface DataTableTemplates {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableVirtual {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DataTableVirtualLazy {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -12138,6 +12236,10 @@ declare namespace LocalJSX {
         "stripedRows": boolean;
         "scrollable": boolean;
         "scrollViewportHeight": string;
+        "virtualScroll": boolean;
+        "virtualRowHeight": number;
+        "exportFilename": string;
+        "csvSeparator": string;
         "emptyMessage": string;
         "emptyFilterMessage": string;
         "anyStyle": string;
@@ -12868,6 +12970,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableExportAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableFilterMenuAttributes {
         "textId": string;
         "textTitle": string;
@@ -12949,6 +13055,14 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface DataTableTemplatesAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableVirtualAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DataTableVirtualLazyAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13386,6 +13500,7 @@ declare namespace LocalJSX {
         "data-table-density": Omit<DataTableDensity, keyof DataTableDensityAttributes> & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes]?: DataTableDensity[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `attr:${K}`]?: DataTableDensityAttributes[K] } & { [K in keyof DataTableDensity & keyof DataTableDensityAttributes as `prop:${K}`]?: DataTableDensity[K] };
         "data-table-edit-states": Omit<DataTableEditStates, keyof DataTableEditStatesAttributes> & { [K in keyof DataTableEditStates & keyof DataTableEditStatesAttributes]?: DataTableEditStates[K] } & { [K in keyof DataTableEditStates & keyof DataTableEditStatesAttributes as `attr:${K}`]?: DataTableEditStatesAttributes[K] } & { [K in keyof DataTableEditStates & keyof DataTableEditStatesAttributes as `prop:${K}`]?: DataTableEditStates[K] };
         "data-table-expansion": Omit<DataTableExpansion, keyof DataTableExpansionAttributes> & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes]?: DataTableExpansion[K] } & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes as `attr:${K}`]?: DataTableExpansionAttributes[K] } & { [K in keyof DataTableExpansion & keyof DataTableExpansionAttributes as `prop:${K}`]?: DataTableExpansion[K] };
+        "data-table-export": Omit<DataTableExport, keyof DataTableExportAttributes> & { [K in keyof DataTableExport & keyof DataTableExportAttributes]?: DataTableExport[K] } & { [K in keyof DataTableExport & keyof DataTableExportAttributes as `attr:${K}`]?: DataTableExportAttributes[K] } & { [K in keyof DataTableExport & keyof DataTableExportAttributes as `prop:${K}`]?: DataTableExport[K] };
         "data-table-filter-menu": Omit<DataTableFilterMenu, keyof DataTableFilterMenuAttributes> & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes]?: DataTableFilterMenu[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `attr:${K}`]?: DataTableFilterMenuAttributes[K] } & { [K in keyof DataTableFilterMenu & keyof DataTableFilterMenuAttributes as `prop:${K}`]?: DataTableFilterMenu[K] };
         "data-table-filter-operators": Omit<DataTableFilterOperators, keyof DataTableFilterOperatorsAttributes> & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes]?: DataTableFilterOperators[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `attr:${K}`]?: DataTableFilterOperatorsAttributes[K] } & { [K in keyof DataTableFilterOperators & keyof DataTableFilterOperatorsAttributes as `prop:${K}`]?: DataTableFilterOperators[K] };
         "data-table-filtering": Omit<DataTableFiltering, keyof DataTableFilteringAttributes> & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes]?: DataTableFiltering[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `attr:${K}`]?: DataTableFilteringAttributes[K] } & { [K in keyof DataTableFiltering & keyof DataTableFilteringAttributes as `prop:${K}`]?: DataTableFiltering[K] };
@@ -13407,6 +13522,8 @@ declare namespace LocalJSX {
         "data-table-selection": Omit<DataTableSelection, keyof DataTableSelectionAttributes> & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes]?: DataTableSelection[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `attr:${K}`]?: DataTableSelectionAttributes[K] } & { [K in keyof DataTableSelection & keyof DataTableSelectionAttributes as `prop:${K}`]?: DataTableSelection[K] };
         "data-table-sorting": Omit<DataTableSorting, keyof DataTableSortingAttributes> & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes]?: DataTableSorting[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `attr:${K}`]?: DataTableSortingAttributes[K] } & { [K in keyof DataTableSorting & keyof DataTableSortingAttributes as `prop:${K}`]?: DataTableSorting[K] };
         "data-table-templates": Omit<DataTableTemplates, keyof DataTableTemplatesAttributes> & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes]?: DataTableTemplates[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `attr:${K}`]?: DataTableTemplatesAttributes[K] } & { [K in keyof DataTableTemplates & keyof DataTableTemplatesAttributes as `prop:${K}`]?: DataTableTemplates[K] };
+        "data-table-virtual": Omit<DataTableVirtual, keyof DataTableVirtualAttributes> & { [K in keyof DataTableVirtual & keyof DataTableVirtualAttributes]?: DataTableVirtual[K] } & { [K in keyof DataTableVirtual & keyof DataTableVirtualAttributes as `attr:${K}`]?: DataTableVirtualAttributes[K] } & { [K in keyof DataTableVirtual & keyof DataTableVirtualAttributes as `prop:${K}`]?: DataTableVirtual[K] };
+        "data-table-virtual-lazy": Omit<DataTableVirtualLazy, keyof DataTableVirtualLazyAttributes> & { [K in keyof DataTableVirtualLazy & keyof DataTableVirtualLazyAttributes]?: DataTableVirtualLazy[K] } & { [K in keyof DataTableVirtualLazy & keyof DataTableVirtualLazyAttributes as `attr:${K}`]?: DataTableVirtualLazyAttributes[K] } & { [K in keyof DataTableVirtualLazy & keyof DataTableVirtualLazyAttributes as `prop:${K}`]?: DataTableVirtualLazy[K] };
         "date-picker-basic": Omit<DatePickerBasic, keyof DatePickerBasicAttributes> & { [K in keyof DatePickerBasic & keyof DatePickerBasicAttributes]?: DatePickerBasic[K] } & { [K in keyof DatePickerBasic & keyof DatePickerBasicAttributes as `attr:${K}`]?: DatePickerBasicAttributes[K] } & { [K in keyof DatePickerBasic & keyof DatePickerBasicAttributes as `prop:${K}`]?: DatePickerBasic[K] };
         "date-picker-disabled": Omit<DatePickerDisabled, keyof DatePickerDisabledAttributes> & { [K in keyof DatePickerDisabled & keyof DatePickerDisabledAttributes]?: DatePickerDisabled[K] } & { [K in keyof DatePickerDisabled & keyof DatePickerDisabledAttributes as `attr:${K}`]?: DatePickerDisabledAttributes[K] } & { [K in keyof DatePickerDisabled & keyof DatePickerDisabledAttributes as `prop:${K}`]?: DatePickerDisabled[K] };
         "date-picker-footer": Omit<DatePickerFooter, keyof DatePickerFooterAttributes> & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes]?: DatePickerFooter[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `attr:${K}`]?: DatePickerFooterAttributes[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `prop:${K}`]?: DatePickerFooter[K] };
@@ -13733,6 +13850,7 @@ declare module "@stencil/core" {
             "data-table-density": LocalJSX.IntrinsicElements["data-table-density"] & JSXBase.HTMLAttributes<HTMLDataTableDensityElement>;
             "data-table-edit-states": LocalJSX.IntrinsicElements["data-table-edit-states"] & JSXBase.HTMLAttributes<HTMLDataTableEditStatesElement>;
             "data-table-expansion": LocalJSX.IntrinsicElements["data-table-expansion"] & JSXBase.HTMLAttributes<HTMLDataTableExpansionElement>;
+            "data-table-export": LocalJSX.IntrinsicElements["data-table-export"] & JSXBase.HTMLAttributes<HTMLDataTableExportElement>;
             "data-table-filter-menu": LocalJSX.IntrinsicElements["data-table-filter-menu"] & JSXBase.HTMLAttributes<HTMLDataTableFilterMenuElement>;
             "data-table-filter-operators": LocalJSX.IntrinsicElements["data-table-filter-operators"] & JSXBase.HTMLAttributes<HTMLDataTableFilterOperatorsElement>;
             "data-table-filtering": LocalJSX.IntrinsicElements["data-table-filtering"] & JSXBase.HTMLAttributes<HTMLDataTableFilteringElement>;
@@ -13754,6 +13872,8 @@ declare module "@stencil/core" {
             "data-table-selection": LocalJSX.IntrinsicElements["data-table-selection"] & JSXBase.HTMLAttributes<HTMLDataTableSelectionElement>;
             "data-table-sorting": LocalJSX.IntrinsicElements["data-table-sorting"] & JSXBase.HTMLAttributes<HTMLDataTableSortingElement>;
             "data-table-templates": LocalJSX.IntrinsicElements["data-table-templates"] & JSXBase.HTMLAttributes<HTMLDataTableTemplatesElement>;
+            "data-table-virtual": LocalJSX.IntrinsicElements["data-table-virtual"] & JSXBase.HTMLAttributes<HTMLDataTableVirtualElement>;
+            "data-table-virtual-lazy": LocalJSX.IntrinsicElements["data-table-virtual-lazy"] & JSXBase.HTMLAttributes<HTMLDataTableVirtualLazyElement>;
             "date-picker-basic": LocalJSX.IntrinsicElements["date-picker-basic"] & JSXBase.HTMLAttributes<HTMLDatePickerBasicElement>;
             "date-picker-disabled": LocalJSX.IntrinsicElements["date-picker-disabled"] & JSXBase.HTMLAttributes<HTMLDatePickerDisabledElement>;
             "date-picker-footer": LocalJSX.IntrinsicElements["date-picker-footer"] & JSXBase.HTMLAttributes<HTMLDatePickerFooterElement>;

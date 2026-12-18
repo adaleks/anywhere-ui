@@ -16,6 +16,7 @@
 | `columnWidths`          | --                         | Column widths in pixels by column key, set when columns are resized.                                                                                                                                                                                                                                                                                                                               | `number \| string`                                       | `{}`                           |
 | `columns`               | --                         | Column definitions.                                                                                                                                                                                                                                                                                                                                                                                | `DataTableColumn[]`                                      | `[]`                           |
 | `contextMenuSelection`  | `context-menu-selection`   | The row a context menu was opened for; it stays highlighted until cleared.                                                                                                                                                                                                                                                                                                                         | `any`                                                    | `null`                         |
+| `csvSeparator`          | `csv-separator`            | Field separator of `exportCSV()`.                                                                                                                                                                                                                                                                                                                                                                  | `string`                                                 | `","`                          |
 | `dataKey`               | `data-key`                 | Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.                                                                                                                                                                                                                          | `string`                                                 | `null`                         |
 | `density`               | `density`                  | Row height and cell padding.                                                                                                                                                                                                                                                                                                                                                                       | `"comfortable" \| "compact" \| "spacious"`               | `"comfortable"`                |
 | `disabled`              | `disabled`                 | Disables the table: no editing, selection, sorting, filtering, paging or resizing and reordering, from the pointer, the keyboard or the methods.                                                                                                                                                                                                                                                   | `boolean`                                                | `false`                        |
@@ -25,6 +26,7 @@
 | `expandableRowGroups`   | `expandable-row-groups`    | Lets the group headers collapse and expand their rows.                                                                                                                                                                                                                                                                                                                                             | `boolean`                                                | `false`                        |
 | `expandedRowGroups`     | --                         | Expanded group values when `expandableRowGroups` is set; `null` expands every group.                                                                                                                                                                                                                                                                                                               | `any[]`                                                  | `null`                         |
 | `expandedRows`          | --                         | Rows whose `rowExpansion` content is shown (matched like the selection).                                                                                                                                                                                                                                                                                                                           | `any[]`                                                  | `[]`                           |
+| `exportFilename`        | `export-filename`          | File name of `exportCSV()` (`.csv` is added).                                                                                                                                                                                                                                                                                                                                                      | `string`                                                 | `"data"`                       |
 | `externalStyles`        | --                         | External styles adopted into this component's shadow root.                                                                                                                                                                                                                                                                                                                                         | `AnywhereStyle[]`                                        | `null`                         |
 | `filterDelay`           | `filter-delay`             | Milliseconds the filter row waits after the last keystroke before it applies a text or numeric filter. Defaults to 300 in `lazy` mode and 0 (immediate) otherwise.                                                                                                                                                                                                                                 | `number`                                                 | `null`                         |
 | `filterDisplay`         | `filter-display`           | Where filterable columns are edited: an input row below the header (`row`) or a menu button in each header cell (`menu`). A column can add the menu to the row with `showFilterMenu`.                                                                                                                                                                                                              | `"menu" \| "row"`                                        | `"row"`                        |
@@ -67,6 +69,8 @@
 | `totalRecords`          | `total-records`            | Total number of rows on the server in `lazy` mode. Defaults to `value.length`.                                                                                                                                                                                                                                                                                                                     | `number`                                                 | `null`                         |
 | `unstyled`              | `unstyled`                 | Removes the default styles. Falls back to the global `unstyled` config.                                                                                                                                                                                                                                                                                                                            | `boolean`                                                | `undefined`                    |
 | `value`                 | --                         | Rows to render. Row reordering replaces it with the reordered array.                                                                                                                                                                                                                                                                                                                               | `any[]`                                                  | `[]`                           |
+| `virtualRowHeight`      | `virtual-row-height`       | Height of a row in pixels with `virtualScroll`. Measured from the first row when not set.                                                                                                                                                                                                                                                                                                          | `number`                                                 | `null`                         |
+| `virtualScroll`         | `virtual-scroll`           | Renders only the rows in view (and a few around them) in a scroll container of `scrollViewportHeight`, for large data sets. Every row has the same height and keeps its text on one line; the paginator is not used. With `lazy`, rows load in blocks of `rows` as they scroll into view (set `totalRecords`). Row groups and row expansion render without virtualization.                         | `boolean`                                                | `false`                        |
 
 
 ## Events
@@ -93,6 +97,7 @@
 | `rowToggle`              | Emitted when a row is expanded or collapsed.                                                                                                         | `CustomEvent<DataTableRowToggleEvent>`                                           |
 | `sortChange`             | Emitted when sorting changes.                                                                                                                        | `CustomEvent<DataTableSortEvent>`                                                |
 | `stateRestore`           | Emitted after load when `stateKey` restored a saved state, so the page can sync its own controls (for example a global search input).                | `CustomEvent<DataTableState>`                                                    |
+| `virtualRangeChange`     | Virtual scrolling rendered another range of rows (`virtualScroll`).                                                                                  | `CustomEvent<DataTableVirtualRangeEvent>`                                        |
 
 
 ## Methods
@@ -138,6 +143,26 @@ Type: `Promise<void>`
 
 
 
+### `exportCSV(options?: DataTableExportOptions) => Promise<string>`
+
+Exports the rows as CSV: the visible columns in their order (without
+selection, expander, handle and row editor columns, and columns with
+`exportable: false`), every filtered and sorted row (the loaded rows in
+`lazy` mode), or only the selected ones. Saves `<exportFilename>.csv`
+unless `download` is `false`, and resolves to the CSV text.
+
+#### Parameters
+
+| Name      | Type                     | Description |
+| --------- | ------------------------ | ----------- |
+| `options` | `DataTableExportOptions` |             |
+
+#### Returns
+
+Type: `Promise<string>`
+
+
+
 ### `getState() => Promise<DataTableState>`
 
 Returns the current page, rows, sorting, filters, hidden columns, column
@@ -146,6 +171,18 @@ widths and column order.
 #### Returns
 
 Type: `Promise<DataTableState>`
+
+
+
+### `print() => Promise<void>`
+
+Prints the table on its own: every filtered and sorted row (the loaded
+rows in `lazy` mode) without the paginator, toolbar and filter row, and
+without the rest of the page. Resolves when the print dialog has opened.
+
+#### Returns
+
+Type: `Promise<void>`
 
 
 
@@ -282,6 +319,7 @@ Type: `Promise<boolean>`
  - [data-table-density](../app-showcase/pages/data-table/data-table-density)
  - [data-table-edit-states](../app-showcase/pages/data-table/data-table-edit-states)
  - [data-table-expansion](../app-showcase/pages/data-table/data-table-expansion)
+ - [data-table-export](../app-showcase/pages/data-table/data-table-export)
  - [data-table-filter-menu](../app-showcase/pages/data-table/data-table-filter-menu)
  - [data-table-filter-operators](../app-showcase/pages/data-table/data-table-filter-operators)
  - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
@@ -303,6 +341,8 @@ Type: `Promise<boolean>`
  - [data-table-selection](../app-showcase/pages/data-table/data-table-selection)
  - [data-table-sorting](../app-showcase/pages/data-table/data-table-sorting)
  - [data-table-templates](../app-showcase/pages/data-table/data-table-templates)
+ - [data-table-virtual](../app-showcase/pages/data-table/data-table-virtual)
+ - [data-table-virtual-lazy](../app-showcase/pages/data-table/data-table-virtual-lazy)
  - [tag-demo](../app-showcase/pages/tag/tag-demo)
 
 ### Depends on
@@ -351,6 +391,7 @@ graph TD;
   data-table-density --> any-data-table
   data-table-edit-states --> any-data-table
   data-table-expansion --> any-data-table
+  data-table-export --> any-data-table
   data-table-filter-menu --> any-data-table
   data-table-filter-operators --> any-data-table
   data-table-filtering --> any-data-table
@@ -372,6 +413,8 @@ graph TD;
   data-table-selection --> any-data-table
   data-table-sorting --> any-data-table
   data-table-templates --> any-data-table
+  data-table-virtual --> any-data-table
+  data-table-virtual-lazy --> any-data-table
   tag-demo --> any-data-table
   style any-data-table fill:#f9f,stroke:#333,stroke-width:4px
 ```

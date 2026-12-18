@@ -22,6 +22,21 @@
     overflow-y: auto;
   }
 
+  /* Virtual scrolling: one line per row, so every row has the same height. */
+  .any-data-table-virtual {
+    overflow-anchor: none;
+  }
+
+  .any-data-table-virtual .any-data-table-row > .any-data-table-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .any-data-table-virtual .any-data-table-row-editing > .any-data-table-cell {
+    overflow: visible;
+  }
+
   .any-data-table-head {
     position: sticky;
     top: 0;
@@ -1069,5 +1084,50 @@
 @media (prefers-reduced-motion: reduce) {
   :host * {
     transition: none !important;
+  }
+}
+
+/* The spacers of virtual scrolling only hold height (also when unstyled). */
+.any-data-table-virtual-spacer > td {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Print: the whole table, without the controls around it. */
+@media print {
+  .any-data-table-toolbar,
+  .any-data-table-filter-chips,
+  .any-data-table-filter-row,
+  .any-data-table-filter-menu-button,
+  .any-data-table-column-resizer,
+  .any-data-table-paginator,
+  .any-data-table-virtual-spacer {
+    display: none !important;
+  }
+
+  .any-data-table-container {
+    max-height: none !important;
+    overflow: visible !important;
+    container-type: normal;
+    box-shadow: none;
+  }
+
+  .any-data-table {
+    min-width: 0;
+  }
+
+  .any-data-table-head {
+    position: static;
+    display: table-header-group;
+  }
+
+  .any-data-table-frozen {
+    position: static !important;
+  }
+
+  .any-data-table-row,
+  .any-data-table-row-group-header {
+    break-inside: avoid;
   }
 }

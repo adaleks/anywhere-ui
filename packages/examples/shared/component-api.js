@@ -1362,6 +1362,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "csvSeparator",
+        "type": "string",
+        "default": "\",\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "dataKey",
         "type": "string",
         "default": "null",
@@ -1443,6 +1452,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "any[]"
+        ]
+      },
+      {
+        "name": "exportFilename",
+        "type": "string",
+        "default": "\"data\"",
+        "optional": false,
+        "values": [
+          "string"
         ]
       },
       {
@@ -1829,6 +1847,24 @@ export const COMPONENT_API = {
         "values": [
           "any[]"
         ]
+      },
+      {
+        "name": "virtualRowHeight",
+        "type": "number",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "number"
+        ]
+      },
+      {
+        "name": "virtualScroll",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ]
       }
     ],
     "events": [
@@ -1851,7 +1887,8 @@ export const COMPONENT_API = {
       "rowSelectionChange",
       "rowToggle",
       "sortChange",
-      "stateRestore"
+      "stateRestore",
+      "virtualRangeChange"
     ]
   },
   "any-date-picker": {
