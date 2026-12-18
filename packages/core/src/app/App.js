@@ -44,10 +44,13 @@ import Menubar from "./views/Menubar/Menubar.js";
 import Breadcrumb from "./views/Breadcrumb/Breadcrumb.js";
 import ContextMenu from "./views/ContextMenu/ContextMenu.js";
 import Toast from "./views/Toast/Toast.js";
+import { appUrl, getRoutePath, routeFromPathname } from "./navigation.js";
 
 // A cache to store HTML templates with expiration time
 const templateCache = {};
 const tplCacheTimeout = 500000; // Timeout for template cache in milliseconds
+let previousPathname = "/";
+let scrollTargetObserver = null;
 
 // Function to convert a path string to a regular expression
 const pathToRegex = (path) =>
@@ -68,9 +71,63 @@ const getParams = (match) => {
 };
 
 // Function to navigate to a given URL using pushState
-const navigateTo = (url) => {
-  history.pushState(null, null, url);
+const navigateTo = (url, replace = false) => {
+  history[replace ? "replaceState" : "pushState"](null, null, url);
   router();
+};
+
+const normalizeLegacyLocation = () => {
+  const legacyHash = window.location.hash;
+  if (legacyHash.startsWith("#/")) {
+    const segments = legacyHash.slice(2).split("/");
+    const route = `/${segments.shift() || ""}`;
+    const anchor = segments.filter(Boolean).join("/");
+    const url = `${appUrl(route)}${window.location.search}${anchor ? `#${anchor}` : ""}`;
+    window.history.replaceState(null, "", url);
+  }
+  if (getRoutePath() !== "/" && window.location.pathname.endsWith("/")) {
+    window.history.replaceState(
+      null,
+      "",
+      `${appUrl(getRoutePath())}${window.location.search}${window.location.hash}`
+    );
+  }
+};
+
+const scrollToRouteTarget = () => {
+  scrollTargetObserver?.disconnect();
+  scrollTargetObserver = null;
+  const raw = window.location.hash.replace(/^#/, "");
+  let id = raw;
+  try {
+    id = raw ? decodeURIComponent(raw) : "";
+  } catch {
+    id = raw;
+  }
+  const scrollIfFound = () => {
+    if (!id) return false;
+    const target = document.getElementById(id);
+    if (!target) return false;
+    target.scrollIntoView({ block: "start" });
+    return true;
+  };
+  if (scrollIfFound()) return;
+  window.scrollTo(0, 0);
+  if (!id || typeof MutationObserver === "undefined") return;
+  const observer = new MutationObserver(() => {
+    if (scrollIfFound()) {
+      observer.disconnect();
+      if (scrollTargetObserver === observer) scrollTargetObserver = null;
+    }
+  });
+  scrollTargetObserver = observer;
+  observer.observe(document.body, { childList: true, subtree: true });
+  window.setTimeout(() => {
+    if (scrollTargetObserver === observer) {
+      observer.disconnect();
+      scrollTargetObserver = null;
+    }
+  }, 2000);
 };
 
 // Functions to add or remove CSS classes from an element
@@ -103,41 +160,20 @@ const onMenuButtonClick = () => {
 };
 
 // Function to update the active state of menu items based on the current path
-const updateMenuActiveState = (currentPath) => {
+const updateMenuActiveState = () => {
   // Only the sidebar navigation; the landing header has its own active-state
-  // logic in router() (tagging every [data-link] used to mark all three items).
+  // logic in router().
   const menuItems = document.querySelectorAll(".nav__link[data-link]");
-  const current = removeSecondPartOfUrl(location.hash.replace("#", ""));
+  const current = getRoutePath();
   menuItems.forEach(function (item) {
     item.classList.remove("active");
-    if (location.hash === "") {
-      menuItems[0].classList.add("active");
-    } else {
-      const href = item.getAttribute("href") || "";
-      const linkPath = href.includes("#")
-        ? href.slice(href.indexOf("#") + 1)
-        : href;
-      if (linkPath === current) {
-        item.classList.add("active");
-      }
+    const href = item.getAttribute("href") || "";
+    if (href && routeFromPathname(new URL(href, location.href).pathname) === current) {
+      item.classList.add("active");
     }
   });
 };
 
-const removeSecondPartOfUrl = (inputUrl) => {
-  // Split the URL by "/"
-  var parts = inputUrl.split("/");
-
-  // Check if there are at least two parts (i.e., /checkbox/label format)
-  if (parts.length >= 2) {
-    // Remove the second part (label) by taking the first part (checkbox)
-    var newUrl = "/" + parts[1];
-    return newUrl;
-  } else {
-    // If there's only one part or no parts, return the original URL
-    return inputUrl;
-  }
-};
 
 // The main router function to handle URL routing and view updates
 const router = async () => {
@@ -320,15 +356,14 @@ const router = async () => {
     },
   ];
 
-  const currentPath = location.pathname;
-  updateMenuActiveState(currentPath);
+  const currentPath = getRoutePath();
+  previousPathname = currentPath;
+  updateMenuActiveState();
 
   const potentialMatches = routes.map((route) => {
     return {
       route: route,
-      result: removeSecondPartOfUrl(location.hash.replace("#", "")).match(
-        pathToRegex(route.path)
-      ),
+      result: currentPath.match(pathToRegex(route.path)),
     };
   });
 
@@ -413,7 +448,7 @@ const router = async () => {
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       document.documentElement.style.visibility = "visible";
-      scrollEmbedSection();
+      if (!scrollEmbedSection()) scrollToRouteTarget();
     })
   );
 };
@@ -454,25 +489,53 @@ if (isEmbed()) {
 
 /** In the device preview, scrolls to the section named by ?section=. */
 const scrollEmbedSection = () => {
+  if (!isEmbed()) return false;
   const section = new URLSearchParams(location.search).get("section");
-  if (!isEmbed() || !section) return;
+  if (!section) return false;
   const target = document.getElementById(section);
-  target?.scrollIntoView({ block: "start" });
+  if (!target) return false;
+  const top = target.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top, left: 0, behavior: "instant" });
+  return true;
 };
 
 // Event listener when the DOM content is loaded
 document.addEventListener("DOMContentLoaded", () => {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  normalizeLegacyLocation();
   document.body.addEventListener("click", (e) => {
     const link = e.target.closest("[data-link]");
-    if (link) {
-      e.preventDefault();
-      const currentPath = link.href.substring(link.href.indexOf("#"));
-      previousPathname = removeSecondPartOfUrl(currentPath);
-      const path = location.hash;
-      if (currentPath === path) return;
-      navigateTo(currentPath);
-      updateMenuActiveState(currentPath);
+    if (!link) return;
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      link.target === "_blank" ||
+      link.hasAttribute("download")
+    ) {
+      return;
     }
+    const href = link.getAttribute("href");
+    if (!href) return;
+    const url = new URL(href, location.href);
+    if (url.origin !== location.origin) return;
+    if (
+      url.pathname === location.pathname &&
+      url.search === location.search &&
+      url.hash === location.hash
+    ) {
+      return;
+    }
+    e.preventDefault();
+    if (url.pathname === location.pathname && url.search === location.search) {
+      window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      scrollToRouteTarget();
+      return;
+    }
+    navigateTo(`${url.pathname}${url.search}${url.hash}`);
   });
 
   // Theme quick toggle in the topbar: keeps the current theme family and only
@@ -569,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ? matches
             .map(
               (component) =>
-                `<a class="search-result" href="/#${component.path}" data-link>
+                `<a class="search-result" href="${appUrl(component.path)}" data-link>
                   <i class="iconify" data-icon="${component.icon}"></i>
                   <span>${component.name}</span>
                   <small>${component.category}</small>
@@ -597,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const href = item.getAttribute("href") || "";
           searchResults.classList.remove("open");
           searchInput.blur();
-          window.location.hash = href.substring(href.indexOf("#"));
+          navigateTo(href);
         }
       } else if (event.key === "Escape") {
         searchResults.classList.remove("open");
@@ -694,24 +757,27 @@ document.addEventListener("DOMContentLoaded", () => {
     hideMenu();
   };
 
-  let previousPathname = removeSecondPartOfUrl(location.hash.replace("#", ""));
+  previousPathname = getRoutePath();
+
+  window.addEventListener("popstate", () => {
+    normalizeLegacyLocation();
+    const newPathname = getRoutePath();
+    if (newPathname !== previousPathname) {
+      previousPathname = newPathname;
+      router();
+    } else {
+      scrollToRouteTarget();
+    }
+  });
 
   window.addEventListener("hashchange", () => {
-    setTimeout(() => {
-      const newPathname = removeSecondPartOfUrl(location.hash.replace("#", ""));
-
-      // console.log("Previous Pathname:", previousPathname);
-      // console.log("New Pathname:", newPathname);
-
-      if (newPathname !== previousPathname) {
-        // console.log("Pathname Changed. Calling router()");
-        router();
-        previousPathname = newPathname;
-      }
-      // else {
-      //   // console.log("Pathname not changed. Skipping router()");
-      // }
-    }, 100);
+    if (location.hash.startsWith("#/")) {
+      normalizeLegacyLocation();
+      previousPathname = getRoutePath();
+      router();
+      return;
+    }
+    scrollToRouteTarget();
   });
 
   // Enable router on browser back or forward button

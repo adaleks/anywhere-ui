@@ -1,4 +1,5 @@
 import { Component, Element, Host, Prop, State, Watch, h } from "@stencil/core";
+import { appUrl } from "../../../../app/navigation.js";
 
 type PreviewDevice = "phone" | "tablet";
 type PreviewOrientation = "portrait" | "landscape";
@@ -137,7 +138,7 @@ export class AppDevicePreview {
       if (insets[side] > 0) params.set(`safe-${side}`, String(insets[side]));
     });
     if (this.section) params.set("section", this.section);
-    return `${window.location.pathname}?${params.toString()}#${this.path}`;
+    return `${appUrl(this.path)}?${params.toString()}`;
   }
 
   private measure() {

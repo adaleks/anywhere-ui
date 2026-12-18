@@ -194,5 +194,6 @@ export const config: Config = {
   devServer: {
     reloadStrategy: "pageReload",
     port: 3333,
+    historyApiFallback: { index: "index.html" },
   },
 };

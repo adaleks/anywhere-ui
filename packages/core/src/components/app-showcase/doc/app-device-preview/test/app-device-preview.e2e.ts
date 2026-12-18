@@ -20,7 +20,7 @@ const frameState = (page: Page) =>
   });
 
 const openGuide = async (page: Page) => {
-  await page.goto("/#/mobile");
+  await page.goto("/mobile");
   await page.locator("app-device-preview").scrollIntoViewIfNeeded();
   await expect(frame(page).locator("#bottom-sheet-demo")).toBeVisible();
 };
@@ -65,7 +65,7 @@ test.describe("app-device-preview", () => {
 
   test("the embed route renders only the demos with the requested mode", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/?embed=1&anywhere-ui:deviceMode=mobile&safe-top=47#/dropdown");
+    await page.goto("/dropdown?embed=1&anywhere-ui:deviceMode=mobile&safe-top=47");
     await expect(page.locator("app-docsection any-dropdown").first()).toBeVisible();
     await expect(page.locator(".layout-topbar")).toBeHidden();
     await expect(page.locator(".layout-sidebar")).toBeHidden();
@@ -76,7 +76,7 @@ test.describe("app-device-preview", () => {
   });
 
   test("the settings panel device mode applies and is remembered", async ({ page }) => {
-    await page.goto("/#/mobile");
+    await page.goto("/mobile");
     await expect(page.locator("html")).toHaveAttribute("data-any-device-mode", "desktop");
     await page.locator("#settings-toggle").click();
     await page.locator('[data-device-mode="mobile"]').click();

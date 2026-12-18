@@ -2,6 +2,7 @@ import { Component, Host, h, Element, Prop, State, Listen } from "@stencil/core"
 // import { Doc } from "src/app/showcase/domain/doc";
 import { DomHandler } from "../../../../utils/dom";
 import { ObjectUtils } from "../../../../utils/objectutils";
+import { setAnchor } from "../../../../app/navigation.js";
 @Component({
   tag: "app-docsection-nav",
   styleUrl: "app-docsection-nav.scss",
@@ -131,16 +132,7 @@ export class AppDocSectionNav {
     const label = document.getElementById(id);
     if (label) {
       const parentElement = label.parentElement;
-      const hashParts = window.location.hash.split("/");
-
-      if (hashParts[2]) {
-        hashParts.splice(2); // Remove all segments after "/#/checkbox/"
-        hashParts.push(id); // Add the new "id" segment
-        window.location.hash = hashParts.join("/");
-      } else {
-        window.location.hash = window.location.hash + "/" + id;
-      }
-
+      setAnchor(id);
       if (parentElement) {
         parentElement.scrollIntoView({ block: "start", behavior: "smooth" });
       }

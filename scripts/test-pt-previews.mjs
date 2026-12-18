@@ -54,7 +54,7 @@ for (const component of COMPONENTS) {
 }
 
 // The sheet sections (MOBILE_SHEET_SECTIONS) are previewed on the Mobile Mode page.
-await page.goto("http://127.0.0.1:3333/#/mobile", { waitUntil: "networkidle", timeout: 30000 });
+await page.goto("http://127.0.0.1:3333/mobile", { waitUntil: "networkidle", timeout: 30000 });
 await page.locator("#sheet-pt .pt-demo").waitFor({ state: "visible", timeout: 10000 });
 await page.locator("#sheet-pt .pt-demo").scrollIntoViewIfNeeded();
 await page.waitForTimeout(600);

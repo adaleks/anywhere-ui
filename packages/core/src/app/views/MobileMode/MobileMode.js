@@ -2,6 +2,7 @@ import AbstractView from "../AbstractView.js";
 import { MOBILE_SHEET_SECTIONS } from "../../data/pass-through-sections.js";
 import { MOBILE_SUPPORT } from "../../data/mobile-support.js";
 import { COMPONENTS } from "../../data/components-meta.js";
+import { appUrl } from "../../navigation.js";
 
 /** Tags whose showcase page has another path (or that share a page). */
 const PAGE_ALIASES = {
@@ -85,7 +86,7 @@ export default class extends AbstractView {
                 const label = escapeHtml(component?.name ?? entry.tag);
                 const issue = entry.issue ? ` <span class="mobile-support__issue">#${entry.issue}</span>` : "";
                 return component
-                  ? `<li><a href="/#${component.path}" data-link>${label}</a>${issue}</li>`
+                  ? `<li><a href="${appUrl(component.path)}" data-link>${label}</a>${issue}</li>`
                   : `<li><code>${label}</code>${issue}</li>`;
               })
               .join("")

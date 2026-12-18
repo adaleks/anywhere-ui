@@ -1,4 +1,5 @@
 import AbstractView from "../AbstractView.js";
+import { appUrl } from "../../navigation.js";
 
 const GUIDES = [
   {
@@ -22,7 +23,7 @@ const GUIDES = [
 ];
 
 const card = (guide) => `
-      <a class="hub-card" href="/#${guide.path}" data-link>
+      <a class="hub-card" href="${appUrl(guide.path)}" data-link>
         <span class="hub-card__icon"><i class="iconify" data-icon="${guide.icon}"></i></span>
         <span class="hub-card__body">
           <span class="hub-card__title">${guide.title}</span>

@@ -18,9 +18,9 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 
 - **Live demo:** [production](https://adaleks.github.io/anywhere-ui-showcase-production/) ·
   [preview](https://adaleks.github.io/anywhere-ui-showcase-preview/)
-- **Documentation:** [Get Started](https://adaleks.github.io/anywhere-ui-showcase-production/#/setup),
-  [Components](https://adaleks.github.io/anywhere-ui-showcase-production/#/components),
-  [Theming](https://adaleks.github.io/anywhere-ui-showcase-production/#/theming)
+- **Documentation:** [Get Started](https://adaleks.github.io/anywhere-ui-showcase-production/setup),
+  [Components](https://adaleks.github.io/anywhere-ui-showcase-production/components),
+  [Theming](https://adaleks.github.io/anywhere-ui-showcase-production/theming)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Features
@@ -148,7 +148,7 @@ Components consume the theme through CSS variables, so you can override just wha
 
 The showcase ships with 8 color themes (violet, purple and Bootstrap palettes, light and dark),
 surface presets, design themes (Material / Sharp / Soft) and typography styles. See the
-[Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/#/theming) for the full token list,
+[Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the full token list,
 or the theme sources in [`packages/core/src/themes`](packages/core/src/themes).
 
 ## Components

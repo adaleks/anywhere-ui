@@ -3,6 +3,7 @@ import { findComponentByName } from "../../../../app/data/components-meta";
 import { PASS_THROUGH_SECTIONS } from "../../../../app/data/pass-through-sections";
 import { PT_DEMOS } from "../../../../app/data/pt-demos";
 import { MOBILE_SUPPORT } from "../../../../app/data/mobile-support";
+import { getRoutePath } from "../../../../app/navigation.js";
 
 @Component({
   tag: "app-doc",
@@ -21,14 +22,12 @@ export class AppDoc {
   @State() activeTab: number = 0;
 
   componentWillLoad() {
-    const currentURL = window.location.href;
-
-    const tab = window.location.hash.split("?")[0].split("/")[2];
-    if (currentURL.includes("/api")) {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (hash === "api" || hash.startsWith("api.")) {
       this.activeTab = 1;
-    } else if (currentURL.includes("/pt")) {
+    } else if (hash === "pt" || hash.startsWith("pt.")) {
       this.activeTab = 2;
-    } else if (tab === "mobile" && this.hasMobileMode) {
+    } else if (hash === "mobile" && this.hasMobileMode) {
       this.activeTab = 3;
     } else {
       this.activeTab = 0;
@@ -45,7 +44,7 @@ export class AppDoc {
 
   /** The page route without its tab or section, for example `/dropdown`. */
   private get route() {
-    return `/${window.location.hash.replace(/^#\/?/, "").split(/[/?]/)[0]}`;
+    return getRoutePath();
   }
 
   activateTab(index: number) {
@@ -113,7 +112,7 @@ export class AppDoc {
               <div class="doc-main">
                 <div class="doc-intro">
                   <nav class="doc-breadcrumb">
-                    <a href="/#/components" data-link>
+                    <a href="components" data-link>
                       <i class="iconify" data-icon="fa-solid:grid"></i> Components
                     </a>
                     <span>/</span>

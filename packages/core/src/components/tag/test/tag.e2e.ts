@@ -25,7 +25,7 @@ test.describe("any-tag", () => {
   });
 
   test("keeps every severity readable (4.5:1) in all showcase themes", async ({ page }) => {
-    await page.goto("/#/tag", { waitUntil: "networkidle" });
+    await page.goto("/tag", { waitUntil: "networkidle" });
     await expect(page.locator("tag-demo any-tag").first()).toHaveClass(/hydrated/);
     for (const theme of THEMES) {
       const failures = await page.evaluate((name) => {
