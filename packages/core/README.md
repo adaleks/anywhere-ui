@@ -13,7 +13,7 @@
 
 - [Component showcase and API docs](https://adaleks.github.io/anywhere-ui-showcase-production/)
 - [Interactive examples](https://adaleks.github.io/anywhere-ui-examples-production/)
-- [Pass Through and unstyled mode](https://adaleks.github.io/anywhere-ui-showcase-production/#/pass-through)
+- [Pass Through and unstyled mode](https://adaleks.github.io/anywhere-ui-showcase-production/pass-through)
 
 ## Install
 
@@ -154,7 +154,7 @@ be set globally through `setupConfig({ unstyled: true, pt: { ... } })`, or per e
 </script>
 ```
 
-See the [Pass Through documentation](https://adaleks.github.io/anywhere-ui-showcase-production/#/pass-through)
+See the [Pass Through documentation](https://adaleks.github.io/anywhere-ui-showcase-production/pass-through)
 for the section list of each component.
 
 ## Framework bindings

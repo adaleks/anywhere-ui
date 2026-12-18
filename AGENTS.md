@@ -23,7 +23,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 - `packages/core/src/components/app-showcase/` — components used by the docs pages
   (`app-code`, `app-doc`, `app-docapisection`, `app-docapitable`, `app-docsection*`, `app-config`,
   and `pages/<component>/<variant>/` demo wrappers).
-- `packages/core/src/app/` — the showcase SPA: `App.js` (hand-written hash router),
+- `packages/core/src/app/` — the showcase SPA: `App.js` (hand-written history router, legacy `#/` URLs redirect),
   `views/<Page>/<Page>.html|js`, `data/`, `services/`, `scss/` (compiled to `css/app.css`).
 - `packages/core/src/doc/docs.json` — generated API metadata consumed by the docs pages.
 - `packages/core/stencil.config.ts` — components, bundles, plugins, output targets, dev server.
@@ -151,10 +151,11 @@ Change the component sources or `stencil.config.ts` and rebuild instead.
   scroll lock, swipe/backdrop/Escape). It only emits `aOnDismiss`; the owner closes it by setting
   `visible`. Owners pass `deviceMode` and `header`, spread `MOBILE_SHEET_SECTIONS` into their PT sections
   and forward them to the overlay's `pt` (see `utils/overlay.md`).
+- **Showcase routing**: routes are history paths (`/components`, not `/#/components`). `scripts/docs.js` writes the deployed project base into `<meta name="any-ui-base">` and emits `www/404.html` for GitHub Pages deep links. Route changes scroll to the top unless the URL has a real anchor hash; never use `location.hash` for routes. Old `#/` links convert on startup.
 - **Device preview**: `app-device-preview` renders a showcase route in an iframe inside a phone/tablet
   frame (`?embed=1` hides the showcase chrome, `section=` scrolls to a demo, `safe-*` sets
   `--anySafeArea*`; the frame raises `mobileBreakpoint` so `auto` behaves like on a touch device). It is
-  the "Mobile" tab of every `supported` component and the gallery on `/#/mobile`; the settings panel's
+  the "Mobile" tab of every `supported` component and the gallery on `/mobile`; the settings panel's
   Device mode (`anywhereDeviceMode` in localStorage) switches the whole showcase.
 - **Mobile e2e tests** are `test/<name>.mobile.e2e.ts`; Playwright runs them only in the `mobile`
   project (Pixel 7 emulation: touch, `isMobile`, 412px) and every other `*.e2e.ts` only in `desktop`.

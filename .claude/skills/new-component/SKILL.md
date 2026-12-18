@@ -77,7 +77,7 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
 - View: `app/views/<Pascal>/<Pascal>.html` (`<app-doc id="app-doc" docTitle header description
   github-page>`) and `<Pascal>.js` (extends `AbstractView`, sets `apiDocs = ["any-<name>"]` and `docs`
   with `{ id, label, component: "<name>-demo" }`).
-- Route + import in `app/App.js`; sidebar link `<a href="/#/<name>" class="nav__link" data-link>` in
+- Route + import in `app/App.js`; sidebar link `<a href="/<name>" class="nav__link" data-link>` in
   `index.html` in the right category; `COMPONENTS` entry in `app/data/components-meta.js`
   (`name, path, category, icon: "fa-solid:…", description`).
 - PT: sections in `app/data/pass-through-sections.js`, a demo with real data in `app/data/pt-demos.js`,
@@ -106,5 +106,5 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
 ## 5. Verify
 
 Run `/preflight` (or the commands in AGENTS.md → acceptance checklist). Then check the page visually in
-light and dark at http://127.0.0.1:3333/#/<name> (desktop and 375px). Leave everything uncommitted and
+light and dark at http://127.0.0.1:3333/<name> (desktop and 375px). Leave everything uncommitted and
 summarise what was added; ask before `/ship`.

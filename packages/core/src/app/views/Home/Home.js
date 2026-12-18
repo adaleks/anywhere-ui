@@ -1,5 +1,6 @@
 import AbstractView from "../AbstractView.js";
 import { COMPONENTS } from "../../data/components-meta.js";
+import { navigate } from "../../navigation.js";
 
 export default class extends AbstractView {
   constructor(params) {
@@ -19,8 +20,8 @@ export default class extends AbstractView {
       landingVersion.textContent = version.textContent.trim();
     }
 
-    const goTo = (hash) => {
-      window.location.hash = hash;
+    const goTo = (path) => {
+      navigate(path);
     };
 
     const explore = document.querySelector("#landing-explore");
@@ -28,23 +29,23 @@ export default class extends AbstractView {
     const browse = document.querySelector("#landing-browse");
     const cta = document.querySelector("#landing-cta");
 
-    explore?.addEventListener("aOnClick", () => goTo("#/components"));
-    start?.addEventListener("aOnClick", () => goTo("#/setup"));
-    browse?.addEventListener("aOnClick", () => goTo("#/components"));
-    cta?.addEventListener("aOnClick", () => goTo("#/setup"));
+    explore?.addEventListener("aOnClick", () => goTo("components"));
+    start?.addEventListener("aOnClick", () => goTo("setup"));
+    browse?.addEventListener("aOnClick", () => goTo("components"));
+    cta?.addEventListener("aOnClick", () => goTo("setup"));
 
     document
       .querySelector("#landing-quick-explore")
-      ?.addEventListener("aOnClick", () => goTo("#/components"));
+      ?.addEventListener("aOnClick", () => goTo("components"));
     document
       .querySelector("#landing-quick-docs")
-      ?.addEventListener("aOnClick", () => goTo("#/setup"));
+      ?.addEventListener("aOnClick", () => goTo("setup"));
     document
       .querySelector("#landing-final-explore")
-      ?.addEventListener("aOnClick", () => goTo("#/components"));
+      ?.addEventListener("aOnClick", () => goTo("components"));
     document
       .querySelector("#landing-final-start")
-      ?.addEventListener("aOnClick", () => goTo("#/setup"));
+      ?.addEventListener("aOnClick", () => goTo("setup"));
 
     const tabs = document.querySelector("#landing-tabs");
     if (tabs) {

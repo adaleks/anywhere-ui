@@ -1,4 +1,5 @@
 import { Component, Host, Prop, h } from "@stencil/core";
+import { getRoutePath } from "../../../../app/navigation.js";
 
 const FORM_OPTIONS = [
   { label: "React", value: "react" },
@@ -18,7 +19,7 @@ export class FormValidationDemo {
   @Prop() textTitle: string;
 
   private get route(): string {
-    return window.location.hash.replace(/^#\/?/, "").split("/")[0] || "input-text";
+    return getRoutePath().replace(/^\/+/, "").split("/")[0] || "input-text";
   }
 
   private get tag(): string {

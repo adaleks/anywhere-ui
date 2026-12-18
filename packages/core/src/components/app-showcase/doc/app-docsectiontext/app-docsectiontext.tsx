@@ -1,4 +1,5 @@
 import { Component, h, Element, Prop } from "@stencil/core";
+import { setAnchor } from "../../../../app/navigation.js";
 
 @Component({
   tag: "app-docsectiontext",
@@ -19,30 +20,13 @@ export class AppDocSectionText {
 
   navigate(event: MouseEvent) {
     event.preventDefault();
-    if (typeof window !== "undefined") {
-      // const hash = window.location.hash.substring(1);
-      const id = this.textId || this.parentId;
-      const hashParts = window.location.hash.split("/");
-
-      if (hashParts[2]) {
-        hashParts.splice(2); // Remove all segments after "/#/checkbox/"
-        hashParts.push(id); // Add the new "id" segment
-        window.location.hash = hashParts.join("/");
-      } else {
-        window.location.hash = window.location.hash + "/" + id;
-      }
-
-      const parentElement = (event.target as HTMLElement).closest(
-        ".doc-section-label"
-      );
-      if (parentElement) {
-        parentElement.scrollIntoView({ block: "start", behavior: "smooth" });
-      }
-
-      // if (hash === this.textId) {
-      //   window.history.back();
-      // }
-    }
+    if (typeof window === "undefined") return;
+    const id = this.textId || this.parentId;
+    if (!id) return;
+    setAnchor(id);
+    const target = document.getElementById(id);
+    const section = target?.closest(".doc-section-label") || target;
+    section?.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
   render() {

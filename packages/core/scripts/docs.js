@@ -4,6 +4,7 @@ const path = require("path");
 const replace = require("replace");
 
 let subdir = process.argv[2] || "anywhere-ui-showcase";
+const basePath = "/" + String(subdir).replace(/^\/+|\/+$/g, "") + "/";
 console.log(process.cwd() + "/" + subdir);
 
 // fs.removeSync(process.cwd() + '/' + subdir);
@@ -24,7 +25,15 @@ files.forEach((filename) => {
     link: replacements,
     script: replacements,
   });
+  rebased = rebased.replace(
+    /<meta name="any-ui-base" content="[^"]*">/,
+    `<meta name="any-ui-base" content="${basePath}">`
+  );
   fs.writeFileSync(path_to_file, rebased);
+  if (filename === "index.html") {
+    // GitHub Pages serves 404.html for deep links; boot the SPA from there.
+    fs.writeFileSync(process.cwd() + "/www/404.html", rebased);
+  }
 });
 
 // replace({

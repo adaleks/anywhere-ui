@@ -1,9 +1,10 @@
 import AbstractView from "../AbstractView.js";
 
 import { COMPONENTS } from "../../data/components-meta.js";
+import { appUrl } from "../../navigation.js";
 
 const card = (component) => `
-      <a class="overview-card" href="/#${component.path}" data-link
+      <a class="overview-card" href="${appUrl(component.path)}" data-link
         data-search="${(component.name + " " + component.category + " " + component.description).toLowerCase()}">
         <span class="overview-card__icon"><i class="iconify" data-icon="${component.icon}"></i></span>
         <span class="overview-card__body">

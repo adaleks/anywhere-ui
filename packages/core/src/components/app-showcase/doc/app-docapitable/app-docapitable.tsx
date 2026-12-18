@@ -1,6 +1,7 @@
 import { Component, h, Prop /*, Element */ } from "@stencil/core";
 import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../../../utils/load-icons";
+import { setAnchor } from "../../../../app/navigation.js";
 
 @Component({
   tag: "app-docapitable",
@@ -40,29 +41,16 @@ export class AppDocApiTable {
 
   navigate(event: MouseEvent, param: string) {
     if (typeof window !== "undefined") {
-      const parentElement = (event.currentTarget as HTMLElement)
-        .parentElement as HTMLElement;
-
-      const hashParts = window.location.hash.split("/");
-
-      if (hashParts[2]) {
-        hashParts.splice(2); // Remove all segments after "/#/checkbox/"
-        hashParts.push(this.anyId); // Add the new "this.anyId" segment
-        window.location.hash = hashParts.join("/") + "." + param;
-      } else {
-        window.location.hash =
-          window.location.hash + "/" + hashParts.push(this.anyId) + "." + param; // Add the new "this.anyId" segment
-      }
-
-      // window.location.hash = this.anyId + "." + param;
-
+      setAnchor(`${this.anyId}.${param}`);
       setTimeout(() => {
-        parentElement.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        (event.currentTarget as HTMLElement).parentElement?.scrollIntoView({
+          block: "nearest",
+          behavior: "smooth",
+        });
       }, 1);
       event.preventDefault();
     }
   }
-
   getKeys(object: any) {
     return Object.keys(object);
   }
@@ -135,7 +123,7 @@ export class AppDocApiTable {
   scrollToLabelById(id: string) {
     if (typeof document !== "undefined") {
       const label = document.getElementById(id);
-      window.location.hash = id;
+      setAnchor(id);
       label &&
         label.parentElement.scrollIntoView({
           block: "start",

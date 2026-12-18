@@ -70,7 +70,7 @@ ${TOKENS.map(
 
   <h2 class="theming-subtitle" id="mobile-tokens">Mobile tokens</h2>
   <p class="overview-count">
-    In <a href="/#/mobile" data-link>mobile mode</a> these size tokens switch to touch values (44px
+    In <a href="mobile" data-link>mobile mode</a> these size tokens switch to touch values (44px
     targets, 16px text) and back to the theme's desktop values in desktop mode. Override
     <code>--mobile&lt;Token&gt;</code> (for example <code>--mobileInputPadding</code>) to tune them.
     The values below follow the selected theme.
