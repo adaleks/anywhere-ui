@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T05:19:01",
+  "timestamp": "2026-12-19T09:11:18",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -36364,6 +36364,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-export/data-table-export.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-export",
+      "readme": "# data-table-export\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -38875,6 +38876,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-virtual/data-table-virtual.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-virtual",
+      "readme": "# data-table-virtual\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -38989,6 +38991,7 @@
       "filePath": "src/components/app-showcase/pages/data-table/data-table-virtual-lazy/data-table-virtual-lazy.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-virtual-lazy",
+      "readme": "# data-table-virtual-lazy\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
