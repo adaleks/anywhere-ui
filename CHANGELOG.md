@@ -1,5 +1,27 @@
 # Changelog
 
+## [v0.10.0](https://github.com/adaleks/anywhere-ui/tree/v0.10.0) (19/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- DataTable P1 (post-0.9.0): large data, editing and layout [#231](https://github.com/adaleks/anywhere-ui/issues/231)
+- DatePicker P1 (post-0.9.0): multiple months, week numbers and templates [#232](https://github.com/adaleks/anywhere-ui/issues/232)
+- Mobile mode foundation: deviceMode resolver, config and host attribute [#255](https://github.com/adaleks/anywhere-ui/issues/255)
+- Mobile design tokens and touch primitives [#256](https://github.com/adaleks/anywhere-ui/issues/256)
+- Bottom sheet and full-screen presentations for overlays [#257](https://github.com/adaleks/anywhere-ui/issues/257)
+- Showcase device preview for phone and tablet [#258](https://github.com/adaleks/anywhere-ui/issues/258)
+- Mobile mode test, audit and documentation rules [#259](https://github.com/adaleks/anywhere-ui/issues/259)
+- Mobile mode pilot: Button, InputText and InputTextarea [#260](https://github.com/adaleks/anywhere-ui/issues/260)
+- Mobile mode pilot: Dropdown with a bottom sheet [#261](https://github.com/adaleks/anywhere-ui/issues/261)
+- Mobile mode pilot: Dialog full-screen and bottom sheet [#262](https://github.com/adaleks/anywhere-ui/issues/262)
+- DataTable P1.1: lazy data, controlled state, persistence, multi-sort and range filters [#272](https://github.com/adaleks/anywhere-ui/issues/272)
+- DataTable P1.2: row events, range/cell selection, expansion, grouping, row reorder and grid keyboard [#273](https://github.com/adaleks/anywhere-ui/issues/273)
+- DataTable P1.3: column resize, reorder, pinning and grouped headers [#274](https://github.com/adaleks/anywhere-ui/issues/274)
+- DataTable P1.4: inline cell and row editing with editors and validation [#275](https://github.com/adaleks/anywhere-ui/issues/275)
+- DataTable P1.5: virtual scrolling, CSV export and print [#276](https://github.com/adaleks/anywhere-ui/issues/276)
+
+---
+
 ## [v0.9.0](https://github.com/adaleks/anywhere-ui/tree/v0.9.0) (16/12/2026)
 
  **Implemented New Features and Enhancements:**
