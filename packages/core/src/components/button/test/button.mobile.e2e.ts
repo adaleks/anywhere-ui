@@ -43,7 +43,7 @@ test.describe("any-button mobile", () => {
        <any-button id="small" label="Small" style-class="any-button-sm"></any-button>
        <any-button id="add" icon="fa-solid:plus"></any-button>`
     );
-    expect(await deviceModeOf(page, "#save")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#save")).toBe("mobile");
 
     const save = await metrics(page, "#save");
     expect(save.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
@@ -90,9 +90,9 @@ test.describe("any-button mobile", () => {
        <div device-mode="desktop"><any-button id="inherited" label="Inherited"></any-button></div>
        <any-button id="global" label="Global"></any-button>`
     );
-    expect(await deviceModeOf(page, "#own")).toBe("desktop");
-    expect(await deviceModeOf(page, "#inherited")).toBe("desktop");
-    expect(await deviceModeOf(page, "#global")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#own")).toBe("desktop");
+    await expect.poll(() => deviceModeOf(page, "#inherited")).toBe("desktop");
+    await expect.poll(() => deviceModeOf(page, "#global")).toBe("mobile");
     expect((await metrics(page, "#own")).height).toBeLessThan(TOUCH_TARGET);
     expect((await metrics(page, "#inherited")).height).toBeLessThan(TOUCH_TARGET);
 
@@ -115,7 +115,7 @@ test.describe("any-button mobile", () => {
     });
     await expect(page.locator("#pt button")).toHaveAttribute("data-mode", "mobile");
 
-    expect(await deviceModeOf(page, "#plain")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#plain")).toBe("mobile");
     // The reset sheet is adopted after the first render; the background then
     // transitions to transparent.
     await expect.poll(async () => (await metrics(page, "#plain")).background).toBe("rgba(0, 0, 0, 0)");

@@ -84,7 +84,7 @@ const focusIsOnDropdown = (page: Page) =>
 test.describe("any-dropdown mobile", () => {
   test("opens a titled bottom sheet with touch-sized rows", async ({ page }) => {
     await setup(page);
-    expect(await deviceModeOf(page, "#city")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#city")).toBe("mobile");
     const trigger = await page.locator("#city .any-dropdown").boundingBox();
     expect(trigger!.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
 
