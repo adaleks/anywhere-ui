@@ -308,43 +308,6 @@ Type: `Promise<boolean>`
 
 ## Dependencies
 
-### Used by
-
- - [data-table-basic](../app-showcase/pages/data-table/data-table-basic)
- - [data-table-cell-edit](../app-showcase/pages/data-table/data-table-cell-edit)
- - [data-table-cell-selection](../app-showcase/pages/data-table/data-table-cell-selection)
- - [data-table-column-groups](../app-showcase/pages/data-table/data-table-column-groups)
- - [data-table-column-reorder](../app-showcase/pages/data-table/data-table-column-reorder)
- - [data-table-columns](../app-showcase/pages/data-table/data-table-columns)
- - [data-table-density](../app-showcase/pages/data-table/data-table-density)
- - [data-table-edit-states](../app-showcase/pages/data-table/data-table-edit-states)
- - [data-table-expansion](../app-showcase/pages/data-table/data-table-expansion)
- - [data-table-export](../app-showcase/pages/data-table/data-table-export)
- - [data-table-filter-menu](../app-showcase/pages/data-table/data-table-filter-menu)
- - [data-table-filter-operators](../app-showcase/pages/data-table/data-table-filter-operators)
- - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
- - [data-table-footer](../app-showcase/pages/data-table/data-table-footer)
- - [data-table-frozen](../app-showcase/pages/data-table/data-table-frozen)
- - [data-table-lazy](../app-showcase/pages/data-table/data-table-lazy)
- - [data-table-loading](../app-showcase/pages/data-table/data-table-loading)
- - [data-table-multi-sort](../app-showcase/pages/data-table/data-table-multi-sort)
- - [data-table-pagination](../app-showcase/pages/data-table/data-table-pagination)
- - [data-table-persist](../app-showcase/pages/data-table/data-table-persist)
- - [data-table-range-filters](../app-showcase/pages/data-table/data-table-range-filters)
- - [data-table-reorder](../app-showcase/pages/data-table/data-table-reorder)
- - [data-table-resize](../app-showcase/pages/data-table/data-table-resize)
- - [data-table-row-edit](../app-showcase/pages/data-table/data-table-row-edit)
- - [data-table-row-events](../app-showcase/pages/data-table/data-table-row-events)
- - [data-table-row-group](../app-showcase/pages/data-table/data-table-row-group)
- - [data-table-scrollable](../app-showcase/pages/data-table/data-table-scrollable)
- - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
- - [data-table-selection](../app-showcase/pages/data-table/data-table-selection)
- - [data-table-sorting](../app-showcase/pages/data-table/data-table-sorting)
- - [data-table-templates](../app-showcase/pages/data-table/data-table-templates)
- - [data-table-virtual](../app-showcase/pages/data-table/data-table-virtual)
- - [data-table-virtual-lazy](../app-showcase/pages/data-table/data-table-virtual-lazy)
- - [tag-demo](../app-showcase/pages/tag/tag-demo)
-
 ### Depends on
 
 - [any-input-number](../input-number)
@@ -382,40 +345,6 @@ graph TD;
   any-listbox --> any-virtual-scroller
   any-dropdown --> any-overlay
   any-dropdown --> any-listbox
-  data-table-basic --> any-data-table
-  data-table-cell-edit --> any-data-table
-  data-table-cell-selection --> any-data-table
-  data-table-column-groups --> any-data-table
-  data-table-column-reorder --> any-data-table
-  data-table-columns --> any-data-table
-  data-table-density --> any-data-table
-  data-table-edit-states --> any-data-table
-  data-table-expansion --> any-data-table
-  data-table-export --> any-data-table
-  data-table-filter-menu --> any-data-table
-  data-table-filter-operators --> any-data-table
-  data-table-filtering --> any-data-table
-  data-table-footer --> any-data-table
-  data-table-frozen --> any-data-table
-  data-table-lazy --> any-data-table
-  data-table-loading --> any-data-table
-  data-table-multi-sort --> any-data-table
-  data-table-pagination --> any-data-table
-  data-table-persist --> any-data-table
-  data-table-range-filters --> any-data-table
-  data-table-reorder --> any-data-table
-  data-table-resize --> any-data-table
-  data-table-row-edit --> any-data-table
-  data-table-row-events --> any-data-table
-  data-table-row-group --> any-data-table
-  data-table-scrollable --> any-data-table
-  data-table-select-all --> any-data-table
-  data-table-selection --> any-data-table
-  data-table-sorting --> any-data-table
-  data-table-templates --> any-data-table
-  data-table-virtual --> any-data-table
-  data-table-virtual-lazy --> any-data-table
-  tag-demo --> any-data-table
   style any-data-table fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

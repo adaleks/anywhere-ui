@@ -4,10 +4,12 @@ import { matchers, createConfig } from "@stencil/playwright";
 // stencil-specific assertions (toHaveClass, toHaveAttribute, ...)
 expect.extend(matchers);
 
-// The adapter derives "./www/build/<namespace>" from the www output target, but
-// the Stencil dev server serves the www directory as its root, so the entry
-// script is actually at "./build/<namespace>.esm.js".
-process.env.STENCIL_ENTRY_PATH ??= "./build/anywhere-ui";
+// The Stencil dev server serves the www directory as its root, so the entry
+// script is at "./build/<namespace>.esm.js". The adapter derives the path from
+// the production config, which has no www target (the showcase is built by
+// `stencil.showcase.config.ts`), so it is set after `createConfig()`.
+const STENCIL_ENTRY_PATH = "./build/anywhere-ui";
+process.env.STENCIL_ENTRY_PATH ??= STENCIL_ENTRY_PATH;
 
 export default createConfig({
   testDir: "./src",
@@ -35,4 +37,7 @@ export default createConfig({
     url: "http://127.0.0.1:3333/",
     timeout: 120_000,
   },
+}).then((config) => {
+  process.env.STENCIL_ENTRY_PATH = STENCIL_ENTRY_PATH;
+  return config;
 });

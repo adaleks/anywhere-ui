@@ -26,7 +26,13 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 - `packages/core/src/app/` — the showcase SPA: `App.js` (hand-written history router, legacy `#/` URLs redirect),
   `views/<Page>/<Page>.html|js`, `data/`, `services/`, `scss/` (compiled to `css/app.css`).
 - `packages/core/src/doc/docs.json` — generated API metadata consumed by the docs pages.
-- `packages/core/stencil.config.ts` — components, bundles, plugins, output targets, dev server.
+- `packages/core/stencil.config.ts` — the **library** build: components, bundles, plugins, `dist`,
+  docs and framework-binding output targets, dev server. Production builds leave the showcase demo
+  components (every tag under `src/components/app-showcase/**`, collected through `excludeComponents`)
+  out of `dist`, the collection and all bindings, so only `any-*` components are published; dev builds
+  (`npm start`, Playwright, Vitest) include everything and skip the binding targets.
+- `packages/core/stencil.showcase.config.ts` — the **showcase** build: the same config with every
+  component and only the `www` output target (deployed to GitHub Pages).
 - `packages/core/src/themes/` — SCSS themes; `src/global/` — global script.
 - `packages/core/www/` — build output of the showcase (git-ignored).
 
@@ -45,7 +51,8 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm install`                      | Install all workspaces                                                        |
 | `npm start`                        | `npm -w @anywhere-ui/core run start`: Stencil dev watch+serve on **http://127.0.0.1:3333** + `sass --watch` for the showcase CSS |
 | `npm run build`                    | `build.core` then `build.framework-bindings` (sequential per package)         |
-| `npm run build.core`               | `stencil build --docs` (production build; regenerates proxies, docs, readmes)  |
+| `npm run build.core`               | Library build (`stencil build --docs`: `dist`, proxies, docs, readmes) then `build.showcase` |
+| `npm run build.showcase`           | Production showcase site only (`stencil.showcase.config.ts` → `www/`)          |
 | `npm run build.framework-bindings` | Builds `@anywhere-ui/angular`, then `react`, then `vue`                        |
 | `npm run build.watch`              | Stencil dev watch+serve only                                                  |
 | `npm run build-doc-json`           | Regenerates `src/doc/docs.json`                                               |
@@ -120,7 +127,9 @@ This also applies to small or generated changes (changelog refreshes, version bu
 - `packages/react/src/components.ts`
 - `packages/vue/src/proxies.ts`
 
-Change the component sources or `stencil.config.ts` and rebuild instead.
+Change the component sources or `stencil.config.ts` and rebuild instead. `src/components.d.ts` lists
+every component (the showcase build runs last in `build.core` and the dev server writes the same
+file); the bindings list only `any-*` components, which `npm run audit:packages` checks in CI.
 
 ## Component conventions
 
@@ -236,8 +245,9 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `npm run test:e2e` (config in `packages/core/playwright.config.ts`, specs are `*.e2e.ts`).
   The config starts/reuses the Stencil dev server and the specs use `page.setContent()` plus locator
   assertions (`await expect(page.locator("any-x")).toHaveClass(/hydrated/)`).
-- Two adapter quirks are handled in `playwright.config.ts`: `STENCIL_ENTRY_PATH` is forced to
-  `./build/anywhere-ui` (the adapter derives `./www/build/…`, which the dev server does not serve) and
+- Two adapter quirks are handled in `playwright.config.ts`: `STENCIL_ENTRY_PATH` is set to
+  `./build/anywhere-ui` after `createConfig()` (the adapter derives it from the production library
+  config, which has no `www` target) and
   `use.baseURL` is `http://127.0.0.1:3333` (Stencil's default `devServer.address` is `0.0.0.0`, which a
   browser cannot load).
 - Playwright browsers: `npx playwright install chromium`. On this sandboxed machine set

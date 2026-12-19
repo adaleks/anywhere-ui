@@ -100,17 +100,6 @@ Type: `Promise<void>`
  - [any-data-table](../data-table)
  - [any-listbox](../listbox)
  - [any-tree](../tree)
- - [checkbox-basic](../app-showcase/pages/checkbox/checkbox-basic)
- - [checkbox-disabled](../app-showcase/pages/checkbox/checkbox-disabled)
- - [checkbox-dynamic](../app-showcase/pages/checkbox/checkbox-dynamic)
- - [checkbox-group](../app-showcase/pages/checkbox/checkbox-group)
- - [checkbox-indeterminate](../app-showcase/pages/checkbox/checkbox-indeterminate)
- - [checkbox-label](../app-showcase/pages/checkbox/checkbox-label)
- - [checkbox-pt-demo](../app-showcase/pages/checkbox/pt/checkbox-pt-demo)
- - [checkbox-readonly](../app-showcase/pages/checkbox/checkbox-readonly)
- - [data-table-density](../app-showcase/pages/data-table/data-table-density)
- - [data-table-footer](../app-showcase/pages/data-table/data-table-footer)
- - [data-table-select-all](../app-showcase/pages/data-table/data-table-select-all)
 
 ### Graph
 ```mermaid
@@ -118,17 +107,6 @@ graph TD;
   any-data-table --> any-checkbox
   any-listbox --> any-checkbox
   any-tree --> any-checkbox
-  checkbox-basic --> any-checkbox
-  checkbox-disabled --> any-checkbox
-  checkbox-dynamic --> any-checkbox
-  checkbox-group --> any-checkbox
-  checkbox-indeterminate --> any-checkbox
-  checkbox-label --> any-checkbox
-  checkbox-pt-demo --> any-checkbox
-  checkbox-readonly --> any-checkbox
-  data-table-density --> any-checkbox
-  data-table-footer --> any-checkbox
-  data-table-select-all --> any-checkbox
   style any-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

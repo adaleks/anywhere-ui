@@ -62,6 +62,36 @@ if (core.homepage !== "https://adaleks.github.io/anywhere-ui-showcase-production
   problems.push("core: homepage must point at the production showcase");
 }
 
+// Only the public `any-*` components may reach the published packages; the
+// showcase demos are excluded by `stencil.config.ts` (see #286).
+const publicTag = (tag) => tag.startsWith("any-");
+const bindingTags = [
+  ["react", "packages/react/src/components.ts", /tagName: '([a-z0-9-]+)'/g],
+  ["vue", "packages/vue/src/proxies.ts", /defineContainer<[^>]*>\('([a-z0-9-]+)'/g],
+  ["angular", "packages/angular/projects/anywhere-ui/src/lib/directives/proxies.ts", /selector: '([a-z0-9-]+)'/g],
+];
+for (const [name, file, pattern] of bindingTags) {
+  const tags = [...readFileSync(file, "utf8").matchAll(pattern)].map((match) => match[1]);
+  if (!tags.length) problems.push(`${name}: no component found in ${file}`);
+  const leaked = tags.filter((tag) => !publicTag(tag));
+  if (leaked.length) {
+    problems.push(`${name}: ${leaked.length} non-public component(s) in ${file} (${leaked.slice(0, 5).join(", ")}…); run npm run build.core`);
+  }
+}
+const directives = readFileSync("packages/angular/projects/anywhere-ui/src/lib/directives/index.ts", "utf8");
+const leakedDirectives = [...directives.matchAll(/d\.(\w+)/g)].map((match) => match[1]).filter((name) => !name.startsWith("Any"));
+if (leakedDirectives.length) {
+  problems.push(`angular: DIRECTIVES lists non-public components (${leakedDirectives.slice(0, 5).join(", ")}…)`);
+}
+// The built core package (only checked after a production build; the dev server
+// writes `dist/components` with every component, the collection only in production).
+const manifestPath = "packages/core/dist/collection/collection-manifest.json";
+if (existsSync(manifestPath)) {
+  const entries = JSON.parse(readFileSync(manifestPath, "utf8")).entries ?? [];
+  const leaked = entries.filter((entry) => entry.includes("app-showcase"));
+  if (leaked.length) problems.push(`core: dist/collection contains ${leaked.length} showcase component(s)`);
+}
+
 if (problems.length) {
   console.error(`[packages] ${problems.length} problem(s):`);
   for (const problem of problems) console.error(` - ${problem}`);

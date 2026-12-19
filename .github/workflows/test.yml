@@ -90,6 +90,9 @@ jobs:
       - name: Audit mobile tokens
         run: npm run audit:mobile
 
+      - name: Audit published package contents
+        run: npm run audit:packages
+
       - name: Build framework examples
         run: npm run build.examples.site
 

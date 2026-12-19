@@ -13,26 +13,6 @@
 | `textTitle` | `text-title` |             | `string` | `undefined` |
 
 
-## Dependencies
-
-### Depends on
-
-- [app-docsectiontext](../../../doc/app-docsectiontext)
-- [any-input-text](../../../../input-text)
-- [app-code](../../../doc/app-code)
-
-### Graph
-```mermaid
-graph TD;
-  input-text-icons --> app-docsectiontext
-  input-text-icons --> any-input-text
-  input-text-icons --> app-code
-  app-code --> any-button
-  any-button --> any-badge
-  any-button --> any-ripple-effect
-  style input-text-icons fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

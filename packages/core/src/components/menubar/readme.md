@@ -38,12 +38,6 @@ Menubar is a horizontal menu with nested submenus.
 
 ## Dependencies
 
-### Used by
-
- - [menubar-basic](../app-showcase/pages/menubar/menubar-basic)
- - [menubar-commands](../app-showcase/pages/menubar/menubar-commands)
- - [menubar-examples](../app-showcase/pages/menubar/menubar-examples)
-
 ### Depends on
 
 - [any-menu](../menu)
@@ -52,9 +46,6 @@ Menubar is a horizontal menu with nested submenus.
 ```mermaid
 graph TD;
   any-menubar --> any-menu
-  menubar-basic --> any-menubar
-  menubar-commands --> any-menubar
-  menubar-examples --> any-menubar
   style any-menubar fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -89,10 +89,6 @@ optional custom values and overlay navigation.
 
 ## Dependencies
 
-### Used by
-
- - [autocomplete-demo](../app-showcase/pages/autocomplete/autocomplete-demo)
-
 ### Depends on
 
 - [any-overlay](../overlay)
@@ -107,7 +103,6 @@ graph TD;
   any-listbox --> any-ripple-effect
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
-  autocomplete-demo --> any-autocomplete
   style any-autocomplete fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

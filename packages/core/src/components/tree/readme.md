@@ -34,13 +34,6 @@
 
 ## Dependencies
 
-### Used by
-
- - [tree-basic](../app-showcase/pages/tree/tree-basic)
- - [tree-checkbox](../app-showcase/pages/tree/tree-checkbox)
- - [tree-disabled](../app-showcase/pages/tree/tree-disabled)
- - [tree-selection](../app-showcase/pages/tree/tree-selection)
-
 ### Depends on
 
 - [any-checkbox](../checkbox)
@@ -49,10 +42,6 @@
 ```mermaid
 graph TD;
   any-tree --> any-checkbox
-  tree-basic --> any-tree
-  tree-checkbox --> any-tree
-  tree-disabled --> any-tree
-  tree-selection --> any-tree
   style any-tree fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

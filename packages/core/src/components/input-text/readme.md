@@ -112,19 +112,6 @@ The input element, or null if not found.
  - [any-data-table](../data-table)
  - [any-input-number](../input-number)
  - [any-listbox](../listbox)
- - [data-table-filtering](../app-showcase/pages/data-table/data-table-filtering)
- - [data-table-virtual](../app-showcase/pages/data-table/data-table-virtual)
- - [dialog-basic](../app-showcase/pages/dialog/dialog-basic)
- - [dialog-examples](../app-showcase/pages/dialog/dialog-examples)
- - [dialog-mobile](../app-showcase/pages/dialog/dialog-mobile)
- - [drawer-basic](../app-showcase/pages/drawer/drawer-basic)
- - [drawer-examples](../app-showcase/pages/drawer/drawer-examples)
- - [input-text-basic](../app-showcase/pages/input-text/input-text-basic)
- - [input-text-disabled](../app-showcase/pages/input-text/input-text-disabled)
- - [input-text-float-label](../app-showcase/pages/input-text/input-text-float-label)
- - [input-text-icons](../app-showcase/pages/input-text/input-text-icons)
- - [input-text-mobile](../app-showcase/pages/input-text/input-text-mobile)
- - [popover-examples](../app-showcase/pages/popover/popover-examples)
 
 ### Graph
 ```mermaid
@@ -132,19 +119,6 @@ graph TD;
   any-data-table --> any-input-text
   any-input-number --> any-input-text
   any-listbox --> any-input-text
-  data-table-filtering --> any-input-text
-  data-table-virtual --> any-input-text
-  dialog-basic --> any-input-text
-  dialog-examples --> any-input-text
-  dialog-mobile --> any-input-text
-  drawer-basic --> any-input-text
-  drawer-examples --> any-input-text
-  input-text-basic --> any-input-text
-  input-text-disabled --> any-input-text
-  input-text-float-label --> any-input-text
-  input-text-icons --> any-input-text
-  input-text-mobile --> any-input-text
-  popover-examples --> any-input-text
   style any-input-text fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

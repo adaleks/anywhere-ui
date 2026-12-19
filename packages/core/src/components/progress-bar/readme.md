@@ -25,27 +25,6 @@
 | `value`                | `value`                  | Current value.                            | `number`                           | `0`             |
 
 
-## Dependencies
-
-### Used by
-
- - [progress-bar-animated](../app-showcase/pages/progress-bar/progress-bar-animated)
- - [progress-bar-basic](../app-showcase/pages/progress-bar/progress-bar-basic)
- - [progress-bar-custom](../app-showcase/pages/progress-bar/progress-bar-custom)
- - [progress-bar-indeterminate](../app-showcase/pages/progress-bar/progress-bar-indeterminate)
- - [progress-bar-label](../app-showcase/pages/progress-bar/progress-bar-label)
-
-### Graph
-```mermaid
-graph TD;
-  progress-bar-animated --> any-progress-bar
-  progress-bar-basic --> any-progress-bar
-  progress-bar-custom --> any-progress-bar
-  progress-bar-indeterminate --> any-progress-bar
-  progress-bar-label --> any-progress-bar
-  style any-progress-bar fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

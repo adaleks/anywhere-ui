@@ -20,32 +20,6 @@
 | `"flag-#=item.value.countryCode#"` |             |
 
 
-## Dependencies
-
-### Depends on
-
-- [app-docsectiontext](../../../doc/app-docsectiontext)
-- [any-dropdown](../../../../dropdown)
-- [app-code](../../../doc/app-code)
-
-### Graph
-```mermaid
-graph TD;
-  dropdown-template --> app-docsectiontext
-  dropdown-template --> any-dropdown
-  dropdown-template --> app-code
-  any-dropdown --> any-overlay
-  any-dropdown --> any-listbox
-  any-listbox --> any-checkbox
-  any-listbox --> any-ripple-effect
-  any-listbox --> any-input-text
-  any-listbox --> any-virtual-scroller
-  app-code --> any-button
-  any-button --> any-badge
-  any-button --> any-ripple-effect
-  style dropdown-template fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

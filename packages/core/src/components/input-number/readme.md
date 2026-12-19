@@ -114,15 +114,6 @@ InputNumber is a component for numeric input, allowing users to input numeric va
 ### Used by
 
  - [any-data-table](../data-table)
- - [input-number-buttons](../app-showcase/pages/input-number/input-number-buttons)
- - [input-number-currency](../app-showcase/pages/input-number/input-number-currency)
- - [input-number-disabled](../app-showcase/pages/input-number/input-number-disabled)
- - [input-number-float-label](../app-showcase/pages/input-number/input-number-float-label)
- - [input-number-locale](../app-showcase/pages/input-number/input-number-locale)
- - [input-number-numeral](../app-showcase/pages/input-number/input-number-numeral)
- - [input-number-prefix-and-suffix](../app-showcase/pages/input-number/input-number-prefix-and-suffix)
- - [input-number-vertical](../app-showcase/pages/input-number/input-number-vertical)
- - [slider-demo](../app-showcase/pages/slider/slider-demo)
 
 ### Depends on
 
@@ -137,15 +128,6 @@ graph TD;
   any-button --> any-badge
   any-button --> any-ripple-effect
   any-data-table --> any-input-number
-  input-number-buttons --> any-input-number
-  input-number-currency --> any-input-number
-  input-number-disabled --> any-input-number
-  input-number-float-label --> any-input-number
-  input-number-locale --> any-input-number
-  input-number-numeral --> any-input-number
-  input-number-prefix-and-suffix --> any-input-number
-  input-number-vertical --> any-input-number
-  slider-demo --> any-input-number
   style any-input-number fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

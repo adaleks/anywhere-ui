@@ -32,14 +32,6 @@
 
 ## Dependencies
 
-### Used by
-
- - [confirm-dialog-basic](../app-showcase/pages/confirm-dialog/confirm-dialog-basic)
- - [confirm-dialog-controlled](../app-showcase/pages/confirm-dialog/confirm-dialog-controlled)
- - [confirm-dialog-danger](../app-showcase/pages/confirm-dialog/confirm-dialog-danger)
- - [confirm-dialog-labels](../app-showcase/pages/confirm-dialog/confirm-dialog-labels)
- - [confirm-dialog-mobile](../app-showcase/pages/confirm-dialog/confirm-dialog-mobile)
-
 ### Depends on
 
 - [any-dialog](../dialog)
@@ -53,11 +45,6 @@ graph TD;
   any-dialog --> any-overlay
   any-button --> any-badge
   any-button --> any-ripple-effect
-  confirm-dialog-basic --> any-confirm-dialog
-  confirm-dialog-controlled --> any-confirm-dialog
-  confirm-dialog-danger --> any-confirm-dialog
-  confirm-dialog-labels --> any-confirm-dialog
-  confirm-dialog-mobile --> any-confirm-dialog
   style any-confirm-dialog fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
