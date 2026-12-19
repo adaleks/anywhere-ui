@@ -97,7 +97,7 @@ const sheetBottom = async (page: Page) => {
 test.describe("any-dialog mobile", () => {
   test("opens a bottom sheet with the header, close button and a pinned footer", async ({ page }) => {
     await setup(page);
-    expect(await deviceModeOf(page, "#dialog")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#dialog")).toBe("mobile");
     await open(page);
     await expect(page.locator("#dialog .any-overlay-sheet-title")).toHaveText("Edit profile");
     await expect(page.locator("#dialog .any-overlay-sheet-close")).toBeVisible();
@@ -278,6 +278,6 @@ test.describe("any-dialog mobile", () => {
     await page.locator("#opener").tap();
     await expect(page.locator("#dialog .any-dialog")).toBeVisible();
     await expect(page.locator("#dialog any-overlay")).toHaveCount(0);
-    expect(await deviceModeOf(page, "#dialog")).toBe("desktop");
+    await expect.poll(() => deviceModeOf(page, "#dialog")).toBe("desktop");
   });
 });

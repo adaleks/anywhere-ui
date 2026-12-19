@@ -42,7 +42,7 @@ const expectClosed = async (page: Page) => {
 test.describe("any-confirm-dialog mobile", () => {
   test("opens a bottom sheet with full-width actions side by side", async ({ page }) => {
     await setup(page);
-    expect(await deviceModeOf(page, "#confirm")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#confirm")).toBe("mobile");
     await open(page);
     await expect(page.locator("#confirm .any-overlay-sheet-title")).toHaveText("Delete file?");
     await expect(page.locator("#confirm any-dialog p")).toHaveText("This cannot be undone.");

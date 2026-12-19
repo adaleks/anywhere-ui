@@ -36,7 +36,7 @@ const setup = async (page: Page, html: string) => {
 test.describe("any-input-textarea mobile", () => {
   test("uses the touch sizes, 16px text and a taller line height", async ({ page }) => {
     await setup(page, `<any-input-textarea id="note" rows="1"></any-input-textarea>`);
-    expect(await deviceModeOf(page, "#note")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#note")).toBe("mobile");
     const note = await metrics(page, "#note");
     expect(note.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
     expect(note.fontSize).toBe("16px");
@@ -78,7 +78,7 @@ test.describe("any-input-textarea mobile", () => {
       page,
       `<form device-mode="desktop"><any-input-textarea id="inherited" rows="1"></any-input-textarea></form>`
     );
-    expect(await deviceModeOf(page, "#inherited")).toBe("desktop");
+    await expect.poll(() => deviceModeOf(page, "#inherited")).toBe("desktop");
     expect((await metrics(page, "#inherited")).lineHeight).not.toBe("24px");
     expect((await metrics(page, "#inherited")).height).toBeLessThan(TOUCH_TARGET);
   });
@@ -96,7 +96,7 @@ test.describe("any-input-textarea mobile", () => {
     });
     await expect(page.locator("#pt textarea")).toHaveAttribute("data-mode", "mobile");
 
-    expect(await deviceModeOf(page, "#plain")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#plain")).toBe("mobile");
     const plain = await metrics(page, "#plain");
     expect(plain.minHeight).not.toBe(`${TOUCH_TARGET}px`);
     expect(plain.lineHeight).not.toBe("24px");

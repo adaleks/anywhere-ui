@@ -2,7 +2,7 @@ import { App, Plugin } from "vue";
 import { AnywhereUIConfig } from "@anywhere-ui/core";
 // import { initialize } from "@anywhere-ui/core";
 import { setupConfig } from "@anywhere-ui/core";
-import { applyPolyfills, defineCustomElements } from "@anywhere-ui/core/loader";
+import { defineCustomElements } from "@anywhere-ui/core/loader";
 
 /**
  * We need to make sure that the web component fires an event
@@ -39,13 +39,12 @@ export const AnywhereUIVue: Plugin = {
     const { ael, rel, ce } = getHelperFunctions();
     if (win && typeof (document as any) !== "undefined") {
       document.documentElement.classList.add("any-ce");
-      applyPolyfills().then(() => {
-        return defineCustomElements(win, {
-          syncQueue: true,
-          ael: ael,
-          rel: rel,
-          // _ce: ce,
-        });
+      // ES2017+ only: the loader has no polyfills to apply any more (no ES5 build)
+      defineCustomElements(win, {
+        syncQueue: true,
+        ael: ael,
+        rel: rel,
+        // _ce: ce,
       });
     }
 

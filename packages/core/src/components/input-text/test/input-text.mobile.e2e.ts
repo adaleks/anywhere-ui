@@ -40,7 +40,7 @@ test.describe("any-input-text mobile", () => {
       page,
       `<any-input-text id="email" label="Email" helper-text="We only use it to sign you in."></any-input-text>`
     );
-    expect(await deviceModeOf(page, "#email")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#email")).toBe("mobile");
     const email = await metrics(page, "#email");
     expect(email.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
     // 16px keeps iOS Safari from zooming into the focused field.
@@ -94,8 +94,8 @@ test.describe("any-input-text mobile", () => {
       `<any-input-text id="own" device-mode="desktop"></any-input-text>
        <form device-mode="desktop"><any-input-text id="inherited"></any-input-text></form>`
     );
-    expect(await deviceModeOf(page, "#own")).toBe("desktop");
-    expect(await deviceModeOf(page, "#inherited")).toBe("desktop");
+    await expect.poll(() => deviceModeOf(page, "#own")).toBe("desktop");
+    await expect.poll(() => deviceModeOf(page, "#inherited")).toBe("desktop");
     expect((await metrics(page, "#own")).height).toBeLessThan(TOUCH_TARGET);
     expect((await metrics(page, "#inherited")).height).toBeLessThan(TOUCH_TARGET);
   });
@@ -113,7 +113,7 @@ test.describe("any-input-text mobile", () => {
     });
     await expect(page.locator("#pt input")).toHaveAttribute("data-mode", "mobile");
 
-    expect(await deviceModeOf(page, "#plain")).toBe("mobile");
+    await expect.poll(() => deviceModeOf(page, "#plain")).toBe("mobile");
     expect((await metrics(page, "#plain")).minHeight).not.toBe(`${TOUCH_TARGET}px`);
   });
 });

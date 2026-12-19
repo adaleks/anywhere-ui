@@ -125,7 +125,6 @@ export const config: Config = {
   taskQueue: "async",
   globalStyle: "src/themes/anywhere.global.scss",
   globalScript: "src/global/anywhere-global.ts",
-  buildEs5: "prod",
   sourceMap: false,
   extras: {
     initializeNextTick: true,
@@ -183,6 +182,9 @@ export const config: Config = {
           {
             type: "dist" as const,
             esmLoaderPath: "../loader",
+            // classic-script CDN entry `dist/anywhere-ui/anywhere-ui.js` (dest is relative to the
+            // build dir; the ES5 build that used to provide it is gone)
+            copy: [{ src: "../cdn/anywhere-ui.js", dest: "anywhere-ui.js" }],
           },
         ]),
 

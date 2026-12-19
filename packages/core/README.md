@@ -41,7 +41,7 @@ Load the compiled bundle from a CDN:
 ```html
 <html>
   <head>
-    <script src="https://unpkg.com/@anywhere-ui/core@latest/dist/anywhere-ui/anywhere-ui.js"></script>
+    <script type="module" src="https://unpkg.com/@anywhere-ui/core@latest/dist/anywhere-ui/anywhere-ui.esm.js"></script>
     <link
       href="https://unpkg.com/@anywhere-ui/core@latest/dist/anywhere-ui/anywhere-ui.css"
       rel="stylesheet"
@@ -52,6 +52,10 @@ Load the compiled bundle from a CDN:
   </body>
 </html>
 ```
+
+The library targets browsers with native ES modules and custom elements; there is no ES5 build.
+The classic `<script src=".../dist/anywhere-ui/anywhere-ui.js">` tag keeps working: it loads the
+module build for you.
 
 Or register the custom elements through the loader:
 
