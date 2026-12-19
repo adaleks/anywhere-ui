@@ -131,6 +131,15 @@ Change the component sources or `stencil.config.ts` and rebuild instead. `src/co
 every component (the showcase build runs last in `build.core` and the dev server writes the same
 file); the bindings list only `any-*` components, which `npm run audit:packages` checks in CI.
 
+## Package contents and size budget
+
+- Only ES2017+ output is built (no `buildEs5`; Stencil 4 dropped the legacy browsers). The classic
+  CDN entry `dist/anywhere-ui/anywhere-ui.js` (the `unpkg` file) is a small shim from
+  `packages/core/cdn/` that loads `anywhere-ui.esm.js` as a module.
+- `npm run audit:packages` runs `npm pack --dry-run` for `@anywhere-ui/core` after a build and fails
+  above the budget in `scripts/audit-packages.mjs` (tarball, unpacked size, file count). When a change
+  legitimately needs more, raise the budget in that PR and say why in the PR text.
+
 ## Component conventions
 
 - Tag `any-<name>`, `shadow: true`, `styleUrl: "<name>.scss"`, class `Any<Name>`, root wrapper

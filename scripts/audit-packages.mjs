@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
 const packages = [
@@ -86,10 +87,35 @@ if (leakedDirectives.length) {
 // The built core package (only checked after a production build; the dev server
 // writes `dist/components` with every component, the collection only in production).
 const manifestPath = "packages/core/dist/collection/collection-manifest.json";
+let packSummary = "";
 if (existsSync(manifestPath)) {
   const entries = JSON.parse(readFileSync(manifestPath, "utf8")).entries ?? [];
   const leaked = entries.filter((entry) => entry.includes("app-showcase"));
   if (leaked.length) problems.push(`core: dist/collection contains ${leaked.length} showcase component(s)`);
+
+  // Size budget of the published core package (`npm pack --dry-run`). Measured after
+  // #286/#287 at 1.43 MB tarball, 8.81 MB unpacked and 585 files, plus ~15% headroom.
+  // Raise it deliberately, in the PR that needs it and with the reason in the PR text.
+  const budget = { size: 1.65, unpackedSize: 10.2, entryCount: 680 };
+  // run npm's own CLI through node (npm_execpath is set by npm run), so no shell is needed on Windows
+  const packArgs = ["pack", "--dry-run", "--json", "--ignore-scripts"];
+  const npmCli = process.env.npm_execpath;
+  const [pack] = JSON.parse(
+    execFileSync(npmCli ? process.execPath : "npm", npmCli ? [npmCli, ...packArgs] : packArgs, {
+      cwd: "packages/core",
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }),
+  );
+  const mb = (bytes) => bytes / 1024 / 1024;
+  const measured = { size: mb(pack.size), unpackedSize: mb(pack.unpackedSize), entryCount: pack.entryCount };
+  const labels = { size: "tarball MB", unpackedSize: "unpacked MB", entryCount: "files" };
+  for (const key of Object.keys(budget)) {
+    if (measured[key] > budget[key]) {
+      problems.push(`core: ${labels[key]} ${key === "entryCount" ? measured[key] : measured[key].toFixed(2)} exceeds the budget of ${budget[key]}`);
+    }
+  }
+  packSummary = `; core ${measured.size.toFixed(2)} MB tarball, ${measured.unpackedSize.toFixed(2)} MB unpacked, ${measured.entryCount} files`;
 }
 
 if (problems.length) {
@@ -97,4 +123,4 @@ if (problems.length) {
   for (const problem of problems) console.error(` - ${problem}`);
   process.exit(1);
 }
-console.log(`[packages] OK: ${packages.length} package READMEs and metadata`);
+console.log(`[packages] OK: ${packages.length} package READMEs and metadata${packSummary}`);
