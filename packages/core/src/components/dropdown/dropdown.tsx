@@ -12,7 +12,7 @@ import {
   Host,
   Method,
 } from "@stencil/core";
-import _ from "lodash";
+import { isEmpty, isEqual } from "../../utils/lang";
 import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
 import { findAndReplaceInnerHtml, get } from "../../utils/utils";
@@ -289,7 +289,7 @@ export class AnyDropdown {
     // console.debug("The new value of DropDown is: ", newValue, oldValue);
     if (this.options) {
       this.selectedItem = this.options.find((x) =>
-        _.isEqual(x.value, this.value)
+        isEqual(x.value, this.value)
       );
       if (this.selectedItem && this.showClear) {
         const dropdownClearElement = this.element.shadowRoot.querySelector(
@@ -432,7 +432,7 @@ export class AnyDropdown {
     this.loadIcons();
     if (this.value) {
       this.selectedItem = this.options.find((x) =>
-        _.isEqual(x.value, this.value)
+        isEqual(x.value, this.value)
       );
     }
   }
@@ -523,7 +523,7 @@ export class AnyDropdown {
     // The inner listbox's event is composed: keep it inside, the dropdown
     // emits its own valueChange below.
     event.stopPropagation();
-    if (!event.detail.value || _.isEmpty(event.detail.originalEvent)) return;
+    if (!event.detail.value || isEmpty(event.detail.originalEvent)) return;
     const label = event.detail.originalEvent.currentTarget.ariaLabel;
     const labelEl = this.element.shadowRoot.querySelector(
       ".any-dropdown-label"
@@ -607,7 +607,7 @@ export class AnyDropdown {
     );
     if (!options.length) return;
     const index = options.findIndex((option) =>
-      _.isEqual(this.optionValueOf(option), this.value)
+      isEqual(this.optionValueOf(option), this.value)
     );
     const nextIndex =
       index < 0

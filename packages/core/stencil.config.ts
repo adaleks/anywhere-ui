@@ -13,8 +13,8 @@ import { typesOutputTarget } from "@stencil/types-output-target";
 import { readdirSync, readFileSync } from "fs";
 import { join } from "path";
 
-// Dev builds only need the showcase; keep the production `dist` output (and its
-// lazy loader chunks) so the framework examples can run at the same time.
+// Dev builds only need the showcase (`www`); they leave the production `dist`
+// output alone so the framework examples can run at the same time.
 const isDevBuild = process.argv.includes("--dev");
 
 // The showcase demo components (`src/components/app-showcase/**`) are compiled
@@ -168,17 +168,18 @@ export const config: Config = {
       type: "docs-json",
       file: "src/doc/docs.json",
     },
-    {
-      type: "dist-custom-elements",
-      generateTypeDeclarations: true,
-      customElementsExportBehavior: "bundle",
-      externalRuntime: false,
-      // keep the production custom-elements output when running the dev server
-      empty: !isDevBuild,
-    },
+    // Dev builds (dev server, `stencil-test`) write neither `dist` nor
+    // `dist/components`: they include the showcase demos and would leave them in
+    // the package folder. `dist` always holds the last production build.
     ...(isDevBuild
       ? []
       : [
+          {
+            type: "dist-custom-elements" as const,
+            generateTypeDeclarations: true,
+            customElementsExportBehavior: "bundle" as const,
+            externalRuntime: false,
+          },
           {
             type: "dist" as const,
             esmLoaderPath: "../loader",

@@ -12,7 +12,7 @@ import {
   Fragment,
 } from "@stencil/core";
 import { config } from "../../global/config";
-import _ from "lodash";
+import { isEmpty, isEqual } from "../../utils/lang";
 import { SelectChangeEventDetail } from "./listbox-interface";
 import { watchForOptions } from "../../utils/watch-options";
 import { findAndReplaceInnerHtml, get } from "../../utils/utils";
@@ -271,7 +271,7 @@ export class AnyListbox {
         value: newValue,
       });
     }
-    if (this.virtualScroll && _.isEmpty(newValue)) this.onClusterChanged();
+    if (this.virtualScroll && isEmpty(newValue)) this.onClusterChanged();
   }
 
   get optionsToRender(): any[] {
@@ -392,7 +392,7 @@ export class AnyListbox {
       this.setSelectedVirtualOptionSingle(value);
     }
 
-    if (!_.isEqual(value, this.value)) {
+    if (!isEqual(value, this.value)) {
       this.itemPointerEvent = event;
       this.value = value;
     }
@@ -475,7 +475,7 @@ export class AnyListbox {
   }
 
   private setSelectedVirtualOptionSingle(value: any) {
-    const selected = this._options.find((x: any) => _.isEqual(x.value, value));
+    const selected = this._options.find((x: any) => isEqual(x.value, value));
     let selectedElement = this.element.shadowRoot.querySelector(
       ".any-listbox-item.any-highlight"
     ) as HTMLElement;

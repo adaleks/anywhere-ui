@@ -94,9 +94,9 @@ if (existsSync(manifestPath)) {
   if (leaked.length) problems.push(`core: dist/collection contains ${leaked.length} showcase component(s)`);
 
   // Size budget of the published core package (`npm pack --dry-run`). Measured after
-  // #286/#287 at 1.43 MB tarball, 8.81 MB unpacked and 585 files, plus ~15% headroom.
+  // #286/#287/#294 at 1.20 MB tarball, 7.58 MB unpacked and 589 files, plus ~15% headroom.
   // Raise it deliberately, in the PR that needs it and with the reason in the PR text.
-  const budget = { size: 1.65, unpackedSize: 10.2, entryCount: 680 };
+  const budget = { size: 1.4, unpackedSize: 8.7, entryCount: 680 };
   // run npm's own CLI through node (npm_execpath is set by npm run), so no shell is needed on Windows
   const packArgs = ["pack", "--dry-run", "--json", "--ignore-scripts"];
   const npmCli = process.env.npm_execpath;

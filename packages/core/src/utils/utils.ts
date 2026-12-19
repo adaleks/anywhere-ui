@@ -1,4 +1,4 @@
-import _ from "lodash";
+import { isEmpty } from "./lang";
 
 export const findAndReplaceInnerHtml = (
   node: HTMLElement | string,
@@ -16,7 +16,7 @@ export const findAndReplaceInnerHtml = (
     itemKeys = clonedNode.innerHTML.match(/(?<=#=item.\s*).*?(?=\s*#)/gs);
     replacedHTML = clonedNode.innerHTML;
   }
-  if (!_.isEmpty(itemKeys)) {
+  if (!isEmpty(itemKeys)) {
     itemKeys.forEach((a) => {
       replacedHTML = replacedHTML.replace(
         /#=item.[\s\S]*?#/,
