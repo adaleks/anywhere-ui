@@ -38,7 +38,8 @@
   "scripts": {
     "prestart": "node scripts/sync-app-version.mjs",
     "prebuild": "node scripts/sync-app-version.mjs",
-    "build": "stencil build --docs",
+    "build": "stencil build --docs && npm run build.showcase",
+    "build.showcase": "stencil build --config stencil.showcase.config.ts",
     "build-doc-json": "stencil build --docs-json src/doc/docs.json",
     "build.watch": "stencil build --dev --watch --serve",
     "build-prerender": "stencil build --prerender",

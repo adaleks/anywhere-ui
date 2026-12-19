@@ -112,14 +112,6 @@ Type: `Promise<void>`
 ### Used by
 
  - [any-data-table](../data-table)
- - [date-picker-basic](../app-showcase/pages/date-picker/date-picker-basic)
- - [date-picker-disabled](../app-showcase/pages/date-picker/date-picker-disabled)
- - [date-picker-footer](../app-showcase/pages/date-picker/date-picker-footer)
- - [date-picker-locale](../app-showcase/pages/date-picker/date-picker-locale)
- - [date-picker-minmax](../app-showcase/pages/date-picker/date-picker-minmax)
- - [date-picker-p0-demo](../app-showcase/pages/date-picker/date-picker-p0-demo)
- - [date-picker-p1-demo](../app-showcase/pages/date-picker/date-picker-p1-demo)
- - [date-picker-range](../app-showcase/pages/date-picker/date-picker-range)
 
 ### Depends on
 
@@ -130,14 +122,6 @@ Type: `Promise<void>`
 graph TD;
   any-date-picker --> any-overlay
   any-data-table --> any-date-picker
-  date-picker-basic --> any-date-picker
-  date-picker-disabled --> any-date-picker
-  date-picker-footer --> any-date-picker
-  date-picker-locale --> any-date-picker
-  date-picker-minmax --> any-date-picker
-  date-picker-p0-demo --> any-date-picker
-  date-picker-p1-demo --> any-date-picker
-  date-picker-range --> any-date-picker
   style any-date-picker fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

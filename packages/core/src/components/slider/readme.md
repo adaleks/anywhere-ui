@@ -89,19 +89,6 @@ Type: `Promise<void>`
 | `--sliderVerticalHeight` | Height of a vertical slider.     |
 
 
-## Dependencies
-
-### Used by
-
- - [slider-demo](../app-showcase/pages/slider/slider-demo)
-
-### Graph
-```mermaid
-graph TD;
-  slider-demo --> any-slider
-  style any-slider fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

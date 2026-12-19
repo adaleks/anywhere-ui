@@ -122,13 +122,6 @@ Type: `Promise<void>`
  - [any-data-table](../data-table)
  - [any-dropdown](../dropdown)
  - [any-multiselect](../multiselect)
- - [listbox-basic](../app-showcase/pages/listbox/listbox-basic)
- - [listbox-disabled](../app-showcase/pages/listbox/listbox-disabled)
- - [listbox-filter](../app-showcase/pages/listbox/listbox-filter)
- - [listbox-grouping](../app-showcase/pages/listbox/listbox-grouping)
- - [listbox-multiple](../app-showcase/pages/listbox/listbox-multiple)
- - [listbox-template](../app-showcase/pages/listbox/listbox-template)
- - [listbox-virtual-scroll](../app-showcase/pages/listbox/listbox-virtual-scroll)
 
 ### Depends on
 
@@ -148,13 +141,6 @@ graph TD;
   any-data-table --> any-listbox
   any-dropdown --> any-listbox
   any-multiselect --> any-listbox
-  listbox-basic --> any-listbox
-  listbox-disabled --> any-listbox
-  listbox-filter --> any-listbox
-  listbox-grouping --> any-listbox
-  listbox-multiple --> any-listbox
-  listbox-template --> any-listbox
-  listbox-virtual-scroll --> any-listbox
   style any-listbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

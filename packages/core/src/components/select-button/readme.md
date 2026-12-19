@@ -79,15 +79,6 @@ Type: `Promise<void>`
 
 ## Dependencies
 
-### Used by
-
- - [app-device-preview](../app-showcase/doc/app-device-preview)
- - [data-table-density](../app-showcase/pages/data-table/data-table-density)
- - [data-table-edit-states](../app-showcase/pages/data-table/data-table-edit-states)
- - [data-table-resize](../app-showcase/pages/data-table/data-table-resize)
- - [select-button-demo](../app-showcase/pages/select-button/select-button-demo)
- - [tag-demo](../app-showcase/pages/tag/tag-demo)
-
 ### Depends on
 
 - [any-toggle-button](../toggle-button)
@@ -96,12 +87,6 @@ Type: `Promise<void>`
 ```mermaid
 graph TD;
   any-select-button --> any-toggle-button
-  app-device-preview --> any-select-button
-  data-table-density --> any-select-button
-  data-table-edit-states --> any-select-button
-  data-table-resize --> any-select-button
-  select-button-demo --> any-select-button
-  tag-demo --> any-select-button
   style any-select-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -126,13 +126,6 @@ Type: `Promise<void>`
 ### Used by
 
  - [any-data-table](../data-table)
- - [dropdown-basic](../app-showcase/pages/dropdown/dropdown-basic)
- - [dropdown-disabled](../app-showcase/pages/dropdown/dropdown-disabled)
- - [dropdown-filter](../app-showcase/pages/dropdown/dropdown-filter)
- - [dropdown-mobile](../app-showcase/pages/dropdown/dropdown-mobile)
- - [dropdown-template](../app-showcase/pages/dropdown/dropdown-template)
- - [dropdown-virtual-scroll](../app-showcase/pages/dropdown/dropdown-virtual-scroll)
- - [vs-prepopulated](../app-showcase/pages/virtual-scroller/vs-prepopulated)
 
 ### Depends on
 
@@ -149,13 +142,6 @@ graph TD;
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
   any-data-table --> any-dropdown
-  dropdown-basic --> any-dropdown
-  dropdown-disabled --> any-dropdown
-  dropdown-filter --> any-dropdown
-  dropdown-mobile --> any-dropdown
-  dropdown-template --> any-dropdown
-  dropdown-virtual-scroll --> any-dropdown
-  vs-prepopulated --> any-dropdown
   style any-dropdown fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

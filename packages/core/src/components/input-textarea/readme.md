@@ -101,27 +101,6 @@ Type: `Promise<void>`
 | `--inputTransition`           | The transition effect for the input field, involving border color and box shadow, using the --transitionDuration variable. |
 
 
-## Dependencies
-
-### Used by
-
- - [input-textarea-auto-resize](../app-showcase/pages/input-textarea/input-textarea-auto-resize)
- - [input-textarea-basic](../app-showcase/pages/input-textarea/input-textarea-basic)
- - [input-textarea-disabled](../app-showcase/pages/input-textarea/input-textarea-disabled)
- - [input-textarea-float-label](../app-showcase/pages/input-textarea/input-textarea-float-label)
- - [input-textarea-mobile](../app-showcase/pages/input-textarea/input-textarea-mobile)
-
-### Graph
-```mermaid
-graph TD;
-  input-textarea-auto-resize --> any-input-textarea
-  input-textarea-basic --> any-input-textarea
-  input-textarea-disabled --> any-input-textarea
-  input-textarea-float-label --> any-input-textarea
-  input-textarea-mobile --> any-input-textarea
-  style any-input-textarea fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

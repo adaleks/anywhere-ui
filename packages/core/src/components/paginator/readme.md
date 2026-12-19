@@ -38,21 +38,11 @@
 ### Used by
 
  - [any-data-table](../data-table)
- - [paginator-basic](../app-showcase/pages/paginator/paginator-basic)
- - [paginator-controlled](../app-showcase/pages/paginator/paginator-controlled)
- - [paginator-disabled](../app-showcase/pages/paginator/paginator-disabled)
- - [paginator-report](../app-showcase/pages/paginator/paginator-report)
- - [paginator-rows](../app-showcase/pages/paginator/paginator-rows)
 
 ### Graph
 ```mermaid
 graph TD;
   any-data-table --> any-paginator
-  paginator-basic --> any-paginator
-  paginator-controlled --> any-paginator
-  paginator-disabled --> any-paginator
-  paginator-report --> any-paginator
-  paginator-rows --> any-paginator
   style any-paginator fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

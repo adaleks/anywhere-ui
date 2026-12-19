@@ -52,19 +52,6 @@ Tag is a small label that shows a status or a category.
 | `--tagTextColor`    | Text color of the tag.                   |
 
 
-## Dependencies
-
-### Used by
-
- - [tag-demo](../app-showcase/pages/tag/tag-demo)
-
-### Graph
-```mermaid
-graph TD;
-  tag-demo --> any-tag
-  style any-tag fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

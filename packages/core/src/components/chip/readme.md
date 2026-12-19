@@ -73,14 +73,12 @@ optionally with an icon or image and a remove action.
 
  - [any-data-table](../data-table)
  - [any-multiselect](../multiselect)
- - [chip-demo](../app-showcase/pages/chip/chip-demo)
 
 ### Graph
 ```mermaid
 graph TD;
   any-data-table --> any-chip
   any-multiselect --> any-chip
-  chip-demo --> any-chip
   style any-chip fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

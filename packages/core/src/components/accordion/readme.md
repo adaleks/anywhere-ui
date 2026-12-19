@@ -44,25 +44,6 @@
 | `"toggleIcon"` |             |
 
 
-## Dependencies
-
-### Used by
-
- - [accordion-basic](../app-showcase/pages/accordion/accordion-basic)
- - [accordion-collapsible](../app-showcase/pages/accordion/accordion-collapsible)
- - [accordion-disabled](../app-showcase/pages/accordion/accordion-disabled)
- - [accordion-multiple](../app-showcase/pages/accordion/accordion-multiple)
-
-### Graph
-```mermaid
-graph TD;
-  accordion-basic --> any-accordion-panel
-  accordion-collapsible --> any-accordion-panel
-  accordion-disabled --> any-accordion-panel
-  accordion-multiple --> any-accordion-panel
-  style any-accordion-panel fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

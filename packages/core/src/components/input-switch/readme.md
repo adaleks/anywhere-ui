@@ -69,25 +69,6 @@ InputSwitch is used to select a boolean value.
 | `--inputSwitchWidth`              | The width of the input switch.                                                                                           |
 
 
-## Dependencies
-
-### Used by
-
- - [app-config](../app-showcase/config/app-config)
- - [input-switch-basic](../app-showcase/pages/input-switch/input-switch-basic)
- - [input-switch-disabled](../app-showcase/pages/input-switch/input-switch-disabled)
- - [input-switch-preselection](../app-showcase/pages/input-switch/input-switch-preselection)
-
-### Graph
-```mermaid
-graph TD;
-  app-config --> any-input-switch
-  input-switch-basic --> any-input-switch
-  input-switch-disabled --> any-input-switch
-  input-switch-preselection --> any-input-switch
-  style any-input-switch fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

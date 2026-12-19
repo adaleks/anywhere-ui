@@ -95,13 +95,11 @@ Type: `Promise<void>`
 ### Used by
 
  - [any-select-button](../select-button)
- - [toggle-button-demo](../app-showcase/pages/toggle-button/toggle-button-demo)
 
 ### Graph
 ```mermaid
 graph TD;
   any-select-button --> any-toggle-button
-  toggle-button-demo --> any-toggle-button
   style any-toggle-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

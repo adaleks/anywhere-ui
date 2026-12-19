@@ -27,19 +27,11 @@
 ### Used by
 
  - [any-data-table](../data-table)
- - [skeleton-animation](../app-showcase/pages/skeleton/skeleton-animation)
- - [skeleton-basic](../app-showcase/pages/skeleton/skeleton-basic)
- - [skeleton-shapes](../app-showcase/pages/skeleton/skeleton-shapes)
- - [skeleton-sizes](../app-showcase/pages/skeleton/skeleton-sizes)
 
 ### Graph
 ```mermaid
 graph TD;
   any-data-table --> any-skeleton
-  skeleton-animation --> any-skeleton
-  skeleton-basic --> any-skeleton
-  skeleton-shapes --> any-skeleton
-  skeleton-sizes --> any-skeleton
   style any-skeleton fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

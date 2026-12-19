@@ -13,30 +13,6 @@
 | `textTitle` | `text-title` |             | `string` | `undefined` |
 
 
-## Dependencies
-
-### Depends on
-
-- [app-docsectiontext](../../../doc/app-docsectiontext)
-- [any-listbox](../../../../listbox)
-- [app-code](../../../doc/app-code)
-
-### Graph
-```mermaid
-graph TD;
-  listbox-multiple --> app-docsectiontext
-  listbox-multiple --> any-listbox
-  listbox-multiple --> app-code
-  any-listbox --> any-checkbox
-  any-listbox --> any-ripple-effect
-  any-listbox --> any-input-text
-  any-listbox --> any-virtual-scroller
-  app-code --> any-button
-  any-button --> any-badge
-  any-button --> any-ripple-effect
-  style listbox-multiple fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

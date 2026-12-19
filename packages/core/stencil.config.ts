@@ -10,10 +10,28 @@ import {
 } from "@stencil/vue-output-target";
 import { reactOutputTarget } from "@stencil/react-output-target";
 import { typesOutputTarget } from "@stencil/types-output-target";
+import { readdirSync, readFileSync } from "fs";
+import { join } from "path";
 
 // Dev builds only need the showcase; keep the production `dist` output (and its
 // lazy loader chunks) so the framework examples can run at the same time.
 const isDevBuild = process.argv.includes("--dev");
+
+// The showcase demo components (`src/components/app-showcase/**`) are compiled
+// with the library, but they are not part of the published packages. Production
+// builds of this config leave them out of `dist`, the docs and every framework
+// binding; `stencil.showcase.config.ts` builds the `www` site with them.
+// Dev builds (`npm start`, Playwright) always include every component.
+const showcaseDir = join(__dirname, "src/components/app-showcase");
+const collectTags = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return collectTags(path);
+    if (!/\.tsx$/.test(entry.name) || /\.(spec|e2e)\.tsx$/.test(entry.name)) return [];
+    const tag = /@Component\(\s*\{[^}]*?\btag:\s*["']([a-z0-9-]+)["']/s.exec(readFileSync(path, "utf8"));
+    return tag ? [tag[1]] : [];
+  });
+export const showcaseTags = collectTags(showcaseDir).sort();
 
 const angularValueAccessorBindings: ValueAccessorConfig[] = [
   {
@@ -83,6 +101,24 @@ const vueComponentModels: ComponentModelConfig[] = [
   },
 ];
 
+// The showcase site (dev server and `stencil.showcase.config.ts`).
+export const showcaseOutputTarget = {
+  type: "www" as const,
+  serviceWorker: null, // disable service workers
+  empty: false,
+  baseUrl: "http://localhost:3333",
+  copy: [
+    { src: "assets" },
+    { src: "app" },
+    { src: "docs/SHOWCASE_README.md", dest: "README.md" },
+    { src: "docs/SHOWCASE_LICENSE", dest: "LICENSE" },
+    {
+      src: "../../../node_modules/@anywhere-ui/flex/anywhere-flex.css",
+      dest: "assets/css/anywhere-flex.css",
+    },
+  ],
+};
+
 export const config: Config = {
   autoprefixCss: true,
   namespace: "anywhere-ui",
@@ -124,6 +160,7 @@ export const config: Config = {
       silenceDeprecations: ["import"],
     }),
   ],
+  excludeComponents: showcaseTags,
   outputTargets: [
     // {
     //   type: "dist-hydrate-script",
@@ -153,43 +190,35 @@ export const config: Config = {
       type: "docs-readme",
       footer: "*Built with love by **AdaleksTech!***",
     },
-    {
-      type: "www",
-      serviceWorker: null, // disable service workers
-      empty: false,
-      baseUrl: "http://localhost:3333",
-      copy: [
-        { src: "assets" },
-        { src: "app" },
-        { src: "docs/SHOWCASE_README.md", dest: "README.md" },
-        { src: "docs/SHOWCASE_LICENSE", dest: "LICENSE" },
-        {
-          src: "../../../node_modules/@anywhere-ui/flex/anywhere-flex.css",
-          dest: "assets/css/anywhere-flex.css",
-        },
-      ],
-    },
-    angularOutputTarget({
-      componentCorePackage: "@anywhere-ui/core",
-      directivesProxyFile:
-        "../angular/projects/anywhere-ui/src/lib/directives/proxies.ts",
-      directivesArrayFile:
-        "../angular/projects/anywhere-ui/src/lib/directives/index.ts",
-      valueAccessorConfigs: angularValueAccessorBindings,
-      outputType: "component",
-    }),
-    vueOutputTarget({
-      componentCorePackage: "@anywhere-ui/core",
-      proxiesFile: "../vue/src/proxies.ts",
-      componentModels: vueComponentModels,
-      excludeComponents: ["any-overlay"],
-    }),
-    reactOutputTarget({
-      outDir: "../react/src",
-    }),
-    typesOutputTarget({
-      svelteTypesPath: "../svelte/src/lib/svelte-native-types.d.ts",
-    }),
+    // the dev server serves the showcase; production builds it separately
+    ...(isDevBuild ? [showcaseOutputTarget] : []),
+    // Framework bindings only come from production builds: a dev build includes
+    // the showcase components, which must not reach the generated proxies.
+    ...(isDevBuild
+      ? []
+      : [
+          angularOutputTarget({
+            componentCorePackage: "@anywhere-ui/core",
+            directivesProxyFile:
+              "../angular/projects/anywhere-ui/src/lib/directives/proxies.ts",
+            directivesArrayFile:
+              "../angular/projects/anywhere-ui/src/lib/directives/index.ts",
+            valueAccessorConfigs: angularValueAccessorBindings,
+            outputType: "component",
+          }),
+          vueOutputTarget({
+            componentCorePackage: "@anywhere-ui/core",
+            proxiesFile: "../vue/src/proxies.ts",
+            componentModels: vueComponentModels,
+            excludeComponents: ["any-overlay"],
+          }),
+          reactOutputTarget({
+            outDir: "../react/src",
+          }),
+          typesOutputTarget({
+            svelteTypesPath: "../svelte/src/lib/svelte-native-types.d.ts",
+          }),
+        ]),
   ],
   devServer: {
     reloadStrategy: "pageReload",

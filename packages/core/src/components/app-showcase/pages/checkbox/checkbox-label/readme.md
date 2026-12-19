@@ -20,26 +20,6 @@
 | `valueChange` |             | `CustomEvent<boolean>` |
 
 
-## Dependencies
-
-### Depends on
-
-- [app-docsectiontext](../../../doc/app-docsectiontext)
-- [any-checkbox](../../../../checkbox)
-- [app-code](../../../doc/app-code)
-
-### Graph
-```mermaid
-graph TD;
-  checkbox-label --> app-docsectiontext
-  checkbox-label --> any-checkbox
-  checkbox-label --> app-code
-  app-code --> any-button
-  any-button --> any-badge
-  any-button --> any-ripple-effect
-  style checkbox-label fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***

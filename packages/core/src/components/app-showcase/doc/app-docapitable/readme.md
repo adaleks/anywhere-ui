@@ -21,24 +21,6 @@
 | `relatedProp`       | `related-prop`       |             | `string`  | `undefined` |
 
 
-## Dependencies
-
-### Used by
-
- - [app-docapitable](.)
-
-### Depends on
-
-- [app-docsectiontext](../app-docsectiontext)
-- [app-docapitable](.)
-
-### Graph
-```mermaid
-graph TD;
-  app-docapitable --> app-docapitable
-  style app-docapitable fill:#f9f,stroke:#333,stroke-width:4px
-```
-
 ----------------------------------------------
 
 *Built with love by **AdaleksTech!***
