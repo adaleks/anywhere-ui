@@ -14,7 +14,7 @@ import {
 import { loadIcons } from "../../utils/load-icons";
 import Iconify from "@iconify/iconify";
 import { renderHiddenInput } from "../../utils/helpers";
-import _ from "lodash";
+import { isEmpty } from "../../utils/lang";
 import { ObjectUtils } from "../../utils/objectutils";
 import { config } from "../../global/config";
 import { TranslationKeys } from "../../utils/translation-keys";
@@ -404,7 +404,7 @@ export class AnyMultiselect {
   };
 
   private onValueChangeCallback(event: CustomEvent) {
-    if (!event.detail.value || _.isEmpty(event.detail.originalEvent)) return;
+    if (!event.detail.value || isEmpty(event.detail.originalEvent)) return;
     this.value = event.detail.value;
     this.updateLabel();
     this.valueChange.emit({

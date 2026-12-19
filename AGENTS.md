@@ -30,7 +30,8 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
   docs and framework-binding output targets, dev server. Production builds leave the showcase demo
   components (every tag under `src/components/app-showcase/**`, collected through `excludeComponents`)
   out of `dist`, the collection and all bindings, so only `any-*` components are published; dev builds
-  (`npm start`, Playwright, Vitest) include everything and skip the binding targets.
+  (`npm start`, Playwright, Vitest) include everything, write only `www` and leave `dist`,
+  `dist/components` and the bindings to the production build.
 - `packages/core/stencil.showcase.config.ts` — the **showcase** build: the same config with every
   component and only the `www` output target (deployed to GitHub Pages).
 - `packages/core/src/themes/` — SCSS themes; `src/global/` — global script.
