@@ -33,8 +33,13 @@ const cached = (key, create) => {
   return memo.get(key);
 };
 
+// An unset option stays undefined, so the prop is not passed at all: passing
+// `null` would make React and Svelte, which re-apply props on every render,
+// clear the date the user just picked (an option the user never set is not
+// read back from the element). An explicit null clears the value.
 const toDate = (value) => {
-  if (value == null || value === "") return null;
+  if (value === undefined) return undefined;
+  if (value === null || value === "") return null;
   if (value instanceof Date) return value;
   if (Array.isArray(value)) {
     return cached(`dates:${JSON.stringify(value)}`, () => value.map(toDate));
