@@ -36,3 +36,35 @@ export const tapAbove = async (page: Page, selector: string, offset: number) => 
 /** Whether the page scrolls horizontally (content wider than the viewport). */
 export const hasHorizontalScroll = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+
+type Point = { x: number; y: number };
+
+/**
+ * Drags a finger from `from` to `to` with real touch events (Chromium DevTools
+ * protocol), so the component sees `pointerType: "touch"` and the browser
+ * applies `touch-action`. `whileDown` runs before the finger lifts.
+ */
+export const touchDrag = async (
+  page: Page,
+  from: Point,
+  to: Point,
+  options: { steps?: number; whileDown?: () => Promise<void> } = {}
+) => {
+  const steps = options.steps ?? 8;
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type: string, point?: Point) =>
+    cdp.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: point ? [{ x: point.x, y: point.y }] : [],
+    } as any);
+  await touch("touchStart", from);
+  for (let step = 1; step <= steps; step++) {
+    await touch("touchMove", {
+      x: from.x + ((to.x - from.x) * step) / steps,
+      y: from.y + ((to.y - from.y) * step) / steps,
+    });
+  }
+  if (options.whileDown) await options.whileDown();
+  await touch("touchEnd");
+  await cdp.detach();
+};

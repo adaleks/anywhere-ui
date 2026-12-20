@@ -24,6 +24,7 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     onValueChange,
     onAOnFocus,
     onAOnBlur,
@@ -41,6 +42,7 @@
   model="checked"
   detail="checked"
   props={{
+    deviceMode,
     checkedLabel,
     uncheckedLabel,
     checkedIcon,

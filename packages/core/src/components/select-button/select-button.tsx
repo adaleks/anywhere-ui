@@ -17,6 +17,11 @@ import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import type { AnySelectButtonPassThroughOptions } from "./select-button-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { ToggleButtonChangeEvent } from "../toggle-button/toggle-button";
 
 const selectButtonIds = { current: 0 };
@@ -132,6 +137,26 @@ export class AnySelectButton {
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
+  /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (44px segments that keep their width; when they do not fit, the group scrolls sideways instead of squeezing the labels. The segments inherit the mode),
+   * `desktop` the theme sizes and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
   /** Emitted when the user changes the selection. */
   @Event() valueChange: EventEmitter<SelectButtonChangeEvent>;
 
@@ -146,6 +171,14 @@ export class AnySelectButton {
 
   private isUnstyled = false;
   private itemTemplate: HTMLElement = null;
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -324,7 +357,12 @@ export class AnySelectButton {
     const helperId = this.helperText ? `${this.inputId}-helper` : undefined;
     const ptContext = {
       props: this,
-      state: { disabled: this.disabled, invalid: this.invalid, value: this.value },
+      state: {
+        disabled: this.disabled,
+        invalid: this.invalid,
+        value: this.value,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -334,7 +372,10 @@ export class AnySelectButton {
     renderHiddenInput(true, this.element, this.name, this.hiddenValue(), this.disabled);
 
     return (
-      <Host class={classNames("any-element", this.isUnstyled && "any-unstyled")}>
+      <Host
+        class={classNames("any-element", this.isUnstyled && "any-unstyled")}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}

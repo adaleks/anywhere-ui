@@ -3263,6 +3263,10 @@ export namespace Components {
          */
         "ariaLabelledBy": string;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (44px segments that keep their width; when they do not fit, the group scrolls sideways instead of squeezing the labels. The segments inherit the mode), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * Disables every option: no focus, clicks, keyboard toggling or `setFocus()`.
           * @default false
          */
@@ -3433,6 +3437,10 @@ export namespace Components {
           * @default null
          */
         "ariaLabelledBy": string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger handle with a 44px hit area, a 44px tall row and, unless `tooltip` is set, a value bubble above the finger while dragging), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the slider: no focus, dragging, clicks, keys or `setFocus()`.
           * @default false
@@ -3740,6 +3748,10 @@ export namespace Components {
           * @default "Yes"
          */
         "checkedLabel": string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text; hover colours are left out because a tap would leave them stuck), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the button: it cannot be focused, clicked or toggled.
           * @default false
@@ -4733,6 +4745,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface SelectButtonMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface SkeletonAnimation {
         "textId": string;
         "textTitle": string;
@@ -4750,6 +4766,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface SliderDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface SliderMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -4780,6 +4800,10 @@ export namespace Components {
     interface ToastPositions {
     }
     interface ToggleButtonDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ToggleButtonMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -6838,6 +6862,12 @@ declare global {
         prototype: HTMLSelectButtonDemoElement;
         new (): HTMLSelectButtonDemoElement;
     };
+    interface HTMLSelectButtonMobileElement extends Components.SelectButtonMobile, HTMLStencilElement {
+    }
+    var HTMLSelectButtonMobileElement: {
+        prototype: HTMLSelectButtonMobileElement;
+        new (): HTMLSelectButtonMobileElement;
+    };
     interface HTMLSkeletonAnimationElement extends Components.SkeletonAnimation, HTMLStencilElement {
     }
     var HTMLSkeletonAnimationElement: {
@@ -6867,6 +6897,12 @@ declare global {
     var HTMLSliderDemoElement: {
         prototype: HTMLSliderDemoElement;
         new (): HTMLSliderDemoElement;
+    };
+    interface HTMLSliderMobileElement extends Components.SliderMobile, HTMLStencilElement {
+    }
+    var HTMLSliderMobileElement: {
+        prototype: HTMLSliderMobileElement;
+        new (): HTMLSliderMobileElement;
     };
     interface HTMLTabViewBasicElement extends Components.TabViewBasic, HTMLStencilElement {
     }
@@ -6915,6 +6951,12 @@ declare global {
     var HTMLToggleButtonDemoElement: {
         prototype: HTMLToggleButtonDemoElement;
         new (): HTMLToggleButtonDemoElement;
+    };
+    interface HTMLToggleButtonMobileElement extends Components.ToggleButtonMobile, HTMLStencilElement {
+    }
+    var HTMLToggleButtonMobileElement: {
+        prototype: HTMLToggleButtonMobileElement;
+        new (): HTMLToggleButtonMobileElement;
     };
     interface HTMLTooltipBasicElement extends Components.TooltipBasic, HTMLStencilElement {
     }
@@ -7175,11 +7217,13 @@ declare global {
         "radio-button-mobile": HTMLRadioButtonMobileElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
         "select-button-demo": HTMLSelectButtonDemoElement;
+        "select-button-mobile": HTMLSelectButtonMobileElement;
         "skeleton-animation": HTMLSkeletonAnimationElement;
         "skeleton-basic": HTMLSkeletonBasicElement;
         "skeleton-shapes": HTMLSkeletonShapesElement;
         "skeleton-sizes": HTMLSkeletonSizesElement;
         "slider-demo": HTMLSliderDemoElement;
+        "slider-mobile": HTMLSliderMobileElement;
         "tab-view-basic": HTMLTabViewBasicElement;
         "tab-view-disabled": HTMLTabViewDisabledElement;
         "tab-view-programmatic": HTMLTabViewProgrammaticElement;
@@ -7188,6 +7232,7 @@ declare global {
         "toast-examples": HTMLToastExamplesElement;
         "toast-positions": HTMLToastPositionsElement;
         "toggle-button-demo": HTMLToggleButtonDemoElement;
+        "toggle-button-mobile": HTMLToggleButtonMobileElement;
         "tooltip-basic": HTMLTooltipBasicElement;
         "tooltip-examples": HTMLTooltipExamplesElement;
         "tooltip-positions": HTMLTooltipPositionsElement;
@@ -10546,6 +10591,10 @@ declare namespace LocalJSX {
          */
         "ariaLabelledBy"?: string;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (44px segments that keep their width; when they do not fit, the group scrolls sideways instead of squeezing the labels. The segments inherit the mode), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * Disables every option: no focus, clicks, keyboard toggling or `setFocus()`.
           * @default false
          */
@@ -10724,6 +10773,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "ariaLabelledBy"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger handle with a 44px hit area, a 44px tall row and, unless `tooltip` is set, a value bubble above the finger while dragging), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the slider: no focus, dragging, clicks, keys or `setFocus()`.
           * @default false
@@ -11035,6 +11088,10 @@ declare namespace LocalJSX {
           * @default "Yes"
          */
         "checkedLabel"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text; hover colours are left out because a tap would leave them stuck), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the button: it cannot be focused, clicked or toggled.
           * @default false
@@ -12066,6 +12123,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface SelectButtonMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface SkeletonAnimation {
         "textId"?: string;
         "textTitle"?: string;
@@ -12083,6 +12144,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface SliderDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface SliderMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -12113,6 +12178,10 @@ declare namespace LocalJSX {
     interface ToastPositions {
     }
     interface ToggleButtonDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface ToggleButtonMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -12744,6 +12813,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnySkeletonAttributes {
         "width": string;
@@ -12777,6 +12847,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyTabPanelAttributes {
         "header": string;
@@ -12838,6 +12909,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyTooltipAttributes {
         "content": string;
@@ -13450,6 +13522,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface SelectButtonMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface SkeletonAnimationAttributes {
         "textId": string;
         "textTitle": string;
@@ -13467,6 +13543,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface SliderDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface SliderMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13490,6 +13570,10 @@ declare namespace LocalJSX {
         "textId": string;
     }
     interface ToggleButtonDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ToggleButtonMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13726,11 +13810,13 @@ declare namespace LocalJSX {
         "radio-button-mobile": Omit<RadioButtonMobile, keyof RadioButtonMobileAttributes> & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes]?: RadioButtonMobile[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `attr:${K}`]?: RadioButtonMobileAttributes[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `prop:${K}`]?: RadioButtonMobile[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
         "select-button-demo": Omit<SelectButtonDemo, keyof SelectButtonDemoAttributes> & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes]?: SelectButtonDemo[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `attr:${K}`]?: SelectButtonDemoAttributes[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `prop:${K}`]?: SelectButtonDemo[K] };
+        "select-button-mobile": Omit<SelectButtonMobile, keyof SelectButtonMobileAttributes> & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes]?: SelectButtonMobile[K] } & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes as `attr:${K}`]?: SelectButtonMobileAttributes[K] } & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes as `prop:${K}`]?: SelectButtonMobile[K] };
         "skeleton-animation": Omit<SkeletonAnimation, keyof SkeletonAnimationAttributes> & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes]?: SkeletonAnimation[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `attr:${K}`]?: SkeletonAnimationAttributes[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `prop:${K}`]?: SkeletonAnimation[K] };
         "skeleton-basic": Omit<SkeletonBasic, keyof SkeletonBasicAttributes> & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes]?: SkeletonBasic[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `attr:${K}`]?: SkeletonBasicAttributes[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `prop:${K}`]?: SkeletonBasic[K] };
         "skeleton-shapes": Omit<SkeletonShapes, keyof SkeletonShapesAttributes> & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes]?: SkeletonShapes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `attr:${K}`]?: SkeletonShapesAttributes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `prop:${K}`]?: SkeletonShapes[K] };
         "skeleton-sizes": Omit<SkeletonSizes, keyof SkeletonSizesAttributes> & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes]?: SkeletonSizes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `attr:${K}`]?: SkeletonSizesAttributes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `prop:${K}`]?: SkeletonSizes[K] };
         "slider-demo": Omit<SliderDemo, keyof SliderDemoAttributes> & { [K in keyof SliderDemo & keyof SliderDemoAttributes]?: SliderDemo[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `attr:${K}`]?: SliderDemoAttributes[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `prop:${K}`]?: SliderDemo[K] };
+        "slider-mobile": Omit<SliderMobile, keyof SliderMobileAttributes> & { [K in keyof SliderMobile & keyof SliderMobileAttributes]?: SliderMobile[K] } & { [K in keyof SliderMobile & keyof SliderMobileAttributes as `attr:${K}`]?: SliderMobileAttributes[K] } & { [K in keyof SliderMobile & keyof SliderMobileAttributes as `prop:${K}`]?: SliderMobile[K] };
         "tab-view-basic": Omit<TabViewBasic, keyof TabViewBasicAttributes> & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes]?: TabViewBasic[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `attr:${K}`]?: TabViewBasicAttributes[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `prop:${K}`]?: TabViewBasic[K] };
         "tab-view-disabled": Omit<TabViewDisabled, keyof TabViewDisabledAttributes> & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes]?: TabViewDisabled[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `attr:${K}`]?: TabViewDisabledAttributes[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `prop:${K}`]?: TabViewDisabled[K] };
         "tab-view-programmatic": Omit<TabViewProgrammatic, keyof TabViewProgrammaticAttributes> & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes]?: TabViewProgrammatic[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `attr:${K}`]?: TabViewProgrammaticAttributes[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `prop:${K}`]?: TabViewProgrammatic[K] };
@@ -13739,6 +13825,7 @@ declare namespace LocalJSX {
         "toast-examples": Omit<ToastExamples, keyof ToastExamplesAttributes> & { [K in keyof ToastExamples & keyof ToastExamplesAttributes]?: ToastExamples[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `attr:${K}`]?: ToastExamplesAttributes[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `prop:${K}`]?: ToastExamples[K] };
         "toast-positions": ToastPositions;
         "toggle-button-demo": Omit<ToggleButtonDemo, keyof ToggleButtonDemoAttributes> & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes]?: ToggleButtonDemo[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `attr:${K}`]?: ToggleButtonDemoAttributes[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `prop:${K}`]?: ToggleButtonDemo[K] };
+        "toggle-button-mobile": Omit<ToggleButtonMobile, keyof ToggleButtonMobileAttributes> & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes]?: ToggleButtonMobile[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `attr:${K}`]?: ToggleButtonMobileAttributes[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `prop:${K}`]?: ToggleButtonMobile[K] };
         "tooltip-basic": TooltipBasic;
         "tooltip-examples": Omit<TooltipExamples, keyof TooltipExamplesAttributes> & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes]?: TooltipExamples[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `attr:${K}`]?: TooltipExamplesAttributes[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `prop:${K}`]?: TooltipExamples[K] };
         "tooltip-positions": TooltipPositions;
@@ -14080,11 +14167,13 @@ declare module "@stencil/core" {
             "radio-button-mobile": LocalJSX.IntrinsicElements["radio-button-mobile"] & JSXBase.HTMLAttributes<HTMLRadioButtonMobileElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
             "select-button-demo": LocalJSX.IntrinsicElements["select-button-demo"] & JSXBase.HTMLAttributes<HTMLSelectButtonDemoElement>;
+            "select-button-mobile": LocalJSX.IntrinsicElements["select-button-mobile"] & JSXBase.HTMLAttributes<HTMLSelectButtonMobileElement>;
             "skeleton-animation": LocalJSX.IntrinsicElements["skeleton-animation"] & JSXBase.HTMLAttributes<HTMLSkeletonAnimationElement>;
             "skeleton-basic": LocalJSX.IntrinsicElements["skeleton-basic"] & JSXBase.HTMLAttributes<HTMLSkeletonBasicElement>;
             "skeleton-shapes": LocalJSX.IntrinsicElements["skeleton-shapes"] & JSXBase.HTMLAttributes<HTMLSkeletonShapesElement>;
             "skeleton-sizes": LocalJSX.IntrinsicElements["skeleton-sizes"] & JSXBase.HTMLAttributes<HTMLSkeletonSizesElement>;
             "slider-demo": LocalJSX.IntrinsicElements["slider-demo"] & JSXBase.HTMLAttributes<HTMLSliderDemoElement>;
+            "slider-mobile": LocalJSX.IntrinsicElements["slider-mobile"] & JSXBase.HTMLAttributes<HTMLSliderMobileElement>;
             "tab-view-basic": LocalJSX.IntrinsicElements["tab-view-basic"] & JSXBase.HTMLAttributes<HTMLTabViewBasicElement>;
             "tab-view-disabled": LocalJSX.IntrinsicElements["tab-view-disabled"] & JSXBase.HTMLAttributes<HTMLTabViewDisabledElement>;
             "tab-view-programmatic": LocalJSX.IntrinsicElements["tab-view-programmatic"] & JSXBase.HTMLAttributes<HTMLTabViewProgrammaticElement>;
@@ -14093,6 +14182,7 @@ declare module "@stencil/core" {
             "toast-examples": LocalJSX.IntrinsicElements["toast-examples"] & JSXBase.HTMLAttributes<HTMLToastExamplesElement>;
             "toast-positions": LocalJSX.IntrinsicElements["toast-positions"] & JSXBase.HTMLAttributes<HTMLToastPositionsElement>;
             "toggle-button-demo": LocalJSX.IntrinsicElements["toggle-button-demo"] & JSXBase.HTMLAttributes<HTMLToggleButtonDemoElement>;
+            "toggle-button-mobile": LocalJSX.IntrinsicElements["toggle-button-mobile"] & JSXBase.HTMLAttributes<HTMLToggleButtonMobileElement>;
             "tooltip-basic": LocalJSX.IntrinsicElements["tooltip-basic"] & JSXBase.HTMLAttributes<HTMLTooltipBasicElement>;
             "tooltip-examples": LocalJSX.IntrinsicElements["tooltip-examples"] & JSXBase.HTMLAttributes<HTMLTooltipExamplesElement>;
             "tooltip-positions": LocalJSX.IntrinsicElements["tooltip-positions"] & JSXBase.HTMLAttributes<HTMLTooltipPositionsElement>;

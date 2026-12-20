@@ -931,6 +931,7 @@ export const AnySelectButton: StencilVueComponent<JSX.AnySelectButton, JSX.AnySe
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'valueChange',
   'aOnFocus',
   'aOnBlur'
@@ -981,6 +982,7 @@ export const AnySlider: StencilVueComponent<JSX.AnySlider, JSX.AnySlider["value"
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'valueChange',
   'slideEnd',
   'aOnFocus',
@@ -1059,6 +1061,7 @@ export const AnyToggleButton: StencilVueComponent<JSX.AnyToggleButton, JSX.AnyTo
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'valueChange',
   'aOnFocus',
   'aOnBlur'

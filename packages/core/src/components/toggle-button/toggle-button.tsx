@@ -6,6 +6,7 @@ import {
   Host,
   Method,
   Prop,
+  State,
   Watch,
   h,
 } from "@stencil/core";
@@ -17,6 +18,11 @@ import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import type { AnyToggleButtonPassThroughOptions } from "./toggle-button-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 const toggleButtonIds = { current: 0 };
 
@@ -114,6 +120,26 @@ export class AnyToggleButton {
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
+  /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text; hover colours are left out because a tap would leave them stuck),
+   * `desktop` the theme sizes and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
   /** Emitted when the user toggles the button. */
   @Event() valueChange: EventEmitter<ToggleButtonChangeEvent>;
 
@@ -127,6 +153,14 @@ export class AnyToggleButton {
   private isUnstyled = false;
   private hasDefaultSlot = false;
   private renderedIcon: string = null;
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -195,7 +229,12 @@ export class AnyToggleButton {
     const helperId = this.helperText ? `${this.inputId}-helper` : undefined;
     const ptContext = {
       props: this,
-      state: { checked, disabled: this.disabled, invalid: this.invalid },
+      state: {
+        checked,
+        disabled: this.disabled,
+        invalid: this.invalid,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -208,7 +247,10 @@ export class AnyToggleButton {
     renderHiddenInput(true, this.element, this.name, checked ? "true" : "", this.disabled);
 
     return (
-      <Host class={classNames("any-element", this.isUnstyled && "any-unstyled")}>
+      <Host
+        class={classNames("any-element", this.isUnstyled && "any-unstyled")}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <button
           {...rootPT.attrs}
           ref={(el) => (this.button = el as HTMLButtonElement)}

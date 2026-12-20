@@ -25,6 +25,7 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     onValueChange,
     onAOnFocus,
     onAOnBlur,
@@ -42,6 +43,7 @@
   model="value"
   detail="value"
   props={{
+    deviceMode,
     options,
     optionLabel,
     optionValue,
