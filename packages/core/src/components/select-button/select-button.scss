@@ -95,3 +95,36 @@
     transition: none;
   }
 }
+
+// Mobile presentation (deviceMode). The segments inherit the mode and reach the
+// touch target. Instead of squeezing the labels, segments keep their width and
+// the group scrolls sideways when they do not fit (a narrow phone); the padding
+// keeps the focus ring visible inside the scroll box. Unstyled groups wrap.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-selectbutton {
+    max-width: calc(100% + 0.5rem);
+    margin: -0.25rem;
+    padding: 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .any-selectbutton::-webkit-scrollbar {
+    display: none;
+  }
+
+  .any-selectbutton-button {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .any-selectbutton-helper {
+    font-size: 0.8125rem;
+  }
+}
+
+:host([data-any-device-mode="mobile"].any-unstyled) .any-selectbutton {
+  flex-wrap: wrap;
+}

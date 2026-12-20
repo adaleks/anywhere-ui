@@ -25,6 +25,7 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     onValueChange,
     onSlideEnd,
     onAOnFocus,
@@ -44,6 +45,7 @@
   model="value"
   detail="value"
   props={{
+    deviceMode,
     min,
     max,
     step,

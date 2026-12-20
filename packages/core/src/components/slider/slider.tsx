@@ -16,6 +16,11 @@ import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import type { AnySliderPassThroughOptions } from "./slider-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 const sliderIds = { current: 0 };
 
@@ -118,6 +123,26 @@ export class AnySlider {
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
+  /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger handle with a 44px hit area, a 44px tall row and, unless `tooltip` is set, a value bubble above the finger while dragging),
+   * `desktop` the theme sizes and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
   /** Emitted on every change while dragging, clicking or using the keyboard. */
   @Event() valueChange: EventEmitter<SliderChangeEvent>;
 
@@ -141,6 +166,10 @@ export class AnySlider {
   private handles: HTMLElement[] = [];
   private dragStartValue: number[] = null;
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
@@ -154,6 +183,7 @@ export class AnySlider {
 
   disconnectedCallback() {
     this.dragging = -1;
+    this.deviceModeController.disconnect();
   }
 
   @Watch("unstyled")
@@ -364,6 +394,7 @@ export class AnySlider {
         invalid: this.invalid,
         dragging: this.dragging >= 0,
         value: this.value,
+        deviceMode: this.resolvedDeviceMode,
       },
       instance: this,
     };
@@ -385,7 +416,10 @@ export class AnySlider {
     renderHiddenInput(true, this.element, this.name, values.join(","), this.disabled);
 
     return (
-      <Host class={classNames("any-element", this.isUnstyled && "any-unstyled")}>
+      <Host
+        class={classNames("any-element", this.isUnstyled && "any-unstyled")}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}
@@ -442,8 +476,13 @@ export class AnySlider {
               const handlePT = section("handle", { index, value });
               const tooltipPT = section("tooltip", { index, value });
               const position = `${this.percent(value)}%`;
+              // On a phone the finger covers the handle, so the value shows in a
+              // bubble above it while dragging, also when `tooltip` is "none".
+              const mobileBubble =
+                this.resolvedDeviceMode === "mobile" && !this.isUnstyled && this.dragging === index;
               const showTooltip =
                 this.tooltip === "always" ||
+                mobileBubble ||
                 (this.tooltip === "active" && (this.focused === index || this.dragging === index));
               return (
                 <span

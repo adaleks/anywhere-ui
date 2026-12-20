@@ -245,3 +245,64 @@
     transition: none;
   }
 }
+
+// Mobile presentation (deviceMode): a larger handle with a 44px hit area around
+// it, a 44px tall row whose whole height grabs the track, and a bigger value
+// bubble that clears the finger. Touch screens keep :hover after a tap, so only
+// the dragged handle is highlighted. Unstyled sliders keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --sliderHandleSize: 1.75rem;
+
+  .any-slider-horizontal {
+    padding: calc((var(--anyTouchTarget, 2.75rem) - var(--sliderTrackSize)) / 2)
+      calc(var(--sliderHandleSize) / 2);
+  }
+
+  .any-slider-vertical {
+    padding: calc(var(--sliderHandleSize) / 2)
+      calc((var(--anyTouchTarget, 2.75rem) - var(--sliderTrackSize)) / 2);
+  }
+
+  .any-slider-horizontal .any-slider-track::before {
+    inset: calc((var(--sliderTrackSize) - var(--anyTouchTarget, 2.75rem)) / 2)
+      calc(var(--sliderHandleSize) / -2);
+  }
+
+  .any-slider-vertical .any-slider-track::before {
+    inset: calc(var(--sliderHandleSize) / -2)
+      calc((var(--sliderTrackSize) - var(--anyTouchTarget, 2.75rem)) / 2);
+  }
+
+  .any-slider-handle::before {
+    content: "";
+    position: absolute;
+    inset: calc((var(--sliderHandleSize) - var(--anyTouchTarget, 2.75rem)) / 2);
+    border-radius: 50%;
+  }
+
+  .any-slider:not(.any-disabled):not(.any-readonly) .any-slider-handle:hover {
+    background: var(--sliderHandleBg);
+  }
+
+  .any-slider .any-slider-handle-active,
+  .any-slider:not(.any-disabled):not(.any-readonly) .any-slider-handle-active:hover {
+    background: var(--sliderHandleHoverBg);
+  }
+
+  .any-slider-tooltip {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .any-slider-horizontal .any-slider-tooltip {
+    bottom: calc(100% + 0.75rem);
+  }
+
+  .any-slider-vertical .any-slider-tooltip {
+    left: calc(100% + 0.75rem);
+  }
+
+  .any-slider-helper {
+    font-size: 0.8125rem;
+  }
+}

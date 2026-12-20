@@ -151,3 +151,35 @@
     transition: none;
   }
 }
+
+// Mobile presentation (deviceMode). The mobile scope switches --buttonPadding
+// and --fontSize to the touch values; every size reaches the touch target.
+// Touch screens keep :hover after a tap, so the hover colours are left out and
+// a press shows them instead. Unstyled buttons keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-togglebutton {
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-togglebutton:not(:disabled):not(.any-readonly):hover {
+    background: var(--toggleButtonBg);
+  }
+
+  .any-togglebutton-checked:not(:disabled):not(.any-readonly):hover {
+    border-color: var(--toggleButtonCheckedBg);
+    background: var(--toggleButtonCheckedBg);
+  }
+
+  .any-togglebutton:not(:disabled):not(.any-readonly):active {
+    background: var(--toggleButtonHoverBg);
+  }
+
+  .any-togglebutton-checked:not(:disabled):not(.any-readonly):active {
+    border-color: var(--toggleButtonCheckedHoverBg);
+    background: var(--toggleButtonCheckedHoverBg);
+  }
+
+  .any-togglebutton-helper {
+    font-size: 0.8125rem;
+  }
+}

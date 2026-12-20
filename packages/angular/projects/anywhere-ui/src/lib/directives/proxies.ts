@@ -1345,7 +1345,7 @@ export declare interface AnyRippleEffect extends Components.AnyRippleEffect {}
 
 
 @ProxyCmp({
-  inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
   methods: ['setFocus']
 })
 @Component({
@@ -1353,7 +1353,7 @@ export declare interface AnyRippleEffect extends Components.AnyRippleEffect {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -1412,7 +1412,7 @@ export declare interface AnySkeleton extends Components.AnySkeleton {}
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
   methods: ['setFocus']
 })
 @Component({
@@ -1420,7 +1420,7 @@ export declare interface AnySkeleton extends Components.AnySkeleton {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
   outputs: ['valueChange', 'slideEnd', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
@@ -1554,7 +1554,7 @@ export declare interface AnyToast extends Components.AnyToast {}
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
   methods: ['setFocus']
 })
 @Component({
@@ -1562,7 +1562,7 @@ export declare interface AnyToast extends Components.AnyToast {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
   standalone: false
 })
