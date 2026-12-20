@@ -120,6 +120,23 @@ const scenarios = {
     await settle();
     return [await prop("any-listbox", "value"), await stateLine()];
   },
+  async "date-picker"() {
+    const steps = [];
+    await field("any-date-picker").click();
+    await settle(400);
+    steps.push(await prop("any-date-picker", "visible"));
+    await preview("any-date-picker td button:text-is('15')").click();
+    await settle(400);
+    // The picked date stays in the component and in the field after the
+    // panel closes (React and Svelte re-render on visibleChange).
+    steps.push(
+      await prop("any-date-picker", "value"),
+      await prop("any-date-picker", "visible"),
+      await field("any-date-picker").inputValue(),
+      await stateLine()
+    );
+    return steps;
+  },
   async autocomplete() {
     await field("any-autocomplete").fill("Vu");
     await settle(400);
@@ -366,6 +383,9 @@ try {
             signatures.set(id, signature);
             if (["button", "ripple-effect"].includes(id) && events.length === 0) {
               fail(`${currentView}: the click was not logged`);
+            }
+            if (id === "date-picker" && (steps[1] === "null" || !steps[3])) {
+              fail(`${currentView}: the picked date did not stay in the field`);
             }
           } else if (signatures.has(id) && signatures.get(id) !== signature) {
             fail(`${currentView}: differs from vanilla\n     vanilla          : ${signatures.get(id)}\n     ${framework.padEnd(17)}: ${signature}`);
