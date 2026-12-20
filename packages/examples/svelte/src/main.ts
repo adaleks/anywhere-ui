@@ -1,13 +1,30 @@
-import { mount } from "svelte";
+// Svelte chapter: the preview tree is rendered by PreviewNode.svelte through
+// the @anywhere-ui/svelte wrappers (props, on<Event> callbacks, bind:value).
+import { mount, unmount } from "svelte";
 import { setupAnywhereUISvelte } from "@anywhere-ui/svelte";
+import { setDeviceMode } from "@anywhere-ui/core/dist/components/index.js";
 import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
 import "./shared/playground.css";
-import App from "./App.svelte";
+import PreviewRoot from "./PreviewRoot.svelte";
+import { PreviewTree } from "./preview-tree.svelte.js";
+import { createPlayground } from "./shared/playground.js";
+import { APP_VERSION } from "./shared/version.js";
 
 setupAnywhereUISvelte();
 
-const app = mount(App, {
-  target: document.getElementById("app")!,
-} as any);
-
-export default app;
+createPlayground({
+  root: document.getElementById("app")!,
+  framework: "svelte",
+  version: APP_VERSION,
+  adapter: {
+    setDeviceMode,
+    mount(host, { report }) {
+      const tree = new PreviewTree();
+      const app = mount(PreviewRoot, { target: host, props: { tree, report } });
+      return {
+        update: (nodes) => (tree.nodes = nodes),
+        unmount: () => void unmount(app),
+      };
+    },
+  },
+});

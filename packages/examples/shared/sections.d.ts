@@ -6,6 +6,8 @@ export interface SectionOption {
   min?: number;
   max?: number;
   step?: number;
+  curated?: boolean;
+  inherit?: boolean;
 }
 
 export interface Section {
@@ -32,4 +34,3 @@ export function formatOptionValue(option: SectionOption, value: any): string;
 export function defaultConfig(): Record<string, any>;
 export function defaultValues(): Record<string, any>;
 
-export const SHELL_MARKUP: string;

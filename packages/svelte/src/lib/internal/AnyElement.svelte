@@ -31,6 +31,23 @@
 
   let element = $state<any>(null);
 
+  // `on<Event>` callbacks a wrapper does not map itself (onAOnFocus,
+  // onAOnPanelShow, onPageChange, …) become listeners for `<event>`. Spread
+  // onto the element they would listen to "AOnFocus": Svelte keeps the case of
+  // event attributes, and the components emit camelCase events.
+  const forwarded = $derived.by(() => {
+    const listeners: Record<string, (event: Event) => void> = {};
+    const attributes: Record<string, any> = {};
+    for (const [key, value] of Object.entries(rest)) {
+      if (/^on[A-Z]/.test(key) && typeof value === "function") {
+        listeners[key[2].toLowerCase() + key.slice(3)] = value;
+      } else {
+        attributes[key] = value;
+      }
+    }
+    return { listeners, attributes };
+  });
+
   const payloadOf = (event: CustomEvent) => {
     if (detail === "raw") return event.detail;
     return event.detail?.[detail];
@@ -90,7 +107,7 @@
       cleanups.push(() => element.removeEventListener("valueChange", handler));
     }
 
-    for (const [name, handler] of Object.entries(events)) {
+    for (const [name, handler] of Object.entries({ ...forwarded.listeners, ...events })) {
       if (typeof handler !== "function") continue;
       element.addEventListener(name, handler as EventListener);
       cleanups.push(() =>
@@ -102,6 +119,6 @@
   });
 </script>
 
-<svelte:element this={tag} bind:this={element} {...rest}>
+<svelte:element this={tag} bind:this={element} {...forwarded.attributes}>
   {@render children?.()}
 </svelte:element>

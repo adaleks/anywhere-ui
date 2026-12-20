@@ -1,24 +1,44 @@
 # AnywhereUI examples
 
-A multi-framework playground for the AnywhereUI web components. Every framework chapter shows the
-same 37 components with:
+A multi-framework playground for the AnywhereUI web components. Its job is to show every component
+with all its props, styles and events, and to make any difference between the framework bindings
+visible. Every chapter shows the same 37 components in a full-width layout:
 
-- a live preview,
-- an **Options** panel that toggles the component props on and off,
-- an **Events** debug log with the timestamp, event name and payload (and a clear button),
-- the current bound value.
+- a sidebar with search and the showcase categories (a dot marks mobile-ready components);
+- a top bar to switch the framework (the component stays selected), the theme, the global device
+  mode and the preview width;
+- the live preview on the theme's own surface;
+- an inspector with **Props** (grouped: component, demo, state, mobile, style and Pass Through, and
+  every other public prop), **Events** (every event of every component in the preview, with
+  counts and a filter) and **State** (what the binding passed next to what the element holds;
+  a ≠ row is a binding or component anomaly).
 
-The 37 components are Button, InputText, InputTextarea, InputNumber, DatePicker, InputSwitch,
-SelectButton, ToggleButton, Slider, Checkbox, RadioButton, Dropdown, Listbox, MultiSelect, TabView, Tree, DataTable, Paginator,
-VirtualScroller, Badge, Tag, Chip, RippleEffect, Dialog, Drawer, Tooltip, Popover, Menu, Menubar, Breadcrumb,
-ContextMenu, Toast, AutoComplete, Accordion, ConfirmDialog, ProgressBar and Skeleton.
+The shell (`shared/playground.js`) is written once in plain DOM. Each chapter is only an adapter
+that renders the framework-neutral preview tree (`shared/previews.js`) through its own binding:
+
+| Chapter | Renders through | Model binding |
+| ------- | --------------- | ------------- |
+| `vanilla` | plain custom elements (`shared/dom-renderer.js`) | property + `valueChange` |
+| `react` | `@anywhere-ui/react` wrappers, `on<Event>` props | controlled prop + `onValueChange` |
+| `vue` | `@anywhere-ui/vue` proxies in a render function | `v-model` (`modelValue`) |
+| `angular` | `@anywhere-ui/angular` proxy components (`createComponent`, `setInput`), `AnywhereUiModule.forRoot()` | input + `(valueChange)` |
+| `svelte` | `@anywhere-ui/svelte` wrappers | `bind:value` / `bind:checked` |
+
+Props a component changes itself (`mutable` in the API: `value`, `visible`, `isOpened`,
+`activeIndex`, …) are read back from the element before every render, like an application that
+listens to the component's events, so a framework that re-applies props on each render (React)
+never resets them. An inspector edit is the only thing that pushes a new value.
+
+`npm run test.examples` runs every component in every chapter: it must render, report no State
+mismatch or binding anomaly, apply `unstyled`, and its scenario (open, select, close, type, click
+…) must produce the same state and the same events as in the vanilla chapter.
 
 | Chapter | Stack | Dev server | Accent |
 | ------- | ----- | ---------- | ------ |
 | `vanilla` | plain custom elements + TypeScript + Vite | http://localhost:3101 | purple |
 | `react` | React 19 + Vite | http://localhost:3102 | cyan |
 | `vue` | Vue 3 + Vite | http://localhost:3103 | green |
-| `angular` | Angular 22, custom elements + direct DOM props | http://localhost:3104 | red |
+| `angular` | Angular 22 + `@anywhere-ui/angular` | http://localhost:3104 | red |
 | `svelte` | Svelte 5 wrappers from `@anywhere-ui/svelte` | http://localhost:3105 | orange |
 
 The shared component metadata, controls and playground styles live in `shared/` and are copied into

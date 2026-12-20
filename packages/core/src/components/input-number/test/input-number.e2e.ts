@@ -53,4 +53,45 @@ test.describe("any-input-number", () => {
       "rgb(220, 53, 69)"
     );
     await expect(picker).toContainText("This value is not valid");
-  });});
+  });
+
+  // Mobile and IME keyboards, autofill and fill() change the input without
+  // keypress events; the model and valueChange must follow them too, and the
+  // inner field's raw-text valueChange must not reach listeners of the host.
+  test("input without keypress updates the value and emits only number events", async ({ page }) => {
+    await page.setContent('<any-input-number value="5"></any-input-number>');
+    await expect(page.locator("any-input-number")).toHaveClass(/hydrated/);
+    await page.evaluate(() => {
+      (window as any).__events = [];
+      document.querySelector("any-input-number")!.addEventListener("valueChange", (event: any) => {
+        (window as any).__events.push({ target: event.target.localName, value: event.detail?.value });
+      });
+    });
+
+    const input = page.locator('any-input-number input:not([type="hidden"])');
+    await input.fill("42");
+    await expect(page.locator("any-input-number")).toHaveJSProperty("value", 42);
+    await input.blur();
+
+    const events = await page.evaluate(() => (window as any).__events);
+    expect(events).toEqual([{ target: "any-input-number", value: 42 }]);
+  });
+
+  test("typed digits emit valueChange once per change", async ({ page }) => {
+    await page.setContent('<any-input-number></any-input-number>');
+    await expect(page.locator("any-input-number")).toHaveClass(/hydrated/);
+    await page.evaluate(() => {
+      (window as any).__values = [];
+      document.querySelector("any-input-number")!.addEventListener("valueChange", (event: any) => {
+        (window as any).__values.push(event.detail?.value);
+      });
+    });
+
+    const input = page.locator('any-input-number input:not([type="hidden"])');
+    await input.pressSequentially("12");
+    await input.blur();
+
+    await expect.poll(() => page.evaluate(() => (window as any).__values)).toEqual([1, 12]);
+    await expect(page.locator("any-input-number")).toHaveJSProperty("value", 12);
+  });
+});

@@ -851,8 +851,16 @@ export class InputNumber {
 
     if (this.isSpecialChar) {
       event.target.value = this.lastValue;
+      this.isSpecialChar = false;
+      return;
     }
-    this.isSpecialChar = false;
+
+    // Typing normally arrives through keypress/keydown (which prevent the
+    // native edit and call insert()); text that reaches the input another way
+    // (mobile and IME keyboards that send no keypress, autofill, drag and
+    // drop) updates the model here, so valueChange is emitted for it too.
+    const newValue = this.validateValue(this.parseValue(event.target.value));
+    this.handleOnInput(event, this.value, newValue);
   }
 
   onInputKeyDown(event) {
@@ -1525,8 +1533,11 @@ export class InputNumber {
   }
 
   updateModel(value) {
-    if (Number(this.value) !== value) {
+    const current = this.value == null ? null : Number(this.value);
+    if (current !== value) {
       this.value = value;
+      // Enter and blur commit the typed number: tell the bindings.
+      this.valueChange.emit({ originalEvent: null, value });
     }
   }
 
@@ -1609,6 +1620,9 @@ export class InputNumber {
           >
             <any-input-text
               exportparts="any-inputtext"
+              // The inner field's valueChange carries the raw text; only the
+              // number's own valueChange may reach listeners of this element.
+              onValueChange={(event: Event) => event.stopPropagation()}
               floatLabel={this.floatLabel}
               inputStyle={this.inputStyle}
               label={this.label}

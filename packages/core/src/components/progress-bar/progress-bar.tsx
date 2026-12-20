@@ -1,4 +1,4 @@
-import { Component, Element, Host, Prop, h } from "@stencil/core";
+import { Component, Element, Host, Prop, State, Watch, h } from "@stencil/core";
 import { config } from "../../global/config";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
@@ -34,13 +34,23 @@ export class ProgressBar {
   @Prop() unstyled?: boolean = undefined;
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
-  private isUnstyled = false;
+  @State() private isUnstyled = false;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
   componentDidLoad() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  /** `unstyled` can change at runtime: re-render and swap the shadow styles. */
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

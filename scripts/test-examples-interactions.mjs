@@ -1,18 +1,24 @@
-// Smoke-tests every example chapter: each component must be visible, expose
-// controls and respond to its primary interaction. Run after build.examples.
+// Tests every example chapter against the vanilla chapter. Run after
+// build.examples.site.
+//
+// For each framework and component:
+// - the component renders, hydrates and has a layout box, and the option
+//   controls are present;
+// - the State inspector reports no prop the binding passed differently from
+//   what the element holds, and no binding anomaly was logged;
+// - `unstyled` reaches the component;
+// - the section's scenario (open, select, close, click, type …) produces the
+//   same state and the same events as in the vanilla chapter.
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { extname, join } from "node:path";
-import { dirname } from "node:path";
+import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { SECTIONS } from "../packages/examples/shared/sections.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const repoRoot = join(here, "..");
-const root = join(repoRoot, "packages/examples/dist-examples");
+const root = join(here, "../packages/examples/dist-examples");
 const frameworks = ["vanilla", "react", "vue", "angular", "svelte"];
-const shellIds = ["dialog", "drawer", "tooltip", "popover", "menu", "menubar", "breadcrumb", "contextmenu", "toast", "paginator", "data-table", "date-picker", "tree"];
 const failures = [];
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -25,16 +31,13 @@ const types = {
 };
 
 if (!existsSync(root)) {
-  console.error(
-    `[examples-smoke] ${root} does not exist, run "npm run build.examples.site" first`
-  );
+  console.error(`[examples] ${root} does not exist, run "npm run build.examples.site" first`);
   process.exit(1);
 }
 
 const server = createServer((request, response) => {
-  let url = decodeURIComponent((request.url ?? "/").split("?")[0]);
-  const file =
-    !url || url.endsWith("/") ? join(root, url, "index.html") : join(root, url);
+  const url = decodeURIComponent((request.url ?? "/").split("?")[0]);
+  const file = !url || url.endsWith("/") ? join(root, url, "index.html") : join(root, url);
   if (!existsSync(file) || statSync(file).isDirectory()) {
     response.statusCode = 404;
     response.end("not found");
@@ -50,194 +53,254 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
 const pageErrors = [];
 let currentView = "";
-page.on("pageerror", (error) =>
-  pageErrors.push(`${currentView}: ${error.message}`)
-);
+page.on("pageerror", (error) => pageErrors.push(`${currentView}: ${error.message}`));
 
 const fail = (message) => failures.push(message);
+const settle = (ms = 250) => page.waitForTimeout(ms);
+const preview = (selector) => page.locator(`.pg-preview ${selector}`).first();
+const prop = (tag, key) =>
+  page.evaluate(([t, k]) => {
+    const element = document.querySelector(`.pg-preview ${t}`) ?? document.querySelector(t);
+    return JSON.stringify(element?.[k] ?? null);
+  }, [tag, key]);
+const stateLine = () => page.locator(".state-line").innerText().catch(() => "");
+const loggedEvents = () =>
+  page.evaluate(() =>
+    [...new Set([...document.querySelectorAll(".event-row .event-name")].map((name) => name.textContent.trim()))].sort()
+  );
+const clearLog = () =>
+  page.evaluate(() =>
+    [...document.querySelectorAll(".debug .pg-text-button")].find((button) => button.textContent === "clear")?.click()
+  );
+const outside = () => page.mouse.click(8, 990);
+// Form controls render a hidden input in the light DOM for native forms.
+const field = (tag, element = "input") => preview(`${tag} ${element}:not([type="hidden"])`);
 
-const state = async (id) => {
-  const line = page.locator(`#${id} .state-line`);
-  return (await line.count()) ? line.innerText() : "";
-};
-
-const expectStateChange = async (framework, id, action) => {
-  const before = await state(id);
-  await action();
-  await page.waitForTimeout(200);
-  const after = await state(id);
-  if (before === after) {
-    fail(`${framework}/#${id}: state did not change (${before})`);
-  }
-};
-
-const interactions = {
-  async "input-switch"(framework, id) {
-    await expectStateChange(framework, id, () =>
-      page.locator(`#${id} any-input-switch`).click()
-    );
+/**
+ * Scenarios return a signature: the observable state after each step and the
+ * events the component emitted. Every chapter must match the vanilla chapter.
+ */
+const scenarios = {
+  async dropdown() {
+    const steps = [];
+    await preview("any-dropdown .any-dropdown").click();
+    await settle();
+    steps.push(await prop("any-dropdown", "isOpened"));
+    await preview("any-dropdown .any-listbox-item:nth-child(2)").click();
+    await settle();
+    steps.push(await prop("any-dropdown", "value"), await prop("any-dropdown", "isOpened"));
+    await preview("any-dropdown .any-dropdown").click();
+    await settle();
+    steps.push(await prop("any-dropdown", "isOpened"));
+    await outside();
+    await settle();
+    steps.push(await prop("any-dropdown", "isOpened"), await stateLine());
+    return steps;
   },
-  async checkbox(framework, id) {
-    await expectStateChange(framework, id, () =>
-      page.locator(`#${id} any-checkbox`).click()
-    );
+  async multiselect() {
+    const steps = [];
+    await preview("any-multiselect .any-multiselect").click();
+    await settle();
+    steps.push(await prop("any-multiselect", "isOpened"));
+    await preview("any-multiselect .any-listbox-item:nth-child(2)").click();
+    await settle();
+    steps.push(await prop("any-multiselect", "value"), await prop("any-multiselect", "isOpened"));
+    await outside();
+    await settle();
+    steps.push(await prop("any-multiselect", "isOpened"), await stateLine());
+    return steps;
   },
-  async "input-text"(framework, id) {
-    await expectStateChange(framework, id, () =>
-      page.locator(`#${id} input`).first().fill("Smoke test")
-    );
+  async listbox() {
+    await preview("any-listbox .any-listbox-item:nth-child(3)").click();
+    await settle();
+    return [await prop("any-listbox", "value"), await stateLine()];
   },
-  async "input-textarea"(framework, id) {
-    await expectStateChange(framework, id, () =>
-      page.locator(`#${id} textarea`).first().fill("Smoke test")
-    );
+  async autocomplete() {
+    await field("any-autocomplete").fill("Vu");
+    await settle(400);
+    const open = await page.locator(".pg-preview any-autocomplete [role='option']").count();
+    await field("any-autocomplete").press("Enter");
+    await settle();
+    return [open > 0, await prop("any-autocomplete", "value"), await stateLine()];
   },
-  async "input-number"(framework, id) {
-    await expectStateChange(framework, id, () =>
-      page.locator(`#${id} input`).first().fill("42")
-    );
+  async "input-text"() {
+    await field("any-input-text").fill("Smoke test");
+    await settle();
+    return [await prop("any-input-text", "value"), await stateLine()];
   },
-  async button(framework, id) {
-    await page.locator(`#${id} any-button`).click();
-    await page.waitForTimeout(150);
-    const log = await page.locator(`#${id} .debug`).innerText();
-    if (!log.includes("aOnClick") && !log.includes("valueChange")) {
-      fail(`${framework}/#${id}: button click was not logged`);
-    }
+  async "input-textarea"() {
+    await field("any-input-textarea", "textarea").fill("Smoke test");
+    await settle();
+    return [await prop("any-input-textarea", "value"), await stateLine()];
   },
-  async "virtual-scroller"(framework, id) {
+  async "input-number"() {
+    await field("any-input-number").fill("42");
+    await field("any-input-number").blur();
+    await settle();
+    return [await prop("any-input-number", "value"), await stateLine()];
+  },
+  async "input-switch"() {
+    await preview("any-input-switch").click();
+    await settle();
+    return [await prop("any-input-switch", "checked"), await stateLine()];
+  },
+  async checkbox() {
+    await preview("any-checkbox").click();
+    await settle();
+    return [await prop("any-checkbox", "checked"), await stateLine()];
+  },
+  async "toggle-button"() {
+    await preview("any-toggle-button").click();
+    await settle();
+    return [await prop("any-toggle-button", "checked"), await stateLine()];
+  },
+  async "select-button"() {
+    await page.locator(".pg-preview any-select-button .any-selectbutton-button").nth(1).click();
+    await settle();
+    return [await prop("any-select-button", "value"), await stateLine()];
+  },
+  async "radio-button"() {
+    await preview("any-radio-button:nth-child(2)").click();
+    await settle();
+    return [await prop("any-radio-group", "value"), await stateLine()];
+  },
+  async slider() {
+    const box = await preview("any-slider").boundingBox();
+    await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2);
+    await settle();
+    return [(await prop("any-slider", "value")) !== "null", (await stateLine()).length > 0];
+  },
+  async button() {
+    await preview("any-button").click();
+    await settle();
+    return [];
+  },
+  async "ripple-effect"() {
+    await preview(".ripple-host").click();
+    await settle();
+    return [];
+  },
+  async dialog() {
+    await preview("any-button").click();
+    await settle(400);
+    const opened = await prop("any-dialog", "visible");
+    await page.keyboard.press("Escape");
+    await settle(400);
+    return [opened, await prop("any-dialog", "visible")];
+  },
+  async drawer() {
+    await preview("any-button").click();
+    await settle(400);
+    const opened = await prop("any-drawer", "visible");
+    await page.keyboard.press("Escape");
+    await settle(400);
+    return [opened, await prop("any-drawer", "visible")];
+  },
+  async "confirm-dialog"() {
+    await preview("any-button").click();
+    await settle(400);
+    const opened = await prop("any-confirm-dialog", "visible");
+    await page.keyboard.press("Escape");
+    await settle(400);
+    return [opened, await prop("any-confirm-dialog", "visible")];
+  },
+  async "tab-view"() {
+    await preview("any-tab-view [role='tab']:nth-child(3), any-tab-view .any-tabview-nav li:nth-child(3) a").click();
+    await settle();
+    return [await prop("any-tab-view", "activeIndex")];
+  },
+  async paginator() {
+    await page.locator(".pg-preview any-paginator button", { hasText: "2" }).first().click();
+    await settle();
+    return [await prop("any-paginator", "page")];
+  },
+  async toast() {
+    await preview("any-button").click();
+    await settle(400);
+    return [await page.evaluate(() => !!document.querySelector("any-toast")?.shadowRoot?.querySelector(".any-toast-message, [role='alert'], [role='status']"))];
+  },
+  async "virtual-scroller"() {
     await page
-      .waitForFunction(
-        (selector) =>
-          document.querySelector(selector)?.innerText.includes("Item 1"),
-        `#${id} any-virtual-scroller`,
-        { timeout: 4_000 }
-      )
+      .waitForFunction(() => document.querySelector(".pg-preview any-virtual-scroller")?.innerText.includes("Item 1"), null, { timeout: 4_000 })
       .catch(() => undefined);
-    const text = await page.locator(`#${id} any-virtual-scroller`).innerText();
-    if (!text.includes("Item 1")) {
-      fail(`${framework}/#${id}: virtual scroller has no items`);
-    }
-  },
-  async menu(framework, id) {
-    const list = page.locator(`#${id} any-menu`);
-    const before = await list.evaluate((element) => {
-      const listElement = element.shadowRoot?.querySelector(".any-menu-list");
-      return listElement ? getComputedStyle(listElement).backgroundColor : "";
-    });
-    const toggled = await page.evaluate((sectionId) => {
-      const control = [...document.querySelectorAll(`#${sectionId} .control`)].find((label) =>
-        label.textContent?.toLowerCase().includes("unstyled")
-      );
-      const input = control?.querySelector('input[type="checkbox"]');
-      if (!input) return false;
-      input.click();
-      return true;
-    }, id);
-    await page.waitForTimeout(250);
-    const after = await list.evaluate((element) => {
-      const listElement = element.shadowRoot?.querySelector(".any-menu-list");
-      return listElement ? getComputedStyle(listElement).backgroundColor : "";
-    });
-    if (!toggled || before === after) {
-      fail(`${framework}/#${id}: unstyled did not change the menu styles`);
-    }
-  },  async badge(framework, id) {
-    const selector = `#${id} any-badge`;
-    await page
-      .waitForFunction(
-        (query) => {
-          const element = document.querySelector(query);
-          const text =
-            element?.shadowRoot?.textContent || element?.textContent || "";
-          return (
-            element?.classList.contains("hydrated") && text.trim().length > 0
-          );
-        },
-        selector,
-        { timeout: 4_000 }
-      )
-      .catch(() => undefined);
-    const text = await page
-      .locator(selector)
-      .evaluate((element) => element.shadowRoot?.textContent || element.textContent);
-    if (!text.trim()) {
-      fail(`${framework}/#${id}: badge is empty`);
-    }
-  },
-  async "ripple-effect"(framework, id) {
-    await page.locator(`#${id} .ripple-host`).click();
-    await page.waitForTimeout(150);
-    const log = await page.locator(`#${id} .debug`).innerText();
-    if (!log.includes("aOnClick")) {
-      fail(`${framework}/#${id}: ripple click was not logged`);
-    }
+    return [(await preview("any-virtual-scroller").innerText()).includes("Item 1")];
   },
 };
+
+const signatures = new Map();
 
 try {
   for (const framework of frameworks) {
     for (const section of SECTIONS) {
-      const id = section.id;
+      const { id, tag } = section;
       currentView = `${framework}/#${id}`;
       try {
-        await page.goto(`http://127.0.0.1:${port}/${framework}/#${id}`, {
-          waitUntil: "networkidle",
-          timeout: 30_000,
-        });
-        await page.waitForSelector(`#${id} ${section.tag}`, {
-          state: "attached",
-          timeout: 15_000,
-        });
-        await page
-          .waitForSelector(`#${id} ${section.tag}.hydrated`, { timeout: 8_000 })
-          .catch(() => undefined);
-        const component = page.locator(`#${id} ${section.tag}`);
-        const visibilityTarget =
-          id === "confirm-dialog"
-            ? page.locator(`#${id} .demo-button`).first()
-            : id === "ripple-effect"
-            ? page.locator(`#${id} .ripple-host`)
-            : component;
-        if (!(await visibilityTarget.isVisible())) {
-          fail(`${framework}/#${id}: ${section.tag} is not visible`);
-          continue;
+        await page.goto(`http://127.0.0.1:${port}/${framework}/#${id}`, { waitUntil: "load", timeout: 30_000 });
+        await page.waitForSelector(`#${id} ${tag}`, { state: "attached", timeout: 15_000 });
+        await page.waitForSelector(`#${id} ${tag}.hydrated`, { timeout: 8_000 }).catch(() => undefined);
+        await settle(400);
+
+        const component = page.locator(`#${id} ${tag}`).first();
+        // Modal hosts are fixed overlays and the ripple is absolutely
+        // positioned ink inside its host: they have no box of their own.
+        const boxless = ["dialog", "drawer", "confirm-dialog", "toast", "ripple-effect"].includes(id);
+        if (!boxless) {
+          const box = await component.boundingBox();
+          if (!box || box.width < 2 || box.height < 2) {
+            fail(`${currentView}: ${tag} has no layout box`);
+            continue;
+          }
         }
-        const box = await component.boundingBox();
-        if (id !== "ripple-effect" && id !== "confirm-dialog" && (!box || box.width < 2 || box.height < 2)) {
-          fail(`${framework}/#${id}: ${section.tag} has no layout box`);
-          continue;
+        if ((await page.locator(`#${id} .control`).count()) === 0) {
+          fail(`${currentView}: no option controls rendered`);
         }
-        const controls = await page.locator(`#${id} .control`).count();
-        if (controls === 0) {
-          fail(`${framework}/#${id}: no option controls rendered`);
+
+        const anomalies = await page.evaluate(() => ({
+          mismatches: [...document.querySelectorAll(".pg-state-table tr.mismatch th")].map((row) => row.textContent.replace(/state$/, "")),
+          binding: [...document.querySelectorAll(".event-row")]
+            .filter((row) => /binding|render error/.test(row.querySelector(".event-name")?.textContent ?? ""))
+            .map((row) => row.textContent.replace(/\s+/g, " ").slice(0, 160)),
+        }));
+        for (const key of anomalies.mismatches) {
+          fail(`${currentView}: the element's "${key}" differs from the value the binding passed`);
         }
-        if (shellIds.includes(id)) {
-          const toggled = await page.evaluate((sectionId) => {
-            const control = [...document.querySelectorAll(`#${sectionId} .control`)].find((label) =>
-              label.textContent?.toLowerCase().includes("unstyled")
-            );
+        for (const message of anomalies.binding) fail(`${currentView}: ${message}`);
+
+        const scenario = scenarios[id];
+        if (scenario) {
+          await clearLog();
+          const steps = await scenario();
+          const events = await loggedEvents();
+          const signature = JSON.stringify({ steps, events });
+          if (framework === "vanilla") {
+            signatures.set(id, signature);
+            if (["button", "ripple-effect"].includes(id) && events.length === 0) {
+              fail(`${currentView}: the click was not logged`);
+            }
+          } else if (signatures.has(id) && signatures.get(id) !== signature) {
+            fail(`${currentView}: differs from vanilla\n     vanilla: ${signatures.get(id)}\n     ${framework.padEnd(7)}: ${signature}`);
+          }
+        }
+
+        if (section.options.some((option) => option.key === "unstyled")) {
+          await page.keyboard.press("Escape");
+          const toggled = await page.evaluate(() => {
+            const control = [...document.querySelectorAll(".control")].find((label) => label.querySelector(".pg-control-name")?.textContent === "unstyled");
             const input = control?.querySelector('input[type="checkbox"]');
             if (!input || input.checked) return false;
             input.click();
             return true;
-          }, id);
-          await page.waitForTimeout(200);
-          const hasUnstyled = await component.evaluate((element) =>
+          });
+          await settle();
+          const unstyled = await component.evaluate((element) =>
             element.classList.contains("any-unstyled") ||
             !!element.querySelector(".any-unstyled") ||
             !!element.shadowRoot?.querySelector(".any-unstyled")
           );
-          if (!toggled || !hasUnstyled) {
-            fail(`${framework}/#${id}: unstyled was not applied to the component`);
-          }
-        }
-        const interact = interactions[id];
-        if (interact) {
-          await interact(framework, id);
+          if (!toggled || !unstyled) fail(`${currentView}: unstyled was not applied to the component`);
         }
       } catch (error) {
-        fail(`${framework}/#${id}: ${error.message.split("\n")[0]}`);
+        fail(`${currentView}: ${error.message.split("\n")[0]}`);
       }
     }
   }
@@ -246,18 +309,14 @@ try {
   await new Promise((resolve) => server.close(resolve));
 }
 
-for (const message of [...new Set(pageErrors)]) {
-  fail(`page error: ${message}`);
-}
+for (const message of [...new Set(pageErrors)]) fail(`page error: ${message}`);
 
 if (failures.length) {
-  console.error(`[examples-smoke] ${failures.length} failure(s):`);
-  for (const failure of failures) {
-    console.error(` - ${failure}`);
-  }
+  console.error(`[examples] ${failures.length} failure(s):`);
+  for (const failure of failures) console.error(` - ${failure}`);
   process.exit(1);
 }
 
 console.log(
-  `[examples-smoke] ${frameworks.length * SECTIONS.length} component views passed`
+  `[examples] ${frameworks.length * SECTIONS.length} component views passed, ${signatures.size} scenarios match vanilla in every framework`
 );
