@@ -14,7 +14,12 @@ visible. Every chapter shows the same 37 components in a full-width layout:
   a ≠ row is a binding or component anomaly).
 
 The shell (`shared/playground.js`) is written once in plain DOM. Each chapter is only an adapter
-that renders the framework-neutral preview tree (`shared/previews.js`) through its own binding:
+that renders the framework-neutral preview tree (`shared/previews.js`) through its own binding.
+The controls come from `shared/sections.js` plus the generated API: a curated option must be a
+public prop of the component (choices included), unless it is marked `demo: true` because only the
+preview reads it (`itemCount`, `disableSecond`); `npm run audit:examples` enforces this.
+
+Each chapter renders the tree through its binding:
 
 | Chapter | Renders through | Model binding |
 | ------- | --------------- | ------------- |

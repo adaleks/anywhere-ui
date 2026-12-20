@@ -62,10 +62,12 @@ mount(App, { target: document.getElementById("app")! });
 Every wrapper supports:
 
 - `bind:value` (or `bind:checked` for the boolean controls)
-- `bind:visible` for `AnyDialog`, `AnyDrawer` and `AnyPopover`
+- `bind:visible` for `AnyDialog`, `AnyDrawer`, `AnyConfirmDialog` and `AnyPopover`
 - `onValueChange` callback when you need the raw `CustomEvent`
 - normal attributes such as `class`, `id`, `style` and ARIA attributes
-- array/object props (`options`, `items`) applied as DOM properties
+- every component prop, including ones a wrapper does not list (`styleClass`, `anyStyle`, `pt`,
+  `helperText`, …), applied as a DOM property; array/object props (`options`, `items`) too
+- `on<Event>` callbacks for any component event (`onAOnFocus`, `onPageChange`, …)
 
 ## Components
 

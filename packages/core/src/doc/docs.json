@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T14:10:26",
+  "timestamp": "2026-12-20T15:25:58",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -1999,7 +1999,7 @@
           "mutable": false,
           "attr": "any-style",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Inline style of the badge element.",
           "docsTags": [
             {
               "name": "default",
@@ -2010,6 +2010,35 @@
           "values": [
             {
               "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "dot",
+          "reflectToAttr": false,
+          "docs": "Renders the badge as a small dot without text, even when it has a value,\nfor example an unread indicator. The value stays the accessible label.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
             }
           ],
           "optional": false,
@@ -2034,7 +2063,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Extra stylesheets applied inside the shadow root.",
           "docsTags": [
             {
               "name": "default",
@@ -2069,7 +2098,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Pass Through options of the badge sections.",
           "docsTags": [
             {
               "name": "default",
@@ -2089,16 +2118,16 @@
         },
         {
           "name": "severity",
-          "type": "string",
+          "type": "\"danger\" | \"info\" | \"secondary\" | \"success\" | \"warning\"",
           "complexType": {
-            "original": "string",
-            "resolved": "string",
+            "original": "\"info\" | \"success\" | \"warning\" | \"danger\" | \"secondary\"",
+            "resolved": "\"danger\" | \"info\" | \"secondary\" | \"success\" | \"warning\"",
             "references": {}
           },
           "mutable": false,
           "attr": "severity",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Color of the badge; omit it for the primary color.",
           "docsTags": [
             {
               "name": "default",
@@ -2108,6 +2137,23 @@
           "default": "null",
           "values": [
             {
+              "value": "danger",
+              "type": "string"
+            },
+            {
+              "value": "info",
+              "type": "string"
+            },
+            {
+              "value": "secondary",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
               "type": "string"
             }
           ],
@@ -2118,16 +2164,16 @@
         },
         {
           "name": "size",
-          "type": "string",
+          "type": "\"large\" | \"xlarge\"",
           "complexType": {
-            "original": "string",
-            "resolved": "string",
+            "original": "\"large\" | \"xlarge\"",
+            "resolved": "\"large\" | \"xlarge\"",
             "references": {}
           },
           "mutable": false,
           "attr": "size",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Size of the badge; omit it for the default size.",
           "docsTags": [
             {
               "name": "default",
@@ -2137,6 +2183,11 @@
           "default": "null",
           "values": [
             {
+              "value": "large",
+              "type": "string"
+            },
+            {
+              "value": "xlarge",
               "type": "string"
             }
           ],
@@ -2156,7 +2207,7 @@
           "mutable": false,
           "attr": "style-class",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Style class of the badge element.",
           "docsTags": [
             {
               "name": "default",
@@ -2185,7 +2236,7 @@
           "mutable": false,
           "attr": "unstyled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Removes the component styles so they can be supplied from outside.",
           "docsTags": [
             {
               "name": "default",
@@ -2214,7 +2265,7 @@
           "mutable": false,
           "attr": "value",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Text of the badge, usually a count. A badge without a value renders as a dot.",
           "docsTags": [
             {
               "name": "default",
@@ -4889,7 +4940,7 @@
           "mutable": false,
           "attr": "accept-label",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Label of the accept button.",
           "docsTags": [
             {
               "name": "default",
@@ -4900,6 +4951,35 @@
           "values": [
             {
               "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the dialog panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
             }
           ],
           "optional": false,
@@ -4963,7 +5043,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Extra stylesheets applied inside the shadow root.",
           "docsTags": [
             {
               "name": "default",
@@ -4992,7 +5072,7 @@
           "mutable": false,
           "attr": "header",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Title of the confirmation.",
           "docsTags": [
             {
               "name": "default",
@@ -5021,7 +5101,7 @@
           "mutable": false,
           "attr": "message",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Question shown to the user.",
           "docsTags": [
             {
               "name": "default",
@@ -5050,7 +5130,7 @@
           "mutable": false,
           "attr": "pt",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Pass Through options of the confirmation sections.",
           "docsTags": [
             {
               "name": "default",
@@ -5079,7 +5159,7 @@
           "mutable": false,
           "attr": "reject-label",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Label of the reject button.",
           "docsTags": [
             {
               "name": "default",
@@ -5108,7 +5188,7 @@
           "mutable": false,
           "attr": "severity",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "`danger` styles the accept button as a destructive action.",
           "docsTags": [
             {
               "name": "default",
@@ -5132,6 +5212,35 @@
           "setter": false
         },
         {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the dialog panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -5142,7 +5251,7 @@
           "mutable": false,
           "attr": "unstyled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Removes the component styles so they can be supplied from outside.",
           "docsTags": [
             {
               "name": "default",
@@ -5171,7 +5280,7 @@
           "mutable": true,
           "attr": "visible",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Shows the confirmation; set back to false when it closes.",
           "docsTags": [
             {
               "name": "default",
@@ -5203,7 +5312,7 @@
           },
           "cancelable": true,
           "composed": false,
-          "docs": "",
+          "docs": "Emitted when the user clicks the accept button.",
           "docsTags": []
         },
         {
@@ -5217,7 +5326,7 @@
           },
           "cancelable": true,
           "composed": false,
-          "docs": "",
+          "docs": "Emitted when the user clicks the reject button.",
           "docsTags": []
         },
         {
@@ -5231,7 +5340,7 @@
           },
           "cancelable": true,
           "composed": false,
-          "docs": "",
+          "docs": "Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.",
           "docsTags": []
         }
       ],
@@ -30471,6 +30580,72 @@
       "encapsulation": "scoped",
       "tag": "autocomplete-demo",
       "readme": "# autocomplete-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/badge/badge-dot/badge-dot.tsx",
+      "encapsulation": "scoped",
+      "tag": "badge-dot",
       "docs": "",
       "docsTags": [],
       "usage": {},

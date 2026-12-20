@@ -1,0 +1,19 @@
+@import "../../../../app-showcase/doc/app-doc/app-doc.scss";
+
+:host {
+  display: block;
+}
+
+.badge-dot-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.badge-dot-state {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}

@@ -22,4 +22,18 @@ describe("any-badge", () => {
     expect(root.getAttribute("data-pt")).toBe("root");
     expect(root.getAttribute("part")).toContain("root");
   });
+
+  it("renders a dot without text when dot is set", async () => {
+    const { root, setProps } = await render("<any-badge></any-badge>");
+    await setProps({ value: "12", dot: true });
+    const badge = root.shadowRoot.querySelector(".any-badge");
+
+    expect(badge.classList.contains("any-badge-dot")).toBe(true);
+    expect(badge.textContent).toBe("");
+    expect(badge.getAttribute("aria-label")).toBe("12");
+
+    await setProps({ dot: false });
+    expect(badge.classList.contains("any-badge-dot")).toBe(false);
+    expect(badge.textContent).toBe("12");
+  });
 });

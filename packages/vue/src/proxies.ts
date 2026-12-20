@@ -87,6 +87,7 @@ export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineC
   'size',
   'severity',
   'value',
+  'dot',
   'pt',
   'unstyled',
   'externalStyles'
@@ -204,6 +205,8 @@ export const AnyConfirmDialog: StencilVueComponent<JSX.AnyConfirmDialog> = /*@__
   'acceptLabel',
   'rejectLabel',
   'severity',
+  'styleClass',
+  'anyStyle',
   'unstyled',
   'externalStyles',
   'pt',
