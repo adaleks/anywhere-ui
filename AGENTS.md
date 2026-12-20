@@ -167,7 +167,7 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `any-safe-area-padding` mixins, and never `env(safe-area-inset-*)` directly (the device preview
   simulates the insets through `--anySafeArea*`). `npm run audit:mobile` guards this.
 - **Mobile sheets**: in mobile mode `any-overlay` presents a bottom sheet or full screen (focus trap,
-  scroll lock, swipe/backdrop/Escape). It only emits `aOnDismiss`; the owner closes it by setting
+  scroll lock, drag to resize between the content and the full height, swipe/backdrop/Escape). It only emits `aOnDismiss`; the owner closes it by setting
   `visible`. Owners pass `deviceMode` and `header`, spread `MOBILE_SHEET_SECTIONS` into their PT sections
   and forward them to the overlay's `pt` (see `utils/overlay.md`).
 - **Showcase routing**: routes are history paths (`/components`, not `/#/components`). `scripts/docs.js` writes the deployed project base into `<meta name="any-ui-base">` and emits `www/404.html` for GitHub Pages deep links. Route changes scroll to the top unless the URL has a real anchor hash; never use `location.hash` for routes. Old `#/` links convert on startup.

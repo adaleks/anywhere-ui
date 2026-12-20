@@ -142,6 +142,13 @@
   &.any-overlay-sheet-dragging {
     transition: none;
   }
+
+  // Settling at the content or the full height after a drag.
+  &.any-overlay-sheet-snapping {
+    transition:
+      transform 220ms cubic-bezier(0.32, 0.72, 0, 1),
+      height 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
 }
 
 .any-overlay-sheet-fullscreen {
@@ -292,7 +299,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .any-overlay-backdrop,
-  .any-overlay-sheet {
+  .any-overlay-sheet,
+  .any-overlay-sheet.any-overlay-sheet-snapping {
     transition: none;
   }
 
