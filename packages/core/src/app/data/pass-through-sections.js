@@ -94,6 +94,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "trigger", description: "Trigger container" },
     { name: "panel", description: "Overlay panel" },
     { name: "helper", description: "Helper or error message" },
+    ...MOBILE_SHEET_SECTIONS,
+    { ...MOBILE_SHEET_FOOTER_SECTION, description: "Footer with the Done button." },
   ],
   "any-input-number": [
     { name: "root", description: "Component root" },

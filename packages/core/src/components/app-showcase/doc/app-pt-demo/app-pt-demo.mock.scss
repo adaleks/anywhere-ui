@@ -1547,9 +1547,15 @@
   background: var(--maskbg, rgba(0, 0, 0, 0.4));
 }
 
+// Like the real any-overlay sheet: a column whose header and footer stay put
+// while only the content scrolls, so any amount of content keeps the footer
+// on screen.
 .pt-mock-sheet {
   position: relative;
+  display: flex;
+  flex-direction: column;
   max-height: 80%;
+  min-height: 0;
   border-radius: 1rem 1rem 0 0;
   background: var(--surface-overlay, var(--surface-a));
   box-shadow: 0 -8px 24px rgb(0 0 0 / 18%);
@@ -1557,6 +1563,7 @@
 }
 
 .pt-mock-sheet__handle {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1571,6 +1578,7 @@
 }
 
 .pt-mock-sheet__header {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1584,6 +1592,10 @@
 }
 
 .pt-mock-sheet__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0 0.5rem 0.75rem;
 
   .pt-mock-select__option {
@@ -1610,6 +1622,7 @@
 }
 
 .pt-mock-sheet__footer {
+  flex: 0 0 auto;
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -1637,6 +1650,30 @@
 .pt-mock-sheet__action--danger {
   color: #fff;
   background: var(--red-500, #ef4444);
+}
+
+.pt-mock-sheet__action--block {
+  flex: 1 1 auto;
+}
+
+// Stays at the top while the options scroll, like the real listbox header.
+.pt-mock-sheet__filter {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-overlay, var(--surface-a));
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem 0.5rem;
+
+  .pt-mock-input {
+    flex: 1 1 auto;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    color: var(--text-color-secondary);
+  }
 }
 
 .pt-mock-datatable__group,

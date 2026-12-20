@@ -94,6 +94,7 @@ Type: `Promise<void>`
  - [any-confirm-dialog](../confirm-dialog)
  - [any-data-table](../data-table)
  - [any-input-number](../input-number)
+ - [any-multiselect](../multiselect)
 
 ### Depends on
 
@@ -108,6 +109,7 @@ graph TD;
   any-confirm-dialog --> any-button
   any-data-table --> any-button
   any-input-number --> any-button
+  any-multiselect --> any-button
   style any-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -148,6 +148,9 @@ export class AppPtDemo {
     if (tag === "any-dialog" || tag === "any-confirm-dialog") {
       return this.mobileDialogMockMarkup(tag);
     }
+    if (tag === "any-multiselect") {
+      return this.mobileMultiselectMockMarkup();
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -172,6 +175,39 @@ export class AppPtDemo {
                 )
                 .join("")}
             </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /** Mobile view of a multiselect: filter and select all, checkbox rows and a Done footer. */
+  private mobileMultiselectMockMarkup() {
+    const options = [
+      ["React", true],
+      ["Vue", true],
+      ["Angular", false],
+      ["Svelte", false],
+    ];
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen">
+          <div class="pt-mock-phone__page" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Select frameworks<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
+              <div class="pt-mock-sheet__filter"><span class="pt-mock-select__check"></span><span class="pt-mock-input">Filter…</span></div>
+              ${options
+                .map(
+                  ([option, checked]) =>
+                    `<div class="pt-mock-select__option"><span class="pt-mock-select__check">${checked ? "✓" : ""}</span> ${option}</div>`
+                )
+                .join("")}
+            </div>
+            <div class="pt-mock-sheet__footer" data-pt-section="sheetFooter"><span class="pt-mock-sheet__action pt-mock-sheet__action--primary pt-mock-sheet__action--block">Done</span></div>
           </div>
         </div>
       </div>`;

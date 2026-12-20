@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T00:36:02",
+  "timestamp": "2026-12-20T09:02:32",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3447,7 +3447,8 @@
       "dependents": [
         "any-confirm-dialog",
         "any-data-table",
-        "any-input-number"
+        "any-input-number",
+        "any-multiselect"
       ],
       "dependencies": [
         "any-badge",
@@ -3465,6 +3466,9 @@
           "any-button"
         ],
         "any-input-number": [
+          "any-button"
+        ],
+        "any-multiselect": [
           "any-button"
         ]
       }
@@ -16796,7 +16800,7 @@
       "encapsulation": "shadow",
       "tag": "any-listbox",
       "readme": "# any-listbox\r\n\r\n\r\n\r",
-      "docs": "ListBox is used to select one or more values from a list of items.",
+      "docs": "ListBox is used to select one or more values from a list of items.\r\nIn mobile mode (`deviceMode`) the rows are touch-sized and a single-selection\r\nlist marks the selected option with a checkmark.",
       "docsTags": [
         {
           "name": "part",
@@ -16929,6 +16933,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` uses touch-sized rows, a 16px filter\r\nand a checkmark on the selected option of a single-selection list, `desktop`\r\nthe theme sizes and `auto` follows the viewport and touch input. Inherits the\r\nclosest ancestor's `deviceMode` (a Dropdown or MultiSelect around it), then\r\nthe global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -18684,7 +18727,7 @@
       "encapsulation": "shadow",
       "tag": "any-multiselect",
       "readme": "# any-multiselect\n\n\n",
-      "docs": "MultiSelect is used to select multiple items from a collection.",
+      "docs": "MultiSelect is used to select multiple items from a collection.\r\nIn mobile mode (`deviceMode`) the options open in a bottom sheet with the\r\nfilter and \"select all\" at the top and a Done button below, and the selected\r\nvalues show as chips that wrap in the field.",
       "docsTags": [
         {
           "name": "slot",
@@ -18814,6 +18857,35 @@
           "setter": false
         },
         {
+          "name": "closeLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the close button in the mobile sheet header.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Close\""
+            }
+          ],
+          "default": "\"Close\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "dataKey",
           "type": "string",
           "complexType": {
@@ -18872,6 +18944,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens the options in a bottom sheet\r\nwith touch-sized rows and shows the selected values as chips that wrap,\r\n`desktop` uses the anchored panel and `auto` follows the viewport and touch\r\ninput. Inherits the closest ancestor's `deviceMode`, then the global\r\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "complexType": {
@@ -18911,7 +19022,7 @@
           "mutable": false,
           "attr": "display",
           "reflectToAttr": false,
-          "docs": "How the selected values are shown: a comma separated list, or removable\r\nchips (Backspace removes the last chip while the field has focus).",
+          "docs": "How the selected values are shown: a comma separated list, or removable\r\nchips (Backspace removes the last chip while the field has focus). In mobile\r\nmode the values always show as chips that wrap; they are changed in the sheet.",
           "docsTags": [
             {
               "name": "default",
@@ -18926,6 +19037,35 @@
             },
             {
               "value": "comma",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "done-label",
+          "reflectToAttr": false,
+          "docs": "Label of the button that closes the mobile sheet after choosing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Done\""
+            }
+          ],
+          "default": "\"Done\"",
+          "values": [
+            {
               "type": "string"
             }
           ],
@@ -19052,6 +19192,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Title of the mobile bottom sheet, also its accessible name. Falls back to\r\nthe placeholder.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -19921,19 +20084,25 @@
       "dependencies": [
         "any-chip",
         "any-overlay",
-        "any-listbox"
+        "any-listbox",
+        "any-button"
       ],
       "dependencyGraph": {
         "any-multiselect": [
           "any-chip",
           "any-overlay",
-          "any-listbox"
+          "any-listbox",
+          "any-button"
         ],
         "any-listbox": [
           "any-checkbox",
           "any-ripple-effect",
           "any-input-text",
           "any-virtual-scroller"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
         ]
       }
     },
@@ -37716,6 +37885,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/listbox/listbox-mobile/listbox-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "listbox-mobile",
+      "readme": "# listbox-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/listbox/listbox-multiple/listbox-multiple.tsx",
       "encapsulation": "scoped",
       "tag": "listbox-multiple",
@@ -38302,6 +38538,73 @@
       "encapsulation": "scoped",
       "tag": "ms-virtual",
       "readme": "# ms-virtual\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/multiselect/multiselect-mobile/multiselect-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "multiselect-mobile",
+      "readme": "# multiselect-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -39458,6 +39761,7 @@
       "filePath": "src/components/app-showcase/pages/select-button/select-button-mobile/select-button-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "select-button-mobile",
+      "readme": "# select-button-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -39859,6 +40163,7 @@
       "filePath": "src/components/app-showcase/pages/slider/slider-mobile/slider-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "slider-mobile",
+      "readme": "# slider-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -40345,6 +40650,7 @@
       "filePath": "src/components/app-showcase/pages/toggle-button/toggle-button-mobile/toggle-button-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "toggle-button-mobile",
+      "readme": "# toggle-button-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -41222,7 +41528,7 @@
       "path": "src/components/menubar/menubar-pt.ts"
     },
     "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
-      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n}",
+      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; swipe it down to close the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the multiselect.",
       "path": "src/components/multiselect/multiselect-pt.ts"
     },

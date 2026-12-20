@@ -2357,6 +2357,8 @@ export namespace Components {
     }
     /**
      * ListBox is used to select one or more values from a list of items.
+     * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
+     * list marks the selected option with a checkmark.
      */
     interface AnyListbox {
         /**
@@ -2379,6 +2381,10 @@ export namespace Components {
           * @default null
          */
         "dataKey": string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses touch-sized rows, a 16px filter and a checkmark on the selected option of a single-selection list, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode` (a Dropdown or MultiSelect around it), then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the element should be disabled.
           * @default false
@@ -2617,6 +2623,9 @@ export namespace Components {
     }
     /**
      * MultiSelect is used to select multiple items from a collection.
+     * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
+     * filter and "select all" at the top and a Done button below, and the selected
+     * values show as chips that wrap in the field.
      */
     interface AnyMultiselect {
         /**
@@ -2644,6 +2653,11 @@ export namespace Components {
          */
         "close": () => Promise<void>;
         /**
+          * Accessible label of the close button in the mobile sheet header.
+          * @default "Close"
+         */
+        "closeLabel": string;
+        /**
           * A property to uniquely identify a value in options
           * @default null
          */
@@ -2654,15 +2668,24 @@ export namespace Components {
          */
         "defaultLabel": string;
         /**
+          * Desktop or mobile presentation: `mobile` opens the options in a bottom sheet with touch-sized rows and shows the selected values as chips that wrap, `desktop` uses the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled
           * @default false
          */
         "disabled": boolean;
         /**
-          * How the selected values are shown: a comma separated list, or removable chips (Backspace removes the last chip while the field has focus).
+          * How the selected values are shown: a comma separated list, or removable chips (Backspace removes the last chip while the field has focus). In mobile mode the values always show as chips that wrap; they are changed in the sheet.
           * @default "comma"
          */
         "display": "comma" | "chip";
+        /**
+          * Label of the button that closes the mobile sheet after choosing.
+          * @default "Done"
+         */
+        "doneLabel": string;
         /**
           * Icon class of the dropdown icon
           * @default "fa-solid:chevron-down"
@@ -2683,6 +2706,10 @@ export namespace Components {
           * @default false
          */
         "group": boolean;
+        /**
+          * Title of the mobile bottom sheet, also its accessible name. Falls back to the placeholder.
+         */
+        "header"?: string;
         /**
           * Helper or error message shown below the multiselect.
          */
@@ -4627,6 +4654,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ListboxMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ListboxMultiple {
         "textId": string;
         "textTitle": string;
@@ -4672,6 +4703,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface MsVirtual {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface MultiselectMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -5449,6 +5484,8 @@ declare global {
     }
     /**
      * ListBox is used to select one or more values from a list of items.
+     * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
+     * list marks the selected option with a checkmark.
      */
     interface HTMLAnyListboxElement extends Components.AnyListbox, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyListboxElementEventMap>(type: K, listener: (this: HTMLAnyListboxElement, ev: AnyListboxCustomEvent<HTMLAnyListboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5516,6 +5553,9 @@ declare global {
     }
     /**
      * MultiSelect is used to select multiple items from a collection.
+     * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
+     * filter and "select all" at the top and a Done button below, and the selected
+     * values show as chips that wrap in the field.
      */
     interface HTMLAnyMultiselectElement extends Components.AnyMultiselect, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyMultiselectElementEventMap>(type: K, listener: (this: HTMLAnyMultiselectElement, ev: AnyMultiselectCustomEvent<HTMLAnyMultiselectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6676,6 +6716,12 @@ declare global {
         prototype: HTMLListboxGroupingElement;
         new (): HTMLListboxGroupingElement;
     };
+    interface HTMLListboxMobileElement extends Components.ListboxMobile, HTMLStencilElement {
+    }
+    var HTMLListboxMobileElement: {
+        prototype: HTMLListboxMobileElement;
+        new (): HTMLListboxMobileElement;
+    };
     interface HTMLListboxMultipleElement extends Components.ListboxMultiple, HTMLStencilElement {
     }
     var HTMLListboxMultipleElement: {
@@ -6753,6 +6799,12 @@ declare global {
     var HTMLMsVirtualElement: {
         prototype: HTMLMsVirtualElement;
         new (): HTMLMsVirtualElement;
+    };
+    interface HTMLMultiselectMobileElement extends Components.MultiselectMobile, HTMLStencilElement {
+    }
+    var HTMLMultiselectMobileElement: {
+        prototype: HTMLMultiselectMobileElement;
+        new (): HTMLMultiselectMobileElement;
     };
     interface HTMLPaginatorBasicElement extends Components.PaginatorBasic, HTMLStencilElement {
     }
@@ -7186,6 +7238,7 @@ declare global {
         "listbox-disabled": HTMLListboxDisabledElement;
         "listbox-filter": HTMLListboxFilterElement;
         "listbox-grouping": HTMLListboxGroupingElement;
+        "listbox-mobile": HTMLListboxMobileElement;
         "listbox-multiple": HTMLListboxMultipleElement;
         "listbox-template": HTMLListboxTemplateElement;
         "listbox-virtual-scroll": HTMLListboxVirtualScrollElement;
@@ -7199,6 +7252,7 @@ declare global {
         "ms-chips": HTMLMsChipsElement;
         "ms-template": HTMLMsTemplateElement;
         "ms-virtual": HTMLMsVirtualElement;
+        "multiselect-mobile": HTMLMultiselectMobileElement;
         "paginator-basic": HTMLPaginatorBasicElement;
         "paginator-controlled": HTMLPaginatorControlledElement;
         "paginator-disabled": HTMLPaginatorDisabledElement;
@@ -9626,6 +9680,8 @@ declare namespace LocalJSX {
     }
     /**
      * ListBox is used to select one or more values from a list of items.
+     * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
+     * list marks the selected option with a checkmark.
      */
     interface AnyListbox {
         /**
@@ -9648,6 +9704,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "dataKey"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses touch-sized rows, a 16px filter and a checkmark on the selected option of a single-selection list, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode` (a Dropdown or MultiSelect around it), then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the element should be disabled.
           * @default false
@@ -9885,6 +9945,9 @@ declare namespace LocalJSX {
     }
     /**
      * MultiSelect is used to select multiple items from a collection.
+     * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
+     * filter and "select all" at the top and a Done button below, and the selected
+     * values show as chips that wrap in the field.
      */
     interface AnyMultiselect {
         /**
@@ -9908,6 +9971,11 @@ declare namespace LocalJSX {
          */
         "clearIcon"?: string;
         /**
+          * Accessible label of the close button in the mobile sheet header.
+          * @default "Close"
+         */
+        "closeLabel"?: string;
+        /**
           * A property to uniquely identify a value in options
           * @default null
          */
@@ -9918,15 +9986,24 @@ declare namespace LocalJSX {
          */
         "defaultLabel"?: string;
         /**
+          * Desktop or mobile presentation: `mobile` opens the options in a bottom sheet with touch-sized rows and shows the selected values as chips that wrap, `desktop` uses the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled
           * @default false
          */
         "disabled"?: boolean;
         /**
-          * How the selected values are shown: a comma separated list, or removable chips (Backspace removes the last chip while the field has focus).
+          * How the selected values are shown: a comma separated list, or removable chips (Backspace removes the last chip while the field has focus). In mobile mode the values always show as chips that wrap; they are changed in the sheet.
           * @default "comma"
          */
         "display"?: "comma" | "chip";
+        /**
+          * Label of the button that closes the mobile sheet after choosing.
+          * @default "Done"
+         */
+        "doneLabel"?: string;
         /**
           * Icon class of the dropdown icon
           * @default "fa-solid:chevron-down"
@@ -9947,6 +10024,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "group"?: boolean;
+        /**
+          * Title of the mobile bottom sheet, also its accessible name. Falls back to the placeholder.
+         */
+        "header"?: string;
         /**
           * Helper or error message shown below the multiselect.
          */
@@ -12005,6 +12086,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ListboxMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ListboxMultiple {
         "textId"?: string;
         "textTitle"?: string;
@@ -12050,6 +12135,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface MsVirtual {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface MultiselectMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -12642,6 +12731,7 @@ declare namespace LocalJSX {
         "value": string;
         "anyStyle": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
         "listStyle": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -12682,6 +12772,10 @@ declare namespace LocalJSX {
         "isOpened": boolean;
         "anyStyle": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
+        "header": string;
+        "closeLabel": string;
+        "doneLabel": string;
         "anyTabIndex": number;
         "clearIcon": string;
         "checkbox": boolean;
@@ -13425,6 +13519,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ListboxMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ListboxMultipleAttributes {
         "textId": string;
         "textTitle": string;
@@ -13456,6 +13554,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface MsVirtualAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface MultiselectMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13779,6 +13881,7 @@ declare namespace LocalJSX {
         "listbox-disabled": Omit<ListboxDisabled, keyof ListboxDisabledAttributes> & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes]?: ListboxDisabled[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `attr:${K}`]?: ListboxDisabledAttributes[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `prop:${K}`]?: ListboxDisabled[K] };
         "listbox-filter": Omit<ListboxFilter, keyof ListboxFilterAttributes> & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes]?: ListboxFilter[K] } & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes as `attr:${K}`]?: ListboxFilterAttributes[K] } & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes as `prop:${K}`]?: ListboxFilter[K] };
         "listbox-grouping": Omit<ListboxGrouping, keyof ListboxGroupingAttributes> & { [K in keyof ListboxGrouping & keyof ListboxGroupingAttributes]?: ListboxGrouping[K] } & { [K in keyof ListboxGrouping & keyof ListboxGroupingAttributes as `attr:${K}`]?: ListboxGroupingAttributes[K] } & { [K in keyof ListboxGrouping & keyof ListboxGroupingAttributes as `prop:${K}`]?: ListboxGrouping[K] };
+        "listbox-mobile": Omit<ListboxMobile, keyof ListboxMobileAttributes> & { [K in keyof ListboxMobile & keyof ListboxMobileAttributes]?: ListboxMobile[K] } & { [K in keyof ListboxMobile & keyof ListboxMobileAttributes as `attr:${K}`]?: ListboxMobileAttributes[K] } & { [K in keyof ListboxMobile & keyof ListboxMobileAttributes as `prop:${K}`]?: ListboxMobile[K] };
         "listbox-multiple": Omit<ListboxMultiple, keyof ListboxMultipleAttributes> & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes]?: ListboxMultiple[K] } & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes as `attr:${K}`]?: ListboxMultipleAttributes[K] } & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes as `prop:${K}`]?: ListboxMultiple[K] };
         "listbox-template": Omit<ListboxTemplate, keyof ListboxTemplateAttributes> & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes]?: ListboxTemplate[K] } & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes as `attr:${K}`]?: ListboxTemplateAttributes[K] } & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes as `prop:${K}`]?: ListboxTemplate[K] };
         "listbox-virtual-scroll": Omit<ListboxVirtualScroll, keyof ListboxVirtualScrollAttributes> & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes]?: ListboxVirtualScroll[K] } & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes as `attr:${K}`]?: ListboxVirtualScrollAttributes[K] } & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes as `prop:${K}`]?: ListboxVirtualScroll[K] };
@@ -13792,6 +13895,7 @@ declare namespace LocalJSX {
         "ms-chips": Omit<MsChips, keyof MsChipsAttributes> & { [K in keyof MsChips & keyof MsChipsAttributes]?: MsChips[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `attr:${K}`]?: MsChipsAttributes[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `prop:${K}`]?: MsChips[K] };
         "ms-template": Omit<MsTemplate, keyof MsTemplateAttributes> & { [K in keyof MsTemplate & keyof MsTemplateAttributes]?: MsTemplate[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `attr:${K}`]?: MsTemplateAttributes[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `prop:${K}`]?: MsTemplate[K] };
         "ms-virtual": Omit<MsVirtual, keyof MsVirtualAttributes> & { [K in keyof MsVirtual & keyof MsVirtualAttributes]?: MsVirtual[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `attr:${K}`]?: MsVirtualAttributes[K] } & { [K in keyof MsVirtual & keyof MsVirtualAttributes as `prop:${K}`]?: MsVirtual[K] };
+        "multiselect-mobile": Omit<MultiselectMobile, keyof MultiselectMobileAttributes> & { [K in keyof MultiselectMobile & keyof MultiselectMobileAttributes]?: MultiselectMobile[K] } & { [K in keyof MultiselectMobile & keyof MultiselectMobileAttributes as `attr:${K}`]?: MultiselectMobileAttributes[K] } & { [K in keyof MultiselectMobile & keyof MultiselectMobileAttributes as `prop:${K}`]?: MultiselectMobile[K] };
         "paginator-basic": Omit<PaginatorBasic, keyof PaginatorBasicAttributes> & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes]?: PaginatorBasic[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `attr:${K}`]?: PaginatorBasicAttributes[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `prop:${K}`]?: PaginatorBasic[K] };
         "paginator-controlled": Omit<PaginatorControlled, keyof PaginatorControlledAttributes> & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes]?: PaginatorControlled[K] } & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes as `attr:${K}`]?: PaginatorControlledAttributes[K] } & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes as `prop:${K}`]?: PaginatorControlled[K] };
         "paginator-disabled": Omit<PaginatorDisabled, keyof PaginatorDisabledAttributes> & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes]?: PaginatorDisabled[K] } & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes as `attr:${K}`]?: PaginatorDisabledAttributes[K] } & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes as `prop:${K}`]?: PaginatorDisabled[K] };
@@ -13922,6 +14026,8 @@ declare module "@stencil/core" {
             "any-input-textarea": LocalJSX.IntrinsicElements["any-input-textarea"] & JSXBase.HTMLAttributes<HTMLAnyInputTextareaElement>;
             /**
              * ListBox is used to select one or more values from a list of items.
+             * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
+             * list marks the selected option with a checkmark.
              */
             "any-listbox": LocalJSX.IntrinsicElements["any-listbox"] & JSXBase.HTMLAttributes<HTMLAnyListboxElement>;
             /**
@@ -13934,6 +14040,9 @@ declare module "@stencil/core" {
             "any-menubar": LocalJSX.IntrinsicElements["any-menubar"] & JSXBase.HTMLAttributes<HTMLAnyMenubarElement>;
             /**
              * MultiSelect is used to select multiple items from a collection.
+             * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
+             * filter and "select all" at the top and a Done button below, and the selected
+             * values show as chips that wrap in the field.
              */
             "any-multiselect": LocalJSX.IntrinsicElements["any-multiselect"] & JSXBase.HTMLAttributes<HTMLAnyMultiselectElement>;
             /**
@@ -14136,6 +14245,7 @@ declare module "@stencil/core" {
             "listbox-disabled": LocalJSX.IntrinsicElements["listbox-disabled"] & JSXBase.HTMLAttributes<HTMLListboxDisabledElement>;
             "listbox-filter": LocalJSX.IntrinsicElements["listbox-filter"] & JSXBase.HTMLAttributes<HTMLListboxFilterElement>;
             "listbox-grouping": LocalJSX.IntrinsicElements["listbox-grouping"] & JSXBase.HTMLAttributes<HTMLListboxGroupingElement>;
+            "listbox-mobile": LocalJSX.IntrinsicElements["listbox-mobile"] & JSXBase.HTMLAttributes<HTMLListboxMobileElement>;
             "listbox-multiple": LocalJSX.IntrinsicElements["listbox-multiple"] & JSXBase.HTMLAttributes<HTMLListboxMultipleElement>;
             "listbox-template": LocalJSX.IntrinsicElements["listbox-template"] & JSXBase.HTMLAttributes<HTMLListboxTemplateElement>;
             "listbox-virtual-scroll": LocalJSX.IntrinsicElements["listbox-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLListboxVirtualScrollElement>;
@@ -14149,6 +14259,7 @@ declare module "@stencil/core" {
             "ms-chips": LocalJSX.IntrinsicElements["ms-chips"] & JSXBase.HTMLAttributes<HTMLMsChipsElement>;
             "ms-template": LocalJSX.IntrinsicElements["ms-template"] & JSXBase.HTMLAttributes<HTMLMsTemplateElement>;
             "ms-virtual": LocalJSX.IntrinsicElements["ms-virtual"] & JSXBase.HTMLAttributes<HTMLMsVirtualElement>;
+            "multiselect-mobile": LocalJSX.IntrinsicElements["multiselect-mobile"] & JSXBase.HTMLAttributes<HTMLMultiselectMobileElement>;
             "paginator-basic": LocalJSX.IntrinsicElements["paginator-basic"] & JSXBase.HTMLAttributes<HTMLPaginatorBasicElement>;
             "paginator-controlled": LocalJSX.IntrinsicElements["paginator-controlled"] & JSXBase.HTMLAttributes<HTMLPaginatorControlledElement>;
             "paginator-disabled": LocalJSX.IntrinsicElements["paginator-disabled"] & JSXBase.HTMLAttributes<HTMLPaginatorDisabledElement>;

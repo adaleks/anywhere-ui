@@ -333,3 +333,78 @@
 .any-multiselect-helper.any-invalid-helper {
   color: var(--error-color, #dc3545);
 }
+
+// Mobile mode (deviceMode): a touch-sized field whose selected values wrap as
+// chips, and the options in the any-overlay bottom sheet with the filter and
+// "select all" kept at the top and a full-width Done button in the footer.
+// Unstyled multiselects keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-multiselect {
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-multiselect .any-multiselect-trigger {
+    align-self: stretch;
+    width: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-multiselect .any-multiselect-clear-icon {
+    right: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-multiselect .any-multiselect-label {
+    white-space: normal;
+  }
+
+  .any-multiselect-chip {
+    --chipMinHeight: 1.75rem;
+  }
+
+  // The "+N" counter of the chips that do not fit two rows; drawn like a chip.
+  .any-multiselect-chip-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 1rem;
+    color: var(--text-color, #212529);
+    background: color-mix(in srgb, var(--text-color, #212529) 9%, var(--surface-card, #ffffff));
+    font-weight: 600;
+  }
+
+  // Virtual scroll: the sheet takes its full height and the list fills it
+  // below the filter, so the virtual rows use the space a phone has.
+  any-overlay.any-multiselect-sheet-fill {
+    --anySheetHeight: 100%;
+  }
+
+  any-listbox {
+    // The sheet already frames the list.
+    --inputListBorder: 0;
+    display: block;
+  }
+
+  any-listbox::part(header) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .any-multiselect-sheet-footer {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .any-multiselect-done {
+    flex: 1 1 auto;
+  }
+
+  .any-multiselect-done::part(any-button) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .any-multiselect-helper {
+    font-size: 0.8125rem;
+  }
+}

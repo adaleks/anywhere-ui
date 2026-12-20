@@ -14,6 +14,8 @@
     disabled = false,
     optionLabel,
     optionValue,
+    deviceMode,
+    header,
     onValueChange,
     ...rest
   }: any = $props();
@@ -24,6 +26,8 @@
   model="value"
   detail="value"
   props={{
+    deviceMode,
+    header,
     options,
     placeholder,
     filter,

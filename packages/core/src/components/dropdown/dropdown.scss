@@ -168,4 +168,10 @@
     top: 0;
     z-index: 1;
   }
+
+  // Virtual scroll: the sheet takes its full height and the list fills it
+  // below the filter, so the virtual rows use the space a phone has.
+  any-overlay.any-dropdown-sheet-fill {
+    --anySheetHeight: 100%;
+  }
 }
