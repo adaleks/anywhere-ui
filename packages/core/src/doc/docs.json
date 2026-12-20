@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T18:36:11",
+  "timestamp": "2026-12-20T19:55:04",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -16909,7 +16909,7 @@
       "encapsulation": "shadow",
       "tag": "any-listbox",
       "readme": "# any-listbox\r\n\r\n\r\n\r",
-      "docs": "ListBox is used to select one or more values from a list of items.\r\nIn mobile mode (`deviceMode`) the rows are touch-sized and a single-selection\r\nlist marks the selected option with a checkmark.",
+      "docs": "ListBox is used to select one or more values from a list of items.\nIt follows the WAI-ARIA listbox pattern: the list is one tab stop\n(`role=\"listbox\"`) that points at the active option through\n`aria-activedescendant`; Arrow Up/Down, Home/End and type-ahead move it\n(disabled options are skipped) and Space/Enter select it.\nIn mobile mode (`deviceMode`) the rows are touch-sized and a single-selection\nlist marks the selected option with a checkmark.",
       "docsTags": [
         {
           "name": "part",
@@ -16925,7 +16925,7 @@
         },
         {
           "name": "slot",
-          "text": "item - Represents individual items in the listbox.\r\nUse this slot to customize the appearance of each item in the list."
+          "text": "item - Represents individual items in the listbox.\nUse this slot to customize the appearance of each item in the list."
         }
       ],
       "usage": {},
@@ -16952,6 +16952,35 @@
           "values": [
             {
               "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the list (`aria-label` of the `role=\"listbox\"` element).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -16999,7 +17028,7 @@
           "mutable": false,
           "attr": "checkmark",
           "reflectToAttr": false,
-          "docs": "Shows a checkmark at the end of the selected options (used by the mobile\r\nDropdown sheet).",
+          "docs": "Shows a checkmark at the end of the selected options (used by the mobile\nDropdown sheet).",
           "docsTags": [
             {
               "name": "default",
@@ -17064,7 +17093,7 @@
           "mutable": false,
           "attr": "device-mode",
           "reflectToAttr": false,
-          "docs": "Desktop or mobile presentation: `mobile` uses touch-sized rows, a 16px filter\r\nand a checkmark on the selected option of a single-selection list, `desktop`\r\nthe theme sizes and `auto` follows the viewport and touch input. Inherits the\r\nclosest ancestor's `deviceMode` (a Dropdown or MultiSelect around it), then\r\nthe global `deviceMode` config.",
+          "docs": "Desktop or mobile presentation: `mobile` uses touch-sized rows, a 16px filter\nand a checkmark on the selected option of a single-selection list, `desktop`\nthe theme sizes and `auto` follows the viewport and touch input. Inherits the\nclosest ancestor's `deviceMode` (a Dropdown or MultiSelect around it), then\nthe global `deviceMode` config.",
           "docsTags": [],
           "values": [
             {
@@ -17438,7 +17467,7 @@
           "mutable": false,
           "attr": "meta-key-selection",
           "reflectToAttr": false,
-          "docs": "Defines how multiple items can be selected, when true metaKey\r\nneeds to be pressed to select or unselect an item and when set to false selection\r\nof each item can be toggled individually. On touch enabled devices,\r\nmetaKeySelection is turned off automatically.",
+          "docs": "Defines how multiple items can be selected, when true metaKey\nneeds to be pressed to select or unselect an item and when set to false selection\nof each item can be toggled individually. On touch enabled devices,\nmetaKeySelection is turned off automatically.",
           "docsTags": [
             {
               "name": "default",
@@ -17921,6 +17950,36 @@
               "name": "return"
             }
           ]
+        },
+        {
+          "name": "setListFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLElement": {
+                "location": "global",
+                "id": "global::HTMLElement"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setListFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves the focus to the list; the selected (or first enabled) option becomes\nthe active one.",
+          "docsTags": [
+            {
+              "name": "return"
+            }
+          ]
         }
       ],
       "events": [
@@ -18077,7 +18136,7 @@
       "slots": [
         {
           "name": "item",
-          "docs": "Represents individual items in the listbox.\r\nUse this slot to customize the appearance of each item in the list."
+          "docs": "Represents individual items in the listbox.\nUse this slot to customize the appearance of each item in the list."
         }
       ],
       "parts": [
@@ -38061,6 +38120,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/listbox/listbox-keyboard/listbox-keyboard.tsx",
+      "encapsulation": "scoped",
+      "tag": "listbox-keyboard",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/listbox/listbox-mobile/listbox-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "listbox-mobile",
@@ -41684,7 +41809,7 @@
       "path": "src/components/input-textarea/input-textarea-interface.ts"
     },
     "src/components/listbox/listbox-pt.ts::AnyListboxPassThroughOptions": {
-      "declaration": "export interface AnyListboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The optional header with filter/toggle-all. */\n  header?: PTSection;\n  /** The list element. */\n  list?: PTSection;\n  /** A list item. */\n  item?: PTSection;\n  /** A group heading. */\n  group?: PTSection;\n  /** The empty message. */\n  empty?: PTSection;\n}",
+      "declaration": "export interface AnyListboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The optional header with filter/toggle-all. */\n  header?: PTSection;\n  /** The list element. */\n  list?: PTSection;\n  /**\n   * A list item (`role=\"option\"`). Its context state has `selected`, `disabled`\n   * and `focused` (the keyboard-active option).\n   */\n  item?: PTSection;\n  /** A group heading. */\n  group?: PTSection;\n  /** The empty message. */\n  empty?: PTSection;\n}",
       "docstring": "Pass Through options for the listbox.",
       "path": "src/components/listbox/listbox-pt.ts"
     },

@@ -89,6 +89,8 @@ export class AnyMultiselect {
   /** Controls overlay visibility. */
   @Prop({ mutable: true }) isOpened: boolean = false;
   private openedAt = 0;
+  /** The panel was opened from the keyboard: focus the list once it shows. */
+  private focusListOnShow = false;
   @State() focus: boolean;
 
   /**
@@ -661,12 +663,16 @@ export class AnyMultiselect {
 
   onOverlayShowStart(e: CustomEvent) {
     // On a phone a focused filter would raise the keyboard over the options.
+    const listbox = this.element.shadowRoot.querySelector(
+      "any-listbox"
+    ) as HTMLAnyListboxElement;
     if (this.filter && !this.isMobile) {
-      const listbox = this.element.shadowRoot.querySelector(
-        "any-listbox"
-      ) as HTMLAnyListboxElement;
       listbox.setFilterInputFocus();
+    } else if (this.focusListOnShow) {
+      // Opened from the keyboard: the list takes the focus.
+      listbox.setListFocus();
     }
+    this.focusListOnShow = false;
 
     this.aOnPanelShowStart.emit(e);
   }
@@ -705,6 +711,39 @@ export class AnyMultiselect {
     );
     this.valueChange.emit({ originalEvent: event, value: this.value });
   }
+
+  /**
+   * Keyboard on the closed field: Arrow Down, Space, Enter or Alt+Arrow Down
+   * open the panel and move the focus into the list (or its filter), where the
+   * listbox handles the keys. Escape or Alt+Arrow Up anywhere in the panel
+   * closes it and returns the focus to the field.
+   */
+  private onRootKeyDown = (event: KeyboardEvent) => {
+    if (this.disabled || this.readonly) return;
+    const open = this.isOpened;
+    if (!open) {
+      if (event.target !== this.textInput) return;
+      const opens =
+        event.key === "ArrowDown" || event.key === " " || event.key === "Enter";
+      if (!opens) return;
+      event.preventDefault();
+      this.focusListOnShow = true;
+      this.isOpened = true;
+      return;
+    }
+    if (event.key === "Escape" || (event.altKey && event.key === "ArrowUp")) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.isOpened = false;
+      this.textInput?.focus();
+    } else if (event.key === "Tab") {
+      // Tab moves between the field, the filter and the list; the panel
+      // closes once the focus leaves the multiselect.
+      setTimeout(() => {
+        if (!this.element.matches(":focus-within")) this.isOpened = false;
+      });
+    }
+  };
 
   private onInputKeyDown(event: KeyboardEvent) {
     if (
@@ -848,6 +887,7 @@ export class AnyMultiselect {
           )}
           style={mergeStyles(anyStyle, rootPT.style)}
           onClick={(e) => this.handleElementClick(e)}
+          onKeyDown={this.onRootKeyDown}
         >
           <div class="any-hidden-accessible">
             <input
@@ -857,6 +897,10 @@ export class AnyMultiselect {
               id={this.inputId}
               name={name}
               required={this.required}
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded={this.isOpened ? "true" : "false"}
+              aria-label={this.placeholder ?? this.defaultLabel ?? undefined}
               aria-invalid={this.invalid ? "true" : undefined}
               aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
               onKeyDown={(e) => this.onInputKeyDown(e)}

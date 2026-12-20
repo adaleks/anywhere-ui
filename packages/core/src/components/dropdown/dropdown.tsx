@@ -524,7 +524,14 @@ export class AnyDropdown {
     // emits its own valueChange below.
     event.stopPropagation();
     if (!event.detail.value || isEmpty(event.detail.originalEvent)) return;
-    const label = event.detail.originalEvent.currentTarget.ariaLabel;
+    // The label of the chosen option (a click or a key in the list).
+    const option = (Array.isArray(this.options) ? this.options : []).find((item) =>
+      isEqual(this.optionValueOf(item), event.detail.value)
+    );
+    const label =
+      option !== undefined
+        ? this.optionLabelOf(option)
+        : event.detail.originalEvent.currentTarget?.ariaLabel;
     const labelEl = this.element.shadowRoot.querySelector(
       ".any-dropdown-label"
     ) as HTMLElement;
@@ -572,7 +579,13 @@ export class AnyDropdown {
    * (a form or a table editor), so they are only handled while it is open.
    */
   private onKeyDown = (event: KeyboardEvent) => {
-    if (this.disabled || this.readonly || this.isMobile) return;
+    if (this.disabled || this.readonly) return;
+    const listbox = this.element.shadowRoot?.querySelector("any-listbox");
+    if (listbox && event.composedPath().includes(listbox)) {
+      this.onPanelKeyDown(event);
+      return;
+    }
+    if (this.isMobile) return;
     const open = this.isOpened;
     switch (event.key) {
       case "ArrowDown":
@@ -599,6 +612,40 @@ export class AnyDropdown {
         return;
     }
   };
+
+  /**
+   * Keys inside the panel (its filter or list): the listbox moves the active
+   * option and selects it with Enter/Space; the dropdown then closes. Escape and
+   * Alt+Arrow Up close the panel, Tab closes it and lets the focus move on.
+   */
+  private onPanelKeyDown(event: KeyboardEvent) {
+    const close = () => {
+      this.isOpened = false;
+      this.textInput?.focus();
+    };
+    switch (event.key) {
+      case "Escape":
+        event.preventDefault();
+        close();
+        return;
+      case "ArrowUp":
+        if (!event.altKey) return;
+        event.preventDefault();
+        close();
+        return;
+      case "Enter":
+      case " ":
+        // A selection the listbox made, or Enter in the filter.
+        if (event.defaultPrevented || event.key === "Enter") {
+          event.preventDefault();
+          close();
+        }
+        return;
+      case "Tab":
+        this.isOpened = false;
+        return;
+    }
+  }
 
   /** Selects the option `delta` steps from the current one and emits `valueChange`. */
   private selectByOffset(delta: number, originalEvent: Event) {

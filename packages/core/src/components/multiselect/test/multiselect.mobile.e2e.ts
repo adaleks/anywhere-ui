@@ -157,6 +157,28 @@ test.describe("any-multiselect mobile", () => {
     await expect(option(page, "Rust")).toHaveAttribute("aria-selected", "false");
   });
 
+  test("the sheet list is an ARIA listbox and works with a hardware keyboard (#306)", async ({ page }) => {
+    await setup(page);
+    await open(page);
+    const list = page.locator("#langs .any-listbox-list-wrapper");
+    await expect(list).toHaveAttribute("role", "listbox");
+    await expect(list).toHaveAttribute("aria-multiselectable", "true");
+    await expect(option(page, "Go")).toHaveAttribute("role", "option");
+    // The row checkbox is decoration: the option carries the state.
+    await expect(option(page, "Go").locator("any-checkbox")).toHaveAttribute("aria-hidden", "true");
+
+    await list.focus();
+    await page.keyboard.press("End");
+    await page.keyboard.press(" ");
+    await expect.poll(() => values(page)).toEqual([["Scala"]]);
+    await expect(option(page, "Scala")).toHaveAttribute("aria-selected", "true");
+    await expect(option(page, "Scala")).toBeInViewport();
+    // Selecting does not close the sheet; Escape does.
+    expect(await isOpened(page)).toBe(true);
+    await page.keyboard.press("Escape");
+    await expectClosed(page);
+  });
+
   test("disabled and readonly block opening from every entry point", async ({ page }) => {
     await setup(page, "disabled");
     await field(page).tap({ force: true });

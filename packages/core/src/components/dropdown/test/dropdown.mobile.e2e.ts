@@ -98,6 +98,21 @@ test.describe("any-dropdown mobile", () => {
     expect((await sheet(page).boundingBox())!.height).toBeGreaterThan(200);
   });
 
+  test("the sheet list is an ARIA listbox and a hardware keyboard selects (#306)", async ({ page }) => {
+    await setup(page);
+    await open(page);
+    const list = page.locator("#city .any-listbox-list-wrapper");
+    await expect(list).toHaveAttribute("role", "listbox");
+    await expect(option(page, "Nis")).toHaveAttribute("role", "option");
+    await list.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expectClosed(page);
+    expect(await page.evaluate(() => (window as any).values)).toEqual(["Nis"]);
+    await expect(page.locator("#city .any-dropdown-label")).toHaveText("Nis");
+  });
+
   test("a tapped option is selected, closes the sheet and is checked on reopen", async ({ page }) => {
     await setup(page);
     await open(page);

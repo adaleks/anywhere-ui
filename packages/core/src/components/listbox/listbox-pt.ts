@@ -10,7 +10,10 @@ export interface AnyListboxPassThroughOptions extends PTOptions {
   header?: PTSection;
   /** The list element. */
   list?: PTSection;
-  /** A list item. */
+  /**
+   * A list item (`role="option"`). Its context state has `selected`, `disabled`
+   * and `focused` (the keyboard-active option).
+   */
   item?: PTSection;
   /** A group heading. */
   group?: PTSection;

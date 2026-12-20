@@ -8,6 +8,10 @@
 ## Overview
 
 ListBox is used to select one or more values from a list of items.
+It follows the WAI-ARIA listbox pattern: the list is one tab stop
+(`role="listbox"`) that points at the active option through
+`aria-activedescendant`; Arrow Up/Down, Home/End and type-ahead move it
+(disabled options are skipped) and Space/Enter select it.
 In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
 list marks the selected option with a checkmark.
 
@@ -16,6 +20,7 @@ list marks the selected option with a checkmark.
 | Property              | Attribute               | Description                                                                                                                                                                                                                                                                                                                                          | Type                              | Default                        |
 | --------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------ |
 | `anyStyle`            | `any-style`             | Inline style of the element.                                                                                                                                                                                                                                                                                                                         | `any`                             | `null`                         |
+| `ariaLabel`           | `aria-label`            | Accessible name of the list (`aria-label` of the `role="listbox"` element).                                                                                                                                                                                                                                                                          | `string`                          | `null`                         |
 | `checkbox`            | `checkbox`              | When specified, allows selecting items with checkboxes.                                                                                                                                                                                                                                                                                              | `boolean`                         | `false`                        |
 | `checkmark`           | `checkmark`             | Shows a checkmark at the end of the selected options (used by the mobile Dropdown sheet).                                                                                                                                                                                                                                                            | `boolean`                         | `false`                        |
 | `dataKey`             | `data-key`              | A property to uniquely identify a value in options.                                                                                                                                                                                                                                                                                                  | `string`                          | `null`                         |
@@ -62,6 +67,17 @@ list marks the selected option with a checkmark.
 ### `setFilterInputFocus() => Promise<void>`
 
 Sets the focus on the filter input element.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setListFocus() => Promise<void>`
+
+Moves the focus to the list; the selected (or first enabled) option becomes
+the active one.
 
 #### Returns
 

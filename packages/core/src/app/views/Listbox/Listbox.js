@@ -52,6 +52,11 @@ export default class extends AbstractView {
         component: "listbox-disabled",
       },
       {
+        id: "keyboard",
+        label: "Keyboard",
+        component: "listbox-keyboard",
+      },
+      {
         id: "mobile",
         label: "Mobile",
         component: "listbox-mobile",

@@ -4449,6 +4449,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "checkbox",
         "type": "boolean",
         "default": "false",

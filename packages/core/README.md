@@ -129,6 +129,26 @@ DatePicker uses `visible` and emits `visibleChange`:
 DatePicker supports single and range selection, min/max dates, disabled dates, locale and
 first-day-of-week settings.
 
+### Listbox keyboard and ARIA
+
+`any-listbox` follows the WAI-ARIA listbox pattern: the list is one tab stop (`role="listbox"`,
+`aria-multiselectable` for a multiple selection, named by `aria-label`) and points at the active
+option through `aria-activedescendant`.
+
+| Key                  | Action                                                                 |
+| -------------------- | ---------------------------------------------------------------------- |
+| Arrow Down / Up      | Next / previous option; disabled options are skipped                    |
+| Home / End           | First / last option                                                     |
+| Printable characters | The next option whose label starts with the typed text (type-ahead)     |
+| Space / Enter        | Select the active option, or toggle it in a multiple selection          |
+| Arrow Down / Up in the filter | Move into the list                                             |
+
+Dropdown and MultiSelect render their options with it. A closed Dropdown still picks options with
+the arrows; MultiSelect opens with Arrow Down, Space or Enter and moves the focus into its filter or
+list. Escape or Alt+Arrow Up closes either panel and returns the focus to the field; Enter or Space
+in a Dropdown list selects and closes. The active option carries the `any-listbox-item-focus` class
+and the `focused` state in the item's Pass Through context, so `unstyled` themes can draw it.
+
 ## Global configuration
 
 Use `setupConfig` before rendering to configure ripple effects, global unstyled mode and global
