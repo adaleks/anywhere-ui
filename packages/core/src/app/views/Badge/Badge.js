@@ -30,6 +30,11 @@ export default class extends AbstractView {
         label: "Sizes",
         component: "badge-sizes",
       },
+      {
+        id: "dot",
+        label: "Dot",
+        component: "badge-dot",
+      },
     ];
   }
 

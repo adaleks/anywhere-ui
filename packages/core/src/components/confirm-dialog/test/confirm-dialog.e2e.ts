@@ -27,3 +27,16 @@ test("does not keep a stale ripple after closing and reopening", async ({ page }
   });
   expect(active).toBe(0);
 });
+test("forwards styleClass and anyStyle to the dialog panel", async ({ page }) => {
+  await page.setContent('<any-confirm-dialog header="Delete" message="Sure?"></any-confirm-dialog>');
+  await expect(page.locator("any-confirm-dialog")).toHaveClass(/hydrated/);
+  await page.evaluate(() => {
+    const host = document.querySelector("any-confirm-dialog") as any;
+    host.styleClass = "my-confirm";
+    host.anyStyle = { maxWidth: "321px" };
+    host.visible = true;
+  });
+  const panel = page.locator(".any-dialog.my-confirm");
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveCSS("max-width", "321px");
+});

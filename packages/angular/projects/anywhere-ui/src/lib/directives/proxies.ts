@@ -155,14 +155,14 @@ export declare interface AnyAutocomplete extends Components.AnyAutocomplete {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyBadge,
-  inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
+  inputs: ['anyStyle', 'dot', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'dot', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value'],
 })
 export class AnyBadge {
   protected el: HTMLAnyBadgeElement;
@@ -355,14 +355,14 @@ cancelled with `preventDefault()`, for example when a list re-renders it.
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyConfirmDialog,
-  inputs: ['acceptLabel', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible']
+  inputs: ['acceptLabel', 'anyStyle', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'styleClass', 'unstyled', 'visible']
 })
 @Component({
   selector: 'any-confirm-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['acceptLabel', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible'],
+  inputs: ['acceptLabel', 'anyStyle', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'styleClass', 'unstyled', 'visible'],
   outputs: ['accept', 'reject', 'visibleChange'],
 })
 export class AnyConfirmDialog {
@@ -380,11 +380,17 @@ export class AnyConfirmDialog {
 import type { AnyConfirmDialogCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
-
+  /**
+   * Emitted when the user clicks the accept button.
+   */
   accept: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
-
+  /**
+   * Emitted when the user clicks the reject button.
+   */
   reject: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
-
+  /**
+   * Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.
+   */
   visibleChange: EventEmitter<AnyConfirmDialogCustomEvent<boolean>>;
 }
 

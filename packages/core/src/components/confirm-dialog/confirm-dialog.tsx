@@ -11,14 +11,27 @@ const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "shee
 @Component({ tag: "any-confirm-dialog", styleUrl: "confirm-dialog.scss", shadow: true })
 export class ConfirmDialog {
   @Element() element: HTMLElement;
+  /** Shows the confirmation; set back to false when it closes. */
   @Prop({ mutable: true }) visible: boolean = false;
+  /** Title of the confirmation. */
   @Prop() header: string = "Confirm";
+  /** Question shown to the user. */
   @Prop() message: string = "Are you sure?";
+  /** Label of the accept button. */
   @Prop() acceptLabel: string = "Accept";
+  /** Label of the reject button. */
   @Prop() rejectLabel: string = "Cancel";
+  /** `danger` styles the accept button as a destructive action. */
   @Prop() severity: "primary" | "danger" = "primary";
+  /** Style class of the dialog panel. */
+  @Prop() styleClass: string = null;
+  /** Inline style of the dialog panel. */
+  @Prop() anyStyle: any = null;
+  /** Removes the component styles so they can be supplied from outside. */
   @Prop() unstyled?: boolean = undefined;
+  /** Extra stylesheets applied inside the shadow root. */
   @Prop() externalStyles?: AnywhereStyle[] = null;
+  /** Pass Through options of the confirmation sections. */
   @Prop() pt?: any = null;
   /**
    * Desktop or mobile presentation: `mobile` opens the confirmation as a bottom
@@ -33,8 +46,11 @@ export class ConfirmDialog {
     (mode) => (this.resolvedDeviceMode = mode),
     () => this.element
   );
+  /** Emitted when the user clicks the accept button. */
   @Event({ composed: false }) accept: EventEmitter<void>;
+  /** Emitted when the user clicks the reject button. */
   @Event({ composed: false }) reject: EventEmitter<void>;
+  /** Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe. */
   @Event({ composed: false }) visibleChange: EventEmitter<boolean>;
   private isUnstyled = false;
   connectedCallback() { this.deviceModeController.connect(); }
@@ -87,6 +103,8 @@ export class ConfirmDialog {
           header={this.header}
           visible={this.visible}
           deviceMode={this.resolvedDeviceMode}
+          styleClass={this.styleClass}
+          anyStyle={this.anyStyle}
           unstyled={this.isUnstyled}
           pt={this.dialogPT(dialogPT)}
           onVisibleChange={(event) => {

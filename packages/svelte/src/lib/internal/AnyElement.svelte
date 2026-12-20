@@ -31,21 +31,40 @@
 
   let element = $state<any>(null);
 
-  // `on<Event>` callbacks a wrapper does not map itself (onAOnFocus,
-  // onAOnPanelShow, onPageChange, …) become listeners for `<event>`. Spread
-  // onto the element they would listen to "AOnFocus": Svelte keeps the case of
-  // event attributes, and the components emit camelCase events.
+  // Whether `key` is a component property (`styleClass`, `anyStyle`, `pt`, …)
+  // rather than a plain HTML attribute (`class`, `id`, `aria-*`, `data-*`).
+  // The components are defined before the app renders (setupAnywhereUISvelte),
+  // so the class tells; a camelCase or non-primitive value is a property too.
+  const isProperty = (key: string, value: unknown): boolean => {
+    const proto = customElements.get(tag)?.prototype;
+    if (proto && key in proto && !(key in HTMLElement.prototype)) return true;
+    return /[A-Z]/.test(key) || (value !== null && typeof value === "object");
+  };
+
+  // Props a wrapper does not list itself arrive in `rest`:
+  // - `on<Event>` callbacks (onAOnFocus, onAOnPanelShow, onPageChange, …) become
+  //   listeners for `<event>`; spread onto the element they would listen to
+  //   "AOnFocus" (Svelte keeps the case of event attributes, the components
+  //   emit camelCase events);
+  // - component properties are set as properties: on the first render the
+  //   element is not upgraded yet, so a spread would set lowercase attributes
+  //   (`styleclass=""`) the component never reads, and objects would turn
+  //   into "[object Object]";
+  // - everything else stays an attribute.
   const forwarded = $derived.by(() => {
     const listeners: Record<string, (event: Event) => void> = {};
+    const properties: Record<string, any> = {};
     const attributes: Record<string, any> = {};
     for (const [key, value] of Object.entries(rest)) {
       if (/^on[A-Z]/.test(key) && typeof value === "function") {
         listeners[key[2].toLowerCase() + key.slice(3)] = value;
+      } else if (isProperty(key, value)) {
+        properties[key] = value;
       } else {
         attributes[key] = value;
       }
     }
-    return { listeners, attributes };
+    return { listeners, properties, attributes };
   });
 
   const payloadOf = (event: CustomEvent) => {
@@ -55,7 +74,7 @@
 
   $effect(() => {
     if (!element) return;
-    for (const [key, val] of Object.entries(props)) {
+    for (const [key, val] of Object.entries({ ...forwarded.properties, ...props })) {
       if (val === undefined) continue;
       try {
         element[key] = val;

@@ -23,21 +23,39 @@ import type { AnyBadgePassThroughOptions } from "./badge-pt";
 export class AnyBadge {
   @Element() private element: HTMLElement;
 
+  /** Style class of the badge element. */
   @Prop() styleClass: string = null;
 
+  /** Inline style of the badge element. */
   @Prop() anyStyle: any = null;
 
-  @Prop() size: string = null;
+  /** Size of the badge; omit it for the default size. */
+  @Prop() size: "large" | "xlarge" = null;
 
-  @Prop() severity: string = null;
+  /** Color of the badge; omit it for the primary color. */
+  @Prop() severity: "info" | "success" | "warning" | "danger" | "secondary" = null;
 
+  /** Text of the badge, usually a count. A badge without a value renders as a dot. */
   @Prop() value: string = null;
 
+  /**
+   * Renders the badge as a small dot without text, even when it has a value,
+   * for example an unread indicator. The value stays the accessible label.
+   */
+  @Prop() dot: boolean = false;
+
+  /** Pass Through options of the badge sections. */
   @Prop() pt?: AnyBadgePassThroughOptions = null;
 
+  /** Removes the component styles so they can be supplied from outside. */
   @Prop() unstyled?: boolean = undefined;
 
+  /** Extra stylesheets applied inside the shadow root. */
   @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  private get isDot(): boolean {
+    return this.dot || this.value == null || String(this.value) === "";
+  }
 
   private isUnstyled = false;
 
@@ -65,10 +83,8 @@ export class AnyBadge {
   containerClass() {
     return (
       "any-badge any-component" +
-      (this.value != undefined && String(this.value).length === 1
-        ? " any-badge-no-gutter"
-        : "") +
-      (!this.value ? " any-badge-dot" : "") +
+      (!this.isDot && String(this.value).length === 1 ? " any-badge-no-gutter" : "") +
+      (this.isDot ? " any-badge-dot" : "") +
       (this.size === "large" ? " any-badge-lg" : "") +
       (this.size === "xlarge" ? " any-badge-xl" : "") +
       (this.severity === "info" ? " any-badge-info" : "") +
@@ -86,7 +102,7 @@ export class AnyBadge {
         "badge",
         "root",
         this.pt,
-        { props: this, state: { value: this.value }, instance: this },
+        { props: this, state: { value: this.value, dot: this.isDot }, instance: this },
         config.get("pt", {})
       )
     );
@@ -106,8 +122,10 @@ export class AnyBadge {
           part="any-badge"
           class={this.containerClass()}
           style={this.anyStyle}
+          role={this.isDot && this.value ? "img" : undefined}
+          aria-label={this.isDot && this.value ? String(this.value) : undefined}
         >
-          {this.value}
+          {this.isDot ? null : this.value}
         </span>
       </Host>
     );

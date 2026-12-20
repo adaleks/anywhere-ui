@@ -124,7 +124,8 @@ export const SECTIONS = [
       { key: "appendTo", type: "select", value: "self", choices: ["self", "body"] },
       { key: "showTime", type: "toggle", value: false },
       { key: "timeOnly", type: "toggle", value: false },
-      { key: "hourFormat", type: "select", value: "auto", choices: ["auto", "12", "24"] },
+      // "auto" leaves hourFormat unset, so the locale decides
+      { key: "hourFormat", type: "select", value: "auto", choices: ["auto", "12", "24"], unset: "auto" },
       { key: "presets", type: "json", value: [{ label: "Last 7 days", start: "2024-06-04", end: "2024-06-10" }, { label: "This month", start: "2024-06-01", end: "2024-06-30" }] },
       { key: "numberOfMonths", type: "number", value: 1, min: 1, max: 12 },
       { key: "showWeek", type: "toggle", value: false },
@@ -274,7 +275,8 @@ export const SECTIONS = [
     initial: "angular",
     events: ["valueChange"],
     options: [
-      { key: "disabled", type: "toggle", value: false },
+      // demo: the preview disables every radio button (the group has no disabled prop)
+      { key: "disabled", type: "toggle", value: false, demo: true },
       { key: "name", type: "text", value: "framework" },
       { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
@@ -341,7 +343,7 @@ export const SECTIONS = [
     events: [],
     options: [
       { key: "activeIndex", type: "number", value: 0, min: 0, max: 2 },
-      { key: "disableSecond", type: "toggle", value: false },
+      { key: "disableSecond", type: "toggle", value: false, demo: true },
     ],
   },
   { id: "skeleton", title: "Skeleton", tag: "any-skeleton", description: "Loading placeholders.", model: "none", events: [], options: [{ key: "width", type: "text", value: "100%" }, { key: "height", type: "text", value: "1rem" }, { key: "shape", type: "select", value: "rectangle", choices: ["rectangle", "circle", "text"] }, { key: "animation", type: "select", value: "pulse", choices: ["shimmer", "wave", "pulse", "none"] }, { key: "borderRadius", type: "text", value: "" }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
@@ -472,7 +474,7 @@ export const SECTIONS = [
     model: "none",
     events: [],
     options: [
-      { key: "itemCount", type: "number", value: 100, min: 20, max: 1000, step: 20 },
+      { key: "itemCount", type: "number", value: 100, min: 20, max: 1000, step: 20, demo: true },
       { key: "items", type: "json", value: null },
       { key: "itemSize", type: "number", value: 32, min: 24, max: 56 },
       {
@@ -496,9 +498,9 @@ export const SECTIONS = [
         key: "severity",
         type: "select",
         value: "success",
-        choices: ["", "success", "info", "warning", "danger"],
+        choices: ["", "success", "info", "warning", "danger", "secondary"],
       },
-      { key: "size", type: "select", value: "", choices: ["", "sm", "lg", "xl"] },
+      { key: "size", type: "select", value: "", choices: ["", "large", "xlarge"] },
       { key: "dot", type: "toggle", value: false },
     ],
   },
@@ -554,7 +556,8 @@ export const SECTIONS = [
     tag: "any-ripple-effect",
     description: "Material style ink for any host element.",
     model: "none",
-    events: ["aOnClick"],
+    // the ripple emits no events: the preview logs the host click
+    events: [],
     options: [{ key: "type", type: "select", value: "bounded", choices: ["bounded", "unbounded"] }],
   },
     {

@@ -96,7 +96,8 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
   `packages/svelte/src/lib/index.ts`; mention it in `packages/svelte/README.md`.
 - Examples: section in `packages/examples/shared/sections.js` (`id, title, tag, description, model,
   initial, events, options[]` — every public prop needs a control or must be explicitly skipped in
-  `scripts/audit-example-api.mjs`). When the demo needs children, a trigger button or value
+  `scripts/audit-example-api.mjs`; a curated option must be a public prop, with choices the prop
+  accepts, or be marked `demo: true` when only the preview reads it). When the demo needs children, a trigger button or value
   conversions, add a tree to `packages/examples/shared/previews.js`; every chapter renders it
   through its own binding, so there is no per-framework demo code. Events are logged from the
   generated API automatically. A value/checked component also goes into `vueComponentModels` and

@@ -301,7 +301,9 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] Feature and API tabs resolve from `docs.json`; PT sections exist in
       `pass-through-sections.js` (and a useful `PT_DEMOS` entry when possible).
 - [ ] An examples section in `packages/examples/shared/sections.js`, rendered by
-      all five framework playgrounds, covered by `test.examples`.
+      all five framework playgrounds, covered by `test.examples`. Every curated option is a public
+      prop with choices the prop accepts (or `demo: true` when only the preview reads it) and every
+      listed event is emitted; `audit:examples` checks both directions.
 - [ ] `unstyled` has a visible reset in the component SCSS (`:host(.any-unstyled)`).
 - [ ] Overlay z-index sits above the showcase topbar; top/edge overlays stay visible.
 - [ ] No horizontal page/content scroll at 320–768px, including Drawer content and docs tabs.

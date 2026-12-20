@@ -358,34 +358,47 @@ export namespace Components {
      */
     interface AnyBadge {
         /**
+          * Inline style of the badge element.
           * @default null
          */
         "anyStyle": any;
         /**
+          * Renders the badge as a small dot without text, even when it has a value, for example an unread indicator. The value stays the accessible label.
+          * @default false
+         */
+        "dot": boolean;
+        /**
+          * Extra stylesheets applied inside the shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Pass Through options of the badge sections.
           * @default null
          */
         "pt"?: AnyBadgePassThroughOptions;
         /**
+          * Color of the badge; omit it for the primary color.
           * @default null
          */
-        "severity": string;
+        "severity": "info" | "success" | "warning" | "danger" | "secondary";
         /**
+          * Size of the badge; omit it for the default size.
           * @default null
          */
-        "size": string;
+        "size": "large" | "xlarge";
         /**
+          * Style class of the badge element.
           * @default null
          */
         "styleClass": string;
         /**
+          * Removes the component styles so they can be supplied from outside.
           * @default undefined
          */
         "unstyled"?: boolean;
         /**
+          * Text of the badge, usually a count. A badge without a value renders as a dot.
           * @default null
          */
         "value": string;
@@ -736,42 +749,61 @@ export namespace Components {
     }
     interface AnyConfirmDialog {
         /**
+          * Label of the accept button.
           * @default "Accept"
          */
         "acceptLabel": string;
+        /**
+          * Inline style of the dialog panel.
+          * @default null
+         */
+        "anyStyle": any;
         /**
           * Desktop or mobile presentation: `mobile` opens the confirmation as a bottom sheet with full-width actions, `desktop` as the centered dialog and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
          */
         "deviceMode"?: DeviceMode;
         /**
+          * Extra stylesheets applied inside the shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Title of the confirmation.
           * @default "Confirm"
          */
         "header": string;
         /**
+          * Question shown to the user.
           * @default "Are you sure?"
          */
         "message": string;
         /**
+          * Pass Through options of the confirmation sections.
           * @default null
          */
         "pt"?: any;
         /**
+          * Label of the reject button.
           * @default "Cancel"
          */
         "rejectLabel": string;
         /**
+          * `danger` styles the accept button as a destructive action.
           * @default "primary"
          */
         "severity": "primary" | "danger";
         /**
+          * Style class of the dialog panel.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the component styles so they can be supplied from outside.
           * @default undefined
          */
         "unstyled"?: boolean;
         /**
+          * Shows the confirmation; set back to false when it closes.
           * @default false
          */
         "visible": boolean;
@@ -4202,6 +4234,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface BadgeDot {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeInline {
         "textId": string;
         "textTitle": string;
@@ -5949,6 +5985,12 @@ declare global {
         prototype: HTMLAutocompleteDemoElement;
         new (): HTMLAutocompleteDemoElement;
     };
+    interface HTMLBadgeDotElement extends Components.BadgeDot, HTMLStencilElement {
+    }
+    var HTMLBadgeDotElement: {
+        prototype: HTMLBadgeDotElement;
+        new (): HTMLBadgeDotElement;
+    };
     interface HTMLBadgeInlineElement extends Components.BadgeInline, HTMLStencilElement {
     }
     var HTMLBadgeInlineElement: {
@@ -7123,6 +7165,7 @@ declare global {
         "app-pt-demo": HTMLAppPtDemoElement;
         "app-pttable": HTMLAppPttableElement;
         "autocomplete-demo": HTMLAutocompleteDemoElement;
+        "badge-dot": HTMLBadgeDotElement;
         "badge-inline": HTMLBadgeInlineElement;
         "badge-numbers": HTMLBadgeNumbersElement;
         "badge-positioned": HTMLBadgePositionedElement;
@@ -7560,34 +7603,47 @@ declare namespace LocalJSX {
      */
     interface AnyBadge {
         /**
+          * Inline style of the badge element.
           * @default null
          */
         "anyStyle"?: any;
         /**
+          * Renders the badge as a small dot without text, even when it has a value, for example an unread indicator. The value stays the accessible label.
+          * @default false
+         */
+        "dot"?: boolean;
+        /**
+          * Extra stylesheets applied inside the shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Pass Through options of the badge sections.
           * @default null
          */
         "pt"?: AnyBadgePassThroughOptions;
         /**
+          * Color of the badge; omit it for the primary color.
           * @default null
          */
-        "severity"?: string;
+        "severity"?: "info" | "success" | "warning" | "danger" | "secondary";
         /**
+          * Size of the badge; omit it for the default size.
           * @default null
          */
-        "size"?: string;
+        "size"?: "large" | "xlarge";
         /**
+          * Style class of the badge element.
           * @default null
          */
         "styleClass"?: string;
         /**
+          * Removes the component styles so they can be supplied from outside.
           * @default undefined
          */
         "unstyled"?: boolean;
         /**
+          * Text of the badge, usually a count. A badge without a value renders as a dot.
           * @default null
          */
         "value"?: string;
@@ -7961,45 +8017,73 @@ declare namespace LocalJSX {
     }
     interface AnyConfirmDialog {
         /**
+          * Label of the accept button.
           * @default "Accept"
          */
         "acceptLabel"?: string;
+        /**
+          * Inline style of the dialog panel.
+          * @default null
+         */
+        "anyStyle"?: any;
         /**
           * Desktop or mobile presentation: `mobile` opens the confirmation as a bottom sheet with full-width actions, `desktop` as the centered dialog and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
          */
         "deviceMode"?: DeviceMode;
         /**
+          * Extra stylesheets applied inside the shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Title of the confirmation.
           * @default "Confirm"
          */
         "header"?: string;
         /**
+          * Question shown to the user.
           * @default "Are you sure?"
          */
         "message"?: string;
+        /**
+          * Emitted when the user clicks the accept button.
+         */
         "onAccept"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
+        /**
+          * Emitted when the user clicks the reject button.
+         */
         "onReject"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
+        /**
+          * Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.
+         */
         "onVisibleChange"?: (event: AnyConfirmDialogCustomEvent<boolean>) => void;
         /**
+          * Pass Through options of the confirmation sections.
           * @default null
          */
         "pt"?: any;
         /**
+          * Label of the reject button.
           * @default "Cancel"
          */
         "rejectLabel"?: string;
         /**
+          * `danger` styles the accept button as a destructive action.
           * @default "primary"
          */
         "severity"?: "primary" | "danger";
         /**
+          * Style class of the dialog panel.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the component styles so they can be supplied from outside.
           * @default undefined
          */
         "unstyled"?: boolean;
         /**
+          * Shows the confirmation; set back to false when it closes.
           * @default false
          */
         "visible"?: boolean;
@@ -11627,6 +11711,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface BadgeDot {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface BadgeInline {
         "textId"?: string;
         "textTitle"?: string;
@@ -12372,9 +12460,10 @@ declare namespace LocalJSX {
     interface AnyBadgeAttributes {
         "styleClass": string;
         "anyStyle": string;
-        "size": string;
-        "severity": string;
+        "size": "large" | "xlarge";
+        "severity": "info" | "success" | "warning" | "danger" | "secondary";
         "value": string;
+        "dot": boolean;
         "unstyled": boolean;
     }
     interface AnyBadgeOverlayAttributes {
@@ -12448,6 +12537,8 @@ declare namespace LocalJSX {
         "acceptLabel": string;
         "rejectLabel": string;
         "severity": "primary" | "danger";
+        "styleClass": string;
+        "anyStyle": string;
         "unstyled": boolean;
         "pt": string;
         "deviceMode": DeviceMode;
@@ -13092,6 +13183,10 @@ declare namespace LocalJSX {
         "demo": string;
     }
     interface AutocompleteDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface BadgeDotAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13766,6 +13861,7 @@ declare namespace LocalJSX {
         "app-pt-demo": Omit<AppPtDemo, keyof AppPtDemoAttributes> & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes]?: AppPtDemo[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `attr:${K}`]?: AppPtDemoAttributes[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `prop:${K}`]?: AppPtDemo[K] } & OneOf<"tag", AppPtDemo["tag"], AppPtDemoAttributes["tag"]>;
         "app-pttable": Omit<AppPttable, keyof AppPttableAttributes> & { [K in keyof AppPttable & keyof AppPttableAttributes]?: AppPttable[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `attr:${K}`]?: AppPttableAttributes[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `prop:${K}`]?: AppPttable[K] } & OneOf<"tag", AppPttable["tag"], AppPttableAttributes["tag"]>;
         "autocomplete-demo": Omit<AutocompleteDemo, keyof AutocompleteDemoAttributes> & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes]?: AutocompleteDemo[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `attr:${K}`]?: AutocompleteDemoAttributes[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `prop:${K}`]?: AutocompleteDemo[K] };
+        "badge-dot": Omit<BadgeDot, keyof BadgeDotAttributes> & { [K in keyof BadgeDot & keyof BadgeDotAttributes]?: BadgeDot[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `attr:${K}`]?: BadgeDotAttributes[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `prop:${K}`]?: BadgeDot[K] };
         "badge-inline": Omit<BadgeInline, keyof BadgeInlineAttributes> & { [K in keyof BadgeInline & keyof BadgeInlineAttributes]?: BadgeInline[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `attr:${K}`]?: BadgeInlineAttributes[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `prop:${K}`]?: BadgeInline[K] };
         "badge-numbers": Omit<BadgeNumbers, keyof BadgeNumbersAttributes> & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes]?: BadgeNumbers[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `attr:${K}`]?: BadgeNumbersAttributes[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `prop:${K}`]?: BadgeNumbers[K] };
         "badge-positioned": Omit<BadgePositioned, keyof BadgePositionedAttributes> & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes]?: BadgePositioned[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `attr:${K}`]?: BadgePositionedAttributes[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `prop:${K}`]?: BadgePositioned[K] };
@@ -14130,6 +14226,7 @@ declare module "@stencil/core" {
              */
             "app-pttable": LocalJSX.IntrinsicElements["app-pttable"] & JSXBase.HTMLAttributes<HTMLAppPttableElement>;
             "autocomplete-demo": LocalJSX.IntrinsicElements["autocomplete-demo"] & JSXBase.HTMLAttributes<HTMLAutocompleteDemoElement>;
+            "badge-dot": LocalJSX.IntrinsicElements["badge-dot"] & JSXBase.HTMLAttributes<HTMLBadgeDotElement>;
             "badge-inline": LocalJSX.IntrinsicElements["badge-inline"] & JSXBase.HTMLAttributes<HTMLBadgeInlineElement>;
             "badge-numbers": LocalJSX.IntrinsicElements["badge-numbers"] & JSXBase.HTMLAttributes<HTMLBadgeNumbersElement>;
             "badge-positioned": LocalJSX.IntrinsicElements["badge-positioned"] & JSXBase.HTMLAttributes<HTMLBadgePositionedElement>;

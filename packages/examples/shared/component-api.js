@@ -489,6 +489,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "dot",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -510,20 +520,25 @@ export const COMPONENT_API = {
       },
       {
         "name": "severity",
-        "type": "string",
+        "type": "\"danger\" | \"info\" | \"secondary\" | \"success\" | \"warning\"",
         "default": "null",
         "optional": false,
         "values": [
+          "string",
+          "string",
+          "string",
+          "string",
           "string"
         ],
         "mutable": false
       },
       {
         "name": "size",
-        "type": "string",
+        "type": "\"large\" | \"xlarge\"",
         "default": "null",
         "optional": false,
         "values": [
+          "string",
           "string"
         ],
         "mutable": false
@@ -1250,6 +1265,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
         "name": "deviceMode",
         "type": "\"auto\" | \"desktop\" | \"mobile\"",
         "default": null,
@@ -1318,6 +1343,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
           "string"
         ],
         "mutable": false
