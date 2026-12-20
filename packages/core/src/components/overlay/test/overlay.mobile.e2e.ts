@@ -76,15 +76,18 @@ const sheetState = (page: Page) =>
     };
   });
 
-/** A touch swipe over the sheet handle through the DevTools protocol. */
-const swipe = async (page: Page, distance: number) => {
+/**
+ * A touch swipe over the sheet handle through the DevTools protocol; a
+ * positive distance drags down. `hold` pauses before lifting the finger, so the
+ * release is a slow drag rather than a flick.
+ */
+const swipe = async (page: Page, distance: number, hold = 0, steps = 8) => {
   const handle = await page.locator("any-overlay").evaluate((overlay) => {
     const rect = overlay.shadowRoot!.querySelector(".any-overlay-sheet-handle")!.getBoundingClientRect();
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
   });
   const client = await page.context().newCDPSession(page);
   await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [handle] });
-  const steps = 8;
   for (let step = 1; step <= steps; step++) {
     await client.send("Input.dispatchTouchEvent", {
       type: "touchMove",
@@ -92,6 +95,7 @@ const swipe = async (page: Page, distance: number) => {
     });
     await page.waitForTimeout(16);
   }
+  if (hold) await page.waitForTimeout(hold);
   await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await client.detach();
 };
@@ -149,6 +153,81 @@ test.describe("any-overlay mobile", () => {
     await expect(page.locator(".any-overlay-sheet-root")).toHaveCount(0);
     state = await sheetState(page);
     expect(state.dismissals).toEqual(["swipe"]);
+  });
+
+  test("dragging resizes it between the content and the full height (#318)", async ({ page }) => {
+    await setup(page);
+    await open(page);
+    const settle = async () => {
+      await page.waitForTimeout(350);
+      return sheetState(page);
+    };
+    const initial = await sheetState(page);
+    // The full height leaves 3rem above the sheet (its max-height).
+    const fullTop = 48;
+
+    // A slow drag up past the middle expands it, and it stays expanded.
+    await swipe(page, -400, 150);
+    let state = await settle();
+    expect(state.top!).toBeCloseTo(fullTop, -0.5);
+    expect(Math.abs(state.bottom! - state.viewport.height)).toBeLessThanOrEqual(1);
+
+    // A slow drag down from the full height returns to the content height, not closed.
+    await swipe(page, 150, 150);
+    state = await settle();
+    expect(Math.abs(state.height! - initial.height!)).toBeLessThanOrEqual(1);
+    expect(state.dismissals).toEqual([]);
+
+    // A short drag up snaps back to the content height.
+    await swipe(page, -40, 150);
+    state = await settle();
+    expect(Math.abs(state.height! - initial.height!)).toBeLessThanOrEqual(1);
+
+    // A quick flick up expands, a quick flick down collapses without closing.
+    await swipe(page, -60, 0, 1);
+    state = await settle();
+    expect(state.top!).toBeCloseTo(fullTop, -0.5);
+    await swipe(page, 60, 0, 1);
+    state = await settle();
+    expect(Math.abs(state.height! - initial.height!)).toBeLessThanOrEqual(1);
+    expect(state.dismissals).toEqual([]);
+
+    // Expanded, then closed: the next opening starts at the content height.
+    await swipe(page, -400, 150);
+    await settle();
+    await page.evaluate(() => ((document.querySelector("any-overlay") as any).visible = false));
+    await expect(page.locator(".any-overlay-sheet-root")).toHaveCount(0);
+    await open(page);
+    state = await sheetState(page);
+    expect(Math.abs(state.height! - initial.height!)).toBeLessThanOrEqual(1);
+
+    // From the content height a drag down dismisses it.
+    await swipe(page, 220, 150);
+    await expect(page.locator(".any-overlay-sheet-root")).toHaveCount(0);
+    expect((await sheetState(page)).dismissals).toEqual(["swipe"]);
+  });
+
+  test("a sheet whose content fills the screen has no taller height", async ({ page }) => {
+    await setup(page);
+    await page.evaluate(() => {
+      const list = document.querySelector("any-overlay .list")!;
+      for (let index = 0; index < 60; index++) {
+        const item = document.createElement("button");
+        item.className = "item";
+        item.style.display = "block";
+        item.textContent = `City ${index}`;
+        list.append(item);
+      }
+    });
+    await open(page);
+    const initial = await sheetState(page);
+    expect(initial.top!).toBeCloseTo(48, -0.5);
+    await swipe(page, -200, 150);
+    await page.waitForTimeout(350);
+    const state = await sheetState(page);
+    expect(Math.abs(state.height! - initial.height!)).toBeLessThanOrEqual(1);
+    expect(Math.abs(state.bottom! - state.viewport.height)).toBeLessThanOrEqual(1);
+    expect(state.dismissals).toEqual([]);
   });
 
   test("traps Tab inside the sheet, including slotted content", async ({ page }) => {

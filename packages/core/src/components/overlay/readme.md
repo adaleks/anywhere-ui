@@ -10,8 +10,10 @@
 Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
 other anchored selects. On desktop it is anchored to `target`; in mobile mode
 (`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
-drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
-scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+drag handle, focus trap, focus restore, Escape and scroll lock. Dragging the
+handle or header resizes the sheet between two heights: its content height
+and the full height (a sheet whose content already fills the screen has only
+the full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it
 receives `aOnDismiss`.
 
 ## Properties

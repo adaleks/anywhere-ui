@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T19:55:04",
+  "timestamp": "2026-12-20T20:36:41",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -20279,7 +20279,7 @@
       "encapsulation": "shadow",
       "tag": "any-overlay",
       "readme": "# any-overlay\n\n\n",
-      "docs": "Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the\nother anchored selects. On desktop it is anchored to `target`; in mobile mode\n(`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a\ndrag handle (swipe down to dismiss), focus trap, focus restore, Escape and\nscroll lock. The owner keeps `visible` in sync and closes the sheet when it\nreceives `aOnDismiss`.",
+      "docs": "Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the\nother anchored selects. On desktop it is anchored to `target`; in mobile mode\n(`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a\ndrag handle, focus trap, focus restore, Escape and scroll lock. Dragging the\nhandle or header resizes the sheet between two heights: its content height\nand the full height (a sheet whose content already fills the screen has only\nthe full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it\nreceives `aOnDismiss`.",
       "docsTags": [
         {
           "name": "slot",
@@ -38123,6 +38123,7 @@
       "filePath": "src/components/app-showcase/pages/listbox/listbox-keyboard/listbox-keyboard.tsx",
       "encapsulation": "scoped",
       "tag": "listbox-keyboard",
+      "readme": "# listbox-keyboard\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},

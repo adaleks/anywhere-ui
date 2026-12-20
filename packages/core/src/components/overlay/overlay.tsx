@@ -38,8 +38,10 @@ let sheetIds = 0;
  * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
  * other anchored selects. On desktop it is anchored to `target`; in mobile mode
  * (`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a
- * drag handle (swipe down to dismiss), focus trap, focus restore, Escape and
- * scroll lock. The owner keeps `visible` in sync and closes the sheet when it
+ * drag handle, focus trap, focus restore, Escape and scroll lock. Dragging the
+ * handle or header resizes the sheet between two heights: its content height
+ * and the full height (a sheet whose content already fills the screen has only
+ * the full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it
  * receives `aOnDismiss`.
  *
  * @slot - The panel content.
@@ -193,7 +195,22 @@ export class AnyOverlay {
   private pendingSheetOpen = false;
   private showTimer?: number;
   private snapTimer?: number;
-  private drag?: { id: number; startY: number; startTime: number; offset: number };
+  private drag?: {
+    id: number;
+    startY: number;
+    /** Sheet height when the drag started, and its two detents. */
+    startHeight: number;
+    natural: number;
+    full: number;
+    /** Current height and the distance the sheet is pushed below it. */
+    height: number;
+    offset: number;
+    /** Last pointer sample, for the release velocity (px/ms, + = down). */
+    lastY: number;
+    lastTime: number;
+    velocity: number;
+  };
+  private snapHeightTimer?: number;
   private viewport?: VisualViewport;
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
@@ -474,6 +491,7 @@ export class AnyOverlay {
   private startSheet() {
     this.pendingSheetOpen = false;
     this.sheetElement?.style.removeProperty("--any-sheet-offset");
+    this.resetSheetHeight();
     const controller = new OverlayController({
       panel: this.sheetRoot,
       portal: false,
@@ -573,6 +591,42 @@ export class AnyOverlay {
   private clearTimers() {
     window.clearTimeout(this.showTimer);
     window.clearTimeout(this.snapTimer);
+    window.clearTimeout(this.snapHeightTimer);
+  }
+
+  /** Back to the content height (a new opening starts there). */
+  private resetSheetHeight() {
+    window.clearTimeout(this.snapHeightTimer);
+    this.sheetElement?.style.removeProperty("height");
+    this.sheetElement?.classList.remove("any-overlay-sheet-snapping");
+  }
+
+  /** The two heights the sheet rests at: its content height and the full one. */
+  private measureDetents(sheet: HTMLElement) {
+    const inline = sheet.style.height;
+    sheet.style.height = "";
+    const natural = sheet.offsetHeight;
+    // max-height caps 100%: the tallest the sheet may be.
+    sheet.style.height = "100%";
+    const full = Math.max(natural, sheet.offsetHeight);
+    sheet.style.height = inline;
+    return { natural, full };
+  }
+
+  /** Animates the sheet to one of its heights and keeps it there. */
+  private snapSheet(expanded: boolean, natural: number, full: number) {
+    const sheet = this.sheetElement;
+    if (!sheet) return;
+    window.clearTimeout(this.snapHeightTimer);
+    sheet.classList.add("any-overlay-sheet-snapping");
+    sheet.style.height = (expanded ? full : natural) + "px";
+    sheet.style.setProperty("--any-sheet-offset", "0px");
+    this.snapHeightTimer = window.setTimeout(() => {
+      sheet.classList.remove("any-overlay-sheet-snapping");
+      // Expanded follows the screen (rotation, keyboard); collapsed follows the content.
+      if (expanded) sheet.style.height = "100%";
+      else sheet.style.removeProperty("height");
+    }, 240);
   }
 
   private onDragStart = (event: PointerEvent) => {
@@ -582,20 +636,47 @@ export class AnyOverlay {
     // drag: capturing the pointer would send the click to the header instead.
     const origin = event.composedPath()[0] as Element;
     if (origin?.closest?.("button, a, input, select, textarea, [role='button']")) return;
+    const sheet = this.sheetElement;
+    window.clearTimeout(this.snapHeightTimer);
+    sheet.classList.remove("any-overlay-sheet-snapping");
+    const { natural, full } = this.measureDetents(sheet);
+    const startHeight = sheet.offsetHeight;
     this.drag = {
       id: event.pointerId,
       startY: event.clientY,
-      startTime: event.timeStamp,
+      startHeight,
+      natural,
+      full,
+      height: startHeight,
       offset: 0,
+      lastY: event.clientY,
+      lastTime: event.timeStamp,
+      velocity: 0,
     };
     (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
-    this.sheetElement.classList.add("any-overlay-sheet-dragging");
+    sheet.classList.add("any-overlay-sheet-dragging");
   };
 
   private onDragMove = (event: PointerEvent) => {
     const drag = this.drag;
     if (!drag || drag.id !== event.pointerId) return;
-    drag.offset = Math.max(0, event.clientY - drag.startY);
+    const dt = event.timeStamp - drag.lastTime;
+    if (dt > 0) drag.velocity = (event.clientY - drag.lastY) / dt;
+    drag.lastY = event.clientY;
+    drag.lastTime = event.timeStamp;
+
+    const dy = event.clientY - drag.startY;
+    if (drag.full - drag.natural <= 1) {
+      // Nothing to grow into: the sheet only slides down.
+      drag.offset = Math.max(0, dy);
+    } else {
+      // The height follows the finger between the two heights; below the
+      // content height the sheet slides down (towards dismissing).
+      const height = Math.min(drag.full, drag.startHeight - dy);
+      drag.height = Math.max(drag.natural, height);
+      drag.offset = Math.max(0, drag.natural - height);
+      this.sheetElement?.style.setProperty("height", drag.height + "px");
+    }
     this.sheetElement?.style.setProperty("--any-sheet-offset", `${drag.offset}px`);
   };
 
@@ -604,13 +685,35 @@ export class AnyOverlay {
     if (!drag || drag.id !== event.pointerId) return;
     this.drag = undefined;
     this.sheetElement?.classList.remove("any-overlay-sheet-dragging");
-    const height = this.sheetElement?.offsetHeight || 1;
-    const velocity = drag.offset / Math.max(1, event.timeStamp - drag.startTime);
-    if (drag.offset > Math.min(120, height * 0.3) || (velocity > 0.5 && drag.offset > 24)) {
+    // A pause before lifting the finger is no flick.
+    const velocity = event.timeStamp - drag.lastTime > 100 ? 0 : drag.velocity;
+    const fromNatural = drag.startHeight <= drag.natural + 1;
+    const pushedDown = drag.offset > Math.min(120, drag.natural * 0.3);
+    const flickedDown = fromNatural && velocity > 0.5 && drag.offset > 24;
+    if (pushedDown || flickedDown) {
       this.dismiss("swipe");
-    } else {
-      this.sheetElement?.style.setProperty("--any-sheet-offset", "0px");
+      return;
     }
+    if (drag.full - drag.natural <= 1) {
+      this.sheetElement?.style.setProperty("--any-sheet-offset", "0px");
+      return;
+    }
+    // A flick decides by its direction; a slow drag moves to the next height
+    // in its direction once it went far enough, otherwise it snaps back.
+    const threshold = Math.min(64, (drag.full - drag.natural) / 4);
+    const grown = drag.height - drag.startHeight;
+    const startedExpanded = drag.startHeight > (drag.natural + drag.full) / 2;
+    const expand =
+      velocity < -0.5
+        ? true
+        : velocity > 0.5
+        ? false
+        : grown > threshold
+        ? true
+        : grown < -threshold
+        ? false
+        : startedExpanded;
+    this.snapSheet(expand, drag.natural, drag.full);
   };
 
   onAnimationEndCallback(e: AnimationEvent) {

@@ -12,7 +12,7 @@
 export const MOBILE_SHEET_SECTIONS = [
   { name: "backdrop", mobile: true, description: "Dimmed layer behind the sheet; tapping it dismisses the sheet." },
   { name: "sheet", mobile: true, description: "Bottom sheet or full-screen surface (role=\"dialog\")." },
-  { name: "sheetHandle", mobile: true, description: "Drag handle; swipe it down to dismiss the sheet." },
+  { name: "sheetHandle", mobile: true, description: "Drag handle; drag it up to expand the sheet, down to shrink or dismiss it." },
   { name: "sheetHeader", mobile: true, description: "Header with the sheet title (and the close button in full screen or when the owner shows it)." },
   { name: "sheetContent", mobile: true, description: "Scrollable content area of the sheet." },
 ];

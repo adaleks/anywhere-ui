@@ -82,6 +82,16 @@ renders a bottom sheet (`mobilePresentation="sheet"`) or a full-screen surface
 full-screen close button emit `aOnDismiss` with the reason, and the owner sets
 `visible` to `false`.
 
+Dragging the handle or the header resizes the sheet between two heights: its
+content height and the full height (its `max-height`, 3rem below the top). The
+height follows the finger; on release a flick decides by its direction and a slow
+drag moves to the next height once it went past 64px (or a quarter of the range),
+otherwise it snaps back. From the full height a drag down returns to the content
+height; only from the content height does a drag down dismiss (`swipe`). A sheet
+whose content already fills the screen, or whose owner sets `--anySheetHeight:
+100%`, has one height and keeps swipe-to-dismiss. Every opening starts at the
+content height; reduced motion drops the settle animation.
+
 Components that open a sheet in mobile mode:
 
 - pass `deviceMode` (and a `header` as the sheet's accessible name) to their
