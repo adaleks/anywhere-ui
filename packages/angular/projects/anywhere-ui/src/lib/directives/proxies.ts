@@ -103,14 +103,14 @@ export declare interface AnyAccordionPanel extends Components.AnyAccordionPanel 
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyAutocomplete,
-  inputs: ['allowCustom', 'anyStyle', 'delay', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
+  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-autocomplete',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['allowCustom', 'anyStyle', 'delay', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
+  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnQuery', 'aOnFocus', 'aOnBlur', 'aOnClear'],
 })
 export class AnyAutocomplete {

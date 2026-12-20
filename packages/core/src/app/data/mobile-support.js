@@ -54,7 +54,13 @@ export const MOBILE_SUPPORT = [
     issue: 291,
     sections: ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"],
   },
-  { tag: "any-autocomplete", status: "planned", milestone: "0.11.0", sections: [] },
+  {
+    tag: "any-autocomplete",
+    status: "supported",
+    milestone: "0.11.0",
+    issue: 292,
+    sections: ["sheet", "sheetHeader", "sheetContent", "search"],
+  },
   { tag: "any-date-picker", status: "planned", milestone: "0.11.0", sections: [] },
 
   // 0.12.0: navigation, overlays, data and feedback

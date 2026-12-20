@@ -205,12 +205,34 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "\"Close\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "delay",
         "type": "number",
         "default": "0",
         "optional": false,
         "values": [
           "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -263,6 +285,16 @@ export const COMPONENT_API = {
           "string",
           "string",
           "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": null,
+        "optional": true,
+        "values": [
           "string"
         ],
         "mutable": false
@@ -7906,7 +7938,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:search",
     "description": "Free-text suggestions with local or async filtering and custom values.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.11.0"
     }
   },

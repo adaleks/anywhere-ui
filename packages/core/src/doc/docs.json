@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T20:36:41",
+  "timestamp": "2026-12-20T21:18:11",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -895,7 +895,7 @@
       "encapsulation": "shadow",
       "tag": "any-autocomplete",
       "readme": "# any-autocomplete\n\n\n",
-      "docs": "AutoComplete/Combobox with free-text search, local or async suggestions,\noptional custom values and overlay navigation.",
+      "docs": "AutoComplete/Combobox with free-text search, local or async suggestions,\noptional custom values and overlay navigation. In mobile mode (`deviceMode`)\nthe field opens a full-screen search: the search input stays at the top, above\nthe on-screen keyboard, with touch-sized suggestions below it.",
       "docsTags": [
         {
           "name": "part",
@@ -920,6 +920,10 @@
         {
           "name": "part",
           "text": "helper - Helper or error text."
+        },
+        {
+          "name": "part",
+          "text": "search - Mobile: the search input at the top of the full-screen search."
         }
       ],
       "usage": {},
@@ -983,6 +987,35 @@
           "setter": false
         },
         {
+          "name": "closeLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the close button of the mobile full-screen search.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Close\""
+            }
+          ],
+          "default": "\"Close\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "delay",
           "type": "number",
           "complexType": {
@@ -1007,6 +1040,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens a full-screen search with the\ninput at the top and touch-sized suggestions, `desktop` the anchored panel\nand `auto` follows the viewport and touch input. Inherits the closest\nancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -1171,6 +1243,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Title of the mobile full-screen search, also its accessible name. Falls back\nto the placeholder.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -1949,6 +2044,10 @@
         {
           "name": "root",
           "docs": "The component root."
+        },
+        {
+          "name": "search",
+          "docs": "Mobile: the search input at the top of the full-screen search."
         }
       ],
       "states": [],
@@ -20279,7 +20378,7 @@
       "encapsulation": "shadow",
       "tag": "any-overlay",
       "readme": "# any-overlay\n\n\n",
-      "docs": "Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the\nother anchored selects. On desktop it is anchored to `target`; in mobile mode\n(`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a\ndrag handle, focus trap, focus restore, Escape and scroll lock. Dragging the\nhandle or header resizes the sheet between two heights: its content height\nand the full height (a sheet whose content already fills the screen has only\nthe full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it\nreceives `aOnDismiss`.",
+      "docs": "Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the\nother anchored selects. On desktop it is anchored to `target`; in mobile mode\n(`deviceMode`) it opens as a bottom sheet, or full screen, with a backdrop, a\ndrag handle, focus trap, focus restore, Escape and scroll lock. Dragging the\nhandle or header resizes the sheet between two heights: its content height\nand the full height (a sheet whose content already fills the screen has only\nthe full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it\nreceives `aOnDismiss`. The sheet takes the focus when it opens, unless a\nslotted element has the `autofocus` attribute (a search field, for example).",
       "docsTags": [
         {
           "name": "slot",
@@ -30639,6 +30738,72 @@
       "encapsulation": "scoped",
       "tag": "autocomplete-demo",
       "readme": "# autocomplete-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/autocomplete/autocomplete-mobile/autocomplete-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "autocomplete-mobile",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -41715,7 +41880,7 @@
       "path": "src/components/accordion/accordion-pt.ts"
     },
     "src/components/autocomplete/autocomplete-pt.ts::AnyAutocompletePassThroughOptions": {
-      "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** Mobile: the search input at the top of the full-screen search. */\n  search?: PTSection;\n  /** Mobile: the full-screen search surface (forwarded to `any-overlay`). */\n  sheet?: PTSection;\n  /** Mobile: the header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable content with the search input and the suggestions. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the autocomplete.",
       "path": "src/components/autocomplete/autocomplete-pt.ts"
     },
@@ -41770,7 +41935,7 @@
       "path": "src/components/date-picker/date-picker-pt.ts"
     },
     "src/components/dialog/dialog-pt.ts::AnyDialogPassThroughOptions": {
-      "declaration": "export interface AnyDialogPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel wrapper. */\n  wrapper?: PTSection;\n  /** Dialog panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dialog (`dismissableMask`). */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet or full-screen surface (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet; swipe it down to close (`closable`). */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable area that holds the dialog content. */\n  sheetContent?: PTSection;\n  /** Mobile: footer pinned below the content, with the `footer` slot. */\n  sheetFooter?: PTSection;\n}",
+      "declaration": "export interface AnyDialogPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel wrapper. */\n  wrapper?: PTSection;\n  /** Dialog panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dialog (`dismissableMask`). */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet or full-screen surface (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet; drag it up to expand it, down to shrink it or close it (`closable`). */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable area that holds the dialog content. */\n  sheetContent?: PTSection;\n  /** Mobile: footer pinned below the content, with the `footer` slot. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the dialog.",
       "path": "src/components/dialog/dialog-pt.ts"
     },
@@ -41780,7 +41945,7 @@
       "path": "src/components/drawer/drawer-pt.ts"
     },
     "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
-      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; swipe it down to close the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n}",
+      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the dropdown.",
       "path": "src/components/dropdown/dropdown-pt.ts"
     },
@@ -41830,7 +41995,7 @@
       "path": "src/components/menubar/menubar-pt.ts"
     },
     "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
-      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; swipe it down to close the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
+      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the multiselect.",
       "path": "src/components/multiselect/multiselect-pt.ts"
     },

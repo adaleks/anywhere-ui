@@ -169,7 +169,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
 - **Mobile sheets**: in mobile mode `any-overlay` presents a bottom sheet or full screen (focus trap,
   scroll lock, drag to resize between the content and the full height, swipe/backdrop/Escape). It only emits `aOnDismiss`; the owner closes it by setting
   `visible`. Owners pass `deviceMode` and `header`, spread `MOBILE_SHEET_SECTIONS` into their PT sections
-  and forward them to the overlay's `pt` (see `utils/overlay.md`).
+  and forward them to the overlay's `pt` (a full-screen-only owner such as AutoComplete forwards just
+  `sheet`, `sheetHeader`, `sheetContent`); a slotted `autofocus` element takes the sheet's initial focus
+  (see `utils/overlay.md`).
 - **Showcase routing**: routes are history paths (`/components`, not `/#/components`). `scripts/docs.js` writes the deployed project base into `<meta name="any-ui-base">` and emits `www/404.html` for GitHub Pages deep links. Route changes scroll to the top unless the URL has a real anchor hash; never use `location.hash` for routes. Old `#/` links convert on startup.
 - **Device preview**: `app-device-preview` renders a showcase route in an iframe inside a phone/tablet
   frame (`?embed=1` hides the showcase chrome, `section=` scrolls to a demo, `safe-*` sets

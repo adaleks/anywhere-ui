@@ -93,4 +93,28 @@ test.describe("any-autocomplete", () => {
     await autocomplete.locator(".any-autocomplete-input").fill("sv");
     await expect.poll(() => queries).toEqual(["sv"]);
   });
+
+  test("a value set from code emits nothing; picking the current option closes the panel", async ({ page }) => {
+    await setup(page);
+    const autocomplete = page.locator("any-autocomplete");
+    const input = autocomplete.locator(".any-autocomplete-input");
+    await page.evaluate(() => {
+      (window as any).values = [];
+      document
+        .querySelector("any-autocomplete")!
+        .addEventListener("valueChange", (event: any) => (window as any).values.push(event.detail));
+      (document.querySelector("any-autocomplete") as any).value = "vue";
+    });
+    await expect(input).toHaveValue("Vue");
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => (window as any).values)).toEqual([]);
+
+    await input.fill("v");
+    const vue = autocomplete.locator('.any-listbox-item[aria-label="Vue"]');
+    await expect(vue).toBeVisible();
+    await vue.click();
+    await expect(input).toHaveValue("Vue");
+    await expect(autocomplete.locator(".any-autocomplete-panel")).toBeHidden();
+    expect(await page.evaluate(() => (window as any).values)).toEqual([]);
+  });
 });

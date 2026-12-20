@@ -26,7 +26,7 @@ export interface AnyDialogPassThroughOptions extends PTOptions {
   backdrop?: PTSection;
   /** Mobile: the bottom sheet or full-screen surface (`role="dialog"`). */
   sheet?: PTSection;
-  /** Mobile: drag handle of the sheet; swipe it down to close (`closable`). */
+  /** Mobile: drag handle of the sheet; drag it up to expand it, down to shrink it or close it (`closable`). */
   sheetHandle?: PTSection;
   /** Mobile: sheet header with the title and the close button. */
   sheetHeader?: PTSection;

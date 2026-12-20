@@ -151,6 +151,9 @@ export class AppPtDemo {
     if (tag === "any-multiselect") {
       return this.mobileMultiselectMockMarkup();
     }
+    if (tag === "any-autocomplete") {
+      return this.mobileAutocompleteMockMarkup();
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -172,6 +175,31 @@ export class AppPtDemo {
                 .map(
                   (option, index) =>
                     `<div class="pt-mock-select__option${index === 0 ? " pt-mock-select__option--active" : ""}">${option}${index === 0 ? " <span>✓</span>" : ""}</div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /**
+   * Mobile view of an autocomplete: a full-screen search with the search input
+   * at the top and the matching suggestions below it.
+   */
+  private mobileAutocompleteMockMarkup() {
+    const suggestions = ["Serbia", "Slovakia", "Slovenia", "Spain"];
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen">
+          <div class="pt-mock-sheet pt-mock-sheet--fullscreen" data-pt-section="sheet">
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Choose a country<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
+              <div class="pt-mock-sheet__filter pt-mock-sheet__search"><span class="pt-mock-input" data-pt-section="search">S</span></div>
+              ${suggestions
+                .map(
+                  (option, index) =>
+                    `<div class="pt-mock-select__option${index === 2 ? " pt-mock-select__option--active" : ""}">${option}${index === 2 ? " <span>✓</span>" : ""}</div>`
                 )
                 .join("")}
             </div>

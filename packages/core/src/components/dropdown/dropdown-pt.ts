@@ -16,7 +16,7 @@ export interface AnyDropdownPassThroughOptions extends PTOptions {
   backdrop?: PTSection;
   /** Mobile: the bottom sheet that holds the options. */
   sheet?: PTSection;
-  /** Mobile: drag handle; swipe it down to close the sheet. */
+  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */
   sheetHandle?: PTSection;
   /** Mobile: sheet header with the title and the close button. */
   sheetHeader?: PTSection;

@@ -164,6 +164,10 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "loading", description: "Loading state" },
     { name: "empty", description: "Empty results state" },
     { name: "helper", description: "Helper or error message" },
+    { name: "sheet", mobile: true, description: "Full-screen search surface (role=\"dialog\")." },
+    { name: "sheetHeader", mobile: true, description: "Header with the search title and the close button." },
+    { name: "sheetContent", mobile: true, description: "Scrollable content: the search input and the suggestions." },
+    { name: "search", mobile: true, description: "Search input at the top of the full-screen search, above the on-screen keyboard." },
   ],
   "any-select-button": [
     { name: "root", description: "Button group" },

@@ -8,11 +8,11 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 import { AnywhereStyle } from "./utils/styles";
 import { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
+import { DeviceMode } from "./utils/device-mode";
 import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
-import { DeviceMode } from "./utils/device-mode";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 import { ChipRemoveEvent } from "./components/chip/chip";
@@ -65,11 +65,11 @@ import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scrol
 export { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 export { AnywhereStyle } from "./utils/styles";
 export { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
+export { DeviceMode } from "./utils/device-mode";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
-export { DeviceMode } from "./utils/device-mode";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 export { ChipRemoveEvent } from "./components/chip/chip";
@@ -210,7 +210,9 @@ export namespace Components {
     }
     /**
      * AutoComplete/Combobox with free-text search, local or async suggestions,
-     * optional custom values and overlay navigation.
+     * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
+     * the field opens a full-screen search: the search input stays at the top, above
+     * the on-screen keyboard, with touch-sized suggestions below it.
      */
     interface AnyAutocomplete {
         /**
@@ -224,10 +226,19 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
+          * Accessible label of the close button of the mobile full-screen search.
+          * @default "Close"
+         */
+        "closeLabel": string;
+        /**
           * Debounce delay in milliseconds for the query event.
           * @default 0
          */
         "delay": number;
+        /**
+          * Desktop or mobile presentation: `mobile` opens a full-screen search with the input at the top and touch-sized suggestions, `desktop` the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Whether the component is disabled.
           * @default false
@@ -253,6 +264,10 @@ export namespace Components {
           * @default "contains"
          */
         "filterMatchMode": "contains" | "startsWith" | "endsWith" | "equals";
+        /**
+          * Title of the mobile full-screen search, also its accessible name. Falls back to the placeholder.
+         */
+        "header"?: string;
         /**
           * Helper or error message.
          */
@@ -2873,7 +2888,8 @@ export namespace Components {
      * handle or header resizes the sheet between two heights: its content height
      * and the full height (a sheet whose content already fills the screen has only
      * the full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it
-     * receives `aOnDismiss`.
+     * receives `aOnDismiss`. The sheet takes the focus when it opens, unless a
+     * slotted element has the `autofocus` attribute (a search field, for example).
      */
     interface AnyOverlay {
         /**
@@ -4250,6 +4266,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface AutocompleteMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeDot {
         "textId": string;
         "textTitle": string;
@@ -5146,7 +5166,9 @@ declare global {
     }
     /**
      * AutoComplete/Combobox with free-text search, local or async suggestions,
-     * optional custom values and overlay navigation.
+     * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
+     * the field opens a full-screen search: the search input stays at the top, above
+     * the on-screen keyboard, with touch-sized suggestions below it.
      */
     interface HTMLAnyAutocompleteElement extends Components.AnyAutocomplete, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyAutocompleteElementEventMap>(type: K, listener: (this: HTMLAnyAutocompleteElement, ev: AnyAutocompleteCustomEvent<HTMLAnyAutocompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5646,7 +5668,8 @@ declare global {
      * handle or header resizes the sheet between two heights: its content height
      * and the full height (a sheet whose content already fills the screen has only
      * the full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it
-     * receives `aOnDismiss`.
+     * receives `aOnDismiss`. The sheet takes the focus when it opens, unless a
+     * slotted element has the `autofocus` attribute (a search field, for example).
      */
     interface HTMLAnyOverlayElement extends Components.AnyOverlay, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyOverlayElementEventMap>(type: K, listener: (this: HTMLAnyOverlayElement, ev: AnyOverlayCustomEvent<HTMLAnyOverlayElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6010,6 +6033,12 @@ declare global {
     var HTMLAutocompleteDemoElement: {
         prototype: HTMLAutocompleteDemoElement;
         new (): HTMLAutocompleteDemoElement;
+    };
+    interface HTMLAutocompleteMobileElement extends Components.AutocompleteMobile, HTMLStencilElement {
+    }
+    var HTMLAutocompleteMobileElement: {
+        prototype: HTMLAutocompleteMobileElement;
+        new (): HTMLAutocompleteMobileElement;
     };
     interface HTMLBadgeDotElement extends Components.BadgeDot, HTMLStencilElement {
     }
@@ -7197,6 +7226,7 @@ declare global {
         "app-pt-demo": HTMLAppPtDemoElement;
         "app-pttable": HTMLAppPttableElement;
         "autocomplete-demo": HTMLAutocompleteDemoElement;
+        "autocomplete-mobile": HTMLAutocompleteMobileElement;
         "badge-dot": HTMLBadgeDotElement;
         "badge-inline": HTMLBadgeInlineElement;
         "badge-numbers": HTMLBadgeNumbersElement;
@@ -7468,7 +7498,9 @@ declare namespace LocalJSX {
     }
     /**
      * AutoComplete/Combobox with free-text search, local or async suggestions,
-     * optional custom values and overlay navigation.
+     * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
+     * the field opens a full-screen search: the search input stays at the top, above
+     * the on-screen keyboard, with touch-sized suggestions below it.
      */
     interface AnyAutocomplete {
         /**
@@ -7482,10 +7514,19 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
+          * Accessible label of the close button of the mobile full-screen search.
+          * @default "Close"
+         */
+        "closeLabel"?: string;
+        /**
           * Debounce delay in milliseconds for the query event.
           * @default 0
          */
         "delay"?: number;
+        /**
+          * Desktop or mobile presentation: `mobile` opens a full-screen search with the input at the top and touch-sized suggestions, `desktop` the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Whether the component is disabled.
           * @default false
@@ -7511,6 +7552,10 @@ declare namespace LocalJSX {
           * @default "contains"
          */
         "filterMatchMode"?: "contains" | "startsWith" | "endsWith" | "equals";
+        /**
+          * Title of the mobile full-screen search, also its accessible name. Falls back to the placeholder.
+         */
+        "header"?: string;
         /**
           * Helper or error message.
          */
@@ -10299,7 +10344,8 @@ declare namespace LocalJSX {
      * handle or header resizes the sheet between two heights: its content height
      * and the full height (a sheet whose content already fills the screen has only
      * the full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it
-     * receives `aOnDismiss`.
+     * receives `aOnDismiss`. The sheet takes the focus when it opens, unless a
+     * slotted element has the `autofocus` attribute (a search field, for example).
      */
     interface AnyOverlay {
         /**
@@ -11755,6 +11801,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface AutocompleteMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface BadgeDot {
         "textId"?: string;
         "textTitle"?: string;
@@ -12504,6 +12554,9 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
+        "header": string;
+        "closeLabel": string;
     }
     interface AnyBadgeAttributes {
         "styleClass": string;
@@ -13235,6 +13288,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface AutocompleteMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeDotAttributes {
         "textId": string;
         "textTitle": string;
@@ -13914,6 +13971,7 @@ declare namespace LocalJSX {
         "app-pt-demo": Omit<AppPtDemo, keyof AppPtDemoAttributes> & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes]?: AppPtDemo[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `attr:${K}`]?: AppPtDemoAttributes[K] } & { [K in keyof AppPtDemo & keyof AppPtDemoAttributes as `prop:${K}`]?: AppPtDemo[K] } & OneOf<"tag", AppPtDemo["tag"], AppPtDemoAttributes["tag"]>;
         "app-pttable": Omit<AppPttable, keyof AppPttableAttributes> & { [K in keyof AppPttable & keyof AppPttableAttributes]?: AppPttable[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `attr:${K}`]?: AppPttableAttributes[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `prop:${K}`]?: AppPttable[K] } & OneOf<"tag", AppPttable["tag"], AppPttableAttributes["tag"]>;
         "autocomplete-demo": Omit<AutocompleteDemo, keyof AutocompleteDemoAttributes> & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes]?: AutocompleteDemo[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `attr:${K}`]?: AutocompleteDemoAttributes[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `prop:${K}`]?: AutocompleteDemo[K] };
+        "autocomplete-mobile": Omit<AutocompleteMobile, keyof AutocompleteMobileAttributes> & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes]?: AutocompleteMobile[K] } & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes as `attr:${K}`]?: AutocompleteMobileAttributes[K] } & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes as `prop:${K}`]?: AutocompleteMobile[K] };
         "badge-dot": Omit<BadgeDot, keyof BadgeDotAttributes> & { [K in keyof BadgeDot & keyof BadgeDotAttributes]?: BadgeDot[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `attr:${K}`]?: BadgeDotAttributes[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `prop:${K}`]?: BadgeDot[K] };
         "badge-inline": Omit<BadgeInline, keyof BadgeInlineAttributes> & { [K in keyof BadgeInline & keyof BadgeInlineAttributes]?: BadgeInline[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `attr:${K}`]?: BadgeInlineAttributes[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `prop:${K}`]?: BadgeInline[K] };
         "badge-numbers": Omit<BadgeNumbers, keyof BadgeNumbersAttributes> & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes]?: BadgeNumbers[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `attr:${K}`]?: BadgeNumbersAttributes[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `prop:${K}`]?: BadgeNumbers[K] };
@@ -14103,7 +14161,9 @@ declare module "@stencil/core" {
             "any-accordion-panel": LocalJSX.IntrinsicElements["any-accordion-panel"] & JSXBase.HTMLAttributes<HTMLAnyAccordionPanelElement>;
             /**
              * AutoComplete/Combobox with free-text search, local or async suggestions,
-             * optional custom values and overlay navigation.
+             * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
+             * the field opens a full-screen search: the search input stays at the top, above
+             * the on-screen keyboard, with touch-sized suggestions below it.
              */
             "any-autocomplete": LocalJSX.IntrinsicElements["any-autocomplete"] & JSXBase.HTMLAttributes<HTMLAnyAutocompleteElement>;
             /**
@@ -14207,7 +14267,8 @@ declare module "@stencil/core" {
              * handle or header resizes the sheet between two heights: its content height
              * and the full height (a sheet whose content already fills the screen has only
              * the full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it
-             * receives `aOnDismiss`.
+             * receives `aOnDismiss`. The sheet takes the focus when it opens, unless a
+             * slotted element has the `autofocus` attribute (a search field, for example).
              */
             "any-overlay": LocalJSX.IntrinsicElements["any-overlay"] & JSXBase.HTMLAttributes<HTMLAnyOverlayElement>;
             "any-paginator": LocalJSX.IntrinsicElements["any-paginator"] & JSXBase.HTMLAttributes<HTMLAnyPaginatorElement>;
@@ -14286,6 +14347,7 @@ declare module "@stencil/core" {
              */
             "app-pttable": LocalJSX.IntrinsicElements["app-pttable"] & JSXBase.HTMLAttributes<HTMLAppPttableElement>;
             "autocomplete-demo": LocalJSX.IntrinsicElements["autocomplete-demo"] & JSXBase.HTMLAttributes<HTMLAutocompleteDemoElement>;
+            "autocomplete-mobile": LocalJSX.IntrinsicElements["autocomplete-mobile"] & JSXBase.HTMLAttributes<HTMLAutocompleteMobileElement>;
             "badge-dot": LocalJSX.IntrinsicElements["badge-dot"] & JSXBase.HTMLAttributes<HTMLBadgeDotElement>;
             "badge-inline": LocalJSX.IntrinsicElements["badge-inline"] & JSXBase.HTMLAttributes<HTMLBadgeInlineElement>;
             "badge-numbers": LocalJSX.IntrinsicElements["badge-numbers"] & JSXBase.HTMLAttributes<HTMLBadgeNumbersElement>;
