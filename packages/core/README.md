@@ -144,6 +144,11 @@ setupConfig({
 });
 ```
 
+`setupConfig`, `setDeviceMode` and `toast` behave the same whether they come from
+`@anywhere-ui/core` or from a framework binding (`@anywhere-ui/angular` re-exports them): the
+configuration, the device mode and the toast store are shared by every AnywhereUI build loaded on the
+page, including the `dist/components` build the React, Angular and Svelte bindings use.
+
 ## Pass Through and unstyled
 
 Every component supports `pt` overrides per section and an `unstyled` property. The same options can

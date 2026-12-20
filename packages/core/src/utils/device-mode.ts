@@ -1,4 +1,5 @@
 import { config } from "../global/config";
+import { shared } from "./shared";
 
 /**
  * How a component chooses between its desktop and mobile presentation.
@@ -27,8 +28,24 @@ const MODES: readonly DeviceMode[] = ["auto", "mobile", "desktop"];
 
 type Listener = () => void;
 
-const listeners = new Set<Listener>();
-let queries: MediaQueryList[] = [];
+/**
+ * One resolver per page, shared by every AnywhereUI build on it (see
+ * `shared.ts`): `setDeviceMode()` imported from `@anywhere-ui/core` must
+ * reach components defined from `dist/components`.
+ */
+interface DeviceModeState {
+  listeners: Set<Listener>;
+  queries: MediaQueryList[];
+  /** The change handler on `queries` (a build removes another build's one). */
+  onChange?: () => void;
+  initialized: boolean;
+}
+const state = shared<DeviceModeState>("deviceMode", () => ({
+  listeners: new Set<Listener>(),
+  queries: [],
+  initialized: false,
+}));
+const listeners = state.listeners;
 
 /** Returns the value when it is a known device mode, otherwise `undefined`. */
 export const normalizeDeviceMode = (value: unknown): DeviceMode | undefined =>
@@ -84,21 +101,24 @@ const notify = () => {
 };
 
 const detachQueries = () => {
-  queries.forEach((query) => {
+  const handler = state.onChange;
+  state.queries.forEach((query) => {
     if (typeof query.removeEventListener === "function") {
-      query.removeEventListener("change", notify);
+      query.removeEventListener("change", handler);
     } else {
-      (query as any).removeListener?.(notify);
+      (query as any).removeListener?.(handler);
     }
   });
-  queries = [];
+  state.queries = [];
+  state.onChange = undefined;
 };
 
 const attachQueries = () => {
   detachQueries();
   if (!hasMatchMedia()) return;
-  queries = [window.matchMedia(widthQuery()), window.matchMedia(TOUCH_QUERY)];
-  queries.forEach((query) => {
+  state.queries = [window.matchMedia(widthQuery()), window.matchMedia(TOUCH_QUERY)];
+  state.onChange = notify;
+  state.queries.forEach((query) => {
     if (typeof query.addEventListener === "function") {
       query.addEventListener("change", notify);
     } else {
@@ -176,6 +196,8 @@ export const refreshDeviceMode = () => notify();
 /** Sets the resolved mode on `<html>` and keeps it up to date (global script). */
 export const initDeviceMode = () => {
   applyDocumentAttribute();
+  if (state.initialized) return;
+  state.initialized = true;
   if (hasMatchMedia()) {
     // Keep the <html> attribute current even when no component listens yet.
     subscribeDeviceMode(() => undefined);

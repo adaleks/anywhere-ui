@@ -15,8 +15,7 @@ import { ValueAccessor } from './value-accessor';
       useExisting: forwardRef(() => NumericValueAccessor),
       multi: true
     }
-  ],
-standalone: false
+  ]
 })
 export class NumericValueAccessor extends ValueAccessor {
   constructor(el: ElementRef) {

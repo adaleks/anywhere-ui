@@ -201,8 +201,17 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   Generated proxies import `@stencil/vue-output-target/runtime` and `vue-router` types, so both are
   dependencies of `packages/vue` (vue-router is a peer of the output target).
 - `@stencil/angular-output-target@1.6` → `angularOutputTarget({ componentCorePackage, directivesProxyFile,
-  directivesArrayFile, valueAccessorConfigs, outputType: "component" })`. `outputType` defaults to
-  `"standalone"` now, which does not match the NgModule-based library, so it is set explicitly.
+  directivesArrayFile, valueAccessorConfigs, outputType: "standalone", customElementsDir:
+  "dist/components" })`. The wrappers and value accessors are standalone and import
+  `defineCustomElement` from `@anywhere-ui/core/dist/components/any-*.js`, so no loader runs.
+  `AnywhereUiModule` (hand-written) imports and re-exports `DIRECTIVES` plus the value accessors;
+  `provideAnywhereUI()` is the standalone setup. The generated `@Output`s are never emitted on
+  purpose: emitting would call `(event)` template handlers twice.
+- **Page-wide runtime state**: the lazy `dist` build and `dist/components` each bundle their own copy
+  of the core modules, and apps can load both (`setDeviceMode` from `@anywhere-ui/core` with the
+  React/Angular/Svelte wrappers). The global config, the device-mode listeners and the `toast`
+  store therefore live on `globalThis.__anywhereUI` through `utils/shared.ts`; put any new
+  module-level singleton there too (`utils/test/shared.spec.ts` simulates two builds).
 - The Angular library uses the modern `@angular/build:library` builder; its `package.json` must expose
   `"exports": { ".": "./src/public-api.ts" }` and list `@anywhere-ui/*` as `peerDependencies`.
 

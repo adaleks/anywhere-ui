@@ -1,38 +1,24 @@
 import { NgZone } from '@angular/core';
-import { setupConfig } from '@anywhere-ui/core';
-import { defineCustomElements } from '@anywhere-ui/core/loader';
+import type { AnywhereUIConfig } from '@anywhere-ui/core';
+// The components build the wrappers use: importing `@anywhere-ui/core` would
+// add its lazy-loading runtime to the app for nothing.
+import { setupConfig } from '@anywhere-ui/core/dist/components';
 
-import { Config } from './providers/config';
-// import { IonicWindow } from './types/interfaces';
-import { raf } from './util/util';
-
-export const appInitialize = (config: Config, doc: Document, zone: NgZone) => {
-  return (): any => {
-    // const win: IonicWindow | undefined = doc.defaultView as any;
-    const win = window;
-    if (win && typeof (window as any) !== 'undefined') {
-      setupConfig({
-        ...config,
-        _zoneGate: (h: any) => zone.run(h),
-      });
-
-      const aelFn =
-        '__zone_symbol__addEventListener' in (doc.body as any)
-          ? '__zone_symbol__addEventListener'
-          : 'addEventListener';
-
-      // ES2017+ only: the loader has no polyfills to apply any more (no ES5 build)
-      return defineCustomElements(win, {
-        syncQueue: true,
-        raf,
-        jmp: (h: any) => zone.runOutsideAngular(h),
-        ael(elm, eventName, cb, opts) {
-          (elm as any)[aelFn](eventName, cb, opts);
-        },
-        rel(elm, eventName, cb, opts) {
-          elm.removeEventListener(eventName, cb, opts);
-        },
-      });
-    }
-  };
+/**
+ * Applies the AnywhereUI configuration when the Angular app starts.
+ *
+ * The components come from the `dist/components` build and register
+ * themselves when their wrapper is loaded, so no loader runs here. The
+ * configuration is shared by every AnywhereUI build on the page, so
+ * `setupConfig` from `@anywhere-ui/core` configures them too.
+ */
+export const initializeAnywhereUI = (config: AnywhereUIConfig | undefined, zone: NgZone): void => {
+  // server rendering: the components are configured in the browser
+  if (typeof window === 'undefined') {
+    return;
+  }
+  setupConfig({
+    ...config,
+    _zoneGate: (h: any) => zone.run(h),
+  });
 };

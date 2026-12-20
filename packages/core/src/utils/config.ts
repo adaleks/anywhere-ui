@@ -1,4 +1,5 @@
-import { /*getMode, setMode,*/ setPlatformHelpers } from "@stencil/core";
+import { initialize } from "../global/anywhere-global";
+import { config as sharedConfig } from "../global/config";
 import { Translation } from "./translation";
 import type { PTGlobalOptions } from "./pt";
 import type { AnywhereStyle } from "./styles";
@@ -64,33 +65,12 @@ export interface AnywhereUIConfig {
 //   emptyFilterMessage: "No results found",
 // };
 
+/**
+ * Configures AnywhereUI for the page. Values are merged into the configuration
+ * every AnywhereUI build on the page shares, so it works before or after the
+ * components are defined and whichever entry it is imported from.
+ */
 export const setupConfig = (config: AnywhereUIConfig) => {
-  const win = window as any;
-  const AnywhereUI = win.AnywhereUI;
-  if (
-    AnywhereUI &&
-    AnywhereUI.config &&
-    AnywhereUI.config.constructor.name !== "Object"
-  ) {
-    return;
-  }
-
-  const platformHelpers: any = {};
-  if (config._ael) {
-    platformHelpers.ael = config._ael;
-  }
-  if (config._rel) {
-    platformHelpers.rel = config._rel;
-  }
-  if (config._ce) {
-    platformHelpers.ce = config._ce;
-  }
-  setPlatformHelpers(platformHelpers);
-
-  win.AnywhereUI = win.AnywhereUI || {};
-  win.AnywhereUI.config = {
-    ...win.AnywhereUI.config,
-    ...config,
-  };
-  return win.AnywhereUI.config;
+  initialize(config);
+  return sharedConfig;
 };

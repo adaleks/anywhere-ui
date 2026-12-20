@@ -1,12 +1,8 @@
-import {
-  ApplicationConfig,
-  importProvidersFrom,
-  provideBrowserGlobalErrorListeners,
-} from '@angular/core';
-import { AnywhereUiModule } from '@anywhere-ui/angular';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideAnywhereUI } from '@anywhere-ui/angular';
 
-// The documented setup: AnywhereUiModule.forRoot() registers the components
-// through the core loader during application start.
+// The standalone setup: bootstrapApplication() with provideAnywhereUI(); the
+// component wrappers are standalone components (zoneless, the Angular default).
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), importProvidersFrom(AnywhereUiModule.forRoot())],
+  providers: [provideBrowserGlobalErrorListeners(), provideAnywhereUI()],
 };

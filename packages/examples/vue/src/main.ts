@@ -4,10 +4,11 @@
 // tree lives in a shallowRef, so Vue patches only what changed.
 import { createApp, h, shallowRef, type VNodeChild } from "vue";
 import * as Bindings from "@anywhere-ui/vue";
-import {
-  defineCustomElements,
-  setDeviceMode,
-} from "@anywhere-ui/core/dist/components/index.js";
+import { defineCustomElements } from "@anywhere-ui/core/dist/components/index.js";
+// The documented import: the configuration and device mode are shared by
+// every AnywhereUI build on the page, so this reaches the components the
+// binding defines from dist/components.
+import { setDeviceMode } from "@anywhere-ui/core";
 import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
 import "./shared/playground.css";
 import { createPlayground } from "./shared/playground.js";

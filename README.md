@@ -69,18 +69,26 @@ npm i @anywhere-ui/core @anywhere-ui/angular
 ```
 
 ```ts
-import { NgModule } from "@angular/core";
-import { AnywhereUiModule } from "@anywhere-ui/angular";
+// main.ts: standalone app
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideAnywhereUI } from "@anywhere-ui/angular";
 
-@NgModule({
-  imports: [AnywhereUiModule.forRoot()],
+bootstrapApplication(App, { providers: [provideAnywhereUI()] });
+
+// app.ts: import the components (and value accessors) a template uses
+@Component({
+  selector: "app-root",
+  imports: [FormsModule, AnyInputText, TextValueAccessor],
+  template: `<any-input-text [(ngModel)]="value" placeholder="Type here"></any-input-text>`,
 })
-export class AppModule {}
+export class App {
+  value = "";
+}
 ```
 
-```html
-<any-input-text [(ngModel)]="value" placeholder="Type here"></any-input-text>
-```
+NgModule apps import `AnywhereUiModule.forRoot()` instead. See the
+[Angular README](packages/angular/projects/anywhere-ui/README.md) for forms (including Signal Forms)
+and events.
 
 ### React
 

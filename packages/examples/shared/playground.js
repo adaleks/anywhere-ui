@@ -144,7 +144,7 @@ const frameworkHref = (framework, sectionId) => {
 
 // ---------------------------------------------------------------- shell
 
-export function createPlayground({ root, framework, adapter, version }) {
+export function createPlayground({ root, framework, adapter, version, variant }) {
   const current = FRAMEWORKS.find((item) => item.id === framework) ?? FRAMEWORKS[0];
   const store = loadStore();
   document.documentElement.setAttribute("data-framework", current.id);
@@ -220,7 +220,7 @@ export function createPlayground({ root, framework, adapter, version }) {
       el("label", { class: "pg-select" }, el("span", { text: "Theme" }), themeSelect),
       el("label", { class: "pg-select" }, el("span", { text: "Device" }), deviceSelect),
       el("label", { class: "pg-select" }, el("span", { text: "Width" }), widthSelect),
-      el("span", { class: "pg-version", text: `v${version}` })
+      el("span", { class: "pg-version", text: variant ? `v${version} · ${variant}` : `v${version}` })
     )
   );
 

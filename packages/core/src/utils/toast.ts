@@ -4,6 +4,7 @@
  * Include one `<any-toast>` in the app and call `toast.show(...)` from any
  * framework (or plain JavaScript).
  */
+import { shared } from "./shared";
 
 export type ToastSeverity = "success" | "info" | "warning" | "error" | "secondary";
 
@@ -20,9 +21,8 @@ export interface ToastMessage {
 
 export type ToastListener = (messages: ToastMessage[]) => void;
 
-let nextId = 0;
-
 export class ToastManager {
+  private nextId = 0;
   private messages: ToastMessage[] = [];
   private listeners = new Set<ToastListener>();
   private timers = new Map<string, number>();
@@ -33,7 +33,7 @@ export class ToastManager {
   }
 
   show(message: ToastMessage): string {
-    const id = message.id ?? `any-toast-${++nextId}`;
+    const id = message.id ?? `any-toast-${++this.nextId}`;
     const entry: ToastMessage = {
       severity: "info",
       life: 3000,
@@ -88,5 +88,8 @@ export class ToastManager {
   }
 }
 
-/** Shared toast store used by `any-toast`. */
-export const toast = new ToastManager();
+/**
+ * Shared toast store used by `any-toast`: one per page, whichever AnywhereUI
+ * build (`@anywhere-ui/core` or a framework binding) it is imported from.
+ */
+export const toast: ToastManager = /*@__PURE__*/ shared("toast", () => new ToastManager());

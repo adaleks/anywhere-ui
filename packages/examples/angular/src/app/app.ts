@@ -3,6 +3,7 @@ import {
   ApplicationRef,
   Component,
   ComponentRef,
+  Directive,
   ElementRef,
   EnvironmentInjector,
   createComponent,
@@ -10,7 +11,7 @@ import {
   reflectComponentType,
 } from '@angular/core';
 import * as Bindings from '@anywhere-ui/angular';
-import { setDeviceMode } from '@anywhere-ui/core';
+import { setDeviceMode } from '@anywhere-ui/angular';
 import { createDomRenderer, setElementProp } from '../shared/dom-renderer.js';
 import { createPlayground } from '../shared/playground.js';
 import { APP_VERSION } from '../shared/version.js';
@@ -25,14 +26,13 @@ const pascal = (tag: string) =>
  * <ng-content>. Events are DOM listeners on the host element, which is what a
  * `(valueChange)="…"` template binding subscribes to.
  */
-@Component({
-  selector: 'app-root',
-  template: '',
-})
-export class App implements AfterViewInit {
+@Directive()
+export abstract class PlaygroundHost implements AfterViewInit {
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly injector = inject(EnvironmentInjector);
   private readonly appRef = inject(ApplicationRef);
+  /** How the app was bootstrapped, shown in the top bar. */
+  protected abstract readonly variant: string;
 
   ngAfterViewInit(): void {
     const { injector, appRef } = this;
@@ -40,6 +40,7 @@ export class App implements AfterViewInit {
       root: this.host.nativeElement,
       framework: 'angular',
       version: APP_VERSION,
+      variant: this.variant,
       adapter: {
         setDeviceMode,
         mount(previewHost, { report }) {
@@ -98,4 +99,13 @@ export class App implements AfterViewInit {
       },
     });
   }
+}
+
+/** Standalone bootstrap: `bootstrapApplication(App, { providers: [provideAnywhereUI()] })`. */
+@Component({
+  selector: 'app-root',
+  template: '',
+})
+export class App extends PlaygroundHost {
+  protected readonly variant = 'standalone';
 }

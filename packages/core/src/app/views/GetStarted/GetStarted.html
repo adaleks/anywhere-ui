@@ -40,19 +40,34 @@ defineCustomElements();
 npm install @anywhere-ui/core @anywhere-ui/angular
   </code></pre>
   <pre class="language-typescript"><code class="language-typescript">
-import { NgModule } from "@angular/core";
-import { AnywhereUiModule } from "@anywhere-ui/angular";
+// main.ts
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideAnywhereUI } from "@anywhere-ui/angular";
 
-@NgModule({
-  imports: [AnywhereUiModule.forRoot()],
+bootstrapApplication(App, { providers: [provideAnywhereUI()] });
+
+// app.ts
+import { FormsModule } from "@angular/forms";
+import { AnyButton, AnyCheckbox, BooleanValueAccessor } from "@anywhere-ui/angular";
+
+@Component({
+  selector: "app-root",
+  imports: [FormsModule, AnyButton, AnyCheckbox, BooleanValueAccessor],
+  templateUrl: "./app.html",
 })
-export class AppModule {}
+export class App {
+  accepted = false;
+  submit() {}
+}
   </code></pre>
   <p>
-    The module registers the components as Angular components and wires the value accessors, so
-    <code>ngModel</code> and <code>formControl</code> work on the form components:
+    The wrappers are standalone components: import the ones a template uses, plus the value accessor
+    of a form component, so <code>ngModel</code>, <code>formControl</code> and Signal Forms
+    <code>[formField]</code> work. NgModule apps import <code>AnywhereUiModule.forRoot()</code>, which
+    brings every component and value accessor. Both work with and without Zone.js.
   </p>
   <pre class="language-markup"><code class="language-markup">
+&lt;any-checkbox label="Accept terms" [(ngModel)]="accepted"&gt;&lt;/any-checkbox&gt;
 &lt;any-button label="Submit" (aOnClick)="submit()"&gt;&lt;/any-button&gt;
   </code></pre>
 
