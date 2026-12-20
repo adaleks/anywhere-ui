@@ -28,6 +28,9 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
+    header,
+    closeLabel,
     onValueChange,
     onAOnQuery,
     onAOnFocus,
@@ -74,6 +77,9 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
+    header,
+    closeLabel,
   }}
   bind:value
   onValueChange={onValueChange}

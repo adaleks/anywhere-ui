@@ -1676,6 +1676,30 @@
   }
 }
 
+// Full-screen presentation (AutoComplete search): the surface covers the
+// screen, with no handle or rounded top.
+.pt-mock-sheet--fullscreen {
+  flex: 1 1 auto;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  .pt-mock-sheet__header {
+    padding-top: 0.75rem;
+  }
+}
+
+// The search input sits on a bar of its own, above the suggestions.
+.pt-mock-sheet__search {
+  margin: 0 -0.5rem 0.25rem;
+  padding: 0.25rem 1rem 0.6rem;
+  border-bottom: 1px solid var(--surface-border);
+
+  .pt-mock-input {
+    color: var(--text-color);
+  }
+}
+
 .pt-mock-datatable__group,
 .pt-mock-datatable__expansion,
 .pt-mock-datatable__group-footer {

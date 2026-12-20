@@ -16,4 +16,12 @@ export interface AnyAutocompletePassThroughOptions extends PTOptions {
   empty?: PTSection;
   /** Helper or error text. */
   helper?: PTSection;
+  /** Mobile: the search input at the top of the full-screen search. */
+  search?: PTSection;
+  /** Mobile: the full-screen search surface (forwarded to `any-overlay`). */
+  sheet?: PTSection;
+  /** Mobile: the header with the title and the close button. */
+  sheetHeader?: PTSection;
+  /** Mobile: the scrollable content with the search input and the suggestions. */
+  sheetContent?: PTSection;
 }

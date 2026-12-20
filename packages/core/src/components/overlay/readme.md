@@ -14,7 +14,8 @@ drag handle, focus trap, focus restore, Escape and scroll lock. Dragging the
 handle or header resizes the sheet between two heights: its content height
 and the full height (a sheet whose content already fills the screen has only
 the full one); dragging down from the content height dismisses it. The owner keeps `visible` in sync and closes the sheet when it
-receives `aOnDismiss`.
+receives `aOnDismiss`. The sheet takes the focus when it opens, unless a
+slotted element has the `autofocus` attribute (a search field, for example).
 
 ## Properties
 

@@ -83,3 +83,74 @@
   background: transparent;
   box-shadow: none;
 }
+
+// Mobile presentation (deviceMode). The field reaches the touch target through
+// the shared input skin and opens a full-screen search (any-overlay): the search
+// input stays at the top of the content, the suggestions below it use the
+// touch-sized listbox rows. Unstyled autocompletes keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-autocomplete-clear {
+    @include any-touch-target;
+    right: 0;
+  }
+
+  .any-autocomplete-search {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    background: var(--surface-overlay, var(--inputOverlayBg));
+    border-bottom: 1px solid var(--surface-border, #dee2e6);
+    display: flex;
+    align-items: center;
+  }
+
+  .any-autocomplete-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: var(--anyTouchTarget, 2.75rem);
+  }
+
+  // The search has its own clear button, styled like the field's.
+  .any-autocomplete-search-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .any-autocomplete-search-clear {
+    right: 1rem;
+  }
+
+  .any-autocomplete-search-input:focus {
+    border-color: var(--inputFocusBorderColor);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
+    outline: none;
+  }
+
+  // The full-screen search already frames the suggestions.
+  .any-autocomplete-panel {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  any-listbox {
+    --inputListBorder: 0;
+    display: block;
+  }
+
+  .any-autocomplete-loading,
+  .any-autocomplete-empty {
+    padding: 1rem;
+    font-size: var(--fontSize, 1rem);
+  }
+}
+
+// Unstyled keeps the full-screen behaviour and drops the search bar's look.
+:host([data-any-device-mode="mobile"].any-unstyled) .any-autocomplete-search {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}

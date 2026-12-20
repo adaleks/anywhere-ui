@@ -105,4 +105,9 @@ Components that open a sheet in mobile mode:
 - spread `MOBILE_SHEET_SECTIONS` (`app/data/pass-through-sections.js`) into their
   PT sections (plus `MOBILE_SHEET_FOOTER_SECTION` with a footer) and forward
   `backdrop`, `sheet`, `sheetHandle`, `sheetHeader`, `sheetContent` and
-  `sheetFooter` to the overlay's `pt`.
+  `sheetFooter` to the overlay's `pt`;
+- may mark one slotted element with `autofocus` to take the focus when the sheet
+  opens (otherwise the sheet surface takes it), as the search field of
+  `any-autocomplete`'s full-screen search does. The full-screen presentation has
+  no handle and covers its backdrop, so a full-screen-only owner forwards just
+  `sheet`, `sheetHeader` and `sheetContent`.
