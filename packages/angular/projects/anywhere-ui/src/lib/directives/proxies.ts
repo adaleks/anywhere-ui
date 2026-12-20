@@ -4,10 +4,52 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Even
 
 import { ProxyCmp } from './angular-component-lib/utils';
 
-import { Components } from '@anywhere-ui/core';
+import type { Components } from '@anywhere-ui/core/dist/components';
 
-
+import { defineCustomElement as defineAnyAccordion } from '@anywhere-ui/core/dist/components/any-accordion.js';
+import { defineCustomElement as defineAnyAccordionPanel } from '@anywhere-ui/core/dist/components/any-accordion-panel.js';
+import { defineCustomElement as defineAnyAutocomplete } from '@anywhere-ui/core/dist/components/any-autocomplete.js';
+import { defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/components/any-badge.js';
+import { defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
+import { defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
+import { defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
+import { defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
+import { defineCustomElement as defineAnyChip } from '@anywhere-ui/core/dist/components/any-chip.js';
+import { defineCustomElement as defineAnyConfirmDialog } from '@anywhere-ui/core/dist/components/any-confirm-dialog.js';
+import { defineCustomElement as defineAnyContextmenu } from '@anywhere-ui/core/dist/components/any-contextmenu.js';
+import { defineCustomElement as defineAnyDataTable } from '@anywhere-ui/core/dist/components/any-data-table.js';
+import { defineCustomElement as defineAnyDatePicker } from '@anywhere-ui/core/dist/components/any-date-picker.js';
+import { defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/components/any-dialog.js';
+import { defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
+import { defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
+import { defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
+import { defineCustomElement as defineAnyInputSwitch } from '@anywhere-ui/core/dist/components/any-input-switch.js';
+import { defineCustomElement as defineAnyInputText } from '@anywhere-ui/core/dist/components/any-input-text.js';
+import { defineCustomElement as defineAnyInputTextarea } from '@anywhere-ui/core/dist/components/any-input-textarea.js';
+import { defineCustomElement as defineAnyListbox } from '@anywhere-ui/core/dist/components/any-listbox.js';
+import { defineCustomElement as defineAnyMenu } from '@anywhere-ui/core/dist/components/any-menu.js';
+import { defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/components/any-menubar.js';
+import { defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
+import { defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
+import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
+import { defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
+import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
+import { defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
+import { defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
+import { defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
+import { defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
+import { defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
+import { defineCustomElement as defineAnySlider } from '@anywhere-ui/core/dist/components/any-slider.js';
+import { defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
+import { defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
+import { defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
+import { defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
+import { defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
+import { defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
+import { defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
+import { defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 @ProxyCmp({
+  defineCustomElementFn: defineAnyAccordion,
   inputs: ['activeIndex', 'anyStyle', 'collapsible', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled']
 })
 @Component({
@@ -16,7 +58,6 @@ import { Components } from '@anywhere-ui/core';
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['activeIndex', 'anyStyle', 'collapsible', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled'],
-  standalone: false
 })
 export class AnyAccordion {
   protected el: HTMLAnyAccordionElement;
@@ -31,6 +72,7 @@ export declare interface AnyAccordion extends Components.AnyAccordion {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyAccordionPanel,
   inputs: ['anyStyle', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled']
 })
 @Component({
@@ -40,7 +82,6 @@ export declare interface AnyAccordion extends Components.AnyAccordion {}
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled'],
   outputs: ['aOnToggle'],
-  standalone: false
 })
 export class AnyAccordionPanel {
   protected el: HTMLAnyAccordionPanelElement;
@@ -52,7 +93,7 @@ export class AnyAccordionPanel {
 }
 
 
-import type { AnyAccordionPanelCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyAccordionPanel extends Components.AnyAccordionPanel {
 
@@ -61,6 +102,7 @@ export declare interface AnyAccordionPanel extends Components.AnyAccordionPanel 
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyAutocomplete,
   inputs: ['allowCustom', 'anyStyle', 'delay', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
 })
 @Component({
@@ -70,7 +112,6 @@ export declare interface AnyAccordionPanel extends Components.AnyAccordionPanel 
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['allowCustom', 'anyStyle', 'delay', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnQuery', 'aOnFocus', 'aOnBlur', 'aOnClear'],
-  standalone: false
 })
 export class AnyAutocomplete {
   protected el: HTMLAnyAutocompleteElement;
@@ -86,7 +127,7 @@ export class AnyAutocomplete {
 }
 
 
-import type { AnyAutocompleteCustomEvent } from '@anywhere-ui/core';
+import type { AnyAutocompleteCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyAutocomplete extends Components.AnyAutocomplete {
   /**
@@ -113,6 +154,7 @@ export declare interface AnyAutocomplete extends Components.AnyAutocomplete {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyBadge,
   inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
 })
 @Component({
@@ -121,7 +163,6 @@ export declare interface AnyAutocomplete extends Components.AnyAutocomplete {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value'],
-  standalone: false
 })
 export class AnyBadge {
   protected el: HTMLAnyBadgeElement;
@@ -136,6 +177,7 @@ export declare interface AnyBadge extends Components.AnyBadge {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyBadgeOverlay,
   inputs: ['styleClass']
 })
 @Component({
@@ -144,7 +186,6 @@ export declare interface AnyBadge extends Components.AnyBadge {}
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['styleClass'],
-  standalone: false
 })
 export class AnyBadgeOverlay {
   protected el: HTMLAnyBadgeOverlayElement;
@@ -159,6 +200,7 @@ export declare interface AnyBadgeOverlay extends Components.AnyBadgeOverlay {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyBreadcrumb,
   inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'separator', 'styleClass', 'unstyled']
 })
 @Component({
@@ -168,7 +210,6 @@ export declare interface AnyBadgeOverlay extends Components.AnyBadgeOverlay {}
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'separator', 'styleClass', 'unstyled'],
   outputs: ['aOnItemSelect'],
-  standalone: false
 })
 export class AnyBreadcrumb {
   protected el: HTMLAnyBreadcrumbElement;
@@ -180,8 +221,8 @@ export class AnyBreadcrumb {
 }
 
 
-import type { AnyBreadcrumbCustomEvent } from '@anywhere-ui/core';
-import type { MenuItemCommandEvent as IAnyBreadcrumbMenuItemCommandEvent } from '@anywhere-ui/core';
+import type { AnyBreadcrumbCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { MenuItemCommandEvent as IAnyBreadcrumbMenuItemCommandEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
   /**
@@ -192,6 +233,7 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyButton,
   inputs: ['anyStyle', 'badge', 'badgeClass', 'deviceMode', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
   methods: ['getButtonRef', 'resetRipple']
 })
@@ -202,7 +244,6 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'badge', 'badgeClass', 'deviceMode', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
   outputs: ['aOnClick', 'aOnFocus', 'aOnBlur'],
-  standalone: false
 })
 export class AnyButton {
   protected el: HTMLAnyButtonElement;
@@ -216,7 +257,7 @@ export class AnyButton {
 }
 
 
-import type { AnyButtonCustomEvent } from '@anywhere-ui/core';
+import type { AnyButtonCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyButton extends Components.AnyButton {
   /**
@@ -235,6 +276,7 @@ export declare interface AnyButton extends Components.AnyButton {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyCheckbox,
   inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'indeterminate', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   methods: ['inputFocus']
 })
@@ -245,7 +287,6 @@ export declare interface AnyButton extends Components.AnyButton {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'indeterminate', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
-  standalone: false
 })
 export class AnyCheckbox {
   protected el: HTMLAnyCheckboxElement;
@@ -259,7 +300,7 @@ export class AnyCheckbox {
 }
 
 
-import type { AnyCheckboxCustomEvent } from '@anywhere-ui/core';
+import type { AnyCheckboxCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyCheckbox extends Components.AnyCheckbox {
   /**
@@ -278,6 +319,7 @@ export declare interface AnyCheckbox extends Components.AnyCheckbox {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyChip,
   inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled']
 })
 @Component({
@@ -287,7 +329,6 @@ export declare interface AnyCheckbox extends Components.AnyCheckbox {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled'],
   outputs: ['aOnRemove'],
-  standalone: false
 })
 export class AnyChip {
   protected el: HTMLAnyChipElement;
@@ -299,8 +340,8 @@ export class AnyChip {
 }
 
 
-import type { AnyChipCustomEvent } from '@anywhere-ui/core';
-import type { ChipRemoveEvent as IAnyChipChipRemoveEvent } from '@anywhere-ui/core';
+import type { AnyChipCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { ChipRemoveEvent as IAnyChipChipRemoveEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyChip extends Components.AnyChip {
   /**
@@ -313,6 +354,7 @@ cancelled with `preventDefault()`, for example when a list re-renders it.
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyConfirmDialog,
   inputs: ['acceptLabel', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible']
 })
 @Component({
@@ -322,7 +364,6 @@ cancelled with `preventDefault()`, for example when a list re-renders it.
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['acceptLabel', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'unstyled', 'visible'],
   outputs: ['accept', 'reject', 'visibleChange'],
-  standalone: false
 })
 export class AnyConfirmDialog {
   protected el: HTMLAnyConfirmDialogElement;
@@ -336,7 +377,7 @@ export class AnyConfirmDialog {
 }
 
 
-import type { AnyConfirmDialogCustomEvent } from '@anywhere-ui/core';
+import type { AnyConfirmDialogCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
 
@@ -349,6 +390,7 @@ export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyContextmenu,
   inputs: ['anyStyle', 'disabled', 'externalStyles', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
   methods: ['openAt', 'close']
 })
@@ -359,7 +401,6 @@ export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'disabled', 'externalStyles', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
   outputs: ['aOnItemSelect', 'aOnShow', 'aOnHide'],
-  standalone: false
 })
 export class AnyContextmenu {
   protected el: HTMLAnyContextmenuElement;
@@ -373,8 +414,8 @@ export class AnyContextmenu {
 }
 
 
-import type { AnyContextmenuCustomEvent } from '@anywhere-ui/core';
-import type { MenuItemCommandEvent as IAnyContextmenuMenuItemCommandEvent } from '@anywhere-ui/core';
+import type { AnyContextmenuCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { MenuItemCommandEvent as IAnyContextmenuMenuItemCommandEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyContextmenu extends Components.AnyContextmenu {
   /**
@@ -393,6 +434,7 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyDataTable,
   inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'csvSeparator', 'dataKey', 'density', 'disabled', 'editMode', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'exportFilename', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'readonly', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value', 'virtualRowHeight', 'virtualScroll'],
   methods: ['getState', 'clearState', 'reload', 'setColumnVisible', 'setFilter', 'clearFilters', 'exportCSV', 'print', 'startEdit', 'saveEdit', 'cancelEdit', 'selectAll', 'clearSelection']
 })
@@ -403,7 +445,6 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'csvSeparator', 'dataKey', 'density', 'disabled', 'editMode', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'exportFilename', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'multiSortMeta', 'page', 'paginator', 'pt', 'readonly', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value', 'virtualRowHeight', 'virtualScroll'],
   outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'lazyLoad', 'stateRestore', 'rowClick', 'rowDblClick', 'rowContextMenu', 'cellSelectionChange', 'rowToggle', 'rowGroupToggle', 'rowReorder', 'columnResize', 'columnReorder', 'editInit', 'editComplete', 'editCancel', 'virtualRangeChange'],
-  standalone: false
 })
 export class AnyDataTable {
   protected el: HTMLAnyDataTableElement;
@@ -435,25 +476,25 @@ export class AnyDataTable {
 }
 
 
-import type { AnyDataTableCustomEvent } from '@anywhere-ui/core';
-import type { DataTableSortEvent as IAnyDataTableDataTableSortEvent } from '@anywhere-ui/core';
-import type { DataTableSelectionEvent as IAnyDataTableDataTableSelectionEvent } from '@anywhere-ui/core';
-import type { DataTableSelectionClearEvent as IAnyDataTableDataTableSelectionClearEvent } from '@anywhere-ui/core';
-import type { DataTableFilterEvent as IAnyDataTableDataTableFilterEvent } from '@anywhere-ui/core';
-import type { DataTableColumnVisibilityEvent as IAnyDataTableDataTableColumnVisibilityEvent } from '@anywhere-ui/core';
-import type { DataTableLazyLoadEvent as IAnyDataTableDataTableLazyLoadEvent } from '@anywhere-ui/core';
-import type { DataTableState as IAnyDataTableDataTableState } from '@anywhere-ui/core';
-import type { DataTableRowEvent as IAnyDataTableDataTableRowEvent } from '@anywhere-ui/core';
-import type { DataTableRowContextMenuEvent as IAnyDataTableDataTableRowContextMenuEvent } from '@anywhere-ui/core';
-import type { DataTableCellSelectionEvent as IAnyDataTableDataTableCellSelectionEvent } from '@anywhere-ui/core';
-import type { DataTableRowToggleEvent as IAnyDataTableDataTableRowToggleEvent } from '@anywhere-ui/core';
-import type { DataTableRowGroupToggleEvent as IAnyDataTableDataTableRowGroupToggleEvent } from '@anywhere-ui/core';
-import type { DataTableRowReorderEvent as IAnyDataTableDataTableRowReorderEvent } from '@anywhere-ui/core';
-import type { DataTableColumnResizeEvent as IAnyDataTableDataTableColumnResizeEvent } from '@anywhere-ui/core';
-import type { DataTableColumnReorderEvent as IAnyDataTableDataTableColumnReorderEvent } from '@anywhere-ui/core';
-import type { DataTableEditEvent as IAnyDataTableDataTableEditEvent } from '@anywhere-ui/core';
-import type { DataTableEditCompleteEvent as IAnyDataTableDataTableEditCompleteEvent } from '@anywhere-ui/core';
-import type { DataTableVirtualRangeEvent as IAnyDataTableDataTableVirtualRangeEvent } from '@anywhere-ui/core';
+import type { AnyDataTableCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableSortEvent as IAnyDataTableDataTableSortEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableSelectionEvent as IAnyDataTableDataTableSelectionEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableSelectionClearEvent as IAnyDataTableDataTableSelectionClearEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableFilterEvent as IAnyDataTableDataTableFilterEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableColumnVisibilityEvent as IAnyDataTableDataTableColumnVisibilityEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableLazyLoadEvent as IAnyDataTableDataTableLazyLoadEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableState as IAnyDataTableDataTableState } from '@anywhere-ui/core/dist/components';
+import type { DataTableRowEvent as IAnyDataTableDataTableRowEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableRowContextMenuEvent as IAnyDataTableDataTableRowContextMenuEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableCellSelectionEvent as IAnyDataTableDataTableCellSelectionEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableRowToggleEvent as IAnyDataTableDataTableRowToggleEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableRowGroupToggleEvent as IAnyDataTableDataTableRowGroupToggleEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableRowReorderEvent as IAnyDataTableDataTableRowReorderEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableColumnResizeEvent as IAnyDataTableDataTableColumnResizeEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableColumnReorderEvent as IAnyDataTableDataTableColumnReorderEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableEditEvent as IAnyDataTableDataTableEditEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableEditCompleteEvent as IAnyDataTableDataTableEditCompleteEvent } from '@anywhere-ui/core/dist/components';
+import type { DataTableVirtualRangeEvent as IAnyDataTableDataTableVirtualRangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyDataTable extends Components.AnyDataTable {
   /**
@@ -550,6 +591,7 @@ sync its own controls (for example a global search input).
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyDatePicker,
   inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   methods: ['show', 'hide', 'toggle', 'clear']
 })
@@ -560,7 +602,6 @@ sync its own controls (for example a global search input).
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'dateTemplate', 'disabled', 'disabledDates', 'externalStyles', 'firstDayOfWeek', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   outputs: ['valueChange', 'visibleChange'],
-  standalone: false
 })
 export class AnyDatePicker {
   protected el: HTMLAnyDatePickerElement;
@@ -573,7 +614,7 @@ export class AnyDatePicker {
 }
 
 
-import type { AnyDatePickerCustomEvent } from '@anywhere-ui/core';
+import type { AnyDatePickerCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyDatePicker extends Components.AnyDatePicker {
   /**
@@ -588,6 +629,7 @@ export declare interface AnyDatePicker extends Components.AnyDatePicker {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyDialog,
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'mobilePresentation', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
   methods: ['open', 'close', 'toggle']
 })
@@ -598,7 +640,6 @@ export declare interface AnyDatePicker extends Components.AnyDatePicker {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'height', 'maskStyleClass', 'mobilePresentation', 'modal', 'position', 'pt', 'showHeader', 'styleClass', 'unstyled', 'visible', 'width'],
   outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
-  standalone: false
 })
 export class AnyDialog {
   protected el: HTMLAnyDialogElement;
@@ -612,7 +653,7 @@ export class AnyDialog {
 }
 
 
-import type { AnyDialogCustomEvent } from '@anywhere-ui/core';
+import type { AnyDialogCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyDialog extends Components.AnyDialog {
   /**
@@ -631,6 +672,7 @@ export declare interface AnyDialog extends Components.AnyDialog {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyDrawer,
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
   methods: ['open', 'close', 'toggle']
 })
@@ -641,7 +683,6 @@ export declare interface AnyDialog extends Components.AnyDialog {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
   outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
-  standalone: false
 })
 export class AnyDrawer {
   protected el: HTMLAnyDrawerElement;
@@ -655,7 +696,7 @@ export class AnyDrawer {
 }
 
 
-import type { AnyDrawerCustomEvent } from '@anywhere-ui/core';
+import type { AnyDrawerCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyDrawer extends Components.AnyDrawer {
   /**
@@ -674,6 +715,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyDropdown,
   inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
   methods: ['open', 'close']
 })
@@ -684,7 +726,6 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
-  standalone: false
 })
 export class AnyDropdown {
   protected el: HTMLAnyDropdownElement;
@@ -703,7 +744,7 @@ export class AnyDropdown {
 }
 
 
-import type { AnyDropdownCustomEvent } from '@anywhere-ui/core';
+import type { AnyDropdownCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyDropdown extends Components.AnyDropdown {
   /**
@@ -742,6 +783,7 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyInputNumber,
   inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value']
 })
 @Component({
@@ -751,7 +793,6 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
   outputs: ['aOnInput', 'aOnFocus', 'aOnBlur', 'aOnKeyDown', 'valueChange'],
-  standalone: false
 })
 export class AnyInputNumber {
   protected el: HTMLAnyInputNumberElement;
@@ -767,7 +808,7 @@ export class AnyInputNumber {
 }
 
 
-import type { AnyInputNumberCustomEvent } from '@anywhere-ui/core';
+import type { AnyInputNumberCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyInputNumber extends Components.AnyInputNumber {
   /**
@@ -794,6 +835,7 @@ export declare interface AnyInputNumber extends Components.AnyInputNumber {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyInputSwitch,
   inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled']
 })
 @Component({
@@ -803,7 +845,6 @@ export declare interface AnyInputNumber extends Components.AnyInputNumber {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
-  standalone: false
 })
 export class AnyInputSwitch {
   protected el: HTMLAnyInputSwitchElement;
@@ -817,7 +858,7 @@ export class AnyInputSwitch {
 }
 
 
-import type { AnyInputSwitchCustomEvent } from '@anywhere-ui/core';
+import type { AnyInputSwitchCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
   /**
@@ -836,6 +877,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyInputText,
   inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   methods: ['getInputRef']
 })
@@ -846,7 +888,6 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['aTitle', 'anyAriaRequired', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'unstyled', 'value'],
   outputs: ['valueChange'],
-  standalone: false
 })
 export class AnyInputText {
   protected el: HTMLAnyInputTextElement;
@@ -858,7 +899,7 @@ export class AnyInputText {
 }
 
 
-import type { AnyInputTextCustomEvent } from '@anywhere-ui/core';
+import type { AnyInputTextCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyInputText extends Components.AnyInputText {
   /**
@@ -869,6 +910,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyInputTextarea,
   inputs: ['autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   methods: ['setFocus', 'getInputElement']
 })
@@ -879,7 +921,6 @@ export declare interface AnyInputText extends Components.AnyInputText {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'unstyled', 'value', 'wrap'],
   outputs: ['aOnBlur', 'aOnFocus', 'aOnResize', 'aOnInput', 'valueChange'],
-  standalone: false
 })
 export class AnyInputTextarea {
   protected el: HTMLAnyInputTextareaElement;
@@ -895,8 +936,8 @@ export class AnyInputTextarea {
 }
 
 
-import type { AnyInputTextareaCustomEvent } from '@anywhere-ui/core';
-import type { TextareaChangeEventDetail as IAnyInputTextareaTextareaChangeEventDetail } from '@anywhere-ui/core';
+import type { AnyInputTextareaCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { TextareaChangeEventDetail as IAnyInputTextareaTextareaChangeEventDetail } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
   /**
@@ -923,6 +964,7 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyListbox,
   inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   methods: ['setFilterInputFocus']
 })
@@ -933,7 +975,6 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange'],
-  standalone: false
 })
 export class AnyListbox {
   protected el: HTMLAnyListboxElement;
@@ -945,8 +986,8 @@ export class AnyListbox {
 }
 
 
-import type { AnyListboxCustomEvent } from '@anywhere-ui/core';
-import type { SelectChangeEventDetail as IAnyListboxSelectChangeEventDetail } from '@anywhere-ui/core';
+import type { AnyListboxCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { SelectChangeEventDetail as IAnyListboxSelectChangeEventDetail } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyListbox extends Components.AnyListbox {
   /**
@@ -957,6 +998,7 @@ export declare interface AnyListbox extends Components.AnyListbox {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyMenu,
   inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
   methods: ['focusFirst', 'closeSubmenus']
 })
@@ -967,7 +1009,6 @@ export declare interface AnyListbox extends Components.AnyListbox {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
   outputs: ['aOnItemSelect'],
-  standalone: false
 })
 export class AnyMenu {
   protected el: HTMLAnyMenuElement;
@@ -979,8 +1020,8 @@ export class AnyMenu {
 }
 
 
-import type { AnyMenuCustomEvent } from '@anywhere-ui/core';
-import type { MenuItemCommandEvent as IAnyMenuMenuItemCommandEvent } from '@anywhere-ui/core';
+import type { AnyMenuCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { MenuItemCommandEvent as IAnyMenuMenuItemCommandEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyMenu extends Components.AnyMenu {
   /**
@@ -991,6 +1032,7 @@ export declare interface AnyMenu extends Components.AnyMenu {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyMenubar,
   inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'styleClass', 'unstyled']
 })
 @Component({
@@ -1000,7 +1042,6 @@ export declare interface AnyMenu extends Components.AnyMenu {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'styleClass', 'unstyled'],
   outputs: ['aOnItemSelect'],
-  standalone: false
 })
 export class AnyMenubar {
   protected el: HTMLAnyMenubarElement;
@@ -1012,8 +1053,8 @@ export class AnyMenubar {
 }
 
 
-import type { AnyMenubarCustomEvent } from '@anywhere-ui/core';
-import type { MenuItemCommandEvent as IAnyMenubarMenuItemCommandEvent } from '@anywhere-ui/core';
+import type { AnyMenubarCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { MenuItemCommandEvent as IAnyMenubarMenuItemCommandEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyMenubar extends Components.AnyMenubar {
   /**
@@ -1024,6 +1065,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyMultiselect,
   inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   methods: ['open', 'close']
 })
@@ -1034,7 +1076,6 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
-  standalone: false
 })
 export class AnyMultiselect {
   protected el: HTMLAnyMultiselectElement;
@@ -1053,7 +1094,7 @@ export class AnyMultiselect {
 }
 
 
-import type { AnyMultiselectCustomEvent } from '@anywhere-ui/core';
+import type { AnyMultiselectCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyMultiselect extends Components.AnyMultiselect {
   /**
@@ -1092,6 +1133,7 @@ export declare interface AnyMultiselect extends Components.AnyMultiselect {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyOverlay,
   inputs: ['appendTo', 'autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'showClose', 'target', 'unstyled', 'visible']
 })
 @Component({
@@ -1101,7 +1143,6 @@ export declare interface AnyMultiselect extends Components.AnyMultiselect {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['appendTo', 'autoZIndex', 'baseZIndex', 'closeLabel', 'deviceMode', 'externalStyles', 'header', 'hideAnimation', 'mobilePresentation', 'pt', 'showAnimation', 'showClose', 'target', 'unstyled', 'visible'],
   outputs: ['aOnShow', 'aOnShowStart', 'aOnHide', 'aOnHideStart', 'aOnDismiss'],
-  standalone: false
 })
 export class AnyOverlay {
   protected el: HTMLAnyOverlayElement;
@@ -1117,8 +1158,8 @@ export class AnyOverlay {
 }
 
 
-import type { AnyOverlayCustomEvent } from '@anywhere-ui/core';
-import type { OverlayDismissReason as IAnyOverlayOverlayDismissReason } from '@anywhere-ui/core';
+import type { AnyOverlayCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { OverlayDismissReason as IAnyOverlayOverlayDismissReason } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyOverlay extends Components.AnyOverlay {
   /**
@@ -1147,6 +1188,7 @@ Escape key or the full-screen close button. The owner closes it by setting
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyPaginator,
   inputs: ['anyStyle', 'currentPageReportTemplate', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pt', 'rows', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled']
 })
 @Component({
@@ -1156,7 +1198,6 @@ Escape key or the full-screen close button. The owner closes it by setting
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'currentPageReportTemplate', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pt', 'rows', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled'],
   outputs: ['pageChange'],
-  standalone: false
 })
 export class AnyPaginator {
   protected el: HTMLAnyPaginatorElement;
@@ -1168,8 +1209,8 @@ export class AnyPaginator {
 }
 
 
-import type { AnyPaginatorCustomEvent } from '@anywhere-ui/core';
-import type { PaginatorPageChangeEvent as IAnyPaginatorPaginatorPageChangeEvent } from '@anywhere-ui/core';
+import type { AnyPaginatorCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { PaginatorPageChangeEvent as IAnyPaginatorPaginatorPageChangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyPaginator extends Components.AnyPaginator {
   /**
@@ -1180,6 +1221,7 @@ export declare interface AnyPaginator extends Components.AnyPaginator {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyPopover,
   inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'dismissable', 'externalStyles', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
   methods: ['show', 'close', 'toggle']
 })
@@ -1190,7 +1232,6 @@ export declare interface AnyPaginator extends Components.AnyPaginator {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'dismissable', 'externalStyles', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
   outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
-  standalone: false
 })
 export class AnyPopover {
   protected el: HTMLAnyPopoverElement;
@@ -1204,7 +1245,7 @@ export class AnyPopover {
 }
 
 
-import type { AnyPopoverCustomEvent } from '@anywhere-ui/core';
+import type { AnyPopoverCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyPopover extends Components.AnyPopover {
   /**
@@ -1223,6 +1264,7 @@ export declare interface AnyPopover extends Components.AnyPopover {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyProgressBar,
   inputs: ['animated', 'anyStyle', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value']
 })
 @Component({
@@ -1231,7 +1273,6 @@ export declare interface AnyPopover extends Components.AnyPopover {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['animated', 'anyStyle', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value'],
-  standalone: false
 })
 export class AnyProgressBar {
   protected el: HTMLAnyProgressBarElement;
@@ -1246,6 +1287,7 @@ export declare interface AnyProgressBar extends Components.AnyProgressBar {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyRadioButton,
   inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'required', 'styleClass', 'unstyled', 'value'],
   methods: ['setFocus']
 })
@@ -1256,7 +1298,6 @@ export declare interface AnyProgressBar extends Components.AnyProgressBar {}
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'required', 'styleClass', 'unstyled', 'value'],
   outputs: ['aOnSelect', 'aOnFocus', 'aOnBlur'],
-  standalone: false
 })
 export class AnyRadioButton {
   protected el: HTMLAnyRadioButtonElement;
@@ -1270,7 +1311,7 @@ export class AnyRadioButton {
 }
 
 
-import type { AnyRadioButtonCustomEvent } from '@anywhere-ui/core';
+import type { AnyRadioButtonCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyRadioButton extends Components.AnyRadioButton {
   /**
@@ -1289,6 +1330,7 @@ export declare interface AnyRadioButton extends Components.AnyRadioButton {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyRadioGroup,
   inputs: ['allowEmptySelection', 'deviceMode', 'name', 'pt', 'unstyled', 'value']
 })
 @Component({
@@ -1298,7 +1340,6 @@ export declare interface AnyRadioButton extends Components.AnyRadioButton {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['allowEmptySelection', 'deviceMode', 'name', 'pt', 'unstyled', 'value'],
   outputs: ['valueChange'],
-  standalone: false
 })
 export class AnyRadioGroup {
   protected el: HTMLAnyRadioGroupElement;
@@ -1310,8 +1351,8 @@ export class AnyRadioGroup {
 }
 
 
-import type { AnyRadioGroupCustomEvent } from '@anywhere-ui/core';
-import type { RadioGroupChangeEventDetail as IAnyRadioGroupRadioGroupChangeEventDetail } from '@anywhere-ui/core';
+import type { AnyRadioGroupCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { RadioGroupChangeEventDetail as IAnyRadioGroupRadioGroupChangeEventDetail } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyRadioGroup extends Components.AnyRadioGroup {
   /**
@@ -1322,6 +1363,7 @@ export declare interface AnyRadioGroup extends Components.AnyRadioGroup {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyRippleEffect,
   inputs: ['anyStyle', 'externalStyles', 'pt', 'type', 'unstyled']
 })
 @Component({
@@ -1330,7 +1372,6 @@ export declare interface AnyRadioGroup extends Components.AnyRadioGroup {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'externalStyles', 'pt', 'type', 'unstyled'],
-  standalone: false
 })
 export class AnyRippleEffect {
   protected el: HTMLAnyRippleEffectElement;
@@ -1345,6 +1386,7 @@ export declare interface AnyRippleEffect extends Components.AnyRippleEffect {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnySelectButton,
   inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
   methods: ['setFocus']
 })
@@ -1355,7 +1397,6 @@ export declare interface AnyRippleEffect extends Components.AnyRippleEffect {}
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['allowEmpty', 'anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'multiple', 'name', 'optionDisabled', 'optionIcon', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'size', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
-  standalone: false
 })
 export class AnySelectButton {
   protected el: HTMLAnySelectButtonElement;
@@ -1369,8 +1410,8 @@ export class AnySelectButton {
 }
 
 
-import type { AnySelectButtonCustomEvent } from '@anywhere-ui/core';
-import type { SelectButtonChangeEvent as IAnySelectButtonSelectButtonChangeEvent } from '@anywhere-ui/core';
+import type { AnySelectButtonCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { SelectButtonChangeEvent as IAnySelectButtonSelectButtonChangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnySelectButton extends Components.AnySelectButton {
   /**
@@ -1389,6 +1430,7 @@ export declare interface AnySelectButton extends Components.AnySelectButton {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnySkeleton,
   inputs: ['animation', 'anyStyle', 'borderRadius', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width']
 })
 @Component({
@@ -1397,7 +1439,6 @@ export declare interface AnySelectButton extends Components.AnySelectButton {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['animation', 'anyStyle', 'borderRadius', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width'],
-  standalone: false
 })
 export class AnySkeleton {
   protected el: HTMLAnySkeletonElement;
@@ -1412,6 +1453,7 @@ export declare interface AnySkeleton extends Components.AnySkeleton {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnySlider,
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
   methods: ['setFocus']
 })
@@ -1422,7 +1464,6 @@ export declare interface AnySkeleton extends Components.AnySkeleton {}
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
   outputs: ['valueChange', 'slideEnd', 'aOnFocus', 'aOnBlur'],
-  standalone: false
 })
 export class AnySlider {
   protected el: HTMLAnySliderElement;
@@ -1437,8 +1478,8 @@ export class AnySlider {
 }
 
 
-import type { AnySliderCustomEvent } from '@anywhere-ui/core';
-import type { SliderChangeEvent as IAnySliderSliderChangeEvent } from '@anywhere-ui/core';
+import type { AnySliderCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { SliderChangeEvent as IAnySliderSliderChangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnySlider extends Components.AnySlider {
   /**
@@ -1461,6 +1502,7 @@ export declare interface AnySlider extends Components.AnySlider {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyTabPanel,
   inputs: ['disabled', 'header', 'selected']
 })
 @Component({
@@ -1469,7 +1511,6 @@ export declare interface AnySlider extends Components.AnySlider {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['disabled', 'header', 'selected'],
-  standalone: false
 })
 export class AnyTabPanel {
   protected el: HTMLAnyTabPanelElement;
@@ -1484,6 +1525,7 @@ export declare interface AnyTabPanel extends Components.AnyTabPanel {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyTabView,
   inputs: ['activeIndex', 'anyStyle', 'externalStyles', 'pt', 'styleClass', 'unstyled']
 })
 @Component({
@@ -1492,7 +1534,6 @@ export declare interface AnyTabPanel extends Components.AnyTabPanel {}
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['activeIndex', 'anyStyle', 'externalStyles', 'pt', 'styleClass', 'unstyled'],
-  standalone: false
 })
 export class AnyTabView {
   protected el: HTMLAnyTabViewElement;
@@ -1507,6 +1548,7 @@ export declare interface AnyTabView extends Components.AnyTabView {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyTag,
   inputs: ['anyStyle', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value']
 })
 @Component({
@@ -1515,7 +1557,6 @@ export declare interface AnyTabView extends Components.AnyTabView {}
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value'],
-  standalone: false
 })
 export class AnyTag {
   protected el: HTMLAnyTagElement;
@@ -1530,6 +1571,7 @@ export declare interface AnyTag extends Components.AnyTag {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyToast,
   inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'externalStyles', 'maxWidth', 'position', 'pt', 'unstyled'],
   methods: ['show', 'clear']
 })
@@ -1539,7 +1581,6 @@ export declare interface AnyTag extends Components.AnyTag {}
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'externalStyles', 'maxWidth', 'position', 'pt', 'unstyled'],
-  standalone: false
 })
 export class AnyToast {
   protected el: HTMLAnyToastElement;
@@ -1554,6 +1595,7 @@ export declare interface AnyToast extends Components.AnyToast {}
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyToggleButton,
   inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
   methods: ['setFocus']
 })
@@ -1564,7 +1606,6 @@ export declare interface AnyToast extends Components.AnyToast {}
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'anyTabIndex', 'ariaLabel', 'ariaLabelledBy', 'checked', 'checkedIcon', 'checkedLabel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'iconPos', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'size', 'styleClass', 'uncheckedIcon', 'uncheckedLabel', 'unstyled'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
-  standalone: false
 })
 export class AnyToggleButton {
   protected el: HTMLAnyToggleButtonElement;
@@ -1578,8 +1619,8 @@ export class AnyToggleButton {
 }
 
 
-import type { AnyToggleButtonCustomEvent } from '@anywhere-ui/core';
-import type { ToggleButtonChangeEvent as IAnyToggleButtonToggleButtonChangeEvent } from '@anywhere-ui/core';
+import type { AnyToggleButtonCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { ToggleButtonChangeEvent as IAnyToggleButtonToggleButtonChangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyToggleButton extends Components.AnyToggleButton {
   /**
@@ -1598,6 +1639,7 @@ export declare interface AnyToggleButton extends Components.AnyToggleButton {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyTooltip,
   inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'unstyled'],
   methods: ['show', 'hide']
 })
@@ -1608,7 +1650,6 @@ export declare interface AnyToggleButton extends Components.AnyToggleButton {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'unstyled'],
   outputs: ['aOnShow', 'aOnHide'],
-  standalone: false
 })
 export class AnyTooltip {
   protected el: HTMLAnyTooltipElement;
@@ -1621,7 +1662,7 @@ export class AnyTooltip {
 }
 
 
-import type { AnyTooltipCustomEvent } from '@anywhere-ui/core';
+import type { AnyTooltipCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyTooltip extends Components.AnyTooltip {
   /**
@@ -1636,6 +1677,7 @@ export declare interface AnyTooltip extends Components.AnyTooltip {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyTree,
   inputs: ['anyStyle', 'checkbox', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled']
 })
 @Component({
@@ -1645,7 +1687,6 @@ export declare interface AnyTooltip extends Components.AnyTooltip {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'checkbox', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled'],
   outputs: ['nodeSelect', 'nodeExpand', 'treeSelectionChange'],
-  standalone: false
 })
 export class AnyTree {
   protected el: HTMLAnyTreeElement;
@@ -1659,8 +1700,8 @@ export class AnyTree {
 }
 
 
-import type { AnyTreeCustomEvent } from '@anywhere-ui/core';
-import type { TreeNode as IAnyTreeTreeNode } from '@anywhere-ui/core';
+import type { AnyTreeCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { TreeNode as IAnyTreeTreeNode } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyTree extends Components.AnyTree {
 
@@ -1673,6 +1714,7 @@ export declare interface AnyTree extends Components.AnyTree {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyVirtualScroller,
   inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled']
 })
 @Component({
@@ -1682,7 +1724,6 @@ export declare interface AnyTree extends Components.AnyTree {
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled'],
   outputs: ['scrollingProgress', 'clusterChanged', 'clusterWillChange', 'aOnLazyLoad', 'aOnItemClick'],
-  standalone: false
 })
 export class AnyVirtualScroller {
   protected el: HTMLAnyVirtualScrollerElement;
@@ -1698,7 +1739,7 @@ export class AnyVirtualScroller {
 }
 
 
-import type { AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
+import type { AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyVirtualScroller extends Components.AnyVirtualScroller {
   /**

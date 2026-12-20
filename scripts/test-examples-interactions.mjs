@@ -18,7 +18,9 @@ import { SECTIONS } from "../packages/examples/shared/sections.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../packages/examples/dist-examples");
-const frameworks = ["vanilla", "react", "vue", "angular", "svelte"];
+// Each entry is a chapter path; Angular runs twice: the standalone setup
+// (provideAnywhereUI) and an NgModule app (AnywhereUiModule.forRoot()).
+const frameworks = ["vanilla", "react", "vue", "angular", "angular/?ngmodule", "svelte"];
 const failures = [];
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -232,13 +234,98 @@ const scenarios = {
 
 const signatures = new Map();
 
+/**
+ * Angular forms (`/angular/?forms`, zoneless): the same controls bound with
+ * ngModel, a reactive FormControl and Signal Forms [formField]. Typing must
+ * reach the model, setting the model from code must reach the element, and a
+ * disabled FormControl must disable the element.
+ */
+async function angularForms() {
+  currentView = "angular/?forms";
+  try {
+    await page.goto(`http://127.0.0.1:${port}/angular/?forms`, { waitUntil: "load", timeout: 30_000 });
+    await page.waitForSelector("#sf-check.hydrated", { timeout: 15_000 });
+    await settle(400);
+    const input = (id) => page.locator(`#${id} input:not([type="hidden"])`).first();
+    const choose = async (id, index) => {
+      await page.locator(`#${id} .any-dropdown`).first().click();
+      await settle();
+      await page.locator(`#${id} .any-listbox-item`).nth(index).click();
+      await settle();
+    };
+    const state = async () => JSON.parse(await page.locator("#state").innerText());
+    const elementState = () =>
+      page.evaluate(() =>
+        Object.fromEntries(
+          ["ng-text", "ng-dropdown", "ng-check", "ng-number", "rx-text", "rx-dropdown", "sf-text", "sf-dropdown", "sf-check"].map((id) => {
+            const element = document.getElementById(id);
+            return [id, id.endsWith("check") ? element.checked : element.value];
+          })
+        )
+      );
+    const expectEqual = (label, actual, expected) => {
+      if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+        fail(`${currentView}: ${label}\n     expected: ${JSON.stringify(expected)}\n     actual  : ${JSON.stringify(actual)}`);
+      }
+    };
+
+    await input("ng-text").fill("Hello");
+    await choose("ng-dropdown", 1);
+    await page.locator("#ng-check").click();
+    await input("ng-number").fill("42");
+    await input("ng-number").blur();
+    await input("rx-text").fill("Rx");
+    await choose("rx-dropdown", 2);
+    await input("sf-text").fill("Sig");
+    await choose("sf-dropdown", 0);
+    await page.locator("#sf-check").click();
+    await settle();
+    const { events: _events, ...models } = await state();
+    expectEqual("typing did not reach the models", models, {
+      ngModel: { text: "Hello", city: "ns", agree: true, amount: 42 },
+      reactive: { text: "Rx", city: "ni", disabled: false },
+      signalForms: { name: "Sig", city: "bg", agree: true },
+    });
+
+    await page.locator("#set-from-code").click();
+    await settle();
+    expectEqual("models set from code did not reach the elements", await elementState(), {
+      "ng-text": "From code",
+      "ng-dropdown": "ni",
+      "ng-check": true,
+      "ng-number": 7,
+      "rx-text": "Reactive code",
+      "rx-dropdown": "ns",
+      "sf-text": "Signal code",
+      "sf-dropdown": "bg",
+      "sf-check": true,
+    });
+
+    await page.locator("#toggle-disabled").click();
+    await settle();
+    expectEqual("a disabled FormControl did not disable the element", await page.evaluate(() => document.getElementById("rx-text").disabled), true);
+
+    // A (valueChange) template binding fires exactly once per DOM event (an
+    // emitting @Output would make Angular call it twice).
+    await input("ev-text").pressSequentially("ab");
+    await settle();
+    const { events } = await state();
+    if (!(events.dom > 0) || events.template !== events.dom) {
+      fail(`${currentView}: (valueChange) template binding differs from the DOM events: ${JSON.stringify(events)}`);
+    }
+  } catch (error) {
+    fail(`${currentView}: ${error.message.split("\n")[0]}`);
+  }
+}
+
 try {
   for (const framework of frameworks) {
     for (const section of SECTIONS) {
       const { id, tag } = section;
-      currentView = `${framework}/#${id}`;
+      currentView = `${framework}#${id}`;
       try {
-        await page.goto(`http://127.0.0.1:${port}/${framework}/#${id}`, { waitUntil: "load", timeout: 30_000 });
+        const path = framework.includes("/") ? framework : `${framework}/`;
+        await page.goto(`http://127.0.0.1:${port}/${path}#${id}`, { waitUntil: "load", timeout: 30_000 });
         await page.waitForSelector(`#${id} ${tag}`, { state: "attached", timeout: 15_000 });
         await page.waitForSelector(`#${id} ${tag}.hydrated`, { timeout: 8_000 }).catch(() => undefined);
         await settle(400);
@@ -281,7 +368,7 @@ try {
               fail(`${currentView}: the click was not logged`);
             }
           } else if (signatures.has(id) && signatures.get(id) !== signature) {
-            fail(`${currentView}: differs from vanilla\n     vanilla: ${signatures.get(id)}\n     ${framework.padEnd(7)}: ${signature}`);
+            fail(`${currentView}: differs from vanilla\n     vanilla          : ${signatures.get(id)}\n     ${framework.padEnd(17)}: ${signature}`);
           }
         }
 
@@ -307,6 +394,7 @@ try {
       }
     }
   }
+  await angularForms();
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
@@ -321,5 +409,5 @@ if (failures.length) {
 }
 
 console.log(
-  `[examples] ${frameworks.length * SECTIONS.length} component views passed, ${signatures.size} scenarios match vanilla in every framework`
+  `[examples] ${frameworks.length * SECTIONS.length} component views passed, ${signatures.size} scenarios match vanilla in every framework, Angular ngModel / reactive forms / Signal Forms work`
 );

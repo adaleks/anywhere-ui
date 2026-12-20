@@ -21,7 +21,7 @@ that renders the framework-neutral preview tree (`shared/previews.js`) through i
 | `vanilla` | plain custom elements (`shared/dom-renderer.js`) | property + `valueChange` |
 | `react` | `@anywhere-ui/react` wrappers, `on<Event>` props | controlled prop + `onValueChange` |
 | `vue` | `@anywhere-ui/vue` proxies in a render function | `v-model` (`modelValue`) |
-| `angular` | `@anywhere-ui/angular` proxy components (`createComponent`, `setInput`), `AnywhereUiModule.forRoot()` | input + `(valueChange)` |
+| `angular` | `@anywhere-ui/angular` standalone components (`createComponent`, `setInput`), `provideAnywhereUI()`; `?ngmodule` runs the same playground through `AnywhereUiModule.forRoot()` | input + `(valueChange)` |
 | `svelte` | `@anywhere-ui/svelte` wrappers | `bind:value` / `bind:checked` |
 
 Props a component changes itself (`mutable` in the API: `value`, `visible`, `isOpened`,
@@ -31,7 +31,10 @@ never resets them. An inspector edit is the only thing that pushes a new value.
 
 `npm run test.examples` runs every component in every chapter: it must render, report no State
 mismatch or binding anomaly, apply `unstyled`, and its scenario (open, select, close, type, click
-…) must produce the same state and the same events as in the vanilla chapter.
+…) must produce the same state and the same events as in the vanilla chapter. The Angular chapter
+runs twice (standalone and `?ngmodule`), and `angular/?forms` checks that `ngModel`, reactive
+forms and Signal Forms (`[formField]`) read and write the form components, in a zoneless app, and
+that a `(valueChange)` template binding fires once per event.
 
 | Chapter | Stack | Dev server | Accent |
 | ------- | ----- | ---------- | ------ |

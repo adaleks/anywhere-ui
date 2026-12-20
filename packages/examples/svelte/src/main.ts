@@ -2,7 +2,10 @@
 // the @anywhere-ui/svelte wrappers (props, on<Event> callbacks, bind:value).
 import { mount, unmount } from "svelte";
 import { setupAnywhereUISvelte } from "@anywhere-ui/svelte";
-import { setDeviceMode } from "@anywhere-ui/core/dist/components/index.js";
+// The documented import: the configuration and device mode are shared by
+// every AnywhereUI build on the page, so this reaches the components the
+// binding defines from dist/components.
+import { setDeviceMode } from "@anywhere-ui/core";
 import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
 import "./shared/playground.css";
 import PreviewRoot from "./PreviewRoot.svelte";

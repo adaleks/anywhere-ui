@@ -27,4 +27,6 @@ export function createPlayground(options: {
   framework: "vanilla" | "react" | "vue" | "angular" | "svelte";
   adapter: PlaygroundAdapter;
   version: string;
+  /** How the chapter was set up (e.g. Angular "standalone" / "NgModule"), shown next to the version. */
+  variant?: string;
 }): { select(id: string): void; render(): void };

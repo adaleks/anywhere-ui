@@ -1,4 +1,5 @@
 import { AnywhereUIConfig } from "../interfaces";
+import { shared } from "../utils/shared";
 
 export class Config {
   private m = new Map<keyof AnywhereUIConfig, any>();
@@ -33,8 +34,38 @@ export class Config {
   set(key: keyof AnywhereUIConfig, value: any) {
     this.m.set(key, value);
   }
+
+  /** A plain copy of every entry. */
+  toObject(): AnywhereUIConfig {
+    return Object.fromEntries(this.m) as AnywhereUIConfig;
+  }
 }
-export const config = /*@__PURE__*/ new Config();
+
+export const DEFAULT_TRANSLATIONS = {
+  emptyMessage: "No results found",
+  emptyFilterMessage: "No results found",
+  choose: "Choose",
+};
+
+/**
+ * Fills the entries every component reads, keeping the values already set.
+ * Runs when the configuration is created and again on every `initialize()`.
+ */
+export const applyConfigDefaults = (c: Config) => {
+  c.set("unstyled", c.getBoolean("unstyled", false));
+  c.set("pt", c.get("pt", {}));
+  c.set("externalStyles", c.get("externalStyles", null));
+  c.set("translations", { ...DEFAULT_TRANSLATIONS, ...c.get("translations", {}) });
+};
+
+/**
+ * A configuration object a page set on `window.AnywhereUI.config` before the
+ * components loaded (not the shared `Config` instance itself).
+ */
+export const configFromWindow = (win: Window): AnywhereUIConfig => {
+  const value = (win as any).AnywhereUI?.config;
+  return value && typeof value.get !== "function" ? value : {};
+};
 
 export const configFromSession = (win: Window): any => {
   try {
@@ -76,3 +107,26 @@ const startsWith = (input: string, search: string): boolean => {
 const ANYWHERE_UI_PREFIX = "anywhere-ui:";
 
 const ANYWHERE_UI_SESSION_KEY = "anywhere-ui-persist-config";
+
+const createConfig = () => {
+  const c = new Config();
+  if (typeof window !== "undefined") {
+    c.reset({
+      ...configFromSession(window),
+      persistConfig: false,
+      ...configFromWindow(window),
+      ...configFromURL(window),
+    });
+  }
+  applyConfigDefaults(c);
+  return c;
+};
+
+/**
+ * The page's configuration, shared by every AnywhereUI build on the page (see
+ * `utils/shared.ts`), so `setupConfig()` from `@anywhere-ui/core` also
+ * configures the components a framework binding defines from
+ * `dist/components`. It is ready with its defaults before any global script
+ * runs: a component defined on its own never runs one.
+ */
+export const config: Config = /*@__PURE__*/ shared("config", createConfig);

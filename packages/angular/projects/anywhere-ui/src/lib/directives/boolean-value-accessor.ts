@@ -15,8 +15,7 @@ import { ValueAccessor } from './value-accessor';
       useExisting: forwardRef(() => BooleanValueAccessor),
       multi: true
     }
-  ],
-standalone: false
+  ]
 })
 export class BooleanValueAccessor extends ValueAccessor {
   constructor(el: ElementRef) {

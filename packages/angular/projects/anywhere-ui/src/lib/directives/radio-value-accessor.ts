@@ -15,8 +15,7 @@ import { ValueAccessor } from './value-accessor';
       useExisting: forwardRef(() => RadioValueAccessor),
       multi: true
     }
-  ],
-standalone: false
+  ]
 })
 export class RadioValueAccessor extends ValueAccessor {
   constructor(el: ElementRef) {

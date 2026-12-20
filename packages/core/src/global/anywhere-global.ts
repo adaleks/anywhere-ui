@@ -3,9 +3,16 @@ import { /*getMode, setMode,*/ setPlatformHelpers } from "@stencil/core";
 import { AnywhereUIConfig /*, Mode, setupConfig*/ } from "../interfaces";
 // import { isPlatform, setupPlatforms } from "../utils/platform";
 
-import { config, saveConfig, configFromSession, configFromURL } from "./config";
+import {
+  applyConfigDefaults,
+  config,
+  configFromURL,
+  configFromWindow,
+  saveConfig,
+} from "./config";
 import {
   initDeviceMode,
+  refreshDeviceMode,
   normalizeDeviceMode,
   setDeviceMode,
   setMobileBreakpoint,
@@ -36,10 +43,12 @@ export const initialize = (userConfig: AnywhereUIConfig = {}) => {
   }
   setPlatformHelpers(platformHelpers);
 
+  // The configuration is shared by every AnywhereUI build on the page and
+  // already holds the session, URL and earlier values: merge, never drop them
+  // (another build, or `setupConfig()`, may have initialized it first).
   const configObj = {
-    ...configFromSession(win),
-    persistConfig: false,
-    ...AnywhereUI.config,
+    ...config.toObject(),
+    ...configFromWindow(win),
     ...configFromURL(win),
     ...userConfig,
   };
@@ -49,25 +58,19 @@ export const initialize = (userConfig: AnywhereUIConfig = {}) => {
     saveConfig(win, configObj);
   }
 
-  config.set("unstyled", config.getBoolean("unstyled", false));
-  config.set("pt", config.get("pt", {}));
-  config.set("externalStyles", config.get("externalStyles", null));
+  applyConfigDefaults(config);
   config.set(
     "deviceMode",
     normalizeDeviceMode(config.get("deviceMode")) ?? DEFAULT_DEVICE_MODE
   );
-
-  config.set("translations", {
-    emptyMessage: "No results found",
-    emptyFilterMessage: "No results found",
-    choose: "Choose",
-  });
 
   AnywhereUI.config = config;
   // Runtime switches for pages that load the components with a <script> tag.
   AnywhereUI.setDeviceMode = setDeviceMode;
   AnywhereUI.setMobileBreakpoint = setMobileBreakpoint;
   initDeviceMode();
+  // components that are already on the page follow a changed deviceMode
+  refreshDeviceMode();
 };
 
 export default initialize;

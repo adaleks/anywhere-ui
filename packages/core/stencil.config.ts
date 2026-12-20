@@ -211,7 +211,12 @@ export const config: Config = {
             directivesArrayFile:
               "../angular/projects/anywhere-ui/src/lib/directives/index.ts",
             valueAccessorConfigs: angularValueAccessorBindings,
-            outputType: "component",
+            // Standalone wrappers on the `dist-custom-elements` build: every
+            // component defines itself when imported, so apps can import only
+            // what they use (`AnywhereUiModule` re-exports all of them).
+            outputType: "standalone",
+            customElementsDir: "dist/components",
+            esModules: false,
           }),
           vueOutputTarget({
             componentCorePackage: "@anywhere-ui/core",
