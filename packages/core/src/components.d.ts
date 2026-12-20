@@ -2389,6 +2389,10 @@ export namespace Components {
     }
     /**
      * ListBox is used to select one or more values from a list of items.
+     * It follows the WAI-ARIA listbox pattern: the list is one tab stop
+     * (`role="listbox"`) that points at the active option through
+     * `aria-activedescendant`; Arrow Up/Down, Home/End and type-ahead move it
+     * (disabled options are skipped) and Space/Enter select it.
      * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
      * list marks the selected option with a checkmark.
      */
@@ -2398,6 +2402,11 @@ export namespace Components {
           * @default null
          */
         "anyStyle": any;
+        /**
+          * Accessible name of the list (`aria-label` of the `role="listbox"` element).
+          * @default null
+         */
+        "ariaLabel": string;
         /**
           * When specified, allows selecting items with checkboxes.
           * @default false
@@ -2539,6 +2548,11 @@ export namespace Components {
           * @return
          */
         "setFilterInputFocus": () => Promise<void>;
+        /**
+          * Moves the focus to the list; the selected (or first enabled) option becomes the active one.
+          * @return
+         */
+        "setListFocus": () => Promise<void>;
         /**
           * Whether header checkbox is shown in multiple mode.
           * @default true
@@ -4690,6 +4704,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ListboxKeyboard {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ListboxMobile {
         "textId": string;
         "textTitle": string;
@@ -5520,6 +5538,10 @@ declare global {
     }
     /**
      * ListBox is used to select one or more values from a list of items.
+     * It follows the WAI-ARIA listbox pattern: the list is one tab stop
+     * (`role="listbox"`) that points at the active option through
+     * `aria-activedescendant`; Arrow Up/Down, Home/End and type-ahead move it
+     * (disabled options are skipped) and Space/Enter select it.
      * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
      * list marks the selected option with a checkmark.
      */
@@ -6758,6 +6780,12 @@ declare global {
         prototype: HTMLListboxGroupingElement;
         new (): HTMLListboxGroupingElement;
     };
+    interface HTMLListboxKeyboardElement extends Components.ListboxKeyboard, HTMLStencilElement {
+    }
+    var HTMLListboxKeyboardElement: {
+        prototype: HTMLListboxKeyboardElement;
+        new (): HTMLListboxKeyboardElement;
+    };
     interface HTMLListboxMobileElement extends Components.ListboxMobile, HTMLStencilElement {
     }
     var HTMLListboxMobileElement: {
@@ -7281,6 +7309,7 @@ declare global {
         "listbox-disabled": HTMLListboxDisabledElement;
         "listbox-filter": HTMLListboxFilterElement;
         "listbox-grouping": HTMLListboxGroupingElement;
+        "listbox-keyboard": HTMLListboxKeyboardElement;
         "listbox-mobile": HTMLListboxMobileElement;
         "listbox-multiple": HTMLListboxMultipleElement;
         "listbox-template": HTMLListboxTemplateElement;
@@ -9764,6 +9793,10 @@ declare namespace LocalJSX {
     }
     /**
      * ListBox is used to select one or more values from a list of items.
+     * It follows the WAI-ARIA listbox pattern: the list is one tab stop
+     * (`role="listbox"`) that points at the active option through
+     * `aria-activedescendant`; Arrow Up/Down, Home/End and type-ahead move it
+     * (disabled options are skipped) and Space/Enter select it.
      * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
      * list marks the selected option with a checkmark.
      */
@@ -9773,6 +9806,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "anyStyle"?: any;
+        /**
+          * Accessible name of the list (`aria-label` of the `role="listbox"` element).
+          * @default null
+         */
+        "ariaLabel"?: string;
         /**
           * When specified, allows selecting items with checkboxes.
           * @default false
@@ -12174,6 +12212,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ListboxKeyboard {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ListboxMobile {
         "textId"?: string;
         "textTitle"?: string;
@@ -12823,6 +12865,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "unstyled": boolean;
         "deviceMode": DeviceMode;
+        "ariaLabel": string;
         "listStyle": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -13614,6 +13657,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ListboxKeyboardAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ListboxMobileAttributes {
         "textId": string;
         "textTitle": string;
@@ -13977,6 +14024,7 @@ declare namespace LocalJSX {
         "listbox-disabled": Omit<ListboxDisabled, keyof ListboxDisabledAttributes> & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes]?: ListboxDisabled[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `attr:${K}`]?: ListboxDisabledAttributes[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `prop:${K}`]?: ListboxDisabled[K] };
         "listbox-filter": Omit<ListboxFilter, keyof ListboxFilterAttributes> & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes]?: ListboxFilter[K] } & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes as `attr:${K}`]?: ListboxFilterAttributes[K] } & { [K in keyof ListboxFilter & keyof ListboxFilterAttributes as `prop:${K}`]?: ListboxFilter[K] };
         "listbox-grouping": Omit<ListboxGrouping, keyof ListboxGroupingAttributes> & { [K in keyof ListboxGrouping & keyof ListboxGroupingAttributes]?: ListboxGrouping[K] } & { [K in keyof ListboxGrouping & keyof ListboxGroupingAttributes as `attr:${K}`]?: ListboxGroupingAttributes[K] } & { [K in keyof ListboxGrouping & keyof ListboxGroupingAttributes as `prop:${K}`]?: ListboxGrouping[K] };
+        "listbox-keyboard": Omit<ListboxKeyboard, keyof ListboxKeyboardAttributes> & { [K in keyof ListboxKeyboard & keyof ListboxKeyboardAttributes]?: ListboxKeyboard[K] } & { [K in keyof ListboxKeyboard & keyof ListboxKeyboardAttributes as `attr:${K}`]?: ListboxKeyboardAttributes[K] } & { [K in keyof ListboxKeyboard & keyof ListboxKeyboardAttributes as `prop:${K}`]?: ListboxKeyboard[K] };
         "listbox-mobile": Omit<ListboxMobile, keyof ListboxMobileAttributes> & { [K in keyof ListboxMobile & keyof ListboxMobileAttributes]?: ListboxMobile[K] } & { [K in keyof ListboxMobile & keyof ListboxMobileAttributes as `attr:${K}`]?: ListboxMobileAttributes[K] } & { [K in keyof ListboxMobile & keyof ListboxMobileAttributes as `prop:${K}`]?: ListboxMobile[K] };
         "listbox-multiple": Omit<ListboxMultiple, keyof ListboxMultipleAttributes> & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes]?: ListboxMultiple[K] } & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes as `attr:${K}`]?: ListboxMultipleAttributes[K] } & { [K in keyof ListboxMultiple & keyof ListboxMultipleAttributes as `prop:${K}`]?: ListboxMultiple[K] };
         "listbox-template": Omit<ListboxTemplate, keyof ListboxTemplateAttributes> & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes]?: ListboxTemplate[K] } & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes as `attr:${K}`]?: ListboxTemplateAttributes[K] } & { [K in keyof ListboxTemplate & keyof ListboxTemplateAttributes as `prop:${K}`]?: ListboxTemplate[K] };
@@ -14122,6 +14170,10 @@ declare module "@stencil/core" {
             "any-input-textarea": LocalJSX.IntrinsicElements["any-input-textarea"] & JSXBase.HTMLAttributes<HTMLAnyInputTextareaElement>;
             /**
              * ListBox is used to select one or more values from a list of items.
+             * It follows the WAI-ARIA listbox pattern: the list is one tab stop
+             * (`role="listbox"`) that points at the active option through
+             * `aria-activedescendant`; Arrow Up/Down, Home/End and type-ahead move it
+             * (disabled options are skipped) and Space/Enter select it.
              * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
              * list marks the selected option with a checkmark.
              */
@@ -14342,6 +14394,7 @@ declare module "@stencil/core" {
             "listbox-disabled": LocalJSX.IntrinsicElements["listbox-disabled"] & JSXBase.HTMLAttributes<HTMLListboxDisabledElement>;
             "listbox-filter": LocalJSX.IntrinsicElements["listbox-filter"] & JSXBase.HTMLAttributes<HTMLListboxFilterElement>;
             "listbox-grouping": LocalJSX.IntrinsicElements["listbox-grouping"] & JSXBase.HTMLAttributes<HTMLListboxGroupingElement>;
+            "listbox-keyboard": LocalJSX.IntrinsicElements["listbox-keyboard"] & JSXBase.HTMLAttributes<HTMLListboxKeyboardElement>;
             "listbox-mobile": LocalJSX.IntrinsicElements["listbox-mobile"] & JSXBase.HTMLAttributes<HTMLListboxMobileElement>;
             "listbox-multiple": LocalJSX.IntrinsicElements["listbox-multiple"] & JSXBase.HTMLAttributes<HTMLListboxMultipleElement>;
             "listbox-template": LocalJSX.IntrinsicElements["listbox-template"] & JSXBase.HTMLAttributes<HTMLListboxTemplateElement>;

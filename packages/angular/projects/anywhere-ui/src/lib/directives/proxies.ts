@@ -971,15 +971,15 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyListbox,
-  inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
-  methods: ['setFilterInputFocus']
+  inputs: ['anyStyle', 'ariaLabel', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  methods: ['setFilterInputFocus', 'setListFocus']
 })
 @Component({
   selector: 'any-listbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'ariaLabel', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange'],
 })
 export class AnyListbox {

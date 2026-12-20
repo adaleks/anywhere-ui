@@ -90,6 +90,12 @@
     .any-listbox-list-wrapper {
       overflow: auto;
 
+      // The list holds the focus; the active option shows the focus ring
+      // (aria-activedescendant), so the list draws none of its own.
+      &:focus {
+        outline: 0;
+      }
+
       .any-listbox-list {
         padding: var(--inputListPadding);
 
@@ -108,7 +114,7 @@
           display: flex;
           align-items: center;
 
-          &:not(.any-highlight):not(.any-disabled):focus {
+          &.any-listbox-item-focus {
             outline: 0;
             outline-offset: 0;
             box-shadow: var(--inputListItemFocusShadow);

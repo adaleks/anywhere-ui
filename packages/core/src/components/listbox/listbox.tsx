@@ -58,6 +58,10 @@ const hasSomeParentTheClass = (element, classname) => {
 
 /**
  * ListBox is used to select one or more values from a list of items.
+ * It follows the WAI-ARIA listbox pattern: the list is one tab stop
+ * (`role="listbox"`) that points at the active option through
+ * `aria-activedescendant`; Arrow Up/Down, Home/End and type-ahead move it
+ * (disabled options are skipped) and Space/Enter select it.
  * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
  * list marks the selected option with a checkmark.
  *
@@ -78,7 +82,6 @@ export class AnyListbox {
   private itemPointerEvent: any = {};
   private mutationO?: MutationObserver;
   private hasItemSlot: boolean = false;
-  private hasTabIndex: boolean = true;
   public optionTouched: boolean = false;
   public _filterValue: string;
   public _options: any[];
@@ -86,6 +89,18 @@ export class AnyListbox {
   // private clusterize: any = null;
 
   @State() _filteredOptions: any[];
+
+  /**
+   * Index of the active (keyboard focused) option in the flat option list,
+   * exposed through `aria-activedescendant`; -1 when no option is active.
+   */
+  @State() focusedIndex: number = -1;
+
+  /** Whether the list has keyboard focus (shows the active option). */
+  @State() listFocused: boolean = false;
+
+  private typeahead = "";
+  private typeaheadTimer: any = null;
 
   @Element() private element: HTMLElement;
 
@@ -164,6 +179,11 @@ export class AnyListbox {
   private get isMobile() {
     return this.resolvedDeviceMode === "mobile";
   }
+
+  /**
+   * Accessible name of the list (`aria-label` of the `role="listbox"` element).
+   */
+  @Prop() ariaLabel: string = null;
 
   /**
    * Inline style of the list element.
@@ -294,6 +314,7 @@ export class AnyListbox {
   setOptions(options: any[]) {
     this._options = options;
     if (this.hasFilter()) this.activateFilter();
+    if (this.focusedIndex >= this.flatOptions.length) this.focusedIndex = -1;
   }
 
   @Watch("value")
@@ -309,6 +330,18 @@ export class AnyListbox {
 
   get optionsToRender(): any[] {
     return this._filteredOptions || this._options;
+  }
+
+  /** The selectable options in display order (group children flattened). */
+  get flatOptions(): any[] {
+    const options = this.optionsToRender || [];
+    return this.group
+      ? options.flatMap((group) => this.getOptionGroupChildren(group) || [])
+      : options;
+  }
+
+  private optionId(index: number) {
+    return `${this.inputId}-option-${index}`;
   }
 
   get emptyMessageLabel(): string {
@@ -331,6 +364,7 @@ export class AnyListbox {
 
   disconnectedCallback() {
     this.deviceModeController.disconnect();
+    clearTimeout(this.typeaheadTimer);
     if (this.mutationO) {
       this.mutationO.disconnect();
       this.mutationO = undefined;
@@ -341,10 +375,6 @@ export class AnyListbox {
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
-    const parent = this.element.parentNode as HTMLElement;
-    if (parent.classList.contains("any-dropdown-items-wrapper")) {
-      this.hasTabIndex = false;
-    }
 
     this.loadIcons();
 
@@ -387,15 +417,27 @@ export class AnyListbox {
   componentWillUpdate() {}
 
   onClusterChanged() {
-    let items = this.element.shadowRoot.querySelectorAll(".any-listbox-item");
+    // Virtual rows are plain HTML from the scroller: give them the option
+    // semantics of the regular rows, and keep the scroller's list and spacer
+    // rows out of the listbox structure.
+    const root = this.element.shadowRoot;
+    root
+      .querySelectorAll(".any-listbox-list-wrapper ul, .clusterize-extra-row, .clusterize-no-data")
+      .forEach((node) => node.setAttribute("role", "presentation"));
+    let items = root.querySelectorAll(".any-listbox-item");
     for (let i = 0; i < items.length; i++) {
       let item = items[i] as HTMLElement;
       let index = parseInt(item.getAttribute("data-index"));
-      item.setAttribute(
-        "aria-label",
-        get(this.optionLabel.split("."), this.optionsToRender[index])
-      );
+      const option = this.optionsToRender[index];
+      item.setAttribute("aria-label", get(this.optionLabel.split("."), option));
+      item.setAttribute("role", "option");
+      item.id = this.optionId(index);
+      const disabled = option !== undefined && this.isOptionDisabled(option);
+      item.classList.toggle("any-disabled", !!disabled);
+      if (disabled) item.setAttribute("aria-disabled", "true");
+      else item.removeAttribute("aria-disabled");
     }
+    this.markVirtualFocus();
     // if (this.value) {
     if (this.multiple && Array.isArray(this.value))
       this.setSelectedVirtualOptionMultiple(this.value);
@@ -404,13 +446,200 @@ export class AnyListbox {
   }
 
   private itemClick(event: Event, selected: any) {
-    if (this.readonly) return;
+    if (this.disabled || this.readonly || !selected || this.isOptionDisabled(selected)) {
+      return;
+    }
 
     if (this.multiple) {
       if (this.checkbox) this.onOptionClickCheckbox(event, selected);
       else this.onOptionClickMultiple(event, selected);
     } else {
       this.onOptionClickSingle(event, selected);
+    }
+  }
+
+  /** Whether the option at `index` of the flat list can be activated. */
+  private isEnabledAt(index: number) {
+    const option = this.flatOptions[index];
+    return option !== undefined && !this.isOptionDisabled(option);
+  }
+
+  /**
+   * The enabled option `delta` steps from `from` (skipping disabled ones),
+   * clamped to the list; `from` itself when there is none in that direction.
+   */
+  private enabledFrom(from: number, delta: number) {
+    const count = this.flatOptions.length;
+    for (let index = from + delta; index >= 0 && index < count; index += delta) {
+      if (this.isEnabledAt(index)) return index;
+    }
+    return from;
+  }
+
+  /** The option a focused list starts from: the first selected, else the first enabled one. */
+  private initialIndex() {
+    const options = this.flatOptions;
+    const selected = options.findIndex(
+      (option, index) => this.isEnabledAt(index) && this.isSelected(option)
+    );
+    return selected >= 0 ? selected : this.enabledFrom(-1, 1);
+  }
+
+  private focusOption(index: number) {
+    if (index < 0 || index >= this.flatOptions.length) return;
+    this.focusedIndex = index;
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => this.scrollOptionIntoView(index));
+    }
+  }
+
+  @Watch("focusedIndex")
+  @Watch("listFocused")
+  focusChanged() {
+    if (this.virtualScroll) this.markVirtualFocus();
+  }
+
+  /** Virtual rows are not rendered by this component: mark the active one by hand. */
+  private markVirtualFocus() {
+    this.element.shadowRoot
+      ?.querySelectorAll(".any-listbox-item")
+      .forEach((item) =>
+        item.classList.toggle(
+          "any-listbox-item-focus",
+          this.listFocused &&
+            parseInt(item.getAttribute("data-index")) === this.focusedIndex
+        )
+      );
+  }
+
+  /**
+   * Brings the option into view. A virtual row that is not rendered yet is
+   * reached by an estimated jump first; the rows rendered for the new scroll
+   * position then give its exact place.
+   */
+  private scrollOptionIntoView(index: number, retry = true) {
+    const root = this.element.shadowRoot;
+    if (!root || index !== this.focusedIndex) return;
+    const option = root.getElementById(this.optionId(index));
+    if (!this.virtualScroll) {
+      option?.scrollIntoView?.({ block: "nearest" });
+      return;
+    }
+    const scroller = root.querySelector(
+      "[id^='any-virtualscroller-scroll-']"
+    ) as HTMLElement;
+    if (!scroller) return;
+    if (option) {
+      const box = scroller.getBoundingClientRect();
+      const row = option.getBoundingClientRect();
+      if (row.top < box.top) scroller.scrollTop -= box.top - row.top;
+      else if (row.bottom > box.bottom) scroller.scrollTop += row.bottom - box.bottom;
+      return;
+    }
+    const sample = root.querySelector(".any-virtual-scroll-item") as HTMLElement;
+    if (!sample?.offsetHeight || !retry) return;
+    scroller.scrollTop = index * sample.offsetHeight - scroller.clientHeight / 2;
+    // The scroller renders the rows of the new position on its scroll event.
+    setTimeout(() => this.scrollOptionIntoView(index, false), 50);
+  }
+
+  /** Selects (single) or toggles (multiple) the option at `index`. */
+  private activateOption(index: number, event: Event) {
+    const option = this.flatOptions[index];
+    if (this.disabled || this.readonly || !this.isEnabledAt(index)) return;
+    if (!this.multiple) {
+      this.onOptionClickSingle(event, option);
+    } else if (this.checkbox) {
+      this.onOptionClickCheckbox(event, option);
+    } else {
+      this.itemPointerEvent = event;
+      if (this.isSelected(option)) this.removeOption(option);
+      else this.value = [...(this.value || []), this.getOptionValue(option)];
+      if (this.virtualScroll) this.setSelectedVirtualOptionMultiple(this.value);
+    }
+  }
+
+  private onListFocus = () => {
+    this.listFocused = true;
+    if (this.focusedIndex < 0 || !this.isEnabledAt(this.focusedIndex)) {
+      this.focusOption(this.initialIndex());
+    }
+  };
+
+  private onListBlur = () => {
+    this.listFocused = false;
+  };
+
+  /**
+   * Keyboard (WAI-ARIA listbox): Arrow Up/Down move the active option,
+   * Home/End jump to the first/last one, typing jumps to the next option whose
+   * label starts with the typed text, and Space/Enter select it (toggle in a
+   * multiple selection). Disabled options are skipped.
+   */
+  private onListKeyDown = (event: KeyboardEvent) => {
+    if (this.disabled) return;
+    const count = this.flatOptions.length;
+    if (!count) return;
+    const current = this.focusedIndex;
+    switch (event.key) {
+      case "ArrowDown":
+        event.preventDefault();
+        this.focusOption(current < 0 ? this.enabledFrom(-1, 1) : this.enabledFrom(current, 1));
+        return;
+      case "ArrowUp":
+        event.preventDefault();
+        this.focusOption(current < 0 ? this.enabledFrom(count, -1) : this.enabledFrom(current, -1));
+        return;
+      case "Home":
+        event.preventDefault();
+        this.focusOption(this.enabledFrom(-1, 1));
+        return;
+      case "End":
+        event.preventDefault();
+        this.focusOption(this.enabledFrom(count, -1));
+        return;
+      case " ":
+      case "Enter":
+        if (current < 0) return;
+        event.preventDefault();
+        this.activateOption(current, event);
+        return;
+    }
+    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      this.onTypeahead(event.key);
+    }
+  };
+
+  /** Arrow Down/Up in the filter move into the list (the first or last option). */
+  private onFilterKeyDown(event: KeyboardEvent) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const list = this.element.shadowRoot?.querySelector(
+      ".any-listbox-list-wrapper"
+    ) as HTMLElement;
+    if (!list || this.disabled || !this.flatOptions.length) return;
+    event.preventDefault();
+    const count = this.flatOptions.length;
+    this.focusedIndex =
+      event.key === "ArrowDown" ? this.enabledFrom(-1, 1) : this.enabledFrom(count, -1);
+    list.focus();
+  }
+
+  /** Moves to the next enabled option whose label starts with the typed text. */
+  private onTypeahead(key: string) {
+    clearTimeout(this.typeaheadTimer);
+    this.typeaheadTimer = setTimeout(() => (this.typeahead = ""), 500);
+    this.typeahead += key.toLowerCase();
+    const options = this.flatOptions;
+    const count = options.length;
+    // A repeated single letter cycles through the matches after the current one.
+    const start = this.typeahead.length === 1 ? this.focusedIndex + 1 : Math.max(this.focusedIndex, 0);
+    for (let step = 0; step < count; step++) {
+      const index = (start + step) % count;
+      const label = String(this.getOptionLabel(options[index]) ?? "").toLowerCase();
+      if (this.isEnabledAt(index) && label.startsWith(this.typeahead)) {
+        this.focusOption(index);
+        return;
+      }
     }
   }
 
@@ -495,6 +724,8 @@ export class AnyListbox {
     if (this.checkbox && this.virtualScroll) {
       const checkbox = document.createElement("any-checkbox");
       checkbox.setAttribute("binnary", "true");
+      checkbox.setAttribute("any-tab-index", "-1");
+      checkbox.setAttribute("aria-hidden", "true");
       checkbox.style.position = "relative";
       checkbox.style.zIndex = "101";
       node.prepend(checkbox);
@@ -772,11 +1003,15 @@ export class AnyListbox {
   }
 
   onFilter(event: CustomEvent) {
+    // The filter input's own valueChange is composed: it is not the listbox's.
+    event.stopPropagation();
     this._filterValue = event.detail;
     this.activateFilter();
   }
 
   activateFilter() {
+    // The filtered list has other options at the same indexes.
+    this.focusedIndex = -1;
     if (this.hasFilter() && this._options) {
       if (this.group) {
         let searchFields: string[] = (
@@ -833,10 +1068,40 @@ export class AnyListbox {
   }
 
   /**
+   * Moves the focus to the list; the selected (or first enabled) option becomes
+   * the active one.
+   *
+   * @return {void}
+   */
+  @Method()
+  async setListFocus() {
+    // A panel that is still opening may not accept the focus yet: retry for a
+    // few frames.
+    const attempt = (frames: number) => {
+      const list = this.element.shadowRoot?.querySelector(
+        ".any-listbox-list-wrapper"
+      ) as HTMLElement;
+      if (!list || this.disabled) return;
+      list.focus({ preventScroll: true });
+      if (this.element.shadowRoot.activeElement !== list && frames > 0) {
+        requestAnimationFrame(() => attempt(frames - 1));
+      }
+    };
+    attempt(30);
+  }
+
+  /**
    * Renders a single option row (used both for flat and grouped lists).
    */
-  private renderOption(option: any, key: string | number) {
+  private renderOption(
+    option: any,
+    key: string | number,
+    index: number,
+    groupId?: string
+  ) {
     const selected = this.isSelected(option);
+    const optionDisabled = !!this.isOptionDisabled(option);
+    const focused = this.listFocused && index === this.focusedIndex;
     const itemPT = splitPT(
       getPT(
         "listbox",
@@ -844,7 +1109,11 @@ export class AnyListbox {
         this.pt,
         {
           props: this,
-          state: { selected, disabled: this.disabled },
+          state: {
+            selected,
+            disabled: this.disabled || optionDisabled,
+            focused,
+          },
           instance: this,
         },
         config.get("pt", {})
@@ -855,23 +1124,35 @@ export class AnyListbox {
       <li
         {...itemPT.attrs}
         key={key}
+        id={this.optionId(index)}
         part={classNames("item", itemPT.part)}
         class={classNames(
           "any-listbox-item",
           selected && "any-highlight",
+          optionDisabled && "any-disabled",
+          focused && "any-listbox-item-focus",
           itemPT.class
         )}
         style={itemPT.style}
-        tabindex={this.hasTabIndex ? "0" : null}
+        role="option"
         aria-selected={selected ? "true" : "false"}
+        aria-disabled={optionDisabled ? "true" : undefined}
         aria-label={this.getOptionLabel(option)}
-        onClick={(e) => this.itemClick(e, option)}
+        aria-describedby={groupId}
+        onClick={(e) => {
+          if (!optionDisabled) this.focusedIndex = index;
+          this.itemClick(e, option);
+        }}
       >
         {this.multiple && this.checkbox && (
           <any-checkbox
             exportparts="any-checkbox-box-highlight"
             inputId={"cb" + key}
             id={"cb" + key}
+            // The option is the control (aria-selected): its checkbox is
+            // neither a tab stop nor announced on its own.
+            anyTabIndex={-1}
+            aria-hidden="true"
             binary={true}
             anyStyle={{ zIndex: 101, position: "relative" }}
             checked={this.isSelected(option)}
@@ -913,6 +1194,9 @@ export class AnyListbox {
         disabled
       );
     }
+
+    // Running index of the options in display order (group children flattened).
+    let flatIndex = 0;
 
     const ptContext = {
       props: this,
@@ -980,6 +1264,7 @@ export class AnyListbox {
                       inputClass="any-listbox-filter"
                       value={this.filterValue}
                       onValueChange={(e) => this.onFilter(e)}
+                      onKeyDown={(e: KeyboardEvent) => this.onFilterKeyDown(e)}
                     >
                       <i slot="iconRight" class="any-listbox-search-icon"></i>
                     </any-input-text>
@@ -990,6 +1275,18 @@ export class AnyListbox {
             <div
               id="scrollArea"
               class="any-listbox-list-wrapper"
+              role="listbox"
+              tabindex={disabled ? "-1" : "0"}
+              aria-label={this.ariaLabel}
+              aria-multiselectable={multiple ? "true" : undefined}
+              aria-disabled={disabled ? "true" : undefined}
+              aria-readonly={this.readonly ? "true" : undefined}
+              aria-activedescendant={
+                this.focusedIndex >= 0 ? this.optionId(this.focusedIndex) : undefined
+              }
+              onFocus={this.onListFocus}
+              onBlur={this.onListBlur}
+              onKeyDown={this.onListKeyDown}
               style={{
                 ...{
                   "max-height": this.scrollerHeight
@@ -1002,6 +1299,7 @@ export class AnyListbox {
               {!virtualScroll ? (
                 <ul
                   {...listPT.attrs}
+                  role="presentation"
                   class={classNames("any-listbox-list", listPT.class)}
                   part={classNames("items", "list", listPT.part)}
                   style={listPT.style}
@@ -1017,6 +1315,8 @@ export class AnyListbox {
                               groupPT.class
                             )}
                             style={groupPT.style}
+                            id={`${this.inputId}-group-${groupIndex}`}
+                            role="presentation"
                             aria-label={this.getOptionLabel(groupOption)}
                           >
                             {this.getOptionLabel(groupOption)}
@@ -1025,18 +1325,22 @@ export class AnyListbox {
                             (option, optionIndex) =>
                               this.renderOption(
                                 option,
-                                `${groupIndex}-${optionIndex}`
+                                `${groupIndex}-${optionIndex}`,
+                                flatIndex++,
+                                `${this.inputId}-group-${groupIndex}`
                               )
                           )}
                         </Fragment>
                       ))
                     : (this.optionsToRender || []).map((option, i) =>
-                        this.renderOption(option, i)
+                        this.renderOption(option, i, i)
                       )}
                   {this.hasFilter() && this.isEmpty() && (
                     <li
                       {...emptyPT.attrs}
                       part={classNames("empty", emptyPT.part)}
+                      role="option"
+                      aria-disabled="true"
                       class={classNames(
                         "any-listbox-empty-message",
                         emptyPT.class
@@ -1050,6 +1354,8 @@ export class AnyListbox {
                     <li
                       {...emptyPT.attrs}
                       part={classNames("empty", emptyPT.part)}
+                      role="option"
+                      aria-disabled="true"
                       class={classNames(
                         "any-listbox-empty-message",
                         emptyPT.class
@@ -1074,12 +1380,13 @@ export class AnyListbox {
                       : this.emptyMessageLabel
                   }
                   onClusterChanged={() => this.onClusterChanged()}
-                  onAOnItemClick={(e) =>
-                    this.itemClick(
-                      e.detail.originalEvent,
-                      this.optionsToRender[e.detail.index]
-                    )
-                  }
+                  onAOnItemClick={(e) => {
+                    const option = this.optionsToRender[e.detail.index];
+                    if (option !== undefined && !this.isOptionDisabled(option)) {
+                      this.focusedIndex = e.detail.index;
+                    }
+                    this.itemClick(e.detail.originalEvent, option);
+                  }}
                 >
                   {this.hasItemSlot ? (
                     <div
@@ -1092,6 +1399,8 @@ export class AnyListbox {
                       {multiple && checkbox && (
                         <any-checkbox
                           style={{ position: "relative", zIndex: "101" }}
+                          any-tab-index="-1"
+                          aria-hidden="true"
                           binary={true}
                         ></any-checkbox>
                       )}

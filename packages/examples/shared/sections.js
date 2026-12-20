@@ -303,11 +303,12 @@ export const SECTIONS = [
     id: "listbox",
     title: "Listbox",
     tag: "any-listbox",
-    description: "Select one or more items from a list.",
+    description: "Select one or more items from a list; one tab stop, arrows, Home/End, type-ahead and Space/Enter.",
     model: "value",
     initial: null,
     events: ["valueChange"],
     options: [
+      { key: "ariaLabel", type: "text", value: "Frameworks" },
       { key: "filter", type: "toggle", value: true },
       { key: "multiple", type: "toggle", value: false },
       { key: "checkbox", type: "toggle", value: false },

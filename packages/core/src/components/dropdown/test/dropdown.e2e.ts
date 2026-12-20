@@ -75,4 +75,47 @@ test.describe("any-dropdown", () => {
     await expect(picker.locator(".any-dropdown-label")).toHaveText("Design");
     expect(await picker.evaluate((dropdown: any) => dropdown.value)).toBe("design");
   });
+
+  test("the filter and the list of the open panel use the listbox keyboard (#306)", async ({ page }) => {
+    await page.setContent('<any-dropdown placeholder="Pick" filter></any-dropdown>');
+    const picker = page.locator("any-dropdown");
+    await expect(picker).toHaveClass(/hydrated/);
+    await picker.evaluate((dropdown: any) => {
+      dropdown.options = [
+        { label: "New York", value: "ny" },
+        { label: "New Delhi", value: "nd", disabled: true },
+        { label: "Newcastle", value: "nc" },
+        { label: "Rome", value: "rm" },
+      ];
+    });
+    const box = picker.getByRole("combobox");
+    await box.focus();
+    await page.keyboard.press("Alt+ArrowDown");
+    const filter = picker.locator("input.any-listbox-filter");
+    await expect(filter).toBeFocused();
+    // Space types into the filter instead of closing the panel.
+    await page.keyboard.type("New ");
+    await expect(filter).toHaveValue("New ");
+    await expect(box).toHaveAttribute("aria-expanded", "true");
+    await expect(picker.locator(".any-listbox-item")).toHaveCount(2); // New York, New Delhi
+
+    await filter.fill("new");
+    await page.keyboard.press("ArrowDown");
+    const list = picker.locator(".any-listbox-list-wrapper");
+    await expect(list).toBeFocused();
+    await page.keyboard.press("ArrowDown"); // skips the disabled New Delhi
+    await expect(list).toHaveAttribute("aria-activedescendant", /.+/);
+    await page.keyboard.press("Enter");
+    await expect(box).toHaveAttribute("aria-expanded", "false");
+    await expect(picker.locator(".any-dropdown-label")).toHaveText("Newcastle");
+    expect(await picker.evaluate((dropdown: any) => dropdown.value)).toBe("nc");
+
+    // Escape inside the panel closes it.
+    await box.focus();
+    await page.keyboard.press("Alt+ArrowDown");
+    await expect(filter).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(box).toHaveAttribute("aria-expanded", "false");
+    expect(await picker.evaluate((dropdown: any) => dropdown.value)).toBe("nc");
+  });
 });

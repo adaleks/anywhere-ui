@@ -686,6 +686,7 @@ export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["val
   'unstyled',
   'externalStyles',
   'deviceMode',
+  'ariaLabel',
   'listStyle',
   'disabled',
   'readonly',

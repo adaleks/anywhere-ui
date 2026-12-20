@@ -73,11 +73,17 @@ test.describe("any-listbox mobile", () => {
     expect(rowHeight).toBeLessThan(TOUCH_TARGET + 16);
   });
 
-  test("rows stay focusable and announce their selection", async ({ page }) => {
+  test("the list stays keyboard reachable and rows announce their selection", async ({ page }) => {
     await setup(page, `<any-listbox id="city"></any-listbox>`);
-    await row(page, "city", "Belgrade").focus();
-    await page.keyboard.press("Tab");
-    await expect(row(page, "city", "Novi Sad")).toBeFocused();
+    // One tab stop for the list; aria-activedescendant points at the active row.
+    const list = page.locator("#city .any-listbox-list-wrapper");
+    await list.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(row(page, "city", "Novi Sad")).toHaveClass(/any-listbox-item-focus/);
+    await expect(list).toHaveAttribute(
+      "aria-activedescendant",
+      (await row(page, "city", "Novi Sad").getAttribute("id"))!
+    );
     await row(page, "city", "Novi Sad").tap();
     await expect(row(page, "city", "Novi Sad")).toHaveAttribute("aria-selected", "true");
     await expect(row(page, "city", "Belgrade")).toHaveAttribute("aria-selected", "false");

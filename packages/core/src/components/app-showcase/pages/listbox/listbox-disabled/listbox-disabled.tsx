@@ -157,8 +157,10 @@ listboxDisabled.addEventListener("valueChange", (event) => {
         <section class="py-4">
           <app-docsectiontext textTitle={this.textTitle} textId={this.textId}>
             <p>
-              ListBox provides built-in filtering that is enabled by adding the
-              filter property.
+              When disabled is present, the list is not a tab stop and no
+              option can be selected by mouse, touch or keyboard. Single options
+              are disabled with a disabled field on the option (or the field
+              named by optionDisabled); the keyboard skips them.
             </p>
           </app-docsectiontext>
           <div class="full-card flex justify-content-center">

@@ -1,0 +1,19 @@
+@import "../../../../app-showcase/doc/app-doc/app-doc.scss";
+
+:host {
+  display: block;
+}
+
+.listbox-keyboard-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.listbox-keyboard-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
