@@ -160,3 +160,26 @@
 :host(.any-unstyled) * {
   all: revert;
 }
+
+// Mobile presentation (deviceMode). The nested any-input-text and any-button
+// inherit the mode: the field uses the touch padding and 16px text and every
+// spinner button reaches the 44px touch target. Two stacked 22px halves are too
+// small to tap, so the stacked buttons sit side by side after the field
+// (decrement, then increment). Unstyled fields keep the desktop layout.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-inputnumber-buttons-stacked .any-inputnumber-button-group {
+    flex-direction: row-reverse;
+  }
+
+  .any-inputnumber-buttons-stacked .any-inputnumber-button-up ::part(any-button) {
+    border-radius: 0 var(--borderRadius) var(--borderRadius) 0;
+  }
+
+  .any-inputnumber-buttons-stacked .any-inputnumber-button-down ::part(any-button) {
+    border-radius: 0;
+  }
+
+  .any-inputnumber-button ::part(any-button) {
+    min-width: var(--anyTouchTarget, 2.75rem);
+  }
+}

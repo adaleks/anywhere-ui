@@ -19,6 +19,7 @@
     useGrouping,
     maxFractionDigits,
     minFractionDigits,
+    deviceMode,
     onValueChange,
     ...rest
   }: any = $props();
@@ -45,6 +46,7 @@
     useGrouping,
     maxFractionDigits,
     minFractionDigits,
+    deviceMode,
   }}
   bind:value
   onValueChange={onValueChange}

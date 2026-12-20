@@ -25,6 +25,11 @@ export default class extends AbstractView {
         label: "Validation",
         component: "form-validation-demo",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "radio-button-mobile",
+      },
     ];
   }
 

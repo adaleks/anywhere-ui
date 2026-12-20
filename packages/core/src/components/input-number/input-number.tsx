@@ -6,6 +6,7 @@ import {
   Prop,
   Event,
   EventEmitter,
+  State,
   Watch,
 } from "@stencil/core";
 import { config } from "../../global/config";
@@ -16,6 +17,11 @@ import {
   splitPT,
 } from "../../utils/pt";
 import type { AnyInputNumberPassThroughOptions } from "./input-number-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 /**
  * InputNumber is a component for numeric input, allowing users to input numeric values.
@@ -276,6 +282,30 @@ export class InputNumber {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (16px text,
+   * which keeps iOS from zooming into the input, the mobile padding and 44px
+   * spinner buttons; stacked buttons sit side by side), `desktop` the theme
+   * sizes and `auto` follows the viewport and touch input. Inherits the closest
+   * ancestor's `deviceMode`, then the global `deviceMode` config. The input
+   * opens the numeric keyboard on touch devices in every mode (`decimal` when
+   * the format allows fraction digits, `numeric` otherwise).
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  /**
    * Callback to invoke when the value is entered.
    */
   @Event() aOnInput: EventEmitter<any>;
@@ -377,6 +407,7 @@ export class InputNumber {
           : null;
       if (!inputRef) return;
       this.input = inputRef;
+      this.applyInputMode();
       this.defineInputEvents();
     });
     const upButton = this.element.querySelector(
@@ -412,7 +443,12 @@ export class InputNumber {
   }
 
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     this.input?.removeEventListener("input", this.onUserInput, false);
     this.input?.removeEventListener("keydown", this.onInputKeyDown, false);
     this.input?.removeEventListener("keypress", this.onInputKeyPress, false);
@@ -569,6 +605,17 @@ export class InputNumber {
     this._suffix = this.getSuffixExpression();
     this._prefix = this.getPrefixExpression();
     this._index = (d) => index.get(d);
+    this.applyInputMode();
+  }
+
+  /**
+   * Opens the numeric keyboard on touch devices: `decimal` (with a decimal
+   * separator) when the format allows fraction digits, `numeric` otherwise.
+   */
+  private applyInputMode() {
+    if (!this.input || !this.numberFormat) return;
+    const fractions = this.numberFormat.resolvedOptions().maximumFractionDigits;
+    this.input.setAttribute("inputmode", fractions > 0 ? "decimal" : "numeric");
   }
 
   updateConstructParser() {
@@ -1510,7 +1557,11 @@ export class InputNumber {
   render() {
     const ptContext = {
       props: this,
-      state: { disabled: this.disabled, readonly: this.readonly },
+      state: {
+        disabled: this.disabled,
+        readonly: this.readonly,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -1532,7 +1583,10 @@ export class InputNumber {
       this.buttonLayout === "vertical" ? downButtonPT : upButtonPT;
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div class="any-element">
           <span
             {...rootPT.attrs}

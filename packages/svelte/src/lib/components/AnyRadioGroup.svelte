@@ -4,6 +4,7 @@
   let {
     value = $bindable(),
     name,
+    deviceMode,
     onValueChange,
     children,
     ...rest
@@ -14,7 +15,7 @@
   tag="any-radio-group"
   model="value"
   detail="value"
-  props={{ name }}
+  props={{ name, deviceMode }}
   bind:value
   onValueChange={onValueChange}
   {...rest}

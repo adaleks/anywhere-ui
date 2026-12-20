@@ -21,3 +21,18 @@ export const deviceModeOf = (page: Page, selector: string) =>
     (target) => document.querySelector(target)?.getAttribute("data-any-device-mode") ?? null,
     selector
   );
+
+/**
+ * Taps `offset` px above the top edge of the element matched by `selector`
+ * (shadow roots are pierced), horizontally centred: a tap on the touch hit area
+ * that surrounds a small control without touching the control itself.
+ */
+export const tapAbove = async (page: Page, selector: string, offset: number) => {
+  const box = await page.locator(selector).first().boundingBox();
+  if (!box) throw new Error(`${selector} is not visible`);
+  await page.touchscreen.tap(box.x + box.width / 2, box.y - offset);
+};
+
+/** Whether the page scrolls horizontally (content wider than the viewport). */
+export const hasHorizontalScroll = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

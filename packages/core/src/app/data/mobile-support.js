@@ -38,11 +38,11 @@ export const MOBILE_SUPPORT = [
   },
 
   // 0.11.0: forms and selection
-  { tag: "any-input-number", status: "planned", milestone: "0.11.0", sections: [] },
-  { tag: "any-input-switch", status: "planned", milestone: "0.11.0", sections: [] },
-  { tag: "any-checkbox", status: "planned", milestone: "0.11.0", sections: [] },
-  { tag: "any-radio-button", status: "planned", milestone: "0.11.0", sections: [] },
-  { tag: "any-radio-group", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-input-number", status: "supported", milestone: "0.11.0", issue: 289, sections: [] },
+  { tag: "any-input-switch", status: "supported", milestone: "0.11.0", issue: 289, sections: [] },
+  { tag: "any-checkbox", status: "supported", milestone: "0.11.0", issue: 289, sections: [] },
+  { tag: "any-radio-button", status: "supported", milestone: "0.11.0", issue: 289, sections: [] },
+  { tag: "any-radio-group", status: "supported", milestone: "0.11.0", issue: 289, sections: [] },
   { tag: "any-select-button", status: "planned", milestone: "0.11.0", sections: [] },
   { tag: "any-toggle-button", status: "planned", milestone: "0.11.0", sections: [] },
   { tag: "any-slider", status: "planned", milestone: "0.11.0", sections: [] },

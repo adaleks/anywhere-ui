@@ -576,6 +576,10 @@ export namespace Components {
          */
         "checked": boolean;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger box with a 44px hit area and a touch-sized label row), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -1859,6 +1863,10 @@ export namespace Components {
          */
         "decrementButtonIcon": string;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (16px text, which keeps iOS from zooming into the input, the mobile padding and 44px spinner buttons; stacked buttons sit side by side), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config. The input opens the numeric keyboard on touch devices in every mode (`decimal` when the format allows fraction digits, `numeric` otherwise).
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -2028,6 +2036,10 @@ export namespace Components {
           * @default false
          */
         "checked": boolean;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger track and thumb with a 44px hit area), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the element should be disabled.
           * @default false
@@ -3094,6 +3106,10 @@ export namespace Components {
          */
         "anyTabIndex"?: number;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger box with a 44px hit area and a touch-sized label row), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -3167,6 +3183,10 @@ export namespace Components {
           * @default false
          */
         "allowEmptySelection": boolean;
+        /**
+          * Desktop or mobile presentation of the radio buttons in the group, which inherit it: `mobile` uses the touch sizes, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * The name of the control, which is submitted with the form data.
           * @default this.inputId
@@ -4225,6 +4245,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface CheckboxMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxPtDemo {
         "textId": string;
         "textTitle": string;
@@ -4503,6 +4527,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface InputNumberMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputNumberNumeral {
         "textId": string;
         "textTitle": string;
@@ -4520,6 +4548,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface InputSwitchDisabled {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputSwitchMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -4686,6 +4718,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface RadioButtonDynamic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface RadioButtonMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -6030,6 +6066,12 @@ declare global {
         prototype: HTMLCheckboxLabelElement;
         new (): HTMLCheckboxLabelElement;
     };
+    interface HTMLCheckboxMobileElement extends Components.CheckboxMobile, HTMLStencilElement {
+    }
+    var HTMLCheckboxMobileElement: {
+        prototype: HTMLCheckboxMobileElement;
+        new (): HTMLCheckboxMobileElement;
+    };
     interface HTMLCheckboxPtDemoElementEventMap {
         "valueChange": boolean;
     }
@@ -6478,6 +6520,12 @@ declare global {
         prototype: HTMLInputNumberLocaleElement;
         new (): HTMLInputNumberLocaleElement;
     };
+    interface HTMLInputNumberMobileElement extends Components.InputNumberMobile, HTMLStencilElement {
+    }
+    var HTMLInputNumberMobileElement: {
+        prototype: HTMLInputNumberMobileElement;
+        new (): HTMLInputNumberMobileElement;
+    };
     interface HTMLInputNumberNumeralElement extends Components.InputNumberNumeral, HTMLStencilElement {
     }
     var HTMLInputNumberNumeralElement: {
@@ -6507,6 +6555,12 @@ declare global {
     var HTMLInputSwitchDisabledElement: {
         prototype: HTMLInputSwitchDisabledElement;
         new (): HTMLInputSwitchDisabledElement;
+    };
+    interface HTMLInputSwitchMobileElement extends Components.InputSwitchMobile, HTMLStencilElement {
+    }
+    var HTMLInputSwitchMobileElement: {
+        prototype: HTMLInputSwitchMobileElement;
+        new (): HTMLInputSwitchMobileElement;
     };
     interface HTMLInputSwitchPreselectionElement extends Components.InputSwitchPreselection, HTMLStencilElement {
     }
@@ -6766,6 +6820,12 @@ declare global {
         prototype: HTMLRadioButtonDynamicElement;
         new (): HTMLRadioButtonDynamicElement;
     };
+    interface HTMLRadioButtonMobileElement extends Components.RadioButtonMobile, HTMLStencilElement {
+    }
+    var HTMLRadioButtonMobileElement: {
+        prototype: HTMLRadioButtonMobileElement;
+        new (): HTMLRadioButtonMobileElement;
+    };
     interface HTMLRippleEffectBasicElement extends Components.RippleEffectBasic, HTMLStencilElement {
     }
     var HTMLRippleEffectBasicElement: {
@@ -6990,6 +7050,7 @@ declare global {
         "checkbox-group": HTMLCheckboxGroupElement;
         "checkbox-indeterminate": HTMLCheckboxIndeterminateElement;
         "checkbox-label": HTMLCheckboxLabelElement;
+        "checkbox-mobile": HTMLCheckboxMobileElement;
         "checkbox-pt-demo": HTMLCheckboxPtDemoElement;
         "checkbox-readonly": HTMLCheckboxReadonlyElement;
         "chip-demo": HTMLChipDemoElement;
@@ -7061,11 +7122,13 @@ declare global {
         "input-number-disabled": HTMLInputNumberDisabledElement;
         "input-number-float-label": HTMLInputNumberFloatLabelElement;
         "input-number-locale": HTMLInputNumberLocaleElement;
+        "input-number-mobile": HTMLInputNumberMobileElement;
         "input-number-numeral": HTMLInputNumberNumeralElement;
         "input-number-prefix-and-suffix": HTMLInputNumberPrefixAndSuffixElement;
         "input-number-vertical": HTMLInputNumberVerticalElement;
         "input-switch-basic": HTMLInputSwitchBasicElement;
         "input-switch-disabled": HTMLInputSwitchDisabledElement;
+        "input-switch-mobile": HTMLInputSwitchMobileElement;
         "input-switch-preselection": HTMLInputSwitchPreselectionElement;
         "input-text-basic": HTMLInputTextBasicElement;
         "input-text-disabled": HTMLInputTextDisabledElement;
@@ -7109,6 +7172,7 @@ declare global {
         "progress-bar-label": HTMLProgressBarLabelElement;
         "radio-button-basic": HTMLRadioButtonBasicElement;
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
+        "radio-button-mobile": HTMLRadioButtonMobileElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
         "select-button-demo": HTMLSelectButtonDemoElement;
         "skeleton-animation": HTMLSkeletonAnimationElement;
@@ -7625,6 +7689,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "checked"?: boolean;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger box with a 44px hit area and a touch-sized label row), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the element should be disabled.
           * @default false
@@ -8981,6 +9049,10 @@ declare namespace LocalJSX {
          */
         "decrementButtonIcon"?: string;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (16px text, which keeps iOS from zooming into the input, the mobile padding and 44px spinner buttons; stacked buttons sit side by side), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config. The input opens the numeric keyboard on touch devices in every mode (`decimal` when the format allows fraction digits, `numeric` otherwise).
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -9170,6 +9242,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "checked"?: boolean;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger track and thumb with a 44px hit area), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * When present, it specifies that the element should be disabled.
           * @default false
@@ -10301,6 +10377,10 @@ declare namespace LocalJSX {
          */
         "anyTabIndex"?: number;
         /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger box with a 44px hit area and a touch-sized label row), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * When present, it specifies that the element should be disabled.
           * @default false
          */
@@ -10382,6 +10462,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "allowEmptySelection"?: boolean;
+        /**
+          * Desktop or mobile presentation of the radio buttons in the group, which inherit it: `mobile` uses the touch sizes, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * The name of the control, which is submitted with the form data.
           * @default this.inputId
@@ -11492,6 +11576,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface CheckboxMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface CheckboxPtDemo {
         "onValueChange"?: (event: CheckboxPtDemoCustomEvent<boolean>) => void;
         "textId"?: string;
@@ -11772,6 +11860,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface InputNumberMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface InputNumberNumeral {
         "textId"?: string;
         "textTitle"?: string;
@@ -11789,6 +11881,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface InputSwitchDisabled {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface InputSwitchMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -11955,6 +12051,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface RadioButtonDynamic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface RadioButtonMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -12160,6 +12260,7 @@ declare namespace LocalJSX {
         "label": string;
         "labelStyleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
         "name": string;
         "required": boolean;
         "invalid": boolean;
@@ -12395,6 +12496,7 @@ declare namespace LocalJSX {
         "inputWrapperClass": string;
         "inputStyleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyInputSwitchAttributes {
         "inputId": string;
@@ -12412,6 +12514,7 @@ declare namespace LocalJSX {
         "anyTabIndex": number;
         "ariaLabeledBy": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyInputTextAttributes {
         "value": string;
@@ -12600,6 +12703,7 @@ declare namespace LocalJSX {
         "styleClass": string;
         "labelStyleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
         "disabled": boolean;
         "name": string;
         "required": boolean;
@@ -12612,6 +12716,7 @@ declare namespace LocalJSX {
         "name": string;
         "value": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyRippleEffectAttributes {
         "type": "bounded" | "unbounded";
@@ -12899,6 +13004,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface CheckboxMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxPtDemoAttributes {
         "textId": string;
         "textTitle": string;
@@ -13156,6 +13265,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface InputNumberMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputNumberNumeralAttributes {
         "textId": string;
         "textTitle": string;
@@ -13173,6 +13286,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface InputSwitchDisabledAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputSwitchMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13318,6 +13435,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface RadioButtonDynamicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface RadioButtonMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -13480,6 +13601,7 @@ declare namespace LocalJSX {
         "checkbox-group": Omit<CheckboxGroup, keyof CheckboxGroupAttributes> & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes]?: CheckboxGroup[K] } & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes as `attr:${K}`]?: CheckboxGroupAttributes[K] } & { [K in keyof CheckboxGroup & keyof CheckboxGroupAttributes as `prop:${K}`]?: CheckboxGroup[K] };
         "checkbox-indeterminate": Omit<CheckboxIndeterminate, keyof CheckboxIndeterminateAttributes> & { [K in keyof CheckboxIndeterminate & keyof CheckboxIndeterminateAttributes]?: CheckboxIndeterminate[K] } & { [K in keyof CheckboxIndeterminate & keyof CheckboxIndeterminateAttributes as `attr:${K}`]?: CheckboxIndeterminateAttributes[K] } & { [K in keyof CheckboxIndeterminate & keyof CheckboxIndeterminateAttributes as `prop:${K}`]?: CheckboxIndeterminate[K] };
         "checkbox-label": Omit<CheckboxLabel, keyof CheckboxLabelAttributes> & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes]?: CheckboxLabel[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `attr:${K}`]?: CheckboxLabelAttributes[K] } & { [K in keyof CheckboxLabel & keyof CheckboxLabelAttributes as `prop:${K}`]?: CheckboxLabel[K] };
+        "checkbox-mobile": Omit<CheckboxMobile, keyof CheckboxMobileAttributes> & { [K in keyof CheckboxMobile & keyof CheckboxMobileAttributes]?: CheckboxMobile[K] } & { [K in keyof CheckboxMobile & keyof CheckboxMobileAttributes as `attr:${K}`]?: CheckboxMobileAttributes[K] } & { [K in keyof CheckboxMobile & keyof CheckboxMobileAttributes as `prop:${K}`]?: CheckboxMobile[K] };
         "checkbox-pt-demo": Omit<CheckboxPtDemo, keyof CheckboxPtDemoAttributes> & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes]?: CheckboxPtDemo[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `attr:${K}`]?: CheckboxPtDemoAttributes[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `prop:${K}`]?: CheckboxPtDemo[K] };
         "checkbox-readonly": Omit<CheckboxReadonly, keyof CheckboxReadonlyAttributes> & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes]?: CheckboxReadonly[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `attr:${K}`]?: CheckboxReadonlyAttributes[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `prop:${K}`]?: CheckboxReadonly[K] };
         "chip-demo": Omit<ChipDemo, keyof ChipDemoAttributes> & { [K in keyof ChipDemo & keyof ChipDemoAttributes]?: ChipDemo[K] } & { [K in keyof ChipDemo & keyof ChipDemoAttributes as `attr:${K}`]?: ChipDemoAttributes[K] } & { [K in keyof ChipDemo & keyof ChipDemoAttributes as `prop:${K}`]?: ChipDemo[K] };
@@ -13551,11 +13673,13 @@ declare namespace LocalJSX {
         "input-number-disabled": Omit<InputNumberDisabled, keyof InputNumberDisabledAttributes> & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes]?: InputNumberDisabled[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `attr:${K}`]?: InputNumberDisabledAttributes[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `prop:${K}`]?: InputNumberDisabled[K] };
         "input-number-float-label": Omit<InputNumberFloatLabel, keyof InputNumberFloatLabelAttributes> & { [K in keyof InputNumberFloatLabel & keyof InputNumberFloatLabelAttributes]?: InputNumberFloatLabel[K] } & { [K in keyof InputNumberFloatLabel & keyof InputNumberFloatLabelAttributes as `attr:${K}`]?: InputNumberFloatLabelAttributes[K] } & { [K in keyof InputNumberFloatLabel & keyof InputNumberFloatLabelAttributes as `prop:${K}`]?: InputNumberFloatLabel[K] };
         "input-number-locale": Omit<InputNumberLocale, keyof InputNumberLocaleAttributes> & { [K in keyof InputNumberLocale & keyof InputNumberLocaleAttributes]?: InputNumberLocale[K] } & { [K in keyof InputNumberLocale & keyof InputNumberLocaleAttributes as `attr:${K}`]?: InputNumberLocaleAttributes[K] } & { [K in keyof InputNumberLocale & keyof InputNumberLocaleAttributes as `prop:${K}`]?: InputNumberLocale[K] };
+        "input-number-mobile": Omit<InputNumberMobile, keyof InputNumberMobileAttributes> & { [K in keyof InputNumberMobile & keyof InputNumberMobileAttributes]?: InputNumberMobile[K] } & { [K in keyof InputNumberMobile & keyof InputNumberMobileAttributes as `attr:${K}`]?: InputNumberMobileAttributes[K] } & { [K in keyof InputNumberMobile & keyof InputNumberMobileAttributes as `prop:${K}`]?: InputNumberMobile[K] };
         "input-number-numeral": Omit<InputNumberNumeral, keyof InputNumberNumeralAttributes> & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes]?: InputNumberNumeral[K] } & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes as `attr:${K}`]?: InputNumberNumeralAttributes[K] } & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes as `prop:${K}`]?: InputNumberNumeral[K] };
         "input-number-prefix-and-suffix": Omit<InputNumberPrefixAndSuffix, keyof InputNumberPrefixAndSuffixAttributes> & { [K in keyof InputNumberPrefixAndSuffix & keyof InputNumberPrefixAndSuffixAttributes]?: InputNumberPrefixAndSuffix[K] } & { [K in keyof InputNumberPrefixAndSuffix & keyof InputNumberPrefixAndSuffixAttributes as `attr:${K}`]?: InputNumberPrefixAndSuffixAttributes[K] } & { [K in keyof InputNumberPrefixAndSuffix & keyof InputNumberPrefixAndSuffixAttributes as `prop:${K}`]?: InputNumberPrefixAndSuffix[K] };
         "input-number-vertical": Omit<InputNumberVertical, keyof InputNumberVerticalAttributes> & { [K in keyof InputNumberVertical & keyof InputNumberVerticalAttributes]?: InputNumberVertical[K] } & { [K in keyof InputNumberVertical & keyof InputNumberVerticalAttributes as `attr:${K}`]?: InputNumberVerticalAttributes[K] } & { [K in keyof InputNumberVertical & keyof InputNumberVerticalAttributes as `prop:${K}`]?: InputNumberVertical[K] };
         "input-switch-basic": Omit<InputSwitchBasic, keyof InputSwitchBasicAttributes> & { [K in keyof InputSwitchBasic & keyof InputSwitchBasicAttributes]?: InputSwitchBasic[K] } & { [K in keyof InputSwitchBasic & keyof InputSwitchBasicAttributes as `attr:${K}`]?: InputSwitchBasicAttributes[K] } & { [K in keyof InputSwitchBasic & keyof InputSwitchBasicAttributes as `prop:${K}`]?: InputSwitchBasic[K] };
         "input-switch-disabled": Omit<InputSwitchDisabled, keyof InputSwitchDisabledAttributes> & { [K in keyof InputSwitchDisabled & keyof InputSwitchDisabledAttributes]?: InputSwitchDisabled[K] } & { [K in keyof InputSwitchDisabled & keyof InputSwitchDisabledAttributes as `attr:${K}`]?: InputSwitchDisabledAttributes[K] } & { [K in keyof InputSwitchDisabled & keyof InputSwitchDisabledAttributes as `prop:${K}`]?: InputSwitchDisabled[K] };
+        "input-switch-mobile": Omit<InputSwitchMobile, keyof InputSwitchMobileAttributes> & { [K in keyof InputSwitchMobile & keyof InputSwitchMobileAttributes]?: InputSwitchMobile[K] } & { [K in keyof InputSwitchMobile & keyof InputSwitchMobileAttributes as `attr:${K}`]?: InputSwitchMobileAttributes[K] } & { [K in keyof InputSwitchMobile & keyof InputSwitchMobileAttributes as `prop:${K}`]?: InputSwitchMobile[K] };
         "input-switch-preselection": Omit<InputSwitchPreselection, keyof InputSwitchPreselectionAttributes> & { [K in keyof InputSwitchPreselection & keyof InputSwitchPreselectionAttributes]?: InputSwitchPreselection[K] } & { [K in keyof InputSwitchPreselection & keyof InputSwitchPreselectionAttributes as `attr:${K}`]?: InputSwitchPreselectionAttributes[K] } & { [K in keyof InputSwitchPreselection & keyof InputSwitchPreselectionAttributes as `prop:${K}`]?: InputSwitchPreselection[K] };
         "input-text-basic": Omit<InputTextBasic, keyof InputTextBasicAttributes> & { [K in keyof InputTextBasic & keyof InputTextBasicAttributes]?: InputTextBasic[K] } & { [K in keyof InputTextBasic & keyof InputTextBasicAttributes as `attr:${K}`]?: InputTextBasicAttributes[K] } & { [K in keyof InputTextBasic & keyof InputTextBasicAttributes as `prop:${K}`]?: InputTextBasic[K] };
         "input-text-disabled": Omit<InputTextDisabled, keyof InputTextDisabledAttributes> & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes]?: InputTextDisabled[K] } & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes as `attr:${K}`]?: InputTextDisabledAttributes[K] } & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes as `prop:${K}`]?: InputTextDisabled[K] };
@@ -13599,6 +13723,7 @@ declare namespace LocalJSX {
         "progress-bar-label": Omit<ProgressBarLabel, keyof ProgressBarLabelAttributes> & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes]?: ProgressBarLabel[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `attr:${K}`]?: ProgressBarLabelAttributes[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `prop:${K}`]?: ProgressBarLabel[K] };
         "radio-button-basic": Omit<RadioButtonBasic, keyof RadioButtonBasicAttributes> & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes]?: RadioButtonBasic[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `attr:${K}`]?: RadioButtonBasicAttributes[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `prop:${K}`]?: RadioButtonBasic[K] };
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
+        "radio-button-mobile": Omit<RadioButtonMobile, keyof RadioButtonMobileAttributes> & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes]?: RadioButtonMobile[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `attr:${K}`]?: RadioButtonMobileAttributes[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `prop:${K}`]?: RadioButtonMobile[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
         "select-button-demo": Omit<SelectButtonDemo, keyof SelectButtonDemoAttributes> & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes]?: SelectButtonDemo[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `attr:${K}`]?: SelectButtonDemoAttributes[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `prop:${K}`]?: SelectButtonDemo[K] };
         "skeleton-animation": Omit<SkeletonAnimation, keyof SkeletonAnimationAttributes> & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes]?: SkeletonAnimation[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `attr:${K}`]?: SkeletonAnimationAttributes[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `prop:${K}`]?: SkeletonAnimation[K] };
@@ -13830,6 +13955,7 @@ declare module "@stencil/core" {
             "checkbox-group": LocalJSX.IntrinsicElements["checkbox-group"] & JSXBase.HTMLAttributes<HTMLCheckboxGroupElement>;
             "checkbox-indeterminate": LocalJSX.IntrinsicElements["checkbox-indeterminate"] & JSXBase.HTMLAttributes<HTMLCheckboxIndeterminateElement>;
             "checkbox-label": LocalJSX.IntrinsicElements["checkbox-label"] & JSXBase.HTMLAttributes<HTMLCheckboxLabelElement>;
+            "checkbox-mobile": LocalJSX.IntrinsicElements["checkbox-mobile"] & JSXBase.HTMLAttributes<HTMLCheckboxMobileElement>;
             "checkbox-pt-demo": LocalJSX.IntrinsicElements["checkbox-pt-demo"] & JSXBase.HTMLAttributes<HTMLCheckboxPtDemoElement>;
             "checkbox-readonly": LocalJSX.IntrinsicElements["checkbox-readonly"] & JSXBase.HTMLAttributes<HTMLCheckboxReadonlyElement>;
             "chip-demo": LocalJSX.IntrinsicElements["chip-demo"] & JSXBase.HTMLAttributes<HTMLChipDemoElement>;
@@ -13901,11 +14027,13 @@ declare module "@stencil/core" {
             "input-number-disabled": LocalJSX.IntrinsicElements["input-number-disabled"] & JSXBase.HTMLAttributes<HTMLInputNumberDisabledElement>;
             "input-number-float-label": LocalJSX.IntrinsicElements["input-number-float-label"] & JSXBase.HTMLAttributes<HTMLInputNumberFloatLabelElement>;
             "input-number-locale": LocalJSX.IntrinsicElements["input-number-locale"] & JSXBase.HTMLAttributes<HTMLInputNumberLocaleElement>;
+            "input-number-mobile": LocalJSX.IntrinsicElements["input-number-mobile"] & JSXBase.HTMLAttributes<HTMLInputNumberMobileElement>;
             "input-number-numeral": LocalJSX.IntrinsicElements["input-number-numeral"] & JSXBase.HTMLAttributes<HTMLInputNumberNumeralElement>;
             "input-number-prefix-and-suffix": LocalJSX.IntrinsicElements["input-number-prefix-and-suffix"] & JSXBase.HTMLAttributes<HTMLInputNumberPrefixAndSuffixElement>;
             "input-number-vertical": LocalJSX.IntrinsicElements["input-number-vertical"] & JSXBase.HTMLAttributes<HTMLInputNumberVerticalElement>;
             "input-switch-basic": LocalJSX.IntrinsicElements["input-switch-basic"] & JSXBase.HTMLAttributes<HTMLInputSwitchBasicElement>;
             "input-switch-disabled": LocalJSX.IntrinsicElements["input-switch-disabled"] & JSXBase.HTMLAttributes<HTMLInputSwitchDisabledElement>;
+            "input-switch-mobile": LocalJSX.IntrinsicElements["input-switch-mobile"] & JSXBase.HTMLAttributes<HTMLInputSwitchMobileElement>;
             "input-switch-preselection": LocalJSX.IntrinsicElements["input-switch-preselection"] & JSXBase.HTMLAttributes<HTMLInputSwitchPreselectionElement>;
             "input-text-basic": LocalJSX.IntrinsicElements["input-text-basic"] & JSXBase.HTMLAttributes<HTMLInputTextBasicElement>;
             "input-text-disabled": LocalJSX.IntrinsicElements["input-text-disabled"] & JSXBase.HTMLAttributes<HTMLInputTextDisabledElement>;
@@ -13949,6 +14077,7 @@ declare module "@stencil/core" {
             "progress-bar-label": LocalJSX.IntrinsicElements["progress-bar-label"] & JSXBase.HTMLAttributes<HTMLProgressBarLabelElement>;
             "radio-button-basic": LocalJSX.IntrinsicElements["radio-button-basic"] & JSXBase.HTMLAttributes<HTMLRadioButtonBasicElement>;
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
+            "radio-button-mobile": LocalJSX.IntrinsicElements["radio-button-mobile"] & JSXBase.HTMLAttributes<HTMLRadioButtonMobileElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
             "select-button-demo": LocalJSX.IntrinsicElements["select-button-demo"] & JSXBase.HTMLAttributes<HTMLSelectButtonDemoElement>;
             "skeleton-animation": LocalJSX.IntrinsicElements["skeleton-animation"] & JSXBase.HTMLAttributes<HTMLSkeletonAnimationElement>;

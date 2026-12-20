@@ -26,6 +26,11 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyRadioButtonPassThroughOptions } from "./radio-button-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 /**
  * @part root - The component root.
@@ -103,6 +108,26 @@ export class RadioButton {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger box with a 44px hit area and a touch-sized label row),
+   * `desktop` the theme sizes and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  /**
    * When present, it specifies that the element should be disabled.
    */
   @Prop() disabled: boolean = false;
@@ -153,6 +178,7 @@ export class RadioButton {
   }
 
   connectedCallback() {
+    this.deviceModeController.connect();
     if (this.value === undefined) {
       this.value = this.inputId;
     }
@@ -165,6 +191,7 @@ export class RadioButton {
   }
 
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     const radioGroup = this.radioGroup;
     if (radioGroup) {
       removeEventListener(radioGroup, "valueChange", this.updateState);
@@ -233,7 +260,7 @@ export class RadioButton {
 
     const ptContext = {
       props: this,
-      state: { checked, focused, disabled },
+      state: { checked, focused, disabled, deviceMode: this.resolvedDeviceMode },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -254,7 +281,10 @@ export class RadioButton {
     );
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div class="any-element any-element-flex">
           <div
             {...rootPT.attrs}
@@ -343,7 +373,7 @@ export class RadioButton {
         </div>
         {this.helperText && (
           <small
-            id={`-helper`}
+            id={`${this.inputId}-helper`}
             class={classNames("any-radiobutton-helper", this.invalid && "any-invalid-helper")}
           >
             {this.helperText}

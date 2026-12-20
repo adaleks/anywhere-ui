@@ -156,6 +156,7 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'name',
   'required',
   'invalid',
@@ -551,6 +552,7 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
   'inputStyleClass',
   'pt',
   'unstyled',
+  'deviceMode',
   'aOnInput',
   'aOnFocus',
   'aOnBlur',
@@ -584,6 +586,7 @@ export const AnyInputSwitch: StencilVueComponent<JSX.AnyInputSwitch, JSX.AnyInpu
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'valueChange',
   'aOnFocus',
   'aOnBlur'
@@ -863,6 +866,7 @@ export const AnyRadioButton: StencilVueComponent<JSX.AnyRadioButton, JSX.AnyRadi
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'disabled',
   'name',
   'required',
@@ -886,6 +890,7 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
   'value',
   'pt',
   'unstyled',
+  'deviceMode',
   'valueChange'
 ], [
   'valueChange'
