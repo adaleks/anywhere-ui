@@ -167,6 +167,19 @@
 // small to tap, so the stacked buttons sit side by side after the field
 // (decrement, then increment). Unstyled fields keep the desktop layout.
 :host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  max-width: 100%;
+
+  // Narrow phones: the field shrinks below the native input's intrinsic width
+  // (its `size`) instead of overflowing the screen; the buttons keep 44px.
+  .any-element,
+  .any-inputnumber,
+  any-input-text,
+  .any-inputnumber-buttons,
+  .any-inputnumber-input {
+    max-width: 100%;
+    min-width: 0;
+  }
+
   .any-inputnumber-buttons-stacked .any-inputnumber-button-group {
     flex-direction: row-reverse;
   }

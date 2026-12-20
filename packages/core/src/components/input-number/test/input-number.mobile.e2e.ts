@@ -152,13 +152,28 @@ test.describe("any-input-number mobile", () => {
     expect(direction).not.toBe("row-reverse");
   });
 
-  test("a field with buttons fits at 320px without horizontal scroll", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
+  test("a field with buttons shrinks to 320px and narrower without horizontal scroll", async ({ page }) => {
+    // 240px: the native input alone is wider than that minus the two buttons,
+    // so the field has to shrink (fonts differ between machines).
+    await page.setViewportSize({ width: 240, height: 640 });
     await setup(
       page,
       `<any-input-number value="10" show-buttons button-layout="horizontal" style="max-width: 100%"></any-input-number>
        <any-input-number value="3" show-buttons style="max-width: 100%"></any-input-number>`
     );
     expect(await hasHorizontalScroll(page)).toBe(false);
+    const fits = await page.evaluate(() =>
+      [...document.querySelectorAll("any-input-number .any-inputnumber-buttons")].every(
+        (holder) => holder.getBoundingClientRect().right <= window.innerWidth
+      )
+    );
+    expect(fits).toBe(true);
+    // The spinner buttons keep their touch size while the field shrinks.
+    const buttons = await page.evaluate(() =>
+      [...document.querySelectorAll("any-input-number any-button")].map(
+        (button) => button.shadowRoot!.querySelector("button")!.getBoundingClientRect().width
+      )
+    );
+    for (const width of buttons) expect(width).toBeGreaterThanOrEqual(TOUCH_TARGET);
   });
 });
