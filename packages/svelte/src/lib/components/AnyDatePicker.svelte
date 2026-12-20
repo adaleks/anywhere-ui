@@ -35,6 +35,10 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
+    header,
+    closeLabel = "Close",
+    doneLabel = "Done",
     onValueChange,
     onVisibleChange,
     ...rest
@@ -77,6 +81,10 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
+    header,
+    closeLabel,
+    doneLabel,
   }}
   bind:value
   bind:visible

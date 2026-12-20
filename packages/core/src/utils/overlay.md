@@ -100,7 +100,8 @@ Components that open a sheet in mobile mode:
   there too), as `any-dropdown` and `any-dialog` do;
 - may fill the `header` slot (custom title markup) and the `footer` slot: actions
   pinned below the scrolling content (`sheetFooter`), as `any-dialog` does by
-  forwarding its own `footer` slot. The sheet follows the visual viewport, so the
+  forwarding its own `footer` slot and `any-date-picker` does with Today, Clear
+  and Done. The sheet follows the visual viewport, so the
   footer stays above the on-screen keyboard;
 - spread `MOBILE_SHEET_SECTIONS` (`app/data/pass-through-sections.js`) into their
   PT sections (plus `MOBILE_SHEET_FOOTER_SECTION` with a footer) and forward

@@ -338,6 +338,7 @@ graph TD;
   any-input-number --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect
+  any-date-picker --> any-button
   any-date-picker --> any-overlay
   any-listbox --> any-checkbox
   any-listbox --> any-ripple-effect

@@ -15,6 +15,11 @@ import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyDatePickerPassThroughOptions } from "./date-picker-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type {
   DatePickerDateMeta,
   DatePickerDateTemplate,
@@ -26,6 +31,19 @@ type DateValue = Date | string | null;
 type PanelView = "days" | "months" | "years";
 
 const MAX_MONTHS = 12;
+
+/** Pass Through sections forwarded to the mobile sheet of `any-overlay`. */
+const SHEET_SECTIONS = [
+  "backdrop",
+  "sheet",
+  "sheetHandle",
+  "sheetHeader",
+  "sheetContent",
+  "sheetFooter",
+] as const;
+
+/** A horizontal swipe this long (px) over the calendar changes the month in mobile mode. */
+const SWIPE_DISTANCE = 48;
 
 const startOfDay = (date: Date) =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -71,7 +89,8 @@ const resolvePresetDate = (value: DatePickerPresetDate | undefined): Date | null
 
 /**
  * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
- * calendar.
+ * calendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized
+ * cells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.
  *
  * @slot footer - Custom content rendered at the bottom of the calendar panel, below the Today and
  * Clear actions.
@@ -190,6 +209,26 @@ export class DatePicker {
   /** External styles adopted into this component's shadow root. */
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
+  /**
+   * Desktop or mobile presentation: `mobile` opens the calendar in a bottom sheet with
+   * touch-sized cells and pinned Today/Clear/Done actions, `desktop` in the anchored panel and
+   * `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`,
+   * then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  /**
+   * Title of the mobile bottom sheet, also its accessible name. Falls back to "Choose a date"
+   * ("Choose a date range", "Choose a time").
+   */
+  @Prop() header?: string;
+
+  /** Accessible label of the close button in the mobile sheet header. */
+  @Prop() closeLabel: string = "Close";
+
+  /** Label of the Done button pinned below the mobile sheet, which closes the calendar. */
+  @Prop() doneLabel: string = "Done";
+
   /** Emitted when the selected date or range changes. */
   @Event({ composed: false }) valueChange: EventEmitter<Date | Date[] | null>;
 
@@ -204,6 +243,20 @@ export class DatePicker {
   @State() private viewMode: PanelView = "days";
   @State() private focusedDate: Date | null = null;
   @State() private hasFooterContent = false;
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => {
+      // A presentation change closes an open calendar.
+      if (mode !== this.resolvedDeviceMode) this.close();
+      this.resolvedDeviceMode = mode;
+    },
+    () => this.element
+  );
+
+  /** Start of a touch swipe over the calendar (mobile). */
+  private swipeStart: { x: number; y: number } | null = null;
 
   private isUnstyled = false;
   private focusPending = false;
@@ -248,9 +301,48 @@ export class DatePicker {
     });
   }
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
   disconnectedCallback() {
     this.removeDocumentListener();
+    this.deviceModeController.disconnect();
   }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
+
+  /** Mobile: a touch swipe starts over the calendar. */
+  private onSwipeStart = (event: PointerEvent) => {
+    if (!this.isMobile || event.pointerType === "mouse" || !event.isPrimary) return;
+    this.swipeStart = { x: event.clientX, y: event.clientY };
+  };
+
+  /**
+   * Mobile: a horizontal swipe changes the month (the year, or the decade, in the month and
+   * year views); a swipe left goes forward. Vertical moves scroll the sheet.
+   */
+  private onSwipeEnd = (event: PointerEvent) => {
+    const start = this.swipeStart;
+    this.swipeStart = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_DISTANCE || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) this.goNext();
+    else this.goPrev();
+  };
+
+  private onSwipeCancel = () => {
+    this.swipeStart = null;
+  };
 
   private onDocumentPointerDown = (event: PointerEvent) => {
     if (!this.visible) return;
@@ -337,6 +429,28 @@ export class DatePicker {
     this.visible = false;
     this.removeDocumentListener();
     this.visibleChange.emit(false);
+  }
+
+  /** Accessible name of the calendar panel (and the default mobile sheet title). */
+  private panelLabel(): string {
+    if (this.timeOnly) return "Choose a time";
+    return this.selectionMode === "range" ? "Choose a date range" : "Choose a date";
+  }
+
+  /** Pass Through of the mobile sheet, forwarded to `any-overlay`. */
+  private sheetPT() {
+    const globalPT = config.get("pt", {});
+    const context = {
+      props: this,
+      state: { deviceMode: this.resolvedDeviceMode, opened: this.visible },
+      instance: this,
+    };
+    return Object.fromEntries(
+      SHEET_SECTIONS.map((section) => [
+        section,
+        getPT("date-picker", section, this.pt, context, globalPT),
+      ])
+    );
   }
 
   private rangeValue(): Date[] {
@@ -819,6 +933,11 @@ export class DatePicker {
     }
   }
 
+  /** Mobile: the Done button closes the sheet; focus returns to the input. */
+  private onDoneClick() {
+    this.closeFromPanel();
+  }
+
   private closeFromPanel() {
     this.close();
     (this.element.shadowRoot?.querySelector(".any-date-picker-input") as HTMLElement)?.focus();
@@ -901,7 +1020,7 @@ export class DatePicker {
         "date-picker",
         name,
         this.pt,
-        { props: this, state, instance: this },
+        { props: this, state: { deviceMode: this.resolvedDeviceMode, ...state }, instance: this },
         config.get("pt", {})
       )
     );
@@ -1094,6 +1213,8 @@ export class DatePicker {
                         disabled={meta.disabled}
                         data-date={dateKey(date)}
                         tabIndex={sameDay(date, roving) ? 0 : -1}
+                        // The sheet focuses the roving day when it opens (mobile).
+                        autoFocus={this.isMobile && sameDay(date, roving) ? true : undefined}
                         aria-label={this.formatDate(date)}
                         aria-current={today ? "date" : undefined}
                         aria-selected={`${selected || inRange}`}
@@ -1137,6 +1258,7 @@ export class DatePicker {
               month === active && "any-date-picker-grid-item-active"
             )}
             tabIndex={month === active ? 0 : -1}
+            autoFocus={this.isMobile && month === active ? true : undefined}
             aria-label={new Intl.DateTimeFormat(this.locale, {
               month: "long",
               year: "numeric",
@@ -1171,6 +1293,7 @@ export class DatePicker {
               year === active && "any-date-picker-grid-item-active"
             )}
             tabIndex={year === active ? 0 : -1}
+            autoFocus={this.isMobile && year === active ? true : undefined}
             onClick={() => this.chooseYear(year)}
           >
             {year}
@@ -1182,7 +1305,9 @@ export class DatePicker {
 
   private renderGroup(month: Date, index: number, count: number) {
     const first = index === 0;
-    const last = index === count - 1;
+    // Side by side, the last month has the Next button; stacked (mobile), the
+    // first month has both, so the navigation stays at the top of the sheet.
+    const last = this.isMobile ? first : index === count - 1;
     const groupPT = this.section("group");
     return (
       <div
@@ -1225,7 +1350,7 @@ export class DatePicker {
             )}
             role="dialog"
             aria-modal="false"
-            aria-label={this.timeOnly ? "Choose a time" : this.selectionMode === "range" ? "Choose a date range" : "Choose a date"}
+            aria-label={this.panelLabel()}
           >
             {!this.timeOnly && this.presets?.length > 0 && (
               <div
@@ -1260,6 +1385,9 @@ export class DatePicker {
                 {...groupsPT.attrs}
                 part={classNames("groups", groupsPT.part)}
                 class={classNames("any-date-picker-groups", groupsPT.class)}
+                onPointerDown={this.onSwipeStart}
+                onPointerUp={this.onSwipeEnd}
+                onPointerCancel={this.onSwipeCancel}
               >
                 {months.map((month, index) =>
                   this.renderGroup(month, index, months.length)
@@ -1335,7 +1463,7 @@ export class DatePicker {
               </div>
             )}
 
-            {this.showButtonBar && (
+            {this.showButtonBar && !this.inSheet() && (
               <div
                 {...footerPT.attrs}
                 part={classNames("footer", footerPT.part)}
@@ -1376,6 +1504,58 @@ export class DatePicker {
     );
   }
 
+  /** Whether the calendar is presented in the mobile bottom sheet (not inline). */
+  private inSheet() {
+    return this.isMobile && !this.inline;
+  }
+
+  /** Mobile: Today, Clear and Done, pinned below the sheet content (`footer` slot of the sheet). */
+  private renderSheetFooter() {
+    const footerPT = this.section("footer");
+    const todayPT = this.section("todayButton");
+    const clearPT = this.section("clearButton");
+    const donePT = this.section("doneButton");
+    return (
+      <div
+        {...footerPT.attrs}
+        slot="footer"
+        part={classNames("footer", footerPT.part)}
+        class={classNames("any-date-picker-sheet-footer", footerPT.class)}
+      >
+        {this.showButtonBar && !this.timeOnly && (
+          <any-button
+            {...todayPT.attrs}
+            class={classNames("any-date-picker-sheet-action", todayPT.class)}
+            styleClass="any-button-text"
+            label="Today"
+            deviceMode="mobile"
+            unstyled={this.isUnstyled}
+            onClick={() => this.selectToday()}
+          ></any-button>
+        )}
+        {this.showButtonBar && (
+          <any-button
+            {...clearPT.attrs}
+            class={classNames("any-date-picker-sheet-action", clearPT.class)}
+            styleClass="any-button-text"
+            label="Clear"
+            deviceMode="mobile"
+            unstyled={this.isUnstyled}
+            onClick={() => this.clear()}
+          ></any-button>
+        )}
+        <any-button
+          {...donePT.attrs}
+          class={classNames("any-date-picker-sheet-action any-date-picker-done", donePT.class)}
+          label={this.doneLabel}
+          deviceMode="mobile"
+          unstyled={this.isUnstyled}
+          onClick={() => this.onDoneClick()}
+        ></any-button>
+      </div>
+    );
+  }
+
   render() {
     const rootPT = this.section("root");
     const inputPT = this.section("input");
@@ -1394,6 +1574,7 @@ export class DatePicker {
           this.styleClass
         )}
         style={rootPT.style || this.anyStyle}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
       >
         {!this.inline && (
         <div class="any-date-picker-input-wrap">
@@ -1467,8 +1648,16 @@ export class DatePicker {
             appendTo={this.appendTo}
             showAnimation="fadeScaleIn"
             hideAnimation="fadeScaleOut"
+            deviceMode={this.resolvedDeviceMode}
+            header={this.isMobile ? this.header ?? this.panelLabel() : undefined}
+            showClose={this.isMobile}
+            closeLabel={this.closeLabel}
+            pt={this.isMobile ? this.sheetPT() : undefined}
+            unstyled={this.isMobile ? this.isUnstyled : undefined}
+            onAOnDismiss={() => this.close()}
           >
             {this.renderPanel()}
+            {this.inSheet() && this.renderSheetFooter()}
           </any-overlay>
         )}
       </Host>

@@ -30,7 +30,13 @@ export default class extends AbstractView {
         id: "validation",
         label: "Validation",
         component: "form-validation-demo",
-      },    ];
+      },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "date-picker-mobile",
+      },
+    ];
   }
 
   async getHtml() {

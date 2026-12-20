@@ -1242,7 +1242,8 @@ export namespace Components {
     }
     /**
      * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
-     * calendar.
+     * calendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized
+     * cells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.
      */
     interface AnyDatePicker {
         /**
@@ -1265,10 +1266,19 @@ export namespace Components {
          */
         "clear": () => Promise<void>;
         /**
+          * Accessible label of the close button in the mobile sheet header.
+          * @default "Close"
+         */
+        "closeLabel": string;
+        /**
           * Renders the content of every day button. It receives the day and its state and returns text, a new DOM node, or `null` for the default day number.
           * @default null
          */
         "dateTemplate": DatePickerDateTemplate;
+        /**
+          * Desktop or mobile presentation: `mobile` opens the calendar in a bottom sheet with touch-sized cells and pinned Today/Clear/Done actions, `desktop` in the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the date picker.
           * @default false
@@ -1280,6 +1290,11 @@ export namespace Components {
          */
         "disabledDates": (date: Date) => boolean;
         /**
+          * Label of the Done button pinned below the mobile sheet, which closes the calendar.
+          * @default "Done"
+         */
+        "doneLabel": string;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
@@ -1289,6 +1304,10 @@ export namespace Components {
           * @default 0
          */
         "firstDayOfWeek": number;
+        /**
+          * Title of the mobile bottom sheet, also its accessible name. Falls back to "Choose a date" ("Choose a date range", "Choose a time").
+         */
+        "header"?: string;
         /**
           * Helper or error message shown below the input.
          */
@@ -4554,6 +4573,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DatePickerMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DatePickerP0Demo {
         "textId": string;
         "textTitle": string;
@@ -5373,7 +5396,8 @@ declare global {
     }
     /**
      * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
-     * calendar.
+     * calendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized
+     * cells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.
      */
     interface HTMLAnyDatePickerElement extends Components.AnyDatePicker, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDatePickerElementEventMap>(type: K, listener: (this: HTMLAnyDatePickerElement, ev: AnyDatePickerCustomEvent<HTMLAnyDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6549,6 +6573,12 @@ declare global {
         prototype: HTMLDatePickerMinmaxElement;
         new (): HTMLDatePickerMinmaxElement;
     };
+    interface HTMLDatePickerMobileElement extends Components.DatePickerMobile, HTMLStencilElement {
+    }
+    var HTMLDatePickerMobileElement: {
+        prototype: HTMLDatePickerMobileElement;
+        new (): HTMLDatePickerMobileElement;
+    };
     interface HTMLDatePickerP0DemoElement extends Components.DatePickerP0Demo, HTMLStencilElement {
     }
     var HTMLDatePickerP0DemoElement: {
@@ -7299,6 +7329,7 @@ declare global {
         "date-picker-footer": HTMLDatePickerFooterElement;
         "date-picker-locale": HTMLDatePickerLocaleElement;
         "date-picker-minmax": HTMLDatePickerMinmaxElement;
+        "date-picker-mobile": HTMLDatePickerMobileElement;
         "date-picker-p0-demo": HTMLDatePickerP0DemoElement;
         "date-picker-p1-demo": HTMLDatePickerP1DemoElement;
         "date-picker-range": HTMLDatePickerRangeElement;
@@ -8626,7 +8657,8 @@ declare namespace LocalJSX {
     }
     /**
      * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
-     * calendar.
+     * calendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized
+     * cells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.
      */
     interface AnyDatePicker {
         /**
@@ -8645,10 +8677,19 @@ declare namespace LocalJSX {
          */
         "ariaLabel"?: string;
         /**
+          * Accessible label of the close button in the mobile sheet header.
+          * @default "Close"
+         */
+        "closeLabel"?: string;
+        /**
           * Renders the content of every day button. It receives the day and its state and returns text, a new DOM node, or `null` for the default day number.
           * @default null
          */
         "dateTemplate"?: DatePickerDateTemplate;
+        /**
+          * Desktop or mobile presentation: `mobile` opens the calendar in a bottom sheet with touch-sized cells and pinned Today/Clear/Done actions, `desktop` in the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the date picker.
           * @default false
@@ -8660,6 +8701,11 @@ declare namespace LocalJSX {
          */
         "disabledDates"?: (date: Date) => boolean;
         /**
+          * Label of the Done button pinned below the mobile sheet, which closes the calendar.
+          * @default "Done"
+         */
+        "doneLabel"?: string;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
@@ -8669,6 +8715,10 @@ declare namespace LocalJSX {
           * @default 0
          */
         "firstDayOfWeek"?: number;
+        /**
+          * Title of the mobile bottom sheet, also its accessible name. Falls back to "Choose a date" ("Choose a date range", "Choose a time").
+         */
+        "header"?: string;
         /**
           * Helper or error message shown below the input.
          */
@@ -12096,6 +12146,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DatePickerMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DatePickerP0Demo {
         "textId"?: string;
         "textTitle"?: string;
@@ -12725,6 +12779,10 @@ declare namespace LocalJSX {
         "styleClass": string;
         "appendTo": "self" | "body";
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
+        "header": string;
+        "closeLabel": string;
+        "doneLabel": string;
         "visible": boolean;
     }
     interface AnyDialogAttributes {
@@ -13562,6 +13620,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DatePickerMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DatePickerP0DemoAttributes {
         "textId": string;
         "textTitle": string;
@@ -14044,6 +14106,7 @@ declare namespace LocalJSX {
         "date-picker-footer": Omit<DatePickerFooter, keyof DatePickerFooterAttributes> & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes]?: DatePickerFooter[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `attr:${K}`]?: DatePickerFooterAttributes[K] } & { [K in keyof DatePickerFooter & keyof DatePickerFooterAttributes as `prop:${K}`]?: DatePickerFooter[K] };
         "date-picker-locale": Omit<DatePickerLocale, keyof DatePickerLocaleAttributes> & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes]?: DatePickerLocale[K] } & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes as `attr:${K}`]?: DatePickerLocaleAttributes[K] } & { [K in keyof DatePickerLocale & keyof DatePickerLocaleAttributes as `prop:${K}`]?: DatePickerLocale[K] };
         "date-picker-minmax": Omit<DatePickerMinmax, keyof DatePickerMinmaxAttributes> & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes]?: DatePickerMinmax[K] } & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes as `attr:${K}`]?: DatePickerMinmaxAttributes[K] } & { [K in keyof DatePickerMinmax & keyof DatePickerMinmaxAttributes as `prop:${K}`]?: DatePickerMinmax[K] };
+        "date-picker-mobile": Omit<DatePickerMobile, keyof DatePickerMobileAttributes> & { [K in keyof DatePickerMobile & keyof DatePickerMobileAttributes]?: DatePickerMobile[K] } & { [K in keyof DatePickerMobile & keyof DatePickerMobileAttributes as `attr:${K}`]?: DatePickerMobileAttributes[K] } & { [K in keyof DatePickerMobile & keyof DatePickerMobileAttributes as `prop:${K}`]?: DatePickerMobile[K] };
         "date-picker-p0-demo": Omit<DatePickerP0Demo, keyof DatePickerP0DemoAttributes> & { [K in keyof DatePickerP0Demo & keyof DatePickerP0DemoAttributes]?: DatePickerP0Demo[K] } & { [K in keyof DatePickerP0Demo & keyof DatePickerP0DemoAttributes as `attr:${K}`]?: DatePickerP0DemoAttributes[K] } & { [K in keyof DatePickerP0Demo & keyof DatePickerP0DemoAttributes as `prop:${K}`]?: DatePickerP0Demo[K] };
         "date-picker-p1-demo": Omit<DatePickerP1Demo, keyof DatePickerP1DemoAttributes> & { [K in keyof DatePickerP1Demo & keyof DatePickerP1DemoAttributes]?: DatePickerP1Demo[K] } & { [K in keyof DatePickerP1Demo & keyof DatePickerP1DemoAttributes as `attr:${K}`]?: DatePickerP1DemoAttributes[K] } & { [K in keyof DatePickerP1Demo & keyof DatePickerP1DemoAttributes as `prop:${K}`]?: DatePickerP1Demo[K] };
         "date-picker-range": Omit<DatePickerRange, keyof DatePickerRangeAttributes> & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes]?: DatePickerRange[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `attr:${K}`]?: DatePickerRangeAttributes[K] } & { [K in keyof DatePickerRange & keyof DatePickerRangeAttributes as `prop:${K}`]?: DatePickerRange[K] };
@@ -14196,7 +14259,8 @@ declare module "@stencil/core" {
             "any-data-table": LocalJSX.IntrinsicElements["any-data-table"] & JSXBase.HTMLAttributes<HTMLAnyDataTableElement>;
             /**
              * DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline
-             * calendar.
+             * calendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized
+             * cells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.
              */
             "any-date-picker": LocalJSX.IntrinsicElements["any-date-picker"] & JSXBase.HTMLAttributes<HTMLAnyDatePickerElement>;
             /**
@@ -14420,6 +14484,7 @@ declare module "@stencil/core" {
             "date-picker-footer": LocalJSX.IntrinsicElements["date-picker-footer"] & JSXBase.HTMLAttributes<HTMLDatePickerFooterElement>;
             "date-picker-locale": LocalJSX.IntrinsicElements["date-picker-locale"] & JSXBase.HTMLAttributes<HTMLDatePickerLocaleElement>;
             "date-picker-minmax": LocalJSX.IntrinsicElements["date-picker-minmax"] & JSXBase.HTMLAttributes<HTMLDatePickerMinmaxElement>;
+            "date-picker-mobile": LocalJSX.IntrinsicElements["date-picker-mobile"] & JSXBase.HTMLAttributes<HTMLDatePickerMobileElement>;
             "date-picker-p0-demo": LocalJSX.IntrinsicElements["date-picker-p0-demo"] & JSXBase.HTMLAttributes<HTMLDatePickerP0DemoElement>;
             "date-picker-p1-demo": LocalJSX.IntrinsicElements["date-picker-p1-demo"] & JSXBase.HTMLAttributes<HTMLDatePickerP1DemoElement>;
             "date-picker-range": LocalJSX.IntrinsicElements["date-picker-range"] & JSXBase.HTMLAttributes<HTMLDatePickerRangeElement>;

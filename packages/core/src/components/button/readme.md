@@ -93,6 +93,7 @@ Type: `Promise<void>`
 
  - [any-confirm-dialog](../confirm-dialog)
  - [any-data-table](../data-table)
+ - [any-date-picker](../date-picker)
  - [any-input-number](../input-number)
  - [any-multiselect](../multiselect)
 
@@ -108,6 +109,7 @@ graph TD;
   any-button --> any-ripple-effect
   any-confirm-dialog --> any-button
   any-data-table --> any-button
+  any-date-picker --> any-button
   any-input-number --> any-button
   any-multiselect --> any-button
   style any-button fill:#f9f,stroke:#333,stroke-width:4px

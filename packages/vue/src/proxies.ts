@@ -385,6 +385,10 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker, JSX.AnyDatePi
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
+  'header',
+  'closeLabel',
+  'doneLabel',
   'visible',
   'valueChange',
   'visibleChange'
