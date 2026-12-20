@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T15:25:58",
+  "timestamp": "2026-12-20T18:36:11",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -30646,6 +30646,7 @@
       "filePath": "src/components/app-showcase/pages/badge/badge-dot/badge-dot.tsx",
       "encapsulation": "scoped",
       "tag": "badge-dot",
+      "readme": "# badge-dot\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},

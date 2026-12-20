@@ -1,8 +1,11 @@
 @import "../../themes/anywhere.globals.scss";
 
 :host {
+  // Sized by its content like a native <button>: no `height: 100%`, which
+  // stretched the button to any parent with an explicit height. In a
+  // stretching flex row it stretches like a native button, and the inner
+  // button fills the host.
   display: inline-block;
-  height: 100%;
 
   .any-button {
     height: 100%;

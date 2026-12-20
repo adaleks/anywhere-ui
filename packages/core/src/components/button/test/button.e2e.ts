@@ -7,4 +7,26 @@ test.describe("any-button", () => {
 
     await expect(page.locator("any-button")).toHaveClass(/hydrated/);
   });
+
+  test("keeps its own height like a native button (#305)", async ({ page }) => {
+    await page.setContent(`
+      <div id="auto"><any-button label="Save"></any-button></div>
+      <div id="tall" style="height: 200px"><any-button label="Save"></any-button></div>
+      <div id="row" style="display: flex; height: 120px">
+        <any-button label="Save"></any-button><button id="native">Native</button>
+      </div>`);
+    await expect(page.locator("#row any-button")).toHaveClass(/hydrated/);
+    const height = (selector: string) =>
+      page.locator(selector).evaluate((element) => element.getBoundingClientRect().height);
+
+    // A parent with an explicit height does not stretch the button.
+    const natural = await height("#auto any-button");
+    expect(natural).toBeLessThan(60);
+    expect(await height("#tall any-button")).toBe(natural);
+
+    // A stretching flex row stretches it like a native button, and the
+    // visible button fills the host.
+    expect(await height("#row any-button")).toBe(await height("#native"));
+    expect(await height("#row any-button >> .any-button")).toBe(await height("#row any-button"));
+  });
 });

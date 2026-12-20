@@ -29,9 +29,11 @@
     }
   }
 
+  // The spinner button fills its slot: the full field height (horizontal),
+  // half of it (stacked) or the field width (vertical).
   .any-inputnumber-button {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     flex: 0 0 auto;
   }
