@@ -94,4 +94,42 @@ test.describe("any-input-number", () => {
     await expect.poll(() => page.evaluate(() => (window as any).__values)).toEqual([1, 12]);
     await expect(page.locator("any-input-number")).toHaveJSProperty("value", 12);
   });
+
+  for (const layout of ["stacked", "horizontal", "vertical"]) {
+    test(`${layout} spinner buttons fill their slot`, async ({ page }) => {
+      await page.setContent(
+        `<any-input-number value="5" show-buttons="true" button-layout="${layout}"></any-input-number>`
+      );
+      await expect(page.locator("any-input-number")).toHaveClass(/hydrated/);
+      // Without a theme the field is ~20px; a taller field gives each stacked
+      // half more room than the icon needs, so filling is measurable.
+      await page.evaluate(() => ((document.querySelector("any-input-number") as any).inputStyle = { height: "60px" }));
+      await page.waitForTimeout(100);
+      const box = (selector: string) =>
+        page.locator(selector).evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return { width: Math.round(rect.width), height: Math.round(rect.height) };
+        });
+      const slots = page.locator("any-input-number .any-inputnumber-button");
+      await expect(slots).toHaveCount(2);
+      for (const index of [0, 1]) {
+        const slot = slots.nth(index);
+        const slotBox = await slot.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return { width: Math.round(rect.width), height: Math.round(rect.height) };
+        });
+        const buttonBox = await slot.locator(".any-button").evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return { width: Math.round(rect.width), height: Math.round(rect.height) };
+        });
+        expect(buttonBox.height).toBe(slotBox.height);
+        if (layout === "vertical") expect(buttonBox.width).toBe(slotBox.width);
+      }
+      if (layout === "horizontal") {
+        const input = await box("any-input-number input:not([type=hidden])");
+        const button = await slots.first().locator(".any-button").evaluate((element) => Math.round(element.getBoundingClientRect().height));
+        expect(button).toBe(input.height);
+      }
+    });
+  }
 });

@@ -361,8 +361,8 @@ app-root {
 
 .pg-frame {
   display: flex;
-  /* Not stretched: the preview keeps an auto height, so components with a
-     percentage height (any-button's host is height: 100%) size to content. */
+  /* Not stretched: the preview keeps its own height, so buttons and inputs
+     size to their content (a stretching row stretches them like native ones). */
   align-items: flex-start;
   justify-content: center;
   width: 100%;
