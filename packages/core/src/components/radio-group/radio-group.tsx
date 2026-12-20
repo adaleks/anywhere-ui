@@ -7,6 +7,7 @@ import {
   Host,
   /*Listen,*/
   Prop,
+  State,
   Watch,
   h,
 } from "@stencil/core";
@@ -15,6 +16,11 @@ import { RadioGroupChangeEventDetail } from "./radio-group-inteface";
 import { config } from "../../global/config";
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import type { AnyRadioGroupPassThroughOptions } from "./radio-group-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 // import { renderHiddenInput } from "../../utils/helpers";
 
 /**
@@ -57,6 +63,27 @@ export class RadioGroup implements ComponentInterface {
    */
   @Prop() unstyled?: boolean = undefined;
 
+  /**
+   * Desktop or mobile presentation of the radio buttons in the group, which
+   * inherit it: `mobile` uses the touch sizes, `desktop` the theme sizes and
+   * `auto` follows the viewport and touch input. Inherits the closest
+   * ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
   private isUnstyled = false;
 
   @Watch("unstyled")
@@ -75,6 +102,14 @@ export class RadioGroup implements ComponentInterface {
    * Emitted when the value has changed.
    */
   @Event() valueChange!: EventEmitter<RadioGroupChangeEventDetail>;
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
 
   componentDidLoad() {
     this.isUnstyled =
@@ -134,7 +169,11 @@ export class RadioGroup implements ComponentInterface {
         "radio-group",
         "root",
         this.pt,
-        { props: this, state: { value: this.value }, instance: this },
+        {
+          props: this,
+          state: { value: this.value, deviceMode: this.resolvedDeviceMode },
+          instance: this,
+        },
         config.get("pt", {})
       )
     );
@@ -142,6 +181,7 @@ export class RadioGroup implements ComponentInterface {
     return (
       <Host
         {...rootPT.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         part={classNames("root", rootPT.part)}
         class={classNames(
           "any-radio-group",

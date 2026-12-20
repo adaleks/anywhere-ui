@@ -77,6 +77,7 @@ export const SECTIONS = [
       { key: "step", type: "number", value: 5, min: 1, max: 20 },
       { key: "disabled", type: "toggle", value: false },
       { key: "readonly", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {
@@ -157,6 +158,7 @@ export const SECTIONS = [
       { key: "disabled", type: "toggle", value: false },
       { key: "trueValue", type: "json", value: true },
       { key: "falseValue", type: "json", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {
@@ -257,6 +259,7 @@ export const SECTIONS = [
       { key: "indeterminate", type: "toggle", value: false },
       { key: "label", type: "text", value: "Accept terms" },
       { key: "disabled", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {
@@ -270,6 +273,7 @@ export const SECTIONS = [
     options: [
       { key: "disabled", type: "toggle", value: false },
       { key: "name", type: "text", value: "framework" },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {

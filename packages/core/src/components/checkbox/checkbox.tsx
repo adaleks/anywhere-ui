@@ -19,6 +19,11 @@ import { classNames, getPT, mergeStyles } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyCheckboxPassThroughOptions } from "./checkbox-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 /**
  * Checkbox is an extension to the standard checkbox element with theming.
@@ -114,6 +119,27 @@ export class AnyCheckbox {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger
+   * box with a 44px hit area and a touch-sized label row), `desktop` the theme
+   * sizes and `auto` follows the viewport and touch input. Inherits the
+   * closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  /**
    * Name of the checkbox group.
    */
   @Prop() name: string = this.inputId;
@@ -200,10 +226,12 @@ export class AnyCheckbox {
 
   connectedCallback() {
     this.destroyed = false;
+    this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
     this.destroyed = true;
+    this.deviceModeController.disconnect();
   }
 
   componentDidLoad() {
@@ -287,7 +315,13 @@ export class AnyCheckbox {
 
     const ptContext = {
       props: this,
-      state: { checked, indeterminate: mixed, focused: this.focused, disabled },
+      state: {
+        checked,
+        indeterminate: mixed,
+        focused: this.focused,
+        disabled,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -329,7 +363,10 @@ export class AnyCheckbox {
     } = labelPT;
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div
           {...rootAttrs}
           part={classNames("root", rootPart)}

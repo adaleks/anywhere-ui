@@ -123,7 +123,10 @@ for (const [tag, entry] of registry) {
   if (!/@Prop\([^)]*\)\s*deviceMode/.test(source)) problems.push(`${tag}: supported, but has no deviceMode prop`);
   if (!source.includes("DeviceModeController")) problems.push(`${tag}: supported, but does not use DeviceModeController`);
   const scss = existsSync(`${folder}/${name}.scss`) ? readFileSync(`${folder}/${name}.scss`, "utf8") : "";
-  if (!scss.includes("any-unstyled")) problems.push(`${tag}: supported, but its SCSS has no unstyled reset`);
+  // A light-DOM component without shadow or scoped styles (any-radio-group) renders no
+  // markup of its own, so there is nothing to reset; its children have their own reset.
+  const ownsMarkup = /^\s*(shadow|scoped):\s*true/m.test(source);
+  if (ownsMarkup && !scss.includes("any-unstyled")) problems.push(`${tag}: supported, but its SCSS has no unstyled reset`);
   const mobileTest = `${folder}/test/${name}.mobile.e2e.ts`;
   if (!existsSync(mobileTest)) {
     problems.push(`${tag}: supported, but test/${name}.mobile.e2e.ts is missing`);

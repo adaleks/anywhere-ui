@@ -113,3 +113,39 @@
   flex-direction: column;
   align-items: flex-start;
 }
+
+// Mobile presentation (deviceMode). The mobile scope switches --checkboxWidth,
+// --checkboxHeight to the touch values; the box gets a 44px hit
+// area (an invisible ring that belongs to the box, so a tap on it toggles) and
+// the label row reaches the touch target. Unstyled checkboxes keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-element {
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-checkbox-box {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc((var(--checkboxHeight) - var(--anyTouchTarget, 2.75rem)) / 2)
+        calc((var(--checkboxWidth) - var(--anyTouchTarget, 2.75rem)) / 2);
+    }
+
+    .any-checkbox-indeterminate-icon {
+      width: 0.75rem;
+    }
+  }
+
+  .any-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--anyTouchTarget, 2.75rem);
+    margin-left: 0.75rem;
+  }
+
+  .any-checkbox-helper {
+    font-size: 0.8125rem;
+  }
+}

@@ -103,3 +103,36 @@
 .any-radiobutton-helper.any-invalid-helper {
   color: var(--error-color, #dc3545);
 }
+// Mobile presentation (deviceMode). The mobile scope switches the radio button
+// size tokens to the touch values; the box gets a 44px hit area
+// (an invisible ring that belongs to the box) and the label row reaches the
+// touch target. Unstyled radio buttons keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-element {
+    align-items: center;
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-radiobutton-box {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc((var(--radiobuttonHeight) - var(--anyTouchTarget, 2.75rem)) / 2)
+        calc((var(--radiobuttonWidth) - var(--anyTouchTarget, 2.75rem)) / 2);
+    }
+  }
+
+  .any-radiobutton-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--anyTouchTarget, 2.75rem);
+    margin-left: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .any-radiobutton-helper {
+    font-size: 0.8125rem;
+  }
+}

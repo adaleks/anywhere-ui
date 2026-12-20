@@ -21,6 +21,11 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyInputSwitchPassThroughOptions } from "./input-switch-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 /**
  * InputSwitch is used to select a boolean value.
@@ -124,6 +129,26 @@ export class InputSwitch {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
+   * Desktop or mobile presentation: `mobile` uses the touch sizes (a larger track and thumb with a 44px hit area),
+   * `desktop` the theme sizes and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  /**
    * Callback to invoke when value of dropdown changes.
    */
   @Event() valueChange?: EventEmitter;
@@ -137,6 +162,14 @@ export class InputSwitch {
    * Emitted when the toggle loses focus.
    */
   @Event() aOnBlur?: EventEmitter;
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
 
   componentWillLoad() {
     this.isUnstyled =
@@ -219,7 +252,12 @@ export class InputSwitch {
 
     const ptContext = {
       props: this,
-      state: { checked, focused: this.focused, disabled },
+      state: {
+        checked,
+        focused: this.focused,
+        disabled,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -234,7 +272,10 @@ export class InputSwitch {
     );
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div class="any-element">
           <div
             {...rootPT.attrs}
@@ -297,7 +338,7 @@ export class InputSwitch {
           </div>
           {this.helperText && (
             <small
-              id={`-helper`}
+              id={`${this.inputId}-helper`}
               class={classNames("any-inputswitch-helper", this.invalid && "any-invalid-helper")}
             >
               {this.helperText}

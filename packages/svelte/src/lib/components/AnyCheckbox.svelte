@@ -10,6 +10,7 @@
     disabled = false,
     name,
     inputId,
+    deviceMode,
     onValueChange,
     ...rest
   }: any = $props();
@@ -19,7 +20,7 @@
   tag="any-checkbox"
   model="checked"
   detail="checked"
-  props={{ value, binary, indeterminate, label, disabled, name, inputId }}
+  props={{ value, binary, indeterminate, label, disabled, name, inputId, deviceMode }}
   bind:checked
   onValueChange={onValueChange}
   {...rest}

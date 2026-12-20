@@ -8,6 +8,7 @@
     checked = $bindable(false),
     disabled = false,
     inputId,
+    deviceMode,
     onValueChange,
     ...rest
   }: any = $props();
@@ -17,7 +18,7 @@
   tag="any-radio-button"
   model="checked"
   detail="checked"
-  props={{ name, value, label, disabled, inputId }}
+  props={{ name, value, label, disabled, inputId, deviceMode }}
   bind:checked
   onValueChange={onValueChange}
   {...rest}
