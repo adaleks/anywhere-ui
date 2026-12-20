@@ -923,7 +923,7 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   methods: ['setFilterInputFocus']
 })
 @Component({
@@ -931,7 +931,7 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange'],
   standalone: false
 })
@@ -1024,7 +1024,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 
 
 @ProxyCmp({
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'display', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   methods: ['open', 'close']
 })
 @Component({
@@ -1032,7 +1032,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'dataKey', 'defaultLabel', 'disabled', 'display', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
   standalone: false
 })

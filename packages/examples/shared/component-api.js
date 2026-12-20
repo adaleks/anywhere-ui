@@ -4025,6 +4025,17 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ]
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -4470,6 +4481,15 @@ export const COMPONENT_API = {
         ]
       },
       {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "\"Close\"",
+        "optional": false,
+        "values": [
+          "string"
+        ]
+      },
+      {
         "name": "dataKey",
         "type": "string",
         "default": "null",
@@ -4484,6 +4504,17 @@ export const COMPONENT_API = {
         "default": "this._translations?.[TranslationKeys.CHOOSE]",
         "optional": false,
         "values": [
+          "string"
+        ]
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
           "string"
         ]
       },
@@ -4503,6 +4534,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string",
+          "string"
+        ]
+      },
+      {
+        "name": "doneLabel",
+        "type": "string",
+        "default": "\"Done\"",
+        "optional": false,
+        "values": [
           "string"
         ]
       },
@@ -4540,6 +4580,15 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ]
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string"
         ]
       },
       {

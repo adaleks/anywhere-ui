@@ -28,6 +28,24 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyMultiselectPassThroughOptions } from "./multiselect-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
+
+/** Pass Through sections forwarded to the mobile sheet of `any-overlay`. */
+const SHEET_SECTIONS = [
+  "backdrop",
+  "sheet",
+  "sheetHandle",
+  "sheetHeader",
+  "sheetContent",
+  "sheetFooter",
+] as const;
+
+/** Rows of chips the mobile field shows before the rest collapse into "+N". */
+const MOBILE_CHIP_ROWS = 2;
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -41,6 +59,9 @@ const parseValue = (value: any) => {
 
 /**
  * MultiSelect is used to select multiple items from a collection.
+ * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
+ * filter and "select all" at the top and a Done button below, and the selected
+ * values show as chips that wrap in the field.
  *
  * @slot item - Custom content for an option row in the list.
  * @slot selectedItem - Custom content for the chip of a selected option.
@@ -56,6 +77,7 @@ export class AnyMultiselect {
   public valuesAsString: string;
   public _translations = config.get("translations") || {};
   private textInput?: HTMLInputElement;
+  private chipResizeObserver?: ResizeObserver;
   private selectedItem: any = null;
   private hasItemSlot: boolean;
   // private hasSelectedItemSlot: boolean;
@@ -88,6 +110,44 @@ export class AnyMultiselect {
    * External styles adopted into this component's shadow root.
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
+   * Desktop or mobile presentation: `mobile` opens the options in a bottom sheet
+   * with touch-sized rows and shows the selected values as chips that wrap,
+   * `desktop` uses the anchored panel and `auto` follows the viewport and touch
+   * input. Inherits the closest ancestor's `deviceMode`, then the global
+   * `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  /**
+   * Title of the mobile bottom sheet, also its accessible name. Falls back to
+   * the placeholder.
+   */
+  @Prop() header?: string;
+
+  /** Accessible label of the close button in the mobile sheet header. */
+  @Prop() closeLabel: string = "Close";
+
+  /** Label of the button that closes the mobile sheet after choosing. */
+  @Prop() doneLabel: string = "Done";
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
 
   /**
    * Index of the element in tabbing order
@@ -225,7 +285,8 @@ export class AnyMultiselect {
 
   /**
    * How the selected values are shown: a comma separated list, or removable
-   * chips (Backspace removes the last chip while the field has focus).
+   * chips (Backspace removes the last chip while the field has focus). In mobile
+   * mode the values always show as chips that wrap; they are changed in the sheet.
    */
   @Prop() display: "comma" | "chip" = "comma";
 
@@ -280,6 +341,75 @@ export class AnyMultiselect {
   @Watch("isOpened")
   isOpenedChanged(opened: boolean) {
     if (opened) this.openedAt = Date.now();
+  }
+
+  @Watch("disabled")
+  @Watch("readonly")
+  lockedChanged() {
+    if (this.disabled || this.readonly) this.isOpened = false;
+  }
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+    this.chipResizeObserver?.disconnect();
+    this.chipResizeObserver = undefined;
+  }
+
+  componentDidRender() {
+    this.fitChips();
+  }
+
+  /**
+   * Mobile: keeps the chips to MOBILE_CHIP_ROWS rows. The chips that do not fit
+   * are hidden and counted in a "+N" chip; measured from the rendered layout, so
+   * it follows the field width, the label lengths and the font.
+   */
+  private fitChips() {
+    const list = this.element.shadowRoot?.querySelector(
+      ".any-multiselect-chip-list"
+    ) as HTMLElement;
+    const more = list?.querySelector(".any-multiselect-chip-more") as HTMLElement;
+    if (!list || !more) {
+      this.chipResizeObserver?.disconnect();
+      this.chipResizeObserver = undefined;
+      return;
+    }
+    if (!this.chipResizeObserver && typeof ResizeObserver !== "undefined") {
+      let width = list.clientWidth;
+      this.chipResizeObserver = new ResizeObserver(() => {
+        if (list.clientWidth === width) return;
+        width = list.clientWidth;
+        this.fitChips();
+      });
+      this.chipResizeObserver.observe(list);
+    }
+    const chips = Array.from(
+      list.querySelectorAll(".any-multiselect-chip")
+    ) as HTMLElement[];
+    chips.forEach((chip) => (chip.style.display = ""));
+    more.style.display = "none";
+    const rows = Array.from(new Set(chips.map((chip) => chip.offsetTop)));
+    if (rows.length <= MOBILE_CHIP_ROWS) return;
+
+    const lastRow = rows[MOBILE_CHIP_ROWS - 1];
+    let visible = chips.filter((chip) => chip.offsetTop <= lastRow).length;
+    const show = () => {
+      chips.forEach((chip, index) => (chip.style.display = index < visible ? "" : "none"));
+      const hidden = chips.length - visible;
+      more.textContent = `+${hidden}`;
+      more.title = `${hidden} more selected`;
+    };
+    more.style.display = "";
+    show();
+    // The counter needs room on the last row too.
+    while (visible > 0 && more.offsetTop > lastRow) {
+      visible--;
+      show();
+    }
   }
   @Watch("unstyled")
   unstyledChanged() {
@@ -403,7 +533,21 @@ export class AnyMultiselect {
     }
   };
 
+  /** The sheet asks to close (backdrop, swipe, Escape or the close button). */
+  private onOverlayDismiss() {
+    this.isOpened = false;
+  }
+
+  /** The Done button of the mobile sheet. */
+  private onDoneClick() {
+    this.isOpened = false;
+    this.textInput?.focus();
+  }
+
   private onValueChangeCallback(event: CustomEvent) {
+    // The inner listbox's event is composed: keep it inside, the multiselect
+    // emits its own valueChange below.
+    event.stopPropagation();
     if (!event.detail.value || isEmpty(event.detail.originalEvent)) return;
     this.value = event.detail.value;
     this.updateLabel();
@@ -516,7 +660,8 @@ export class AnyMultiselect {
   }
 
   onOverlayShowStart(e: CustomEvent) {
-    if (this.filter) {
+    // On a phone a focused filter would raise the keyboard over the options.
+    if (this.filter && !this.isMobile) {
       const listbox = this.element.shadowRoot.querySelector(
         "any-listbox"
       ) as HTMLAnyListboxElement;
@@ -575,8 +720,10 @@ export class AnyMultiselect {
   }
 
   private renderChips() {
-    const removable = !this.disabled && !this.readonly;
-    return (this.value as any[]).map((item) => {
+    // Mobile chips are not removable: their icon is no touch target, and the
+    // sheet is where the values change.
+    const removable = !this.disabled && !this.readonly && !this.isMobile;
+    const chips = (this.value as any[]).map((item) => {
       const label = this.findLabelByValue(item) ?? String(item);
       return (
         <any-chip
@@ -593,6 +740,16 @@ export class AnyMultiselect {
         ></any-chip>
       );
     });
+    if (!this.isMobile) return chips;
+    // Filled in by fitChips() when the chips need more than two rows.
+    return [
+      ...chips,
+      <span
+        key="any-multiselect-chip-more"
+        class="any-multiselect-chip-more"
+        style={{ display: "none" }}
+      ></span>,
+    ];
   }
 
   onClearClick(_e: MouseEvent) {
@@ -642,7 +799,12 @@ export class AnyMultiselect {
 
     const ptContext = {
       props: this,
-      state: { disabled, focus: this.focus, opened: this.isOpened },
+      state: {
+        disabled,
+        focus: this.focus,
+        opened: this.isOpened,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -658,9 +820,22 @@ export class AnyMultiselect {
     const panelPT = splitPT(
       getPT("multiselect", "panel", this.pt, ptContext, globalPT)
     );
+    const mobile = this.isMobile;
+    const sheetPT = mobile
+      ? Object.fromEntries(
+          SHEET_SECTIONS.map((section) => [
+            section,
+            getPT("multiselect", section, this.pt, ptContext, globalPT),
+          ])
+        )
+      : undefined;
+    const chips = this.display === "chip" || mobile;
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}
@@ -699,7 +874,7 @@ export class AnyMultiselect {
               part={classNames("label", labelPT.part)}
               class={classNames(
                 "any-multiselect-label",
-                this.display === "chip" && "any-multiselect-label-chips",
+                chips && "any-multiselect-label-chips",
                 (valuesAsString === defaultLabel ||
                   valuesAsString === placeholder) &&
                   "any-placeholder",
@@ -707,7 +882,7 @@ export class AnyMultiselect {
               )}
               style={labelPT.style}
             >
-              {this.display === "chip" && Array.isArray(value) && value.length && options
+              {chips && Array.isArray(value) && value.length && options
                 ? <span class="any-multiselect-chip-list">{this.renderChips()}</span>
                 : <span class="any-multiselect-label-text">{this.valuesAsString}</span>}
             </div>
@@ -734,15 +909,29 @@ export class AnyMultiselect {
           <any-overlay
             {...panelPT.attrs}
             part={classNames("panel", panelPT.part)}
-            class={panelPT.class}
+            class={classNames(
+              panelPT.class,
+              mobile && this.virtualScroll && "any-multiselect-sheet-fill"
+            )}
             style={mergeStyles(
-              !this.virtualScroll
+              !this.virtualScroll && !mobile
                 ? { "max-height": this.panelScrollHeight }
                 : undefined,
               panelPT.style
             )}
             target={this.element}
             visible={this.isOpened}
+            deviceMode={this.resolvedDeviceMode}
+            header={
+              mobile
+                ? this.header ?? this.placeholder ?? this.defaultLabel ?? undefined
+                : undefined
+            }
+            showClose={mobile}
+            closeLabel={this.closeLabel}
+            pt={sheetPT}
+            unstyled={mobile ? this.isUnstyled : undefined}
+            onAOnDismiss={() => this.onOverlayDismiss()}
             hideAnimation={this.hideAnimation}
             showAnimation={this.showAnimation}
             onAOnShowStart={(e) => this.onOverlayShowStart(e)}
@@ -764,8 +953,19 @@ export class AnyMultiselect {
               filter={filter}
               dataKey={dataKey}
               showToggleAll={this.showToggleAll}
+              class={mobile && this.virtualScroll ? "any-listbox-fill" : undefined}
               scrollerHeight={
-                this.virtualScroll ? this.panelScrollHeight : undefined
+                // In the sheet the list has no height of its own: the sheet
+                // content scrolls it ("none", not null: a null prop gives way to
+                // the listbox default before it hydrates), or, with virtual
+                // scroll, it fills the full-height sheet below the filter.
+                mobile
+                  ? this.virtualScroll
+                    ? "100%"
+                    : "none"
+                  : this.virtualScroll
+                  ? this.panelScrollHeight
+                  : undefined
               }
               virtualScroll={this.virtualScroll}
               onValueChange={(ev: any) => this.onValueChangeCallback(ev)}
@@ -774,6 +974,15 @@ export class AnyMultiselect {
                 <div slot="item" innerHTML={this.getContent("item")}></div>
               )}
             </any-listbox>
+            {mobile && (
+              <div slot="footer" class="any-multiselect-sheet-footer">
+                <any-button
+                  class="any-multiselect-done"
+                  label={this.doneLabel}
+                  onClick={() => this.onDoneClick()}
+                ></any-button>
+              </div>
+            )}
           </any-overlay>
         </div>
         {this.helperText && (

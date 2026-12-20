@@ -32,6 +32,11 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyListboxPassThroughOptions } from "./listbox-pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -53,6 +58,8 @@ const hasSomeParentTheClass = (element, classname) => {
 
 /**
  * ListBox is used to select one or more values from a list of items.
+ * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
+ * list marks the selected option with a checkmark.
  *
  * @part lists - Represents the container for the list of options.
  * @part items - Represents the list of options.
@@ -131,6 +138,32 @@ export class AnyListbox {
    * External styles adopted into this component's shadow root.
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
+   * Desktop or mobile presentation: `mobile` uses touch-sized rows, a 16px filter
+   * and a checkmark on the selected option of a single-selection list, `desktop`
+   * the theme sizes and `auto` follows the viewport and touch input. Inherits the
+   * closest ancestor's `deviceMode` (a Dropdown or MultiSelect around it), then
+   * the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
 
   /**
    * Inline style of the list element.
@@ -292,10 +325,12 @@ export class AnyListbox {
   }
 
   async connectedCallback() {
+    this.deviceModeController.connect();
     this.mutationO = watchForOptions(this.element, "li", async () => {});
   }
 
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     if (this.mutationO) {
       this.mutationO.disconnect();
       this.mutationO = undefined;
@@ -522,23 +557,13 @@ export class AnyListbox {
       const optionLabel = get(this.optionLabel.split("."), option);
       const selectedElement = optionElementsMap[optionLabel];
       if (selectedElement) {
-        if (values.includes(option.value)) {
-          selectedElement.classList.add("any-highlight");
-          selectedElement.setAttribute("aria-selected", "true");
-          if (this.checkbox && this.hasItemSlot) {
-            selectedElement
-              .querySelector("any-checkbox")
-              .setAttribute("checked", "true");
-          }
-        } else {
-          selectedElement.classList.remove("any-highlight");
-          selectedElement.setAttribute("aria-selected", "false");
-          if (this.checkbox && this.hasItemSlot) {
-            selectedElement
-              .querySelector("any-checkbox")
-              .setAttribute("checked", "false");
-          }
-        }
+        const selected = values.includes(option.value);
+        selectedElement.classList.toggle("any-highlight", selected);
+        selectedElement.setAttribute("aria-selected", selected ? "true" : "false");
+        // The default row template and a custom item template both may hold a
+        // checkbox; virtual rows are plain HTML, so its state is set here.
+        const checkbox = selectedElement.querySelector("any-checkbox") as any;
+        if (checkbox) checkbox.checked = selected;
       }
     }
   }
@@ -838,7 +863,7 @@ export class AnyListbox {
         )}
         style={itemPT.style}
         tabindex={this.hasTabIndex ? "0" : null}
-        aria-selected={selected}
+        aria-selected={selected ? "true" : "false"}
         aria-label={this.getOptionLabel(option)}
         onClick={(e) => this.itemClick(e, option)}
       >
@@ -891,7 +916,7 @@ export class AnyListbox {
 
     const ptContext = {
       props: this,
-      state: { disabled, multiple, filter },
+      state: { disabled, multiple, filter, deviceMode: this.resolvedDeviceMode },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -912,7 +937,10 @@ export class AnyListbox {
     );
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+      >
         <div class="any-element">
           <div style={{ display: "none" }}>
             <slot name="item" />
@@ -923,7 +951,9 @@ export class AnyListbox {
             class={classNames(
               "any-component any-listbox any-corner-all",
               disabled && "any-disabled",
-              this.checkmark && "any-listbox-checkmark",
+              (this.checkmark ||
+                (this.isMobile && !this.isUnstyled && !(multiple && checkbox))) &&
+                "any-listbox-checkmark",
               rootPT.class
             )}
             style={mergeStyles(this.anyStyle, rootPT.style)}

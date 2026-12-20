@@ -236,4 +236,40 @@ test.describe("any-dropdown mobile", () => {
     await expect(option(page, "Belgrade")).toBeVisible();
     await expect(sheetRoot(page)).toHaveCount(0);
   });
+
+  test("the sheet scrolls the list (no 200px box) and a virtual list fills it", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await setup(page);
+    await open(page);
+    const nested = await page.evaluate(() => {
+      const wrapper = document
+        .querySelector("#city")!
+        .shadowRoot!.querySelector("any-listbox")!
+        .shadowRoot!.querySelector(".any-listbox-list-wrapper") as HTMLElement;
+      return wrapper.scrollHeight > wrapper.clientHeight + 1;
+    });
+    expect(nested).toBe(false);
+    await page.keyboard.press("Escape");
+    await expectClosed(page);
+
+    await page.evaluate(() => {
+      const dropdown = document.querySelector("#city") as any;
+      dropdown.virtualScroll = true;
+      dropdown.options = Array.from({ length: 500 }, (_, i) => ({ label: `City ${i + 1}`, value: i + 1 }));
+    });
+    await open(page);
+    const layout = await page.evaluate(() => {
+      const root = document.querySelector("#city")!.shadowRoot!;
+      const sheet = root
+        .querySelector("any-overlay")!
+        .shadowRoot!.querySelector(".any-overlay-sheet")!
+        .getBoundingClientRect();
+      const scroller = root
+        .querySelector("any-listbox")!
+        .shadowRoot!.querySelector(".clusterize-scroll") as HTMLElement;
+      return { sheet: sheet.height, scroller: scroller.clientHeight };
+    });
+    expect(layout.sheet).toBeGreaterThan(640 * 0.8);
+    expect(layout.scroller).toBeGreaterThan(300);
+  });
 });

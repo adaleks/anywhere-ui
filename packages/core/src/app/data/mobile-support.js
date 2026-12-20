@@ -46,8 +46,14 @@ export const MOBILE_SUPPORT = [
   { tag: "any-select-button", status: "supported", milestone: "0.11.0", issue: 290, sections: [] },
   { tag: "any-toggle-button", status: "supported", milestone: "0.11.0", issue: 290, sections: [] },
   { tag: "any-slider", status: "supported", milestone: "0.11.0", issue: 290, sections: [] },
-  { tag: "any-listbox", status: "planned", milestone: "0.11.0", sections: [] },
-  { tag: "any-multiselect", status: "planned", milestone: "0.11.0", sections: [] },
+  { tag: "any-listbox", status: "supported", milestone: "0.11.0", issue: 291, sections: [] },
+  {
+    tag: "any-multiselect",
+    status: "supported",
+    milestone: "0.11.0",
+    issue: 291,
+    sections: ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"],
+  },
   { tag: "any-autocomplete", status: "planned", milestone: "0.11.0", sections: [] },
   { tag: "any-date-picker", status: "planned", milestone: "0.11.0", sections: [] },
 

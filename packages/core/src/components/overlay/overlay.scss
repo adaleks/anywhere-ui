@@ -116,6 +116,9 @@
   // A sheet stays phone-wide and centered on tablets in mobile mode.
   max-width: var(--anySheetMaxWidth, 40rem);
   max-height: calc(100% - var(--anySafeAreaTop, 0px) - 3rem);
+  // An owner whose content scrolls itself (a virtual list) sets
+  // --anySheetHeight: 100% to get the full height; max-height still caps it.
+  height: var(--anySheetHeight, auto);
   color: var(--text-color);
   background: var(--surface-overlay, var(--inputOverlayBg));
   border-radius: 1rem 1rem 0 0;

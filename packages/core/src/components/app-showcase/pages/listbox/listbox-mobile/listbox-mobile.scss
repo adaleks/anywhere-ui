@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.listbox-mobile__lists {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+
+  any-listbox {
+    width: 14rem;
+    max-width: 100%;
+  }
+}

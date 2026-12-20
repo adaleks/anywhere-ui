@@ -846,7 +846,10 @@ export class AnyDropdown {
           <any-overlay
             {...panelPT.attrs}
             part={classNames("panel", panelPT.part)}
-            class={panelPT.class}
+            class={classNames(
+              panelPT.class,
+              mobile && this.virtualScroll && "any-dropdown-sheet-fill"
+            )}
             style={mergeStyles(
               !this.virtualScroll && !mobile
                 ? { "max-height": this.panelScrollHeight }
@@ -881,8 +884,19 @@ export class AnyDropdown {
               value={value}
               filter={this.filter}
               checkmark={mobile}
+              class={mobile && this.virtualScroll ? "any-listbox-fill" : undefined}
               scrollerHeight={
-                this.virtualScroll ? this.panelScrollHeight : undefined
+                // In the sheet the list has no height of its own: the sheet
+                // content scrolls it ("none", not null: a null prop gives way to
+                // the listbox default before it hydrates), or, with virtual
+                // scroll, it fills the full-height sheet below the filter.
+                mobile
+                  ? this.virtualScroll
+                    ? "100%"
+                    : "none"
+                  : this.virtualScroll
+                  ? this.panelScrollHeight
+                  : undefined
               }
               virtualScroll={this.virtualScroll}
               onValueChange={(ev: any) => this.onValueChangeCallback(ev)}

@@ -173,3 +173,62 @@
     visibility: visible;
   }
 }
+
+// any-listbox-fill (set by Dropdown and MultiSelect for a virtual list in the
+// mobile sheet): the listbox takes its container's height, the header keeps its
+// size and the list fills the rest, so the virtual scroller gets a real height.
+:host(.any-listbox-fill) {
+  height: 100%;
+
+  .any-element {
+    height: 100%;
+  }
+
+  .any-listbox {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .any-listbox-header {
+      flex: 0 0 auto;
+    }
+
+    .any-listbox-list-wrapper {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+  }
+
+  any-virtual-scroller,
+  .any-virtualscroller {
+    display: block;
+    height: 100%;
+  }
+}
+
+// Mobile mode (deviceMode): the mobile tokens make rows and header touch-sized.
+// Rows drop the hover colour (a tap would leave it stuck) and show it while
+// pressed; a row is the touch target of its checkbox, so the checkbox keeps no
+// hit area of its own. Unstyled listboxes keep no touch sizing.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-listbox .any-listbox-list-wrapper .any-listbox-list .any-listbox-item {
+    &:not(.any-highlight):not(.any-disabled):hover {
+      color: inherit;
+      background: transparent;
+    }
+
+    &:not(.any-highlight):not(.any-disabled):active {
+      color: var(--inputListItemHoverTextColor);
+      background: var(--inputListItemHoverBgColor);
+    }
+
+    any-checkbox {
+      --anyTouchTarget: 0px;
+      margin-right: 0.75rem;
+    }
+  }
+
+  .any-listbox .any-listbox-header any-checkbox {
+    margin-right: 0.75rem;
+  }
+}

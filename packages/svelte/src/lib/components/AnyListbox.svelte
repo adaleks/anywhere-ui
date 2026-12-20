@@ -12,6 +12,7 @@
     optionValue,
     listStyle,
     scrollHeight,
+    deviceMode,
     onValueChange,
     ...rest
   }: any = $props();
@@ -22,6 +23,7 @@
   model="value"
   detail="value"
   props={{
+    deviceMode,
     options,
     multiple,
     filter,

@@ -310,6 +310,7 @@ export const SECTIONS = [
       { key: "multiple", type: "toggle", value: false },
       { key: "checkbox", type: "toggle", value: false },
       { key: "disabled", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {
@@ -327,6 +328,8 @@ export const SECTIONS = [
       { key: "showToggleAll", type: "toggle", value: true },
       { key: "display", type: "select", value: "comma", choices: ["comma", "chip"] },
       { key: "disabled", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+      { key: "header", type: "text", value: "Choose languages" },
     ],
   },
   {
