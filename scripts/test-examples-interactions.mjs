@@ -72,7 +72,10 @@ const clearLog = () =>
   page.evaluate(() =>
     [...document.querySelectorAll(".debug .pg-text-button")].find((button) => button.textContent === "clear")?.click()
   );
-const outside = () => page.mouse.click(8, 990);
+// An outside click lands on the canvas padding, away from the preview: a
+// fixed page coordinate can hit a sidebar link where fonts differ (Linux CI)
+// and navigate away.
+const outside = () => page.locator(".pg-canvas").click({ position: { x: 6, y: 6 } });
 // Form controls render a hidden input in the light DOM for native forms.
 const field = (tag, element = "input") => preview(`${tag} ${element}:not([type="hidden"])`);
 
