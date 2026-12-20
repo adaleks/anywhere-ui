@@ -1,3 +1,5 @@
+@import "../../themes/anywhere.mixins";
+
 :host {
   position: relative;
   display: inline-block;
@@ -412,6 +414,145 @@
     .any-date-picker-panel-multiple.any-date-picker-panel-week .any-date-picker-group {
       flex-basis: 100%;
     }
+  }
+}
+
+// Mobile presentation (deviceMode). The calendar opens in the any-overlay bottom
+// sheet: the panel fills its width without a frame, days, months, years, the
+// navigation, presets and time selects reach the touch target (mobile tokens),
+// several months stack, a horizontal swipe over the calendar changes the month
+// (vertical moves scroll the sheet) and Today, Clear and Done are pinned below.
+// An inline calendar gets the same touch sizing. Unstyled pickers keep none of it.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-date-picker-input {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    padding-right: calc(var(--anyTouchTarget, 2.75rem) + 0.25rem);
+  }
+
+  .any-date-picker-trigger {
+    @include any-touch-target;
+    right: 0;
+  }
+
+  .any-date-picker-trigger svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .any-date-picker-panel,
+  .any-date-picker-panel-week {
+    width: min(100%, 26rem);
+  }
+
+  // In the sheet: the sheet frames the calendar.
+  any-overlay .any-date-picker-panel {
+    width: 100%;
+    max-width: none;
+    padding: 0 1rem 0.75rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .any-date-picker-groups {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    touch-action: pan-y;
+  }
+
+  .any-date-picker-panel-multiple .any-date-picker-group,
+  .any-date-picker-panel-multiple.any-date-picker-panel-week .any-date-picker-group {
+    flex-basis: auto;
+  }
+
+  .any-date-picker-header {
+    gap: 0.25rem;
+  }
+
+  .any-date-picker-nav {
+    @include any-touch-target;
+    font-size: 1.375rem;
+  }
+
+  .any-date-picker-title {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    font-size: 1.0625rem;
+  }
+
+  .any-date-picker-weekday,
+  .any-date-picker-week-number {
+    font-size: 0.75rem;
+  }
+
+  .any-date-picker-week-header {
+    width: 2rem;
+  }
+
+  // Seven columns share the width; a day keeps the touch height and stays
+  // round where the width allows it.
+  .any-date-picker-day {
+    width: 100%;
+    max-width: var(--anyTouchTarget, 2.75rem);
+    height: var(--anyTouchTarget, 2.75rem);
+    border-radius: 999px;
+    font-size: 1rem;
+  }
+
+  .any-date-picker-day-range {
+    border-radius: 0;
+  }
+
+  .any-date-picker-grid {
+    gap: 0.5rem;
+  }
+
+  .any-date-picker-grid-item {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    font-size: 1rem;
+  }
+
+  .any-date-picker-presets {
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .any-date-picker-preset {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .any-date-picker-time-field {
+    font-size: 0.8125rem;
+  }
+
+  .any-date-picker-time-select {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    font-size: 1rem;
+  }
+
+  // An inline calendar keeps its own button bar.
+  .any-date-picker-action {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9375rem;
+  }
+
+  .any-date-picker-sheet-footer {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .any-date-picker-done {
+    margin-left: auto;
+  }
+
+  .any-date-picker-helper {
+    font-size: 0.8125rem;
   }
 }
 

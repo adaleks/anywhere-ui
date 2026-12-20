@@ -2199,6 +2199,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "closeLabel",
+        "type": "string",
+        "default": "\"Close\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "dateTemplate",
         "type": "(meta: DatePickerDateMeta) => string | Node",
         "default": "null",
@@ -2206,6 +2216,18 @@ export const COMPONENT_API = {
         "values": [
           "(meta: DatePickerDateMeta) => string",
           "Node"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -2230,6 +2252,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "doneLabel",
+        "type": "string",
+        "default": "\"Done\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -2246,6 +2278,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -7978,7 +8020,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:calendar-alt",
     "description": "Calendar date, range, time, month/year and inline selection with limits and keyboard navigation.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.11.0"
     }
   },

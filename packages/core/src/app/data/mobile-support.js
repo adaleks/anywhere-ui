@@ -61,7 +61,13 @@ export const MOBILE_SUPPORT = [
     issue: 292,
     sections: ["sheet", "sheetHeader", "sheetContent", "search"],
   },
-  { tag: "any-date-picker", status: "planned", milestone: "0.11.0", sections: [] },
+  {
+    tag: "any-date-picker",
+    status: "supported",
+    milestone: "0.11.0",
+    issue: 293,
+    sections: ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter", "doneButton"],
+  },
 
   // 0.12.0: navigation, overlays, data and feedback
   { tag: "any-drawer", status: "planned", milestone: "0.12.0", sections: [] },

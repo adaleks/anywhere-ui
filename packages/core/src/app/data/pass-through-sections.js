@@ -217,6 +217,9 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "monthButton", description: "Month picker option" },
     { name: "yearButton", description: "Year picker option" },
     { name: "helper", description: "Helper or error message" },
+    ...MOBILE_SHEET_SECTIONS,
+    { ...MOBILE_SHEET_FOOTER_SECTION, description: "Footer pinned below the calendar with the Today, Clear and Done actions." },
+    { name: "doneButton", mobile: true, description: "Done action in the sheet footer; closes the calendar." },
   ],
   "any-data-table": [
     { name: "root", description: "Table host" },

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T21:18:11",
+  "timestamp": "2026-12-20T22:16:49",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -3597,6 +3597,7 @@
       "dependents": [
         "any-confirm-dialog",
         "any-data-table",
+        "any-date-picker",
         "any-input-number",
         "any-multiselect"
       ],
@@ -3613,6 +3614,9 @@
           "any-button"
         ],
         "any-data-table": [
+          "any-button"
+        ],
+        "any-date-picker": [
           "any-button"
         ],
         "any-input-number": [
@@ -8767,6 +8771,7 @@
           "any-ripple-effect"
         ],
         "any-date-picker": [
+          "any-button",
           "any-overlay"
         ],
         "any-listbox": [
@@ -8786,7 +8791,7 @@
       "encapsulation": "shadow",
       "tag": "any-date-picker",
       "readme": "# any-date-picker\n\n\n",
-      "docs": "DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline\ncalendar.",
+      "docs": "DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline\ncalendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized\ncells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.",
       "docsTags": [
         {
           "name": "slot",
@@ -8888,6 +8893,35 @@
           "setter": false
         },
         {
+          "name": "closeLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the close button in the mobile sheet header.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Close\""
+            }
+          ],
+          "default": "\"Close\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "dateTemplate",
           "type": "(meta: DatePickerDateMeta) => string | Node",
           "complexType": {
@@ -8921,6 +8955,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens the calendar in a bottom sheet with\ntouch-sized cells and pinned Today/Clear/Done actions, `desktop` in the anchored panel and\n`auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -8988,6 +9061,35 @@
           "setter": false
         },
         {
+          "name": "doneLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "done-label",
+          "reflectToAttr": false,
+          "docs": "Label of the Done button pinned below the mobile sheet, which closes the calendar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Done\""
+            }
+          ],
+          "default": "\"Done\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "externalStyles",
           "type": "AnywhereStyle[]",
           "complexType": {
@@ -9047,6 +9149,29 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Title of the mobile bottom sheet, also its accessible name. Falls back to \"Choose a date\"\n(\"Choose a date range\", \"Choose a time\").",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -9968,11 +10093,17 @@
         "any-data-table"
       ],
       "dependencies": [
+        "any-button",
         "any-overlay"
       ],
       "dependencyGraph": {
         "any-date-picker": [
+          "any-button",
           "any-overlay"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
         ],
         "any-data-table": [
           "any-date-picker"
@@ -30804,6 +30935,7 @@
       "filePath": "src/components/app-showcase/pages/autocomplete/autocomplete-mobile/autocomplete-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "autocomplete-mobile",
+      "readme": "# autocomplete-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -35501,6 +35633,72 @@
       "encapsulation": "scoped",
       "tag": "date-picker-minmax",
       "readme": "# date-picker-minmax\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/date-picker/date-picker-mobile/date-picker-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "date-picker-mobile",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -41930,7 +42128,7 @@
       "path": "src/components/date-picker/date-picker-types.ts"
     },
     "src/components/date-picker/date-picker-pt.ts::AnyDatePickerPassThroughOptions": {
-      "declaration": "export interface AnyDatePickerPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** The inline calendar wrapper. */\n  inline?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The calendar panel. */\n  panel?: PTSection;\n  /** The container of the month calendars. */\n  groups?: PTSection;\n  /** One month: its header and day grid. */\n  group?: PTSection;\n  /** The panel header. */\n  header?: PTSection;\n  /** The month/year title. */\n  title?: PTSection;\n  /** Previous/next navigation buttons. */\n  navButton?: PTSection;\n  /** The calendar table. */\n  table?: PTSection;\n  /** A weekday label. */\n  weekday?: PTSection;\n  /** The week number column header. */\n  weekHeader?: PTSection;\n  /** A week number cell. */\n  weekNumber?: PTSection;\n  /** A day cell. */\n  day?: PTSection;\n  /** A selected day. */\n  daySelected?: PTSection;\n  /** A day inside the selected range. */\n  dayRange?: PTSection;\n  /** The footer with today/clear actions. */\n  footer?: PTSection;\n  /** The today button. */\n  todayButton?: PTSection;\n  /** The clear button. */\n  clearButton?: PTSection;\n  /** The container of the custom footer slot. */\n  footerContent?: PTSection;\n  /** Quick preset container. */\n  presets?: PTSection;\n  /** A quick preset button. */\n  presetButton?: PTSection;\n  /** The time controls container. */\n  time?: PTSection;\n  /** An hour or minute select. */\n  timeSelect?: PTSection;\n  /** A month picker option. */\n  monthButton?: PTSection;\n  /** A year picker option. */\n  yearButton?: PTSection;\n  /** The helper or error message. */\n  helper?: PTSection;\n}",
+      "declaration": "export interface AnyDatePickerPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** The inline calendar wrapper. */\n  inline?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The calendar panel. */\n  panel?: PTSection;\n  /** The container of the month calendars. */\n  groups?: PTSection;\n  /** One month: its header and day grid. */\n  group?: PTSection;\n  /** The panel header. */\n  header?: PTSection;\n  /** The month/year title. */\n  title?: PTSection;\n  /** Previous/next navigation buttons. */\n  navButton?: PTSection;\n  /** The calendar table. */\n  table?: PTSection;\n  /** A weekday label. */\n  weekday?: PTSection;\n  /** The week number column header. */\n  weekHeader?: PTSection;\n  /** A week number cell. */\n  weekNumber?: PTSection;\n  /** A day cell. */\n  day?: PTSection;\n  /** A selected day. */\n  daySelected?: PTSection;\n  /** A day inside the selected range. */\n  dayRange?: PTSection;\n  /** The footer with today/clear actions (in mobile mode, the actions pinned below the sheet). */\n  footer?: PTSection;\n  /** The today button. */\n  todayButton?: PTSection;\n  /** The clear button. */\n  clearButton?: PTSection;\n  /** The container of the custom footer slot. */\n  footerContent?: PTSection;\n  /** Quick preset container. */\n  presets?: PTSection;\n  /** A quick preset button. */\n  presetButton?: PTSection;\n  /** The time controls container. */\n  time?: PTSection;\n  /** An hour or minute select. */\n  timeSelect?: PTSection;\n  /** A month picker option. */\n  monthButton?: PTSection;\n  /** A year picker option. */\n  yearButton?: PTSection;\n  /** The helper or error message. */\n  helper?: PTSection;\n  /** Mobile: the Done button pinned below the sheet; it closes the calendar. */\n  doneButton?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the calendar. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the calendar. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (presets, calendar and time). */\n  sheetContent?: PTSection;\n  /** Mobile: the sheet footer with the Today, Clear and Done actions. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the date picker.",
       "path": "src/components/date-picker/date-picker-pt.ts"
     },

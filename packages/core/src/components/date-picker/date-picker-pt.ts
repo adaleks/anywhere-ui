@@ -36,7 +36,7 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   daySelected?: PTSection;
   /** A day inside the selected range. */
   dayRange?: PTSection;
-  /** The footer with today/clear actions. */
+  /** The footer with today/clear actions (in mobile mode, the actions pinned below the sheet). */
   footer?: PTSection;
   /** The today button. */
   todayButton?: PTSection;
@@ -58,4 +58,18 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   yearButton?: PTSection;
   /** The helper or error message. */
   helper?: PTSection;
+  /** Mobile: the Done button pinned below the sheet; it closes the calendar. */
+  doneButton?: PTSection;
+  /** Mobile: dimmed layer behind the sheet; tapping it closes the calendar. */
+  backdrop?: PTSection;
+  /** Mobile: the bottom sheet that holds the calendar. */
+  sheet?: PTSection;
+  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */
+  sheetHandle?: PTSection;
+  /** Mobile: sheet header with the title and the close button. */
+  sheetHeader?: PTSection;
+  /** Mobile: scrollable content of the sheet (presets, calendar and time). */
+  sheetContent?: PTSection;
+  /** Mobile: the sheet footer with the Today, Clear and Done actions. */
+  sheetFooter?: PTSection;
 }

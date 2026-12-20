@@ -1689,6 +1689,67 @@
   }
 }
 
+// DatePicker calendar in the sheet: a seven-column grid of touch-sized days.
+.pt-mock-sheet__calendar {
+  padding: 0 0.75rem 0.5rem;
+}
+
+.pt-mock-sheet__calendar-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.15rem 0.25rem 0.35rem;
+  font-weight: 600;
+
+  span {
+    color: var(--text-color-secondary);
+    font-weight: 400;
+  }
+}
+
+.pt-mock-sheet__calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.1rem;
+  text-align: center;
+}
+
+.pt-mock-sheet__calendar-weekday {
+  color: var(--text-color-secondary);
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.pt-mock-sheet__calendar-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.pt-mock-sheet__calendar-day--selected {
+  background: var(--primary-color);
+  color: var(--primary-color-text, #fff);
+}
+
+// Three actions share the narrow phone footer: Today and Clear on the left, Done on the right.
+.pt-mock-sheet__footer--calendar {
+  justify-content: flex-start;
+  gap: 0.15rem;
+  padding-inline: 0.6rem;
+
+  .pt-mock-sheet__action {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .pt-mock-sheet__action--primary {
+    margin-left: auto;
+  }
+}
+
 // The search input sits on a bar of its own, above the suggestions.
 .pt-mock-sheet__search {
   margin: 0 -0.5rem 0.25rem;

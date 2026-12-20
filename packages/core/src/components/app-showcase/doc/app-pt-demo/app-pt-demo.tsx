@@ -154,6 +154,9 @@ export class AppPtDemo {
     if (tag === "any-autocomplete") {
       return this.mobileAutocompleteMockMarkup();
     }
+    if (tag === "any-date-picker") {
+      return this.mobileDatePickerMockMarkup();
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -177,6 +180,45 @@ export class AppPtDemo {
                     `<div class="pt-mock-select__option${index === 0 ? " pt-mock-select__option--active" : ""}">${option}${index === 0 ? " <span>✓</span>" : ""}</div>`
                 )
                 .join("")}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /**
+   * Mobile view of a date picker: the calendar in a bottom sheet with touch-sized
+   * days and Today, Clear and Done pinned in the sheet footer.
+   */
+  private mobileDatePickerMockMarkup() {
+    const weekdays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+    const days = Array.from({ length: 21 }, (_, index) => index + 9);
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen">
+          <div class="pt-mock-phone__page" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Choose a date<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content pt-mock-sheet__calendar" data-pt-section="sheetContent">
+              <div class="pt-mock-sheet__calendar-title"><span>‹</span>June 2024<span>›</span></div>
+              <div class="pt-mock-sheet__calendar-grid">
+                ${weekdays.map((day) => `<span class="pt-mock-sheet__calendar-weekday">${day}</span>`).join("")}
+                ${days
+                  .map(
+                    (day) =>
+                      `<span class="pt-mock-sheet__calendar-day${day === 10 ? " pt-mock-sheet__calendar-day--selected" : ""}">${day}</span>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <div class="pt-mock-sheet__footer pt-mock-sheet__footer--calendar" data-pt-section="sheetFooter">
+              <span class="pt-mock-sheet__action">Today</span>
+              <span class="pt-mock-sheet__action">Clear</span>
+              <span class="pt-mock-sheet__action pt-mock-sheet__action--primary" data-pt-section="doneButton">Done</span>
             </div>
           </div>
         </div>
