@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, Host, Prop, h } from "@stencil/core";
+import { Component, Element, Event, EventEmitter, Host, Prop, State, Watch, h } from "@stencil/core";
 import { config } from "../../global/config";
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
@@ -18,9 +18,15 @@ export class AccordionPanel {
   @Prop() externalStyles?: AnywhereStyle[] = null;
   @Event({ composed: true }) aOnToggle: EventEmitter<{ panel: HTMLElement }>;
 
-  private isUnstyled = false;
+  @State() private isUnstyled = false;
   componentWillLoad() { this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false); }
   componentDidLoad() { applyShadowStyles(this.element, { unstyled: this.isUnstyled, styles: this.externalStyles }); }
+  /** `unstyled` can change at runtime: re-render and swap the shadow styles. */
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, { unstyled: this.isUnstyled, styles: this.externalStyles });
+  }
   private section(name: string, state: Record<string, unknown> = {}) {
     return splitPT(getPT("accordion", name, this.pt, { props: this, state, instance: this }, config.get("pt", {})));
   }

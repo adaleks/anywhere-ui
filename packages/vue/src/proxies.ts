@@ -37,7 +37,7 @@ export const AnyAccordionPanel: StencilVueComponent<JSX.AnyAccordionPanel> = /*@
 ]);
 
 
-export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete> = /*@__PURE__*/ defineContainer<JSX.AnyAutocomplete>('any-autocomplete', undefined, [
+export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete, JSX.AnyAutocomplete["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyAutocomplete, JSX.AnyAutocomplete["value"]>('any-autocomplete', undefined, [
   'options',
   'optionLabel',
   'optionValue',
@@ -77,7 +77,8 @@ export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete> = /*@__PU
   'aOnFocus',
   'aOnBlur',
   'aOnClear'
-]);
+],
+'value', 'valueChange', undefined);
 
 
 export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineContainer<JSX.AnyBadge>('any-badge', undefined, [
@@ -345,7 +346,7 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
 ]);
 
 
-export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__*/ defineContainer<JSX.AnyDatePicker>('any-date-picker', undefined, [
+export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker, JSX.AnyDatePicker["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDatePicker, JSX.AnyDatePicker["value"]>('any-date-picker', undefined, [
   'value',
   'selectionMode',
   'placeholder',
@@ -384,7 +385,8 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker> = /*@__PURE__
 ], [
   'valueChange',
   'visibleChange'
-]);
+],
+'value', 'valueChange', undefined);
 
 
 export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defineContainer<JSX.AnyDialog>('any-dialog', undefined, [

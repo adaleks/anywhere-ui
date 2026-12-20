@@ -5,7 +5,7 @@ import { ValueAccessor } from './value-accessor';
 
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'any-dropdown, any-multiselect, any-listbox, any-virtual-scroller, any-radio-group, any-select-button, any-slider',
+  selector: 'any-dropdown, any-multiselect, any-listbox, any-virtual-scroller, any-radio-group, any-select-button, any-slider, any-autocomplete, any-date-picker',
   host: {
     '(valueChange)': 'handleChangeEvent($event.target?.["value"])'
   },

@@ -23,7 +23,7 @@ const corePackage = JSON.parse(
 );
 const version = corePackage.version;
 
-generateExampleApi();
+await generateExampleApi();
 
 for (const name of examples) {
   const exampleRoot = join(repoRoot, "packages/examples", name);

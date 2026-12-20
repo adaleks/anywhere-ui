@@ -3,6 +3,8 @@ import {
   Element,
   Host,
   Prop,
+  State,
+  Watch,
   h,
 } from "@stencil/core";
 import { config } from "../../global/config";
@@ -34,13 +36,23 @@ export class Skeleton {
   @Prop() unstyled?: boolean = undefined;
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
-  private isUnstyled = false;
+  @State() private isUnstyled = false;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
   componentDidLoad() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  /** `unstyled` can change at runtime: re-render and swap the shadow styles. */
+  @Watch("unstyled")
+  unstyledChanged() {
+    this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

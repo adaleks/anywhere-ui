@@ -1,5 +1,7 @@
 // Generates the component API snapshot used by the examples playground.
-// Source: packages/core/src/doc/docs.json (Stencil docs output).
+// Sources: packages/core/src/doc/docs.json (Stencil docs output) and the
+// showcase metadata (categories, icons, mobile support), so the playground
+// sidebar follows the showcase without a second hand-kept list.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,8 +10,22 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..");
 const docsPath = join(repoRoot, "packages/core/src/doc/docs.json");
 const outputPath = join(repoRoot, "packages/examples/shared/component-api.js");
+const appData = join(repoRoot, "packages/core/src/app/data");
 
-export const generateExampleApi = () => {
+// The showcase data modules are ES modules in a package without
+// "type": "module"; importing their source as a data URL avoids Node's
+// module-type warning without changing the core package.
+const importAppData = (file) =>
+  import(
+    `data:text/javascript,${encodeURIComponent(
+      readFileSync(join(appData, file), "utf8")
+    )}`
+  );
+
+// Showcase route ids that differ from the playground section ids.
+const SECTION_ALIASES = { textarea: "input-textarea" };
+
+export const generateExampleApi = async () => {
   const docs = JSON.parse(readFileSync(docsPath, "utf8"));
   const api = {};
 
@@ -24,8 +40,30 @@ export const generateExampleApi = () => {
         default: prop.default ?? null,
         optional: !!prop.optional,
         values: (prop.values || []).map((value) => value.type),
+        // Mutable props are state the component changes itself (isOpened,
+        // visible, activeIndex, …); the playground mirrors them from the element.
+        mutable: !!prop.mutable,
       })),
       events: (component.events || []).map((event) => event.event),
+    };
+  }
+
+  const { COMPONENTS } = await importAppData("components-meta.js");
+  const { MOBILE_SUPPORT } = await importAppData("mobile-support.js");
+  const mobile = new Map(MOBILE_SUPPORT.map((entry) => [entry.tag, entry]));
+  const meta = {};
+  for (const component of COMPONENTS) {
+    const route = component.path.replace(/^\//, "");
+    const id = SECTION_ALIASES[route] ?? route;
+    const support = mobile.get(`any-${route}`) ?? mobile.get(`any-${id}`);
+    meta[id] = {
+      name: component.name,
+      category: component.category,
+      icon: component.icon,
+      description: component.description,
+      mobile: support
+        ? { status: support.status, milestone: support.milestone }
+        : null,
     };
   }
 
@@ -35,12 +73,12 @@ export const generateExampleApi = () => {
       api,
       null,
       2
-    )};\n`,
+    )};\n\nexport const COMPONENT_META = ${JSON.stringify(meta, null, 2)};\n`,
     "utf8"
   );
   writeFileSync(
     outputPath.replace(/\.js$/, ".d.ts"),
-    "export declare const COMPONENT_API: any;\n",
+    "export declare const COMPONENT_API: any;\nexport declare const COMPONENT_META: any;\n",
     "utf8"
   );
   console.log(
@@ -50,5 +88,5 @@ export const generateExampleApi = () => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  generateExampleApi();
+  await generateExampleApi();
 }

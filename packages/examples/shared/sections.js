@@ -645,31 +645,6 @@ export const SECTIONS = [
   },
 ];
 
-export const SHELL_MARKUP = `
-<div class="shell-example">
-  <div class="shell-row">
-    <any-menu></any-menu>
-    <any-menubar></any-menubar>
-  </div>
-  <any-breadcrumb></any-breadcrumb>
-  <div class="shell-row">
-    <any-tooltip content="Helpful text"><button type="button" class="demo-button">Hover me</button></any-tooltip>
-    <any-popover>
-      <button slot="trigger" type="button" class="demo-button">Open popover</button>
-      <p>Popover content</p>
-    </any-popover>
-    <any-contextmenu><button type="button" class="demo-button">Right click me</button></any-contextmenu>
-  </div>
-  <div class="shell-row">
-    <button type="button" class="demo-button" data-shell-dialog>Open dialog</button>
-    <any-dialog header="Settings"><p>Dialog content</p></any-dialog>
-    <button type="button" class="demo-button" data-shell-drawer>Open drawer</button>
-    <any-drawer header="Filters"><p>Drawer content</p></any-drawer>
-  </div>
-  <button type="button" class="demo-button" data-shell-toast>Show toast</button>
-  <any-toast position="bottom-right"></any-toast>
-</div>`;
-
 export const FRAMEWORK_OPTIONS = [
   { label: "Angular", value: "angular" },
   { label: "React", value: "react" },
@@ -790,7 +765,7 @@ export const optionsFor = (section) => {
   return [
     ...curated,
     ...(dataOptions && !covered.has("options")
-      ? [{ key: "options", type: "json", value: dataOptions }]
+      ? [{ key: "options", type: "json", value: dataOptions, curated: true }]
       : []),
     ...api
       .filter(
@@ -875,9 +850,19 @@ export const defaultValues = () => {
   return values;
 };
 
-// Merge the generated component API into the sections once so the existing
-// framework renderers keep using `section.options` / `section.events`.
+// Merge the generated component API into the sections once. Options written
+// above are marked `curated`: the playground passes them from the start, while
+// the generated ones are passed only after the user changes them.
+// `deviceMode` starts empty ("inherit"), so the global device switch applies.
 for (const section of SECTIONS) {
+  for (const option of section.options) {
+    option.curated = true;
+    if (option.key === "deviceMode") {
+      option.value = "";
+      option.inherit = true;
+      option.choices = ["", "auto", "mobile", "desktop"];
+    }
+  }
   section.options = optionsFor(section);
   section.events = eventsFor(section);
 }
