@@ -104,22 +104,27 @@ setupAnywhereUIReact();
 export const App = () => <AnyButton label="Hello" />;
 ```
 
+React 19 can also use the `any-*` tags directly, without the wrappers: `@anywhere-ui/core` ships
+their JSX types (see the [React README](packages/react/README.md#react-19-without-the-wrappers)).
+
 ### Vue
 
 ```bash
 npm i @anywhere-ui/core @anywhere-ui/vue
 ```
 
-```ts
-import { createApp } from "vue";
-import { AnywhereUIVue } from "@anywhere-ui/vue";
+```vue
+<script setup lang="ts">
+import { AnyButton } from "@anywhere-ui/vue";
+</script>
 
-createApp(App).use(AnywhereUIVue).mount("#app");
+<template>
+  <AnyButton label="Hello" />
+</template>
 ```
 
-```html
-<any-button label="Hello"></any-button>
-```
+Each wrapper defines its custom element when it is imported, so the bundle contains only the
+components you use; the optional `AnywhereUIVue` plugin applies the global config.
 
 ### Svelte
 

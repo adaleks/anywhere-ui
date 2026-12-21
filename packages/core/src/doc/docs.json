@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-21T09:36:40",
+  "timestamp": "2026-12-21T19:02:26",
   "compiler": {
     "name": "@stencil/core",
-    "version": "4.45.5",
+    "version": "4.45.7",
     "typescriptVersion": "5.8.3"
   },
   "components": [
@@ -3567,6 +3567,10 @@
         {
           "name": "any-button-label",
           "docs": "The label element."
+        },
+        {
+          "name": "any-ink",
+          "docs": ""
         },
         {
           "name": "badge",
@@ -13104,6 +13108,10 @@
         {
           "name": "any-dropdown",
           "docs": "This refers to the actual component."
+        },
+        {
+          "name": "any-ink",
+          "docs": ""
         }
       ],
       "states": [],
@@ -14553,6 +14561,10 @@
         }
       ],
       "parts": [
+        {
+          "name": "any-inputtext",
+          "docs": ""
+        },
         {
           "name": "buttonGroup",
           "docs": "The stacked button group."
@@ -18371,6 +18383,14 @@
       ],
       "parts": [
         {
+          "name": "any-checkbox-box-highlight",
+          "docs": ""
+        },
+        {
+          "name": "any-ink",
+          "docs": ""
+        },
+        {
           "name": "group",
           "docs": "The sticky header of an option group when \"group\" is enabled."
         },
@@ -20476,7 +20496,16 @@
           "docs": "Custom content for the chip of a selected option."
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "any-ink",
+          "docs": ""
+        },
+        {
+          "name": "chip",
+          "docs": ""
+        }
+      ],
       "states": [],
       "dependents": [],
       "dependencies": [
@@ -26285,7 +26314,12 @@
           "docs": "The default slot"
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "any-ink",
+          "docs": ""
+        }
+      ],
       "states": [],
       "dependents": [],
       "dependencies": [

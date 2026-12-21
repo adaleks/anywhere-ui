@@ -29,9 +29,29 @@ import {
 
 export const FRAMEWORKS = [
   { id: "vanilla", label: "Vanilla", binding: "@anywhere-ui/core", port: 3101 },
-  { id: "react", label: "React", binding: "@anywhere-ui/react", port: 3102 },
+  {
+    id: "react",
+    label: "React",
+    binding: "@anywhere-ui/react",
+    port: 3102,
+    // `?native`: the plain <any-*> tags in React 19, without the wrappers
+    variants: [
+      { query: "", label: "Wrappers" },
+      { query: "native", label: "Native tags" },
+    ],
+  },
   { id: "vue", label: "Vue", binding: "@anywhere-ui/vue", port: 3103 },
-  { id: "angular", label: "Angular", binding: "@anywhere-ui/angular", port: 3104 },
+  {
+    id: "angular",
+    label: "Angular",
+    binding: "@anywhere-ui/angular",
+    port: 3104,
+    // `?ngmodule`: the same playground bootstrapped through AnywhereUiModule
+    variants: [
+      { query: "", label: "Standalone" },
+      { query: "ngmodule", label: "NgModule" },
+    ],
+  },
   { id: "svelte", label: "Svelte", binding: "@anywhere-ui/svelte", port: 3105 },
 ];
 
@@ -195,6 +215,31 @@ export function createPlayground({ root, framework, adapter, version, variant })
       ["mobile", "Mobile"],
     ].map(([value, label]) => el("option", { value, text: label }))
   );
+  // The ways a binding can be set up (React wrappers / native tags, Angular
+  // standalone / NgModule): each one is the same app opened with its query.
+  const variants = current.variants ?? [];
+  const params = new URLSearchParams(location.search);
+  const activeVariant =
+    variants.find((item) => item.query && params.has(item.query)) ?? variants[0];
+  const variantSelect = variants.length
+    ? el(
+        "select",
+        {
+          "aria-label": "Binding",
+          onchange: (event) => {
+            const query = event.target.value;
+            location.href = `${location.pathname}${query ? `?${query}` : ""}${location.hash}`;
+          },
+        },
+        variants.map((item) =>
+          el("option", {
+            value: item.query,
+            text: item.label,
+            selected: item === activeVariant ? true : null,
+          })
+        )
+      )
+    : null;
   const widthSelect = el(
     "select",
     { "aria-label": "Preview width" },
@@ -217,10 +262,16 @@ export function createPlayground({ root, framework, adapter, version, variant })
     el(
       "div",
       { class: "pg-toolbar" },
+      variantSelect &&
+        el("label", { class: "pg-select" }, el("span", { text: "Binding" }), variantSelect),
       el("label", { class: "pg-select" }, el("span", { text: "Theme" }), themeSelect),
       el("label", { class: "pg-select" }, el("span", { text: "Device" }), deviceSelect),
       el("label", { class: "pg-select" }, el("span", { text: "Width" }), widthSelect),
-      el("span", { class: "pg-version", text: variant ? `v${version} · ${variant}` : `v${version}` })
+      el("span", {
+        class: "pg-version",
+        // the Binding select already names the variant
+        text: !activeVariant && variant ? `v${version} · ${variant}` : `v${version}`,
+      })
     )
   );
 

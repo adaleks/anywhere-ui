@@ -24,10 +24,14 @@ Each chapter renders the tree through its binding:
 | Chapter | Renders through | Model binding |
 | ------- | --------------- | ------------- |
 | `vanilla` | plain custom elements (`shared/dom-renderer.js`) | property + `valueChange` |
-| `react` | `@anywhere-ui/react` wrappers, `on<Event>` props | controlled prop + `onValueChange` |
+| `react` | `@anywhere-ui/react` wrappers, `on<Event>` props; `?native` renders the plain `<any-*>` tags without the wrappers (React 19, `on` + the exact event name) | controlled prop + `onValueChange` |
 | `vue` | `@anywhere-ui/vue` proxies in a render function | `v-model` (`modelValue`) |
 | `angular` | `@anywhere-ui/angular` standalone components (`createComponent`, `setInput`), `provideAnywhereUI()`; `?ngmodule` runs the same playground through `AnywhereUiModule.forRoot()` | input + `(valueChange)` |
 | `svelte` | `@anywhere-ui/svelte` wrappers | `bind:value` / `bind:checked` |
+
+The **Binding** select in the toolbar switches between the ways a chapter can set up its binding
+(React: wrappers or `?native` tags; Angular: standalone or `?ngmodule`); each choice reloads the same
+section with its query.
 
 Props a component changes itself (`mutable` in the API: `value`, `visible`, `isOpened`,
 `activeIndex`, …) are read back from the element before every render, like an application that
@@ -36,10 +40,11 @@ never resets them. An inspector edit is the only thing that pushes a new value.
 
 `npm run test.examples` runs every component in every chapter: it must render, report no State
 mismatch or binding anomaly, apply `unstyled`, and its scenario (open, select, close, type, click
-…) must produce the same state and the same events as in the vanilla chapter. The Angular chapter
-runs twice (standalone and `?ngmodule`), and `angular/?forms` checks that `ngModel`, reactive
-forms and Signal Forms (`[formField]`) read and write the form components, in a zoneless app, and
-that a `(valueChange)` template binding fires once per event.
+…) must produce the same state and the same events as in the vanilla chapter. The React chapter
+runs twice (wrappers and `?native`), the Angular chapter runs twice (standalone and `?ngmodule`),
+and `angular/?forms` checks that `ngModel`, reactive forms and Signal Forms (`[formField]`) read
+and write the form components, in a zoneless app, and that a `(valueChange)` template binding fires
+once per event.
 
 | Chapter | Stack | Dev server | Accent |
 | ------- | ----- | ---------- | ------ |

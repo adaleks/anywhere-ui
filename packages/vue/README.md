@@ -1,6 +1,6 @@
 # @anywhere-ui/vue
 
-Vue 3 bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). The plugin registers every Web Component as a Vue component and adds typed props, `v-model` and event handling.
+Vue 3 bindings for [AnywhereUI](https://github.com/adaleks/anywhere-ui). Every Web Component has a Vue wrapper with typed props, `v-model` and event handling; a wrapper defines its custom element when it is imported, so the bundle contains only the components you use.
 
 ## Documentation
 
@@ -15,21 +15,22 @@ npm install @anywhere-ui/vue @anywhere-ui/core
 
 ## Setup
 
+Load the core styles once and import the wrappers you use (see [Usage](#usage)); nothing has to be
+registered:
+
 ```ts
 import { createApp } from "vue";
-import { AnywhereUIVue } from "@anywhere-ui/vue";
 import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
 import App from "./App.vue";
 
-const app = createApp(App);
-
-app.use(AnywhereUIVue as any);
-app.mount("#app");
+createApp(App).mount("#app");
 ```
 
-The plugin accepts the global AnywhereUI config as a second argument:
+The optional `AnywhereUIVue` plugin applies the global AnywhereUI config:
 
 ```ts
+import { AnywhereUIVue } from "@anywhere-ui/vue";
+
 app.use(AnywhereUIVue as any, {
   rippleEffect: false,
 });
@@ -88,6 +89,30 @@ const dateOpen = ref(false);
 ## Events
 
 Bind custom events with Vue's `@` syntax, for example `@a-on-click`, `@value-change`, `@visible-change` and `@a-on-item-select`.
+
+## Plain `<any-*>` tags
+
+The wrappers define their own elements. To use the plain tags in templates as well, register the
+elements once (all of them, or one by one with `defineCustomElement` from
+`@anywhere-ui/core/dist/components/any-<name>.js`) and tell Vue they are custom elements:
+
+```ts
+import { defineCustomElements } from "@anywhere-ui/core/dist/components/index.js";
+
+defineCustomElements();
+```
+
+```ts
+// vite.config.ts
+vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("any-") } } });
+```
+
+## Upgrading from 0.11
+
+Up to 0.11 the `AnywhereUIVue` plugin loaded every component through the lazy loader. The wrappers
+now define their elements from `@anywhere-ui/core/dist/components`, and the plugin only applies the
+config. If you use the plain `<any-*>` tags without importing their wrappers, add the
+`defineCustomElements()` call above.
 
 ## License
 

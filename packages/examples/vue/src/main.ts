@@ -2,9 +2,10 @@
 // events are `on<Event>` listeners, the model prop goes through v-model
 // (modelValue / update:modelValue), children go to the default slot and the
 // tree lives in a shallowRef, so Vue patches only what changed.
+// No defineCustomElements(): every wrapper defines its own element from
+// @anywhere-ui/core/dist/components when it is imported, as in a real app.
 import { createApp, h, shallowRef, type VNodeChild } from "vue";
 import * as Bindings from "@anywhere-ui/vue";
-import { defineCustomElements } from "@anywhere-ui/core/dist/components/index.js";
 // The documented import: the configuration and device mode are shared by
 // every AnywhereUI build on the page, so this reaches the components the
 // binding defines from dist/components.
@@ -14,8 +15,6 @@ import "./shared/playground.css";
 import { createPlayground } from "./shared/playground.js";
 import type { PreviewChild } from "./shared/previews.js";
 import { APP_VERSION } from "./shared/version.js";
-
-defineCustomElements();
 
 const pascal = (tag: string) =>
   tag.replace(/(^|-)([a-z])/g, (_, __, letter: string) => letter.toUpperCase());

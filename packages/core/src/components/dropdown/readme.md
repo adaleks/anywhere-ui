@@ -98,6 +98,7 @@ Type: `Promise<void>`
 | Part             | Description                          |
 | ---------------- | ------------------------------------ |
 | `"any-dropdown"` | This refers to the actual component. |
+| `"any-ink"`      |                                      |
 
 
 ## CSS Custom Properties
