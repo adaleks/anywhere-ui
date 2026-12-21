@@ -1,5 +1,6 @@
 // import Iconify from '@iconify/iconify';
 import {
+  AttachInternals,
   Component,
   Prop,
   State,
@@ -16,7 +17,7 @@ import { isEmpty, isEqual } from "../../utils/lang";
 import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
 import { findAndReplaceInnerHtml, get } from "../../utils/utils";
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { config } from "../../global/config";
 import {
   classNames,
@@ -64,6 +65,8 @@ const parseValue = (value: any) => {
  */
 @Component({
   tag: "any-dropdown",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "dropdown.scss",
   shadow: true,
 })
@@ -76,6 +79,9 @@ export class AnyDropdown {
   private textInput?: HTMLInputElement;
 
   @Element() private element: HTMLElement;
+
+
+  @AttachInternals() internals: ElementInternals;
 
   private isUnstyled = false;
 
@@ -752,13 +758,7 @@ export class AnyDropdown {
   render() {
     const { disabled, element, name, value } = this;
 
-    renderHiddenInput(
-      true,
-      element,
-      name,
-      value ? parseValue(value) : "",
-      disabled
-    );
+    setFormValue(this.internals, name, value ? parseValue(value) : "", disabled);
 
     const ptContext = {
       props: this,

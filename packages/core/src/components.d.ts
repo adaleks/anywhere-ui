@@ -7584,6 +7584,10 @@ declare namespace LocalJSX {
          */
         "filterMatchMode"?: "contains" | "startsWith" | "endsWith" | "equals";
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Title of the mobile full-screen search, also its accessible name. Falls back to the placeholder.
          */
         "header"?: string;
@@ -7967,6 +7971,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Helper or error message shown below the checkbox.
          */
@@ -9167,6 +9175,10 @@ declare namespace LocalJSX {
          */
         "filter"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Title of the mobile bottom sheet, also its accessible name. Falls back to the placeholder.
          */
         "header"?: string;
@@ -9573,6 +9585,10 @@ declare namespace LocalJSX {
          */
         "falseValue"?: any;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Helper or error message shown below the switch.
          */
         "helperText"?: string;
@@ -9973,6 +9989,10 @@ declare namespace LocalJSX {
          */
         "filterValue"?: string;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Whether to display options as grouped when nested options are provided.
           * @default false
          */
@@ -10240,6 +10260,10 @@ declare namespace LocalJSX {
           * @default true
          */
         "filter"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Whether to display options as grouped when nested options are provided
           * @default false
@@ -10817,6 +10841,14 @@ declare namespace LocalJSX {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * The name of the control, which is submitted with the form data.
           * @default this.inputId
          */
@@ -10909,6 +10941,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Helper or error message shown below the group.
          */
@@ -11092,6 +11128,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Helper or error message shown below the slider.
          */
@@ -11407,6 +11447,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Helper or error message shown below the button.
          */

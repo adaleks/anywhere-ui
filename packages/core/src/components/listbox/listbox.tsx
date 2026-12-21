@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Prop,
   h,
@@ -17,7 +18,7 @@ import { SelectChangeEventDetail } from "./listbox-interface";
 import { watchForOptions } from "../../utils/watch-options";
 import { findAndReplaceInnerHtml, get } from "../../utils/utils";
 // import Clusterize from "clusterize.js";
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { ObjectUtils } from "../../utils/objectutils";
 import { filterService } from "../../utils/filterService";
 import Iconify from "@iconify/iconify";
@@ -73,6 +74,8 @@ const hasSomeParentTheClass = (element, classname) => {
  */
 @Component({
   tag: "any-listbox",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "listbox.scss",
   shadow: true,
 })
@@ -103,6 +106,9 @@ export class AnyListbox {
   private typeaheadTimer: any = null;
 
   @Element() private element: HTMLElement;
+
+
+  @AttachInternals() internals: ElementInternals;
 
   /**
    * An array of objects to display as the available options.
@@ -1186,13 +1192,7 @@ export class AnyListbox {
     } = this;
 
     if (!hasSomeParentTheClass(this.element, "any-dropdown-items-wrapper")) {
-      renderHiddenInput(
-        true,
-        element,
-        name,
-        value ? parseValue(value) : "",
-        disabled
-      );
+      setFormValue(this.internals, name, value ? parseValue(value) : "", disabled);
     }
 
     // Running index of the options in display order (group children flattened).

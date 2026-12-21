@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Element,
   Event,
@@ -11,7 +12,7 @@ import {
   h,
 } from "@stencil/core";
 import { config } from "../../global/config";
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
@@ -45,11 +46,15 @@ export interface SliderChangeEvent {
  */
 @Component({
   tag: "any-slider",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "slider.scss",
   shadow: true,
 })
 export class AnySlider {
   @Element() element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   /** Selected value: a number, or `[start, end]` when `range` is set. */
   @Prop({ mutable: true }) value: number | number[] = null;
@@ -413,7 +418,7 @@ export class AnySlider {
       ? { bottom: `${start}%`, height: `${end - start}%` }
       : { left: `${start}%`, width: `${end - start}%` };
 
-    renderHiddenInput(true, this.element, this.name, values.join(","), this.disabled);
+    setFormValue(this.internals, this.name, values.join(","), this.disabled);
 
     return (
       <Host

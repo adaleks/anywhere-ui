@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Element,
   Event,
@@ -12,7 +13,7 @@ import {
 } from "@stencil/core";
 import { config } from "../../global/config";
 import { findAndReplaceInnerHtml } from "../../utils/utils";
-import { directChild, renderHiddenInput } from "../../utils/helpers";
+import { directChild, setFormValue } from "../../utils/helpers";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
@@ -59,11 +60,15 @@ const sameValue = (a: any, b: any): boolean => {
  */
 @Component({
   tag: "any-select-button",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "select-button.scss",
   shadow: true,
 })
 export class AnySelectButton {
   @Element() element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   /** Options to choose from: objects or primitive values. */
   @Prop() options: any[] = [];
@@ -369,7 +374,7 @@ export class AnySelectButton {
     const rootPT = splitPT(getPT("select-button", "root", this.pt, ptContext, globalPT));
     const helperPT = splitPT(getPT("select-button", "helper", this.pt, ptContext, globalPT));
 
-    renderHiddenInput(true, this.element, this.name, this.hiddenValue(), this.disabled);
+    setFormValue(this.internals, this.name, this.hiddenValue(), this.disabled);
 
     return (
       <Host

@@ -1,5 +1,8 @@
 import { describe, it, expect, render } from "@stencil/vitest";
 import "../slider";
+import { formValue, recordFormValues } from "../../../utils/test/form";
+
+recordFormValues();
 
 const handles = (root: HTMLElement) =>
   Array.from(root.shadowRoot.querySelectorAll<HTMLElement>("[role='slider']"));
@@ -20,9 +23,8 @@ describe("any-slider", () => {
     expect(handle.getAttribute("aria-orientation")).toBe("horizontal");
     expect(handle.style.left).toBe("30%");
     expect(root.shadowRoot.querySelector<HTMLElement>(".any-slider-range").style.width).toBe("30%");
-    const hidden = root.querySelector<HTMLInputElement>("input.aux-input");
-    expect(hidden.name).toBe("volume");
-    expect(hidden.value).toBe("30");
+    expect(formValue(root, "volume")).toBe("30");
+    expect(root.querySelector("input")).toBeNull();
   });
 
   it("changes the value with the keyboard and emits valueChange and slideEnd", async () => {
@@ -83,7 +85,7 @@ describe("any-slider", () => {
     key(end, "End");
     await waitForChanges();
     expect(root.value).toEqual([30, 100]);
-    expect(root.querySelector<HTMLInputElement>("input.aux-input").value).toBe("30,100");
+    expect(formValue(root, root.name)).toBe("30,100");
     const range = root.shadowRoot.querySelector<HTMLElement>(".any-slider-range");
     expect(range.style.left).toBe("30%");
     expect(range.style.width).toBe("70%");
@@ -98,6 +100,8 @@ describe("any-slider", () => {
     const [handle] = handles(root);
     expect(handle.getAttribute("tabindex")).toBe("-1");
     expect(handle.getAttribute("aria-disabled")).toBe("true");
+    // a disabled control is left out of the form data
+    expect(formValue(root, root.name)).toBeNull();
     key(handle, "ArrowRight");
     root.shadowRoot
       .querySelector(".any-slider-track")

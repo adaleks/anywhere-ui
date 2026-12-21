@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Host,
   h,
@@ -10,7 +11,7 @@ import {
   Watch,
 } from "@stencil/core";
 
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { config } from "../../global/config";
 import {
   classNames,
@@ -36,6 +37,8 @@ import {
  */
 @Component({
   tag: "any-input-switch",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "input-switch.scss",
   shadow: true,
 })
@@ -45,6 +48,9 @@ export class InputSwitch {
   private isUnstyled = false;
 
   @Element() private element: HTMLElement;
+
+
+  @AttachInternals() internals: ElementInternals;
 
   @State() focused: boolean = false;
 
@@ -248,7 +254,8 @@ export class InputSwitch {
   render() {
     const { checked, disabled, element, name, value } = this;
 
-    renderHiddenInput(true, element, name, checked ? value : "", disabled);
+    // derived from `checked`: `value` is only synced after the first render
+    setFormValue(this.internals, name, checked ? String(this.trueValue) : "", disabled);
 
     const ptContext = {
       props: this,

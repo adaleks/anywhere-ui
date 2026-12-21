@@ -5,11 +5,15 @@
 //    must report no error, and a shadow component must come out as Declarative
 //    Shadow DOM (`<template shadowrootmode>`), so the page has its markup and
 //    styles before any JavaScript runs.
-// 2. Client: the server HTML is opened in Chromium with the regular `dist` build.
+// 2. Node imports: every `dist/components` module must load in plain Node (no
+//    `window`, no `document`), because React server components and other SSR
+//    frameworks import the element classes on the server.
+// 3. Client: the server HTML is opened in Chromium with the regular `dist` build.
 //    Every component must hydrate (`.hydrated`) without console errors and
 //    without rendering its content twice next to the server markup.
+import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
@@ -131,6 +135,29 @@ for (const { tag } of components) {
   }
 }
 
+// ------------------------------------------------------------------ node imports
+
+// A fresh Node process without any DOM globals imports each module on its own,
+// so a library that touches `document` at module evaluation is named exactly.
+const elementModules = readdirSync(join(core, "dist/components")).filter((file) => /^any-.*\.js$/.test(file));
+const importCheck = `
+const dir = process.argv[1];
+const failed = [];
+for (const file of process.argv.slice(2)) {
+  try { await import(new URL(file, dir).href); }
+  catch (error) { failed.push(file + ": " + String(error.message).split("\\n")[0]); }
+}
+process.stdout.write(JSON.stringify(failed));
+`;
+const importFailures = JSON.parse(
+  execFileSync(
+    process.execPath,
+    ["--input-type=module", "-e", importCheck, pathToFileURL(join(core, "dist/components/")).href, "index.js", ...elementModules],
+    { encoding: "utf8" }
+  )
+);
+for (const failure of importFailures) fail(`node import of dist/components/${failure}`);
+
 // ------------------------------------------------------------------ client
 
 const page = [];
@@ -143,7 +170,8 @@ const document = `<!doctype html>
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="/dist/anywhere-ui/anywhere-ui.css">
 <script type="module" src="/dist/anywhere-ui/anywhere-ui.esm.js"></script>
-</head><body>${ssrBody}</body></html>`;
+</head><body>${ssrBody}
+</body></html>`;
 
 const types = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json" };
 const server = createServer((request, response) => {
@@ -177,7 +205,13 @@ try {
       { timeout: 20_000 }
     )
     .catch(() => undefined);
-  const report = await tab.evaluate(() =>
+  // A framework (React, Vue, Angular, Svelte) owns a component's light DOM and
+  // compares it while hydrating, so a shadow component must keep exactly the
+  // children the page author wrote: none added on the server or the client.
+  const sources = Object.fromEntries(
+    components.filter(({ tag }) => shadowTags.has(tag)).map(({ tag }) => [tag, markup(tag)])
+  );
+  const report = await tab.evaluate((sources) =>
     [...document.querySelectorAll("[data-ssr]")].map((section) => {
       const host = section.firstElementChild;
       const root = host?.shadowRoot;
@@ -187,10 +221,18 @@ try {
       const duplicates = first?.className
         ? root.querySelectorAll(`:scope > ${first.tagName.toLowerCase()}[class="${first.getAttribute("class")}"]`).length
         : 1;
-      return { tag: section.dataset.ssr, hydrated: !!host?.classList.contains("hydrated"), duplicates };
-    })
+      let added = 0;
+      if (sources[section.dataset.ssr]) {
+        const source = document.createElement("template");
+        source.innerHTML = sources[section.dataset.ssr];
+        added = (host?.children.length ?? 0) - source.content.firstElementChild.children.length;
+      }
+      return { tag: section.dataset.ssr, hydrated: !!host?.classList.contains("hydrated"), duplicates, added };
+    }),
+    sources
   );
-  for (const { tag, hydrated, duplicates } of report) {
+  for (const { tag, hydrated, duplicates, added } of report) {
+    if (added > 0) fail(`client: ${tag} added ${added} element(s) to its light DOM (owned by the page or framework)`);
     if (!hydrated) fail(`client: ${tag} did not hydrate`);
     if (duplicates > 1) fail(`client: ${tag} rendered its content ${duplicates} times`);
   }
@@ -206,5 +248,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `[ssr] OK: ${components.length} components, ${renders} server renders (Declarative Shadow DOM), client hydration without duplicates or errors`
+  `[ssr] OK: ${components.length} components, ${renders} server renders (Declarative Shadow DOM), ${elementModules.length + 1} dist/components modules import in Node, client hydration without duplicates or errors`
 );

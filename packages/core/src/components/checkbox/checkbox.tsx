@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Host,
   h,
@@ -13,7 +14,7 @@ import {
 
 import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { config } from "../../global/config";
 import { classNames, getPT, mergeStyles } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
@@ -40,11 +41,15 @@ import {
  */
 @Component({
   tag: "any-checkbox",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "checkbox.scss",
   shadow: true,
 })
 export class AnyCheckbox {
   @Element() private element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   @State() focused: boolean = false;
 
@@ -311,7 +316,7 @@ export class AnyCheckbox {
     const { checked, disabled, element, name, value } = this;
     const mixed = !checked && !!this.indeterminate;
 
-    renderHiddenInput(true, element, name, checked ? value : "", disabled);
+    setFormValue(this.internals, name, checked ? value : "", disabled);
 
     const ptContext = {
       props: this,
