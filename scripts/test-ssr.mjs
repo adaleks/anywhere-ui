@@ -1,0 +1,210 @@
+// Server-side rendering check for @anywhere-ui/core (run after `npm run build.core`).
+//
+// 1. Server: every public `any-*` component is rendered by the hydrate module
+//    (`@anywhere-ui/core/hydrate`, `renderToString`) in several states. The render
+//    must report no error, and a shadow component must come out as Declarative
+//    Shadow DOM (`<template shadowrootmode>`), so the page has its markup and
+//    styles before any JavaScript runs.
+// 2. Client: the server HTML is opened in Chromium with the regular `dist` build.
+//    Every component must hydrate (`.hydrated`) without console errors and
+//    without rendering its content twice next to the server markup.
+import { createServer } from "node:http";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, extname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "@playwright/test";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const core = join(here, "../packages/core");
+const hydratePath = join(core, "hydrate/index.mjs");
+
+if (!existsSync(hydratePath) || !existsSync(join(core, "dist/anywhere-ui/anywhere-ui.esm.js"))) {
+  console.error("[ssr] Build @anywhere-ui/core first (npm run build.core): hydrate/ or dist/ is missing.");
+  process.exit(1);
+}
+
+const { renderToString } = await import(pathToFileURL(hydratePath).href);
+const docs = JSON.parse(readFileSync(join(core, "src/doc/docs.json"), "utf8"));
+const components = docs.components.filter((component) => component.tag.startsWith("any-"));
+
+// Attributes that give a component real content or put it in a state with its
+// own render path (open overlays, inline calendar, mobile presentation).
+const CONTENT = {
+  "any-accordion": '<any-accordion-panel header="Details">Body</any-accordion-panel>',
+  "any-radio-group": '<any-radio-button value="a" label="A"></any-radio-button><any-radio-button value="b" label="B"></any-radio-button>',
+  "any-tab-view": '<any-tab-panel header="One">First</any-tab-panel><any-tab-panel header="Two">Second</any-tab-panel>',
+  "any-badge-overlay": '<any-button label="Inbox"></any-button>',
+  "any-dialog": "<p>Dialog body</p>",
+  "any-drawer": "<p>Drawer body</p>",
+  "any-popover": "<p>Popover body</p>",
+  "any-overlay": "<p>Overlay body</p>",
+};
+const ATTRS = {
+  "any-button": 'label="Save" icon="fa-solid:check"',
+  "any-input-text": 'label="Name" value="Ada" helper-text="Required"',
+  "any-input-number": 'label="Amount" value="5"',
+  "any-input-textarea": 'label="Notes" value="Hello"',
+  "any-checkbox": 'label="Accept" checked',
+  "any-radio-button": 'label="Option" value="a"',
+  "any-input-switch": "checked",
+  "any-badge": 'value="3"',
+  "any-tag": 'value="New"',
+  "any-chip": 'label="Chip" removable',
+  "any-slider": 'value="40"',
+  "any-progress-bar": 'value="60"',
+  "any-dropdown": 'placeholder="Pick a city"',
+  "any-multiselect": 'placeholder="Pick cities"',
+  "any-autocomplete": 'placeholder="Search"',
+  "any-date-picker": 'placeholder="Date"',
+  "any-paginator": 'total-records="120" rows="10"',
+  "any-skeleton": 'width="10rem" height="1rem"',
+  "any-tooltip": 'content="Hint"',
+  "any-dialog": 'header="Title"',
+  "any-drawer": 'header="Title"',
+  "any-confirm-dialog": 'header="Confirm" message="Are you sure?"',
+};
+const STATES = {
+  "any-dialog": ["visible"],
+  "any-drawer": ["visible"],
+  "any-confirm-dialog": ["visible"],
+  "any-dropdown": ["is-opened"],
+  "any-multiselect": ["is-opened"],
+  "any-date-picker": ["inline", "visible"],
+  "any-overlay": ["visible"],
+};
+
+const markup = (tag, extra = "") =>
+  `<${tag} ${ATTRS[tag] ?? ""} ${extra}>${CONTENT[tag] ?? ""}</${tag}>`;
+
+const failures = [];
+const fail = (message) => failures.push(message);
+let renders = 0;
+
+// ------------------------------------------------------------------ server
+
+const serverRender = async (html, label) => {
+  renders++;
+  let result;
+  try {
+    result = await renderToString(html, {
+      serializeShadowRoot: "declarative-shadow-dom",
+      fullDocument: false,
+      prettyHtml: false,
+      timeout: 10_000,
+    });
+  } catch (error) {
+    fail(`${label}: renderToString threw ${error.message}`);
+    return "";
+  }
+  for (const diagnostic of result.diagnostics ?? []) {
+    if (diagnostic.level === "error") {
+      fail(`${label}: ${(diagnostic.messageText ?? "").split("\n")[0]}`);
+    }
+  }
+  return result.html ?? "";
+};
+
+const shadowTags = new Set(
+  components
+    .filter((component) => component.encapsulation === "shadow")
+    .map((component) => component.tag)
+);
+
+for (const { tag } of components) {
+  const variants = [
+    ["default", ""],
+    ["disabled", "disabled"],
+    ["mobile", 'device-mode="mobile"'],
+    ...(STATES[tag] ?? []).map((state) => [state, state]),
+  ];
+  for (const [state, extra] of variants) {
+    const label = `${tag} (${state})`;
+    const html = await serverRender(markup(tag, extra), label);
+    if (!html.includes(`<${tag}`)) fail(`${label}: the host element is missing from the output`);
+    // A child the component renders no slot for is marked `hidden` by the
+    // server renderer and keeps that attribute after hydration.
+    const unassigned = html.match(/<any-[a-z-]+(?=[^>]*\shidden="")/g);
+    if (unassigned) fail(`${label}: ${unassigned.join(", ")} rendered hidden (no slot for it)`);
+    if (shadowTags.has(tag) && !new RegExp(`<${tag}[^>]*>\\s*<template shadowrootmode="open"`).test(html)) {
+      fail(`${label}: no Declarative Shadow DOM for a shadow component`);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ client
+
+const page = [];
+for (const { tag } of components) {
+  // Modal hosts render into a portal on the client; keep them closed here.
+  page.push(`<section data-ssr="${tag}">${markup(tag)}</section>`);
+}
+const ssrBody = await serverRender(page.join("\n"), "all components on one page");
+const document = `<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/dist/anywhere-ui/anywhere-ui.css">
+<script type="module" src="/dist/anywhere-ui/anywhere-ui.esm.js"></script>
+</head><body>${ssrBody}</body></html>`;
+
+const types = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json" };
+const server = createServer((request, response) => {
+  const url = decodeURIComponent(request.url.split("?")[0]);
+  if (url === "/") {
+    response.writeHead(200, { "content-type": "text/html" });
+    return response.end(document);
+  }
+  const file = join(core, url);
+  if (!file.startsWith(core) || !existsSync(file) || statSync(file).isDirectory()) {
+    response.writeHead(404);
+    return response.end();
+  }
+  response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
+  createReadStream(file).pipe(response);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const port = server.address().port;
+
+const browser = await chromium.launch();
+try {
+  const tab = await browser.newPage();
+  const errors = [];
+  tab.on("pageerror", (error) => errors.push(error.message));
+  tab.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  await tab.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
+  await tab
+    .waitForFunction(
+      () => [...document.querySelectorAll("[data-ssr] > *")].every((el) => el.classList.contains("hydrated")),
+      null,
+      { timeout: 20_000 }
+    )
+    .catch(() => undefined);
+  const report = await tab.evaluate(() =>
+    [...document.querySelectorAll("[data-ssr]")].map((section) => {
+      const host = section.firstElementChild;
+      const root = host?.shadowRoot;
+      // A component that re-rendered next to its server markup has two copies
+      // of its first rendered element in the shadow root.
+      const first = root?.querySelector(":scope > :not(style)");
+      const duplicates = first?.className
+        ? root.querySelectorAll(`:scope > ${first.tagName.toLowerCase()}[class="${first.getAttribute("class")}"]`).length
+        : 1;
+      return { tag: section.dataset.ssr, hydrated: !!host?.classList.contains("hydrated"), duplicates };
+    })
+  );
+  for (const { tag, hydrated, duplicates } of report) {
+    if (!hydrated) fail(`client: ${tag} did not hydrate`);
+    if (duplicates > 1) fail(`client: ${tag} rendered its content ${duplicates} times`);
+  }
+  for (const error of errors) fail(`client console: ${error.split("\n")[0]}`);
+} finally {
+  await browser.close();
+  server.close();
+}
+
+if (failures.length) {
+  console.error(`[ssr] ${failures.length} problem(s):`);
+  for (const failure of failures) console.error(`  ✗ ${failure}`);
+  process.exit(1);
+}
+console.log(
+  `[ssr] OK: ${components.length} components, ${renders} server renders (Declarative Shadow DOM), client hydration without duplicates or errors`
+);

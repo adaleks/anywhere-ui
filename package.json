@@ -41,7 +41,8 @@
     "audit:packages": "node scripts/audit-packages.mjs",
     "audit:svelte": "node scripts/audit-svelte-parity.mjs",
     "test:pt": "node scripts/test-pt-previews.mjs",
-    "test.examples": "node scripts/test-examples-interactions.mjs"
+    "test.examples": "node scripts/test-examples-interactions.mjs",
+    "test:ssr": "node scripts/test-ssr.mjs"
   },
   "devDependencies": {
     "grunt": "^1.6.3",

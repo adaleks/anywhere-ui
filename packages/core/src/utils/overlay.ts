@@ -1,3 +1,5 @@
+import { Build } from "@stencil/core";
+
 /**
  * Shared overlay foundation.
  *
@@ -102,7 +104,11 @@ export interface OverlayControllerOptions {
   deviceMode?: () => string | null | undefined;
 }
 
-const isBrowser = () => typeof window !== "undefined" && typeof document !== "undefined";
+// `Build.isBrowser` is false in the server renderer (`hydrate`), which has a
+// `window` and `document` of its own: overlays open, focus and lock scrolling
+// only in a real browser, so a modal rendered on the server stays closed there.
+const isBrowser = () =>
+  Build.isBrowser && typeof window !== "undefined" && typeof document !== "undefined";
 
 /** Whether the user asked for reduced motion; overlays then skip their transitions. */
 export const prefersReducedMotion = () =>

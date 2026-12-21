@@ -165,9 +165,11 @@ export const config: Config = {
   ],
   excludeComponents: showcaseTags,
   outputTargets: [
-    // {
-    //   type: "dist-hydrate-script",
-    // },
+    // server-side rendering module (`@anywhere-ui/core/hydrate`, `renderToString`);
+    // production only, like the other published outputs
+    ...(isDevBuild
+      ? []
+      : [{ type: "dist-hydrate-script" as const, dir: "hydrate" }]),
     {
       type: "docs-json",
       file: "src/doc/docs.json",

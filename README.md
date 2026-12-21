@@ -32,6 +32,7 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 - Theming through CSS variables and shadow parts: 8 color themes, light and dark modes
 - Pass Through (`pt`) and fully unstyled modes
 - Accessible, keyboard friendly and written in TypeScript
+- Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
 - Small bindings for Angular, React, Vue and Svelte on top of the same core
 
 ## Packages

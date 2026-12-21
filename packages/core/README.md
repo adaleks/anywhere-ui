@@ -186,6 +186,31 @@ be set globally through `setupConfig({ unstyled: true, pt: { ... } })`, or per e
 See the [Pass Through documentation](https://adaleks.github.io/anywhere-ui-showcase-production/pass-through)
 for the section list of each component.
 
+## Server-side rendering
+
+`@anywhere-ui/core/hydrate` renders the components on the server (Node). Pass your page's HTML
+through `renderToString()` and every component comes out with its markup and styles as Declarative
+Shadow DOM, so the page looks right before any JavaScript runs; the regular build hydrates it in the
+browser.
+
+```js
+import { renderToString } from "@anywhere-ui/core/hydrate";
+
+const { html } = await renderToString(pageHtml, {
+  serializeShadowRoot: "declarative-shadow-dom",
+  fullDocument: true,
+});
+```
+
+Load the components on the client as usual (the loader or `dist/components`); they pick up the
+server markup instead of rendering again.
+
+- The server only sees attributes: props that are objects or arrays (`options`, `items`, `value`
+  of a DataTable) are applied when the component hydrates in the browser.
+- Overlays and modals render closed on the server and open on the client.
+- The framework integrations (Next.js, Nuxt, Angular SSR, SvelteKit) are documented in their
+  binding READMEs as they land.
+
 ## Framework bindings
 
 The core package works with plain HTML and JavaScript. These packages add typed wrappers and framework-specific event/property handling:

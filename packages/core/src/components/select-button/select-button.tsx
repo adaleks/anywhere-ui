@@ -12,7 +12,7 @@ import {
 } from "@stencil/core";
 import { config } from "../../global/config";
 import { findAndReplaceInnerHtml } from "../../utils/utils";
-import { renderHiddenInput } from "../../utils/helpers";
+import { directChild, renderHiddenInput } from "../../utils/helpers";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
@@ -182,7 +182,7 @@ export class AnySelectButton {
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
-    this.itemTemplate = this.element.querySelector<HTMLElement>(":scope > [slot='item']");
+    this.itemTemplate = directChild(this.element, "[slot='item']");
   }
 
   componentDidLoad() {

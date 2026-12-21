@@ -1,3 +1,4 @@
+import { directChild } from "../../utils/helpers";
 import {
   Component,
   Element,
@@ -919,7 +920,7 @@ export class DataTable {
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
-    this.hasToolbarSlot = !!this.element.querySelector(":scope > [slot='toolbar']");
+    this.hasToolbarSlot = !!directChild(this.element, "[slot='toolbar']");
     this.restoreState();
     if (this.lazyVirtual && this.sourceRows.length) {
       this.virtualPages.set(Math.max(1, this.page || 1), this.sourceRows);

@@ -1,3 +1,4 @@
+import { directChild } from "../../utils/helpers";
 import {
   Component,
   Element,
@@ -277,7 +278,7 @@ export class DatePicker {
     if (start) this.viewDate = start;
     this.viewMode = this.initialViewMode();
     this.focusedDate = this.defaultFocusDate();
-    this.hasFooterContent = !!this.element.querySelector(':scope > [slot="footer"]');
+    this.hasFooterContent = !!directChild(this.element, '[slot="footer"]');
   }
 
   private onFooterSlotChange = (event: Event) => {

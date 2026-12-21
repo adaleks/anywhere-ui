@@ -3,6 +3,8 @@ dist-transpiled/
 build/
 www/
 loader/
+# server-side rendering module from the `dist-hydrate-script` output target
+packages/core/hydrate/
 
 *~
 *.sw[mnpcod]

@@ -113,6 +113,26 @@ createApp(App).use(AnywhereUIVue, { rippleEffect: true }).mount("#app");
     <code>any-listbox</code>, <code>any-multiselect</code>, <code>any-radio-button</code>).
   </p>
 
+  <h5>Server-side rendering</h5>
+  <p>
+    <code>@anywhere-ui/core/hydrate</code> renders the components on the server. Pass the page's
+    HTML through <code>renderToString()</code>: every component comes out with its markup and styles
+    as Declarative Shadow DOM, and the regular build hydrates it in the browser.
+  </p>
+  <pre class="language-javascript"><code class="language-javascript">
+import { renderToString } from "@anywhere-ui/core/hydrate";
+
+const { html } = await renderToString(pageHtml, {
+  serializeShadowRoot: "declarative-shadow-dom",
+  fullDocument: true,
+});
+  </code></pre>
+  <p>
+    The server only sees attributes: object and array props (<code>options</code>,
+    <code>items</code>) are applied when the component hydrates, and overlays render closed until
+    the client opens them.
+  </p>
+
   <h5>Run the showcase locally</h5>
   <p>The documentation site in this repository is itself built with the components:</p>
   <pre class="language-markup"><code class="language-markup">
@@ -131,6 +151,7 @@ npm start
 npm run build        # core + Angular, React and Vue bindings
 npm test             # unit tests (Vitest via @stencil/vitest)
 npm run test:e2e     # browser tests (Playwright via @stencil/playwright)
+npm run test:ssr     # server rendering + client hydration of every component (after a build)
   </code></pre>
 
   <h6>Browser support</h6>
