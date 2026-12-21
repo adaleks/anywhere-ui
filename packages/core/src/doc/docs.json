@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T19:02:26",
+  "timestamp": "2026-12-21T20:49:26",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -23566,7 +23566,12 @@
       ],
       "listeners": [],
       "styles": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The default slot"
+        }
+      ],
       "parts": [
         {
           "name": "root",

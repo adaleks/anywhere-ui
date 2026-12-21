@@ -35,6 +35,8 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 - `packages/core/stencil.showcase.config.ts` — the **showcase** build: the same config with every
   component and only the `www` output target (deployed to GitHub Pages).
 - `packages/core/src/themes/` — SCSS themes; `src/global/` — global script.
+- `packages/core/hydrate/` — the server-side rendering module (`dist-hydrate-script`, production
+  builds only; git-ignored, published as `@anywhere-ui/core/hydrate`).
 - `packages/core/www/` — build output of the showcase (git-ignored).
 
 ## Toolchain
@@ -59,6 +61,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm run build-doc-json`           | Regenerates `src/doc/docs.json`                                               |
 | `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
+| `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
 | `npm run generate`                 | Scaffold a component (bash script, needs bash)                                |
 
 Root scripts intentionally use **npm workspaces**, not `lerna run`: `lerna run start` starts the
@@ -180,6 +183,13 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   Device mode (`anywhereDeviceMode` in localStorage) switches the whole showcase.
 - **Mobile e2e tests** are `test/<name>.mobile.e2e.ts`; Playwright runs them only in the `mobile`
   project (Pixel 7 emulation: touch, `isMobile`, 412px) and every other `*.e2e.ts` only in `desktop`.
+- **Server-side rendering**: `@anywhere-ui/core/hydrate` (`renderToString`) runs every component on the
+  server, where `window` and `document` exist but are Stencil's mock DOM. Keep browser-only work
+  (focus, scroll lock, measuring, `matchMedia`, observers) behind `Build.isBrowser` (as
+  `utils/overlay.ts` does) or in lifecycle code that only runs in the browser; never use `:scope`
+  in a selector that runs while a component loads (use `directChild()` from `utils/helpers`); a
+  component without shadow DOM that has light DOM children must render a `<slot />`, or the server
+  marks the children `hidden`. `npm run test:ssr` guards all of this.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in
   `vueComponentModels` in `stencil.config.ts` and must match the emitted event name (`valueChange`)
   and target prop (`value` / `checked`).
@@ -322,7 +332,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] The component is listed in `src/app/data/mobile-support.js`; if its mobile mode is `supported`:
       mobile PT sections, `unstyled` reset, `test/<name>.mobile.e2e.ts`, a "mobile" showcase section, a
       `deviceMode` examples option and a light/dark check in the device preview.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 

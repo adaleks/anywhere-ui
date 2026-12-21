@@ -102,5 +102,8 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Test server-side rendering and client hydration
+        run: npm run test:ssr
+
       - name: Test example interactions
         run: npm run test.examples

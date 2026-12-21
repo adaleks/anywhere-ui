@@ -193,7 +193,11 @@ export class RadioGroup implements ComponentInterface {
         aria-labelledby={label ? labelId : null}
         onClick={this.onClick}
         name={name}
-      ></Host>
+      >
+        {/* the radio buttons are its light DOM children: render them through a
+            slot, or the server renderer marks them as unassigned (`hidden`) */}
+        <slot />
+      </Host>
     );
   }
 }

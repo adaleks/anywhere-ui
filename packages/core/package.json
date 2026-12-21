@@ -33,6 +33,7 @@
   "homepage": "https://adaleks.github.io/anywhere-ui-showcase-production",
   "files": [
     "dist/",
+    "hydrate/",
     "loader/"
   ],
   "scripts": {

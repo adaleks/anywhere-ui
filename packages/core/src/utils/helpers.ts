@@ -38,6 +38,17 @@ export const renderHiddenInput = (
   }
 };
 
+/**
+ * The first direct child of `host` that matches `selector`. Use it instead of
+ * `host.querySelector(":scope > …")`: the server renderer (`hydrate`) does not
+ * support `:scope`, and these lookups run while a component loads.
+ */
+export const directChild = <T extends Element = HTMLElement>(
+  host: Element,
+  selector: string
+): T | null =>
+  (Array.from(host.children).find((child) => child.matches(selector)) as T | undefined) ?? null;
+
 export const hasShadowDom = (el: HTMLElement) => {
   return !!el.shadowRoot && !!(el as any).attachShadow;
 };

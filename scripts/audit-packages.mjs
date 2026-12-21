@@ -93,10 +93,25 @@ if (existsSync(manifestPath)) {
   const leaked = entries.filter((entry) => entry.includes("app-showcase"));
   if (leaked.length) problems.push(`core: dist/collection contains ${leaked.length} showcase component(s)`);
 
+  // The server-side rendering module (`@anywhere-ui/core/hydrate`) is published
+  // and, like the bindings, holds only the public components.
+  const hydratePath = "packages/core/hydrate/index.mjs";
+  if (!existsSync(hydratePath)) {
+    problems.push("core: hydrate/index.mjs is missing; the production build writes it (dist-hydrate-script)");
+  } else {
+    const hydrate = readFileSync(hydratePath, "utf8");
+    const showcase = [...new Set(hydrate.match(/["'](app-[a-z-]+|[a-z-]+-demo)["']/g) ?? [])];
+    if (showcase.length) problems.push(`core: hydrate contains showcase component(s) ${showcase.slice(0, 5).join(", ")}`);
+  }
+  if (!(core.files ?? []).includes("hydrate/")) problems.push('core: package.json "files" must include "hydrate/"');
+
   // Size budget of the published core package (`npm pack --dry-run`). Measured after
   // #286/#287/#294 at 1.20 MB tarball, 7.58 MB unpacked and 589 files, plus ~15% headroom.
+  // #309 adds the server-side rendering module (`hydrate/`, CJS + ESM with the
+  // component styles inlined; only servers load it): 2.14 MB tarball, 12.46 MB
+  // unpacked, 596 files, plus ~15% headroom.
   // Raise it deliberately, in the PR that needs it and with the reason in the PR text.
-  const budget = { size: 1.4, unpackedSize: 8.7, entryCount: 680 };
+  const budget = { size: 2.5, unpackedSize: 14.3, entryCount: 690 };
   // run npm's own CLI through node (npm_execpath is set by npm run), so no shell is needed on Windows
   const packArgs = ["pack", "--dry-run", "--json", "--ignore-scripts"];
   const npmCli = process.env.npm_execpath;
