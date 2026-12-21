@@ -1,5 +1,34 @@
 # Changelog
 
+## [v0.11.0](https://github.com/adaleks/anywhere-ui/tree/v0.11.0) (21/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- Keep showcase components out of the published packages [#286](https://github.com/adaleks/anywhere-ui/issues/286)
+- Drop the ES5 build and add a package size budget [#287](https://github.com/adaleks/anywhere-ui/issues/287)
+- Mobile mode: Checkbox, RadioButton, InputSwitch and InputNumber [#289](https://github.com/adaleks/anywhere-ui/issues/289)
+- Mobile mode: SelectButton, ToggleButton and Slider [#290](https://github.com/adaleks/anywhere-ui/issues/290)
+- Mobile mode: Listbox and MultiSelect bottom sheet [#291](https://github.com/adaleks/anywhere-ui/issues/291)
+- Mobile mode: AutoComplete full-screen search [#292](https://github.com/adaleks/anywhere-ui/issues/292)
+- Mobile mode: DatePicker bottom sheet [#293](https://github.com/adaleks/anywhere-ui/issues/293)
+- Replace lodash with small local helpers [#294](https://github.com/adaleks/anywhere-ui/issues/294)
+- Examples: full-width playground for cross-framework parity testing [#300](https://github.com/adaleks/anywhere-ui/issues/300)
+- Listbox: ARIA listbox pattern and keyboard navigation [#306](https://github.com/adaleks/anywhere-ui/issues/306)
+- Angular: standalone, provideAnywhereUI(), zoneless and Signal Forms support [#307](https://github.com/adaleks/anywhere-ui/issues/307)
+- Mobile sheet: drag to resize between the initial and the full height [#318](https://github.com/adaleks/anywhere-ui/issues/318)
+
+ **Fixed Bugs:**
+
+- Angular: AnywhereUiModule declares only 18 of the 42 generated proxies [#302](https://github.com/adaleks/anywhere-ui/issues/302)
+- Angular: proxy @Output emitters never emit [#303](https://github.com/adaleks/anywhere-ui/issues/303)
+- ConfirmDialog has no styleClass/anyStyle and Badge has no dot prop, but the examples offer them [#304](https://github.com/adaleks/anywhere-ui/issues/304)
+- Button: :host height 100% stretches the button inside flex parents [#305](https://github.com/adaleks/anywhere-ui/issues/305)
+- Config, device mode and toast are not shared between the lazy and dist/components builds [#310](https://github.com/adaleks/anywhere-ui/issues/310)
+- Svelte wrappers drop the initial value of props they do not list [#312](https://github.com/adaleks/anywhere-ui/issues/312)
+- Examples: the picked DatePicker date is cleared in the React and Svelte chapters [#315](https://github.com/adaleks/anywhere-ui/issues/315)
+
+---
+
 ## [v0.10.0](https://github.com/adaleks/anywhere-ui/tree/v0.10.0) (19/12/2026)
 
  **Implemented New Features and Enhancements:**
