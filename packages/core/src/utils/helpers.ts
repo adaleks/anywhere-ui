@@ -1,41 +1,37 @@
+import { Build } from "@stencil/core";
 declare const __zone_symbol__requestAnimationFrame: any;
 declare const requestAnimationFrame: any;
 
 export type Attributes = { [key: string]: any };
 
 /**
- * This method is used to add a hidden input to a host element that contains
- * a Shadow DOM. It does not add the input inside of the Shadow root which
- * allows it to be picked up inside of forms. It should contain the same
- * values as the host element.
+ * Hands a form control's value to its `<form>` through `ElementInternals`: the
+ * component is a form-associated custom element (`formAssociated: true` with
+ * `@AttachInternals()`). Nothing is added to the light DOM, which a framework
+ * (React, Vue, Angular, Svelte) owns and compares while it hydrates a
+ * server-rendered page. The entry is submitted under `name`, like a native
+ * input, and left out while the control is disabled or has no name.
  *
- * @param always Add a hidden input even if the container does not use Shadow
- * @param container The element where the input will be added
- * @param name The name of the input
- * @param value The value of the input
- * @param disabled If true, the input is disabled
+ * @param internals The component's `ElementInternals`
+ * @param name The form field name
+ * @param value The submitted value
+ * @param disabled If true, the control is left out of the form data
  */
-export const renderHiddenInput = (
-  always: boolean,
-  container: HTMLElement,
-  name: string,
+export const setFormValue = (
+  internals: ElementInternals | undefined,
+  name: string | undefined | null,
   value: string | undefined | null,
   disabled: boolean
 ) => {
-  if (always || hasShadowDom(container)) {
-    let input = container.querySelector(
-      "input.aux-input"
-    ) as HTMLInputElement | null;
-    if (!input) {
-      input = container.ownerDocument!.createElement("input");
-      input.type = "hidden";
-      input.classList.add("aux-input");
-      container.appendChild(input);
-    }
-    input.disabled = disabled;
-    input.name = name;
-    input.value = value || "";
+  // the server renderer has no forms; jsdom has no `setFormValue`
+  if (!Build.isBrowser || typeof internals?.setFormValue !== "function") return;
+  if (disabled || !name) {
+    internals.setFormValue(null);
+    return;
   }
+  const entry = new FormData();
+  entry.append(name, value ?? "");
+  internals.setFormValue(entry);
 };
 
 /**

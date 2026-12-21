@@ -149,6 +149,26 @@ list. Escape or Alt+Arrow Up closes either panel and returns the focus to the fi
 in a Dropdown list selects and closes. The active option carries the `any-listbox-item-focus` class
 and the `focused` state in the item's Pass Through context, so `unstyled` themes can draw it.
 
+## Forms
+
+The form controls (Checkbox, InputSwitch, ToggleButton, RadioGroup, Slider, SelectButton,
+Dropdown, MultiSelect, Listbox, AutoComplete) are form-associated custom elements: inside a
+`<form>` they submit their value under their `name`, like native inputs, and appear in
+`new FormData(form)`. A disabled control, or one in a disabled `<fieldset>`, is left out. The value
+reaches the form through `ElementInternals`, so the components add nothing to their light DOM.
+InputText, InputNumber and InputTextarea render a native input and submit it directly.
+
+```html
+<form id="profile">
+  <any-checkbox name="newsletter" value="yes" label="Newsletter"></any-checkbox>
+  <any-slider name="volume" value="40"></any-slider>
+</form>
+<script>
+  const data = new FormData(document.getElementById("profile"));
+  console.log(data.get("newsletter"), data.get("volume")); // "" (unchecked), "40"
+</script>
+```
+
 ## Global configuration
 
 Use `setupConfig` before rendering to configure ripple effects, global unstyled mode and global

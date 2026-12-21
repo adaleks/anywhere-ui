@@ -1,6 +1,9 @@
 import { describe, it, expect, render } from "@stencil/vitest";
 import "../select-button";
 import "../../toggle-button/toggle-button";
+import { formValue, recordFormValues } from "../../../utils/test/form";
+
+recordFormValues();
 
 const OPTIONS = [
   { label: "Day", value: "day" },
@@ -27,7 +30,9 @@ describe("any-select-button", () => {
     expect(items.map((item) => item.checked)).toEqual([false, true, false]);
     expect(items.map((item) => item.anyTabIndex)).toEqual([-1, 0, -1]);
     expect(items[2].disabled).toBe(true);
-    expect(root.querySelector<HTMLInputElement>("input.aux-input").value).toBe("week");
+    expect(formValue(root, root.name)).toBe("week");
+    // the value reaches the form through ElementInternals, not a light DOM input
+    expect(root.querySelector("input")).toBeNull();
   });
 
   it("selects a single value and clears it only with allowEmpty", async () => {
@@ -91,7 +96,7 @@ describe("any-select-button", () => {
     clickOption(root, 1);
     await waitForChanges();
     expect(root.value).toEqual(["Bold"]);
-    expect(root.querySelector<HTMLInputElement>("input.aux-input").value).toBe("Bold");
+    expect(formValue(root, root.name)).toBe("Bold");
 
     await setProps({ allowEmpty: false });
     clickOption(root, 0);

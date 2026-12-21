@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Element,
   Event,
@@ -13,7 +14,7 @@ import {
 import { config } from "../../global/config";
 import { findAndReplaceInnerHtml, get } from "../../utils/utils";
 import { isEqual } from "../../utils/lang";
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
@@ -45,11 +46,15 @@ const autocompleteIds = { current: 0 };
  */
 @Component({
   tag: "any-autocomplete",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "autocomplete.scss",
   shadow: true,
 })
 export class AnyAutocomplete {
   @Element() element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   /** Suggestions shown in the overlay. */
   @Prop() options: any[] = [];
@@ -575,9 +580,8 @@ export class AnyAutocomplete {
     const panelId = `${this.inputId}-panel`;
     const header = this.header ?? (this.placeholder || "Search");
 
-    renderHiddenInput(
-      true,
-      this.element,
+    setFormValue(
+      this.internals,
       this.name,
       this.value === null || this.value === undefined ? "" : String(this.value),
       this.disabled

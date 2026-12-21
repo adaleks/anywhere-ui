@@ -9,7 +9,6 @@ import {
   EventEmitter,
   Listen,
 } from "@stencil/core";
-import Clusterize from "clusterize.js";
 import { getRows, uuid, scrollStop } from "../../utils/utils";
 import { config } from "../../global/config";
 import {
@@ -301,7 +300,7 @@ export class AnyVirtualScroller {
       this.itemElemClass
     );
     // initialilze Clusterize after worker get back prepared rows data
-    this.initClusterize();
+    await this.initClusterize();
     // ok. now get rest of rows and update Clusterize
     this.rows = await getRows(
       this.itemTag,
@@ -335,7 +334,11 @@ export class AnyVirtualScroller {
     );
   }
 
-  initClusterize(): void {
+  async initClusterize(): Promise<void> {
+    // Clusterize.js touches `document` as soon as its module is evaluated, so it
+    // is loaded here, in the browser, and not with the component: importing
+    // `dist/components` in Node (React server components, SSR) stays safe.
+    const { default: Clusterize } = await import("clusterize.js");
     this.clusterize = new Clusterize({
       rows: this.rows,
       scrollElem: this.element.querySelector(

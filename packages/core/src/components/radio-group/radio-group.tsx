@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   ComponentInterface,
   Element,
@@ -21,13 +22,15 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
-// import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 
 /**
  * @part root - The radio group host.
  */
 @Component({
   tag: "any-radio-group",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "radio-group.scss",
   // shadow: true,
 })
@@ -37,6 +40,8 @@ export class RadioGroup implements ComponentInterface {
   private label?: HTMLElement | null;
 
   @Element() element!: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   /**
    * If `true`, the radios can be deselected.
@@ -164,6 +169,12 @@ export class RadioGroup implements ComponentInterface {
 
   render() {
     const { name, labelId, label } = this;
+    setFormValue(
+      this.internals,
+      name,
+      this.value === null || this.value === undefined ? "" : String(this.value),
+      false
+    );
     const rootPT = splitPT(
       getPT(
         "radio-group",

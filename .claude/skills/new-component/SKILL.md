@@ -31,7 +31,10 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
   (see `utils/pt.ts` `getPT/splitPT/classNames/mergeStyles`, `utils/styles.ts applyShadowStyles`).
 - Form controls also get: `value` (mutable) + `valueChange`, `disabled`, `readonly`, `required`,
   `invalid`, `helperText`, `name`, `inputId`, `aOnFocus`/`aOnBlur`; wire `aria-invalid` and
-  `aria-describedby`; render the hidden input (`utils/helpers renderHiddenInput`).
+  `aria-describedby`; make it form-associated (`formAssociated: true`, `@AttachInternals()
+  internals`, `setFormValue(this.internals, name, value, disabled)` from `utils/helpers` in
+  `render()`) and add it to `utils/test/form-associated.e2e.ts`; never append elements to the host's
+  light DOM.
 - **Disabled means disabled end-to-end**: block opening, selection, keyboard, clear and public methods.
 - Anchored panels → `any-overlay` with `showAnimation="fadeScaleIn"` / `hideAnimation="fadeScaleOut"`.
   Modal surfaces → `OverlayController` / `overlayStack` (`utils/overlay.ts`).

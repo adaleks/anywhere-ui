@@ -189,7 +189,16 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `utils/overlay.ts` does) or in lifecycle code that only runs in the browser; never use `:scope`
   in a selector that runs while a component loads (use `directChild()` from `utils/helpers`); a
   component without shadow DOM that has light DOM children must render a `<slot />`, or the server
-  marks the children `hidden`. `npm run test:ssr` guards all of this.
+  marks the children `hidden`. Never add elements to a shadow component's light DOM (the page or a
+  framework owns it and compares it while hydrating: React reported a mismatch for the old hidden
+  form input), and keep every `dist/components` module importable in plain Node (load a library
+  that touches `document` at import time with a dynamic `import()` in browser-only code, as
+  VirtualScroller does with Clusterize.js). `npm run test:ssr` guards all of this.
+- **Form controls are form-associated**: `formAssociated: true`, `@AttachInternals() internals`,
+  and `setFormValue(this.internals, name, value, disabled)` from `utils/helpers` in `render()`; the
+  entry is submitted under the `name` prop and left out while disabled. Specs read it with
+  `recordFormValues()`/`formValue()` from `utils/test/form.ts` (jsdom has no `setFormValue`);
+  `utils/test/form-associated.e2e.ts` checks real `FormData`.
 - Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in
   `vueComponentModels` in `stencil.config.ts` and must match the emitted event name (`valueChange`)
   and target prop (`value` / `checked`).

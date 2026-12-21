@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Element,
   Event,
@@ -13,7 +14,7 @@ import {
 import Iconify from "@iconify/iconify";
 import { config } from "../../global/config";
 import { loadIcons } from "../../utils/load-icons";
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
@@ -45,11 +46,15 @@ export interface ToggleButtonChangeEvent {
  */
 @Component({
   tag: "any-toggle-button",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "toggle-button.scss",
   shadow: true,
 })
 export class AnyToggleButton {
   @Element() element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   /** Whether the button is on. */
   @Prop({ mutable: true }) checked: boolean = false;
@@ -166,8 +171,7 @@ export class AnyToggleButton {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasDefaultSlot = Array.from(this.element.childNodes).some(
       (node) =>
-        (node.nodeType === Node.ELEMENT_NODE && !(node as Element).hasAttribute("slot") &&
-          !(node as Element).classList.contains("aux-input")) ||
+        (node.nodeType === Node.ELEMENT_NODE && !(node as Element).hasAttribute("slot")) ||
         (node.nodeType === Node.TEXT_NODE && !!node.textContent.trim())
     );
   }
@@ -244,7 +248,7 @@ export class AnyToggleButton {
     const helperPT = splitPT(getPT("toggle-button", "helper", this.pt, ptContext, globalPT));
 
     if (icon !== this.renderedIcon) this.renderedIcon = null;
-    renderHiddenInput(true, this.element, this.name, checked ? "true" : "", this.disabled);
+    setFormValue(this.internals, this.name, checked ? "true" : "", this.disabled);
 
     return (
       <Host

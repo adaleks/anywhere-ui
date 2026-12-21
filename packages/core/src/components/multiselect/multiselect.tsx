@@ -1,4 +1,5 @@
 import {
+  AttachInternals,
   Component,
   Element,
   Event,
@@ -13,7 +14,7 @@ import {
 } from "@stencil/core";
 import { loadIcons } from "../../utils/load-icons";
 import Iconify from "@iconify/iconify";
-import { renderHiddenInput } from "../../utils/helpers";
+import { setFormValue } from "../../utils/helpers";
 import { isEmpty } from "../../utils/lang";
 import { ObjectUtils } from "../../utils/objectutils";
 import { config } from "../../global/config";
@@ -68,6 +69,8 @@ const parseValue = (value: any) => {
  */
 @Component({
   tag: "any-multiselect",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   styleUrl: "multiselect.scss",
   shadow: true,
 })
@@ -83,6 +86,9 @@ export class AnyMultiselect {
   // private hasSelectedItemSlot: boolean;
 
   @Element() private element: HTMLElement;
+
+
+  @AttachInternals() internals: ElementInternals;
 
   private isUnstyled = false;
 
@@ -828,13 +834,7 @@ export class AnyMultiselect {
       options,
     } = this;
 
-    renderHiddenInput(
-      true,
-      element,
-      name,
-      value ? parseValue(value) : "",
-      disabled
-    );
+    setFormValue(this.internals, name, value ? parseValue(value) : "", disabled);
 
     const ptContext = {
       props: this,

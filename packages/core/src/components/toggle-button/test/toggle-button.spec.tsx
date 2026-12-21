@@ -1,5 +1,8 @@
 import { describe, it, expect, render } from "@stencil/vitest";
 import "../toggle-button";
+import { formValue, recordFormValues } from "../../../utils/test/form";
+
+recordFormValues();
 
 describe("any-toggle-button", () => {
   it("renders the off state as an unpressed button", async () => {
@@ -9,7 +12,7 @@ describe("any-toggle-button", () => {
     expect(button.getAttribute("aria-pressed")).toBe("false");
     expect(button.getAttribute("type")).toBe("button");
     expect(root.shadowRoot.querySelector(".any-togglebutton-label").textContent).toBe("No");
-    expect(root.querySelector<HTMLInputElement>("input.aux-input").value).toBe("");
+    expect(formValue(root, root.name)).toBe("");
   });
 
   it("toggles on click and emits valueChange", async () => {
@@ -29,9 +32,7 @@ describe("any-toggle-button", () => {
     expect(button.getAttribute("aria-pressed")).toBe("true");
     expect(button.classList.contains("any-togglebutton-checked")).toBe(true);
     expect(root.shadowRoot.querySelector(".any-togglebutton-label").textContent).toBe("Bold on");
-    const hidden = root.querySelector<HTMLInputElement>("input.aux-input");
-    expect(hidden.name).toBe("bold");
-    expect(hidden.value).toBe("true");
+    expect(formValue(root, "bold")).toBe("true");
 
     button.click();
     await waitForChanges();
