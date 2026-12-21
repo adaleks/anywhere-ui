@@ -110,8 +110,8 @@ This also applies to small or generated changes (changelog refreshes, version bu
   the tag, commit `CHANGELOG.md` and `gh release create`.
 - Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
   version follow `@anywhere-ui/core`.
-- `0.9.0` is released (tag `v0.9.0`, all packages on npm `latest`). The next release is `0.10.0`
-  (mobile mode foundation); 0.11.0 and 0.12.0 roll the mobile mode out, 1.0.0 freezes the API and makes
+- `0.11.0` is released (tag `v0.11.0`, all packages on npm `latest`). The next release is `0.12.0`
+  (mobile rollout continued, output target upgrades and SSR); 1.0.0 freezes the API and makes
   `deviceMode: "auto"` the default.
 - GitHub release titles use the `AnywhereUI <version>` form (for example `AnywhereUI 0.9.0`), not the raw tag.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
