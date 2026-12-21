@@ -24,6 +24,13 @@
 |      | The default slot |
 
 
+## Shadow Parts
+
+| Part        | Description |
+| ----------- | ----------- |
+| `"any-ink"` |             |
+
+
 ## Dependencies
 
 ### Depends on

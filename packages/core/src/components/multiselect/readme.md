@@ -100,6 +100,14 @@ Type: `Promise<void>`
 | `"selectedItem"` | Custom content for the chip of a selected option. |
 
 
+## Shadow Parts
+
+| Part        | Description |
+| ----------- | ----------- |
+| `"any-ink"` |             |
+| `"chip"`    |             |
+
+
 ## CSS Custom Properties
 
 | Name                          | Description                                                                                                                |

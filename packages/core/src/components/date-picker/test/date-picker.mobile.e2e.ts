@@ -274,10 +274,11 @@ test.describe("any-date-picker mobile", () => {
 
   test("an inline calendar gets touch-sized days and keeps its own footer", async ({ page }) => {
     await setup(page, "inline");
-    expect((await day(page, 15).boundingBox())!.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
+    // poll: the mobile styles apply once the device mode reaches the inline panel
+    await expect.poll(async () => (await day(page, 15).boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(TOUCH_TARGET);
     await expect(page.locator("#date .any-date-picker-panel .any-date-picker-footer")).toHaveCount(1);
     await day(page, 15).tap();
-    expect(await values(page)).toEqual([new Date(2024, 5, 15).toDateString()]);
+    await expect.poll(() => values(page)).toEqual([new Date(2024, 5, 15).toDateString()]);
   });
 
   test("Pass Through reaches the sheet and unstyled drops the touch styling", async ({ page }) => {

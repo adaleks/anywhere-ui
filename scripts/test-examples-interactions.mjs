@@ -20,7 +20,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../packages/examples/dist-examples");
 // Each entry is a chapter path; Angular runs twice: the standalone setup
 // (provideAnywhereUI) and an NgModule app (AnywhereUiModule.forRoot()).
-const frameworks = ["vanilla", "react", "vue", "angular", "angular/?ngmodule", "svelte"];
+const frameworks = ["vanilla", "react", "react/?native", "vue", "angular", "angular/?ngmodule", "svelte"];
 const failures = [];
 const types = {
   ".html": "text/html; charset=utf-8",

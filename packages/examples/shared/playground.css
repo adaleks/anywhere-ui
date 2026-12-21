@@ -177,8 +177,10 @@ app-root {
 
 .pg-select {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 0.4rem;
+  min-width: 0;
   color: var(--pg-faint);
   font-size: 0.72rem;
   font-weight: 600;
@@ -202,7 +204,15 @@ app-root {
   letter-spacing: normal;
 }
 
-.pg-select select { padding: 0.3rem 0.45rem; }
+/* The toolbar selects shrink (down to a readable width) instead of pushing
+   the topbar wider than the window when a chapter adds the Binding select. */
+.pg-select select {
+  width: 100%;
+  min-width: 5.5rem;
+  max-width: 11rem;
+  padding: 0.3rem 0.45rem;
+  text-overflow: ellipsis;
+}
 
 :is(.pg-select select, .pg-inspector :is(select, input, textarea), .pg-search):focus-visible {
   outline: 2px solid var(--accent);
@@ -210,6 +220,7 @@ app-root {
 }
 
 .pg-version {
+  white-space: nowrap;
   color: var(--pg-faint);
   font-family: var(--pg-mono);
   font-size: 0.75rem;
@@ -743,7 +754,11 @@ app-root {
   }
 
   .pg-pane { max-height: none; overflow: visible; }
+}
+
+@media (max-width: 1400px) {
   .pg-toolbar .pg-select span { display: none; }
+  .pg-brand-sub { display: none; }
 }
 
 @media (max-width: 900px) {
@@ -771,7 +786,9 @@ app-root {
   .pg-nav-open .pg-sidebar { transform: none; }
 }
 
-@media (max-width: 640px) {
+/* With the sidebar behind the menu button, the topbar wraps: the framework
+   tabs take their own row, so the toolbar never pushes the page wider. */
+@media (max-width: 900px) {
   .pg-topbar {
     flex-wrap: wrap;
     height: auto;
@@ -782,6 +799,9 @@ app-root {
   .pg-shell { grid-template-rows: auto minmax(0, 1fr); }
   .pg-frameworks { order: 3; width: 100%; overflow-x: auto; }
   .pg-toolbar { flex-wrap: wrap; }
+}
+
+@media (max-width: 640px) {
   .pg-stage { padding: 1rem 0.75rem; }
   .pg-canvas { padding: 1.25rem 0.75rem; }
   .control { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }

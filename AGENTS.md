@@ -199,7 +199,11 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `dist-custom-elements` output target with `generateTypeDeclarations: true`. Generated wrappers import
   `@stencil/react-output-target/runtime`, so that package must be a dependency of `packages/react`, and
   the React tsconfig needs `"moduleResolution": "bundler"`.
-- `@stencil/vue-output-target@0.15` → `vueOutputTarget({ componentCorePackage, proxiesFile, componentModels })`.
+- `@stencil/vue-output-target@0.15` → `vueOutputTarget({ componentCorePackage, proxiesFile, componentModels,
+  includeImportCustomElements: true, customElementsDir: "dist/components" })`: every wrapper imports and
+  defines its element from `dist/components` (like Angular and React), so no lazy loader runs and the
+  `AnywhereUIVue` plugin only applies the config. The Vue examples app relies on this (it does not call
+  `defineCustomElements()`).
   Generated proxies import `@stencil/vue-output-target/runtime` and `vue-router` types, so both are
   dependencies of `packages/vue` (vue-router is a peer of the output target).
 - `@stencil/angular-output-target@1.6` → `angularOutputTarget({ componentCorePackage, directivesProxyFile,
@@ -209,6 +213,10 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `AnywhereUiModule` (hand-written) imports and re-exports `DIRECTIVES` plus the value accessors;
   `provideAnywhereUI()` is the standalone setup. The generated `@Output`s are never emitted on
   purpose: emitting would call `(event)` template handlers twice.
+- `@stencil/types-output-target@1.x` → `typesOutputTarget({ svelteTypesPath, reactTypesPath })`: the Svelte
+  element types for `packages/svelte` and `dist/types/react-native-types.d.ts`, the JSX types for using the
+  `any-*` tags directly in React 19 (documented in the React README; core has no `exports` map, so apps
+  import the file by its `dist/types` path from a `.d.ts` file).
 - **Page-wide runtime state**: the lazy `dist` build and `dist/components` each bundle their own copy
   of the core modules, and apps can load both (`setDeviceMode` from `@anywhere-ui/core` with the
   React/Angular/Svelte wrappers). The global config, the device-mode listeners and the `toast`

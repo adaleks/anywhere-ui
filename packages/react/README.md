@@ -101,6 +101,58 @@ Custom events are exposed as `on<EventName>` props, for example:
 
 The event payload is available on `event.detail`.
 
+## React 19 without the wrappers
+
+React 19 passes objects, arrays and functions to custom elements as properties and listens to their
+custom events, so the `any-*` tags also work directly in JSX. `@anywhere-ui/core` ships the JSX types
+for them; only `@anywhere-ui/core` is needed.
+
+1. Define the elements before the first render. Import them from `dist/components`, so the bundle
+   contains only the components you use (or call `defineCustomElements()` from the same folder to
+   register all of them):
+
+   ```tsx
+   import { defineCustomElement as defineDropdown } from "@anywhere-ui/core/dist/components/any-dropdown.js";
+   import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+
+   defineDropdown();
+   ```
+
+2. Add the JSX types once, in a `.d.ts` file of your app (for example `src/anywhere-ui.d.ts`; a
+   `.d.ts` file keeps the import out of the JavaScript bundle):
+
+   ```ts
+   import "@anywhere-ui/core/dist/types/react-native-types";
+   ```
+
+3. Use the tags. Event props are `on` plus the exact event name (`onvalueChange`, `onaOnClick`),
+   because React 19 listens to the name as written:
+
+   ```tsx
+   import type { AnyDropdownCustomEvent } from "@anywhere-ui/core";
+
+   const cities = [{ name: "Rome", code: "RM" }, { name: "Paris", code: "PRS" }];
+
+   export function CityPicker() {
+     const [city, setCity] = React.useState<string | null>(null);
+     return (
+       <any-dropdown
+         options={cities}
+         optionLabel="name"
+         optionValue="code"
+         value={city}
+         onvalueChange={(event: AnyDropdownCustomEvent<any>) => setCity(event.detail.value)}
+       />
+     );
+   }
+   ```
+
+Prefer the wrappers when you support React 18 (it sets every prop as a string attribute on custom
+elements), want the `onValueChange`-style event names, or call component methods through refs with
+typed wrapper components. The wrappers and the plain tags can be mixed in one app. The
+[React examples](https://adaleks.github.io/anywhere-ui-examples-production/react/?native) run every
+component both ways (`?native` switches to the plain tags).
+
 ## License
 
 MIT © [Adaleks Technology](https://github.com/adaleks)

@@ -82,12 +82,13 @@ InputNumber is a component for numeric input, allowing users to input numeric va
 
 ## Shadow Parts
 
-| Part            | Description                   |
-| --------------- | ----------------------------- |
-| `"buttonGroup"` | The stacked button group.     |
-| `"downButton"`  | The decrement button wrapper. |
-| `"root"`        | The component root.           |
-| `"upButton"`    | The increment button wrapper. |
+| Part              | Description                   |
+| ----------------- | ----------------------------- |
+| `"any-inputtext"` |                               |
+| `"buttonGroup"`   | The stacked button group.     |
+| `"downButton"`    | The decrement button wrapper. |
+| `"root"`          | The component root.           |
+| `"upButton"`      | The increment button wrapper. |
 
 
 ## CSS Custom Properties

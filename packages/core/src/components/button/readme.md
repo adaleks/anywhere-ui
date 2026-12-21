@@ -79,6 +79,7 @@ Type: `Promise<void>`
 | -------------------- | ------------------------------- |
 | `"any-button"`       | The native button element.      |
 | `"any-button-label"` | The label element.              |
+| `"any-ink"`          |                                 |
 | `"badge"`            | The badge element.              |
 | `"content"`          | The custom content span.        |
 | `"icon"`             | The icon element.               |

@@ -223,12 +223,20 @@ export const config: Config = {
             proxiesFile: "../vue/src/proxies.ts",
             componentModels: vueComponentModels,
             excludeComponents: ["any-overlay"],
+            // Wrappers import and define their own element from `dist/components`
+            // (like the Angular and React bindings): apps bundle only the components
+            // they use and no lazy loader runs.
+            includeImportCustomElements: true,
+            customElementsDir: "dist/components",
           }),
           reactOutputTarget({
             outDir: "../react/src",
           }),
           typesOutputTarget({
             svelteTypesPath: "../svelte/src/lib/svelte-native-types.d.ts",
+            // JSX types for using the `any-*` tags directly in React 19 (no wrappers):
+            // `import "@anywhere-ui/core/dist/types/react-native-types";`
+            reactTypesPath: "dist/types/react-native-types.d.ts",
           }),
         ]),
   ],

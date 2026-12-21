@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc -p . && vite build",
     "preview": "vite preview",
     "predev": "node ../../../scripts/sync-example-shared.mjs",
     "prebuild": "node ../../../scripts/sync-example-shared.mjs"
