@@ -1,7 +1,7 @@
 {
   "name": "@anywhere-ui/example-vue",
   "private": true,
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "AnywhereUI Vue bindings example",
   "type": "module",
   "scripts": {
