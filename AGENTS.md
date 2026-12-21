@@ -62,6 +62,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
 | `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
+| `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js) and checks the server HTML, the page without JavaScript, hydration and events |
 | `npm run generate`                 | Scaffold a component (bash script, needs bash)                                |
 
 Root scripts intentionally use **npm workspaces**, not `lerna run`: `lerna run start` starts the
@@ -128,7 +129,8 @@ This also applies to small or generated changes (changelog refreshes, version bu
 - `packages/core/src/doc/docs.json` (contains build timestamp + compiler versions, so every build dirties it)
 - `packages/core/src/components/**/readme.md`
 - `packages/angular/projects/anywhere-ui/src/lib/directives/proxies.ts` + `directives/index.ts` (`DIRECTIVES`)
-- `packages/react/src/components.ts`
+- `packages/react/src/components.ts` + `components.server.ts` (the React server wrappers; the
+  hand-written `next.ts` and `next-client.ts` next to them are the `/next` and `/next-client` entries)
 - `packages/vue/src/proxies.ts`
 
 Change the component sources or `stencil.config.ts` and rebuild instead. `src/components.d.ts` lists
@@ -218,6 +220,15 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `dist-custom-elements` output target with `generateTypeDeclarations: true`. Generated wrappers import
   `@stencil/react-output-target/runtime`, so that package must be a dependency of `packages/react`, and
   the React tsconfig needs `"moduleResolution": "bundler"`.
+- React SSR: `reactOutputTarget` also gets `hydrateModule: "@anywhere-ui/core/hydrate"` and
+  `clientModule: "@anywhere-ui/react/next-client"`, which generates `components.server.ts`.
+  `@anywhere-ui/react/next` (`next.ts`) re-exports it plus VirtualScroller
+  (`excludeServerSideRenderingFor`). The custom elements are defined when the wrappers load, before
+  React hydrates, so a component that renders into its light DOM would make React report a
+  mismatch: `next-client.ts` wraps the `scoped` components (InputText, InputNumber, InputTextarea
+  keep the server markup through `dangerouslySetInnerHTML`; VirtualScroller renders after
+  hydration). A new `scoped` component needs an entry there (`audit:packages` checks it); prefer
+  `shadow: true`.
 - `@stencil/vue-output-target@0.15` → `vueOutputTarget({ componentCorePackage, proxiesFile, componentModels,
   includeImportCustomElements: true, customElementsDir: "dist/components" })`: every wrapper imports and
   defines its element from `dist/components` (like Angular and React), so no lazy loader runs and the
@@ -341,7 +352,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] The component is listed in `src/app/data/mobile-support.js`; if its mobile mode is `supported`:
       mobile PT sections, `unstyled` reset, `test/<name>.mobile.e2e.ts`, a "mobile" showcase section, a
       `deviceMode` examples option and a light/dark check in the device preview.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`, `npm run test:ssr:apps`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 

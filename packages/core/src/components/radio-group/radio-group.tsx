@@ -32,7 +32,10 @@ import { setFormValue } from "../../utils/helpers";
   // submits its value with a surrounding <form> through ElementInternals
   formAssociated: true,
   styleUrl: "radio-group.scss",
-  // shadow: true,
+  // The radio buttons stay light DOM children (slotted): a framework owns them,
+  // and the server sends the group as Declarative Shadow DOM, so hydrating
+  // does not touch the light DOM.
+  shadow: true,
 })
 export class RadioGroup implements ComponentInterface {
   private inputId = `any-rg-${radioGroupIds++}`;
@@ -205,8 +208,6 @@ export class RadioGroup implements ComponentInterface {
         onClick={this.onClick}
         name={name}
       >
-        {/* the radio buttons are its light DOM children: render them through a
-            slot, or the server renderer marks them as unassigned (`hidden`) */}
         <slot />
       </Host>
     );

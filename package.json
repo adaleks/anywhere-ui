@@ -42,7 +42,8 @@
     "audit:svelte": "node scripts/audit-svelte-parity.mjs",
     "test:pt": "node scripts/test-pt-previews.mjs",
     "test.examples": "node scripts/test-examples-interactions.mjs",
-    "test:ssr": "node scripts/test-ssr.mjs"
+    "test:ssr": "node scripts/test-ssr.mjs",
+    "test:ssr:apps": "node scripts/test-ssr-apps.mjs"
   },
   "devDependencies": {
     "grunt": "^1.6.3",
@@ -58,7 +59,8 @@
   "workspaces": {
     "packages": [
       "packages/*",
-      "packages/examples/*"
+      "packages/examples/*",
+      "packages/ssr/*"
     ]
   }
 }

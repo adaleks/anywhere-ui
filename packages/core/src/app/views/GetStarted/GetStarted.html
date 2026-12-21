@@ -92,6 +92,23 @@ export function App() {
     <code>@anywhere-ui/core/dist/components</code> and import the JSX types from
     <code>@anywhere-ui/core/dist/types/react-native-types</code> in a <code>.d.ts</code> file.
   </p>
+  <p>
+    With Next.js (App Router) import the components from <code>@anywhere-ui/react/next</code>: they
+    render on the server as Declarative Shadow DOM and hydrate in the browser.
+  </p>
+  <pre class="language-tsx"><code class="language-tsx">
+// app/page.tsx (a server component)
+import { AnyButton, AnyInputText } from "@anywhere-ui/react/next";
+
+export default function Page() {
+  return (
+    &lt;form&gt;
+      &lt;AnyInputText name="name" label="Name" value="Ada" /&gt;
+      &lt;AnyButton label="Save" /&gt;
+    &lt;/form&gt;
+  );
+}
+  </code></pre>
 
   <h5>Vue</h5>
   <pre class="language-markup"><code class="language-markup">

@@ -233,6 +233,15 @@ export const config: Config = {
           }),
           reactOutputTarget({
             outDir: "../react/src",
+            // `components.server.ts` (exported as `@anywhere-ui/react/next`) renders the
+            // components with the hydrate module inside React server components and
+            // hands them to the client wrappers (`@anywhere-ui/react/next-client`) to hydrate
+            hydrateModule: "@anywhere-ui/core/hydrate",
+            clientModule: "@anywhere-ui/react/next-client",
+            serializeShadowRoot: "declarative-shadow-dom",
+            // renders its rows around the children React passes, so it only renders in
+            // the browser, after hydration (`next-client.ts`)
+            excludeServerSideRenderingFor: ["any-virtual-scroller"],
           }),
           typesOutputTarget({
             svelteTypesPath: "../svelte/src/lib/svelte-native-types.d.ts",

@@ -83,6 +83,7 @@
       "Edit(packages/angular/projects/anywhere-ui/src/lib/directives/proxies.ts)",
       "Edit(packages/angular/projects/anywhere-ui/src/lib/directives/index.ts)",
       "Edit(packages/react/src/components.ts)",
+      "Edit(packages/react/src/components.server.ts)",
       "Edit(packages/vue/src/proxies.ts)",
       "Edit(packages/examples/shared/component-api.js)",
       "Read(.env)"

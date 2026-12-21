@@ -153,6 +153,42 @@ typed wrapper components. The wrappers and the plain tags can be mixed in one ap
 [React examples](https://adaleks.github.io/anywhere-ui-examples-production/react/?native) run every
 component both ways (`?native` switches to the plain tags).
 
+## Server-side rendering (Next.js)
+
+`@anywhere-ui/react/next` has the same components for React server components (the Next.js App
+Router). On the server every component is rendered with `@anywhere-ui/core/hydrate`, shadow
+components as Declarative Shadow DOM, so the HTML Next.js sends already shows them with their
+styles; in the browser they hydrate into the regular wrappers.
+
+```tsx
+// app/layout.tsx
+import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+
+// app/page.tsx (a server component)
+import { AnyButton, AnyCheckbox, AnyInputText } from "@anywhere-ui/react/next";
+
+export default function Page() {
+  return (
+    <form>
+      <AnyInputText name="name" label="Name" value="Ada" />
+      <AnyCheckbox name="terms" label="Accept the terms" checked />
+      <AnyButton label="Save" />
+    </form>
+  );
+}
+```
+
+Client components (`"use client"`) import from `@anywhere-ui/react/next` as well and use state and
+events as usual (`onAOnClick`, `onValueChange`).
+
+- The server only sees attributes: object and array props (`options`, `items`) are applied when the
+  component hydrates.
+- Overlays and modals render closed on the server and open in the browser.
+- VirtualScroller renders in the browser after hydration (it builds its rows around the children
+  you pass).
+- The Next.js smoke app in this repository (`packages/ssr/next`) is built, served and checked in CI
+  by `npm run test:ssr:apps`.
+
 ## License
 
 MIT © [Adaleks Technology](https://github.com/adaleks)

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const packages = [
   ["core", "packages/core"],
@@ -79,6 +79,37 @@ for (const [name, file, pattern] of bindingTags) {
     problems.push(`${name}: ${leaked.length} non-public component(s) in ${file} (${leaked.slice(0, 5).join(", ")}…); run npm run build.core`);
   }
 }
+// React SSR (`@anywhere-ui/react/next`): `next.ts` must offer every wrapper (the
+// generated server wrappers plus the client wrappers of components left out of
+// server rendering), and `next-client.ts` must cover every scoped component,
+// whose light DOM React would otherwise compare while hydrating.
+const read = (file) => (existsSync(file) ? readFileSync(file, "utf8") : "");
+const exported = (source) => [...source.matchAll(/^export const (Any\w+)/gm)].map((match) => match[1]);
+const reactClient = exported(read("packages/react/src/components.ts"));
+const reactServer = new Set(exported(read("packages/react/src/components.server.ts")));
+if (!reactServer.size) problems.push("react: components.server.ts is missing or empty; run npm run build.core");
+const nextEntry = read("packages/react/src/next.ts");
+if (!nextEntry.includes('export * from "./components.server";')) problems.push("react: next.ts must re-export ./components.server");
+const nextClientOnly = new Set(
+  (/export \{([^}]*)\} from "\.\/next-client";/.exec(nextEntry)?.[1] ?? "").split(",").map((name) => name.trim()).filter(Boolean)
+);
+const nextMissing = reactClient.filter((name) => !reactServer.has(name) && !nextClientOnly.has(name));
+if (nextMissing.length) problems.push(`react: next.ts must re-export the client-only wrapper(s) ${nextMissing.join(", ")} from ./next-client`);
+const nextExtra = [...nextClientOnly].filter((name) => reactServer.has(name) || !reactClient.includes(name));
+if (nextExtra.length) problems.push(`react: next.ts re-exports ${nextExtra.join(", ")}, which components.server.ts already exports or which does not exist`);
+const pascal = (tag) => tag.replace(/(^|-)([a-z])/g, (_, __, letter) => letter.toUpperCase());
+const scopedComponents = readdirSync("packages/core/src/components", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => read(`packages/core/src/components/${entry.name}/${entry.name}.tsx`))
+  .map((source) => /@Component\(\s*\{[^}]*?\}\s*\)/s.exec(source)?.[0] ?? "")
+  .filter((decorator) => /\bscoped:\s*true/.test(decorator))
+  .map((decorator) => /\btag:\s*"(any-[a-z0-9-]+)"/.exec(decorator)?.[1])
+  .filter(Boolean)
+  .map(pascal);
+const nextClient = new Set(exported(read("packages/react/src/next-client.ts")));
+const uncovered = scopedComponents.filter((name) => !nextClient.has(name));
+if (uncovered.length) problems.push(`react: next-client.ts must wrap the scoped component(s) ${uncovered.join(", ")}`);
+
 const directives = readFileSync("packages/angular/projects/anywhere-ui/src/lib/directives/index.ts", "utf8");
 const leakedDirectives = [...directives.matchAll(/d\.(\w+)/g)].map((match) => match[1]).filter((name) => !name.startsWith("Any"));
 if (leakedDirectives.length) {
