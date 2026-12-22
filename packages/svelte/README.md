@@ -84,6 +84,64 @@ Every wrapper supports:
 `close()` methods. Overlay animation names are shared (`showAnimation` / `hideAnimation`, default
 `fadeScaleIn` / `fadeScaleOut`).
 
+## Server-side rendering (SvelteKit)
+
+The wrappers render on the server: their string, number and boolean props are written as the
+components' attributes. Add the `handle` hook from `@anywhere-ui/svelte/kit` and every component in
+the page SvelteKit renders comes out with its markup and styles as Declarative Shadow DOM
+(`@anywhere-ui/core/hydrate`), so the page looks right before any JavaScript runs; the components
+hydrate in the browser.
+
+```ts
+// src/hooks.server.ts
+export { handleAnywhereUI as handle } from "@anywhere-ui/svelte/kit";
+
+// or together with your own hooks
+import { sequence } from "@sveltejs/kit/hooks";
+import { handleAnywhereUI } from "@anywhere-ui/svelte/kit";
+
+export const handle = sequence(handleAnywhereUI, myHandle);
+```
+
+Register the elements and load the theme in the root layout (registering does nothing on the
+server):
+
+```svelte
+<!-- src/routes/+layout.svelte -->
+<script lang="ts">
+  import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+  import { setupAnywhereUISvelte } from "@anywhere-ui/svelte";
+
+  let { children } = $props();
+  setupAnywhereUISvelte();
+</script>
+
+{@render children()}
+```
+
+Another server can pass a rendered page through `renderAnywhereUI(html)` from the same entry.
+
+- Object and array props (`options`, `items`, the `value` of a DataTable) reach the components when
+  they hydrate in the browser; overlays and modals render closed on the server.
+- `AnyVirtualScroller` has no shadow DOM and renders its rows into its light DOM, around the item
+  template it gets as a child, which Svelte cannot hydrate: it would render the whole page again.
+  Render it in the browser only (the same goes for a raw `<any-input-text>`, `<any-input-number>` or
+  `<any-input-textarea>` tag with children); the hook logs an `[anywhere-ui]` warning otherwise:
+
+  ```svelte
+  <script lang="ts">
+    import { onMount } from "svelte";
+    let mounted = $state(false);
+    onMount(() => (mounted = true));
+  </script>
+
+  {#if mounted}
+    <AnyVirtualScroller {items} itemSize={32} />
+  {/if}
+  ```
+
+- `@sveltejs/kit` is an optional peer dependency: only the `/kit` entry needs it.
+
 ## Typing the raw custom elements
 
 The wrapper components ship their own prop types. If you also use the raw `any-*` tags in a Svelte

@@ -6,11 +6,11 @@
 // 2. opens the page in Chromium with JavaScript disabled: the server markup
 //    alone must already draw the components;
 // 3. opens it with JavaScript: every component hydrates without console errors
-//    (framework hydration mismatches are console errors) and without rendering
-//    its content twice, and a component wired to framework state reacts to
+//    (framework hydration mismatches are console errors), without rendering
+//    its content twice or being replaced by a fresh client render, and a component wired to framework state reacts to
 //    clicks and typing.
 //
-// `node scripts/test-ssr-apps.mjs next` (or `nuxt`) runs a single app.
+// `node scripts/test-ssr-apps.mjs next` (or `nuxt`, `angular`, `sveltekit`) runs a single app.
 import { execFileSync, spawn } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,6 +58,12 @@ const APPS = {
     dir: "packages/ssr/angular",
     // the Express server reads PORT from the environment
     start: () => [join(repoRoot, "packages/ssr/angular/dist/ssr-angular/server/server.mjs")],
+  },
+  sveltekit: {
+    workspace: "@anywhere-ui/ssr-sveltekit",
+    dir: "packages/ssr/sveltekit",
+    // adapter-node reads PORT (and HOST) from the environment
+    start: () => [join(repoRoot, "packages/ssr/sveltekit/build/index.js")],
   },
 };
 
@@ -140,8 +146,9 @@ try {
         }
       }
       for (const tag of SERVER_COMPONENTS.light) {
-        // the host is followed by the markup the component rendered into it
-        if (!new RegExp(`<${tag}[\\s>][^>]*>(?:<!--[^>]*-->)?\\s*<div[^>]*class="[^"]*\\bany-`).test(html)) {
+        // the host is followed by the markup the component rendered into it (after the
+        // hydration comments of Stencil and of the framework)
+        if (!new RegExp(`<${tag}[\\s>][^>]*>(?:<!--[^>]*-->|\\s)*<div[^>]*class="[^"]*\\bany-`).test(html)) {
           fail(`server HTML has no rendered markup for <${tag}>`);
         }
       }
@@ -171,6 +178,21 @@ try {
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+      // A framework that fails to hydrate may silently throw the server markup away and
+      // render the page again (Svelte does in production): record every component the
+      // page removes while it starts.
+      await page.addInitScript(() => {
+        window.__removedComponents = [];
+        new MutationObserver((records) => {
+          for (const record of records) {
+            for (const node of record.removedNodes) {
+              if (node.nodeType !== 1) continue;
+              const removed = [node, ...node.querySelectorAll("*")].filter((el) => el.localName.startsWith("any-"));
+              window.__removedComponents.push(...removed.map((el) => el.localName));
+            }
+          }
+        }).observe(document, { childList: true, subtree: true });
+      });
       await page.goto(url, { waitUntil: "load" });
       await page
         .waitForFunction(
@@ -191,6 +213,8 @@ try {
           .map((el) => el.tagName.toLowerCase())
       );
       for (const tag of duplicated) fail(`<${tag}> rendered its content twice after hydration`);
+      const removed = await page.evaluate(() => [...new Set(window.__removedComponents)]);
+      if (removed.length) fail(`hydration replaced the server-rendered ${removed.map((tag) => `<${tag}>`).join(", ")}`);
 
       const state = page.locator("#state");
       await page.locator("#increment").click();

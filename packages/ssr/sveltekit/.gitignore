@@ -1,0 +1,3 @@
+# SvelteKit build output and generated files
+build/
+.svelte-kit/

@@ -1,0 +1,23 @@
+{
+  "name": "@anywhere-ui/ssr-sveltekit",
+  "private": true,
+  "version": "0.11.0",
+  "description": "SvelteKit smoke app for AnywhereUI server-side rendering",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node build/index.js"
+  },
+  "dependencies": {
+    "@anywhere-ui/core": "*",
+    "@anywhere-ui/svelte": "*"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/kit": "^3.6.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "svelte": "^5.63.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  }
+}

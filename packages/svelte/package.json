@@ -19,6 +19,10 @@
       "svelte": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./kit": {
+      "types": "./dist/kit.d.ts",
+      "default": "./dist/kit.js"
+    },
     "./native-types": {
       "types": "./dist/svelte-native-types.d.ts"
     },
@@ -28,16 +32,24 @@
     "dist/"
   ],
   "scripts": {
-    "build": "svelte-package -i src/lib -o dist",
+    "build": "node scripts/ssr-metadata.mjs && svelte-package -i src/lib -o dist",
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@anywhere-ui/core": "^0.11.0"
+    "@anywhere-ui/core": "^0.11.0",
+    "esm-env": "^1.2.2"
   },
   "peerDependencies": {
+    "@sveltejs/kit": "^3.0.0",
     "svelte": "^5.0.0"
   },
+  "peerDependenciesMeta": {
+    "@sveltejs/kit": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@sveltejs/kit": "^3.6.0",
     "@sveltejs/package": "^3.0.3",
     "svelte": "^5.63.0",
     "svelte-check": "^4.7.8",

@@ -1,0 +1,67 @@
+<script lang="ts">
+  import { onMount } from "svelte";
+  // The regular `@anywhere-ui/svelte` wrappers: the `handleAnywhereUI` hook
+  // (`hooks.server.ts`) renders the components in the page as Declarative Shadow DOM,
+  // and they hydrate in the browser.
+  import {
+    AnyAccordion,
+    AnyAccordionPanel,
+    AnyBadge,
+    AnyButton,
+    AnyCheckbox,
+    AnyDatePicker,
+    AnyInputText,
+    AnyProgressBar,
+    AnyRadioButton,
+    AnyRadioGroup,
+    AnySkeleton,
+    AnyTabPanel,
+    AnyTabView,
+    AnyTag,
+    AnyVirtualScroller,
+  } from "@anywhere-ui/svelte";
+
+  const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 1}` }));
+
+  let count = $state(0);
+  let name = $state("Ada");
+
+  // the VirtualScroller renders in the browser only (see below)
+  let mounted = $state(false);
+  onMount(() => (mounted = true));
+</script>
+
+<main style="display: grid; gap: 1rem; max-width: 40rem; margin: 2rem auto">
+  <h1>AnywhereUI on SvelteKit</h1>
+  <section data-ssr="static">
+    <AnyButton label="Save" icon="fa-solid:check" />
+    <AnyTag value="Server" />
+    <AnyBadge value="3" />
+    <AnyCheckbox label="Accept the terms" checked={true} />
+    <AnyInputText label="Name" value="Ada" helperText="Rendered on the server" />
+    <AnyProgressBar value={60} />
+    <AnySkeleton width="10rem" height="1rem" />
+    <AnyRadioGroup name="size" value="m">
+      <AnyRadioButton value="s" label="Small" />
+      <AnyRadioButton value="m" label="Medium" />
+    </AnyRadioGroup>
+    <AnyAccordion>
+      <AnyAccordionPanel header="Details">Accordion body</AnyAccordionPanel>
+    </AnyAccordion>
+    <AnyTabView>
+      <AnyTabPanel header="One">First tab</AnyTabPanel>
+      <AnyTabPanel header="Two">Second tab</AnyTabPanel>
+    </AnyTabView>
+    <AnyDatePicker inline={true} placeholder="Date" />
+  </section>
+  <section data-ssr="interactive">
+    <AnyButton id="increment" label={`Clicked ${count}`} onAOnClick={() => count++} />
+    <AnyInputText id="name" label="Name" bind:value={name} />
+    <!-- renders its rows into its light DOM around the item template it gets as a child,
+         which Svelte cannot hydrate: render it in the browser only -->
+    {#if mounted}
+      <AnyVirtualScroller id="rows" items={ROWS} itemSize={32} style="height: 8rem; display: block" />
+    {/if}
+    <p id="state">count={count} name={name}</p>
+  </section>
+</main>

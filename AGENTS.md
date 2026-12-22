@@ -36,7 +36,10 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
   component and only the `www` output target (deployed to GitHub Pages).
 - `packages/core/src/themes/` — SCSS themes; `src/global/` — global script.
 - `packages/core/hydrate/` — the server-side rendering module (`dist-hydrate-script`, production
-  builds only; git-ignored, published as `@anywhere-ui/core/hydrate`).
+  builds only; git-ignored, published as `@anywhere-ui/core/hydrate`). Core's `package.json` has an
+  `exports` map (`.`, `./hydrate`, `./loader`, `./dist/components`, the React JSX types and `./*` for
+  every other file) because Node's ES module resolution cannot import the `hydrate` folder without
+  it; add an entry there for a new folder entry point.
 - `packages/core/www/` — build output of the showcase (git-ignored).
 
 ## Toolchain
@@ -62,7 +65,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
 | `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
-| `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js, Nuxt, Angular) and checks the server HTML, the page without JavaScript, hydration and events |
+| `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js, Nuxt, Angular, SvelteKit) and checks the server HTML, the page without JavaScript, hydration (no mismatch, no client re-render) and events |
 | `npm run generate`                 | Scaffold a component (bash script, needs bash)                                |
 
 Root scripts intentionally use **npm workspaces**, not `lerna run`: `lerna run start` starts the
@@ -263,8 +266,20 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   purpose: emitting would call `(event)` template handlers twice.
 - `@stencil/types-output-target@1.x` → `typesOutputTarget({ svelteTypesPath, reactTypesPath })`: the Svelte
   element types for `packages/svelte` and `dist/types/react-native-types.d.ts`, the JSX types for using the
-  `any-*` tags directly in React 19 (documented in the React README; core has no `exports` map, so apps
-  import the file by its `dist/types` path from a `.d.ts` file).
+  `any-*` tags directly in React 19 (documented in the React README; apps import the file by its
+  `dist/types` path from a `.d.ts` file, which core's `exports` map lists).
+- Svelte SSR (`packages/svelte`, hand-written wrappers): `internal/AnyElement.svelte` sets props as
+  properties in effects, which never run on the server, so in the server render it writes the string,
+  number and boolean props as attributes (names from `src/lib/internal/ssr-metadata.ts`, git-ignored,
+  generated from `docs.json` by `scripts/ssr-metadata.mjs` on every build; a false HTML boolean
+  attribute such as `disabled` is left out, because Svelte would write it as present).
+  `@anywhere-ui/svelte/kit` (`src/lib/kit.ts`) has the `handleAnywhereUI` hook, which passes the page
+  SvelteKit rendered through the hydrate module, and `renderAnywhereUI(html)`. Svelte has the same
+  limit as Vue and Angular, but worse: in production a failed hydration silently renders the whole
+  page again, so a component without shadow DOM that has children renders in the browser only and
+  the hook warns otherwise. Through the wrappers that is always VirtualScroller (it gets its item
+  template as a child; the InputText/InputNumber/InputTextarea wrappers render no children);
+  `test:ssr:apps` fails when hydration removes a server-rendered component.
 - **Page-wide runtime state**: the lazy `dist` build and `dist/components` each bundle their own copy
   of the core modules, and apps can load both (`setDeviceMode` from `@anywhere-ui/core` with the
   React/Angular/Svelte wrappers). The global config, the device-mode listeners and the `toast`
