@@ -232,7 +232,9 @@ server markup instead of rendering again.
   [React README](https://github.com/adaleks/anywhere-ui/tree/main/packages/react#server-side-rendering-nextjs).
 - Nuxt: the `@anywhere-ui/vue/nuxt` module, see the
   [Vue README](https://github.com/adaleks/anywhere-ui/tree/main/packages/vue#server-side-rendering-nuxt).
-- Angular SSR and SvelteKit follow in their binding READMEs.
+- Angular SSR: `@anywhere-ui/angular/ssr`, see the
+  [Angular README](https://github.com/adaleks/anywhere-ui/tree/main/packages/angular/projects/anywhere-ui#server-side-rendering-angular-ssr).
+- SvelteKit follows in its binding README.
 
 ## Framework bindings
 

@@ -207,6 +207,52 @@ DatePicker uses `visible` and emits `visibleChange`:
 `showAnimation` and `hideAnimation` accept the shared animation names (default
 `fadeScaleIn` / `fadeScaleOut`).
 
+## Server-side rendering (Angular SSR)
+
+`@anywhere-ui/angular/ssr` renders the components on the server, as Declarative Shadow DOM, so the
+page looks right before any JavaScript runs; with `provideClientHydration()` Angular hydrates it
+and the wrappers work as usual. It needs `@angular/ssr` (`ng add @angular/ssr`). Add the provider
+to the server config and pass the rendered page through `renderAnywhereUI()` in `server.ts`:
+
+```ts
+// app.config.server.ts
+import { provideServerRendering, withRoutes } from "@angular/ssr";
+import { provideAnywhereUIServerRendering } from "@anywhere-ui/angular/ssr";
+
+const serverConfig: ApplicationConfig = {
+  providers: [provideServerRendering(withRoutes(serverRoutes)), provideAnywhereUIServerRendering()],
+};
+```
+
+```ts
+// server.ts
+import { renderAnywhereUI } from "@anywhere-ui/angular/ssr";
+
+app.use((req, res, next) => {
+  angularApp
+    .handle(req)
+    .then(async (response) =>
+      response ? writeResponseToNodeResponse(await renderAnywhereUI(response), res) : next(),
+    )
+    .catch(next);
+});
+```
+
+The wrappers set inputs as properties, which the server DOM does not serialize:
+`provideAnywhereUIServerRendering()` writes the string, number and boolean inputs as the
+components' attributes before Angular serializes the page, and `renderAnywhereUI()` renders the
+components in it with `@anywhere-ui/core/hydrate` (an HTML string works too).
+
+- Object and array inputs (`options`, `items`) are applied when the component hydrates.
+- Overlays and modals render closed on the server and open in the browser.
+- InputText, InputNumber, InputTextarea and VirtualScroller have no shadow DOM: they render their
+  markup around their children in the light DOM, which Angular cannot hydrate (`NG0500`). Without
+  children they server-render like the others; with children (VirtualScroller's item template, an
+  InputText `slot="start"` element) render them in the browser only with `@defer`. The server logs
+  an `[anywhere-ui]` warning when one is not.
+- The Angular SSR smoke app in this repository (`packages/ssr/angular`) is built, served and
+  checked in CI by `npm run test:ssr:apps`.
+
 ## Migrating from 0.10
 
 - The wrappers are standalone components now and the components come from `dist/components`; the

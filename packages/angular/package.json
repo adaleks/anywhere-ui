@@ -27,7 +27,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build --configuration=production"
+    "build": "node scripts/ssr-metadata.mjs && ng build --configuration=production"
   },
   "private": true,
   "dependencies": {
@@ -38,6 +38,7 @@
     "@angular/forms": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
     "@angular/platform-browser-dynamic": "^22.3.4",
+    "@angular/platform-server": "^22.3.4",
     "@angular/router": "^22.3.4",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
@@ -59,6 +60,10 @@
     ".": {
       "types": "./dist/anywhere-ui/types/anywhere-ui-angular.d.ts",
       "default": "./dist/anywhere-ui/fesm2022/anywhere-ui-angular.mjs"
+    },
+    "./ssr": {
+      "types": "./dist/anywhere-ui/types/anywhere-ui-angular-ssr.d.ts",
+      "default": "./dist/anywhere-ui/fesm2022/anywhere-ui-angular-ssr.mjs"
     },
     "./package.json": "./package.json"
   }

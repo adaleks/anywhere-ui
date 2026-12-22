@@ -8,7 +8,8 @@ template-driven, reactive and Signal Forms.
 The npm package documentation lives in
 [`projects/anywhere-ui/README.md`](./projects/anywhere-ui/README.md). It covers installation, styles,
 the standalone (`provideAnywhereUI()`) and NgModule (`AnywhereUiModule`) setups, forms, events, global
-configuration and controlled overlays for Angular 22+.
+configuration, controlled overlays and server-side rendering (`@anywhere-ui/angular/ssr`) for
+Angular 22+.
 
 ## Build
 
