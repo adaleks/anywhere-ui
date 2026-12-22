@@ -6,13 +6,27 @@ import type { Locator, Page } from "@playwright/test";
  * Playwright project (an emulated phone with touch input).
  */
 
-/** Loads `html` with the global theme stylesheet and puts the page in `auto` device mode. */
+/**
+ * Loads `html` with the global theme stylesheet and puts the page in `auto` device mode.
+ *
+ * A component that rendered before the switch follows the page one render later, and its
+ * mobile layout (touch sizes, padding) comes from its host's `data-any-device-mode`, so this
+ * also waits until every `any-*` element that follows the page (no `device-mode` on itself or
+ * an ancestor) reports `mobile`: a size measured right after `hydrated` is then the mobile one.
+ * An element that hydrates later starts in the mobile mode.
+ */
 export const setMobileContent = async (page: Page, html: string) => {
   await page.setContent(`<link rel="stylesheet" href="/build/anywhere-ui.css">${html}`);
   await page.waitForFunction(() => typeof (window as any).AnywhereUI?.setDeviceMode === "function");
   await page.evaluate(() => (window as any).AnywhereUI.setDeviceMode("auto"));
   await page.waitForFunction(
     () => document.documentElement.getAttribute("data-any-device-mode") === "mobile"
+  );
+  await page.waitForFunction(() =>
+    // Array.from: this module is part of the library build, whose lib has no DOM iterables
+    Array.from(document.querySelectorAll("[data-any-device-mode]"))
+      .filter((element) => element.tagName.startsWith("ANY-") && !element.closest("[device-mode]"))
+      .every((element) => element.getAttribute("data-any-device-mode") === "mobile")
   );
 };
 
