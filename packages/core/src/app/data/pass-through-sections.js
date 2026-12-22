@@ -328,6 +328,8 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "panel", description: "Popover panel" },
     { name: "arrow", description: "Arrow element" },
     { name: "content", description: "Content wrapper" },
+    // the content opens in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-menu": [
     { name: "root", description: "Component root" },

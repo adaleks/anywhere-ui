@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T10:49:33",
+  "timestamp": "2026-12-22T11:52:58",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -21215,7 +21215,8 @@
         "any-dialog",
         "any-drawer",
         "any-dropdown",
-        "any-multiselect"
+        "any-multiselect",
+        "any-popover"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -21235,6 +21236,9 @@
           "any-overlay"
         ],
         "any-multiselect": [
+          "any-overlay"
+        ],
+        "any-popover": [
           "any-overlay"
         ]
       }
@@ -21738,7 +21742,7 @@
       "encapsulation": "shadow",
       "tag": "any-popover",
       "readme": "# any-popover\n\n\n",
-      "docs": "Popover displays interactive content anchored to a trigger.\n\nUse a `trigger` slot or the `target` prop. The default slot is the content.",
+      "docs": "Popover displays interactive content anchored to a trigger. In mobile mode\n(`deviceMode`) it opens in a bottom sheet instead, with a header, a close\nbutton and a backdrop; a swipe down, the backdrop and Escape close it.\n\nUse a `trigger` slot or the `target` prop. The default slot is the content.",
       "docsTags": [
         {
           "name": "slot",
@@ -21807,7 +21811,7 @@
           "mutable": false,
           "attr": "aria-label",
           "reflectToAttr": false,
-          "docs": "Accessible label for the popover.",
+          "docs": "Accessible label for the popover. In mobile mode it is also the title of\nthe bottom sheet when `header` is not set.",
           "docsTags": [
             {
               "name": "default",
@@ -21884,6 +21888,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens the content in a bottom\nsheet instead of the anchored panel; `desktop` keeps the anchored panel and\n`auto` follows the viewport and touch input. Inherits the closest\nancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "dismissable",
           "type": "boolean",
           "complexType": {
@@ -21894,7 +21937,7 @@
           "mutable": false,
           "attr": "dismissable",
           "reflectToAttr": false,
-          "docs": "Whether clicking outside closes the popover.",
+          "docs": "Whether clicking outside (in mobile mode: tapping the backdrop) closes the\npopover.",
           "docsTags": [
             {
               "name": "default",
@@ -21943,6 +21986,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Mobile: title of the bottom sheet, which also names it for assistive\ntechnology. Falls back to `ariaLabel`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -22328,8 +22400,14 @@
       ],
       "states": [],
       "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
+      "dependencies": [
+        "any-overlay"
+      ],
+      "dependencyGraph": {
+        "any-popover": [
+          "any-overlay"
+        ]
+      }
     },
     {
       "filePath": "src/components/progress-bar/progress-bar.tsx",
@@ -28075,7 +28153,7 @@
       "encapsulation": "shadow",
       "tag": "any-tooltip",
       "readme": "# any-tooltip\n\n\n",
-      "docs": "Tooltip displays a short description while a trigger is hovered or focused.\n\nThe default slot is the trigger. The `content` slot can be used for rich\ncontent; otherwise use the `content` prop.",
+      "docs": "Tooltip displays a short description while a trigger is hovered or focused.\nIn mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows\nit, or a long press when the trigger is itself interactive (a button or a\nlink keeps its own tap); a tap elsewhere or `touchHideDelay` hides it.\n\nThe default slot is the trigger. The `content` slot can be used for rich\ncontent; otherwise use the `content` prop.",
       "docsTags": [
         {
           "name": "slot",
@@ -28212,6 +28290,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile behaviour: `mobile` shows the tooltip on a tap (a long\npress on an interactive trigger) instead of on hover; `desktop` keeps hover\nand focus and `auto` follows the viewport and touch input. Inherits the\nclosest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -28470,6 +28587,35 @@
           "values": [
             {
               "type": "HTMLElement"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "touchHideDelay",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "touch-hide-delay",
+          "reflectToAttr": false,
+          "docs": "Mobile: how long (ms) a tooltip shown by a tap or a long press stays\nvisible; `0` keeps it until a tap elsewhere.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "3000"
+            }
+          ],
+          "default": "3000",
+          "values": [
+            {
+              "type": "number"
             }
           ],
           "optional": false,
@@ -39889,6 +40035,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/popover/popover-mobile/popover-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "popover-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/popover/popover-positions/popover-positions.tsx",
       "encapsulation": "scoped",
       "tag": "popover-positions",
@@ -41600,6 +41812,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/tooltip/tooltip-mobile/tooltip-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "tooltip-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/tooltip/tooltip-positions/tooltip-positions.tsx",
       "encapsulation": "scoped",
       "tag": "tooltip-positions",
@@ -42359,7 +42637,7 @@
       "path": "src/utils/overlay.ts"
     },
     "src/components/popover/popover-pt.ts::AnyPopoverPassThroughOptions": {
-      "declaration": "export interface AnyPopoverPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Trigger wrapper. */\n  trigger?: PTSection;\n  /** Popover panel. */\n  panel?: PTSection;\n  /** Arrow. */\n  arrow?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n}",
+      "declaration": "export interface AnyPopoverPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Trigger wrapper. */\n  trigger?: PTSection;\n  /** Popover panel. */\n  panel?: PTSection;\n  /** Arrow. */\n  arrow?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the popover (`dismissable`). */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet; drag it up to expand it, down to shrink it or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title (`header`) and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable area that holds the popover content. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the popover.",
       "path": "src/components/popover/popover-pt.ts"
     },

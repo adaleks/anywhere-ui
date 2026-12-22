@@ -3068,7 +3068,9 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
-     * Popover displays interactive content anchored to a trigger.
+     * Popover displays interactive content anchored to a trigger. In mobile mode
+     * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
+     * button and a backdrop; a swipe down, the backdrop and Escape close it.
      * Use a `trigger` slot or the `target` prop. The default slot is the content.
      */
     interface AnyPopover {
@@ -3078,7 +3080,7 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
-          * Accessible label for the popover.
+          * Accessible label for the popover. In mobile mode it is also the title of the bottom sheet when `header` is not set.
           * @default null
          */
         "ariaLabel": string;
@@ -3097,7 +3099,11 @@ export namespace Components {
          */
         "contentStyleClass": string;
         /**
-          * Whether clicking outside closes the popover.
+          * Desktop or mobile presentation: `mobile` opens the content in a bottom sheet instead of the anchored panel; `desktop` keeps the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Whether clicking outside (in mobile mode: tapping the backdrop) closes the popover.
           * @default true
          */
         "dismissable": boolean;
@@ -3106,6 +3112,11 @@ export namespace Components {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Mobile: title of the bottom sheet, which also names it for assistive technology. Falls back to `ariaLabel`.
+          * @default null
+         */
+        "header": string;
         /**
           * Preferred placement relative to the trigger.
           * @default "bottom-start"
@@ -3951,6 +3962,9 @@ export namespace Components {
     }
     /**
      * Tooltip displays a short description while a trigger is hovered or focused.
+     * In mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows
+     * it, or a long press when the trigger is itself interactive (a button or a
+     * link keeps its own tap); a tap elsewhere or `touchHideDelay` hides it.
      * The default slot is the trigger. The `content` slot can be used for rich
      * content; otherwise use the `content` prop.
      */
@@ -3975,6 +3989,10 @@ export namespace Components {
           * @default null
          */
         "contentStyleClass": string;
+        /**
+          * Desktop or mobile behaviour: `mobile` shows the tooltip on a tap (a long press on an interactive trigger) instead of on hover; `desktop` keeps hover and focus and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the tooltip.
           * @default false
@@ -4023,6 +4041,11 @@ export namespace Components {
           * @default null
          */
         "target": HTMLElement;
+        /**
+          * Mobile: how long (ms) a tooltip shown by a tap or a long press stays visible; `0` keeps it until a tap elsewhere.
+          * @default 3000
+         */
+        "touchHideDelay": number;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -4849,6 +4872,10 @@ export namespace Components {
          */
         "textId": string;
     }
+    interface PopoverMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface PopoverPositions {
     }
     interface ProgressBarAnimated {
@@ -4960,6 +4987,10 @@ export namespace Components {
           * @default "delays"
          */
         "textId": string;
+    }
+    interface TooltipMobile {
+        "textId": string;
+        "textTitle": string;
     }
     interface TooltipPositions {
     }
@@ -5748,7 +5779,9 @@ declare global {
         "aOnHide": void;
     }
     /**
-     * Popover displays interactive content anchored to a trigger.
+     * Popover displays interactive content anchored to a trigger. In mobile mode
+     * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
+     * button and a backdrop; a swipe down, the backdrop and Escape close it.
      * Use a `trigger` slot or the `target` prop. The default slot is the content.
      */
     interface HTMLAnyPopoverElement extends Components.AnyPopover, HTMLStencilElement {
@@ -5928,6 +5961,9 @@ declare global {
     }
     /**
      * Tooltip displays a short description while a trigger is hovered or focused.
+     * In mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows
+     * it, or a long press when the trigger is itself interactive (a button or a
+     * link keeps its own tap); a tap elsewhere or `touchHideDelay` hides it.
      * The default slot is the trigger. The `content` slot can be used for rich
      * content; otherwise use the `content` prop.
      */
@@ -7003,6 +7039,12 @@ declare global {
         prototype: HTMLPopoverExamplesElement;
         new (): HTMLPopoverExamplesElement;
     };
+    interface HTMLPopoverMobileElement extends Components.PopoverMobile, HTMLStencilElement {
+    }
+    var HTMLPopoverMobileElement: {
+        prototype: HTMLPopoverMobileElement;
+        new (): HTMLPopoverMobileElement;
+    };
     interface HTMLPopoverPositionsElement extends Components.PopoverPositions, HTMLStencilElement {
     }
     var HTMLPopoverPositionsElement: {
@@ -7176,6 +7218,12 @@ declare global {
     var HTMLTooltipExamplesElement: {
         prototype: HTMLTooltipExamplesElement;
         new (): HTMLTooltipExamplesElement;
+    };
+    interface HTMLTooltipMobileElement extends Components.TooltipMobile, HTMLStencilElement {
+    }
+    var HTMLTooltipMobileElement: {
+        prototype: HTMLTooltipMobileElement;
+        new (): HTMLTooltipMobileElement;
     };
     interface HTMLTooltipPositionsElement extends Components.TooltipPositions, HTMLStencilElement {
     }
@@ -7420,6 +7468,7 @@ declare global {
         "paginator-rows": HTMLPaginatorRowsElement;
         "popover-basic": HTMLPopoverBasicElement;
         "popover-examples": HTMLPopoverExamplesElement;
+        "popover-mobile": HTMLPopoverMobileElement;
         "popover-positions": HTMLPopoverPositionsElement;
         "progress-bar-animated": HTMLProgressBarAnimatedElement;
         "progress-bar-basic": HTMLProgressBarBasicElement;
@@ -7449,6 +7498,7 @@ declare global {
         "toggle-button-mobile": HTMLToggleButtonMobileElement;
         "tooltip-basic": HTMLTooltipBasicElement;
         "tooltip-examples": HTMLTooltipExamplesElement;
+        "tooltip-mobile": HTMLTooltipMobileElement;
         "tooltip-positions": HTMLTooltipPositionsElement;
         "tree-basic": HTMLTreeBasicElement;
         "tree-checkbox": HTMLTreeCheckboxElement;
@@ -10626,7 +10676,9 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
-     * Popover displays interactive content anchored to a trigger.
+     * Popover displays interactive content anchored to a trigger. In mobile mode
+     * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
+     * button and a backdrop; a swipe down, the backdrop and Escape close it.
      * Use a `trigger` slot or the `target` prop. The default slot is the content.
      */
     interface AnyPopover {
@@ -10636,7 +10688,7 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
-          * Accessible label for the popover.
+          * Accessible label for the popover. In mobile mode it is also the title of the bottom sheet when `header` is not set.
           * @default null
          */
         "ariaLabel"?: string;
@@ -10651,7 +10703,11 @@ declare namespace LocalJSX {
          */
         "contentStyleClass"?: string;
         /**
-          * Whether clicking outside closes the popover.
+          * Desktop or mobile presentation: `mobile` opens the content in a bottom sheet instead of the anchored panel; `desktop` keeps the anchored panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Whether clicking outside (in mobile mode: tapping the backdrop) closes the popover.
           * @default true
          */
         "dismissable"?: boolean;
@@ -10660,6 +10716,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Mobile: title of the bottom sheet, which also names it for assistive technology. Falls back to `ariaLabel`.
+          * @default null
+         */
+        "header"?: string;
         /**
           * Emitted after the popover becomes hidden.
          */
@@ -11561,6 +11622,9 @@ declare namespace LocalJSX {
     }
     /**
      * Tooltip displays a short description while a trigger is hovered or focused.
+     * In mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows
+     * it, or a long press when the trigger is itself interactive (a button or a
+     * link keeps its own tap); a tap elsewhere or `touchHideDelay` hides it.
      * The default slot is the trigger. The `content` slot can be used for rich
      * content; otherwise use the `content` prop.
      */
@@ -11585,6 +11649,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "contentStyleClass"?: string;
+        /**
+          * Desktop or mobile behaviour: `mobile` shows the tooltip on a tap (a long press on an interactive trigger) instead of on hover; `desktop` keeps hover and focus and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the tooltip.
           * @default false
@@ -11633,6 +11701,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "target"?: HTMLElement;
+        /**
+          * Mobile: how long (ms) a tooltip shown by a tap or a long press stays visible; `0` keeps it until a tap elsewhere.
+          * @default 3000
+         */
+        "touchHideDelay"?: number;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -12489,6 +12562,10 @@ declare namespace LocalJSX {
          */
         "textId"?: string;
     }
+    interface PopoverMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface PopoverPositions {
     }
     interface ProgressBarAnimated {
@@ -12600,6 +12677,10 @@ declare namespace LocalJSX {
           * @default "delays"
          */
         "textId"?: string;
+    }
+    interface TooltipMobile {
+        "textId"?: string;
+        "textTitle"?: string;
     }
     interface TooltipPositions {
     }
@@ -13173,7 +13254,9 @@ declare namespace LocalJSX {
         "styleClass": string;
         "contentStyleClass": string;
         "ariaLabel": string;
+        "header": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyProgressBarAttributes {
         "value": number;
@@ -13341,12 +13424,14 @@ declare namespace LocalJSX {
         "position": "top" | "bottom" | "left" | "right";
         "showDelay": number;
         "hideDelay": number;
+        "touchHideDelay": number;
         "disabled": boolean;
         "anyStyle": string;
         "styleClass": string;
         "contentStyleClass": string;
         "ariaLabel": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyTreeAttributes {
         "selectionMode": "single" | "multiple";
@@ -13935,6 +14020,10 @@ declare namespace LocalJSX {
     interface PopoverExamplesAttributes {
         "textId": string;
     }
+    interface PopoverMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ProgressBarAnimatedAttributes {
         "textId": string;
         "textTitle": string;
@@ -14032,6 +14121,10 @@ declare namespace LocalJSX {
     }
     interface TooltipExamplesAttributes {
         "textId": string;
+    }
+    interface TooltipMobileAttributes {
+        "textId": string;
+        "textTitle": string;
     }
     interface TreeBasicAttributes {
         "textId": string;
@@ -14259,6 +14352,7 @@ declare namespace LocalJSX {
         "paginator-rows": Omit<PaginatorRows, keyof PaginatorRowsAttributes> & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes]?: PaginatorRows[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `attr:${K}`]?: PaginatorRowsAttributes[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `prop:${K}`]?: PaginatorRows[K] };
         "popover-basic": PopoverBasic;
         "popover-examples": Omit<PopoverExamples, keyof PopoverExamplesAttributes> & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes]?: PopoverExamples[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `attr:${K}`]?: PopoverExamplesAttributes[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `prop:${K}`]?: PopoverExamples[K] };
+        "popover-mobile": Omit<PopoverMobile, keyof PopoverMobileAttributes> & { [K in keyof PopoverMobile & keyof PopoverMobileAttributes]?: PopoverMobile[K] } & { [K in keyof PopoverMobile & keyof PopoverMobileAttributes as `attr:${K}`]?: PopoverMobileAttributes[K] } & { [K in keyof PopoverMobile & keyof PopoverMobileAttributes as `prop:${K}`]?: PopoverMobile[K] };
         "popover-positions": PopoverPositions;
         "progress-bar-animated": Omit<ProgressBarAnimated, keyof ProgressBarAnimatedAttributes> & { [K in keyof ProgressBarAnimated & keyof ProgressBarAnimatedAttributes]?: ProgressBarAnimated[K] } & { [K in keyof ProgressBarAnimated & keyof ProgressBarAnimatedAttributes as `attr:${K}`]?: ProgressBarAnimatedAttributes[K] } & { [K in keyof ProgressBarAnimated & keyof ProgressBarAnimatedAttributes as `prop:${K}`]?: ProgressBarAnimated[K] };
         "progress-bar-basic": Omit<ProgressBarBasic, keyof ProgressBarBasicAttributes> & { [K in keyof ProgressBarBasic & keyof ProgressBarBasicAttributes]?: ProgressBarBasic[K] } & { [K in keyof ProgressBarBasic & keyof ProgressBarBasicAttributes as `attr:${K}`]?: ProgressBarBasicAttributes[K] } & { [K in keyof ProgressBarBasic & keyof ProgressBarBasicAttributes as `prop:${K}`]?: ProgressBarBasic[K] };
@@ -14288,6 +14382,7 @@ declare namespace LocalJSX {
         "toggle-button-mobile": Omit<ToggleButtonMobile, keyof ToggleButtonMobileAttributes> & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes]?: ToggleButtonMobile[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `attr:${K}`]?: ToggleButtonMobileAttributes[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `prop:${K}`]?: ToggleButtonMobile[K] };
         "tooltip-basic": TooltipBasic;
         "tooltip-examples": Omit<TooltipExamples, keyof TooltipExamplesAttributes> & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes]?: TooltipExamples[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `attr:${K}`]?: TooltipExamplesAttributes[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `prop:${K}`]?: TooltipExamples[K] };
+        "tooltip-mobile": Omit<TooltipMobile, keyof TooltipMobileAttributes> & { [K in keyof TooltipMobile & keyof TooltipMobileAttributes]?: TooltipMobile[K] } & { [K in keyof TooltipMobile & keyof TooltipMobileAttributes as `attr:${K}`]?: TooltipMobileAttributes[K] } & { [K in keyof TooltipMobile & keyof TooltipMobileAttributes as `prop:${K}`]?: TooltipMobile[K] };
         "tooltip-positions": TooltipPositions;
         "tree-basic": Omit<TreeBasic, keyof TreeBasicAttributes> & { [K in keyof TreeBasic & keyof TreeBasicAttributes]?: TreeBasic[K] } & { [K in keyof TreeBasic & keyof TreeBasicAttributes as `attr:${K}`]?: TreeBasicAttributes[K] } & { [K in keyof TreeBasic & keyof TreeBasicAttributes as `prop:${K}`]?: TreeBasic[K] };
         "tree-checkbox": Omit<TreeCheckbox, keyof TreeCheckboxAttributes> & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes]?: TreeCheckbox[K] } & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes as `attr:${K}`]?: TreeCheckboxAttributes[K] } & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes as `prop:${K}`]?: TreeCheckbox[K] };
@@ -14426,7 +14521,9 @@ declare module "@stencil/core" {
             "any-overlay": LocalJSX.IntrinsicElements["any-overlay"] & JSXBase.HTMLAttributes<HTMLAnyOverlayElement>;
             "any-paginator": LocalJSX.IntrinsicElements["any-paginator"] & JSXBase.HTMLAttributes<HTMLAnyPaginatorElement>;
             /**
-             * Popover displays interactive content anchored to a trigger.
+             * Popover displays interactive content anchored to a trigger. In mobile mode
+             * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
+             * button and a backdrop; a swipe down, the backdrop and Escape close it.
              * Use a `trigger` slot or the `target` prop. The default slot is the content.
              */
             "any-popover": LocalJSX.IntrinsicElements["any-popover"] & JSXBase.HTMLAttributes<HTMLAnyPopoverElement>;
@@ -14465,6 +14562,9 @@ declare module "@stencil/core" {
             "any-toggle-button": LocalJSX.IntrinsicElements["any-toggle-button"] & JSXBase.HTMLAttributes<HTMLAnyToggleButtonElement>;
             /**
              * Tooltip displays a short description while a trigger is hovered or focused.
+             * In mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows
+             * it, or a long press when the trigger is itself interactive (a button or a
+             * link keeps its own tap); a tap elsewhere or `touchHideDelay` hides it.
              * The default slot is the trigger. The `content` slot can be used for rich
              * content; otherwise use the `content` prop.
              */
@@ -14642,6 +14742,7 @@ declare module "@stencil/core" {
             "paginator-rows": LocalJSX.IntrinsicElements["paginator-rows"] & JSXBase.HTMLAttributes<HTMLPaginatorRowsElement>;
             "popover-basic": LocalJSX.IntrinsicElements["popover-basic"] & JSXBase.HTMLAttributes<HTMLPopoverBasicElement>;
             "popover-examples": LocalJSX.IntrinsicElements["popover-examples"] & JSXBase.HTMLAttributes<HTMLPopoverExamplesElement>;
+            "popover-mobile": LocalJSX.IntrinsicElements["popover-mobile"] & JSXBase.HTMLAttributes<HTMLPopoverMobileElement>;
             "popover-positions": LocalJSX.IntrinsicElements["popover-positions"] & JSXBase.HTMLAttributes<HTMLPopoverPositionsElement>;
             "progress-bar-animated": LocalJSX.IntrinsicElements["progress-bar-animated"] & JSXBase.HTMLAttributes<HTMLProgressBarAnimatedElement>;
             "progress-bar-basic": LocalJSX.IntrinsicElements["progress-bar-basic"] & JSXBase.HTMLAttributes<HTMLProgressBarBasicElement>;
@@ -14671,6 +14772,7 @@ declare module "@stencil/core" {
             "toggle-button-mobile": LocalJSX.IntrinsicElements["toggle-button-mobile"] & JSXBase.HTMLAttributes<HTMLToggleButtonMobileElement>;
             "tooltip-basic": LocalJSX.IntrinsicElements["tooltip-basic"] & JSXBase.HTMLAttributes<HTMLTooltipBasicElement>;
             "tooltip-examples": LocalJSX.IntrinsicElements["tooltip-examples"] & JSXBase.HTMLAttributes<HTMLTooltipExamplesElement>;
+            "tooltip-mobile": LocalJSX.IntrinsicElements["tooltip-mobile"] & JSXBase.HTMLAttributes<HTMLTooltipMobileElement>;
             "tooltip-positions": LocalJSX.IntrinsicElements["tooltip-positions"] & JSXBase.HTMLAttributes<HTMLTooltipPositionsElement>;
             "tree-basic": LocalJSX.IntrinsicElements["tree-basic"] & JSXBase.HTMLAttributes<HTMLTreeBasicElement>;
             "tree-checkbox": LocalJSX.IntrinsicElements["tree-checkbox"] & JSXBase.HTMLAttributes<HTMLTreeCheckboxElement>;

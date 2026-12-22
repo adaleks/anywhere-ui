@@ -11,9 +11,11 @@
     styleClass,
     contentStyleClass,
     ariaLabel,
+    header,
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     onVisibleChange,
     children,
     ...rest
@@ -32,9 +34,11 @@
     styleClass,
     contentStyleClass,
     ariaLabel,
+    header,
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
   }}
   bind:visible
   onVisibleChange={onVisibleChange}

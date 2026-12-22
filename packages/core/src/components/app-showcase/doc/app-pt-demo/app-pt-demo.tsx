@@ -151,6 +151,9 @@ export class AppPtDemo {
     if (tag === "any-multiselect") {
       return this.mobileMultiselectMockMarkup();
     }
+    if (tag === "any-popover") {
+      return this.mobilePopoverMockMarkup();
+    }
     if (tag === "any-autocomplete") {
       return this.mobileAutocompleteMockMarkup();
     }
@@ -244,6 +247,27 @@ export class AppPtDemo {
                     `<div class="pt-mock-select__option${index === 2 ? " pt-mock-select__option--active" : ""}">${option}${index === 2 ? " <span>✓</span>" : ""}</div>`
                 )
                 .join("")}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /** Mobile view of a popover: its content in a bottom sheet titled by `header`. */
+  private mobilePopoverMockMarkup() {
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen">
+          <div class="pt-mock-phone__page" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Share<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content pt-mock-sheet__content--text" data-pt-section="sheetContent">
+              <span class="pt-mock-input">https://example.com/report</span>
+              <p>Anyone with the link can view the report.</p>
             </div>
           </div>
         </div>

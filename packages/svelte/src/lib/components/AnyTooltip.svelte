@@ -7,6 +7,7 @@
     position = "top",
     showDelay = 0,
     hideDelay = 0,
+    touchHideDelay = 3000,
     disabled = false,
     anyStyle,
     styleClass,
@@ -15,6 +16,7 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     children,
     ...rest
   }: any = $props();
@@ -28,6 +30,7 @@
     position,
     showDelay,
     hideDelay,
+    touchHideDelay,
     disabled,
     anyStyle,
     styleClass,
@@ -36,6 +39,7 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
   }}
   {...rest}
 >

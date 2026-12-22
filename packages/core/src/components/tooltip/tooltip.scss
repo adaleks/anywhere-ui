@@ -102,3 +102,14 @@
 :host(.any-unstyled) .any-tooltip {
   animation: none;
 }
+// Mobile: no hover; a tap or a long press shows the tooltip. The trigger keeps
+// the browser's long-press callout away, and the text is read at arm's length.
+:host([data-any-device-mode="mobile"]) {
+  -webkit-touch-callout: none;
+}
+
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) .any-tooltip {
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}

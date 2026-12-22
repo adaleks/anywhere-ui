@@ -109,3 +109,8 @@
 :host(.any-unstyled) .any-popover {
   animation: none;
 }
+// Mobile: the content is presented by any-overlay (the shared bottom sheet),
+// which scrolls it.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) .any-popover-sheet-content {
+  padding: 0.25rem 1rem 1rem;
+}

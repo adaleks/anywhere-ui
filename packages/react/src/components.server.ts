@@ -939,7 +939,9 @@ export const AnyPopover: StencilReactComponent<AnyPopoverElement, AnyPopoverEven
       styleClass: 'style-class',
       contentStyleClass: 'content-style-class',
       ariaLabel: 'aria-label',
-      unstyled: 'unstyled'
+      header: 'header',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyPopover as StencilReactComponent<AnyPopoverElement, AnyPopoverEvents, Components.AnyPopover>,
@@ -1235,12 +1237,14 @@ export const AnyTooltip: StencilReactComponent<AnyTooltipElement, AnyTooltipEven
       position: 'position',
       showDelay: 'show-delay',
       hideDelay: 'hide-delay',
+      touchHideDelay: 'touch-hide-delay',
       disabled: 'disabled',
       anyStyle: 'any-style',
       styleClass: 'style-class',
       contentStyleClass: 'content-style-class',
       ariaLabel: 'aria-label',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyTooltip as StencilReactComponent<AnyTooltipElement, AnyTooltipEvents, Components.AnyTooltip>,

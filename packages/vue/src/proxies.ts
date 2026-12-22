@@ -884,9 +884,11 @@ export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ def
   'styleClass',
   'contentStyleClass',
   'ariaLabel',
+  'header',
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'visibleChange',
   'aOnShow',
   'aOnHide'
@@ -1138,6 +1140,7 @@ export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ def
   'position',
   'showDelay',
   'hideDelay',
+  'touchHideDelay',
   'disabled',
   'anyStyle',
   'styleClass',
@@ -1146,6 +1149,7 @@ export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ def
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'aOnShow',
   'aOnHide'
 ], [

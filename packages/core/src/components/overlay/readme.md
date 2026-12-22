@@ -80,6 +80,7 @@ slotted element has the `autofocus` attribute (a search field, for example).
  - [any-drawer](../drawer)
  - [any-dropdown](../dropdown)
  - [any-multiselect](../multiselect)
+ - [any-popover](../popover)
 
 ### Graph
 ```mermaid
@@ -90,6 +91,7 @@ graph TD;
   any-drawer --> any-overlay
   any-dropdown --> any-overlay
   any-multiselect --> any-overlay
+  any-popover --> any-overlay
   style any-overlay fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
