@@ -54,4 +54,15 @@ describe("any-drawer", () => {
         .classList.contains("pt-content")
     ).toBe(true);
   });
+
+  it("hides the footer region without footer content", async () => {
+    const footer = (root: any) => root.shadowRoot.querySelector('[part~="footer"]');
+    const { root: empty } = await render("<any-drawer>Body</any-drawer>");
+    expect(footer(empty).classList.contains("any-drawer-footer-empty")).toBe(true);
+
+    const { root: filled } = await render(
+      '<any-drawer>Body<div slot="footer">Apply</div></any-drawer>'
+    );
+    expect(footer(filled).classList.contains("any-drawer-footer-empty")).toBe(false);
+  });
 });

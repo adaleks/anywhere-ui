@@ -165,6 +165,43 @@ describe("OverlayController", () => {
     expect(panel.parentElement).toBe(host);
   });
 
+  it("keeps the focus an owner moved right after opening (the retry does not steal it)", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    const { trigger, first, last } = setup();
+    trigger.focus();
+    controller!.open();
+    expect(document.activeElement).toBe(first);
+
+    // the owner focuses its own element before the next frame (DatePicker's day)
+    last.focus();
+    frames.splice(0).forEach((callback) => callback(0));
+
+    expect(document.activeElement).toBe(last);
+  });
+
+  it("retries the initial focus on the next frame when the panel was not focusable yet", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    const { trigger, first } = setup();
+    trigger.focus();
+    // the first attempt does not land (the panel is still hidden by its CSS)
+    const focusSpy = vi.spyOn(first, "focus").mockImplementationOnce(() => {});
+    controller!.open();
+    expect(document.activeElement).toBe(trigger);
+
+    frames.splice(0).forEach((callback) => callback(0));
+
+    expect(focusSpy).toHaveBeenCalledTimes(2);
+    expect(document.activeElement).toBe(first);
+  });
+
   it("closes on an outside pointer event but ignores the panel and anchor", () => {
     const { trigger, panel } = setup();
     controller!.open();

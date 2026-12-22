@@ -509,7 +509,8 @@ export const AnyDrawer: StencilReactComponent<AnyDrawerElement, AnyDrawerEvents,
       headerStyleClass: 'header-style-class',
       ariaLabel: 'aria-label',
       ariaLabelledBy: 'aria-labelled-by',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyDrawer as StencilReactComponent<AnyDrawerElement, AnyDrawerEvents, Components.AnyDrawer>,

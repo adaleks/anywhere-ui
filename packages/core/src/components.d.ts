@@ -1579,7 +1579,11 @@ export namespace Components {
         "width": string;
     }
     /**
-     * Drawer is a panel displayed from an edge of the screen.
+     * Drawer is a panel displayed from an edge of the screen. In mobile mode
+     * (`deviceMode`) a `bottom` drawer opens as the shared bottom sheet (handle,
+     * drag to resize, swipe down to close) and a `left`, `right` or `top` drawer
+     * fits the screen, respects the safe areas and closes with a swipe towards
+     * its edge.
      */
     interface AnyDrawer {
         /**
@@ -1603,7 +1607,7 @@ export namespace Components {
          */
         "blockScroll": boolean;
         /**
-          * Whether the header close button is shown.
+          * Whether the header close button is shown. In mobile mode it also allows closing the drawer with a swipe.
           * @default true
          */
         "closable": boolean;
@@ -1621,6 +1625,10 @@ export namespace Components {
           * @default null
          */
         "contentStyleClass": string;
+        /**
+          * Desktop or mobile presentation: in `mobile` a `bottom` drawer opens as a bottom sheet and the other positions fit the screen and close with a swipe towards their edge; `desktop` keeps the edge panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Whether the backdrop closes the drawer.
           * @default true
@@ -1647,7 +1655,7 @@ export namespace Components {
          */
         "maskStyleClass": string;
         /**
-          * Whether the drawer is modal (focus trap and scroll lock).
+          * Whether the drawer is modal (focus trap and scroll lock). The mobile bottom sheet is always modal.
           * @default true
          */
         "modal": boolean;
@@ -1656,7 +1664,7 @@ export namespace Components {
          */
         "open": () => Promise<void>;
         /**
-          * Edge of the screen the drawer opens from.
+          * Edge of the screen the drawer opens from. In mobile mode a `bottom` drawer opens as a bottom sheet.
           * @default "right"
          */
         "position": "left" | "right" | "top" | "bottom";
@@ -1671,7 +1679,7 @@ export namespace Components {
          */
         "showHeader": boolean;
         /**
-          * Width for left/right drawers or height for top/bottom drawers.
+          * Width for left/right drawers or height for top/bottom drawers. In mobile mode a side drawer is at most as wide as the screen and the bottom sheet fits its content.
           * @default "20rem"
          */
         "size": string;
@@ -4611,6 +4619,10 @@ export namespace Components {
          */
         "textId": string;
     }
+    interface DrawerMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DrawerPositions {
     }
     interface DropdownBasic {
@@ -5443,7 +5455,11 @@ declare global {
         "aOnHide": void;
     }
     /**
-     * Drawer is a panel displayed from an edge of the screen.
+     * Drawer is a panel displayed from an edge of the screen. In mobile mode
+     * (`deviceMode`) a `bottom` drawer opens as the shared bottom sheet (handle,
+     * drag to resize, swipe down to close) and a `left`, `right` or `top` drawer
+     * fits the screen, respects the safe areas and closes with a swipe towards
+     * its edge.
      */
     interface HTMLAnyDrawerElement extends Components.AnyDrawer, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyDrawerElementEventMap>(type: K, listener: (this: HTMLAnyDrawerElement, ev: AnyDrawerCustomEvent<HTMLAnyDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6633,6 +6649,12 @@ declare global {
         prototype: HTMLDrawerExamplesElement;
         new (): HTMLDrawerExamplesElement;
     };
+    interface HTMLDrawerMobileElement extends Components.DrawerMobile, HTMLStencilElement {
+    }
+    var HTMLDrawerMobileElement: {
+        prototype: HTMLDrawerMobileElement;
+        new (): HTMLDrawerMobileElement;
+    };
     interface HTMLDrawerPositionsElement extends Components.DrawerPositions, HTMLStencilElement {
     }
     var HTMLDrawerPositionsElement: {
@@ -7339,6 +7361,7 @@ declare global {
         "dialog-positions": HTMLDialogPositionsElement;
         "drawer-basic": HTMLDrawerBasicElement;
         "drawer-examples": HTMLDrawerExamplesElement;
+        "drawer-mobile": HTMLDrawerMobileElement;
         "drawer-positions": HTMLDrawerPositionsElement;
         "dropdown-basic": HTMLDropdownBasicElement;
         "dropdown-disabled": HTMLDropdownDisabledElement;
@@ -8994,7 +9017,11 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
-     * Drawer is a panel displayed from an edge of the screen.
+     * Drawer is a panel displayed from an edge of the screen. In mobile mode
+     * (`deviceMode`) a `bottom` drawer opens as the shared bottom sheet (handle,
+     * drag to resize, swipe down to close) and a `left`, `right` or `top` drawer
+     * fits the screen, respects the safe areas and closes with a swipe towards
+     * its edge.
      */
     interface AnyDrawer {
         /**
@@ -9018,7 +9045,7 @@ declare namespace LocalJSX {
          */
         "blockScroll"?: boolean;
         /**
-          * Whether the header close button is shown.
+          * Whether the header close button is shown. In mobile mode it also allows closing the drawer with a swipe.
           * @default true
          */
         "closable"?: boolean;
@@ -9032,6 +9059,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "contentStyleClass"?: string;
+        /**
+          * Desktop or mobile presentation: in `mobile` a `bottom` drawer opens as a bottom sheet and the other positions fit the screen and close with a swipe towards their edge; `desktop` keeps the edge panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Whether the backdrop closes the drawer.
           * @default true
@@ -9058,7 +9089,7 @@ declare namespace LocalJSX {
          */
         "maskStyleClass"?: string;
         /**
-          * Whether the drawer is modal (focus trap and scroll lock).
+          * Whether the drawer is modal (focus trap and scroll lock). The mobile bottom sheet is always modal.
           * @default true
          */
         "modal"?: boolean;
@@ -9075,7 +9106,7 @@ declare namespace LocalJSX {
          */
         "onVisibleChange"?: (event: AnyDrawerCustomEvent<boolean>) => void;
         /**
-          * Edge of the screen the drawer opens from.
+          * Edge of the screen the drawer opens from. In mobile mode a `bottom` drawer opens as a bottom sheet.
           * @default "right"
          */
         "position"?: "left" | "right" | "top" | "bottom";
@@ -9090,7 +9121,7 @@ declare namespace LocalJSX {
          */
         "showHeader"?: boolean;
         /**
-          * Width for left/right drawers or height for top/bottom drawers.
+          * Width for left/right drawers or height for top/bottom drawers. In mobile mode a side drawer is at most as wide as the screen and the bottom sheet fits its content.
           * @default "20rem"
          */
         "size"?: string;
@@ -12228,6 +12259,10 @@ declare namespace LocalJSX {
          */
         "textId"?: string;
     }
+    interface DrawerMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DrawerPositions {
     }
     interface DropdownBasic {
@@ -12871,6 +12906,7 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "ariaLabelledBy": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyDropdownAttributes {
         "isOpened": boolean;
@@ -13690,6 +13726,10 @@ declare namespace LocalJSX {
     interface DrawerExamplesAttributes {
         "textId": string;
     }
+    interface DrawerMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DropdownBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -14160,6 +14200,7 @@ declare namespace LocalJSX {
         "dialog-positions": DialogPositions;
         "drawer-basic": DrawerBasic;
         "drawer-examples": Omit<DrawerExamples, keyof DrawerExamplesAttributes> & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes]?: DrawerExamples[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `attr:${K}`]?: DrawerExamplesAttributes[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `prop:${K}`]?: DrawerExamples[K] };
+        "drawer-mobile": Omit<DrawerMobile, keyof DrawerMobileAttributes> & { [K in keyof DrawerMobile & keyof DrawerMobileAttributes]?: DrawerMobile[K] } & { [K in keyof DrawerMobile & keyof DrawerMobileAttributes as `attr:${K}`]?: DrawerMobileAttributes[K] } & { [K in keyof DrawerMobile & keyof DrawerMobileAttributes as `prop:${K}`]?: DrawerMobile[K] };
         "drawer-positions": DrawerPositions;
         "dropdown-basic": Omit<DropdownBasic, keyof DropdownBasicAttributes> & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes]?: DropdownBasic[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `attr:${K}`]?: DropdownBasicAttributes[K] } & { [K in keyof DropdownBasic & keyof DropdownBasicAttributes as `prop:${K}`]?: DropdownBasic[K] };
         "dropdown-disabled": Omit<DropdownDisabled, keyof DropdownDisabledAttributes> & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes]?: DropdownDisabled[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `attr:${K}`]?: DropdownDisabledAttributes[K] } & { [K in keyof DropdownDisabled & keyof DropdownDisabledAttributes as `prop:${K}`]?: DropdownDisabled[K] };
@@ -14314,7 +14355,11 @@ declare module "@stencil/core" {
              */
             "any-dialog": LocalJSX.IntrinsicElements["any-dialog"] & JSXBase.HTMLAttributes<HTMLAnyDialogElement>;
             /**
-             * Drawer is a panel displayed from an edge of the screen.
+             * Drawer is a panel displayed from an edge of the screen. In mobile mode
+             * (`deviceMode`) a `bottom` drawer opens as the shared bottom sheet (handle,
+             * drag to resize, swipe down to close) and a `left`, `right` or `top` drawer
+             * fits the screen, respects the safe areas and closes with a swipe towards
+             * its edge.
              */
             "any-drawer": LocalJSX.IntrinsicElements["any-drawer"] & JSXBase.HTMLAttributes<HTMLAnyDrawerElement>;
             /**
@@ -14538,6 +14583,7 @@ declare module "@stencil/core" {
             "dialog-positions": LocalJSX.IntrinsicElements["dialog-positions"] & JSXBase.HTMLAttributes<HTMLDialogPositionsElement>;
             "drawer-basic": LocalJSX.IntrinsicElements["drawer-basic"] & JSXBase.HTMLAttributes<HTMLDrawerBasicElement>;
             "drawer-examples": LocalJSX.IntrinsicElements["drawer-examples"] & JSXBase.HTMLAttributes<HTMLDrawerExamplesElement>;
+            "drawer-mobile": LocalJSX.IntrinsicElements["drawer-mobile"] & JSXBase.HTMLAttributes<HTMLDrawerMobileElement>;
             "drawer-positions": LocalJSX.IntrinsicElements["drawer-positions"] & JSXBase.HTMLAttributes<HTMLDrawerPositionsElement>;
             "dropdown-basic": LocalJSX.IntrinsicElements["dropdown-basic"] & JSXBase.HTMLAttributes<HTMLDropdownBasicElement>;
             "dropdown-disabled": LocalJSX.IntrinsicElements["dropdown-disabled"] & JSXBase.HTMLAttributes<HTMLDropdownDisabledElement>;

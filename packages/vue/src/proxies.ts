@@ -494,6 +494,7 @@ export const AnyDrawer: StencilVueComponent<JSX.AnyDrawer> = /*@__PURE__*/ defin
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'visibleChange',
   'aOnShow',
   'aOnHide'

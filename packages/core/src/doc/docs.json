@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T23:17:48",
+  "timestamp": "2026-12-22T10:49:33",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -11066,7 +11066,7 @@
       "encapsulation": "shadow",
       "tag": "any-drawer",
       "readme": "# any-drawer\n\n\n",
-      "docs": "Drawer is a panel displayed from an edge of the screen.",
+      "docs": "Drawer is a panel displayed from an edge of the screen. In mobile mode\n(`deviceMode`) a `bottom` drawer opens as the shared bottom sheet (handle,\ndrag to resize, swipe down to close) and a `left`, `right` or `top` drawer\nfits the screen, respects the safe areas and closes with a swipe towards\nits edge.",
       "docsTags": [
         {
           "name": "slot",
@@ -11238,7 +11238,7 @@
           "mutable": false,
           "attr": "closable",
           "reflectToAttr": false,
-          "docs": "Whether the header close button is shown.",
+          "docs": "Whether the header close button is shown. In mobile mode it also allows\nclosing the drawer with a swipe.",
           "docsTags": [
             {
               "name": "default",
@@ -11310,6 +11310,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: in `mobile` a `bottom` drawer opens as a\nbottom sheet and the other positions fit the screen and close with a swipe\ntowards their edge; `desktop` keeps the edge panel and `auto` follows the\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -11476,7 +11515,7 @@
           "mutable": false,
           "attr": "modal",
           "reflectToAttr": false,
-          "docs": "Whether the drawer is modal (focus trap and scroll lock).",
+          "docs": "Whether the drawer is modal (focus trap and scroll lock). The mobile bottom\nsheet is always modal.",
           "docsTags": [
             {
               "name": "default",
@@ -11505,7 +11544,7 @@
           "mutable": false,
           "attr": "position",
           "reflectToAttr": false,
-          "docs": "Edge of the screen the drawer opens from.",
+          "docs": "Edge of the screen the drawer opens from. In mobile mode a `bottom`\ndrawer opens as a bottom sheet.",
           "docsTags": [
             {
               "name": "default",
@@ -11611,7 +11650,7 @@
           "mutable": false,
           "attr": "size",
           "reflectToAttr": false,
-          "docs": "Width for left/right drawers or height for top/bottom drawers.",
+          "docs": "Width for left/right drawers or height for top/bottom drawers. In mobile\nmode a side drawer is at most as wide as the screen and the bottom sheet\nfits its content.",
           "docsTags": [
             {
               "name": "default",
@@ -11881,8 +11920,14 @@
       ],
       "states": [],
       "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
+      "dependencies": [
+        "any-overlay"
+      ],
+      "dependencyGraph": {
+        "any-drawer": [
+          "any-overlay"
+        ]
+      }
     },
     {
       "filePath": "src/components/dropdown/dropdown.tsx",
@@ -21168,6 +21213,7 @@
         "any-autocomplete",
         "any-date-picker",
         "any-dialog",
+        "any-drawer",
         "any-dropdown",
         "any-multiselect"
       ],
@@ -21180,6 +21226,9 @@
           "any-overlay"
         ],
         "any-dialog": [
+          "any-overlay"
+        ],
+        "any-drawer": [
           "any-overlay"
         ],
         "any-dropdown": [
@@ -36220,6 +36269,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/drawer/drawer-mobile/drawer-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "drawer-mobile",
+      "readme": "# drawer-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/drawer/drawer-positions/drawer-positions.tsx",
       "encapsulation": "scoped",
       "tag": "drawer-positions",
@@ -42178,7 +42294,7 @@
       "path": "src/components/dialog/dialog-pt.ts"
     },
     "src/components/drawer/drawer-pt.ts::AnyDrawerPassThroughOptions": {
-      "declaration": "export interface AnyDrawerPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n}",
+      "declaration": "export interface AnyDrawerPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Backdrop element. */\n  mask?: PTSection;\n  /** Panel. */\n  panel?: PTSection;\n  /** Header. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Close button. */\n  closeButton?: PTSection;\n  /** Content area. */\n  content?: PTSection;\n  /** Footer. */\n  footer?: PTSection;\n  /** Mobile (bottom drawer): dimmed layer behind the sheet; tapping it closes the drawer (`dismissableMask`). */\n  backdrop?: PTSection;\n  /** Mobile (bottom drawer): the bottom sheet (`role=\"dialog\"`). */\n  sheet?: PTSection;\n  /** Mobile (bottom drawer): drag handle of the sheet; drag it up to expand it, down to shrink it or close it (`closable`). */\n  sheetHandle?: PTSection;\n  /** Mobile (bottom drawer): sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile (bottom drawer): scrollable area that holds the drawer content. */\n  sheetContent?: PTSection;\n  /** Mobile (bottom drawer): footer pinned below the content, with the `footer` slot. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the drawer.",
       "path": "src/components/drawer/drawer-pt.ts"
     },

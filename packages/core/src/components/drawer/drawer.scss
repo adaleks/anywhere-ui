@@ -176,7 +176,8 @@
   padding: 0.8rem 1.1rem;
   border-top: 1px solid var(--surface-border);
 
-  &:empty {
+  &:empty,
+  &.any-drawer-footer-empty {
     display: none;
   }
 }
@@ -268,4 +269,90 @@
 :host(.any-unstyled.any-drawer-open) .any-drawer {
   animation: none;
   transition: none;
+}
+// Mobile: a bottom drawer is presented by any-overlay (the shared bottom sheet);
+// the other positions keep the edge panel, at most as wide as the screen, with
+// the safe areas, touch-sized close button and a swipe towards the edge.
+:host([data-any-device-mode="mobile"]) {
+  .any-drawer-left,
+  .any-drawer-right {
+    // the swipe to close is horizontal, the content still scrolls vertically
+    touch-action: pan-y;
+
+    .any-drawer-content {
+      touch-action: pan-y;
+    }
+  }
+
+  // a top drawer swipes up from its header, footer and bottom grab strip; the
+  // content (a scroll container) keeps its own scrolling
+  .any-drawer-top {
+    touch-action: none;
+  }
+
+  // (no `animation: none` here: removing it would replay the slide-in)
+  .any-drawer-dragging {
+    transition: none;
+  }
+
+  .any-drawer-settling {
+    transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-drawer-left,
+  .any-drawer-right {
+    @include any-safe-area-padding(top);
+    @include any-safe-area-padding(bottom);
+  }
+
+  .any-drawer-left {
+    @include any-safe-area-padding(left);
+  }
+
+  .any-drawer-right {
+    @include any-safe-area-padding(right);
+  }
+
+  .any-drawer-top {
+    @include any-safe-area-padding(top);
+    @include any-safe-area-padding(left);
+    @include any-safe-area-padding(right);
+
+    // the grab strip, mirroring the bottom sheet's handle
+    &::after {
+      content: "";
+      flex: none;
+      height: 1.5rem;
+      background: linear-gradient(var(--surface-border), var(--surface-border)) center / 2.5rem
+        0.25rem no-repeat;
+      cursor: grab;
+    }
+  }
+
+  .any-drawer-header {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+  }
+
+  .any-drawer-close {
+    @include any-touch-target;
+  }
+
+  .any-drawer-footer {
+    flex-wrap: wrap;
+  }
+
+  // in the bottom sheet the sheet scrolls the content and pins the footer
+  .any-drawer-sheet-content {
+    overflow: visible;
+    padding: 0.25rem 1rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-any-device-mode="mobile"]) .any-drawer-settling {
+    transition: none;
+  }
 }

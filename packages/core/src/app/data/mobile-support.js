@@ -70,7 +70,13 @@ export const MOBILE_SUPPORT = [
   },
 
   // 0.12.0: navigation, overlays, data and feedback
-  { tag: "any-drawer", status: "planned", milestone: "0.12.0", sections: [] },
+  {
+    tag: "any-drawer",
+    status: "supported",
+    milestone: "0.12.0",
+    issue: 324,
+    sections: ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"],
+  },
   { tag: "any-tooltip", status: "planned", milestone: "0.12.0", sections: [] },
   { tag: "any-popover", status: "planned", milestone: "0.12.0", sections: [] },
   { tag: "any-menu", status: "planned", milestone: "0.12.0", sections: [] },

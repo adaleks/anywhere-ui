@@ -2872,6 +2872,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "dismissableMask",
         "type": "boolean",
         "default": "true",
@@ -8220,7 +8232,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:columns",
     "description": "Side panel with modal focus management and dismissal.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
