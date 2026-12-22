@@ -316,7 +316,10 @@ export const AnyContextmenu: StencilReactComponent<AnyContextmenuElement, AnyCon
       disabled: 'disabled',
       anyStyle: 'any-style',
       styleClass: 'style-class',
-      unstyled: 'unstyled'
+      header: 'header',
+      backLabel: 'back-label',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyContextmenu as StencilReactComponent<AnyContextmenuElement, AnyContextmenuEvents, Components.AnyContextmenu>,

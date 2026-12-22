@@ -163,6 +163,9 @@ export class AppPtDemo {
     if (tag === "any-menu" || tag === "any-menubar") {
       return this.mobileMenuMockMarkup(tag === "any-menubar");
     }
+    if (tag === "any-contextmenu") {
+      return this.mobileContextMenuMockMarkup();
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -314,6 +317,40 @@ export class AppPtDemo {
             <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
             <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Menu<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
             <div class="pt-mock-sheet__content" data-pt-section="sheetContent">${list}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /**
+   * Mobile view of a context menu: a long press on a list row opens its actions
+   * in a bottom sheet titled by `header`.
+   */
+  private mobileContextMenuMockMarkup() {
+    const files = ["Budget 2026.xlsx", "Roadmap.pdf", "Team notes.md"];
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen pt-mock-phone__screen--top">
+          <div class="pt-mock-phone__bar"><strong>Files</strong></div>
+          <div class="pt-mock-mobile-menu" aria-hidden="true">
+            ${files
+              .map(
+                (file, index) =>
+                  `<div class="pt-mock-mobile-menu__item${index === 1 ? " pt-mock-mobile-menu__item--pressed" : ""}">${file}</div>`
+              )
+              .join("")}
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">File actions<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
+              <div class="pt-mock-mobile-menu">
+                ${["Open", "Share ›", "Rename", "Delete"]
+                  .map((label) => `<div class="pt-mock-mobile-menu__item">${label}</div>`)
+                  .join("")}
+              </div>
+            </div>
           </div>
         </div>
       </div>`;

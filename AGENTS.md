@@ -180,6 +180,10 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   and forward them to the overlay's `pt` (a full-screen-only owner such as AutoComplete forwards just
   `sheet`, `sheetHeader`, `sheetContent`); a slotted `autofocus` element takes the sheet's initial focus
   (see `utils/overlay.md`).
+- **Touch long press**: a component that acts on a resting finger uses `LongPressController` from
+  `utils/long-press.ts` (Tooltip shows its text, ContextMenu opens its action sheet) instead of its own
+  pointer timers: it cancels a press that moves (a scroll), swallows the click and the tap's focus
+  after a long press, and keeps the browser's own context menu and text selection out of the way.
 - **Showcase routing**: routes are history paths (`/components`, not `/#/components`). `scripts/docs.js` writes the deployed project base into `<meta name="any-ui-base">` and emits `www/404.html` for GitHub Pages deep links. Route changes scroll to the top unless the URL has a real anchor hash; never use `location.hash` for routes. Old `#/` links convert on startup.
 - **Device preview**: `app-device-preview` renders a showcase route in an iframe inside a phone/tablet
   frame (`?embed=1` hides the showcase chrome, `section=` scrolls to a demo, `safe-*` sets

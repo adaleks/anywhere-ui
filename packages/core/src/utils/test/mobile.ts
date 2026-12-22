@@ -1,4 +1,5 @@
-import type { Page } from "@playwright/test";
+import { expect } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 /**
  * Helpers for `test/<name>.mobile.e2e.ts` files, which run in the "mobile"
@@ -67,4 +68,25 @@ export const touchDrag = async (
   if (options.whileDown) await options.whileDown();
   await touch("touchEnd");
   await cdp.detach();
+};
+
+/**
+ * The bounding box of `locator` once it stopped moving: a bottom sheet follows
+ * its content height (a drill-down, a filter), so a gesture aimed at a box
+ * measured while it still resizes misses.
+ */
+export const settledBox = async (locator: Locator) => {
+  let previous = "";
+  await expect
+    .poll(
+      async () => {
+        const box = JSON.stringify(await locator.boundingBox());
+        const settled = box === previous;
+        previous = box;
+        return settled;
+      },
+      { intervals: [100] }
+    )
+    .toBe(true);
+  return locator.boundingBox();
 };

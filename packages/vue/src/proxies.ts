@@ -270,9 +270,12 @@ export const AnyContextmenu: StencilVueComponent<JSX.AnyContextmenu> = /*@__PURE
   'disabled',
   'anyStyle',
   'styleClass',
+  'header',
+  'backLabel',
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'aOnItemSelect',
   'aOnShow',
   'aOnHide'

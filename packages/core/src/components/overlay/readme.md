@@ -75,6 +75,7 @@ slotted element has the `autofocus` attribute (a search field, for example).
 ### Used by
 
  - [any-autocomplete](../autocomplete)
+ - [any-contextmenu](../contextmenu)
  - [any-date-picker](../date-picker)
  - [any-dialog](../dialog)
  - [any-drawer](../drawer)
@@ -87,6 +88,7 @@ slotted element has the `autofocus` attribute (a search field, for example).
 ```mermaid
 graph TD;
   any-autocomplete --> any-overlay
+  any-contextmenu --> any-overlay
   any-date-picker --> any-overlay
   any-dialog --> any-overlay
   any-drawer --> any-overlay

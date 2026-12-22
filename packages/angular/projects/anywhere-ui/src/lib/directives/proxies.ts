@@ -397,7 +397,7 @@ export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyContextmenu,
-  inputs: ['anyStyle', 'disabled', 'externalStyles', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
+  inputs: ['anyStyle', 'backLabel', 'deviceMode', 'disabled', 'externalStyles', 'header', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
   methods: ['openAt', 'close']
 })
 @Component({
@@ -405,7 +405,7 @@ export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'disabled', 'externalStyles', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
+  inputs: ['anyStyle', 'backLabel', 'deviceMode', 'disabled', 'externalStyles', 'header', 'items', 'pt', 'styleClass', 'target', 'unstyled'],
   outputs: ['aOnItemSelect', 'aOnShow', 'aOnHide'],
 })
 export class AnyContextmenu {

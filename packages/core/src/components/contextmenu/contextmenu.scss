@@ -48,3 +48,16 @@ any-menu {
 :host(.any-unstyled) .any-contextmenu-panel {
   animation: none;
 }
+// Mobile: a resting finger opens the action sheet, so the trigger keeps the
+// browser's own long-press callout (link preview, "copy image") and text
+// selection out of the way. Behaviour, not styling: it stays when unstyled.
+:host([data-any-device-mode="mobile"]) {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+// the menu inside the action sheet lines up with the sheet title
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) any-overlay any-menu {
+  padding: 0 0.25rem 0.5rem;
+}
