@@ -53,4 +53,39 @@ test.describe("any-menu", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("any-menu .any-menu-submenu")).toHaveCount(0);
   });
+
+  test("exposes its documented CSS parts to ::part()", async ({ page }) => {
+    await page.evaluate(() => {
+      (document.querySelector("any-menu") as any).items = [
+        { label: "New", icon: "text:+" },
+        { separator: true },
+        { label: "Open recent", items: [{ label: "Project A" }] },
+      ];
+    });
+    await page.addStyleTag({
+      content: [
+        "list",
+        "item",
+        "itemLink",
+        "icon",
+        "label",
+        "submenu",
+        "separator",
+      ]
+        .map((part) => `any-menu::part(${part}) { outline: 3px solid rgb(1, 2, 3); }`)
+        .join("\n"),
+    });
+    await page.locator("any-menu button.any-menu-item").filter({ hasText: "Open recent" }).click();
+    const outlined = await page.evaluate(() => {
+      const shadow = document.querySelector("any-menu").shadowRoot;
+      const parts = ["list", "item", "itemLink", "icon", "label", "submenu", "separator"];
+      return Object.fromEntries(
+        parts.map((part) => {
+          const element = shadow.querySelector(`[part~="${part}"]`);
+          return [part, element ? getComputedStyle(element).outlineColor : null];
+        })
+      );
+    });
+    for (const color of Object.values(outlined)) expect(color).toBe("rgb(1, 2, 3)");
+  });
 });

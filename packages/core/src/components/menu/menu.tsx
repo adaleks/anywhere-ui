@@ -405,6 +405,7 @@ export class AnyMenu {
         {...sections.list.attrs}
         key={this.isMobile ? `drill-${path.join(".")}` : undefined}
         role="menu"
+        part={classNames("list", sections.list.part)}
         aria-orientation={level === 0 ? orientation : "vertical"}
         aria-label={level === 0 ? this.ariaLabel : parent?.label}
         class={classNames(
@@ -444,6 +445,7 @@ export class AnyMenu {
               <li
                 {...sections.separator.attrs}
                 role="separator"
+                part={classNames("separator", sections.separator.part)}
                 class={classNames(
                   "any-menu-separator",
                   sections.separator.class
@@ -458,6 +460,7 @@ export class AnyMenu {
             <li
               {...sections.item.attrs}
               role="none"
+              part={classNames("item", sections.item.part)}
               data-item-path={itemPath.join(".")}
               class={classNames(
                 "any-menu-item-wrapper",
@@ -469,6 +472,7 @@ export class AnyMenu {
                 {...sections.itemLink.attrs}
                 type="button"
                 role="menuitem"
+                part={classNames("itemLink", sections.itemLink.part)}
                 class={classNames(
                   "any-menu-item",
                   nested && "any-menu-item-has-submenu",
@@ -490,6 +494,7 @@ export class AnyMenu {
                   item.icon.startsWith("text:") ? (
                     <span
                       {...sections.icon.attrs}
+                      part={classNames("icon", sections.icon.part)}
                       class={classNames(
                         "any-menu-icon",
                         "any-menu-icon-text",
@@ -503,6 +508,7 @@ export class AnyMenu {
                   ) : (
                     <i
                       {...sections.icon.attrs}
+                      part={classNames("icon", sections.icon.part)}
                       class={classNames(
                         "any-menu-icon",
                         item.icon?.includes(":") ? "iconify" : item.icon,
@@ -516,6 +522,7 @@ export class AnyMenu {
                 )}
                 <span
                   {...sections.label.attrs}
+                  part={classNames("label", sections.label.part)}
                   class={classNames("any-menu-label", sections.label.class)}
                   style={sections.label.style}
                 >
@@ -530,6 +537,7 @@ export class AnyMenu {
               {nested && open && (
                 <div
                   {...sections.submenu.attrs}
+                  part={classNames("submenu", sections.submenu.part)}
                   class={classNames(
                     "any-menu-submenu",
                     sections.submenu.class

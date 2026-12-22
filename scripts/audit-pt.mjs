@@ -1,6 +1,6 @@
 import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const problems = [];
 const tags = Object.keys(PASS_THROUGH_SECTIONS);
@@ -42,9 +42,50 @@ for (const tag of tags) {
   }
 }
 
+// Every CSS part a component documents (@part, shown in its readme and API table) must be
+// rendered: a part attribute names it, directly or through a `const …Part = …` expression.
+const COMPONENTS = "packages/core/src/components";
+/** The source of every balanced `{…}` that follows `part=`. */
+const partExpressions = (source) => {
+  const expressions = [];
+  for (const match of source.matchAll(/\bpart=\{/g)) {
+    let depth = 1;
+    let index = match.index + match[0].length;
+    const start = index;
+    while (index < source.length && depth) {
+      if (source[index] === "{") depth++;
+      else if (source[index] === "}") depth--;
+      index++;
+    }
+    expressions.push(source.slice(start, index - 1));
+  }
+  return expressions;
+};
+let checkedParts = 0;
+for (const name of readdirSync(COMPONENTS)) {
+  if (name === "app-showcase") continue;
+  const file = `${COMPONENTS}/${name}/${name}.tsx`;
+  if (!existsSync(file)) continue;
+  const source = readFileSync(file, "utf8");
+  const documented = [...source.matchAll(/@part\s+([\w-]+)/g)].map((match) => match[1]);
+  if (!documented.length) continue;
+  const rendering = [
+    ...partExpressions(source),
+    ...[...source.matchAll(/part="([^"]*)"/g)].map((match) => `"${match[1]}"`),
+    ...[...source.matchAll(/const \w*Part\w*\s*=([^;]*);/g)].map((match) => match[1]),
+  ].join("\n");
+  const rendered = new Set([...rendering.matchAll(/"([\w-]+)"/g)].map((match) => match[1]));
+  for (const part of documented) {
+    checkedParts++;
+    if (!rendered.has(part)) {
+      problems.push(`${name}.tsx: documents @part ${part}, but no part attribute renders it`);
+    }
+  }
+}
+
 if (problems.length) {
   console.error(`[pt] ${problems.length} problem(s):`);
   for (const problem of problems) console.error(` - ${problem}`);
   process.exit(1);
 }
-console.log(`[pt] OK: ${tags.length} components with PT sections and demos`);
+console.log(`[pt] OK: ${tags.length} components with PT sections and demos, ${checkedParts} documented CSS parts rendered`);

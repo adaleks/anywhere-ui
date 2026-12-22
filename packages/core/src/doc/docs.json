@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T20:06:06",
+  "timestamp": "2026-12-22T21:09:29",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -17299,11 +17299,27 @@
       "docsTags": [
         {
           "name": "part",
-          "text": "lists - Represents the container for the list of options."
+          "text": "root - The listbox container."
         },
         {
           "name": "part",
-          "text": "items - Represents the list of options."
+          "text": "header - The header with the filter input, when `filter` is enabled."
+        },
+        {
+          "name": "part",
+          "text": "items - The list of options."
+        },
+        {
+          "name": "part",
+          "text": "list - The list of options (the same element as `items`)."
+        },
+        {
+          "name": "part",
+          "text": "item - An option."
+        },
+        {
+          "name": "part",
+          "text": "empty - The empty or \"no results\" message."
         },
         {
           "name": "part",
@@ -18535,16 +18551,32 @@
           "docs": ""
         },
         {
+          "name": "empty",
+          "docs": "The empty or \"no results\" message."
+        },
+        {
           "name": "group",
           "docs": "The sticky header of an option group when \"group\" is enabled."
         },
         {
-          "name": "items",
-          "docs": "Represents the list of options."
+          "name": "header",
+          "docs": "The header with the filter input, when `filter` is enabled."
         },
         {
-          "name": "lists",
-          "docs": "Represents the container for the list of options."
+          "name": "item",
+          "docs": "An option."
+        },
+        {
+          "name": "items",
+          "docs": "The list of options."
+        },
+        {
+          "name": "list",
+          "docs": "The list of options (the same element as `items`)."
+        },
+        {
+          "name": "root",
+          "docs": "The listbox container."
         }
       ],
       "states": [],
@@ -33657,6 +33689,7 @@
       "filePath": "src/components/app-showcase/pages/contextmenu/contextmenu-mobile/contextmenu-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "contextmenu-mobile",
+      "readme": "# contextmenu-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},

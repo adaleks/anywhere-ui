@@ -66,8 +66,12 @@ const hasSomeParentTheClass = (element, classname) => {
  * In mobile mode (`deviceMode`) the rows are touch-sized and a single-selection
  * list marks the selected option with a checkmark.
  *
- * @part lists - Represents the container for the list of options.
- * @part items - Represents the list of options.
+ * @part root - The listbox container.
+ * @part header - The header with the filter input, when `filter` is enabled.
+ * @part items - The list of options.
+ * @part list - The list of options (the same element as `items`).
+ * @part item - An option.
+ * @part empty - The empty or "no results" message.
  * @part group - The sticky header of an option group when "group" is enabled.
  * @slot item - Represents individual items in the listbox.
  *   Use this slot to customize the appearance of each item in the list.

@@ -166,6 +166,7 @@ export class AnyBreadcrumb {
         <nav aria-label={this.ariaLabel}>
           <ol
             {...sections.list.attrs}
+            part={classNames("list", sections.list.part)}
             class={classNames("any-breadcrumb-list", sections.list.class)}
             style={sections.list.style}
           >
@@ -176,6 +177,7 @@ export class AnyBreadcrumb {
                   item.icon.startsWith("text:") ? (
                     <span
                       {...sections.icon.attrs}
+                      part={classNames("icon", sections.icon.part)}
                       class={classNames(
                         "any-breadcrumb-icon",
                         "any-breadcrumb-icon-text",
@@ -189,6 +191,7 @@ export class AnyBreadcrumb {
                   ) : (
                     <i
                       {...sections.icon.attrs}
+                      part={classNames("icon", sections.icon.part)}
                       class={classNames(
                         "any-breadcrumb-icon",
                         item.icon?.includes(":") ? "iconify" : item.icon,
@@ -202,6 +205,7 @@ export class AnyBreadcrumb {
                 ) : null,
                 <span
                   {...sections.label.attrs}
+                  part={classNames("label", sections.label.part)}
                   class={classNames(
                     "any-breadcrumb-label",
                     sections.label.class
@@ -214,6 +218,7 @@ export class AnyBreadcrumb {
               return (
                 <li
                   {...sections.item.attrs}
+                  part={classNames("item", sections.item.part)}
                   class={classNames(
                     "any-breadcrumb-item",
                     sections.item.class
@@ -224,6 +229,7 @@ export class AnyBreadcrumb {
                   {item.url && !item.disabled ? (
                     <a
                       {...sections.link.attrs}
+                      part={classNames("link", sections.link.part)}
                       class={classNames(
                         "any-breadcrumb-link",
                         sections.link.class
@@ -238,6 +244,7 @@ export class AnyBreadcrumb {
                   ) : (
                     <span
                       {...sections.link.attrs}
+                      part={classNames("link", sections.link.part)}
                       class={classNames(
                         "any-breadcrumb-link",
                         item.disabled && "any-breadcrumb-link-disabled",
@@ -260,6 +267,7 @@ export class AnyBreadcrumb {
                   {!last && (
                     <span
                       {...sections.separator.attrs}
+                      part={classNames("separator", sections.separator.part)}
                       class={classNames(
                         "any-breadcrumb-separator",
                         sections.separator.class

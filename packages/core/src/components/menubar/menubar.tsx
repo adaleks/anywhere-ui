@@ -243,6 +243,7 @@ export class AnyMenubar {
     return (
       <Host
         {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+        part="root"
         class={classNames("any-menubar-host", unstyled && "any-unstyled")}
       >
         {this.isMobile
