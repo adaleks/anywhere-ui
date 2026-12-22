@@ -75,17 +75,17 @@ test.describe("any-menu", () => {
         .map((part) => `any-menu::part(${part}) { outline: 3px solid rgb(1, 2, 3); }`)
         .join("\n"),
     });
+    await expect(page.locator("any-menu .any-menu-separator")).toHaveCount(1);
     await page.locator("any-menu button.any-menu-item").filter({ hasText: "Open recent" }).click();
-    const outlined = await page.evaluate(() => {
+    await expect(page.locator("any-menu .any-menu-submenu")).toBeVisible();
+    const parts = ["list", "item", "itemLink", "icon", "label", "submenu", "separator"];
+    const outlined = await page.evaluate((names) => {
       const shadow = document.querySelector("any-menu").shadowRoot;
-      const parts = ["list", "item", "itemLink", "icon", "label", "submenu", "separator"];
-      return Object.fromEntries(
-        parts.map((part) => {
-          const element = shadow.querySelector(`[part~="${part}"]`);
-          return [part, element ? getComputedStyle(element).outlineColor : null];
-        })
-      );
-    });
-    for (const color of Object.values(outlined)) expect(color).toBe("rgb(1, 2, 3)");
+      return names.map((part) => {
+        const element = shadow.querySelector(`[part~="${part}"]`);
+        return element ? getComputedStyle(element).outlineColor : `${part}: missing`;
+      });
+    }, parts);
+    expect(outlined).toEqual(parts.map(() => "rgb(1, 2, 3)"));
   });
 });
