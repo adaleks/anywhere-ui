@@ -23,7 +23,8 @@ export const setMobileContent = async (page: Page, html: string) => {
     () => document.documentElement.getAttribute("data-any-device-mode") === "mobile"
   );
   await page.waitForFunction(() =>
-    [...document.querySelectorAll("[data-any-device-mode]")]
+    // Array.from: this module is part of the library build, whose lib has no DOM iterables
+    Array.from(document.querySelectorAll("[data-any-device-mode]"))
       .filter((element) => element.tagName.startsWith("ANY-") && !element.closest("[device-mode]"))
       .every((element) => element.getAttribute("data-any-device-mode") === "mobile")
   );
