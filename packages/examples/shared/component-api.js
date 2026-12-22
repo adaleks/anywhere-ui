@@ -1429,6 +1429,28 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "backLabel",
+        "type": "string",
+        "default": "\"Back\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -1445,6 +1467,16 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": "\"Actions\"",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -8390,7 +8422,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:mouse",
     "description": "Pointer or keyboard opened menu at viewport coordinates.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

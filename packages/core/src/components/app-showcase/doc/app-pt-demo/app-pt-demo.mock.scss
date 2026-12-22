@@ -1922,3 +1922,15 @@
     font-size: 1.2rem;
   }
 }
+
+// a context menu's sheet rises over a screen that lists rows, like the real
+// sheet over the page
+.pt-mock-phone__screen--top .pt-mock-sheet {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+// the row under the finger that opened the context menu
+.pt-mock-mobile-menu__item--pressed {
+  background: var(--surface-hover, rgba(127, 127, 127, 0.14));
+}

@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.contextmenu-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contextmenu-mobile any-contextmenu {
+  display: block;
+  width: min(100%, 22rem);
+}
+
+.contextmenu-mobile__list {
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-overlay, var(--surface-a));
+}
+
+.contextmenu-mobile__file {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--anyTouchTarget, 2.75rem);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius);
+  color: var(--text-color);
+  cursor: default;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+
+  &--active {
+    background: var(--surface-hover, rgba(127, 127, 127, 0.12));
+  }
+}
+
+.contextmenu-mobile__icon {
+  color: var(--text-color-secondary);
+}
+
+.contextmenu-mobile__meta {
+  margin-left: auto;
+  color: var(--text-color-secondary);
+  font-size: 0.85rem;
+}
+
+.contextmenu-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}

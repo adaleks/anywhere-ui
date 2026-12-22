@@ -35,6 +35,11 @@ export default class extends AbstractView {
         label: "Disabled items",
         component: "contextmenu-examples",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "contextmenu-mobile",
+      },
     ];
   }
 

@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "@stencil/playwright";
-import { deviceModeOf, hasHorizontalScroll, setMobileContent, touchDrag } from "../../../utils/test/mobile";
+import { deviceModeOf, hasHorizontalScroll, setMobileContent, settledBox, touchDrag } from "../../../utils/test/mobile";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).
 
@@ -102,7 +102,8 @@ test.describe("any-menubar mobile", () => {
     await setup(page);
     await open(page);
     await item(page, "File").tap();
-    const handle = await page.locator("#bar .any-overlay-sheet-handle").boundingBox();
+    await expect(back(page)).toHaveText(/File/);
+    const handle = await settledBox(page.locator("#bar .any-overlay-sheet-handle"));
     await touchDrag(
       page,
       { x: handle.x + handle.width / 2, y: handle.y + handle.height / 2 },

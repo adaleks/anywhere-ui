@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T16:11:09",
+  "timestamp": "2026-12-22T20:06:06",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -5480,7 +5480,7 @@
       "encapsulation": "shadow",
       "tag": "any-contextmenu",
       "readme": "# any-contextmenu\n\n\n",
-      "docs": "ContextMenu opens a menu at the pointer position, usually on right click.",
+      "docs": "ContextMenu opens a menu at the pointer position, usually on right click.\nIn mobile mode (`deviceMode`) a long press on the trigger (or a right click,\nor Shift+F10) opens the items in a bottom action sheet, where submenus open\nin place (drill-down).",
       "docsTags": [
         {
           "name": "slot",
@@ -5522,6 +5522,74 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "back-label",
+          "reflectToAttr": false,
+          "docs": "Mobile: accessible name of the back item that returns from an opened\nsubmenu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Back\""
+            }
+          ],
+          "default": "\"Back\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` opens the items in a bottom action\nsheet on a long press (submenus drill down in place); `desktop` opens the\nmenu at the pointer and `auto` follows the viewport and touch input.\nInherits the closest ancestor's `deviceMode`, then the global `deviceMode`\nconfig.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -5586,6 +5654,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Mobile: title of the action sheet (and its accessible name).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Actions\""
+            }
+          ],
+          "default": "\"Actions\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -5816,7 +5913,7 @@
               "docs": ""
             }
           ],
-          "docs": "Opens the menu at viewport coordinates.",
+          "docs": "Opens the menu at viewport coordinates. In mobile mode it opens the action\nsheet (the coordinates are not used).",
           "docsTags": []
         }
       ],
@@ -5892,11 +5989,13 @@
       "states": [],
       "dependents": [],
       "dependencies": [
-        "any-menu"
+        "any-menu",
+        "any-overlay"
       ],
       "dependencyGraph": {
         "any-contextmenu": [
-          "any-menu"
+          "any-menu",
+          "any-overlay"
         ]
       }
     },
@@ -21394,6 +21493,7 @@
       "states": [],
       "dependents": [
         "any-autocomplete",
+        "any-contextmenu",
         "any-date-picker",
         "any-dialog",
         "any-drawer",
@@ -21405,6 +21505,9 @@
       "dependencies": [],
       "dependencyGraph": {
         "any-autocomplete": [
+          "any-overlay"
+        ],
+        "any-contextmenu": [
           "any-overlay"
         ],
         "any-date-picker": [
@@ -33551,6 +33654,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/contextmenu/contextmenu-mobile/contextmenu-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "contextmenu-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/contextmenu/contextmenu-table/contextmenu-table.tsx",
       "encapsulation": "scoped",
       "tag": "contextmenu-table",
@@ -39380,6 +39549,7 @@
       "filePath": "src/components/app-showcase/pages/menu/menu-mobile/menu-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "menu-mobile",
+      "readme": "# menu-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -39551,6 +39721,7 @@
       "filePath": "src/components/app-showcase/pages/menubar/menubar-mobile/menubar-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "menubar-mobile",
+      "readme": "# menubar-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -42868,7 +43039,7 @@
       "path": "src/components/checkbox/checkbox-pt.ts"
     },
     "src/components/contextmenu/contextmenu-pt.ts::AnyContextMenuPassThroughOptions": {
-      "declaration": "export interface AnyContextMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Overlay panel. */\n  panel?: PTSection;\n}",
+      "declaration": "export interface AnyContextMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the action sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom action sheet. */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the action sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: header with the sheet title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content area with the menu. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the context menu.",
       "path": "src/components/contextmenu/contextmenu-pt.ts"
     },

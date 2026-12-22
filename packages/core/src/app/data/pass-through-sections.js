@@ -368,6 +368,7 @@ export const PASS_THROUGH_SECTIONS = {
   "any-contextmenu": [
     { name: "root", description: "Component root" },
     { name: "panel", description: "Overlay panel" },
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-toast": [
     { name: "root", description: "Component root" },

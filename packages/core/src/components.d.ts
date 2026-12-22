@@ -825,6 +825,9 @@ export namespace Components {
     }
     /**
      * ContextMenu opens a menu at the pointer position, usually on right click.
+     * In mobile mode (`deviceMode`) a long press on the trigger (or a right click,
+     * or Shift+F10) opens the items in a bottom action sheet, where submenus open
+     * in place (drill-down).
      */
     interface AnyContextmenu {
         /**
@@ -833,9 +836,18 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
+          * Mobile: accessible name of the back item that returns from an opened submenu.
+          * @default "Back"
+         */
+        "backLabel": string;
+        /**
           * Closes the context menu.
          */
         "close": () => Promise<void>;
+        /**
+          * Desktop or mobile presentation: `mobile` opens the items in a bottom action sheet on a long press (submenus drill down in place); `desktop` opens the menu at the pointer and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the context menu.
           * @default false
@@ -847,12 +859,17 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Mobile: title of the action sheet (and its accessible name).
+          * @default "Actions"
+         */
+        "header": string;
+        /**
           * Menu items.
           * @default []
          */
         "items": MenuItem[];
         /**
-          * Opens the menu at viewport coordinates.
+          * Opens the menu at viewport coordinates. In mobile mode it opens the action sheet (the coordinates are not used).
          */
         "openAt": (x: number, y: number) => Promise<void>;
         /**
@@ -4478,6 +4495,10 @@ export namespace Components {
          */
         "textId": string;
     }
+    interface ContextmenuMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ContextmenuTable {
     }
     interface DataTableBasic {
@@ -5412,6 +5433,9 @@ declare global {
     }
     /**
      * ContextMenu opens a menu at the pointer position, usually on right click.
+     * In mobile mode (`deviceMode`) a long press on the trigger (or a right click,
+     * or Shift+F10) opens the items in a bottom action sheet, where submenus open
+     * in place (drill-down).
      */
     interface HTMLAnyContextmenuElement extends Components.AnyContextmenu, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyContextmenuElementEventMap>(type: K, listener: (this: HTMLAnyContextmenuElement, ev: AnyContextmenuCustomEvent<HTMLAnyContextmenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6432,6 +6456,12 @@ declare global {
         prototype: HTMLContextmenuExamplesElement;
         new (): HTMLContextmenuExamplesElement;
     };
+    interface HTMLContextmenuMobileElement extends Components.ContextmenuMobile, HTMLStencilElement {
+    }
+    var HTMLContextmenuMobileElement: {
+        prototype: HTMLContextmenuMobileElement;
+        new (): HTMLContextmenuMobileElement;
+    };
     interface HTMLContextmenuTableElement extends Components.ContextmenuTable, HTMLStencilElement {
     }
     var HTMLContextmenuTableElement: {
@@ -7413,6 +7443,7 @@ declare global {
         "confirm-dialog-mobile": HTMLConfirmDialogMobileElement;
         "contextmenu-basic": HTMLContextmenuBasicElement;
         "contextmenu-examples": HTMLContextmenuExamplesElement;
+        "contextmenu-mobile": HTMLContextmenuMobileElement;
         "contextmenu-table": HTMLContextmenuTableElement;
         "data-table-basic": HTMLDataTableBasicElement;
         "data-table-cell-edit": HTMLDataTableCellEditElement;
@@ -8335,6 +8366,9 @@ declare namespace LocalJSX {
     }
     /**
      * ContextMenu opens a menu at the pointer position, usually on right click.
+     * In mobile mode (`deviceMode`) a long press on the trigger (or a right click,
+     * or Shift+F10) opens the items in a bottom action sheet, where submenus open
+     * in place (drill-down).
      */
     interface AnyContextmenu {
         /**
@@ -8342,6 +8376,15 @@ declare namespace LocalJSX {
           * @default null
          */
         "anyStyle"?: any;
+        /**
+          * Mobile: accessible name of the back item that returns from an opened submenu.
+          * @default "Back"
+         */
+        "backLabel"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` opens the items in a bottom action sheet on a long press (submenus drill down in place); `desktop` opens the menu at the pointer and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the context menu.
           * @default false
@@ -8352,6 +8395,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Mobile: title of the action sheet (and its accessible name).
+          * @default "Actions"
+         */
+        "header"?: string;
         /**
           * Menu items.
           * @default []
@@ -12223,6 +12271,10 @@ declare namespace LocalJSX {
          */
         "textId"?: string;
     }
+    interface ContextmenuMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ContextmenuTable {
     }
     interface DataTableBasic {
@@ -12953,7 +13005,10 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "anyStyle": string;
         "styleClass": string;
+        "header": string;
+        "backLabel": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyDataTableAttributes {
         "rows": number;
@@ -13729,6 +13784,10 @@ declare namespace LocalJSX {
     interface ContextmenuExamplesAttributes {
         "textId": string;
     }
+    interface ContextmenuMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -14348,6 +14407,7 @@ declare namespace LocalJSX {
         "confirm-dialog-mobile": Omit<ConfirmDialogMobile, keyof ConfirmDialogMobileAttributes> & { [K in keyof ConfirmDialogMobile & keyof ConfirmDialogMobileAttributes]?: ConfirmDialogMobile[K] } & { [K in keyof ConfirmDialogMobile & keyof ConfirmDialogMobileAttributes as `attr:${K}`]?: ConfirmDialogMobileAttributes[K] } & { [K in keyof ConfirmDialogMobile & keyof ConfirmDialogMobileAttributes as `prop:${K}`]?: ConfirmDialogMobile[K] };
         "contextmenu-basic": ContextmenuBasic;
         "contextmenu-examples": Omit<ContextmenuExamples, keyof ContextmenuExamplesAttributes> & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes]?: ContextmenuExamples[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `attr:${K}`]?: ContextmenuExamplesAttributes[K] } & { [K in keyof ContextmenuExamples & keyof ContextmenuExamplesAttributes as `prop:${K}`]?: ContextmenuExamples[K] };
+        "contextmenu-mobile": Omit<ContextmenuMobile, keyof ContextmenuMobileAttributes> & { [K in keyof ContextmenuMobile & keyof ContextmenuMobileAttributes]?: ContextmenuMobile[K] } & { [K in keyof ContextmenuMobile & keyof ContextmenuMobileAttributes as `attr:${K}`]?: ContextmenuMobileAttributes[K] } & { [K in keyof ContextmenuMobile & keyof ContextmenuMobileAttributes as `prop:${K}`]?: ContextmenuMobile[K] };
         "contextmenu-table": ContextmenuTable;
         "data-table-basic": Omit<DataTableBasic, keyof DataTableBasicAttributes> & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes]?: DataTableBasic[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `attr:${K}`]?: DataTableBasicAttributes[K] } & { [K in keyof DataTableBasic & keyof DataTableBasicAttributes as `prop:${K}`]?: DataTableBasic[K] };
         "data-table-cell-edit": Omit<DataTableCellEdit, keyof DataTableCellEditAttributes> & { [K in keyof DataTableCellEdit & keyof DataTableCellEditAttributes]?: DataTableCellEdit[K] } & { [K in keyof DataTableCellEdit & keyof DataTableCellEditAttributes as `attr:${K}`]?: DataTableCellEditAttributes[K] } & { [K in keyof DataTableCellEdit & keyof DataTableCellEditAttributes as `prop:${K}`]?: DataTableCellEdit[K] };
@@ -14540,6 +14600,9 @@ declare module "@stencil/core" {
             "any-confirm-dialog": LocalJSX.IntrinsicElements["any-confirm-dialog"] & JSXBase.HTMLAttributes<HTMLAnyConfirmDialogElement>;
             /**
              * ContextMenu opens a menu at the pointer position, usually on right click.
+             * In mobile mode (`deviceMode`) a long press on the trigger (or a right click,
+             * or Shift+F10) opens the items in a bottom action sheet, where submenus open
+             * in place (drill-down).
              */
             "any-contextmenu": LocalJSX.IntrinsicElements["any-contextmenu"] & JSXBase.HTMLAttributes<HTMLAnyContextmenuElement>;
             "any-data-table": LocalJSX.IntrinsicElements["any-data-table"] & JSXBase.HTMLAttributes<HTMLAnyDataTableElement>;
@@ -14745,6 +14808,7 @@ declare module "@stencil/core" {
             "confirm-dialog-mobile": LocalJSX.IntrinsicElements["confirm-dialog-mobile"] & JSXBase.HTMLAttributes<HTMLConfirmDialogMobileElement>;
             "contextmenu-basic": LocalJSX.IntrinsicElements["contextmenu-basic"] & JSXBase.HTMLAttributes<HTMLContextmenuBasicElement>;
             "contextmenu-examples": LocalJSX.IntrinsicElements["contextmenu-examples"] & JSXBase.HTMLAttributes<HTMLContextmenuExamplesElement>;
+            "contextmenu-mobile": LocalJSX.IntrinsicElements["contextmenu-mobile"] & JSXBase.HTMLAttributes<HTMLContextmenuMobileElement>;
             "contextmenu-table": LocalJSX.IntrinsicElements["contextmenu-table"] & JSXBase.HTMLAttributes<HTMLContextmenuTableElement>;
             "data-table-basic": LocalJSX.IntrinsicElements["data-table-basic"] & JSXBase.HTMLAttributes<HTMLDataTableBasicElement>;
             "data-table-cell-edit": LocalJSX.IntrinsicElements["data-table-cell-edit"] & JSXBase.HTMLAttributes<HTMLDataTableCellEditElement>;

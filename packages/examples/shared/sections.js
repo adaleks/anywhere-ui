@@ -659,10 +659,14 @@ export const SECTIONS = [
     id: "contextmenu",
     title: "ContextMenu",
     tag: "any-contextmenu",
-    description: "Menu opened at the pointer or with Shift+F10.",
+    description: "Menu opened at the pointer or with Shift+F10; a long press opens an action sheet in mobile mode.",
     model: "none",
     events: ["aOnItemSelect"],
-    options: [{ key: "items", type: "json", value: [{ label: "Copy" }, { label: "Paste" }, { separator: true }, { label: "Delete" }] }],
+    options: [
+      { key: "items", type: "json", value: [{ label: "Copy" }, { label: "Paste" }, { separator: true }, { label: "Delete" }] },
+      { key: "header", type: "text", value: "Actions" },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+    ],
   },
   {
     id: "toast",

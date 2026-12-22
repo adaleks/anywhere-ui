@@ -7,9 +7,12 @@
     disabled = false,
     anyStyle,
     styleClass,
+    header = "Actions",
+    backLabel = "Back",
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     onAOnItemSelect,
     onAOnShow,
     onAOnHide,
@@ -32,9 +35,12 @@
     disabled,
     anyStyle,
     styleClass,
+    header,
+    backLabel,
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
   }}
   {events}
   {...rest}
