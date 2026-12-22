@@ -97,10 +97,10 @@ Components that open a sheet in mobile mode:
 - pass `deviceMode` (and a `header` as the sheet's accessible name) to their
   `any-overlay` and close it on `aOnDismiss`; `showClose` shows the close button in a
   sheet header (by default only the full-screen presentation has it; `false` hides it
-  there too), as `any-dropdown` and `any-dialog` do;
+  there too), as `any-dropdown`, `any-dialog` and a `bottom` `any-drawer` do;
 - may fill the `header` slot (custom title markup) and the `footer` slot: actions
-  pinned below the scrolling content (`sheetFooter`), as `any-dialog` does by
-  forwarding its own `footer` slot and `any-date-picker` does with Today, Clear
+  pinned below the scrolling content (`sheetFooter`), as `any-dialog` and
+  `any-drawer` do by forwarding their own `footer` slot and `any-date-picker` does with Today, Clear
   and Done. The sheet follows the visual viewport, so the
   footer stays above the on-screen keyboard;
 - spread `MOBILE_SHEET_SECTIONS` (`app/data/pass-through-sections.js`) into their
@@ -112,3 +112,9 @@ Components that open a sheet in mobile mode:
   `any-autocomplete`'s full-screen search does. The full-screen presentation has
   no handle and covers its backdrop, so a full-screen-only owner forwards just
   `sheet`, `sheetHeader` and `sheetContent`.
+
+An owner that keeps its own panel in mobile mode closes it with its own gesture:
+a `left`, `right` or `top` `any-drawer` stays on its `OverlayController`, fits the
+screen and closes with a swipe towards its edge (pointer events with
+`touch-action: pan-y` on a side panel, so the content still scrolls; a top panel
+swipes from its header, footer and bottom grab strip).

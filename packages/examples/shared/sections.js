@@ -589,7 +589,11 @@ export const SECTIONS = [
     description: "Side panel with modal focus management and dismissal.",
     model: "none",
     events: ["visibleChange"],
-    options: [{ key: "header", type: "text", value: "Filters" }, { key: "position", type: "select", value: "right", choices: ["left", "right", "top", "bottom"] }],
+    options: [
+      { key: "header", type: "text", value: "Filters" },
+      { key: "position", type: "select", value: "right", choices: ["left", "right", "top", "bottom"] },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+    ],
   },
   {
     id: "tooltip",

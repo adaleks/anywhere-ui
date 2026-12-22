@@ -679,7 +679,7 @@ export declare interface AnyDialog extends Components.AnyDialog {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyDrawer,
-  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
   methods: ['open', 'close', 'toggle']
 })
 @Component({
@@ -687,7 +687,7 @@ export declare interface AnyDialog extends Components.AnyDialog {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
+  inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'blockScroll', 'closable', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissableMask', 'externalStyles', 'header', 'headerStyleClass', 'maskStyleClass', 'modal', 'position', 'pt', 'showHeader', 'size', 'styleClass', 'unstyled', 'visible'],
   outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
 })
 export class AnyDrawer {

@@ -45,6 +45,11 @@ export default class extends AbstractView {
         label: "No close button",
         component: "drawer-examples",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "drawer-mobile",
+      },
     ];
   }
 

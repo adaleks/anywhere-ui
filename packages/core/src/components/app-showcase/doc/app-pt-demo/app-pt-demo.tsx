@@ -145,7 +145,7 @@ export class AppPtDemo {
    * sheet, marking the shared sheet sections (MOBILE_SHEET_SECTIONS).
    */
   private mobileMockMarkup(tag: string) {
-    if (tag === "any-dialog" || tag === "any-confirm-dialog") {
+    if (tag === "any-dialog" || tag === "any-confirm-dialog" || tag === "any-drawer") {
       return this.mobileDialogMockMarkup(tag);
     }
     if (tag === "any-multiselect") {
@@ -283,16 +283,24 @@ export class AppPtDemo {
       </div>`;
   }
 
-  /** Mobile view of a dialog: a bottom sheet with content and a pinned footer. */
+  /**
+   * Mobile view of a dialog, or of a bottom drawer: a bottom sheet with content
+   * and a pinned footer.
+   */
   private mobileDialogMockMarkup(tag: string) {
     const confirm = tag === "any-confirm-dialog";
-    const title = confirm ? "Delete file?" : "Edit profile";
+    const drawer = tag === "any-drawer";
+    const title = confirm ? "Delete file?" : drawer ? "Filters" : "Edit profile";
     const content = confirm
       ? "<p>This cannot be undone.</p>"
-      : '<span class="pt-mock-input">Ana</span><p>Shown on your public profile.</p>';
+      : drawer
+        ? '<div class="pt-mock-select__option"><span class="pt-mock-select__check">✓</span> In stock</div><div class="pt-mock-select__option"><span class="pt-mock-select__check"></span> On sale</div>'
+        : '<span class="pt-mock-input">Ana</span><p>Shown on your public profile.</p>';
     const actions = confirm
       ? '<span class="pt-mock-sheet__action">Cancel</span><span class="pt-mock-sheet__action pt-mock-sheet__action--danger">Delete</span>'
-      : '<span class="pt-mock-sheet__action">Cancel</span><span class="pt-mock-sheet__action pt-mock-sheet__action--primary">Save</span>';
+      : drawer
+        ? '<span class="pt-mock-sheet__action">Reset</span><span class="pt-mock-sheet__action pt-mock-sheet__action--primary">Apply</span>'
+        : '<span class="pt-mock-sheet__action">Cancel</span><span class="pt-mock-sheet__action pt-mock-sheet__action--primary">Save</span>';
     return `
       <div class="pt-mock pt-mock-phone">
         <div class="pt-mock-phone__screen">

@@ -313,6 +313,9 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "closeButton", description: "Close button" },
     { name: "content", description: "Content region" },
     { name: "footer", description: "Footer region" },
+    // a bottom drawer opens the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-tooltip": [
     { name: "root", description: "Component root" },
