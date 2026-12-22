@@ -35,6 +35,7 @@ export default class extends AbstractView {
         label: "Events",
         component: "menu-examples",
       },
+      { id: "mobile", label: "Mobile", component: "menu-mobile" },
     ];
   }
 

@@ -340,6 +340,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Item label" },
     { name: "submenu", description: "Submenu container" },
     { name: "separator", description: "Separator" },
+    { name: "back", mobile: true, description: "Back item at the top of an opened submenu (drill-down)" },
   ],
   "any-menubar": [
     { name: "root", description: "Component root" },
@@ -350,6 +351,10 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Item label" },
     { name: "submenu", description: "Submenu container" },
     { name: "separator", description: "Separator" },
+    { name: "menuButton", mobile: true, description: "Menu button that opens the items in a sheet" },
+    { name: "back", mobile: true, description: "Back item at the top of an opened submenu (drill-down)" },
+    // the items open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-breadcrumb": [
     { name: "root", description: "Component root" },

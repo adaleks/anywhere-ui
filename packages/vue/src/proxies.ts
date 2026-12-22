@@ -773,6 +773,8 @@ export const AnyMenu: StencilVueComponent<JSX.AnyMenu> = /*@__PURE__*/ defineCon
   'pt',
   'unstyled',
   'externalStyles',
+  'backLabel',
+  'deviceMode',
   'aOnItemSelect'
 ], [
   'aOnItemSelect'
@@ -784,9 +786,12 @@ export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ def
   'anyStyle',
   'styleClass',
   'ariaLabel',
+  'header',
+  'backLabel',
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'aOnItemSelect'
 ], [
   'aOnItemSelect'

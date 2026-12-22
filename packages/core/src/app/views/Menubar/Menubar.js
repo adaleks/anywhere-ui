@@ -35,6 +35,7 @@ export default class extends AbstractView {
         label: "Disabled items",
         component: "menubar-examples",
       },
+      { id: "mobile", label: "Mobile", component: "menubar-mobile" },
     ];
   }
 

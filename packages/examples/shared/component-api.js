@@ -4894,6 +4894,28 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "backLabel",
+        "type": "string",
+        "default": "\"Back\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -4982,12 +5004,44 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "backLabel",
+        "type": "string",
+        "default": "\"Back\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
         "optional": true,
         "values": [
           "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -8306,7 +8360,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:bars",
     "description": "Nested command menu with full keyboard navigation.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8316,7 +8370,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:grip-lines",
     "description": "Horizontal application menubar with submenus.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

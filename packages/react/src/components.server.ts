@@ -789,7 +789,9 @@ export const AnyMenu: StencilReactComponent<AnyMenuElement, AnyMenuEvents, Compo
       anyStyle: 'any-style',
       styleClass: 'style-class',
       ariaLabel: 'aria-label',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      backLabel: 'back-label',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyMenu as StencilReactComponent<AnyMenuElement, AnyMenuEvents, Components.AnyMenu>,
@@ -806,7 +808,10 @@ export const AnyMenubar: StencilReactComponent<AnyMenubarElement, AnyMenubarEven
       anyStyle: 'any-style',
       styleClass: 'style-class',
       ariaLabel: 'aria-label',
-      unstyled: 'unstyled'
+      header: 'header',
+      backLabel: 'back-label',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyMenubar as StencilReactComponent<AnyMenubarElement, AnyMenubarEvents, Components.AnyMenubar>,

@@ -20,4 +20,6 @@ export interface AnyMenuPassThroughOptions extends PTOptions {
   submenu?: PTSection;
   /** Separator. */
   separator?: PTSection;
+  /** Mobile: the back item at the top of an opened submenu (drill-down). */
+  back?: PTSection;
 }

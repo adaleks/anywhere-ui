@@ -2618,6 +2618,9 @@ export namespace Components {
     }
     /**
      * Menu displays a vertical or horizontal list of commands and nested submenus.
+     * In mobile mode (`deviceMode`) the menu is a vertical list of touch-sized
+     * items and a submenu opens in place (drill-down) with a back item at the top,
+     * instead of a flyout.
      */
     interface AnyMenu {
         /**
@@ -2631,9 +2634,18 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
-          * Closes all open submenus.
+          * Mobile: accessible name of the back item that returns from an opened submenu; the item shows the submenu's label.
+          * @default "Back"
+         */
+        "backLabel": string;
+        /**
+          * Closes all open submenus (in mobile mode: returns to the root items).
          */
         "closeSubmenus": () => Promise<void>;
+        /**
+          * Desktop or mobile presentation: `mobile` shows touch-sized items and opens submenus in place with a back item (drill-down) instead of flyouts, always vertically; `desktop` keeps the flyouts and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -2670,7 +2682,9 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
-     * Menubar is a horizontal menu with nested submenus.
+     * Menubar is a horizontal menu with nested submenus. In mobile mode
+     * (`deviceMode`) it collapses behind a menu button that opens the items in a
+     * bottom sheet, where submenus open in place (drill-down).
      */
     interface AnyMenubar {
         /**
@@ -2684,10 +2698,24 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
+          * Mobile: accessible name of the back item that returns from an opened submenu.
+          * @default "Back"
+         */
+        "backLabel": string;
+        /**
+          * Desktop or mobile presentation: `mobile` collapses the items behind a menu button that opens them in a bottom sheet (submenus drill down in place); `desktop` keeps the horizontal bar and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Mobile: title of the menu sheet and accessible name of the menu button. Falls back to `ariaLabel`, then to "Menu".
+          * @default null
+         */
+        "header": string;
         /**
           * Menu items. Items can contain nested `items` for submenus.
           * @default []
@@ -4812,6 +4840,10 @@ export namespace Components {
          */
         "textId": string;
     }
+    interface MenuMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface MenuNested {
     }
     interface MenubarBasic {
@@ -4823,6 +4855,10 @@ export namespace Components {
           * @default "nested"
          */
         "textId": string;
+    }
+    interface MenubarMobile {
+        "textId": string;
+        "textTitle": string;
     }
     interface MsBasic {
         "textId": string;
@@ -5659,6 +5695,9 @@ declare global {
     }
     /**
      * Menu displays a vertical or horizontal list of commands and nested submenus.
+     * In mobile mode (`deviceMode`) the menu is a vertical list of touch-sized
+     * items and a submenu opens in place (drill-down) with a back item at the top,
+     * instead of a flyout.
      */
     interface HTMLAnyMenuElement extends Components.AnyMenu, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyMenuElementEventMap>(type: K, listener: (this: HTMLAnyMenuElement, ev: AnyMenuCustomEvent<HTMLAnyMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5678,7 +5717,9 @@ declare global {
         "aOnItemSelect": MenuItemCommandEvent;
     }
     /**
-     * Menubar is a horizontal menu with nested submenus.
+     * Menubar is a horizontal menu with nested submenus. In mobile mode
+     * (`deviceMode`) it collapses behind a menu button that opens the items in a
+     * bottom sheet, where submenus open in place (drill-down).
      */
     interface HTMLAnyMenubarElement extends Components.AnyMenubar, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyMenubarElementEventMap>(type: K, listener: (this: HTMLAnyMenubarElement, ev: AnyMenubarCustomEvent<HTMLAnyMenubarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6943,6 +6984,12 @@ declare global {
         prototype: HTMLMenuExamplesElement;
         new (): HTMLMenuExamplesElement;
     };
+    interface HTMLMenuMobileElement extends Components.MenuMobile, HTMLStencilElement {
+    }
+    var HTMLMenuMobileElement: {
+        prototype: HTMLMenuMobileElement;
+        new (): HTMLMenuMobileElement;
+    };
     interface HTMLMenuNestedElement extends Components.MenuNested, HTMLStencilElement {
     }
     var HTMLMenuNestedElement: {
@@ -6966,6 +7013,12 @@ declare global {
     var HTMLMenubarExamplesElement: {
         prototype: HTMLMenubarExamplesElement;
         new (): HTMLMenubarExamplesElement;
+    };
+    interface HTMLMenubarMobileElement extends Components.MenubarMobile, HTMLStencilElement {
+    }
+    var HTMLMenubarMobileElement: {
+        prototype: HTMLMenubarMobileElement;
+        new (): HTMLMenubarMobileElement;
     };
     interface HTMLMsBasicElement extends Components.MsBasic, HTMLStencilElement {
     }
@@ -7452,10 +7505,12 @@ declare global {
         "listbox-virtual-scroll": HTMLListboxVirtualScrollElement;
         "menu-basic": HTMLMenuBasicElement;
         "menu-examples": HTMLMenuExamplesElement;
+        "menu-mobile": HTMLMenuMobileElement;
         "menu-nested": HTMLMenuNestedElement;
         "menubar-basic": HTMLMenubarBasicElement;
         "menubar-commands": HTMLMenubarCommandsElement;
         "menubar-examples": HTMLMenubarExamplesElement;
+        "menubar-mobile": HTMLMenubarMobileElement;
         "ms-basic": HTMLMsBasicElement;
         "ms-chips": HTMLMsChipsElement;
         "ms-template": HTMLMsTemplateElement;
@@ -10174,6 +10229,9 @@ declare namespace LocalJSX {
     }
     /**
      * Menu displays a vertical or horizontal list of commands and nested submenus.
+     * In mobile mode (`deviceMode`) the menu is a vertical list of touch-sized
+     * items and a submenu opens in place (drill-down) with a back item at the top,
+     * instead of a flyout.
      */
     interface AnyMenu {
         /**
@@ -10186,6 +10244,15 @@ declare namespace LocalJSX {
           * @default null
          */
         "ariaLabel"?: string;
+        /**
+          * Mobile: accessible name of the back item that returns from an opened submenu; the item shows the submenu's label.
+          * @default "Back"
+         */
+        "backLabel"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` shows touch-sized items and opens submenus in place with a back item (drill-down) instead of flyouts, always vertically; `desktop` keeps the flyouts and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -10222,7 +10289,9 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
-     * Menubar is a horizontal menu with nested submenus.
+     * Menubar is a horizontal menu with nested submenus. In mobile mode
+     * (`deviceMode`) it collapses behind a menu button that opens the items in a
+     * bottom sheet, where submenus open in place (drill-down).
      */
     interface AnyMenubar {
         /**
@@ -10236,10 +10305,24 @@ declare namespace LocalJSX {
          */
         "ariaLabel"?: string;
         /**
+          * Mobile: accessible name of the back item that returns from an opened submenu.
+          * @default "Back"
+         */
+        "backLabel"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` collapses the items behind a menu button that opens them in a bottom sheet (submenus drill down in place); `desktop` keeps the horizontal bar and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Mobile: title of the menu sheet and accessible name of the menu button. Falls back to `ariaLabel`, then to "Menu".
+          * @default null
+         */
+        "header"?: string;
         /**
           * Menu items. Items can contain nested `items` for submenus.
           * @default []
@@ -12502,6 +12585,10 @@ declare namespace LocalJSX {
          */
         "textId"?: string;
     }
+    interface MenuMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface MenuNested {
     }
     interface MenubarBasic {
@@ -12513,6 +12600,10 @@ declare namespace LocalJSX {
           * @default "nested"
          */
         "textId"?: string;
+    }
+    interface MenubarMobile {
+        "textId"?: string;
+        "textTitle"?: string;
     }
     interface MsBasic {
         "textId"?: string;
@@ -13173,12 +13264,17 @@ declare namespace LocalJSX {
         "styleClass": string;
         "ariaLabel": string;
         "unstyled": boolean;
+        "backLabel": string;
+        "deviceMode": DeviceMode;
     }
     interface AnyMenubarAttributes {
         "anyStyle": string;
         "styleClass": string;
         "ariaLabel": string;
+        "header": string;
+        "backLabel": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyMultiselectAttributes {
         "isOpened": boolean;
@@ -13974,8 +14070,16 @@ declare namespace LocalJSX {
     interface MenuExamplesAttributes {
         "textId": string;
     }
+    interface MenuMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface MenubarExamplesAttributes {
         "textId": string;
+    }
+    interface MenubarMobileAttributes {
+        "textId": string;
+        "textTitle": string;
     }
     interface MsBasicAttributes {
         "textId": string;
@@ -14336,10 +14440,12 @@ declare namespace LocalJSX {
         "listbox-virtual-scroll": Omit<ListboxVirtualScroll, keyof ListboxVirtualScrollAttributes> & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes]?: ListboxVirtualScroll[K] } & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes as `attr:${K}`]?: ListboxVirtualScrollAttributes[K] } & { [K in keyof ListboxVirtualScroll & keyof ListboxVirtualScrollAttributes as `prop:${K}`]?: ListboxVirtualScroll[K] };
         "menu-basic": MenuBasic;
         "menu-examples": Omit<MenuExamples, keyof MenuExamplesAttributes> & { [K in keyof MenuExamples & keyof MenuExamplesAttributes]?: MenuExamples[K] } & { [K in keyof MenuExamples & keyof MenuExamplesAttributes as `attr:${K}`]?: MenuExamplesAttributes[K] } & { [K in keyof MenuExamples & keyof MenuExamplesAttributes as `prop:${K}`]?: MenuExamples[K] };
+        "menu-mobile": Omit<MenuMobile, keyof MenuMobileAttributes> & { [K in keyof MenuMobile & keyof MenuMobileAttributes]?: MenuMobile[K] } & { [K in keyof MenuMobile & keyof MenuMobileAttributes as `attr:${K}`]?: MenuMobileAttributes[K] } & { [K in keyof MenuMobile & keyof MenuMobileAttributes as `prop:${K}`]?: MenuMobile[K] };
         "menu-nested": MenuNested;
         "menubar-basic": MenubarBasic;
         "menubar-commands": MenubarCommands;
         "menubar-examples": Omit<MenubarExamples, keyof MenubarExamplesAttributes> & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes]?: MenubarExamples[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `attr:${K}`]?: MenubarExamplesAttributes[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `prop:${K}`]?: MenubarExamples[K] };
+        "menubar-mobile": Omit<MenubarMobile, keyof MenubarMobileAttributes> & { [K in keyof MenubarMobile & keyof MenubarMobileAttributes]?: MenubarMobile[K] } & { [K in keyof MenubarMobile & keyof MenubarMobileAttributes as `attr:${K}`]?: MenubarMobileAttributes[K] } & { [K in keyof MenubarMobile & keyof MenubarMobileAttributes as `prop:${K}`]?: MenubarMobile[K] };
         "ms-basic": Omit<MsBasic, keyof MsBasicAttributes> & { [K in keyof MsBasic & keyof MsBasicAttributes]?: MsBasic[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `attr:${K}`]?: MsBasicAttributes[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `prop:${K}`]?: MsBasic[K] };
         "ms-chips": Omit<MsChips, keyof MsChipsAttributes> & { [K in keyof MsChips & keyof MsChipsAttributes]?: MsChips[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `attr:${K}`]?: MsChipsAttributes[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `prop:${K}`]?: MsChips[K] };
         "ms-template": Omit<MsTemplate, keyof MsTemplateAttributes> & { [K in keyof MsTemplate & keyof MsTemplateAttributes]?: MsTemplate[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `attr:${K}`]?: MsTemplateAttributes[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `prop:${K}`]?: MsTemplate[K] };
@@ -14494,10 +14600,15 @@ declare module "@stencil/core" {
             "any-listbox": LocalJSX.IntrinsicElements["any-listbox"] & JSXBase.HTMLAttributes<HTMLAnyListboxElement>;
             /**
              * Menu displays a vertical or horizontal list of commands and nested submenus.
+             * In mobile mode (`deviceMode`) the menu is a vertical list of touch-sized
+             * items and a submenu opens in place (drill-down) with a back item at the top,
+             * instead of a flyout.
              */
             "any-menu": LocalJSX.IntrinsicElements["any-menu"] & JSXBase.HTMLAttributes<HTMLAnyMenuElement>;
             /**
-             * Menubar is a horizontal menu with nested submenus.
+             * Menubar is a horizontal menu with nested submenus. In mobile mode
+             * (`deviceMode`) it collapses behind a menu button that opens the items in a
+             * bottom sheet, where submenus open in place (drill-down).
              */
             "any-menubar": LocalJSX.IntrinsicElements["any-menubar"] & JSXBase.HTMLAttributes<HTMLAnyMenubarElement>;
             /**
@@ -14726,10 +14837,12 @@ declare module "@stencil/core" {
             "listbox-virtual-scroll": LocalJSX.IntrinsicElements["listbox-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLListboxVirtualScrollElement>;
             "menu-basic": LocalJSX.IntrinsicElements["menu-basic"] & JSXBase.HTMLAttributes<HTMLMenuBasicElement>;
             "menu-examples": LocalJSX.IntrinsicElements["menu-examples"] & JSXBase.HTMLAttributes<HTMLMenuExamplesElement>;
+            "menu-mobile": LocalJSX.IntrinsicElements["menu-mobile"] & JSXBase.HTMLAttributes<HTMLMenuMobileElement>;
             "menu-nested": LocalJSX.IntrinsicElements["menu-nested"] & JSXBase.HTMLAttributes<HTMLMenuNestedElement>;
             "menubar-basic": LocalJSX.IntrinsicElements["menubar-basic"] & JSXBase.HTMLAttributes<HTMLMenubarBasicElement>;
             "menubar-commands": LocalJSX.IntrinsicElements["menubar-commands"] & JSXBase.HTMLAttributes<HTMLMenubarCommandsElement>;
             "menubar-examples": LocalJSX.IntrinsicElements["menubar-examples"] & JSXBase.HTMLAttributes<HTMLMenubarExamplesElement>;
+            "menubar-mobile": LocalJSX.IntrinsicElements["menubar-mobile"] & JSXBase.HTMLAttributes<HTMLMenubarMobileElement>;
             "ms-basic": LocalJSX.IntrinsicElements["ms-basic"] & JSXBase.HTMLAttributes<HTMLMsBasicElement>;
             "ms-chips": LocalJSX.IntrinsicElements["ms-chips"] & JSXBase.HTMLAttributes<HTMLMsChipsElement>;
             "ms-template": LocalJSX.IntrinsicElements["ms-template"] & JSXBase.HTMLAttributes<HTMLMsTemplateElement>;

@@ -1005,7 +1005,7 @@ export declare interface AnyListbox extends Components.AnyListbox {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyMenu,
-  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'backLabel', 'deviceMode', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
   methods: ['focusFirst', 'closeSubmenus']
 })
 @Component({
@@ -1013,7 +1013,7 @@ export declare interface AnyListbox extends Components.AnyListbox {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'backLabel', 'deviceMode', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
   outputs: ['aOnItemSelect'],
 })
 export class AnyMenu {
@@ -1039,14 +1039,14 @@ export declare interface AnyMenu extends Components.AnyMenu {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyMenubar,
-  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'styleClass', 'unstyled']
+  inputs: ['anyStyle', 'ariaLabel', 'backLabel', 'deviceMode', 'externalStyles', 'header', 'items', 'pt', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-menubar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'backLabel', 'deviceMode', 'externalStyles', 'header', 'items', 'pt', 'styleClass', 'unstyled'],
   outputs: ['aOnItemSelect'],
 })
 export class AnyMenubar {

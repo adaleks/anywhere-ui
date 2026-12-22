@@ -179,3 +179,84 @@
 :host(.any-unstyled) .any-menu-submenu {
   animation: none;
 }
+
+// Mobile: a full-width vertical list of touch-sized items; a submenu replaces
+// the list in place (drill-down) with a back item at the top.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  display: block;
+
+  // a mobile menu is a list on its surface (a page, a sheet or a drawer)
+  .any-menu-list {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .any-menu-item {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+
+  .any-menu-label {
+    white-space: normal;
+  }
+
+  .any-menu-back {
+    font-weight: 600;
+    border-bottom: 1px solid var(--surface-border);
+    border-radius: calc(var(--border-radius) - 1px) calc(var(--border-radius) - 1px) 0 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .any-menu-back-arrow {
+    flex: 0 0 auto;
+    width: 1rem;
+    color: var(--text-color-secondary);
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  .any-menu-submenu-arrow {
+    font-size: 1.25rem;
+  }
+
+  .any-menu-drill-forward {
+    animation: any-menu-drill-forward 0.18s ease-out;
+  }
+
+  .any-menu-drill-back {
+    animation: any-menu-drill-back 0.18s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .any-menu-drill-forward,
+    .any-menu-drill-back {
+      animation: none;
+    }
+  }
+}
+
+@keyframes any-menu-drill-forward {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes any-menu-drill-back {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+

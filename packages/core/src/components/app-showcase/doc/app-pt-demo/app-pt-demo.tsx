@@ -160,6 +160,9 @@ export class AppPtDemo {
     if (tag === "any-date-picker") {
       return this.mobileDatePickerMockMarkup();
     }
+    if (tag === "any-menu" || tag === "any-menubar") {
+      return this.mobileMenuMockMarkup(tag === "any-menubar");
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -269,6 +272,48 @@ export class AppPtDemo {
               <span class="pt-mock-input">https://example.com/report</span>
               <p>Anyone with the link can view the report.</p>
             </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /**
+   * Mobile view of a menu: an opened submenu replaces the list in place with a
+   * back item (drill-down). A menubar collapses behind its menu button and shows
+   * the same list in a bottom sheet.
+   */
+  private mobileMenuMockMarkup(menubar: boolean) {
+    const list = `
+      <div class="pt-mock-mobile-menu">
+        <div class="pt-mock-mobile-menu__item pt-mock-mobile-menu__back" data-pt-section="back"><span aria-hidden="true">‹</span> ${menubar ? "File" : "Open recent"}</div>
+        ${(menubar ? ["New", "Open…", "Save"] : ["Project A", "Project B", "Project C"])
+          .map((label) => `<div class="pt-mock-mobile-menu__item">${label}</div>`)
+          .join("")}
+      </div>`;
+    if (!menubar) {
+      return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen pt-mock-phone__screen--top">
+          <div class="pt-mock-phone__bar"><strong>Files</strong></div>
+          ${list}
+        </div>
+      </div>`;
+    }
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen">
+          <div class="pt-mock-phone__bar">
+            <strong>Editor</strong>
+            <span class="pt-mock-phone__menu-button" data-pt-section="menuButton" aria-hidden="true">☰</span>
+          </div>
+          <div class="pt-mock-phone__page pt-mock-phone__page--below-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Menu<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content" data-pt-section="sheetContent">${list}</div>
           </div>
         </div>
       </div>`;
