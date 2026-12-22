@@ -145,7 +145,8 @@
   padding: 0.8rem 1.1rem;
   border-top: 1px solid var(--surface-border);
 
-  &:empty {
+  &:empty,
+  &.any-dialog-footer-empty {
     display: none;
   }
 }

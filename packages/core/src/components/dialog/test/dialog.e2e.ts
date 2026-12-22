@@ -70,4 +70,25 @@ test.describe("any-dialog", () => {
       return ripple.shadowRoot.querySelectorAll(".any-ink-active").length;
     });
     expect(active).toBe(0);
-  });});
+  });
+  test("hides an empty footer and shows one added later", async ({ page }) => {
+    await page.setContent(`
+      <any-dialog visible header="Settings">
+        <p>Dialog body</p>
+      </any-dialog>
+    `);
+    await expect(page.locator("any-dialog")).toHaveClass(/hydrated/);
+
+    const footer = page.locator("any-dialog .any-dialog-footer");
+    await expect(footer).toBeHidden();
+
+    await page.evaluate(() => {
+      const actions = document.createElement("div");
+      actions.slot = "footer";
+      actions.textContent = "Save";
+      document.querySelector("any-dialog").appendChild(actions);
+    });
+    await expect(footer).toBeVisible();
+    await expect(footer).toHaveCSS("display", "flex");
+  });
+});
