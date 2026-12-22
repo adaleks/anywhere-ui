@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { BROWSER } from "esm-env";
+  import { SSR_PROPS } from "./ssr-metadata";
 
   let {
     tag,
@@ -36,7 +38,8 @@
   // The components are defined before the app renders (setupAnywhereUISvelte),
   // so the class tells; a camelCase or non-primitive value is a property too.
   const isProperty = (key: string, value: unknown): boolean => {
-    const proto = customElements.get(tag)?.prototype;
+    // no custom element registry on the server
+    const proto = typeof customElements === "undefined" ? undefined : customElements.get(tag)?.prototype;
     if (proto && key in proto && !(key in HTMLElement.prototype)) return true;
     return /[A-Z]/.test(key) || (value !== null && typeof value === "object");
   };
@@ -65,6 +68,31 @@
       }
     }
     return { listeners, properties, attributes };
+  });
+
+  const BOOLEAN_ATTRIBUTES = new Set(["checked", "disabled", "hidden", "multiple", "open", "readonly", "required", "selected"]);
+
+  // On the server the effects below never run, so the props are written as the
+  // component's attributes (`helperText` → `helper-text`): the components render
+  // with them on the server (`@anywhere-ui/svelte/kit`). Objects and arrays only
+  // reach the component in the browser.
+  const serverAttributes = $derived.by(() => {
+    if (BROWSER) return {};
+    const names = SSR_PROPS[tag] ?? {};
+    const values: Record<string, any> = { ...forwarded.properties, ...props };
+    if (model === "value" || model === "both" || model === "value-visible") values.value = value;
+    if (model === "checked" || model === "both") values.checked = checked;
+    if (model === "visible" || model === "value-visible") values.visible = visible;
+    const attributes: Record<string, string | undefined> = {};
+    for (const [key, val] of Object.entries(values)) {
+      const name = names[key];
+      if (!name || !["string", "number", "boolean"].includes(typeof val)) continue;
+      // Svelte writes HTML boolean attributes (`disabled`, `readonly`, …) as present or
+      // absent, so `disabled="false"` would arrive as `disabled=""` (true): leave a
+      // false one out, which is the component's default
+      attributes[name] = val === false && BOOLEAN_ATTRIBUTES.has(name) ? undefined : String(val);
+    }
+    return attributes;
   });
 
   const payloadOf = (event: CustomEvent) => {
@@ -138,6 +166,6 @@
   });
 </script>
 
-<svelte:element this={tag} bind:this={element} {...forwarded.attributes}>
+<svelte:element this={tag} bind:this={element} {...forwarded.attributes} {...serverAttributes}>
   {@render children?.()}
 </svelte:element>

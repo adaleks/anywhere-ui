@@ -234,7 +234,8 @@ server markup instead of rendering again.
   [Vue README](https://github.com/adaleks/anywhere-ui/tree/main/packages/vue#server-side-rendering-nuxt).
 - Angular SSR: `@anywhere-ui/angular/ssr`, see the
   [Angular README](https://github.com/adaleks/anywhere-ui/tree/main/packages/angular/projects/anywhere-ui#server-side-rendering-angular-ssr).
-- SvelteKit follows in its binding README.
+- SvelteKit: the `handle` hook from `@anywhere-ui/svelte/kit`, see the
+  [Svelte README](https://github.com/adaleks/anywhere-ui/tree/main/packages/svelte#server-side-rendering-sveltekit).
 
 ## Framework bindings
 
