@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T11:52:58",
+  "timestamp": "2026-12-22T16:11:09",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -18487,7 +18487,7 @@
       "encapsulation": "shadow",
       "tag": "any-menu",
       "readme": "# any-menu\n\n\n",
-      "docs": "Menu displays a vertical or horizontal list of commands and nested submenus.",
+      "docs": "Menu displays a vertical or horizontal list of commands and nested submenus.\nIn mobile mode (`deviceMode`) the menu is a vertical list of touch-sized\nitems and a submenu opens in place (drill-down) with a back item at the top,\ninstead of a flyout.",
       "docsTags": [
         {
           "name": "part",
@@ -18520,6 +18520,10 @@
         {
           "name": "part",
           "text": "separator - A separator item."
+        },
+        {
+          "name": "part",
+          "text": "back - Mobile: the back item at the top of an opened submenu."
         }
       ],
       "usage": {},
@@ -18578,6 +18582,74 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "back-label",
+          "reflectToAttr": false,
+          "docs": "Mobile: accessible name of the back item that returns from an opened\nsubmenu; the item shows the submenu's label.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Back\""
+            }
+          ],
+          "default": "\"Back\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` shows touch-sized items and opens\nsubmenus in place with a back item (drill-down) instead of flyouts, always\nvertically; `desktop` keeps the flyouts and `auto` follows the viewport and\ntouch input. Inherits the closest ancestor's `deviceMode`, then the global\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -18800,7 +18872,7 @@
           },
           "signature": "closeSubmenus() => Promise<void>",
           "parameters": [],
-          "docs": "Closes all open submenus.",
+          "docs": "Closes all open submenus (in mobile mode: returns to the root items).",
           "docsTags": []
         },
         {
@@ -18858,6 +18930,10 @@
       "slots": [],
       "parts": [
         {
+          "name": "back",
+          "docs": "Mobile: the back item at the top of an opened submenu."
+        },
+        {
           "name": "icon",
           "docs": "The optional item icon."
         },
@@ -18910,11 +18986,15 @@
       "encapsulation": "shadow",
       "tag": "any-menubar",
       "readme": "# any-menubar\n\n\n",
-      "docs": "Menubar is a horizontal menu with nested submenus.",
+      "docs": "Menubar is a horizontal menu with nested submenus. In mobile mode\n(`deviceMode`) it collapses behind a menu button that opens the items in a\nbottom sheet, where submenus open in place (drill-down).",
       "docsTags": [
         {
           "name": "part",
           "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "menuButton - Mobile: the button that opens the menu sheet."
         }
       ],
       "usage": {},
@@ -18978,6 +19058,74 @@
           "setter": false
         },
         {
+          "name": "backLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "back-label",
+          "reflectToAttr": false,
+          "docs": "Mobile: accessible name of the back item that returns from an opened\nsubmenu.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Back\""
+            }
+          ],
+          "default": "\"Back\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` collapses the items behind a menu\nbutton that opens them in a bottom sheet (submenus drill down in place);\n`desktop` keeps the horizontal bar and `auto` follows the viewport and touch\ninput. Inherits the closest ancestor's `deviceMode`, then the global\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "externalStyles",
           "type": "AnywhereStyle[]",
           "complexType": {
@@ -19008,6 +19156,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Mobile: title of the menu sheet and accessible name of the menu button.\nFalls back to `ariaLabel`, then to \"Menu\".",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -19170,6 +19347,10 @@
       "slots": [],
       "parts": [
         {
+          "name": "menuButton",
+          "docs": "Mobile: the button that opens the menu sheet."
+        },
+        {
           "name": "root",
           "docs": "The host element."
         }
@@ -19177,11 +19358,13 @@
       "states": [],
       "dependents": [],
       "dependencies": [
-        "any-menu"
+        "any-menu",
+        "any-overlay"
       ],
       "dependencyGraph": {
         "any-menubar": [
-          "any-menu"
+          "any-menu",
+          "any-overlay"
         ]
       }
     },
@@ -21215,6 +21398,7 @@
         "any-dialog",
         "any-drawer",
         "any-dropdown",
+        "any-menubar",
         "any-multiselect",
         "any-popover"
       ],
@@ -21233,6 +21417,9 @@
           "any-overlay"
         ],
         "any-dropdown": [
+          "any-overlay"
+        ],
+        "any-menubar": [
           "any-overlay"
         ],
         "any-multiselect": [
@@ -39190,6 +39377,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/menu/menu-mobile/menu-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "menu-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/menu/menu-nested/menu-nested.tsx",
       "encapsulation": "scoped",
       "tag": "menu-nested",
@@ -39272,6 +39525,72 @@
           "docs": "",
           "docsTags": [],
           "default": "\"nested\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/menubar/menubar-mobile/menubar-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "menubar-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
           "values": [
             {
               "type": "string"
@@ -40038,6 +40357,7 @@
       "filePath": "src/components/app-showcase/pages/popover/popover-mobile/popover-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "popover-mobile",
+      "readme": "# popover-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -41815,6 +42135,7 @@
       "filePath": "src/components/app-showcase/pages/tooltip/tooltip-mobile/tooltip-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "tooltip-mobile",
+      "readme": "# tooltip-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -42617,13 +42938,13 @@
       "path": "src/components/listbox/listbox-interface.ts"
     },
     "src/components/menu/menu-pt.ts::AnyMenuPassThroughOptions": {
-      "declaration": "export interface AnyMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Menu list. */\n  list?: PTSection;\n  /** Menu item. */\n  item?: PTSection;\n  /** Item link/button. */\n  itemLink?: PTSection;\n  /** Item icon. */\n  icon?: PTSection;\n  /** Item label. */\n  label?: PTSection;\n  /** Submenu container. */\n  submenu?: PTSection;\n  /** Separator. */\n  separator?: PTSection;\n}",
+      "declaration": "export interface AnyMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Menu list. */\n  list?: PTSection;\n  /** Menu item. */\n  item?: PTSection;\n  /** Item link/button. */\n  itemLink?: PTSection;\n  /** Item icon. */\n  icon?: PTSection;\n  /** Item label. */\n  label?: PTSection;\n  /** Submenu container. */\n  submenu?: PTSection;\n  /** Separator. */\n  separator?: PTSection;\n  /** Mobile: the back item at the top of an opened submenu (drill-down). */\n  back?: PTSection;\n}",
       "docstring": "Pass Through options for the menu.",
       "path": "src/components/menu/menu-pt.ts"
     },
     "src/components/menubar/menubar-pt.ts::AnyMenubarPassThroughOptions": {
-      "declaration": "export interface AnyMenubarPassThroughOptions\n  extends AnyMenuPassThroughOptions {}",
-      "docstring": "Menubar uses the menu sections; the root list is horizontal.",
+      "declaration": "export interface AnyMenubarPassThroughOptions\n  extends AnyMenuPassThroughOptions {\n  /** Mobile: the button that opens the menu sheet. */\n  menuButton?: PTSection;\n  /** Mobile: the dimmed layer behind the sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet surface. */\n  sheet?: PTSection;\n  /** Mobile: the sheet's drag handle. */\n  sheetHandle?: PTSection;\n  /** Mobile: the sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable sheet content with the menu. */\n  sheetContent?: PTSection;\n}",
+      "docstring": "Menubar uses the menu sections; the root list is horizontal. In mobile mode\nthe menu button and the sheet sections apply.",
       "path": "src/components/menubar/menubar-pt.ts"
     },
     "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {

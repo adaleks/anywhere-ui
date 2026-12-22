@@ -6,9 +6,12 @@
     anyStyle,
     styleClass,
     ariaLabel,
+    header,
+    backLabel = "Back",
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     onAOnItemSelect,
     ...rest
   }: any = $props();
@@ -25,9 +28,12 @@
     anyStyle,
     styleClass,
     ariaLabel,
+    header,
+    backLabel,
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
   }}
   {events}
   {...rest}

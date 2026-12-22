@@ -45,6 +45,8 @@ application-shell components added in 0.7.0.
 | Submenus | `aria-haspopup="menu"`, `aria-expanded` |
 | Keyboard | ArrowUp/Down moves, ArrowRight opens, ArrowLeft closes, Home/End, Enter/Space selects, Escape closes |
 | ContextMenu | right click or Shift+F10; viewport-clamped panel |
+| Mobile Menu | a submenu replaces the list in place (drill-down); its list is named by the submenu label and starts with a back item (`backLabel`: label); ArrowRight opens, ArrowLeft and Escape return to the parent level and focus the item that opened it |
+| Mobile Menubar | a menu button (`aria-haspopup="dialog"`, `aria-expanded`, named by `header`) opens the items in a bottom sheet (`dialog`); the first item takes the focus and the button gets it back on close |
 | Focus | the selected item remains in the roving focus order |
 | Disabled | `disabled` and `aria-disabled` on items |
 

@@ -20,6 +20,11 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
+import {
   hasSubmenu,
   isMenuSeparator,
   visibleMenuItems,
@@ -29,6 +34,9 @@ import type { AnyMenuPassThroughOptions } from "./menu-pt";
 
 /**
  * Menu displays a vertical or horizontal list of commands and nested submenus.
+ * In mobile mode (`deviceMode`) the menu is a vertical list of touch-sized
+ * items and a submenu opens in place (drill-down) with a back item at the top,
+ * instead of a flyout.
  *
  * @part root - The host element.
  * @part list - The menu list.
@@ -38,6 +46,7 @@ import type { AnyMenuPassThroughOptions } from "./menu-pt";
  * @part label - The item label.
  * @part submenu - The submenu container.
  * @part separator - A separator item.
+ * @part back - Mobile: the back item at the top of an opened submenu.
  */
 @Component({
   tag: "any-menu",
@@ -91,6 +100,32 @@ export class AnyMenu {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
+   * Mobile: accessible name of the back item that returns from an opened
+   * submenu; the item shows the submenu's label.
+   */
+  @Prop() backLabel: string = "Back";
+
+  /**
+   * Desktop or mobile presentation: `mobile` shows touch-sized items and opens
+   * submenus in place with a back item (drill-down) instead of flyouts, always
+   * vertically; `desktop` keeps the flyouts and `auto` follows the viewport and
+   * touch input. Inherits the closest ancestor's `deviceMode`, then the global
+   * `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => this.applyDeviceMode(mode),
+    () => this.element
+  );
+
+  /** Direction of the last drill-down step, for the slide animation. */
+  private drillDirection: "forward" | "back" | null = null;
+
+  /**
    * Emitted when an item is selected.
    */
   @Event({ bubbles: false }) aOnItemSelect: EventEmitter<MenuItemCommandEvent>;
@@ -99,6 +134,10 @@ export class AnyMenu {
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
+  connectedCallback() {
+    this.deviceModeController.connect();
   }
 
   componentDidLoad() {
@@ -110,6 +149,7 @@ export class AnyMenu {
   }
 
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     document.removeEventListener(
       "pointerdown",
       this.onDocumentPointerDown,
@@ -120,6 +160,23 @@ export class AnyMenu {
   @Watch("items")
   itemsChanged() {
     this.openPath = [];
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
+
+  /** Flyouts and the drill-down show the same path differently: start over. */
+  private applyDeviceMode(mode: ResolvedDeviceMode) {
+    if (mode === this.resolvedDeviceMode) return;
+    this.openPath = [];
+    this.drillDirection = null;
+    this.resolvedDeviceMode = mode;
   }
 
   @Watch("unstyled")
@@ -143,14 +200,16 @@ export class AnyMenu {
     });
   }
 
-  /** Closes all open submenus. */
+  /** Closes all open submenus (in mobile mode: returns to the root items). */
   @Method()
   async closeSubmenus(): Promise<void> {
     this.openPath = [];
+    this.drillDirection = null;
   }
 
   private readonly onDocumentPointerDown = (event: PointerEvent) => {
-    if (!this.openPath.length) return;
+    // the drill-down is not a flyout: a tap elsewhere keeps the opened level
+    if (!this.openPath.length || this.isMobile) return;
     if (Date.now() < this.ignoreOutsideUntil) return;
     const path = event.composedPath();
     if (!path.includes(this.element)) {
@@ -169,8 +228,35 @@ export class AnyMenu {
     if (this.openPath.join(".") !== path.join(".")) {
       this.ignoreOutsideUntil = Date.now() + 150;
       this.openPath = path;
-      this.focusInsideSubmenu(path);
+      if (this.isMobile) {
+        this.drillDirection = "forward";
+        this.focusDrillLevel();
+      } else {
+        this.focusInsideSubmenu(path);
+      }
     }
+  }
+
+  /** Mobile: returns from the opened submenu to its parent level. */
+  private drillBack() {
+    const from = this.openPath;
+    if (!from.length) return;
+    this.drillDirection = "back";
+    this.openPath = from.slice(0, -1);
+    this.focusPath(from);
+  }
+
+  /** Mobile: focuses the first item of the level that was just opened. */
+  private focusDrillLevel() {
+    window.requestAnimationFrame(() => {
+      const list = this.element.shadowRoot?.querySelector<HTMLElement>(
+        `ul[data-menu-level="${this.openPath.length}"]`
+      );
+      const buttons = Array.from(
+        list?.querySelectorAll<HTMLButtonElement>("button.any-menu-item:not([disabled])") ?? []
+      );
+      (buttons.find((button) => !button.classList.contains("any-menu-back")) ?? buttons[0])?.focus();
+    });
   }
 
   private focusInsideSubmenu(path: number[]) {
@@ -199,6 +285,7 @@ export class AnyMenu {
     } finally {
       this.aOnItemSelect.emit(detail);
       this.openPath = [];
+      this.drillDirection = null;
     }
   }
 
@@ -250,13 +337,27 @@ export class AnyMenu {
         break;
       }
       case "ArrowLeft":
-        if (level > 0) {
+        if (this.isMobile) {
+          if (this.openPath.length) {
+            event.preventDefault();
+            this.drillBack();
+          }
+        } else if (level > 0) {
           event.preventDefault();
           this.openPath = path.slice(0, -1);
           this.focusPath(path.slice(0, -1));
         }
         break;
       case "Escape":
+        if (this.isMobile) {
+          // Escape steps back out of a submenu; at the root it is left to an
+          // enclosing sheet or dialog
+          if (this.openPath.length) {
+            event.preventDefault();
+            this.drillBack();
+          }
+          break;
+        }
         event.preventDefault();
         this.openPath = [];
         this.element.shadowRoot
@@ -284,29 +385,58 @@ export class AnyMenu {
     return item;
   }
 
+  /**
+   * Renders one level of items. In mobile mode only the opened level is
+   * rendered (`parent` is its submenu item, shown as the back item), so no
+   * flyout opens: `isOpen()` is false for every item of the deepest level.
+   */
   private renderItems(
     items: MenuItem[],
     path: number[],
     level: number,
-    sections: any
+    sections: any,
+    parent?: MenuItem
   ) {
     const visible = visibleMenuItems(items);
+    const orientation = this.isMobile ? "vertical" : this.orientation;
+    const drill = this.isMobile && this.drillDirection;
     return (
       <ul
         {...sections.list.attrs}
+        key={this.isMobile ? `drill-${path.join(".")}` : undefined}
         role="menu"
-        aria-orientation={level === 0 ? this.orientation : "vertical"}
-        aria-label={level === 0 ? this.ariaLabel : undefined}
+        aria-orientation={level === 0 ? orientation : "vertical"}
+        aria-label={level === 0 ? this.ariaLabel : parent?.label}
         class={classNames(
           "any-menu-list",
-          level === 0 && `any-menu-${this.orientation}`,
+          level === 0 && `any-menu-${orientation}`,
+          drill && `any-menu-drill-${drill}`,
           sections.list.class
         )}
         style={sections.list.style}
         data-menu-level={level}
-        tabindex={level === 0 ? 0 : -1}
+        tabindex={level === 0 || this.isMobile ? 0 : -1}
         onKeyDown={(event) => this.onKeyDown(event, level, path)}
       >
+        {parent && (
+          <li role="none" class="any-menu-item-wrapper any-menu-back-wrapper">
+            <button
+              {...sections.back.attrs}
+              type="button"
+              role="menuitem"
+              part={classNames("back", sections.back.part)}
+              class={classNames("any-menu-item", "any-menu-back", sections.back.class)}
+              style={sections.back.style}
+              aria-label={`${this.backLabel}: ${parent.label ?? ""}`}
+              onClick={() => this.drillBack()}
+            >
+              <span class="any-menu-back-arrow" aria-hidden="true">
+                ‹
+              </span>
+              <span class="any-menu-label">{parent.label}</span>
+            </button>
+          </li>
+        )}
         {visible.map((item, index) => {
           const itemPath = [...path, index];
           if (isMenuSeparator(item)) {
@@ -416,10 +546,21 @@ export class AnyMenu {
     );
   }
 
+  /** Mobile: the opened level only, with a back item when it is a submenu. */
+  private renderDrillLevel(sections: any) {
+    const path = this.openPath;
+    const parent = path.length ? this.itemAt(path) : undefined;
+    if (!parent || !hasSubmenu(parent)) {
+      // the root, or a path that no longer points at a submenu
+      return this.renderItems(this.items, [], 0, sections);
+    }
+    return this.renderItems(parent.items, path, path.length, sections, parent);
+  }
+
   private sections() {
     const ptContext = {
       props: this,
-      state: { openPath: this.openPath },
+      state: { openPath: this.openPath, deviceMode: this.resolvedDeviceMode },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -438,6 +579,7 @@ export class AnyMenu {
       separator: splitPT(
         getPT("menu", "separator", this.pt, ptContext, globalPT)
       ),
+      back: splitPT(getPT("menu", "back", this.pt, ptContext, globalPT)),
     };
   }
 
@@ -446,6 +588,7 @@ export class AnyMenu {
     return (
       <Host
         {...sections.root.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         part={classNames("root", sections.root.part)}
         class={classNames(
           "any-menu-host",
@@ -455,7 +598,9 @@ export class AnyMenu {
         )}
         style={mergeStyles(this.anyStyle, sections.root.style)}
       >
-        {this.renderItems(this.items, [], 0, sections)}
+        {this.isMobile
+          ? this.renderDrillLevel(sections)
+          : this.renderItems(this.items, [], 0, sections)}
       </Host>
     );
   }

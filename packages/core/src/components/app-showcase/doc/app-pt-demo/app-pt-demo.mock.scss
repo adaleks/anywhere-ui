@@ -1857,3 +1857,68 @@
   border-radius: 2px;
   background: var(--primaryColor);
 }
+
+/* Mobile view of Menu and Menubar: an app bar and a drill-down list. */
+.pt-mock-phone__screen--top {
+  justify-content: flex-start;
+}
+
+.pt-mock-phone__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.75rem;
+  padding: 0 0.5rem 0 1rem;
+  border-bottom: 1px solid var(--surface-border);
+  background: var(--surface-a);
+  color: var(--textColor);
+}
+
+.pt-mock-phone__screen--top .pt-mock-phone__bar {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.pt-mock-phone__menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--border-radius);
+  font-size: 1.2rem;
+}
+
+.pt-mock-phone__page--below-bar {
+  inset: 3.75rem 1rem auto;
+}
+
+.pt-mock-mobile-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0.5rem;
+  color: var(--textColor);
+}
+
+.pt-mock-mobile-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.6rem;
+  border-radius: 0.35rem;
+}
+
+.pt-mock-mobile-menu__back {
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--surface-border);
+  border-radius: 0.35rem 0.35rem 0 0;
+  font-weight: 600;
+
+  span {
+    color: var(--text-color-secondary);
+    font-size: 1.2rem;
+  }
+}

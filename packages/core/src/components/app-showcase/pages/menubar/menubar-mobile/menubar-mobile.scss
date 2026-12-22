@@ -1,0 +1,34 @@
+:host {
+  display: block;
+}
+
+.menubar-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+// an app bar the size of a phone screen, with the menu button at its end
+.menubar-mobile__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: min(100%, 22rem);
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-overlay, var(--surface-a));
+  color: var(--text-color);
+}
+
+.menubar-mobile__bar any-menubar {
+  flex: 0 0 auto;
+}
+
+.menubar-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}

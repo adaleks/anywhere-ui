@@ -97,9 +97,11 @@ Components that open a sheet in mobile mode:
 - pass `deviceMode` (and a `header` as the sheet's accessible name) to their
   `any-overlay` and close it on `aOnDismiss`; `showClose` shows the close button in a
   sheet header (by default only the full-screen presentation has it; `false` hides it
-  there too), as `any-dropdown`, `any-dialog`, `any-popover` and a `bottom`
-  `any-drawer` do (an anchored owner such as `any-popover` renders the sheet instead
-  of its anchored panel and drops the panel's `OverlayController` while it is mobile);
+  there too), as `any-dropdown`, `any-dialog`, `any-popover`, `any-menubar` and a
+  `bottom` `any-drawer` do (an anchored owner such as `any-popover` renders the sheet
+  instead of its anchored panel and drops the panel's `OverlayController` while it is
+  mobile; `any-menubar` collapses behind a menu button and shows a mobile
+  `any-menu` in the sheet, focusing its first item on `aOnShow`);
 - may fill the `header` slot (custom title markup) and the `footer` slot: actions
   pinned below the scrolling content (`sheetFooter`), as `any-dialog` and
   `any-drawer` do by forwarding their own `footer` slot and `any-date-picker` does with Today, Clear

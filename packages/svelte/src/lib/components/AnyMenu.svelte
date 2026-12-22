@@ -10,6 +10,8 @@
     pt,
     unstyled,
     externalStyles,
+    backLabel = "Back",
+    deviceMode,
     onAOnItemSelect,
     ...rest
   }: any = $props();
@@ -30,6 +32,8 @@
     pt,
     unstyled,
     externalStyles,
+    backLabel,
+    deviceMode,
   }}
   {events}
   {...rest}

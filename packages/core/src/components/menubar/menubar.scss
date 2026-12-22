@@ -11,3 +11,41 @@ any-menu {
 :host(.any-unstyled) {
   background: transparent;
 }
+
+// Mobile: the items collapse behind a menu button that opens them in a sheet.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-menubar-button {
+    @include any-touch-target;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius);
+    color: var(--text-color);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--surface-hover);
+      outline: none;
+    }
+
+    &:focus-visible {
+      box-shadow: var(--focus-ring, 0 0 0 2px var(--primary-color));
+    }
+  }
+
+  .any-menubar-button-icon {
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  // the menu in the sheet: its items line up with the sheet title
+  any-menu {
+    display: block;
+    padding: 0 0.25rem 0.5rem;
+  }
+}
