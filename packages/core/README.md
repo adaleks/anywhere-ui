@@ -230,7 +230,9 @@ server markup instead of rendering again.
 - Overlays and modals render closed on the server and open on the client.
 - Next.js (App Router): `@anywhere-ui/react/next`, see the
   [React README](https://github.com/adaleks/anywhere-ui/tree/main/packages/react#server-side-rendering-nextjs).
-  Nuxt, Angular SSR and SvelteKit follow in their binding READMEs.
+- Nuxt: the `@anywhere-ui/vue/nuxt` module, see the
+  [Vue README](https://github.com/adaleks/anywhere-ui/tree/main/packages/vue#server-side-rendering-nuxt).
+- Angular SSR and SvelteKit follow in their binding READMEs.
 
 ## Framework bindings
 

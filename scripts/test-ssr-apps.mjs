@@ -10,7 +10,7 @@
 //    its content twice, and a component wired to framework state reacts to
 //    clicks and typing.
 //
-// `node scripts/test-ssr-apps.mjs next` runs a single app.
+// `node scripts/test-ssr-apps.mjs next` (or `nuxt`) runs a single app.
 import { execFileSync, spawn } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,6 +46,12 @@ const APPS = {
     workspace: "@anywhere-ui/ssr-next",
     dir: "packages/ssr/next",
     start: (port) => [join(repoRoot, "node_modules/next/dist/bin/next"), "start", "-p", String(port)],
+  },
+  nuxt: {
+    workspace: "@anywhere-ui/ssr-nuxt",
+    dir: "packages/ssr/nuxt",
+    // the Nitro node server reads PORT (and HOST) from the environment
+    start: () => [join(repoRoot, "packages/ssr/nuxt/.output/server/index.mjs")],
   },
 };
 
@@ -112,7 +118,7 @@ try {
     const output = [];
     const server = spawn(process.execPath, app.start(port), {
       cwd: join(repoRoot, app.dir),
-      env: { ...process.env, NODE_ENV: "production", PORT: String(port) },
+      env: { ...process.env, NODE_ENV: "production", PORT: String(port), HOST: "127.0.0.1" },
     });
     server.stdout.on("data", (chunk) => output.push(String(chunk)));
     server.stderr.on("data", (chunk) => output.push(String(chunk)));
@@ -134,6 +140,10 @@ try {
         }
       }
       if (!html.includes("Clicked 0")) fail("server HTML misses the client component's initial state");
+      // a camelCase prop (`helperText`) reaches the server render
+      if (!/<small[^>]*>(?:<!--[^>]*-->)?Rendered on the server<\/small>/.test(html)) {
+        fail("server HTML has no InputText helper text (a camelCase prop did not reach the server render)");
+      }
 
       // 2. no JavaScript: the server markup draws the components
       const staticContext = await browser.newContext({ javaScriptEnabled: false });
@@ -193,7 +203,9 @@ try {
       const label = await page.locator("#increment").evaluate((button) => button.label);
       if (label !== "Clicked 2") fail(`the button label is "${label}" after two clicks, expected "Clicked 2"`);
 
-      // VirtualScroller renders after hydration, with its rows
+      // VirtualScroller renders after hydration, with its rows; it builds them once it is
+      // visible (IntersectionObserver), so scroll it into view first
+      await page.locator("#rows").scrollIntoViewIfNeeded();
       try {
         await page.waitForFunction(() => document.querySelector("#rows")?.textContent?.includes("Row 1"), null, { timeout: 10_000 });
       } catch {
@@ -201,6 +213,10 @@ try {
       }
 
       for (const error of errors) fail(`browser console: ${error.split("\n")[0]}`);
+      // warnings of the server integration (`@anywhere-ui/vue/nuxt`)
+      for (const line of output.join("").split("\n").filter((line) => line.includes("[anywhere-ui]"))) {
+        fail(`server log: ${line.trim()}`);
+      }
       await context.close();
       passed.push(name);
     } finally {

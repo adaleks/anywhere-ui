@@ -1,0 +1,4 @@
+# Nuxt build output and generated files
+.nuxt/
+.output/
+.data/
