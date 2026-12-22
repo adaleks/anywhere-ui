@@ -1,25 +1,34 @@
 import terser from "@rollup/plugin-terser";
 
+// `@anywhere-ui/vue` (`index`), the Nuxt module `@anywhere-ui/vue/nuxt` (`nuxt`) and the
+// renderer plugin it registers (`nuxt-renderer`, which renders the page's components with
+// `@anywhere-ui/core/hydrate`).
+const input = {
+  index: "dist-transpiled/index.js",
+  nuxt: "dist-transpiled/nuxt.js",
+  "nuxt-renderer": "dist-transpiled/nuxt-renderer.js",
+};
+
 export default {
-  input: "dist-transpiled/index.js",
+  input,
   output: [
     {
-      file: "dist/index.js",
+      dir: "dist",
+      entryFileNames: "[name].js",
+      chunkFileNames: "[name]-[hash].js",
       format: "esm",
       sourcemap: true,
     },
     {
-      file: "dist/index.min.js",
+      dir: "dist",
+      entryFileNames: "[name].min.js",
+      chunkFileNames: "[name]-[hash].min.js",
       format: "esm",
       sourcemap: true,
       plugins: [terser()],
     },
   ],
-  external: [
-    "@anywhere-ui/core",
-    "@anywhere-ui/core/loader",
-    "@stencil/vue-output-target/runtime",
-    "vue",
-    "vue-router",
-  ],
+  external: (id) =>
+    /^(@anywhere-ui\/core|@stencil\/vue-output-target|vue|vue-router|nuxt)(\/|$)/.test(id) ||
+    id.startsWith("node:"),
 };

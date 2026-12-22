@@ -62,7 +62,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
 | `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
-| `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js) and checks the server HTML, the page without JavaScript, hydration and events |
+| `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js, Nuxt) and checks the server HTML, the page without JavaScript, hydration and events |
 | `npm run generate`                 | Scaffold a component (bash script, needs bash)                                |
 
 Root scripts intentionally use **npm workspaces**, not `lerna run`: `lerna run start` starts the
@@ -236,6 +236,16 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `defineCustomElements()`).
   Generated proxies import `@stencil/vue-output-target/runtime` and `vue-router` types, so both are
   dependencies of `packages/vue` (vue-router is a peer of the output target).
+- Vue SSR: the Nuxt module `@anywhere-ui/vue/nuxt` (`packages/vue/src/nuxt.ts`) registers a renderer
+  plugin (`nuxt-renderer.ts`) that passes the HTML Nuxt rendered through `@anywhere-ui/core/hydrate`;
+  pages keep the regular wrappers. The output target's own `hydrateModule` option is not used: it is
+  deprecated, needs Vue's runtime compiler and still made Vue report hydration mismatches. Vue's
+  server renderer writes camelCase props as lowercase attributes (`helpertext`), so the plugin renames
+  them from `src/ssr-metadata.ts` (git-ignored, generated from `docs.json` by
+  `packages/vue/scripts/ssr-metadata.mjs` on every Vue build). Vue compares every child while
+  hydrating, so the components without shadow DOM (InputText, InputNumber, InputTextarea,
+  VirtualScroller) only server-render without children; with children they go in `<ClientOnly>`
+  and the plugin logs an `[anywhere-ui]` warning otherwise (`test:ssr:apps` fails on it).
 - `@stencil/angular-output-target@1.6` → `angularOutputTarget({ componentCorePackage, directivesProxyFile,
   directivesArrayFile, valueAccessorConfigs, outputType: "standalone", customElementsDir:
   "dist/components" })`. The wrappers and value accessors are standalone and import

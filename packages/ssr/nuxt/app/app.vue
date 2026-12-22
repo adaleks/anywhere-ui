@@ -1,0 +1,65 @@
+<script setup lang="ts">
+// The regular `@anywhere-ui/vue` wrappers: the `@anywhere-ui/vue/nuxt` module renders
+// the components in the HTML Nuxt sends as Declarative Shadow DOM, and they hydrate in
+// the browser.
+import {
+  AnyAccordion,
+  AnyAccordionPanel,
+  AnyBadge,
+  AnyButton,
+  AnyCheckbox,
+  AnyDatePicker,
+  AnyInputText,
+  AnyProgressBar,
+  AnyRadioButton,
+  AnyRadioGroup,
+  AnySkeleton,
+  AnyTabPanel,
+  AnyTabView,
+  AnyTag,
+  AnyVirtualScroller,
+} from "@anywhere-ui/vue";
+
+const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 1}` }));
+
+const count = ref(0);
+const name = ref("Ada");
+</script>
+
+<template>
+  <main style="display: grid; gap: 1rem; max-width: 40rem; margin: 2rem auto">
+    <h1>AnywhereUI on Nuxt</h1>
+    <section data-ssr="static">
+      <AnyButton label="Save" icon="fa-solid:check" />
+      <AnyTag value="Server" />
+      <AnyBadge value="3" />
+      <AnyCheckbox label="Accept the terms" :checked="true" />
+      <AnyInputText label="Name" value="Ada" helper-text="Rendered on the server" />
+      <AnyProgressBar :value="60" />
+      <AnySkeleton width="10rem" height="1rem" />
+      <AnyRadioGroup name="size" value="m">
+        <AnyRadioButton value="s" label="Small" />
+        <AnyRadioButton value="m" label="Medium" />
+      </AnyRadioGroup>
+      <AnyAccordion>
+        <AnyAccordionPanel header="Details">Accordion body</AnyAccordionPanel>
+      </AnyAccordion>
+      <AnyTabView>
+        <AnyTabPanel header="One">First tab</AnyTabPanel>
+        <AnyTabPanel header="Two">Second tab</AnyTabPanel>
+      </AnyTabView>
+      <AnyDatePicker :inline="true" placeholder="Date" />
+    </section>
+    <section data-ssr="interactive">
+      <AnyButton id="increment" :label="`Clicked ${count}`" @a-on-click="count++" />
+      <AnyInputText id="name" v-model="name" label="Name" />
+      <!-- builds its rows around its children, so it renders in the browser only -->
+      <ClientOnly>
+        <AnyVirtualScroller id="rows" :items="ROWS" :item-size="32" style="height: 8rem">
+          <div slot="item">#=item.label#</div>
+        </AnyVirtualScroller>
+      </ClientOnly>
+      <p id="state">count={{ count }} name={{ name }}</p>
+    </section>
+  </main>
+</template>

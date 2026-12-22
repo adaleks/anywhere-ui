@@ -31,12 +31,23 @@
     "build": "npm run clean && npm run compile && npm run bundle",
     "bundle": "rollup --config rollup.config.mjs",
     "clean": "rimraf dist dist-transpiled",
-    "compile": "npm run tsc",
+    "compile": "node scripts/ssr-metadata.mjs && npm run tsc",
     "tsc": "tsc -p ."
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./nuxt": {
+      "types": "./dist/types/nuxt.d.ts",
+      "default": "./dist/nuxt.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist/"
   ],
@@ -45,11 +56,20 @@
     "@rollup/plugin-terser": "^1.0.2",
     "@types/node": "^26.6.11",
     "@vue/test-utils": "^2.6.0",
+    "nuxt": "^4.7.1",
     "rimraf": "^6.1.4",
     "rollup": "^4.68.8",
     "typescript": "^6.0.3",
     "vue": "^3.5.48",
     "vue-router": "^5.7.6"
+  },
+  "peerDependencies": {
+    "nuxt": "^4.7.0"
+  },
+  "peerDependenciesMeta": {
+    "nuxt": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@anywhere-ui/core": "^0.11.0",

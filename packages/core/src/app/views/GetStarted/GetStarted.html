@@ -129,6 +129,18 @@ createApp(App).use(AnywhereUIVue, { rippleEffect: true }).mount("#app");
     (<code>any-checkbox</code>, <code>any-input-switch</code>, <code>any-dropdown</code>,
     <code>any-listbox</code>, <code>any-multiselect</code>, <code>any-radio-button</code>).
   </p>
+  <p>
+    With Nuxt add the <code>@anywhere-ui/vue/nuxt</code> module: the components render on the server
+    as Declarative Shadow DOM and the <code>@anywhere-ui/vue</code> wrappers hydrate them in the
+    browser.
+  </p>
+  <pre class="language-javascript"><code class="language-javascript">
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ["@anywhere-ui/vue/nuxt"],
+  css: ["@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css"],
+});
+  </code></pre>
 
   <h5>Server-side rendering</h5>
   <p>
