@@ -1228,7 +1228,7 @@ export declare interface AnyPaginator extends Components.AnyPaginator {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyPopover,
-  inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'dismissable', 'externalStyles', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
+  inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissable', 'externalStyles', 'header', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
   methods: ['show', 'close', 'toggle']
 })
 @Component({
@@ -1236,7 +1236,7 @@ export declare interface AnyPaginator extends Components.AnyPaginator {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'dismissable', 'externalStyles', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
+  inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissable', 'externalStyles', 'header', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
   outputs: ['visibleChange', 'aOnShow', 'aOnHide'],
 })
 export class AnyPopover {
@@ -1646,7 +1646,7 @@ export declare interface AnyToggleButton extends Components.AnyToggleButton {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyTooltip,
-  inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'deviceMode', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'touchHideDelay', 'unstyled'],
   methods: ['show', 'hide']
 })
 @Component({
@@ -1654,7 +1654,7 @@ export declare interface AnyToggleButton extends Components.AnyToggleButton {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'deviceMode', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'touchHideDelay', 'unstyled'],
   outputs: ['aOnShow', 'aOnHide'],
 })
 export class AnyTooltip {

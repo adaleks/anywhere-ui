@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.tooltip-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tooltip-mobile__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.tooltip-mobile__help {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-color-secondary);
+  border-bottom: 1px dashed currentColor;
+}
+
+.tooltip-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}

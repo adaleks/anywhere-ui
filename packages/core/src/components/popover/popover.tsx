@@ -6,6 +6,7 @@ import {
   Host,
   Method,
   Prop,
+  State,
   Watch,
   h,
 } from "@stencil/core";
@@ -20,12 +21,23 @@ import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { OverlayController } from "../../utils/overlay";
 import type { OverlayPlacement } from "../../utils/overlay";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
+import type { OverlayDismissReason } from "../overlay/overlay";
 import type { AnyPopoverPassThroughOptions } from "./popover-pt";
 
 let popoverIds = 0;
 
+/** Sections of the mobile bottom sheet, forwarded to `any-overlay`. */
+const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
+
 /**
- * Popover displays interactive content anchored to a trigger.
+ * Popover displays interactive content anchored to a trigger. In mobile mode
+ * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
+ * button and a backdrop; a swipe down, the backdrop and Escape close it.
  *
  * Use a `trigger` slot or the `target` prop. The default slot is the content.
  *
@@ -48,6 +60,7 @@ export class AnyPopover {
   private trigger?: HTMLElement;
   private readonly popoverId = `any-popover-${++popoverIds}`;
   private isUnstyled = false;
+  private loaded = false;
 
   @Element() element: HTMLElement;
 
@@ -67,7 +80,8 @@ export class AnyPopover {
   @Prop() position: OverlayPlacement = "bottom-start";
 
   /**
-   * Whether clicking outside closes the popover.
+   * Whether clicking outside (in mobile mode: tapping the backdrop) closes the
+   * popover.
    */
   @Prop() dismissable: boolean = true;
 
@@ -92,9 +106,16 @@ export class AnyPopover {
   @Prop() contentStyleClass: string = null;
 
   /**
-   * Accessible label for the popover.
+   * Accessible label for the popover. In mobile mode it is also the title of
+   * the bottom sheet when `header` is not set.
    */
   @Prop() ariaLabel: string = null;
+
+  /**
+   * Mobile: title of the bottom sheet, which also names it for assistive
+   * technology. Falls back to `ariaLabel`.
+   */
+  @Prop() header: string = null;
 
   /**
    * Pass Through options for the popover sections.
@@ -110,6 +131,22 @@ export class AnyPopover {
    * External styles adopted into this component's shadow root.
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
+   * Desktop or mobile presentation: `mobile` opens the content in a bottom
+   * sheet instead of the anchored panel; `desktop` keeps the anchored panel and
+   * `auto` follows the viewport and touch input. Inherits the closest
+   * ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => this.applyDeviceMode(mode),
+    () => this.element
+  );
 
   /**
    * Emitted when visibility changes.
@@ -130,6 +167,10 @@ export class AnyPopover {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
   }
 
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
   componentDidLoad() {
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
@@ -139,50 +180,87 @@ export class AnyPopover {
       this.target ??
       (this.element.querySelector<HTMLElement>('[slot="trigger"]') ||
         undefined);
-    if (this.panelElement) {
-      this.overlay = new OverlayController({
-        panel: this.panelElement,
-        anchor: this.trigger,
-        portal: false,
-        placement: this.position,
-        offset: 8,
-        autoFocus: false,
-        focusTrap: false,
-        scrollLock: false,
-        dismissOnOutsideClick: this.dismissable,
-        dismissOnEscape: this.closeOnEscape,
-        onOpen: () => {
-          if (!this.visible) {
-            this.visible = true;
-            this.visibleChange.emit(true);
-          }
-          this.trigger?.setAttribute("aria-expanded", "true");
-          this.aOnShow.emit();
-        },
-        onClose: () => {
-          if (this.visible) {
-            this.visible = false;
-            this.visibleChange.emit(false);
-          }
-          this.trigger?.setAttribute("aria-expanded", "false");
-          this.aOnHide.emit();
-        },
-      });
-    }
     this.bindTrigger();
-    if (this.visible) {
-      this.overlay?.open();
-    }
+    this.loaded = true;
+    this.ensureOverlay();
+  }
+
+  componentDidRender() {
+    if (this.loaded) this.ensureOverlay();
   }
 
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     this.unbindTrigger();
     this.overlay?.destroy();
+    this.overlay = undefined;
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
+
+  /** Switches the presentation; an open popover moves to the new one. */
+  private applyDeviceMode(mode: ResolvedDeviceMode) {
+    if (mode === this.resolvedDeviceMode) return;
+    if (mode === "mobile") {
+      // The sheet replaces the anchored panel: drop its controller without
+      // emitting a close.
+      this.overlay?.destroy();
+      this.overlay = undefined;
+      this.panelElement = undefined;
+    }
+    this.resolvedDeviceMode = mode;
+  }
+
+  /** Creates the anchored panel's controller once the panel is rendered. */
+  private ensureOverlay() {
+    if (this.overlay || this.isMobile || !this.panelElement) return;
+    this.overlay = new OverlayController({
+      panel: this.panelElement,
+      anchor: this.trigger,
+      portal: false,
+      placement: this.position,
+      offset: 8,
+      autoFocus: false,
+      focusTrap: false,
+      scrollLock: false,
+      dismissOnOutsideClick: this.dismissable,
+      dismissOnEscape: this.closeOnEscape,
+      onOpen: () => {
+        if (!this.visible) {
+          this.visible = true;
+          this.visibleChange.emit(true);
+        }
+        this.trigger?.setAttribute("aria-expanded", "true");
+        this.aOnShow.emit();
+      },
+      onClose: () => {
+        if (this.visible) {
+          this.visible = false;
+          this.visibleChange.emit(false);
+        }
+        this.trigger?.setAttribute("aria-expanded", "false");
+        this.aOnHide.emit();
+      },
+    });
+    if (this.visible) {
+      this.overlay.open();
+    }
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
   }
 
   @Watch("visible")
   visibleChanged(visible: boolean) {
-    if (!this.overlay) return;
+    // In mobile mode the sheet follows `visible` through any-overlay.
+    if (!this.overlay) {
+      this.trigger?.setAttribute("aria-expanded", String(visible));
+      return;
+    }
     if (visible) this.overlay.open();
     else this.overlay.close();
   }
@@ -214,30 +292,56 @@ export class AnyPopover {
   /** Opens the popover. */
   @Method()
   async show(): Promise<void> {
-    this.overlay?.open();
+    if (this.overlay) this.overlay.open();
+    else if (this.isMobile) this.setSheetVisible(true);
   }
 
   /** Closes the popover. */
   @Method()
   async close(): Promise<void> {
-    this.overlay?.close();
+    if (this.overlay) this.overlay.close();
+    else if (this.isMobile) this.setSheetVisible(false);
   }
 
   /** Toggles the popover. */
   @Method()
   async toggle(): Promise<void> {
-    this.overlay?.toggle();
+    if (this.overlay) this.overlay.toggle();
+    else if (this.isMobile) this.setSheetVisible(!this.visible);
   }
+
+  /** Opens or closes the mobile sheet (the anchored panel uses its controller). */
+  private setSheetVisible(visible: boolean) {
+    if (visible === this.visible) return;
+    this.visible = visible;
+    this.visibleChange.emit(visible);
+  }
+
+  /** The sheet asks to close; the popover's options decide. */
+  private onSheetDismiss = (event: CustomEvent<{ reason: OverlayDismissReason }>) => {
+    event.stopPropagation();
+    const reason = event.detail?.reason;
+    const allowed =
+      reason === "backdrop"
+        ? this.dismissable
+        : reason === "escape"
+          ? this.closeOnEscape
+          : true;
+    if (allowed) this.setSheetVisible(false);
+  };
+
+  /** any-overlay's own events stay inside; the popover emits its own. */
+  private stopOverlayEvent = (event: Event) => event.stopPropagation();
 
   private readonly onTriggerClick = (event: MouseEvent) => {
     event.preventDefault();
-    this.overlay?.toggle();
+    this.toggle();
   };
 
   private readonly onTriggerKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      this.overlay?.toggle();
+      this.toggle();
     }
   };
 
@@ -260,10 +364,85 @@ export class AnyPopover {
     this.trigger = undefined;
   }
 
+  private renderSheet(ptContext: any, globalPT: any, contentPT: any) {
+    const sheetPT = Object.fromEntries(
+      SHEET_SECTIONS.map((section) => [
+        section,
+        getPT("popover", section, this.pt, ptContext, globalPT),
+      ])
+    );
+    return (
+      <any-overlay
+        visible={this.visible}
+        deviceMode="mobile"
+        mobilePresentation="sheet"
+        header={this.header ?? this.ariaLabel ?? undefined}
+        showClose={true}
+        unstyled={this.isUnstyled}
+        pt={sheetPT}
+        onAOnDismiss={this.onSheetDismiss}
+        onAOnShowStart={this.stopOverlayEvent}
+        onAOnHideStart={this.stopOverlayEvent}
+        onAOnShow={(event) => {
+          event.stopPropagation();
+          this.aOnShow.emit();
+        }}
+        onAOnHide={(event) => {
+          event.stopPropagation();
+          this.aOnHide.emit();
+        }}
+      >
+        <div
+          {...contentPT.attrs}
+          id={this.popoverId}
+          part={classNames("content", contentPT.part)}
+          class={classNames(
+            "any-popover-content",
+            "any-popover-sheet-content",
+            this.contentStyleClass,
+            contentPT.class
+          )}
+          style={contentPT.style}
+        >
+          <slot />
+        </div>
+      </any-overlay>
+    );
+  }
+
+  private renderPanel(panelPT: any, contentPT: any) {
+    return (
+      <div
+        {...panelPT.attrs}
+        ref={(element) => (this.panelElement = element)}
+        id={this.popoverId}
+        part={classNames("panel", panelPT.part)}
+        class={classNames("any-popover", this.styleClass, panelPT.class)}
+        style={mergeStyles(this.anyStyle, panelPT.style)}
+        hidden={!this.visible}
+        role="dialog"
+        aria-label={this.ariaLabel ?? "Popover"}
+      >
+        <div
+          {...contentPT.attrs}
+          part={classNames("content", contentPT.part)}
+          class={classNames(
+            "any-popover-content",
+            this.contentStyleClass,
+            contentPT.class
+          )}
+          style={contentPT.style}
+        >
+          <slot />
+        </div>
+      </div>
+    );
+  }
+
   render() {
     const ptContext = {
       props: this,
-      state: { visible: this.visible },
+      state: { visible: this.visible, deviceMode: this.resolvedDeviceMode },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -281,6 +460,7 @@ export class AnyPopover {
     return (
       <Host
         {...rootPT.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         part={classNames("root", rootPT.part)}
         class={classNames(
           "any-popover-host",
@@ -296,30 +476,9 @@ export class AnyPopover {
         >
           <slot name="trigger" />
         </span>
-        <div
-          {...panelPT.attrs}
-          ref={(element) => (this.panelElement = element)}
-          id={this.popoverId}
-          part={classNames("panel", panelPT.part)}
-          class={classNames("any-popover", this.styleClass, panelPT.class)}
-          style={mergeStyles(this.anyStyle, panelPT.style)}
-          hidden={!this.visible}
-          role="dialog"
-          aria-label={this.ariaLabel ?? "Popover"}
-        >
-          <div
-            {...contentPT.attrs}
-            part={classNames("content", contentPT.part)}
-            class={classNames(
-              "any-popover-content",
-              this.contentStyleClass,
-              contentPT.class
-            )}
-            style={contentPT.style}
-          >
-            <slot />
-          </div>
-        </div>
+        {this.isMobile
+          ? this.renderSheet(ptContext, globalPT, contentPT)
+          : this.renderPanel(panelPT, contentPT)}
       </Host>
     );
   }

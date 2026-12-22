@@ -40,6 +40,7 @@ export default class extends AbstractView {
         label: "Persistent",
         component: "popover-examples",
       },
+      { id: "mobile", label: "Mobile", component: "popover-mobile" },
     ];
   }
 

@@ -5788,6 +5788,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "dismissable",
         "type": "boolean",
         "default": "true",
@@ -5804,6 +5816,16 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -7534,6 +7556,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -7613,6 +7647,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "HTMLElement"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "touchHideDelay",
+        "type": "number",
+        "default": "3000",
+        "optional": false,
+        "values": [
+          "number"
         ],
         "mutable": false
       },
@@ -8242,7 +8286,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:comment-dots",
     "description": "Small contextual help on hover or focus.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8252,7 +8296,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:external-link-alt",
     "description": "Click-driven anchored dialog with outside dismissal.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

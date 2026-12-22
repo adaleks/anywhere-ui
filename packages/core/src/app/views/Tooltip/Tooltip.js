@@ -45,6 +45,7 @@ export default class extends AbstractView {
         label: "Rich content",
         component: "tooltip-examples",
       },
+      { id: "mobile", label: "Mobile", component: "tooltip-mobile" },
     ];
   }
 
