@@ -53,6 +53,7 @@ import { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt
 import { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
 import { SliderChangeEvent } from "./components/slider/slider";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+import { TabViewChangeEvent } from "./components/tab-view/tab-view";
 import { AnyTagPassThroughOptions } from "./components/tag/tag-pt";
 import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 import { ToastMessage } from "./utils/toast";
@@ -110,6 +111,7 @@ export { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt
 export { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
 export { SliderChangeEvent } from "./components/slider/slider";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
+export { TabViewChangeEvent } from "./components/tab-view/tab-view";
 export { AnyTagPassThroughOptions } from "./components/tag/tag-pt";
 export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 export { ToastMessage } from "./utils/toast";
@@ -3736,6 +3738,16 @@ export namespace Components {
          */
         "selected": boolean;
     }
+    /**
+     * TabView groups content into tabs: each `any-tab-panel` child is a tab, its
+     * `header` the tab title. The tab list follows the WAI-ARIA tabs pattern: it
+     * is one tab stop, Arrow Left/Right (skipping disabled tabs), Home and End
+     * move to a tab and open it, Enter and Space open the focused tab.
+     * In mobile mode (`deviceMode`) the tabs are touch-sized, the tab list scrolls
+     * sideways with fade edges where tabs are cut off, the active tab is scrolled
+     * into view, and `swipeable` lets a sideways swipe on the panels move to the
+     * next or previous tab without blocking vertical scrolling.
+     */
     interface AnyTabView {
         /**
           * Index of the active tab to change selected tab programmatically.
@@ -3747,6 +3759,10 @@ export namespace Components {
           * @default null
          */
         "anyStyle": any;
+        /**
+          * Desktop or mobile presentation: `mobile` uses touch-sized tabs, a tab list that scrolls sideways with fade edges and keeps the active tab in view, and honours `swipeable`; `desktop` keeps the compact tabs and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -3762,6 +3778,11 @@ export namespace Components {
           * @default null
          */
         "styleClass": string;
+        /**
+          * Mobile: a sideways swipe on the panels moves to the next or previous enabled tab. Vertical scrolling keeps working (the panels only claim sideways moves), and a swipe that starts inside a sideways scrolling element is left to that element.
+          * @default false
+         */
+        "swipeable": boolean;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -5011,6 +5032,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface TabViewMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TabViewProgrammatic {
         "textId": string;
         "textTitle": string;
@@ -5187,6 +5212,10 @@ export interface AnySelectButtonCustomEvent<T> extends CustomEvent<T> {
 export interface AnySliderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnySliderElement;
+}
+export interface AnyTabViewCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyTabViewElement;
 }
 export interface AnyToggleButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -5973,7 +6002,28 @@ declare global {
         prototype: HTMLAnyTabPanelElement;
         new (): HTMLAnyTabPanelElement;
     };
+    interface HTMLAnyTabViewElementEventMap {
+        "aOnTabChange": TabViewChangeEvent;
+    }
+    /**
+     * TabView groups content into tabs: each `any-tab-panel` child is a tab, its
+     * `header` the tab title. The tab list follows the WAI-ARIA tabs pattern: it
+     * is one tab stop, Arrow Left/Right (skipping disabled tabs), Home and End
+     * move to a tab and open it, Enter and Space open the focused tab.
+     * In mobile mode (`deviceMode`) the tabs are touch-sized, the tab list scrolls
+     * sideways with fade edges where tabs are cut off, the active tab is scrolled
+     * into view, and `swipeable` lets a sideways swipe on the panels move to the
+     * next or previous tab without blocking vertical scrolling.
+     */
     interface HTMLAnyTabViewElement extends Components.AnyTabView, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyTabViewElementEventMap>(type: K, listener: (this: HTMLAnyTabViewElement, ev: AnyTabViewCustomEvent<HTMLAnyTabViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyTabViewElementEventMap>(type: K, listener: (this: HTMLAnyTabViewElement, ev: AnyTabViewCustomEvent<HTMLAnyTabViewElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLAnyTabViewElement: {
         prototype: HTMLAnyTabViewElement;
@@ -7248,6 +7298,12 @@ declare global {
         prototype: HTMLTabViewDisabledElement;
         new (): HTMLTabViewDisabledElement;
     };
+    interface HTMLTabViewMobileElement extends Components.TabViewMobile, HTMLStencilElement {
+    }
+    var HTMLTabViewMobileElement: {
+        prototype: HTMLTabViewMobileElement;
+        new (): HTMLTabViewMobileElement;
+    };
     interface HTMLTabViewProgrammaticElement extends Components.TabViewProgrammatic, HTMLStencilElement {
     }
     var HTMLTabViewProgrammaticElement: {
@@ -7575,6 +7631,7 @@ declare global {
         "slider-mobile": HTMLSliderMobileElement;
         "tab-view-basic": HTMLTabViewBasicElement;
         "tab-view-disabled": HTMLTabViewDisabledElement;
+        "tab-view-mobile": HTMLTabViewMobileElement;
         "tab-view-programmatic": HTMLTabViewProgrammaticElement;
         "tag-demo": HTMLTagDemoElement;
         "toast-basic": HTMLToastBasicElement;
@@ -11478,6 +11535,16 @@ declare namespace LocalJSX {
          */
         "selected"?: boolean;
     }
+    /**
+     * TabView groups content into tabs: each `any-tab-panel` child is a tab, its
+     * `header` the tab title. The tab list follows the WAI-ARIA tabs pattern: it
+     * is one tab stop, Arrow Left/Right (skipping disabled tabs), Home and End
+     * move to a tab and open it, Enter and Space open the focused tab.
+     * In mobile mode (`deviceMode`) the tabs are touch-sized, the tab list scrolls
+     * sideways with fade edges where tabs are cut off, the active tab is scrolled
+     * into view, and `swipeable` lets a sideways swipe on the panels move to the
+     * next or previous tab without blocking vertical scrolling.
+     */
     interface AnyTabView {
         /**
           * Index of the active tab to change selected tab programmatically.
@@ -11490,10 +11557,18 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
+          * Desktop or mobile presentation: `mobile` uses touch-sized tabs, a tab list that scrolls sideways with fade edges and keeps the active tab in view, and honours `swipeable`; `desktop` keeps the compact tabs and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Emitted when the user opens a tab (a click, the keyboard or a swipe); not when `activeIndex` is set from code.
+         */
+        "onAOnTabChange"?: (event: AnyTabViewCustomEvent<TabViewChangeEvent>) => void;
         /**
           * Pass Through options for the tab view sections.
           * @default null
@@ -11504,6 +11579,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "styleClass"?: string;
+        /**
+          * Mobile: a sideways swipe on the panels moves to the next or previous enabled tab. Vertical scrolling keeps working (the panels only claim sideways moves), and a swipe that starts inside a sideways scrolling element is left to that element.
+          * @default false
+         */
+        "swipeable"?: boolean;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -12787,6 +12867,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface TabViewMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface TabViewProgrammatic {
         "textId"?: string;
         "textTitle"?: string;
@@ -13518,6 +13602,8 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "swipeable": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyTagAttributes {
         "value": string;
@@ -14263,6 +14349,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface TabViewMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TabViewProgrammaticAttributes {
         "textId": string;
         "textTitle": string;
@@ -14539,6 +14629,7 @@ declare namespace LocalJSX {
         "slider-mobile": Omit<SliderMobile, keyof SliderMobileAttributes> & { [K in keyof SliderMobile & keyof SliderMobileAttributes]?: SliderMobile[K] } & { [K in keyof SliderMobile & keyof SliderMobileAttributes as `attr:${K}`]?: SliderMobileAttributes[K] } & { [K in keyof SliderMobile & keyof SliderMobileAttributes as `prop:${K}`]?: SliderMobile[K] };
         "tab-view-basic": Omit<TabViewBasic, keyof TabViewBasicAttributes> & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes]?: TabViewBasic[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `attr:${K}`]?: TabViewBasicAttributes[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `prop:${K}`]?: TabViewBasic[K] };
         "tab-view-disabled": Omit<TabViewDisabled, keyof TabViewDisabledAttributes> & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes]?: TabViewDisabled[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `attr:${K}`]?: TabViewDisabledAttributes[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `prop:${K}`]?: TabViewDisabled[K] };
+        "tab-view-mobile": Omit<TabViewMobile, keyof TabViewMobileAttributes> & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes]?: TabViewMobile[K] } & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes as `attr:${K}`]?: TabViewMobileAttributes[K] } & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes as `prop:${K}`]?: TabViewMobile[K] };
         "tab-view-programmatic": Omit<TabViewProgrammatic, keyof TabViewProgrammaticAttributes> & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes]?: TabViewProgrammatic[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `attr:${K}`]?: TabViewProgrammaticAttributes[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `prop:${K}`]?: TabViewProgrammatic[K] };
         "tag-demo": Omit<TagDemo, keyof TagDemoAttributes> & { [K in keyof TagDemo & keyof TagDemoAttributes]?: TagDemo[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `attr:${K}`]?: TagDemoAttributes[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `prop:${K}`]?: TagDemo[K] };
         "toast-basic": ToastBasic;
@@ -14720,6 +14811,16 @@ declare module "@stencil/core" {
              */
             "any-slider": LocalJSX.IntrinsicElements["any-slider"] & JSXBase.HTMLAttributes<HTMLAnySliderElement>;
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
+            /**
+             * TabView groups content into tabs: each `any-tab-panel` child is a tab, its
+             * `header` the tab title. The tab list follows the WAI-ARIA tabs pattern: it
+             * is one tab stop, Arrow Left/Right (skipping disabled tabs), Home and End
+             * move to a tab and open it, Enter and Space open the focused tab.
+             * In mobile mode (`deviceMode`) the tabs are touch-sized, the tab list scrolls
+             * sideways with fade edges where tabs are cut off, the active tab is scrolled
+             * into view, and `swipeable` lets a sideways swipe on the panels move to the
+             * next or previous tab without blocking vertical scrolling.
+             */
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
             /**
              * Tag is a small label that shows a status or a category.
@@ -14940,6 +15041,7 @@ declare module "@stencil/core" {
             "slider-mobile": LocalJSX.IntrinsicElements["slider-mobile"] & JSXBase.HTMLAttributes<HTMLSliderMobileElement>;
             "tab-view-basic": LocalJSX.IntrinsicElements["tab-view-basic"] & JSXBase.HTMLAttributes<HTMLTabViewBasicElement>;
             "tab-view-disabled": LocalJSX.IntrinsicElements["tab-view-disabled"] & JSXBase.HTMLAttributes<HTMLTabViewDisabledElement>;
+            "tab-view-mobile": LocalJSX.IntrinsicElements["tab-view-mobile"] & JSXBase.HTMLAttributes<HTMLTabViewMobileElement>;
             "tab-view-programmatic": LocalJSX.IntrinsicElements["tab-view-programmatic"] & JSXBase.HTMLAttributes<HTMLTabViewProgrammaticElement>;
             "tag-demo": LocalJSX.IntrinsicElements["tag-demo"] & JSXBase.HTMLAttributes<HTMLTagDemoElement>;
             "toast-basic": LocalJSX.IntrinsicElements["toast-basic"] & JSXBase.HTMLAttributes<HTMLToastBasicElement>;

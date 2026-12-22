@@ -1078,7 +1078,12 @@ export const AnyTabView: StencilVueComponent<JSX.AnyTabView> = /*@__PURE__*/ def
   'styleClass',
   'pt',
   'unstyled',
-  'externalStyles'
+  'externalStyles',
+  'swipeable',
+  'deviceMode',
+  'aOnTabChange'
+], [
+  'aOnTabChange'
 ]);
 
 

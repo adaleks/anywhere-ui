@@ -7122,6 +7122,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -7152,6 +7164,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "swipeable",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
         "name": "unstyled",
         "type": "boolean",
         "default": "undefined",
@@ -7162,7 +7184,9 @@ export const COMPONENT_API = {
         "mutable": false
       }
     ],
-    "events": []
+    "events": [
+      "aOnTabChange"
+    ]
   },
   "any-tag": {
     "props": [
@@ -8302,7 +8326,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:columns",
     "description": "Group content into tabs, with programmatic and disabled panels.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

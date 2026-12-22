@@ -25,6 +25,11 @@ export default class extends AbstractView {
         label: "Disabled",
         component: "tab-view-disabled",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "tab-view-mobile",
+      },
     ];
   }
 

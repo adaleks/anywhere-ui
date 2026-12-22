@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.tab-view-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+// a phone-wide card, so the tab list has to scroll on every screen
+.tab-view-mobile__card {
+  width: min(100%, 22rem);
+}
+
+.tab-view-mobile__card p {
+  margin: 0 0 0.75rem;
+  line-height: 1.5;
+}
+
+.tab-view-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}
