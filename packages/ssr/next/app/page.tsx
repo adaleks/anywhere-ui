@@ -1,0 +1,50 @@
+// A React server component: the wrappers from `@anywhere-ui/react/next` render
+// each component with the hydrate module, so the HTML Next.js sends already
+// holds the components as Declarative Shadow DOM.
+import {
+  AnyAccordion,
+  AnyAccordionPanel,
+  AnyBadge,
+  AnyButton,
+  AnyCheckbox,
+  AnyDatePicker,
+  AnyInputText,
+  AnyProgressBar,
+  AnyRadioButton,
+  AnyRadioGroup,
+  AnySkeleton,
+  AnyTabPanel,
+  AnyTabView,
+  AnyTag,
+} from "@anywhere-ui/react/next";
+import { Counter } from "./counter";
+
+export default function Page() {
+  return (
+    <main style={{ display: "grid", gap: "1rem", maxWidth: "40rem", margin: "2rem auto" }}>
+      <h1>AnywhereUI on Next.js</h1>
+      <section data-ssr="static">
+        <AnyButton label="Save" icon="fa-solid:check" />
+        <AnyTag value="Server" />
+        <AnyBadge value="3" />
+        <AnyCheckbox label="Accept the terms" checked />
+        <AnyInputText label="Name" value="Ada" helperText="Rendered on the server" />
+        <AnyProgressBar value={60} />
+        <AnySkeleton width="10rem" height="1rem" />
+        <AnyRadioGroup name="size" value="m">
+          <AnyRadioButton value="s" label="Small" />
+          <AnyRadioButton value="m" label="Medium" />
+        </AnyRadioGroup>
+        <AnyAccordion>
+          <AnyAccordionPanel header="Details">Accordion body</AnyAccordionPanel>
+        </AnyAccordion>
+        <AnyTabView>
+          <AnyTabPanel header="One">First tab</AnyTabPanel>
+          <AnyTabPanel header="Two">Second tab</AnyTabPanel>
+        </AnyTabView>
+        <AnyDatePicker inline placeholder="Date" />
+      </section>
+      <Counter />
+    </main>
+  );
+}

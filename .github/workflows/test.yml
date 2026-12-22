@@ -105,5 +105,8 @@ jobs:
       - name: Test server-side rendering and client hydration
         run: npm run test:ssr
 
+      - name: Test the framework SSR apps (Next.js)
+        run: npm run test:ssr:apps
+
       - name: Test example interactions
         run: npm run test.examples

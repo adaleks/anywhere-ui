@@ -228,8 +228,9 @@ server markup instead of rendering again.
 - The server only sees attributes: props that are objects or arrays (`options`, `items`, `value`
   of a DataTable) are applied when the component hydrates in the browser.
 - Overlays and modals render closed on the server and open on the client.
-- The framework integrations (Next.js, Nuxt, Angular SSR, SvelteKit) are documented in their
-  binding READMEs as they land.
+- Next.js (App Router): `@anywhere-ui/react/next`, see the
+  [React README](https://github.com/adaleks/anywhere-ui/tree/main/packages/react#server-side-rendering-nextjs).
+  Nuxt, Angular SSR and SvelteKit follow in their binding READMEs.
 
 ## Framework bindings
 

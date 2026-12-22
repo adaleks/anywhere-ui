@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T22:22:22",
+  "timestamp": "2026-12-21T23:17:48",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -23343,7 +23343,7 @@
     },
     {
       "filePath": "src/components/radio-group/radio-group.tsx",
-      "encapsulation": "none",
+      "encapsulation": "shadow",
       "tag": "any-radio-group",
       "readme": "# any-radio-group\r\n\r\n\r\n\r",
       "docs": "",

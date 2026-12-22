@@ -123,9 +123,10 @@ for (const [tag, entry] of registry) {
   if (!/@Prop\([^)]*\)\s*deviceMode/.test(source)) problems.push(`${tag}: supported, but has no deviceMode prop`);
   if (!source.includes("DeviceModeController")) problems.push(`${tag}: supported, but does not use DeviceModeController`);
   const scss = existsSync(`${folder}/${name}.scss`) ? readFileSync(`${folder}/${name}.scss`, "utf8") : "";
-  // A light-DOM component without shadow or scoped styles (any-radio-group) renders no
+  // A component that renders only a <slot /> into its host (any-radio-group) has no
   // markup of its own, so there is nothing to reset; its children have their own reset.
-  const ownsMarkup = /^\s*(shadow|scoped):\s*true/m.test(source);
+  const slotOnly = /<Host\b[^]*?>\s*<slot\s*\/>\s*<\/Host>/.test(source);
+  const ownsMarkup = /^\s*(shadow|scoped):\s*true/m.test(source) && !slotOnly;
   if (ownsMarkup && !scss.includes("any-unstyled")) problems.push(`${tag}: supported, but its SCSS has no unstyled reset`);
   const mobileTest = `${folder}/test/${name}.mobile.e2e.ts`;
   if (!existsSync(mobileTest)) {
