@@ -44,6 +44,19 @@ const tooltips = (page: Page, selector: string) =>
 const setup = async (page: Page, html: string) => {
   await setMobileContent(page, html);
   await expect(page.locator("any-slider").first()).toHaveClass(/hydrated/);
+  // Each slider that follows the page switches to its mobile layout (padding
+  // around the track) a render after the page does; geometry measured before
+  // that is stale, so a drag aimed at 80% of the desktop track lands on 81% of
+  // the mobile one. Sliders with their own or an ancestor's device-mode keep it.
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.querySelectorAll("any-slider")]
+          .filter((slider) => !slider.closest("[device-mode]"))
+          .every((slider) => slider.getAttribute("data-any-device-mode") === "mobile")
+      )
+    )
+    .toBe(true);
 };
 
 test.describe("any-slider mobile", () => {
