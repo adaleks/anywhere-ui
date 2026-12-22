@@ -99,9 +99,13 @@ Type: `Promise<void>`
 | ------------------------------ | ------------------------------------------------------------- |
 | `"any-checkbox-box-highlight"` |                                                               |
 | `"any-ink"`                    |                                                               |
+| `"empty"`                      | The empty or "no results" message.                            |
 | `"group"`                      | The sticky header of an option group when "group" is enabled. |
-| `"items"`                      | Represents the list of options.                               |
-| `"lists"`                      | Represents the container for the list of options.             |
+| `"header"`                     | The header with the filter input, when `filter` is enabled.   |
+| `"item"`                       | An option.                                                    |
+| `"items"`                      | The list of options.                                          |
+| `"list"`                       | The list of options (the same element as `items`).            |
+| `"root"`                       | The listbox container.                                        |
 
 
 ## CSS Custom Properties

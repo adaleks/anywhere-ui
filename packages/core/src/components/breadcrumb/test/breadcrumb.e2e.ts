@@ -52,4 +52,28 @@ test.describe("any-breadcrumb", () => {
       "Home",
     ]);
   });
+
+  test("exposes its documented CSS parts to ::part()", async ({ page }) => {
+    await page.evaluate(() => {
+      (document.querySelector("any-breadcrumb") as any).items = [
+        { label: "Home", url: "/", icon: "text:⌂" },
+        { label: "Current" },
+      ];
+    });
+    const parts = ["list", "item", "link", "separator", "icon", "label"];
+    await page.addStyleTag({
+      content: parts
+        .map((part) => `any-breadcrumb::part(${part}) { outline: 3px solid rgb(1, 2, 3); }`)
+        .join("\n"),
+    });
+    await expect(page.locator("any-breadcrumb .any-breadcrumb-icon")).toHaveCount(1);
+    const outlined = await page.evaluate((names) => {
+      const shadow = document.querySelector("any-breadcrumb").shadowRoot;
+      return names.map((part) => {
+        const element = shadow.querySelector(`[part~="${part}"]`);
+        return element ? getComputedStyle(element).outlineColor : `${part}: missing`;
+      });
+    }, parts);
+    expect(outlined).toEqual(parts.map(() => "rgb(1, 2, 3)"));
+  });
 });

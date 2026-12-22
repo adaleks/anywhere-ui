@@ -22,4 +22,10 @@ test.describe("any-menubar", () => {
       page.locator("any-menubar .any-menu-submenu")
     ).toBeVisible();
   });
+
+  test("marks its host as the documented root part", async ({ page }) => {
+    await page.setContent("<any-menubar></any-menubar>");
+    await expect(page.locator("any-menubar")).toHaveClass(/hydrated/);
+    await expect(page.locator("any-menubar")).toHaveAttribute("part", "root");
+  });
 });
