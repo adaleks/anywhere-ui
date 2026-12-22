@@ -70,6 +70,20 @@ export class App {
 &lt;any-checkbox label="Accept terms" [(ngModel)]="accepted"&gt;&lt;/any-checkbox&gt;
 &lt;any-button label="Submit" (aOnClick)="submit()"&gt;&lt;/any-button&gt;
   </code></pre>
+  <p>
+    With Angular SSR add <code>provideAnywhereUIServerRendering()</code> from
+    <code>@anywhere-ui/angular/ssr</code> to the server config and pass the page through
+    <code>renderAnywhereUI()</code> in <code>server.ts</code>: the components render on the server as
+    Declarative Shadow DOM and Angular hydrates them.
+  </p>
+  <pre class="language-typescript"><code class="language-typescript">
+// app.config.server.ts
+providers: [provideServerRendering(withRoutes(serverRoutes)), provideAnywhereUIServerRendering()]
+
+// server.ts
+angularApp.handle(req).then(async (response) =&gt;
+  response ? writeResponseToNodeResponse(await renderAnywhereUI(response), res) : next());
+  </code></pre>
 
   <h5>React</h5>
   <pre class="language-markup"><code class="language-markup">

@@ -62,7 +62,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
 | `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
-| `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js, Nuxt) and checks the server HTML, the page without JavaScript, hydration and events |
+| `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js, Nuxt, Angular) and checks the server HTML, the page without JavaScript, hydration and events |
 | `npm run generate`                 | Scaffold a component (bash script, needs bash)                                |
 
 Root scripts intentionally use **npm workspaces**, not `lerna run`: `lerna run start` starts the
@@ -251,7 +251,15 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   "dist/components" })`. The wrappers and value accessors are standalone and import
   `defineCustomElement` from `@anywhere-ui/core/dist/components/any-*.js`, so no loader runs.
   `AnywhereUiModule` (hand-written) imports and re-exports `DIRECTIVES` plus the value accessors;
-  `provideAnywhereUI()` is the standalone setup. The generated `@Output`s are never emitted on
+  `provideAnywhereUI()` is the standalone setup. Angular SSR: the secondary entry
+  `@anywhere-ui/angular/ssr` (`projects/anywhere-ui/ssr/`, listed in the project `package.json`
+  `exports`, which the `@angular/build:library` builder reads) has
+  `provideAnywhereUIServerRendering()` (a `BEFORE_APP_SERIALIZED` callback that writes the inputs
+  the wrappers set as properties as attributes, from `ssr/ssr-metadata.ts`, git-ignored and
+  generated from `docs.json` by `scripts/ssr-metadata.mjs` on every build) and `renderAnywhereUI()`
+  for `server.ts` (the hydrate module). Angular hydration (`NG0500`) has the same limit as Vue: a
+  component without shadow DOM that has children renders in the browser only (`@defer`), and the
+  provider warns otherwise. The generated `@Output`s are never emitted on
   purpose: emitting would call `(event)` template handlers twice.
 - `@stencil/types-output-target@1.x` → `typesOutputTarget({ svelteTypesPath, reactTypesPath })`: the Svelte
   element types for `packages/svelte` and `dist/types/react-native-types.d.ts`, the JSX types for using the

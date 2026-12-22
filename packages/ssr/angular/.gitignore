@@ -1,0 +1,3 @@
+# Angular build output and cache
+dist/
+.angular/

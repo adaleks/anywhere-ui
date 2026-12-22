@@ -1,0 +1,34 @@
+{
+  "name": "@anywhere-ui/ssr-angular",
+  "private": true,
+  "version": "0.11.0",
+  "description": "Angular SSR smoke app for AnywhereUI server-side rendering",
+  "type": "module",
+  "scripts": {
+    "build": "ng build",
+    "start": "node dist/ssr-angular/server/server.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/platform-server": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "@angular/ssr": "^22.3.2",
+    "@anywhere-ui/angular": "*",
+    "@anywhere-ui/core": "*",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@types/express": "^5.0.1",
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3"
+  }
+}

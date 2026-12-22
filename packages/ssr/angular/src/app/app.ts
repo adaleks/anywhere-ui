@@ -1,0 +1,92 @@
+import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import {
+  AnyAccordion,
+  AnyAccordionPanel,
+  AnyBadge,
+  AnyButton,
+  AnyCheckbox,
+  AnyDatePicker,
+  AnyInputText,
+  AnyProgressBar,
+  AnyRadioButton,
+  AnyRadioGroup,
+  AnySkeleton,
+  AnyTabPanel,
+  AnyTabView,
+  AnyTag,
+  AnyVirtualScroller,
+  TextValueAccessor,
+} from "@anywhere-ui/angular";
+
+const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 1}` }));
+
+// The regular `@anywhere-ui/angular` wrappers: on the server the components render as
+// Declarative Shadow DOM (`app.config.server.ts`, `server.ts`), and they hydrate in the
+// browser.
+@Component({
+  selector: "app-root",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    FormsModule,
+    TextValueAccessor,
+    AnyAccordion,
+    AnyAccordionPanel,
+    AnyBadge,
+    AnyButton,
+    AnyCheckbox,
+    AnyDatePicker,
+    AnyInputText,
+    AnyProgressBar,
+    AnyRadioButton,
+    AnyRadioGroup,
+    AnySkeleton,
+    AnyTabPanel,
+    AnyTabView,
+    AnyTag,
+    AnyVirtualScroller,
+  ],
+  template: `
+    <main style="display: grid; gap: 1rem; max-width: 40rem; margin: 2rem auto">
+      <h1>AnywhereUI on Angular</h1>
+      <section data-ssr="static">
+        <any-button label="Save" icon="fa-solid:check"></any-button>
+        <any-tag value="Server"></any-tag>
+        <any-badge value="3"></any-badge>
+        <any-checkbox label="Accept the terms" [checked]="true"></any-checkbox>
+        <any-input-text label="Name" value="Ada" [helperText]="helper"></any-input-text>
+        <any-progress-bar [value]="60"></any-progress-bar>
+        <any-skeleton width="10rem" height="1rem"></any-skeleton>
+        <any-radio-group name="size" value="m">
+          <any-radio-button value="s" label="Small"></any-radio-button>
+          <any-radio-button value="m" label="Medium"></any-radio-button>
+        </any-radio-group>
+        <any-accordion>
+          <any-accordion-panel header="Details">Accordion body</any-accordion-panel>
+        </any-accordion>
+        <any-tab-view>
+          <any-tab-panel header="One">First tab</any-tab-panel>
+          <any-tab-panel header="Two">Second tab</any-tab-panel>
+        </any-tab-view>
+        <any-date-picker [inline]="true" placeholder="Date"></any-date-picker>
+      </section>
+      <section data-ssr="interactive">
+        <any-button id="increment" [label]="'Clicked ' + count()" (aOnClick)="count.set(count() + 1)"></any-button>
+        <any-input-text id="name" label="Name" [(ngModel)]="name"></any-input-text>
+        <!-- builds its rows around its children, so it renders in the browser only -->
+        @defer (on idle) {
+          <any-virtual-scroller id="rows" [items]="rows" [itemSize]="32" style="height: 8rem; display: block">
+            <div slot="item">#=item.label#</div>
+          </any-virtual-scroller>
+        }
+        <p id="state">count={{ count() }} name={{ name }}</p>
+      </section>
+    </main>
+  `,
+})
+export class App {
+  readonly helper = "Rendered on the server";
+  readonly rows = ROWS;
+  readonly count = signal(0);
+  name = "Ada";
+}

@@ -53,6 +53,12 @@ const APPS = {
     // the Nitro node server reads PORT (and HOST) from the environment
     start: () => [join(repoRoot, "packages/ssr/nuxt/.output/server/index.mjs")],
   },
+  angular: {
+    workspace: "@anywhere-ui/ssr-angular",
+    dir: "packages/ssr/angular",
+    // the Express server reads PORT from the environment
+    start: () => [join(repoRoot, "packages/ssr/angular/dist/ssr-angular/server/server.mjs")],
+  },
 };
 
 const selected = process.argv.slice(2);
@@ -205,8 +211,8 @@ try {
 
       // VirtualScroller renders after hydration, with its rows; it builds them once it is
       // visible (IntersectionObserver), so scroll it into view first
-      await page.locator("#rows").scrollIntoViewIfNeeded();
       try {
+        await page.locator("#rows").scrollIntoViewIfNeeded({ timeout: 10_000 });
         await page.waitForFunction(() => document.querySelector("#rows")?.textContent?.includes("Row 1"), null, { timeout: 10_000 });
       } catch {
         fail("the client-only VirtualScroller did not render its rows after hydration");

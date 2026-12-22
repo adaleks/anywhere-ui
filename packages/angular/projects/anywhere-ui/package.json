@@ -27,13 +27,20 @@
   "peerDependencies": {
     "@angular/common": ">=22.0.0",
     "@angular/core": ">=22.0.0",
+    "@angular/platform-server": ">=22.0.0",
     "@anywhere-ui/core": "^0.11.0",
     "@anywhere-ui/flex": "^1.6.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/platform-server": {
+      "optional": true
+    }
   },
   "buildnum": "0",
   "module": "./fesm2022/anywhere-ui.mjs",
   "typings": "./index.d.ts",
   "exports": {
-    ".": "./src/public-api.ts"
+    ".": "./src/public-api.ts",
+    "./ssr": "./ssr/public-api.ts"
   }
 }
