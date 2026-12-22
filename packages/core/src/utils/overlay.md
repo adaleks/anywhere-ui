@@ -109,7 +109,10 @@ Components that open a sheet in mobile mode:
   `sheetFooter` to the overlay's `pt`;
 - may mark one slotted element with `autofocus` to take the focus when the sheet
   opens (otherwise the sheet surface takes it), as the search field of
-  `any-autocomplete`'s full-screen search does. The full-screen presentation has
+  `any-autocomplete`'s full-screen search does. An owner that focuses its own
+  element right after opening (`any-date-picker` focuses the selected day) keeps
+  that focus: the controller retries its initial focus on the next frame only
+  when the first attempt did not land and nothing moved the focus since. The full-screen presentation has
   no handle and covers its backdrop, so a full-screen-only owner forwards just
   `sheet`, `sheetHeader` and `sheetContent`.
 

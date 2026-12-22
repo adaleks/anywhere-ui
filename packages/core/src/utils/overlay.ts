@@ -573,10 +573,18 @@ export class OverlayController {
       }
     };
     focus();
+    const settled = getDeepActiveElement();
     // Component CSS often applies the visible state on the next render; retry
-    // once so auto-focus is not lost on a still-hidden panel.
+    // once so auto-focus is not lost on a still-hidden panel. Only when the
+    // first attempt did not land and nothing moved focus since: an owner that
+    // focuses its own element on open (DatePicker focuses the selected day)
+    // must keep it, or the first key the user presses goes to the panel.
     if (typeof window.requestAnimationFrame === "function") {
-      window.requestAnimationFrame(focus);
+      window.requestAnimationFrame(() => {
+        if (settled === target) return;
+        if (getDeepActiveElement() !== settled) return;
+        focus();
+      });
     }
   }
 
