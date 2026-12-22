@@ -62,4 +62,15 @@ describe("any-dialog", () => {
 
     expect(root.classList.contains("any-unstyled")).toBe(true);
   });
+
+  it("hides the footer region without footer content", async () => {
+    const footer = (root: any) => root.shadowRoot.querySelector('[part~="footer"]');
+    const { root: empty } = await render("<any-dialog>Body</any-dialog>");
+    expect(footer(empty).classList.contains("any-dialog-footer-empty")).toBe(true);
+
+    const { root: filled } = await render(
+      '<any-dialog>Body<div slot="footer">Save</div></any-dialog>'
+    );
+    expect(footer(filled).classList.contains("any-dialog-footer-empty")).toBe(false);
+  });
 });

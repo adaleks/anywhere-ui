@@ -20,6 +20,7 @@ import {
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { OverlayController } from "../../utils/overlay";
+import { directChild } from "../../utils/helpers";
 import {
   DeviceMode,
   DeviceModeController,
@@ -190,6 +191,9 @@ export class AnyDialog {
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
+  /** Whether the `footer` slot has content (the `<slot>` keeps `:empty` from matching). */
+  @State() hasFooter = false;
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => this.applyDeviceMode(mode),
@@ -213,7 +217,15 @@ export class AnyDialog {
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    this.hasFooter = !!directChild(this.element, '[slot="footer"]');
   }
+
+  private onFooterSlotChange = (event: Event) => {
+    const slot = event.target as HTMLSlotElement;
+    this.hasFooter = slot.assignedNodes({ flatten: true }).some(
+      (node) => node.nodeType === 1 || !!node.textContent?.trim()
+    );
+  };
 
   connectedCallback() {
     this.deviceModeController.connect();
@@ -597,10 +609,14 @@ export class AnyDialog {
             <div
               {...footerPT.attrs}
               part={classNames("footer", footerPT.part)}
-              class={classNames("any-dialog-footer", footerPT.class)}
+              class={classNames(
+                "any-dialog-footer",
+                !this.hasFooter && "any-dialog-footer-empty",
+                footerPT.class
+              )}
               style={footerPT.style}
             >
-              <slot name="footer" />
+              <slot name="footer" onSlotchange={this.onFooterSlotChange} />
             </div>
           </div>
         </div>
