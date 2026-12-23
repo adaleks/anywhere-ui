@@ -7368,6 +7368,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -7378,12 +7390,32 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "group",
+        "type": "string",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "maxWidth",
         "type": "string",
         "default": "\"24rem\"",
         "optional": false,
         "values": [
           "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "mobileStackLimit",
+        "type": "number",
+        "default": "3",
+        "optional": false,
+        "values": [
+          "number"
         ],
         "mutable": false
       },
@@ -8502,7 +8534,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:bell",
     "description": "Queued notifications from the shared toast store.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   }

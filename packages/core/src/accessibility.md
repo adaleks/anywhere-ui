@@ -85,8 +85,9 @@ application-shell components added in 0.7.0.
 | --- | --- |
 | Region | `role="region"`, `aria-label="Notifications"`, `aria-live="polite"` |
 | Message | `role="status"`; errors use `role="alert"` |
-| Close | labelled close button |
-| Motion | animation disabled under `prefers-reduced-motion` |
+| Close | labelled close button, reachable with Tab and activated with Enter or Space; a message with `closable: false` has none and cannot be swiped away |
+| Motion | animation and the swipe's slide disabled under `prefers-reduced-motion` |
+| Mobile | full-width messages at the top or bottom edge, clear of the safe areas; a touch-sized close button; a sideways swipe dismisses a message, vertical drags still scroll the page; a finger on a message holds its `life`; at most `mobileStackLimit` messages are shown at once |
 
 ## Consumer responsibilities
 

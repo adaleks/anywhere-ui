@@ -76,6 +76,20 @@
   border-radius: var(--border-radius);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
   animation: any-toast-in 0.18s ease-out;
+  // a swiped message slides back or out (mobile)
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+// follows the finger without lag while it drags
+.any-toast-message-dragging {
+  transition: none;
+}
+
+// mobile: sideways moves are the swipe to dismiss, vertical ones still scroll
+.any-toast-swipeable {
+  touch-action: pan-y pinch-zoom;
 }
 
 .any-toast-success {
@@ -152,9 +166,11 @@
   line-height: 1;
   cursor: pointer;
 
-  &:hover {
-    color: var(--text-color);
-    background: var(--surface-hover);
+  @media (hover: hover) {
+    &:hover {
+      color: var(--text-color);
+      background: var(--surface-hover);
+    }
   }
 
   &:focus-visible {
@@ -180,9 +196,69 @@
   }
 }
 
+// Mobile: full-width messages at the top or bottom edge, clear of the safe
+// areas, with legible text and a touch-sized close button.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-toast-container {
+    left: 0;
+    right: 0;
+    align-items: stretch;
+    gap: 0.5rem;
+    transform: none;
+    @include any-safe-area-padding(left, 0.75rem);
+    @include any-safe-area-padding(right, 0.75rem);
+  }
+
+  .any-toast-container-top-left,
+  .any-toast-container-top-center,
+  .any-toast-container-top-right {
+    @include any-safe-area-padding(top, 0.75rem);
+  }
+
+  .any-toast-container-bottom-left,
+  .any-toast-container-bottom-center,
+  .any-toast-container-bottom-right {
+    @include any-safe-area-padding(bottom, 0.75rem);
+  }
+
+  .any-toast-message {
+    width: auto;
+    gap: 0.75rem;
+    padding: 0.75rem 0.25rem 0.75rem 0.875rem;
+  }
+
+  .any-toast-icon {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-top: 0.45rem;
+  }
+
+  .any-toast-summary {
+    font-size: 1rem;
+  }
+
+  .any-toast-detail {
+    font-size: 0.875rem;
+  }
+
+  // a 44px hit area that does not make a one-line message taller
+  .any-toast-close {
+    @include any-touch-target;
+    // the message's vertical padding: the extra hit area overlaps it
+    margin: -0.75rem 0;
+    font-size: 1.5rem;
+
+    &:active {
+      color: var(--text-color);
+      background: var(--surface-hover);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .any-toast-message {
     animation: none;
+    transition: none;
   }
 }
 

@@ -189,6 +189,10 @@ setupConfig({
 configuration, the device mode and the toast store are shared by every AnywhereUI build loaded on the
 page, including the `dist/components` build the React, Angular and Svelte bindings use.
 
+`toast.show(message)` renders the message in every `<any-toast>` on the page that has no `group`; a
+second renderer (a different position, a mobile presentation) gets a `group`, and messages shown with
+`toast.show({ group, … })` or through that element's `show()` go only to it.
+
 ## Pass Through and unstyled
 
 Every component supports `pt` overrides per section and an `unstyled` property. The same options can

@@ -16,7 +16,13 @@ export interface ToastMessage {
   detail?: string;
   /** Auto-dismiss delay in milliseconds. `0` keeps the toast until closed. */
   life?: number;
+  /** Shows the close button and, in mobile mode, lets a sideways swipe dismiss the toast. */
   closable?: boolean;
+  /**
+   * Renderer group: only an `any-toast` with the same `group` shows the
+   * message. Messages without a group go to the renderers without one.
+   */
+  group?: string;
 }
 
 export type ToastListener = (messages: ToastMessage[]) => void;
@@ -26,6 +32,10 @@ export class ToastManager {
   private messages: ToastMessage[] = [];
   private listeners = new Set<ToastListener>();
   private timers = new Map<string, number>();
+  /** When each running auto-dismiss timer fires (`Date.now()` based). */
+  private deadlines = new Map<string, number>();
+  /** Time left of a paused auto-dismiss timer. */
+  private paused = new Map<string, number>();
 
   /** Current immutable snapshot. */
   get snapshot(): ToastMessage[] {
@@ -43,19 +53,34 @@ export class ToastManager {
     };
     this.messages = [...this.messages, entry];
     this.notify();
-    if (entry.life && entry.life > 0 && typeof window !== "undefined") {
-      const timer = window.setTimeout(() => this.remove(id), entry.life);
-      this.timers.set(id, timer);
+    if (entry.life && entry.life > 0) {
+      this.startTimer(id, entry.life);
     }
     return id;
   }
 
+  /**
+   * Stops the auto-dismiss timer of a message, for example while a finger
+   * holds or drags it; `resume()` restarts it with the time that was left.
+   */
+  pause(id: string): void {
+    const deadline = this.deadlines.get(id);
+    if (deadline === undefined) return;
+    this.stopTimer(id);
+    this.paused.set(id, Math.max(0, deadline - Date.now()));
+  }
+
+  /** Restarts a timer stopped by `pause()`. */
+  resume(id: string): void {
+    const remaining = this.paused.get(id);
+    if (remaining === undefined) return;
+    this.paused.delete(id);
+    this.startTimer(id, remaining);
+  }
+
   remove(id: string): void {
-    const timer = this.timers.get(id);
-    if (timer && typeof window !== "undefined") {
-      window.clearTimeout(timer);
-    }
-    this.timers.delete(id);
+    this.stopTimer(id);
+    this.paused.delete(id);
     const next = this.messages.filter((message) => message.id !== id);
     if (next.length === this.messages.length) return;
     this.messages = next;
@@ -63,12 +88,10 @@ export class ToastManager {
   }
 
   clear(): void {
-    for (const timer of this.timers.values()) {
-      if (typeof window !== "undefined") {
-        window.clearTimeout(timer);
-      }
+    for (const id of [...this.timers.keys()]) {
+      this.stopTimer(id);
     }
-    this.timers.clear();
+    this.paused.clear();
     if (!this.messages.length) return;
     this.messages = [];
     this.notify();
@@ -78,6 +101,21 @@ export class ToastManager {
     this.listeners.add(listener);
     listener(this.snapshot);
     return () => this.listeners.delete(listener);
+  }
+
+  private startTimer(id: string, delay: number) {
+    if (typeof window === "undefined") return;
+    this.timers.set(id, window.setTimeout(() => this.remove(id), delay));
+    this.deadlines.set(id, Date.now() + delay);
+  }
+
+  private stopTimer(id: string) {
+    const timer = this.timers.get(id);
+    if (timer !== undefined && typeof window !== "undefined") {
+      window.clearTimeout(timer);
+    }
+    this.timers.delete(id);
+    this.deadlines.delete(id);
   }
 
   private notify() {

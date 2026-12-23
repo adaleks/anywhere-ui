@@ -107,7 +107,7 @@ export const MOBILE_SUPPORT = [
     issue: 326,
     sections: ["overflow", "backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"],
   },
-  { tag: "any-toast", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-toast", status: "supported", milestone: "0.12.0", issue: 329, sections: [] },
   { tag: "any-tab-view", status: "supported", milestone: "0.12.0", issue: 326, sections: [] },
   { tag: "any-accordion", status: "supported", milestone: "0.12.0", issue: 326, sections: [] },
   { tag: "any-paginator", status: "planned", milestone: "0.12.0", sections: [] },
