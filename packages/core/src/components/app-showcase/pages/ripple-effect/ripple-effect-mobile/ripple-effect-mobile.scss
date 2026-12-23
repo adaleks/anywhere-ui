@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.ripple-effect-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ripple-effect-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}
+
+// a short scrolling list: a finger scrolls it without rippling the rows
+.ripple-effect-mobile__list {
+  width: min(100%, 18rem);
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+}
+
+.ripple-effect-mobile__row {
+  display: flex;
+  align-items: center;
+  min-height: var(--anyTouchTarget, 2.75rem);
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--text-color);
+  cursor: pointer;
+  user-select: none;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+
+  // the ink is white: tint it so it shows on light surfaces too
+  any-ripple-effect::part(ink) {
+    background-color: color-mix(in srgb, var(--primary-color) 22%, transparent);
+  }
+}

@@ -417,6 +417,9 @@ export namespace Components {
     }
     /**
      * Badge is a small status indicator for another element.
+     * In mobile mode (`deviceMode`) its size and text come from the mobile tokens
+     * (`--badgeHeight`, `--badgeMinWidth`, `--badgeFontSize`), so a count stays
+     * legible on a phone.
      */
     interface AnyBadge {
         /**
@@ -424,6 +427,10 @@ export namespace Components {
           * @default null
          */
         "anyStyle": any;
+        /**
+          * Presentation: `mobile` uses the larger mobile badge size, `desktop` the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Renders the badge as a small dot without text, even when it has a value, for example an unread indicator. The value stays the accessible label.
           * @default false
@@ -749,6 +756,8 @@ export namespace Components {
     /**
      * Chip shows a compact value, such as a selected item or an applied filter,
      * optionally with an icon or image and a remove action.
+     * In mobile mode (`deviceMode`) the text is larger and the remove button gets
+     * a touch-sized hit area that does not make the chip bigger.
      */
     interface AnyChip {
         /**
@@ -761,6 +770,10 @@ export namespace Components {
           * @default 0
          */
         "anyTabIndex": number;
+        /**
+          * Presentation: `mobile` uses larger text and a touch-sized remove button, `desktop` the compact chip and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the chip: it cannot be removed and its remove button is not focusable.
           * @default false
@@ -3261,6 +3274,11 @@ export namespace Components {
          */
         "visible": boolean;
     }
+    /**
+     * ProgressBar shows the progress of a task, determinate or indeterminate.
+     * In mobile mode (`deviceMode`) the track is thicker and the label and value
+     * use the larger mobile text.
+     */
     interface AnyProgressBar {
         /**
           * Animates the stripes.
@@ -3271,6 +3289,10 @@ export namespace Components {
           * @default null
          */
         "anyStyle": any;
+        /**
+          * Presentation: `mobile` uses a thicker track and larger text, `desktop` the compact bar and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * @default null
          */
@@ -3443,6 +3465,11 @@ export namespace Components {
     }
     /**
      * RippleEffect adds an ink ripple to its parent element.
+     * A mouse or pen starts the ripple on press. A finger starts it after a short
+     * rest (or at once when it lifts sooner), and a touch that moves or scrolls
+     * shows none, so the ripple never fires while the page scrolls and never
+     * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
+     * holds the element and fades when it lifts.
      */
     interface AnyRippleEffect {
         /**
@@ -3450,6 +3477,10 @@ export namespace Components {
           * @default null
          */
         "anyStyle": any;
+        /**
+          * Presentation: in `mobile` the ink stays while a finger holds the element and fades when it lifts; `desktop` plays the ripple once and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config. A touch never ripples during a scroll in any mode.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -3461,7 +3492,7 @@ export namespace Components {
          */
         "pt"?: AnyRippleEffectPassThroughOptions;
         /**
-          * Sets the type of ripple-effect:
+          * Sets the type of ripple-effect: `bounded` starts at the pointer, `unbounded` from the parent's corner.
           * @default "bounded"
          */
         "type": "bounded" | "unbounded";
@@ -3599,6 +3630,12 @@ export namespace Components {
          */
         "value": any;
     }
+    /**
+     * Skeleton is a placeholder shown while content loads.
+     * In mobile mode (`deviceMode`) a `text` line without its own `height` is as
+     * tall as a line of the larger mobile text, so the placeholder matches the
+     * content that replaces it.
+     */
     interface AnySkeleton {
         /**
           * Animation style.
@@ -3615,12 +3652,16 @@ export namespace Components {
          */
         "borderRadius": string;
         /**
+          * Presentation: `mobile` sizes `text` lines for the larger mobile text, `desktop` keeps the compact lines and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * Height of the skeleton.
-          * @default "1rem"
+          * Height of the skeleton. Without one it is `1rem`, and a mobile `text` line is `1.25rem`; a circle always uses `width`.
+          * @default null
          */
         "height": string;
         /**
@@ -3849,6 +3890,8 @@ export namespace Components {
     }
     /**
      * Tag is a small label that shows a status or a category.
+     * In mobile mode (`deviceMode`) the text and padding are larger, so the label
+     * stays legible on a phone.
      */
     interface AnyTag {
         /**
@@ -3856,6 +3899,10 @@ export namespace Components {
           * @default null
          */
         "anyStyle": any;
+        /**
+          * Presentation: `mobile` uses larger text and padding, `desktop` the compact tag and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
           * @default null
@@ -4470,6 +4517,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface BadgeMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeNumbers {
         "textId": string;
         "textTitle": string;
@@ -4565,6 +4616,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface ChipDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ChipMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -5056,6 +5111,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ProgressBarMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RadioButtonBasic {
         "textId": string;
         "textTitle": string;
@@ -5072,6 +5131,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface RippleEffectMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface SelectButtonDemo {
         "textId": string;
         "textTitle": string;
@@ -5085,6 +5148,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface SkeletonBasic {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface SkeletonMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -5121,6 +5188,10 @@ export namespace Components {
         "textTitle": string;
     }
     interface TagDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TagMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -5444,6 +5515,9 @@ declare global {
     };
     /**
      * Badge is a small status indicator for another element.
+     * In mobile mode (`deviceMode`) its size and text come from the mobile tokens
+     * (`--badgeHeight`, `--badgeMinWidth`, `--badgeFontSize`), so a count stays
+     * legible on a phone.
      */
     interface HTMLAnyBadgeElement extends Components.AnyBadge, HTMLStencilElement {
     }
@@ -5531,6 +5605,8 @@ declare global {
     /**
      * Chip shows a compact value, such as a selected item or an applied filter,
      * optionally with an icon or image and a remove action.
+     * In mobile mode (`deviceMode`) the text is larger and the remove button gets
+     * a touch-sized hit area that does not make the chip bigger.
      */
     interface HTMLAnyChipElement extends Components.AnyChip, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyChipElementEventMap>(type: K, listener: (this: HTMLAnyChipElement, ev: AnyChipCustomEvent<HTMLAnyChipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6002,6 +6078,11 @@ declare global {
         prototype: HTMLAnyPopoverElement;
         new (): HTMLAnyPopoverElement;
     };
+    /**
+     * ProgressBar shows the progress of a task, determinate or indeterminate.
+     * In mobile mode (`deviceMode`) the track is thicker and the label and value
+     * use the larger mobile text.
+     */
     interface HTMLAnyProgressBarElement extends Components.AnyProgressBar, HTMLStencilElement {
     }
     var HTMLAnyProgressBarElement: {
@@ -6046,6 +6127,11 @@ declare global {
     };
     /**
      * RippleEffect adds an ink ripple to its parent element.
+     * A mouse or pen starts the ripple on press. A finger starts it after a short
+     * rest (or at once when it lifts sooner), and a touch that moves or scrolls
+     * shows none, so the ripple never fires while the page scrolls and never
+     * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
+     * holds the element and fades when it lifts.
      */
     interface HTMLAnyRippleEffectElement extends Components.AnyRippleEffect, HTMLStencilElement {
     }
@@ -6076,6 +6162,12 @@ declare global {
         prototype: HTMLAnySelectButtonElement;
         new (): HTMLAnySelectButtonElement;
     };
+    /**
+     * Skeleton is a placeholder shown while content loads.
+     * In mobile mode (`deviceMode`) a `text` line without its own `height` is as
+     * tall as a line of the larger mobile text, so the placeholder matches the
+     * content that replaces it.
+     */
     interface HTMLAnySkeletonElement extends Components.AnySkeleton, HTMLStencilElement {
     }
     var HTMLAnySkeletonElement: {
@@ -6141,6 +6233,8 @@ declare global {
     };
     /**
      * Tag is a small label that shows a status or a category.
+     * In mobile mode (`deviceMode`) the text and padding are larger, so the label
+     * stays legible on a phone.
      */
     interface HTMLAnyTagElement extends Components.AnyTag, HTMLStencilElement {
     }
@@ -6357,6 +6451,12 @@ declare global {
     var HTMLBadgeInlineElement: {
         prototype: HTMLBadgeInlineElement;
         new (): HTMLBadgeInlineElement;
+    };
+    interface HTMLBadgeMobileElement extends Components.BadgeMobile, HTMLStencilElement {
+    }
+    var HTMLBadgeMobileElement: {
+        prototype: HTMLBadgeMobileElement;
+        new (): HTMLBadgeMobileElement;
     };
     interface HTMLBadgeNumbersElement extends Components.BadgeNumbers, HTMLStencilElement {
     }
@@ -6584,6 +6684,12 @@ declare global {
     var HTMLChipDemoElement: {
         prototype: HTMLChipDemoElement;
         new (): HTMLChipDemoElement;
+    };
+    interface HTMLChipMobileElement extends Components.ChipMobile, HTMLStencilElement {
+    }
+    var HTMLChipMobileElement: {
+        prototype: HTMLChipMobileElement;
+        new (): HTMLChipMobileElement;
     };
     interface HTMLConfirmDialogBasicElement extends Components.ConfirmDialogBasic, HTMLStencilElement {
     }
@@ -7335,6 +7441,12 @@ declare global {
         prototype: HTMLProgressBarLabelElement;
         new (): HTMLProgressBarLabelElement;
     };
+    interface HTMLProgressBarMobileElement extends Components.ProgressBarMobile, HTMLStencilElement {
+    }
+    var HTMLProgressBarMobileElement: {
+        prototype: HTMLProgressBarMobileElement;
+        new (): HTMLProgressBarMobileElement;
+    };
     interface HTMLRadioButtonBasicElement extends Components.RadioButtonBasic, HTMLStencilElement {
     }
     var HTMLRadioButtonBasicElement: {
@@ -7359,6 +7471,12 @@ declare global {
         prototype: HTMLRippleEffectBasicElement;
         new (): HTMLRippleEffectBasicElement;
     };
+    interface HTMLRippleEffectMobileElement extends Components.RippleEffectMobile, HTMLStencilElement {
+    }
+    var HTMLRippleEffectMobileElement: {
+        prototype: HTMLRippleEffectMobileElement;
+        new (): HTMLRippleEffectMobileElement;
+    };
     interface HTMLSelectButtonDemoElement extends Components.SelectButtonDemo, HTMLStencilElement {
     }
     var HTMLSelectButtonDemoElement: {
@@ -7382,6 +7500,12 @@ declare global {
     var HTMLSkeletonBasicElement: {
         prototype: HTMLSkeletonBasicElement;
         new (): HTMLSkeletonBasicElement;
+    };
+    interface HTMLSkeletonMobileElement extends Components.SkeletonMobile, HTMLStencilElement {
+    }
+    var HTMLSkeletonMobileElement: {
+        prototype: HTMLSkeletonMobileElement;
+        new (): HTMLSkeletonMobileElement;
     };
     interface HTMLSkeletonShapesElement extends Components.SkeletonShapes, HTMLStencilElement {
     }
@@ -7436,6 +7560,12 @@ declare global {
     var HTMLTagDemoElement: {
         prototype: HTMLTagDemoElement;
         new (): HTMLTagDemoElement;
+    };
+    interface HTMLTagMobileElement extends Components.TagMobile, HTMLStencilElement {
+    }
+    var HTMLTagMobileElement: {
+        prototype: HTMLTagMobileElement;
+        new (): HTMLTagMobileElement;
     };
     interface HTMLToastBasicElement extends Components.ToastBasic, HTMLStencilElement {
     }
@@ -7596,6 +7726,7 @@ declare global {
         "autocomplete-mobile": HTMLAutocompleteMobileElement;
         "badge-dot": HTMLBadgeDotElement;
         "badge-inline": HTMLBadgeInlineElement;
+        "badge-mobile": HTMLBadgeMobileElement;
         "badge-numbers": HTMLBadgeNumbersElement;
         "badge-positioned": HTMLBadgePositionedElement;
         "badge-sizes": HTMLBadgeSizesElement;
@@ -7621,6 +7752,7 @@ declare global {
         "checkbox-pt-demo": HTMLCheckboxPtDemoElement;
         "checkbox-readonly": HTMLCheckboxReadonlyElement;
         "chip-demo": HTMLChipDemoElement;
+        "chip-mobile": HTMLChipMobileElement;
         "confirm-dialog-basic": HTMLConfirmDialogBasicElement;
         "confirm-dialog-controlled": HTMLConfirmDialogControlledElement;
         "confirm-dialog-danger": HTMLConfirmDialogDangerElement;
@@ -7746,14 +7878,17 @@ declare global {
         "progress-bar-custom": HTMLProgressBarCustomElement;
         "progress-bar-indeterminate": HTMLProgressBarIndeterminateElement;
         "progress-bar-label": HTMLProgressBarLabelElement;
+        "progress-bar-mobile": HTMLProgressBarMobileElement;
         "radio-button-basic": HTMLRadioButtonBasicElement;
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
         "radio-button-mobile": HTMLRadioButtonMobileElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
+        "ripple-effect-mobile": HTMLRippleEffectMobileElement;
         "select-button-demo": HTMLSelectButtonDemoElement;
         "select-button-mobile": HTMLSelectButtonMobileElement;
         "skeleton-animation": HTMLSkeletonAnimationElement;
         "skeleton-basic": HTMLSkeletonBasicElement;
+        "skeleton-mobile": HTMLSkeletonMobileElement;
         "skeleton-shapes": HTMLSkeletonShapesElement;
         "skeleton-sizes": HTMLSkeletonSizesElement;
         "slider-demo": HTMLSliderDemoElement;
@@ -7763,6 +7898,7 @@ declare global {
         "tab-view-mobile": HTMLTabViewMobileElement;
         "tab-view-programmatic": HTMLTabViewProgrammaticElement;
         "tag-demo": HTMLTagDemoElement;
+        "tag-mobile": HTMLTagMobileElement;
         "toast-basic": HTMLToastBasicElement;
         "toast-examples": HTMLToastExamplesElement;
         "toast-mobile": HTMLToastMobileElement;
@@ -8107,6 +8243,9 @@ declare namespace LocalJSX {
     }
     /**
      * Badge is a small status indicator for another element.
+     * In mobile mode (`deviceMode`) its size and text come from the mobile tokens
+     * (`--badgeHeight`, `--badgeMinWidth`, `--badgeFontSize`), so a count stays
+     * legible on a phone.
      */
     interface AnyBadge {
         /**
@@ -8114,6 +8253,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "anyStyle"?: any;
+        /**
+          * Presentation: `mobile` uses the larger mobile badge size, `desktop` the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Renders the badge as a small dot without text, even when it has a value, for example an unread indicator. The value stays the accessible label.
           * @default false
@@ -8462,6 +8605,8 @@ declare namespace LocalJSX {
     /**
      * Chip shows a compact value, such as a selected item or an applied filter,
      * optionally with an icon or image and a remove action.
+     * In mobile mode (`deviceMode`) the text is larger and the remove button gets
+     * a touch-sized hit area that does not make the chip bigger.
      */
     interface AnyChip {
         /**
@@ -8474,6 +8619,10 @@ declare namespace LocalJSX {
           * @default 0
          */
         "anyTabIndex"?: number;
+        /**
+          * Presentation: `mobile` uses larger text and a touch-sized remove button, `desktop` the compact chip and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables the chip: it cannot be removed and its remove button is not focusable.
           * @default false
@@ -11143,6 +11292,11 @@ declare namespace LocalJSX {
          */
         "visible"?: boolean;
     }
+    /**
+     * ProgressBar shows the progress of a task, determinate or indeterminate.
+     * In mobile mode (`deviceMode`) the track is thicker and the label and value
+     * use the larger mobile text.
+     */
     interface AnyProgressBar {
         /**
           * Animates the stripes.
@@ -11153,6 +11307,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "anyStyle"?: any;
+        /**
+          * Presentation: `mobile` uses a thicker track and larger text, `desktop` the compact bar and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * @default null
          */
@@ -11345,6 +11503,11 @@ declare namespace LocalJSX {
     }
     /**
      * RippleEffect adds an ink ripple to its parent element.
+     * A mouse or pen starts the ripple on press. A finger starts it after a short
+     * rest (or at once when it lifts sooner), and a touch that moves or scrolls
+     * shows none, so the ripple never fires while the page scrolls and never
+     * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
+     * holds the element and fades when it lifts.
      */
     interface AnyRippleEffect {
         /**
@@ -11352,6 +11515,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "anyStyle"?: any;
+        /**
+          * Presentation: in `mobile` the ink stays while a finger holds the element and fades when it lifts; `desktop` plays the ripple once and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config. A touch never ripples during a scroll in any mode.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * External styles adopted into this component's shadow root.
           * @default null
@@ -11363,7 +11530,7 @@ declare namespace LocalJSX {
          */
         "pt"?: AnyRippleEffectPassThroughOptions;
         /**
-          * Sets the type of ripple-effect:
+          * Sets the type of ripple-effect: `bounded` starts at the pointer, `unbounded` from the parent's corner.
           * @default "bounded"
          */
         "type"?: "bounded" | "unbounded";
@@ -11513,6 +11680,12 @@ declare namespace LocalJSX {
          */
         "value"?: any;
     }
+    /**
+     * Skeleton is a placeholder shown while content loads.
+     * In mobile mode (`deviceMode`) a `text` line without its own `height` is as
+     * tall as a line of the larger mobile text, so the placeholder matches the
+     * content that replaces it.
+     */
     interface AnySkeleton {
         /**
           * Animation style.
@@ -11529,12 +11702,16 @@ declare namespace LocalJSX {
          */
         "borderRadius"?: string;
         /**
+          * Presentation: `mobile` sizes `text` lines for the larger mobile text, `desktop` keeps the compact lines and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * Height of the skeleton.
-          * @default "1rem"
+          * Height of the skeleton. Without one it is `1rem`, and a mobile `text` line is `1.25rem`; a circle always uses `width`.
+          * @default null
          */
         "height"?: string;
         /**
@@ -11783,6 +11960,8 @@ declare namespace LocalJSX {
     }
     /**
      * Tag is a small label that shows a status or a category.
+     * In mobile mode (`deviceMode`) the text and padding are larger, so the label
+     * stays legible on a phone.
      */
     interface AnyTag {
         /**
@@ -11790,6 +11969,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "anyStyle"?: any;
+        /**
+          * Presentation: `mobile` uses larger text and padding, `desktop` the compact tag and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
           * @default null
@@ -12431,6 +12614,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface BadgeMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface BadgeNumbers {
         "textId"?: string;
         "textTitle"?: string;
@@ -12533,6 +12720,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface ChipDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface ChipMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -13024,6 +13215,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ProgressBarMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface RadioButtonBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -13040,6 +13235,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface RippleEffectMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface SelectButtonDemo {
         "textId"?: string;
         "textTitle"?: string;
@@ -13053,6 +13252,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface SkeletonBasic {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface SkeletonMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -13089,6 +13292,10 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface TagDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface TagMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -13229,6 +13436,7 @@ declare namespace LocalJSX {
         "severity": "info" | "success" | "warning" | "danger" | "secondary";
         "value": string;
         "dot": boolean;
+        "deviceMode": DeviceMode;
         "unstyled": boolean;
     }
     interface AnyBadgeOverlayAttributes {
@@ -13293,6 +13501,7 @@ declare namespace LocalJSX {
         "removeAriaLabel": string;
         "disabled": boolean;
         "anyTabIndex": number;
+        "deviceMode": DeviceMode;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -13731,6 +13940,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyRadioButtonAttributes {
         "value": string;
@@ -13757,6 +13967,7 @@ declare namespace LocalJSX {
     }
     interface AnyRippleEffectAttributes {
         "type": "bounded" | "unbounded";
+        "deviceMode": DeviceMode;
         "anyStyle": string;
         "unstyled": boolean;
     }
@@ -13793,6 +14004,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnySliderAttributes {
         "value": number | number[];
@@ -13844,6 +14056,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyToastAttributes {
         "position": | "top-right"
@@ -13988,6 +14201,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface BadgeMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeNumbersAttributes {
         "textId": string;
         "textTitle": string;
@@ -14076,6 +14293,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface ChipDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ChipMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -14525,6 +14746,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ProgressBarMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RadioButtonBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -14541,6 +14766,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface RippleEffectMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface SelectButtonDemoAttributes {
         "textId": string;
         "textTitle": string;
@@ -14554,6 +14783,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface SkeletonBasicAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface SkeletonMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -14590,6 +14823,10 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface TagDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TagMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -14703,6 +14940,7 @@ declare namespace LocalJSX {
         "autocomplete-mobile": Omit<AutocompleteMobile, keyof AutocompleteMobileAttributes> & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes]?: AutocompleteMobile[K] } & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes as `attr:${K}`]?: AutocompleteMobileAttributes[K] } & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes as `prop:${K}`]?: AutocompleteMobile[K] };
         "badge-dot": Omit<BadgeDot, keyof BadgeDotAttributes> & { [K in keyof BadgeDot & keyof BadgeDotAttributes]?: BadgeDot[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `attr:${K}`]?: BadgeDotAttributes[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `prop:${K}`]?: BadgeDot[K] };
         "badge-inline": Omit<BadgeInline, keyof BadgeInlineAttributes> & { [K in keyof BadgeInline & keyof BadgeInlineAttributes]?: BadgeInline[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `attr:${K}`]?: BadgeInlineAttributes[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `prop:${K}`]?: BadgeInline[K] };
+        "badge-mobile": Omit<BadgeMobile, keyof BadgeMobileAttributes> & { [K in keyof BadgeMobile & keyof BadgeMobileAttributes]?: BadgeMobile[K] } & { [K in keyof BadgeMobile & keyof BadgeMobileAttributes as `attr:${K}`]?: BadgeMobileAttributes[K] } & { [K in keyof BadgeMobile & keyof BadgeMobileAttributes as `prop:${K}`]?: BadgeMobile[K] };
         "badge-numbers": Omit<BadgeNumbers, keyof BadgeNumbersAttributes> & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes]?: BadgeNumbers[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `attr:${K}`]?: BadgeNumbersAttributes[K] } & { [K in keyof BadgeNumbers & keyof BadgeNumbersAttributes as `prop:${K}`]?: BadgeNumbers[K] };
         "badge-positioned": Omit<BadgePositioned, keyof BadgePositionedAttributes> & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes]?: BadgePositioned[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `attr:${K}`]?: BadgePositionedAttributes[K] } & { [K in keyof BadgePositioned & keyof BadgePositionedAttributes as `prop:${K}`]?: BadgePositioned[K] };
         "badge-sizes": Omit<BadgeSizes, keyof BadgeSizesAttributes> & { [K in keyof BadgeSizes & keyof BadgeSizesAttributes]?: BadgeSizes[K] } & { [K in keyof BadgeSizes & keyof BadgeSizesAttributes as `attr:${K}`]?: BadgeSizesAttributes[K] } & { [K in keyof BadgeSizes & keyof BadgeSizesAttributes as `prop:${K}`]?: BadgeSizes[K] };
@@ -14728,6 +14966,7 @@ declare namespace LocalJSX {
         "checkbox-pt-demo": Omit<CheckboxPtDemo, keyof CheckboxPtDemoAttributes> & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes]?: CheckboxPtDemo[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `attr:${K}`]?: CheckboxPtDemoAttributes[K] } & { [K in keyof CheckboxPtDemo & keyof CheckboxPtDemoAttributes as `prop:${K}`]?: CheckboxPtDemo[K] };
         "checkbox-readonly": Omit<CheckboxReadonly, keyof CheckboxReadonlyAttributes> & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes]?: CheckboxReadonly[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `attr:${K}`]?: CheckboxReadonlyAttributes[K] } & { [K in keyof CheckboxReadonly & keyof CheckboxReadonlyAttributes as `prop:${K}`]?: CheckboxReadonly[K] };
         "chip-demo": Omit<ChipDemo, keyof ChipDemoAttributes> & { [K in keyof ChipDemo & keyof ChipDemoAttributes]?: ChipDemo[K] } & { [K in keyof ChipDemo & keyof ChipDemoAttributes as `attr:${K}`]?: ChipDemoAttributes[K] } & { [K in keyof ChipDemo & keyof ChipDemoAttributes as `prop:${K}`]?: ChipDemo[K] };
+        "chip-mobile": Omit<ChipMobile, keyof ChipMobileAttributes> & { [K in keyof ChipMobile & keyof ChipMobileAttributes]?: ChipMobile[K] } & { [K in keyof ChipMobile & keyof ChipMobileAttributes as `attr:${K}`]?: ChipMobileAttributes[K] } & { [K in keyof ChipMobile & keyof ChipMobileAttributes as `prop:${K}`]?: ChipMobile[K] };
         "confirm-dialog-basic": Omit<ConfirmDialogBasic, keyof ConfirmDialogBasicAttributes> & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes]?: ConfirmDialogBasic[K] } & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes as `attr:${K}`]?: ConfirmDialogBasicAttributes[K] } & { [K in keyof ConfirmDialogBasic & keyof ConfirmDialogBasicAttributes as `prop:${K}`]?: ConfirmDialogBasic[K] };
         "confirm-dialog-controlled": Omit<ConfirmDialogControlled, keyof ConfirmDialogControlledAttributes> & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes]?: ConfirmDialogControlled[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `attr:${K}`]?: ConfirmDialogControlledAttributes[K] } & { [K in keyof ConfirmDialogControlled & keyof ConfirmDialogControlledAttributes as `prop:${K}`]?: ConfirmDialogControlled[K] };
         "confirm-dialog-danger": Omit<ConfirmDialogDanger, keyof ConfirmDialogDangerAttributes> & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes]?: ConfirmDialogDanger[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `attr:${K}`]?: ConfirmDialogDangerAttributes[K] } & { [K in keyof ConfirmDialogDanger & keyof ConfirmDialogDangerAttributes as `prop:${K}`]?: ConfirmDialogDanger[K] };
@@ -14853,14 +15092,17 @@ declare namespace LocalJSX {
         "progress-bar-custom": Omit<ProgressBarCustom, keyof ProgressBarCustomAttributes> & { [K in keyof ProgressBarCustom & keyof ProgressBarCustomAttributes]?: ProgressBarCustom[K] } & { [K in keyof ProgressBarCustom & keyof ProgressBarCustomAttributes as `attr:${K}`]?: ProgressBarCustomAttributes[K] } & { [K in keyof ProgressBarCustom & keyof ProgressBarCustomAttributes as `prop:${K}`]?: ProgressBarCustom[K] };
         "progress-bar-indeterminate": Omit<ProgressBarIndeterminate, keyof ProgressBarIndeterminateAttributes> & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes]?: ProgressBarIndeterminate[K] } & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes as `attr:${K}`]?: ProgressBarIndeterminateAttributes[K] } & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes as `prop:${K}`]?: ProgressBarIndeterminate[K] };
         "progress-bar-label": Omit<ProgressBarLabel, keyof ProgressBarLabelAttributes> & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes]?: ProgressBarLabel[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `attr:${K}`]?: ProgressBarLabelAttributes[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `prop:${K}`]?: ProgressBarLabel[K] };
+        "progress-bar-mobile": Omit<ProgressBarMobile, keyof ProgressBarMobileAttributes> & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes]?: ProgressBarMobile[K] } & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes as `attr:${K}`]?: ProgressBarMobileAttributes[K] } & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes as `prop:${K}`]?: ProgressBarMobile[K] };
         "radio-button-basic": Omit<RadioButtonBasic, keyof RadioButtonBasicAttributes> & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes]?: RadioButtonBasic[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `attr:${K}`]?: RadioButtonBasicAttributes[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `prop:${K}`]?: RadioButtonBasic[K] };
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
         "radio-button-mobile": Omit<RadioButtonMobile, keyof RadioButtonMobileAttributes> & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes]?: RadioButtonMobile[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `attr:${K}`]?: RadioButtonMobileAttributes[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `prop:${K}`]?: RadioButtonMobile[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
+        "ripple-effect-mobile": Omit<RippleEffectMobile, keyof RippleEffectMobileAttributes> & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes]?: RippleEffectMobile[K] } & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes as `attr:${K}`]?: RippleEffectMobileAttributes[K] } & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes as `prop:${K}`]?: RippleEffectMobile[K] };
         "select-button-demo": Omit<SelectButtonDemo, keyof SelectButtonDemoAttributes> & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes]?: SelectButtonDemo[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `attr:${K}`]?: SelectButtonDemoAttributes[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `prop:${K}`]?: SelectButtonDemo[K] };
         "select-button-mobile": Omit<SelectButtonMobile, keyof SelectButtonMobileAttributes> & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes]?: SelectButtonMobile[K] } & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes as `attr:${K}`]?: SelectButtonMobileAttributes[K] } & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes as `prop:${K}`]?: SelectButtonMobile[K] };
         "skeleton-animation": Omit<SkeletonAnimation, keyof SkeletonAnimationAttributes> & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes]?: SkeletonAnimation[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `attr:${K}`]?: SkeletonAnimationAttributes[K] } & { [K in keyof SkeletonAnimation & keyof SkeletonAnimationAttributes as `prop:${K}`]?: SkeletonAnimation[K] };
         "skeleton-basic": Omit<SkeletonBasic, keyof SkeletonBasicAttributes> & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes]?: SkeletonBasic[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `attr:${K}`]?: SkeletonBasicAttributes[K] } & { [K in keyof SkeletonBasic & keyof SkeletonBasicAttributes as `prop:${K}`]?: SkeletonBasic[K] };
+        "skeleton-mobile": Omit<SkeletonMobile, keyof SkeletonMobileAttributes> & { [K in keyof SkeletonMobile & keyof SkeletonMobileAttributes]?: SkeletonMobile[K] } & { [K in keyof SkeletonMobile & keyof SkeletonMobileAttributes as `attr:${K}`]?: SkeletonMobileAttributes[K] } & { [K in keyof SkeletonMobile & keyof SkeletonMobileAttributes as `prop:${K}`]?: SkeletonMobile[K] };
         "skeleton-shapes": Omit<SkeletonShapes, keyof SkeletonShapesAttributes> & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes]?: SkeletonShapes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `attr:${K}`]?: SkeletonShapesAttributes[K] } & { [K in keyof SkeletonShapes & keyof SkeletonShapesAttributes as `prop:${K}`]?: SkeletonShapes[K] };
         "skeleton-sizes": Omit<SkeletonSizes, keyof SkeletonSizesAttributes> & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes]?: SkeletonSizes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `attr:${K}`]?: SkeletonSizesAttributes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `prop:${K}`]?: SkeletonSizes[K] };
         "slider-demo": Omit<SliderDemo, keyof SliderDemoAttributes> & { [K in keyof SliderDemo & keyof SliderDemoAttributes]?: SliderDemo[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `attr:${K}`]?: SliderDemoAttributes[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `prop:${K}`]?: SliderDemo[K] };
@@ -14870,6 +15112,7 @@ declare namespace LocalJSX {
         "tab-view-mobile": Omit<TabViewMobile, keyof TabViewMobileAttributes> & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes]?: TabViewMobile[K] } & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes as `attr:${K}`]?: TabViewMobileAttributes[K] } & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes as `prop:${K}`]?: TabViewMobile[K] };
         "tab-view-programmatic": Omit<TabViewProgrammatic, keyof TabViewProgrammaticAttributes> & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes]?: TabViewProgrammatic[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `attr:${K}`]?: TabViewProgrammaticAttributes[K] } & { [K in keyof TabViewProgrammatic & keyof TabViewProgrammaticAttributes as `prop:${K}`]?: TabViewProgrammatic[K] };
         "tag-demo": Omit<TagDemo, keyof TagDemoAttributes> & { [K in keyof TagDemo & keyof TagDemoAttributes]?: TagDemo[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `attr:${K}`]?: TagDemoAttributes[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `prop:${K}`]?: TagDemo[K] };
+        "tag-mobile": Omit<TagMobile, keyof TagMobileAttributes> & { [K in keyof TagMobile & keyof TagMobileAttributes]?: TagMobile[K] } & { [K in keyof TagMobile & keyof TagMobileAttributes as `attr:${K}`]?: TagMobileAttributes[K] } & { [K in keyof TagMobile & keyof TagMobileAttributes as `prop:${K}`]?: TagMobile[K] };
         "toast-basic": ToastBasic;
         "toast-examples": Omit<ToastExamples, keyof ToastExamplesAttributes> & { [K in keyof ToastExamples & keyof ToastExamplesAttributes]?: ToastExamples[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `attr:${K}`]?: ToastExamplesAttributes[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `prop:${K}`]?: ToastExamples[K] };
         "toast-mobile": Omit<ToastMobile, keyof ToastMobileAttributes> & { [K in keyof ToastMobile & keyof ToastMobileAttributes]?: ToastMobile[K] } & { [K in keyof ToastMobile & keyof ToastMobileAttributes as `attr:${K}`]?: ToastMobileAttributes[K] } & { [K in keyof ToastMobile & keyof ToastMobileAttributes as `prop:${K}`]?: ToastMobile[K] };
@@ -14924,6 +15167,9 @@ declare module "@stencil/core" {
             "any-autocomplete": LocalJSX.IntrinsicElements["any-autocomplete"] & JSXBase.HTMLAttributes<HTMLAnyAutocompleteElement>;
             /**
              * Badge is a small status indicator for another element.
+             * In mobile mode (`deviceMode`) its size and text come from the mobile tokens
+             * (`--badgeHeight`, `--badgeMinWidth`, `--badgeFontSize`), so a count stays
+             * legible on a phone.
              */
             "any-badge": LocalJSX.IntrinsicElements["any-badge"] & JSXBase.HTMLAttributes<HTMLAnyBadgeElement>;
             "any-badge-overlay": LocalJSX.IntrinsicElements["any-badge-overlay"] & JSXBase.HTMLAttributes<HTMLAnyBadgeOverlayElement>;
@@ -14946,6 +15192,8 @@ declare module "@stencil/core" {
             /**
              * Chip shows a compact value, such as a selected item or an applied filter,
              * optionally with an icon or image and a remove action.
+             * In mobile mode (`deviceMode`) the text is larger and the remove button gets
+             * a touch-sized hit area that does not make the chip bigger.
              */
             "any-chip": LocalJSX.IntrinsicElements["any-chip"] & JSXBase.HTMLAttributes<HTMLAnyChipElement>;
             "any-confirm-dialog": LocalJSX.IntrinsicElements["any-confirm-dialog"] & JSXBase.HTMLAttributes<HTMLAnyConfirmDialogElement>;
@@ -15052,11 +15300,21 @@ declare module "@stencil/core" {
              * Use a `trigger` slot or the `target` prop. The default slot is the content.
              */
             "any-popover": LocalJSX.IntrinsicElements["any-popover"] & JSXBase.HTMLAttributes<HTMLAnyPopoverElement>;
+            /**
+             * ProgressBar shows the progress of a task, determinate or indeterminate.
+             * In mobile mode (`deviceMode`) the track is thicker and the label and value
+             * use the larger mobile text.
+             */
             "any-progress-bar": LocalJSX.IntrinsicElements["any-progress-bar"] & JSXBase.HTMLAttributes<HTMLAnyProgressBarElement>;
             "any-radio-button": LocalJSX.IntrinsicElements["any-radio-button"] & JSXBase.HTMLAttributes<HTMLAnyRadioButtonElement>;
             "any-radio-group": LocalJSX.IntrinsicElements["any-radio-group"] & JSXBase.HTMLAttributes<HTMLAnyRadioGroupElement>;
             /**
              * RippleEffect adds an ink ripple to its parent element.
+             * A mouse or pen starts the ripple on press. A finger starts it after a short
+             * rest (or at once when it lifts sooner), and a touch that moves or scrolls
+             * shows none, so the ripple never fires while the page scrolls and never
+             * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
+             * holds the element and fades when it lifts.
              */
             "any-ripple-effect": LocalJSX.IntrinsicElements["any-ripple-effect"] & JSXBase.HTMLAttributes<HTMLAnyRippleEffectElement>;
             /**
@@ -15064,6 +15322,12 @@ declare module "@stencil/core" {
              * several options.
              */
             "any-select-button": LocalJSX.IntrinsicElements["any-select-button"] & JSXBase.HTMLAttributes<HTMLAnySelectButtonElement>;
+            /**
+             * Skeleton is a placeholder shown while content loads.
+             * In mobile mode (`deviceMode`) a `text` line without its own `height` is as
+             * tall as a line of the larger mobile text, so the placeholder matches the
+             * content that replaces it.
+             */
             "any-skeleton": LocalJSX.IntrinsicElements["any-skeleton"] & JSXBase.HTMLAttributes<HTMLAnySkeletonElement>;
             /**
              * Slider picks a number, or a range with two handles, by dragging, clicking
@@ -15084,6 +15348,8 @@ declare module "@stencil/core" {
             "any-tab-view": LocalJSX.IntrinsicElements["any-tab-view"] & JSXBase.HTMLAttributes<HTMLAnyTabViewElement>;
             /**
              * Tag is a small label that shows a status or a category.
+             * In mobile mode (`deviceMode`) the text and padding are larger, so the label
+             * stays legible on a phone.
              */
             "any-tag": LocalJSX.IntrinsicElements["any-tag"] & JSXBase.HTMLAttributes<HTMLAnyTagElement>;
             /**
@@ -15143,6 +15409,7 @@ declare module "@stencil/core" {
             "autocomplete-mobile": LocalJSX.IntrinsicElements["autocomplete-mobile"] & JSXBase.HTMLAttributes<HTMLAutocompleteMobileElement>;
             "badge-dot": LocalJSX.IntrinsicElements["badge-dot"] & JSXBase.HTMLAttributes<HTMLBadgeDotElement>;
             "badge-inline": LocalJSX.IntrinsicElements["badge-inline"] & JSXBase.HTMLAttributes<HTMLBadgeInlineElement>;
+            "badge-mobile": LocalJSX.IntrinsicElements["badge-mobile"] & JSXBase.HTMLAttributes<HTMLBadgeMobileElement>;
             "badge-numbers": LocalJSX.IntrinsicElements["badge-numbers"] & JSXBase.HTMLAttributes<HTMLBadgeNumbersElement>;
             "badge-positioned": LocalJSX.IntrinsicElements["badge-positioned"] & JSXBase.HTMLAttributes<HTMLBadgePositionedElement>;
             "badge-sizes": LocalJSX.IntrinsicElements["badge-sizes"] & JSXBase.HTMLAttributes<HTMLBadgeSizesElement>;
@@ -15168,6 +15435,7 @@ declare module "@stencil/core" {
             "checkbox-pt-demo": LocalJSX.IntrinsicElements["checkbox-pt-demo"] & JSXBase.HTMLAttributes<HTMLCheckboxPtDemoElement>;
             "checkbox-readonly": LocalJSX.IntrinsicElements["checkbox-readonly"] & JSXBase.HTMLAttributes<HTMLCheckboxReadonlyElement>;
             "chip-demo": LocalJSX.IntrinsicElements["chip-demo"] & JSXBase.HTMLAttributes<HTMLChipDemoElement>;
+            "chip-mobile": LocalJSX.IntrinsicElements["chip-mobile"] & JSXBase.HTMLAttributes<HTMLChipMobileElement>;
             "confirm-dialog-basic": LocalJSX.IntrinsicElements["confirm-dialog-basic"] & JSXBase.HTMLAttributes<HTMLConfirmDialogBasicElement>;
             "confirm-dialog-controlled": LocalJSX.IntrinsicElements["confirm-dialog-controlled"] & JSXBase.HTMLAttributes<HTMLConfirmDialogControlledElement>;
             "confirm-dialog-danger": LocalJSX.IntrinsicElements["confirm-dialog-danger"] & JSXBase.HTMLAttributes<HTMLConfirmDialogDangerElement>;
@@ -15293,14 +15561,17 @@ declare module "@stencil/core" {
             "progress-bar-custom": LocalJSX.IntrinsicElements["progress-bar-custom"] & JSXBase.HTMLAttributes<HTMLProgressBarCustomElement>;
             "progress-bar-indeterminate": LocalJSX.IntrinsicElements["progress-bar-indeterminate"] & JSXBase.HTMLAttributes<HTMLProgressBarIndeterminateElement>;
             "progress-bar-label": LocalJSX.IntrinsicElements["progress-bar-label"] & JSXBase.HTMLAttributes<HTMLProgressBarLabelElement>;
+            "progress-bar-mobile": LocalJSX.IntrinsicElements["progress-bar-mobile"] & JSXBase.HTMLAttributes<HTMLProgressBarMobileElement>;
             "radio-button-basic": LocalJSX.IntrinsicElements["radio-button-basic"] & JSXBase.HTMLAttributes<HTMLRadioButtonBasicElement>;
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
             "radio-button-mobile": LocalJSX.IntrinsicElements["radio-button-mobile"] & JSXBase.HTMLAttributes<HTMLRadioButtonMobileElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
+            "ripple-effect-mobile": LocalJSX.IntrinsicElements["ripple-effect-mobile"] & JSXBase.HTMLAttributes<HTMLRippleEffectMobileElement>;
             "select-button-demo": LocalJSX.IntrinsicElements["select-button-demo"] & JSXBase.HTMLAttributes<HTMLSelectButtonDemoElement>;
             "select-button-mobile": LocalJSX.IntrinsicElements["select-button-mobile"] & JSXBase.HTMLAttributes<HTMLSelectButtonMobileElement>;
             "skeleton-animation": LocalJSX.IntrinsicElements["skeleton-animation"] & JSXBase.HTMLAttributes<HTMLSkeletonAnimationElement>;
             "skeleton-basic": LocalJSX.IntrinsicElements["skeleton-basic"] & JSXBase.HTMLAttributes<HTMLSkeletonBasicElement>;
+            "skeleton-mobile": LocalJSX.IntrinsicElements["skeleton-mobile"] & JSXBase.HTMLAttributes<HTMLSkeletonMobileElement>;
             "skeleton-shapes": LocalJSX.IntrinsicElements["skeleton-shapes"] & JSXBase.HTMLAttributes<HTMLSkeletonShapesElement>;
             "skeleton-sizes": LocalJSX.IntrinsicElements["skeleton-sizes"] & JSXBase.HTMLAttributes<HTMLSkeletonSizesElement>;
             "slider-demo": LocalJSX.IntrinsicElements["slider-demo"] & JSXBase.HTMLAttributes<HTMLSliderDemoElement>;
@@ -15310,6 +15581,7 @@ declare module "@stencil/core" {
             "tab-view-mobile": LocalJSX.IntrinsicElements["tab-view-mobile"] & JSXBase.HTMLAttributes<HTMLTabViewMobileElement>;
             "tab-view-programmatic": LocalJSX.IntrinsicElements["tab-view-programmatic"] & JSXBase.HTMLAttributes<HTMLTabViewProgrammaticElement>;
             "tag-demo": LocalJSX.IntrinsicElements["tag-demo"] & JSXBase.HTMLAttributes<HTMLTagDemoElement>;
+            "tag-mobile": LocalJSX.IntrinsicElements["tag-mobile"] & JSXBase.HTMLAttributes<HTMLTagMobileElement>;
             "toast-basic": LocalJSX.IntrinsicElements["toast-basic"] & JSXBase.HTMLAttributes<HTMLToastBasicElement>;
             "toast-examples": LocalJSX.IntrinsicElements["toast-examples"] & JSXBase.HTMLAttributes<HTMLToastExamplesElement>;
             "toast-mobile": LocalJSX.IntrinsicElements["toast-mobile"] & JSXBase.HTMLAttributes<HTMLToastMobileElement>;

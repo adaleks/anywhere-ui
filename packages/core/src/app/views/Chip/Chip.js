@@ -35,6 +35,11 @@ export default class extends AbstractView {
         label: "Disabled",
         component: "chip-demo",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "chip-mobile",
+      },
     ];
   }
 

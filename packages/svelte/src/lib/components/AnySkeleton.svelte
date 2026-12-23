@@ -3,11 +3,12 @@
 
   let {
     width = "100%",
-    height = "1rem",
+    height,
     shape = "rectangle",
     animation = "shimmer",
     respectReducedMotion = false,
     borderRadius,
+    deviceMode,
     anyStyle,
     styleClass,
     pt,
@@ -26,6 +27,7 @@
     animation,
     respectReducedMotion,
     borderRadius,
+    deviceMode,
     anyStyle,
     styleClass,
     pt,

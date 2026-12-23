@@ -5,7 +5,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  // width: 100%;// height: 100%;
+  pointer-events: none;
 
   .any-ripple {
     overflow: hidden;
@@ -24,10 +24,48 @@
     animation: ripple 0.4s linear;
   }
 
+  // mobile: the ink grows under a resting finger and stays until it lifts
+  .any-ink-held {
+    background: rgba(255, 255, 255, 0.5);
+    animation: any-ripple-hold 0.4s ease-out forwards;
+  }
+
+  .any-ink-release {
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(2.5);
+    animation: any-ripple-release 0.25s linear forwards;
+  }
+
   @keyframes ripple {
     100% {
       opacity: 0;
       transform: scale(2.5);
     }
+  }
+
+  @keyframes any-ripple-hold {
+    100% {
+      transform: scale(2.5);
+    }
+  }
+
+  @keyframes any-ripple-release {
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+// the ink is decoration only: unstyled has none
+:host(.any-unstyled) .any-ink {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host .any-ink-active,
+  :host .any-ink-held,
+  :host .any-ink-release {
+    animation: none;
+    background: transparent;
   }
 }

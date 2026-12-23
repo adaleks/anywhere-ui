@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T12:34:59",
+  "timestamp": "2026-12-23T13:56:53",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -2271,7 +2271,7 @@
       "encapsulation": "shadow",
       "tag": "any-badge",
       "readme": "# any-badge-overlay\r\n\r\n\r\n\r",
-      "docs": "Badge is a small status indicator for another element.",
+      "docs": "Badge is a small status indicator for another element.\n\nIn mobile mode (`deviceMode`) its size and text come from the mobile tokens\n(`--badgeHeight`, `--badgeMinWidth`, `--badgeFontSize`), so a count stays\nlegible on a phone.",
       "docsTags": [
         {
           "name": "part",
@@ -2309,6 +2309,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses the larger mobile badge size, `desktop` the\ncompact one and `auto` follows the viewport and touch input. Inherits the\nclosest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -4761,7 +4800,7 @@
       "encapsulation": "shadow",
       "tag": "any-chip",
       "readme": "# any-chip\n\n\n",
-      "docs": "Chip shows a compact value, such as a selected item or an applied filter,\noptionally with an icon or image and a remove action.",
+      "docs": "Chip shows a compact value, such as a selected item or an applied filter,\noptionally with an icon or image and a remove action.\n\nIn mobile mode (`deviceMode`) the text is larger and the remove button gets\na touch-sized hit area that does not make the chip bigger.",
       "docsTags": [
         {
           "name": "slot",
@@ -4844,6 +4883,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses larger text and a touch-sized remove button,\n`desktop` the compact chip and `auto` follows the viewport and touch\ninput. Inherits the closest ancestor's `deviceMode`, then the global\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -23025,8 +23103,21 @@
       "encapsulation": "shadow",
       "tag": "any-progress-bar",
       "readme": "# any-progress-bar\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "ProgressBar shows the progress of a task, determinate or indeterminate.\n\nIn mobile mode (`deviceMode`) the track is thicker and the label and value\nuse the larger mobile text.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The progress bar host."
+        },
+        {
+          "name": "part",
+          "text": "track - The track."
+        },
+        {
+          "name": "part",
+          "text": "value - The filled part of the track."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -23083,6 +23174,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses a thicker track and larger text, `desktop`\nthe compact bar and `auto` follows the viewport and touch input.\nInherits the closest ancestor's `deviceMode`, then the global\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -23458,7 +23588,20 @@
       "listeners": [],
       "styles": [],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "root",
+          "docs": "The progress bar host."
+        },
+        {
+          "name": "track",
+          "docs": "The track."
+        },
+        {
+          "name": "value",
+          "docs": "The filled part of the track."
+        }
+      ],
       "states": [],
       "dependents": [],
       "dependencies": [],
@@ -24326,7 +24469,7 @@
       "encapsulation": "shadow",
       "tag": "any-ripple-effect",
       "readme": "# any-ripple-effect\r\n\r\n\r\n\r",
-      "docs": "RippleEffect adds an ink ripple to its parent element.",
+      "docs": "RippleEffect adds an ink ripple to its parent element.\r\n\r\nA mouse or pen starts the ripple on press. A finger starts it after a short\r\nrest (or at once when it lifts sooner), and a touch that moves or scrolls\r\nshows none, so the ripple never fires while the page scrolls and never\r\ndelays the tap. In mobile mode (`deviceMode`) the ink stays while a finger\r\nholds the element and fades when it lifts.",
       "docsTags": [
         {
           "name": "part",
@@ -24368,6 +24511,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: in `mobile` the ink stays while a finger holds the element\r\nand fades when it lifts; `desktop` plays the ripple once and `auto`\r\nfollows the viewport and touch input. Inherits the closest ancestor's\r\n`deviceMode`, then the global `deviceMode` config. A touch never ripples\r\nduring a scroll in any mode.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -24453,7 +24635,7 @@
           "mutable": false,
           "attr": "type",
           "reflectToAttr": false,
-          "docs": "Sets the type of ripple-effect:",
+          "docs": "Sets the type of ripple-effect: `bounded` starts at the pointer,\r\n`unbounded` from the parent's corner.",
           "docsTags": [
             {
               "name": "default",
@@ -25413,8 +25595,17 @@
       "encapsulation": "shadow",
       "tag": "any-skeleton",
       "readme": "# any-skeleton\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Skeleton is a placeholder shown while content loads.\n\nIn mobile mode (`deviceMode`) a `text` line without its own `height` is as\ntall as a line of the larger mobile text, so the placeholder matches the\ncontent that replaces it.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The skeleton host."
+        },
+        {
+          "name": "part",
+          "text": "shape - The placeholder shape."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -25518,6 +25709,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` sizes `text` lines for the larger mobile text,\n`desktop` keeps the compact lines and `auto` follows the viewport and\ntouch input.\nInherits the closest ancestor's `deviceMode`, then the global\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "externalStyles",
           "type": "AnywhereStyle[]",
           "complexType": {
@@ -25563,14 +25793,14 @@
           "mutable": false,
           "attr": "height",
           "reflectToAttr": false,
-          "docs": "Height of the skeleton.",
+          "docs": "Height of the skeleton. Without one it is `1rem`, and a mobile `text`\nline is `1.25rem`; a circle always uses `width`.",
           "docsTags": [
             {
               "name": "default",
-              "text": "\"1rem\""
+              "text": "null"
             }
           ],
-          "default": "\"1rem\"",
+          "default": "null",
           "values": [
             {
               "type": "string"
@@ -25776,7 +26006,16 @@
       "listeners": [],
       "styles": [],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "root",
+          "docs": "The skeleton host."
+        },
+        {
+          "name": "shape",
+          "docs": "The placeholder shape."
+        }
+      ],
       "states": [],
       "dependents": [
         "any-data-table"
@@ -27221,7 +27460,7 @@
       "encapsulation": "shadow",
       "tag": "any-tag",
       "readme": "# any-tag\n\n\n",
-      "docs": "Tag is a small label that shows a status or a category.",
+      "docs": "Tag is a small label that shows a status or a category.\n\nIn mobile mode (`deviceMode`) the text and padding are larger, so the label\nstays legible on a phone.",
       "docsTags": [
         {
           "name": "slot",
@@ -27267,6 +27506,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses larger text and padding, `desktop` the\ncompact tag and `auto` follows the viewport and touch input.\nInherits the closest ancestor's `deviceMode`, then the global\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -32211,6 +32489,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/badge/badge-mobile/badge-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "badge-mobile",
+      "readme": "# badge-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/badge/badge-numbers/badge-numbers.tsx",
       "encapsulation": "scoped",
       "tag": "badge-numbers",
@@ -33812,6 +34157,73 @@
       "encapsulation": "scoped",
       "tag": "chip-demo",
       "readme": "# chip-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/chip/chip-mobile/chip-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "chip-mobile",
+      "readme": "# chip-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -41569,6 +41981,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/progress-bar/progress-bar-mobile/progress-bar-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-bar-mobile",
+      "readme": "# progress-bar-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/radio-button/radio-button-basic/radio-button-basic.tsx",
       "encapsulation": "scoped",
       "tag": "radio-button-basic",
@@ -41837,6 +42316,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/ripple-effect/ripple-effect-mobile/ripple-effect-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "ripple-effect-mobile",
+      "readme": "# ripple-effect-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/select-button/select-button-demo/select-button-demo.tsx",
       "encapsulation": "scoped",
       "tag": "select-button-demo",
@@ -42042,6 +42588,73 @@
       "encapsulation": "scoped",
       "tag": "skeleton-basic",
       "readme": "# skeleton-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/skeleton/skeleton-mobile/skeleton-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "skeleton-mobile",
+      "readme": "# skeleton-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -42645,6 +43258,73 @@
       "encapsulation": "scoped",
       "tag": "tag-demo",
       "readme": "# tag-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tag/tag-mobile/tag-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "tag-mobile",
+      "readme": "# tag-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -43549,6 +44229,11 @@
     }
   ],
   "typeLibrary": {
+    "src/utils/device-mode.ts::DeviceMode": {
+      "declaration": "export type DeviceMode = \"auto\" | \"mobile\" | \"desktop\";",
+      "docstring": "",
+      "path": "src/utils/device-mode.ts"
+    },
     "src/components/chip/chip-pt.ts::AnyChipPassThroughOptions": {
       "declaration": "export interface AnyChipPassThroughOptions extends PTOptions {\n  /** The chip element. */\n  root?: PTSection;\n  /** The image. */\n  image?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The label or the slotted content. */\n  label?: PTSection;\n  /** The remove button. */\n  removeIcon?: PTSection;\n}",
       "docstring": "Pass Through options for the chip.",
@@ -43683,11 +44368,6 @@
       "declaration": "export interface DataTableExportOptions {\n  /**\n   * Only the selected rows (with `selectionMode=\"cell\"`, the rows that hold a\n   * selected cell).\n   */\n  selectionOnly?: boolean;\n  /** File name, `.csv` is added. Defaults to `exportFilename`. */\n  filename?: string;\n  /** Field separator. Defaults to `csvSeparator`. */\n  separator?: string;\n  /** Saves the file. Default `true`; with `false` the method only returns the text. */\n  download?: boolean;\n}",
       "docstring": "Options of `exportCSV()`.",
       "path": "src/components/data-table/data-table.tsx"
-    },
-    "src/utils/device-mode.ts::DeviceMode": {
-      "declaration": "export type DeviceMode = \"auto\" | \"mobile\" | \"desktop\";",
-      "docstring": "",
-      "path": "src/utils/device-mode.ts"
     },
     "src/components/overlay/overlay.tsx::OverlayMobilePresentation": {
       "declaration": "export type OverlayMobilePresentation = \"sheet\" | \"fullscreen\";",

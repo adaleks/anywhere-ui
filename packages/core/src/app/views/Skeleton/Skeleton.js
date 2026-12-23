@@ -9,6 +9,7 @@ export default class extends AbstractView {
       { id: "shapes", label: "Shapes", component: "skeleton-shapes" },
       { id: "animation", label: "Animation", component: "skeleton-animation" },
       { id: "sizes", label: "Sizes", component: "skeleton-sizes" },
+      { id: "mobile", label: "Mobile", component: "skeleton-mobile" },
     ];
   }
   async getHtml() { return fetch("app/views/Skeleton/Skeleton.html").then((r) => r.text()); }

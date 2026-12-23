@@ -158,14 +158,14 @@ export declare interface AnyAutocomplete extends Components.AnyAutocomplete {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyBadge,
-  inputs: ['anyStyle', 'dot', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
+  inputs: ['anyStyle', 'deviceMode', 'dot', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'dot', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'deviceMode', 'dot', 'externalStyles', 'pt', 'severity', 'size', 'styleClass', 'unstyled', 'value'],
 })
 export class AnyBadge {
   protected el: HTMLAnyBadgeElement;
@@ -323,14 +323,14 @@ export declare interface AnyCheckbox extends Components.AnyCheckbox {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyChip,
-  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled']
+  inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-chip',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'removable', 'removeAriaLabel', 'removeIcon', 'styleClass', 'unstyled'],
   outputs: ['aOnRemove'],
 })
 export class AnyChip {
@@ -1274,14 +1274,14 @@ export declare interface AnyPopover extends Components.AnyPopover {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyProgressBar,
-  inputs: ['animated', 'anyStyle', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value']
+  inputs: ['animated', 'anyStyle', 'deviceMode', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-progress-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['animated', 'anyStyle', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value'],
+  inputs: ['animated', 'anyStyle', 'deviceMode', 'externalStyles', 'label', 'max', 'mode', 'pt', 'respectReducedMotion', 'showValue', 'striped', 'styleClass', 'unit', 'unstyled', 'value'],
 })
 export class AnyProgressBar {
   protected el: HTMLAnyProgressBarElement;
@@ -1373,14 +1373,14 @@ export declare interface AnyRadioGroup extends Components.AnyRadioGroup {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyRippleEffect,
-  inputs: ['anyStyle', 'externalStyles', 'pt', 'type', 'unstyled']
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'pt', 'type', 'unstyled']
 })
 @Component({
   selector: 'any-ripple-effect',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'externalStyles', 'pt', 'type', 'unstyled'],
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'pt', 'type', 'unstyled'],
 })
 export class AnyRippleEffect {
   protected el: HTMLAnyRippleEffectElement;
@@ -1440,14 +1440,14 @@ export declare interface AnySelectButton extends Components.AnySelectButton {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnySkeleton,
-  inputs: ['animation', 'anyStyle', 'borderRadius', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width']
+  inputs: ['animation', 'anyStyle', 'borderRadius', 'deviceMode', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width']
 })
 @Component({
   selector: 'any-skeleton',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['animation', 'anyStyle', 'borderRadius', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width'],
+  inputs: ['animation', 'anyStyle', 'borderRadius', 'deviceMode', 'externalStyles', 'height', 'pt', 'respectReducedMotion', 'shape', 'styleClass', 'unstyled', 'width'],
 })
 export class AnySkeleton {
   protected el: HTMLAnySkeletonElement;
@@ -1569,14 +1569,14 @@ when `activeIndex` is set from code.
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyTag,
-  inputs: ['anyStyle', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value']
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-tag',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'icon', 'pt', 'rounded', 'severity', 'styleClass', 'unstyled', 'value'],
 })
 export class AnyTag {
   protected el: HTMLAnyTagElement;

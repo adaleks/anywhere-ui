@@ -545,6 +545,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "dot",
         "type": "boolean",
         "default": "false",
@@ -1202,6 +1214,18 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -6062,6 +6086,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -6438,6 +6474,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -6770,6 +6818,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -6782,7 +6842,7 @@ export const COMPONENT_API = {
       {
         "name": "height",
         "type": "string",
-        "default": "\"1rem\"",
+        "default": "null",
         "optional": false,
         "values": [
           "string"
@@ -7243,6 +7303,18 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -8354,7 +8426,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:align-left",
     "description": "Lightweight loading placeholders.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8364,7 +8436,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:tasks",
     "description": "Determinate and indeterminate progress feedback.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8414,7 +8486,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:tag",
     "description": "Small status indicator, inline or positioned on an element.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8424,7 +8496,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:tags",
     "description": "Status and category labels in every severity, with icons and pill corners.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8434,7 +8506,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:user-tag",
     "description": "Compact values with an icon or image and an accessible remove action.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8444,7 +8516,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:circle-notch",
     "description": "Material style ripple ink for any host element.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

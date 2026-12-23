@@ -1,4 +1,4 @@
-import { Component, Host, h, Prop, Watch, Element } from "@stencil/core";
+import { Component, Host, h, Prop, State, Watch, Element } from "@stencil/core";
 import { config } from "../../global/config";
 import {
   classNames,
@@ -7,10 +7,19 @@ import {
 } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { AnyBadgePassThroughOptions } from "./badge-pt";
 
 /**
  * Badge is a small status indicator for another element.
+ *
+ * In mobile mode (`deviceMode`) its size and text come from the mobile tokens
+ * (`--badgeHeight`, `--badgeMinWidth`, `--badgeFontSize`), so a count stays
+ * legible on a phone.
  *
  * @part root - The badge host.
  * @part any-badge - The badge element.
@@ -44,6 +53,13 @@ export class AnyBadge {
    */
   @Prop() dot: boolean = false;
 
+  /**
+   * Presentation: `mobile` uses the larger mobile badge size, `desktop` the
+   * compact one and `auto` follows the viewport and touch input. Inherits the
+   * closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
   /** Pass Through options of the badge sections. */
   @Prop() pt?: AnyBadgePassThroughOptions = null;
 
@@ -58,6 +74,27 @@ export class AnyBadge {
   }
 
   private isUnstyled = false;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
 
   componentWillLoad() {
     this.isUnstyled =
@@ -102,7 +139,11 @@ export class AnyBadge {
         "badge",
         "root",
         this.pt,
-        { props: this, state: { value: this.value, dot: this.isDot }, instance: this },
+        {
+          props: this,
+          state: { value: this.value, dot: this.isDot, deviceMode: this.resolvedDeviceMode },
+          instance: this,
+        },
         config.get("pt", {})
       )
     );
@@ -110,6 +151,7 @@ export class AnyBadge {
     return (
       <Host
         {...rootPT.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         part={classNames("root", rootPT.part)}
         class={classNames(
           "any-element",
