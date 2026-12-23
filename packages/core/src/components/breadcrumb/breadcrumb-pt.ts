@@ -18,4 +18,16 @@ export interface AnyBreadcrumbPassThroughOptions extends PTOptions {
   icon?: PTSection;
   /** Item label. */
   label?: PTSection;
+  /** Mobile: the button that opens the collapsed middle items. */
+  overflow?: PTSection;
+  /** Mobile: dimmed layer behind the sheet. */
+  backdrop?: PTSection;
+  /** Mobile: the bottom sheet with the collapsed items. */
+  sheet?: PTSection;
+  /** Mobile: drag handle of the sheet. */
+  sheetHandle?: PTSection;
+  /** Mobile: header with the sheet title and the close button. */
+  sheetHeader?: PTSection;
+  /** Mobile: scrollable content area with the collapsed items. */
+  sheetContent?: PTSection;
 }

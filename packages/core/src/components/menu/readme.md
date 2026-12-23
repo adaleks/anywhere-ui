@@ -77,12 +77,14 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [any-breadcrumb](../breadcrumb)
  - [any-contextmenu](../contextmenu)
  - [any-menubar](../menubar)
 
 ### Graph
 ```mermaid
 graph TD;
+  any-breadcrumb --> any-menu
   any-contextmenu --> any-menu
   any-menubar --> any-menu
   style any-menu fill:#f9f,stroke:#333,stroke-width:4px

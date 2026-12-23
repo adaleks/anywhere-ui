@@ -58,7 +58,8 @@ export const AnyAccordion: StencilVueComponent<JSX.AnyAccordion> = /*@__PURE__*/
   'styleClass',
   'pt',
   'unstyled',
-  'externalStyles'
+  'externalStyles',
+  'deviceMode'
 ]);
 
 
@@ -71,6 +72,7 @@ export const AnyAccordionPanel: StencilVueComponent<JSX.AnyAccordionPanel> = /*@
   'pt',
   'unstyled',
   'externalStyles',
+  'deviceMode',
   'aOnToggle'
 ], [
   'aOnToggle'
@@ -151,6 +153,8 @@ export const AnyBreadcrumb: StencilVueComponent<JSX.AnyBreadcrumb> = /*@__PURE__
   'pt',
   'unstyled',
   'externalStyles',
+  'overflowLabel',
+  'deviceMode',
   'aOnItemSelect'
 ], [
   'aOnItemSelect'

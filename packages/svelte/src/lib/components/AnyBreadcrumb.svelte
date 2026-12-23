@@ -10,6 +10,8 @@
     pt,
     unstyled,
     externalStyles,
+    overflowLabel = "More pages",
+    deviceMode,
     onAOnItemSelect,
     ...rest
   }: any = $props();
@@ -30,6 +32,8 @@
     pt,
     unstyled,
     externalStyles,
+    overflowLabel,
+    deviceMode,
   }}
   {events}
   {...rest}

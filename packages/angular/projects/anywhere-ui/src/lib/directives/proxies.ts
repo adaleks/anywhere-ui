@@ -50,14 +50,14 @@ import { defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/com
 import { defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 @ProxyCmp({
   defineCustomElementFn: defineAnyAccordion,
-  inputs: ['activeIndex', 'anyStyle', 'collapsible', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled']
+  inputs: ['activeIndex', 'anyStyle', 'collapsible', 'deviceMode', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-accordion',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['activeIndex', 'anyStyle', 'collapsible', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled'],
+  inputs: ['activeIndex', 'anyStyle', 'collapsible', 'deviceMode', 'disabled', 'externalStyles', 'multiple', 'pt', 'styleClass', 'unstyled'],
 })
 export class AnyAccordion {
   protected el: HTMLAnyAccordionElement;
@@ -73,14 +73,14 @@ export declare interface AnyAccordion extends Components.AnyAccordion {}
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyAccordionPanel,
-  inputs: ['anyStyle', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled']
+  inputs: ['anyStyle', 'deviceMode', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-accordion-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'deviceMode', 'disabled', 'externalStyles', 'header', 'pt', 'selected', 'styleClass', 'unstyled'],
   outputs: ['aOnToggle'],
 })
 export class AnyAccordionPanel {
@@ -96,7 +96,10 @@ export class AnyAccordionPanel {
 import type { AnyAccordionPanelCustomEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyAccordionPanel extends Components.AnyAccordionPanel {
-
+  /**
+   * Emitted when the header is activated; the accordion opens or closes the
+panel.
+   */
   aOnToggle: EventEmitter<AnyAccordionPanelCustomEvent<{ panel: HTMLElement }>>;
 }
 
@@ -201,14 +204,14 @@ export declare interface AnyBadgeOverlay extends Components.AnyBadgeOverlay {}
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyBreadcrumb,
-  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'separator', 'styleClass', 'unstyled']
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'items', 'overflowLabel', 'pt', 'separator', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-breadcrumb',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'externalStyles', 'items', 'pt', 'separator', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'items', 'overflowLabel', 'pt', 'separator', 'styleClass', 'unstyled'],
   outputs: ['aOnItemSelect'],
 })
 export class AnyBreadcrumb {
@@ -226,7 +229,7 @@ import type { MenuItemCommandEvent as IAnyBreadcrumbMenuItemCommandEvent } from 
 
 export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
   /**
-   * Emitted when an item is selected.
+   * Emitted when an item is selected (also from the mobile sheet).
    */
   aOnItemSelect: EventEmitter<AnyBreadcrumbCustomEvent<IAnyBreadcrumbMenuItemCommandEvent>>;
 }

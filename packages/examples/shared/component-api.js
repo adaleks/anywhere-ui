@@ -33,6 +33,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -104,6 +116,18 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -646,6 +670,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
@@ -662,6 +698,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "MenuItem[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "overflowLabel",
+        "type": "string",
+        "default": "\"More pages\"",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -8296,7 +8342,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:bars",
     "description": "Collapsible panels with single or multiple open sections.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8436,7 +8482,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:angle-right",
     "description": "Current location trail with current-page semantics.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

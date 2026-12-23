@@ -364,6 +364,9 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "separator", description: "Separator" },
     { name: "icon", description: "Item icon" },
     { name: "label", description: "Item label" },
+    { name: "overflow", mobile: true, description: "Button that lists the collapsed middle items in the sheet" },
+    // the collapsed middle items open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-contextmenu": [
     { name: "root", description: "Component root" },

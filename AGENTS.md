@@ -159,8 +159,11 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
 - Props are documented with JSDoc comments — these become the generated readmes and `docs.json`.
 - Never name a component method or prop after an `HTMLElement`/`Object` member (`remove`, `focus`,
   `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced
-  `Element.remove()` and the vdom could no longer unmount the element. Props starting with `on`
-  (`onLabel`) are treated as event listeners and break the React wrappers.
+  `Element.remove()` and the vdom could no longer unmount the element. This covers private fields
+  too: in `dist/components` the instance is the host element, so a field such as `id` sets the
+  host's attribute in the constructor and `document.createElement()` throws (`npm run test:ssr`
+  creates every element to catch it). Props starting with `on` (`onLabel`) are treated as event
+  listeners and break the React wrappers.
 - **Mobile mode**: components choose a desktop or mobile presentation through `deviceMode`
   (`auto | mobile | desktop`; global config, `setDeviceMode()`, or a per-component prop that wins).
   Use the shared resolver in `utils/device-mode.ts` (`DeviceModeController`) — never add a

@@ -7,8 +7,8 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 import { AnywhereStyle } from "./utils/styles";
-import { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
 import { DeviceMode } from "./utils/device-mode";
+import { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
 import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
@@ -65,8 +65,8 @@ import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 export { AnywhereStyle } from "./utils/styles";
-export { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
 export { DeviceMode } from "./utils/device-mode";
+export { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
@@ -134,78 +134,123 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface AccordionMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface AccordionMultiple {
         "textId": string;
         "textTitle": string;
     }
+    /**
+     * Accordion groups content into collapsible panels: each `any-accordion-panel`
+     * child is a panel with a header button. The headers follow the WAI-ARIA
+     * accordion pattern (`aria-expanded`, `aria-controls`, a labelled `region`);
+     * Arrow Up/Down move between the headers, Home and End to the first and last.
+     * The accordion's `pt`, `unstyled`, `disabled` and `deviceMode` reach every
+     * panel that does not set its own.
+     * In mobile mode (`deviceMode`) the headers and the toggle icon are
+     * touch-sized and give pressed feedback instead of a hover state. Panels open
+     * and close with a height animation, turned off under reduced motion.
+     */
     interface AnyAccordion {
         /**
+          * Index of the open panel, `-1` when none is open. With `multiple`, the first open panel. Updated when a header toggles a panel.
           * @default 0
          */
         "activeIndex": number;
         /**
+          * Inline style of the accordion.
           * @default null
          */
         "anyStyle": any;
         /**
+          * Lets a header close its open panel, so no panel is open. Without it one panel always stays open (when `multiple` is off).
           * @default true
          */
         "collapsible": boolean;
         /**
+          * Desktop or mobile presentation: `mobile` uses touch-sized headers and toggle icons with pressed feedback instead of a hover state; `desktop` keeps the compact headers and `auto` follows the viewport and touch input. The panels inherit it. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables every panel: the headers cannot be focused or toggled.
           * @default false
          */
         "disabled": boolean;
         /**
+          * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Lets several panels be open at once. A header then toggles only its own panel.
           * @default false
          */
         "multiple": boolean;
         /**
+          * Pass Through options for the accordion sections. The panel sections (`panel`, `header`, `title`, `toggleIcon`, `content`) apply to every panel without its own `pt`.
           * @default null
          */
         "pt"?: AnyAccordionPassThroughOptions;
         /**
+          * Style class of the accordion.
           * @default null
          */
         "styleClass": string;
         /**
+          * Removes the default styles of the accordion and its panels. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
     }
+    /**
+     * A panel of `any-accordion`: a header button that toggles the panel and its
+     * content. Without its own `pt`, `unstyled` or `deviceMode` it uses the
+     * accordion's, and the accordion's `disabled` disables it too.
+     */
     interface AnyAccordionPanel {
         /**
+          * Inline style of the panel.
           * @default null
          */
         "anyStyle": any;
         /**
+          * Desktop or mobile presentation of the header (touch-sized in `mobile`). Inherits the accordion's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the panel: its header cannot be focused or toggled.
           * @default false
          */
         "disabled": boolean;
         /**
+          * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Title shown in the header button.
           * @default ""
          */
         "header": string;
         /**
+          * Pass Through options for the panel sections. Falls back to the accordion's `pt`.
           * @default null
          */
         "pt"?: AnyAccordionPassThroughOptions;
         /**
+          * Whether the panel is open. The accordion sets it from `activeIndex`.
           * @default false
          */
         "selected": boolean;
         /**
+          * Style class of the panel.
           * @default null
          */
         "styleClass": string;
         /**
+          * Removes the default styles. Falls back to the accordion's `unstyled`, then the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
@@ -429,6 +474,10 @@ export namespace Components {
     }
     /**
      * Breadcrumb displays the current page location in a hierarchy.
+     * In mobile mode (`deviceMode`) the trail stays on one line: with more than
+     * three items the middle ones collapse into an overflow button that lists
+     * them in a bottom sheet, long labels are truncated, and the links are
+     * touch-sized.
      */
     interface AnyBreadcrumb {
         /**
@@ -442,6 +491,10 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
+          * Desktop or mobile presentation: `mobile` keeps the trail on one line, collapses the middle items into an overflow button with a bottom sheet (when there are more than three), truncates long labels and uses touch-sized links; `desktop` shows every item and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
@@ -451,6 +504,11 @@ export namespace Components {
           * @default []
          */
         "items": MenuItem[];
+        /**
+          * Mobile: accessible name of the overflow button and title of the sheet that lists the collapsed middle items.
+          * @default "More pages"
+         */
+        "overflowLabel": string;
         /**
           * Pass Through options for the breadcrumb sections.
           * @default null
@@ -4416,6 +4474,10 @@ export namespace Components {
     }
     interface BreadcrumbIcons {
     }
+    interface BreadcrumbMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ButtonBadges {
         "textId": string;
         "textTitle": string;
@@ -5280,12 +5342,29 @@ declare global {
         prototype: HTMLAccordionDisabledElement;
         new (): HTMLAccordionDisabledElement;
     };
+    interface HTMLAccordionMobileElement extends Components.AccordionMobile, HTMLStencilElement {
+    }
+    var HTMLAccordionMobileElement: {
+        prototype: HTMLAccordionMobileElement;
+        new (): HTMLAccordionMobileElement;
+    };
     interface HTMLAccordionMultipleElement extends Components.AccordionMultiple, HTMLStencilElement {
     }
     var HTMLAccordionMultipleElement: {
         prototype: HTMLAccordionMultipleElement;
         new (): HTMLAccordionMultipleElement;
     };
+    /**
+     * Accordion groups content into collapsible panels: each `any-accordion-panel`
+     * child is a panel with a header button. The headers follow the WAI-ARIA
+     * accordion pattern (`aria-expanded`, `aria-controls`, a labelled `region`);
+     * Arrow Up/Down move between the headers, Home and End to the first and last.
+     * The accordion's `pt`, `unstyled`, `disabled` and `deviceMode` reach every
+     * panel that does not set its own.
+     * In mobile mode (`deviceMode`) the headers and the toggle icon are
+     * touch-sized and give pressed feedback instead of a hover state. Panels open
+     * and close with a height animation, turned off under reduced motion.
+     */
     interface HTMLAnyAccordionElement extends Components.AnyAccordion, HTMLStencilElement {
     }
     var HTMLAnyAccordionElement: {
@@ -5295,6 +5374,11 @@ declare global {
     interface HTMLAnyAccordionPanelElementEventMap {
         "aOnToggle": { panel: HTMLElement };
     }
+    /**
+     * A panel of `any-accordion`: a header button that toggles the panel and its
+     * content. Without its own `pt`, `unstyled` or `deviceMode` it uses the
+     * accordion's, and the accordion's `disabled` disables it too.
+     */
     interface HTMLAnyAccordionPanelElement extends Components.AnyAccordionPanel, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyAccordionPanelElementEventMap>(type: K, listener: (this: HTMLAnyAccordionPanelElement, ev: AnyAccordionPanelCustomEvent<HTMLAnyAccordionPanelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -5356,6 +5440,10 @@ declare global {
     }
     /**
      * Breadcrumb displays the current page location in a hierarchy.
+     * In mobile mode (`deviceMode`) the trail stays on one line: with more than
+     * three items the middle ones collapse into an overflow button that lists
+     * them in a bottom sheet, long labels are truncated, and the links are
+     * touch-sized.
      */
     interface HTMLAnyBreadcrumbElement extends Components.AnyBreadcrumb, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyBreadcrumbElementEventMap>(type: K, listener: (this: HTMLAnyBreadcrumbElement, ev: AnyBreadcrumbCustomEvent<HTMLAnyBreadcrumbElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6278,6 +6366,12 @@ declare global {
     var HTMLBreadcrumbIconsElement: {
         prototype: HTMLBreadcrumbIconsElement;
         new (): HTMLBreadcrumbIconsElement;
+    };
+    interface HTMLBreadcrumbMobileElement extends Components.BreadcrumbMobile, HTMLStencilElement {
+    }
+    var HTMLBreadcrumbMobileElement: {
+        prototype: HTMLBreadcrumbMobileElement;
+        new (): HTMLBreadcrumbMobileElement;
     };
     interface HTMLButtonBadgesElement extends Components.ButtonBadges, HTMLStencilElement {
     }
@@ -7410,6 +7504,7 @@ declare global {
         "accordion-basic": HTMLAccordionBasicElement;
         "accordion-collapsible": HTMLAccordionCollapsibleElement;
         "accordion-disabled": HTMLAccordionDisabledElement;
+        "accordion-mobile": HTMLAccordionMobileElement;
         "accordion-multiple": HTMLAccordionMultipleElement;
         "any-accordion": HTMLAnyAccordionElement;
         "any-accordion-panel": HTMLAnyAccordionPanelElement;
@@ -7474,6 +7569,7 @@ declare global {
         "breadcrumb-basic": HTMLBreadcrumbBasicElement;
         "breadcrumb-examples": HTMLBreadcrumbExamplesElement;
         "breadcrumb-icons": HTMLBreadcrumbIconsElement;
+        "breadcrumb-mobile": HTMLBreadcrumbMobileElement;
         "button-badges": HTMLButtonBadgesElement;
         "button-basic": HTMLButtonBasicElement;
         "button-icon-styles": HTMLButtonIconStylesElement;
@@ -7666,79 +7762,127 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface AccordionMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface AccordionMultiple {
         "textId"?: string;
         "textTitle"?: string;
     }
+    /**
+     * Accordion groups content into collapsible panels: each `any-accordion-panel`
+     * child is a panel with a header button. The headers follow the WAI-ARIA
+     * accordion pattern (`aria-expanded`, `aria-controls`, a labelled `region`);
+     * Arrow Up/Down move between the headers, Home and End to the first and last.
+     * The accordion's `pt`, `unstyled`, `disabled` and `deviceMode` reach every
+     * panel that does not set its own.
+     * In mobile mode (`deviceMode`) the headers and the toggle icon are
+     * touch-sized and give pressed feedback instead of a hover state. Panels open
+     * and close with a height animation, turned off under reduced motion.
+     */
     interface AnyAccordion {
         /**
+          * Index of the open panel, `-1` when none is open. With `multiple`, the first open panel. Updated when a header toggles a panel.
           * @default 0
          */
         "activeIndex"?: number;
         /**
+          * Inline style of the accordion.
           * @default null
          */
         "anyStyle"?: any;
         /**
+          * Lets a header close its open panel, so no panel is open. Without it one panel always stays open (when `multiple` is off).
           * @default true
          */
         "collapsible"?: boolean;
         /**
+          * Desktop or mobile presentation: `mobile` uses touch-sized headers and toggle icons with pressed feedback instead of a hover state; `desktop` keeps the compact headers and `auto` follows the viewport and touch input. The panels inherit it. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables every panel: the headers cannot be focused or toggled.
           * @default false
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Lets several panels be open at once. A header then toggles only its own panel.
           * @default false
          */
         "multiple"?: boolean;
         /**
+          * Pass Through options for the accordion sections. The panel sections (`panel`, `header`, `title`, `toggleIcon`, `content`) apply to every panel without its own `pt`.
           * @default null
          */
         "pt"?: AnyAccordionPassThroughOptions;
         /**
+          * Style class of the accordion.
           * @default null
          */
         "styleClass"?: string;
         /**
+          * Removes the default styles of the accordion and its panels. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
     }
+    /**
+     * A panel of `any-accordion`: a header button that toggles the panel and its
+     * content. Without its own `pt`, `unstyled` or `deviceMode` it uses the
+     * accordion's, and the accordion's `disabled` disables it too.
+     */
     interface AnyAccordionPanel {
         /**
+          * Inline style of the panel.
           * @default null
          */
         "anyStyle"?: any;
         /**
+          * Desktop or mobile presentation of the header (touch-sized in `mobile`). Inherits the accordion's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the panel: its header cannot be focused or toggled.
           * @default false
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Title shown in the header button.
           * @default ""
          */
         "header"?: string;
+        /**
+          * Emitted when the header is activated; the accordion opens or closes the panel.
+         */
         "onAOnToggle"?: (event: AnyAccordionPanelCustomEvent<{ panel: HTMLElement }>) => void;
         /**
+          * Pass Through options for the panel sections. Falls back to the accordion's `pt`.
           * @default null
          */
         "pt"?: AnyAccordionPassThroughOptions;
         /**
+          * Whether the panel is open. The accordion sets it from `activeIndex`.
           * @default false
          */
         "selected"?: boolean;
         /**
+          * Style class of the panel.
           * @default null
          */
         "styleClass"?: string;
         /**
+          * Removes the default styles. Falls back to the accordion's `unstyled`, then the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
@@ -7986,6 +8130,10 @@ declare namespace LocalJSX {
     }
     /**
      * Breadcrumb displays the current page location in a hierarchy.
+     * In mobile mode (`deviceMode`) the trail stays on one line: with more than
+     * three items the middle ones collapse into an overflow button that lists
+     * them in a bottom sheet, long labels are truncated, and the links are
+     * touch-sized.
      */
     interface AnyBreadcrumb {
         /**
@@ -7999,6 +8147,10 @@ declare namespace LocalJSX {
          */
         "ariaLabel"?: string;
         /**
+          * Desktop or mobile presentation: `mobile` keeps the trail on one line, collapses the middle items into an overflow button with a bottom sheet (when there are more than three), truncates long labels and uses touch-sized links; `desktop` shows every item and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
@@ -8009,9 +8161,14 @@ declare namespace LocalJSX {
          */
         "items"?: MenuItem[];
         /**
-          * Emitted when an item is selected.
+          * Emitted when an item is selected (also from the mobile sheet).
          */
         "onAOnItemSelect"?: (event: AnyBreadcrumbCustomEvent<MenuItemCommandEvent>) => void;
+        /**
+          * Mobile: accessible name of the overflow button and title of the sheet that lists the collapsed middle items.
+          * @default "More pages"
+         */
+        "overflowLabel"?: string;
         /**
           * Pass Through options for the breadcrumb sections.
           * @default null
@@ -12244,6 +12401,10 @@ declare namespace LocalJSX {
     }
     interface BreadcrumbIcons {
     }
+    interface BreadcrumbMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ButtonBadges {
         "textId"?: string;
         "textTitle"?: string;
@@ -12948,6 +13109,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface AccordionMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface AccordionMultipleAttributes {
         "textId": string;
         "textTitle": string;
@@ -12960,6 +13125,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyAccordionPanelAttributes {
         "header": string;
@@ -12968,6 +13134,7 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyAutocompleteAttributes {
         "optionLabel": string;
@@ -13017,6 +13184,8 @@ declare namespace LocalJSX {
         "styleClass": string;
         "ariaLabel": string;
         "unstyled": boolean;
+        "overflowLabel": string;
+        "deviceMode": DeviceMode;
     }
     interface AnyButtonAttributes {
         "type": "button" | "submit" | "reset";
@@ -13775,6 +13944,10 @@ declare namespace LocalJSX {
     interface BreadcrumbExamplesAttributes {
         "textId": string;
     }
+    interface BreadcrumbMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ButtonBadgesAttributes {
         "textId": string;
         "textTitle": string;
@@ -14408,6 +14581,7 @@ declare namespace LocalJSX {
         "accordion-basic": Omit<AccordionBasic, keyof AccordionBasicAttributes> & { [K in keyof AccordionBasic & keyof AccordionBasicAttributes]?: AccordionBasic[K] } & { [K in keyof AccordionBasic & keyof AccordionBasicAttributes as `attr:${K}`]?: AccordionBasicAttributes[K] } & { [K in keyof AccordionBasic & keyof AccordionBasicAttributes as `prop:${K}`]?: AccordionBasic[K] };
         "accordion-collapsible": Omit<AccordionCollapsible, keyof AccordionCollapsibleAttributes> & { [K in keyof AccordionCollapsible & keyof AccordionCollapsibleAttributes]?: AccordionCollapsible[K] } & { [K in keyof AccordionCollapsible & keyof AccordionCollapsibleAttributes as `attr:${K}`]?: AccordionCollapsibleAttributes[K] } & { [K in keyof AccordionCollapsible & keyof AccordionCollapsibleAttributes as `prop:${K}`]?: AccordionCollapsible[K] };
         "accordion-disabled": Omit<AccordionDisabled, keyof AccordionDisabledAttributes> & { [K in keyof AccordionDisabled & keyof AccordionDisabledAttributes]?: AccordionDisabled[K] } & { [K in keyof AccordionDisabled & keyof AccordionDisabledAttributes as `attr:${K}`]?: AccordionDisabledAttributes[K] } & { [K in keyof AccordionDisabled & keyof AccordionDisabledAttributes as `prop:${K}`]?: AccordionDisabled[K] };
+        "accordion-mobile": Omit<AccordionMobile, keyof AccordionMobileAttributes> & { [K in keyof AccordionMobile & keyof AccordionMobileAttributes]?: AccordionMobile[K] } & { [K in keyof AccordionMobile & keyof AccordionMobileAttributes as `attr:${K}`]?: AccordionMobileAttributes[K] } & { [K in keyof AccordionMobile & keyof AccordionMobileAttributes as `prop:${K}`]?: AccordionMobile[K] };
         "accordion-multiple": Omit<AccordionMultiple, keyof AccordionMultipleAttributes> & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes]?: AccordionMultiple[K] } & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes as `attr:${K}`]?: AccordionMultipleAttributes[K] } & { [K in keyof AccordionMultiple & keyof AccordionMultipleAttributes as `prop:${K}`]?: AccordionMultiple[K] };
         "any-accordion": Omit<AnyAccordion, keyof AnyAccordionAttributes> & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes]?: AnyAccordion[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `attr:${K}`]?: AnyAccordionAttributes[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `prop:${K}`]?: AnyAccordion[K] };
         "any-accordion-panel": Omit<AnyAccordionPanel, keyof AnyAccordionPanelAttributes> & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes]?: AnyAccordionPanel[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `attr:${K}`]?: AnyAccordionPanelAttributes[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `prop:${K}`]?: AnyAccordionPanel[K] };
@@ -14472,6 +14646,7 @@ declare namespace LocalJSX {
         "breadcrumb-basic": BreadcrumbBasic;
         "breadcrumb-examples": Omit<BreadcrumbExamples, keyof BreadcrumbExamplesAttributes> & { [K in keyof BreadcrumbExamples & keyof BreadcrumbExamplesAttributes]?: BreadcrumbExamples[K] } & { [K in keyof BreadcrumbExamples & keyof BreadcrumbExamplesAttributes as `attr:${K}`]?: BreadcrumbExamplesAttributes[K] } & { [K in keyof BreadcrumbExamples & keyof BreadcrumbExamplesAttributes as `prop:${K}`]?: BreadcrumbExamples[K] };
         "breadcrumb-icons": BreadcrumbIcons;
+        "breadcrumb-mobile": Omit<BreadcrumbMobile, keyof BreadcrumbMobileAttributes> & { [K in keyof BreadcrumbMobile & keyof BreadcrumbMobileAttributes]?: BreadcrumbMobile[K] } & { [K in keyof BreadcrumbMobile & keyof BreadcrumbMobileAttributes as `attr:${K}`]?: BreadcrumbMobileAttributes[K] } & { [K in keyof BreadcrumbMobile & keyof BreadcrumbMobileAttributes as `prop:${K}`]?: BreadcrumbMobile[K] };
         "button-badges": Omit<ButtonBadges, keyof ButtonBadgesAttributes> & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes]?: ButtonBadges[K] } & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes as `attr:${K}`]?: ButtonBadgesAttributes[K] } & { [K in keyof ButtonBadges & keyof ButtonBadgesAttributes as `prop:${K}`]?: ButtonBadges[K] };
         "button-basic": Omit<ButtonBasic, keyof ButtonBasicAttributes> & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes]?: ButtonBasic[K] } & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes as `attr:${K}`]?: ButtonBasicAttributes[K] } & { [K in keyof ButtonBasic & keyof ButtonBasicAttributes as `prop:${K}`]?: ButtonBasic[K] };
         "button-icon-styles": Omit<ButtonIconStyles, keyof ButtonIconStylesAttributes> & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes]?: ButtonIconStyles[K] } & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes as `attr:${K}`]?: ButtonIconStylesAttributes[K] } & { [K in keyof ButtonIconStyles & keyof ButtonIconStylesAttributes as `prop:${K}`]?: ButtonIconStyles[K] };
@@ -14656,8 +14831,25 @@ declare module "@stencil/core" {
             "accordion-basic": LocalJSX.IntrinsicElements["accordion-basic"] & JSXBase.HTMLAttributes<HTMLAccordionBasicElement>;
             "accordion-collapsible": LocalJSX.IntrinsicElements["accordion-collapsible"] & JSXBase.HTMLAttributes<HTMLAccordionCollapsibleElement>;
             "accordion-disabled": LocalJSX.IntrinsicElements["accordion-disabled"] & JSXBase.HTMLAttributes<HTMLAccordionDisabledElement>;
+            "accordion-mobile": LocalJSX.IntrinsicElements["accordion-mobile"] & JSXBase.HTMLAttributes<HTMLAccordionMobileElement>;
             "accordion-multiple": LocalJSX.IntrinsicElements["accordion-multiple"] & JSXBase.HTMLAttributes<HTMLAccordionMultipleElement>;
+            /**
+             * Accordion groups content into collapsible panels: each `any-accordion-panel`
+             * child is a panel with a header button. The headers follow the WAI-ARIA
+             * accordion pattern (`aria-expanded`, `aria-controls`, a labelled `region`);
+             * Arrow Up/Down move between the headers, Home and End to the first and last.
+             * The accordion's `pt`, `unstyled`, `disabled` and `deviceMode` reach every
+             * panel that does not set its own.
+             * In mobile mode (`deviceMode`) the headers and the toggle icon are
+             * touch-sized and give pressed feedback instead of a hover state. Panels open
+             * and close with a height animation, turned off under reduced motion.
+             */
             "any-accordion": LocalJSX.IntrinsicElements["any-accordion"] & JSXBase.HTMLAttributes<HTMLAnyAccordionElement>;
+            /**
+             * A panel of `any-accordion`: a header button that toggles the panel and its
+             * content. Without its own `pt`, `unstyled` or `deviceMode` it uses the
+             * accordion's, and the accordion's `disabled` disables it too.
+             */
             "any-accordion-panel": LocalJSX.IntrinsicElements["any-accordion-panel"] & JSXBase.HTMLAttributes<HTMLAnyAccordionPanelElement>;
             /**
              * AutoComplete/Combobox with free-text search, local or async suggestions,
@@ -14673,6 +14865,10 @@ declare module "@stencil/core" {
             "any-badge-overlay": LocalJSX.IntrinsicElements["any-badge-overlay"] & JSXBase.HTMLAttributes<HTMLAnyBadgeOverlayElement>;
             /**
              * Breadcrumb displays the current page location in a hierarchy.
+             * In mobile mode (`deviceMode`) the trail stays on one line: with more than
+             * three items the middle ones collapse into an overflow button that lists
+             * them in a bottom sheet, long labels are truncated, and the links are
+             * touch-sized.
              */
             "any-breadcrumb": LocalJSX.IntrinsicElements["any-breadcrumb"] & JSXBase.HTMLAttributes<HTMLAnyBreadcrumbElement>;
             /**
@@ -14884,6 +15080,7 @@ declare module "@stencil/core" {
             "breadcrumb-basic": LocalJSX.IntrinsicElements["breadcrumb-basic"] & JSXBase.HTMLAttributes<HTMLBreadcrumbBasicElement>;
             "breadcrumb-examples": LocalJSX.IntrinsicElements["breadcrumb-examples"] & JSXBase.HTMLAttributes<HTMLBreadcrumbExamplesElement>;
             "breadcrumb-icons": LocalJSX.IntrinsicElements["breadcrumb-icons"] & JSXBase.HTMLAttributes<HTMLBreadcrumbIconsElement>;
+            "breadcrumb-mobile": LocalJSX.IntrinsicElements["breadcrumb-mobile"] & JSXBase.HTMLAttributes<HTMLBreadcrumbMobileElement>;
             "button-badges": LocalJSX.IntrinsicElements["button-badges"] & JSXBase.HTMLAttributes<HTMLButtonBadgesElement>;
             "button-basic": LocalJSX.IntrinsicElements["button-basic"] & JSXBase.HTMLAttributes<HTMLButtonBasicElement>;
             "button-icon-styles": LocalJSX.IntrinsicElements["button-icon-styles"] & JSXBase.HTMLAttributes<HTMLButtonIconStylesElement>;

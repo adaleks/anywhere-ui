@@ -166,6 +166,9 @@ export class AppPtDemo {
     if (tag === "any-contextmenu") {
       return this.mobileContextMenuMockMarkup();
     }
+    if (tag === "any-breadcrumb") {
+      return this.mobileBreadcrumbMockMarkup();
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -347,6 +350,46 @@ export class AppPtDemo {
             <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
               <div class="pt-mock-mobile-menu">
                 ${["Open", "Share ›", "Rename", "Delete"]
+                  .map((label) => `<div class="pt-mock-mobile-menu__item">${label}</div>`)
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /**
+   * Mobile view of a breadcrumb: one line with the first item, the overflow
+   * button and the current page; the button lists the middle items in a sheet.
+   */
+  private mobileBreadcrumbMockMarkup() {
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen pt-mock-phone__screen--top">
+          <div class="pt-mock-phone__bar"><strong>Shop</strong></div>
+          <div class="pt-mock-breadcrumb pt-mock-breadcrumb--mobile" aria-hidden="true">
+            <ol class="pt-mock-breadcrumb__list">
+              <li class="pt-mock-breadcrumb__item">
+                <span class="pt-mock-breadcrumb__link">Home</span>
+                <span class="pt-mock-breadcrumb__separator">/</span>
+              </li>
+              <li class="pt-mock-breadcrumb__item">
+                <span class="pt-mock-breadcrumb__overflow" data-pt-section="overflow">…</span>
+                <span class="pt-mock-breadcrumb__separator">/</span>
+              </li>
+              <li class="pt-mock-breadcrumb__item pt-mock-breadcrumb__item--current">
+                <span class="pt-mock-breadcrumb__link">ThinkPad X1 Carbon Gen 13</span>
+              </li>
+            </ol>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">More pages<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
+              <div class="pt-mock-mobile-menu">
+                ${["Electronics", "Computers", "Laptops"]
                   .map((label) => `<div class="pt-mock-mobile-menu__item">${label}</div>`)
                   .join("")}
               </div>

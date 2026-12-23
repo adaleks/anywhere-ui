@@ -9,6 +9,7 @@ export default class extends AbstractView {
       { id: "multiple", label: "Multiple", component: "accordion-multiple" },
       { id: "collapsible", label: "Collapsible", component: "accordion-collapsible" },
       { id: "disabled", label: "Disabled", component: "accordion-disabled" },
+      { id: "mobile", label: "Mobile", component: "accordion-mobile" },
     ];
   }
   async getHtml() { return fetch("app/views/Accordion/Accordion.html").then((r) => r.text()); }

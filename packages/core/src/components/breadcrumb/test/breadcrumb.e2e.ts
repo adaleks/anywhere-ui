@@ -77,3 +77,20 @@ test.describe("any-breadcrumb", () => {
     expect(outlined).toEqual(parts.map(() => "rgb(1, 2, 3)"));
   });
 });
+
+test("any-breadcrumb shows the whole trail on desktop", async ({ page }) => {
+  await page.setContent('<any-breadcrumb id="trail"></any-breadcrumb>');
+  await page.evaluate(() => {
+    (document.querySelector("#trail") as any).items = [
+      { label: "Home", url: "#" },
+      { label: "Electronics" },
+      { label: "Computers" },
+      { label: "Laptops" },
+      { label: "ThinkPad" },
+    ];
+  });
+  await expect(page.locator("#trail")).toHaveClass(/hydrated/);
+  await expect(page.locator("#trail .any-breadcrumb-label")).toHaveCount(5);
+  await expect(page.locator("#trail .any-breadcrumb-overflow")).toHaveCount(0);
+  await expect(page.locator("#trail")).toHaveAttribute("data-any-device-mode", "desktop");
+});

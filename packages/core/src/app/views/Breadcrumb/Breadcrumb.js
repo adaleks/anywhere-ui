@@ -40,6 +40,11 @@ export default class extends AbstractView {
         label: "Long trail",
         component: "breadcrumb-examples",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "breadcrumb-mobile",
+      },
     ];
   }
 
