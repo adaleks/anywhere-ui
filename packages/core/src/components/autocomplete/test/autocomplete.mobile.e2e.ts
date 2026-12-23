@@ -142,6 +142,24 @@ test.describe("any-autocomplete mobile", () => {
     await expect(field(page)).toHaveValue("Germany");
   });
 
+  test("keys typed before the open finished are kept", async ({ page }) => {
+    await setup(page);
+    // A slow frame: the search selects its start text a frame after it opens,
+    // and a hardware keyboard can type before that frame.
+    await page.evaluate(() => {
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (callback) => window.setTimeout(() => raf(callback), 300) as any;
+    });
+    await field(page).focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => focusedClass(page)).toContain("any-autocomplete-search-input");
+    await page.keyboard.type("a");
+    await page.waitForTimeout(600);
+    await page.keyboard.type("n");
+    await expect(search(page)).toHaveValue("an");
+    expect(await page.evaluate(() => (window as any).queries)).toEqual(["a", "an"]);
+  });
+
   test("allowCustom commits the typed text with Enter", async ({ page }) => {
     await setup(page, "allow-custom");
     await open(page);
