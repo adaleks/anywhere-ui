@@ -321,11 +321,18 @@ export class AnyAutocomplete {
 
   /**
    * Mobile: the search input takes the focus (its `autofocus` tells the sheet);
-   * the text it starts from is selected, so typing replaces it.
+   * the text it starts from is selected, so typing replaces it. Selecting
+   * waits a frame for the input to render; with a hardware keyboard the user
+   * may have typed by then, and selecting would let the next key replace what
+   * was typed ("an" became "n"), so only the untouched start text is selected.
    */
   private onSearchShowStart() {
     if (!this.isMobile) return;
-    requestAnimationFrame(() => this.searchInput?.select());
+    const startText = this.inputValue;
+    requestAnimationFrame(() => {
+      const input = this.searchInput;
+      if (input && input.value === startText && this.inputValue === startText) input.select();
+    });
   }
 
   /** Mobile: tapping the field opens the search. */
