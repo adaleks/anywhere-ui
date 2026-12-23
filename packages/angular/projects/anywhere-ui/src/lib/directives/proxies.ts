@@ -1592,7 +1592,7 @@ export declare interface AnyTag extends Components.AnyTag {}
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyToast,
-  inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'externalStyles', 'maxWidth', 'position', 'pt', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'deviceMode', 'externalStyles', 'group', 'maxWidth', 'mobileStackLimit', 'position', 'pt', 'unstyled'],
   methods: ['show', 'clear']
 })
 @Component({
@@ -1600,7 +1600,7 @@ export declare interface AnyTag extends Components.AnyTag {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'externalStyles', 'maxWidth', 'position', 'pt', 'unstyled'],
+  inputs: ['anyStyle', 'ariaLabel', 'baseZIndex', 'deviceMode', 'externalStyles', 'group', 'maxWidth', 'mobileStackLimit', 'position', 'pt', 'unstyled'],
 })
 export class AnyToast {
   protected el: HTMLAnyToastElement;

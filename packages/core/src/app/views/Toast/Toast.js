@@ -40,6 +40,11 @@ export default class extends AbstractView {
         label: "Closable",
         component: "toast-examples",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "toast-mobile",
+      },
     ];
   }
 

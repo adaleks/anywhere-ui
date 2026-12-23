@@ -52,4 +52,44 @@ describe("ToastManager", () => {
     vi.advanceTimersByTime(3000);
     expect(manager.snapshot).toHaveLength(0);
   });
+
+  it("pauses and resumes the auto-dismiss timer with the time that was left", () => {
+    vi.useFakeTimers();
+    const manager = new ToastManager();
+    const id = manager.show({ summary: "Held", life: 1000 });
+    vi.advanceTimersByTime(600);
+    manager.pause(id);
+    vi.advanceTimersByTime(5000);
+    expect(manager.snapshot).toHaveLength(1);
+
+    manager.resume(id);
+    vi.advanceTimersByTime(399);
+    expect(manager.snapshot).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+    expect(manager.snapshot).toHaveLength(0);
+  });
+
+  it("ignores pause and resume for sticky or removed messages", () => {
+    vi.useFakeTimers();
+    const manager = new ToastManager();
+    const sticky = manager.show({ summary: "Sticky", life: 0 });
+    manager.pause(sticky);
+    manager.resume(sticky);
+    vi.advanceTimersByTime(10000);
+    expect(manager.snapshot).toHaveLength(1);
+
+    const gone = manager.show({ summary: "Gone", life: 500 });
+    manager.pause(gone);
+    manager.remove(gone);
+    manager.resume(gone);
+    vi.advanceTimersByTime(1000);
+    expect(manager.snapshot.map((message) => message.summary)).toEqual(["Sticky"]);
+  });
+
+  it("keeps the renderer group of a message", () => {
+    const manager = new ToastManager();
+    manager.show({ summary: "Default", life: 0 });
+    manager.show({ summary: "Side", group: "side", life: 0 });
+    expect(manager.snapshot.map((message) => message.group)).toEqual([undefined, "side"]);
+  });
 });

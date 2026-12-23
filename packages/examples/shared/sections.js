@@ -679,10 +679,14 @@ export const SECTIONS = [
     id: "toast",
     title: "Toast",
     tag: "any-toast",
-    description: "Queued notifications from the shared toast store.",
+    description: "Queued notifications from the shared toast store; full-width messages with swipe to dismiss in mobile mode.",
     model: "none",
     events: [],
-    options: [{ key: "position", type: "select", value: "bottom-right", choices: ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"] }],
+    options: [
+      { key: "position", type: "select", value: "bottom-right", choices: ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"] },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+      { key: "mobileStackLimit", type: "number", value: 3, min: 1, max: 6 },
+    ],
   },
 ];
 

@@ -3905,6 +3905,11 @@ export namespace Components {
     }
     /**
      * Toast renders messages shown through the shared `toast` store.
+     * In mobile mode (`deviceMode`) the messages span the screen width at the top
+     * or bottom edge (by `position`), keep clear of the safe areas, have a
+     * touch-sized close button and close with a sideways swipe; at most
+     * `mobileStackLimit` messages are shown at once, so the stack never covers
+     * the page.
      */
     interface AnyToast {
         /**
@@ -3927,17 +3932,30 @@ export namespace Components {
          */
         "clear": () => Promise<void>;
         /**
+          * Presentation: `mobile` shows full-width messages with a touch-sized close button and swipe to dismiss; `desktop` keeps the floating stack and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * Maximum width of each message.
+          * Renders only the messages shown with the same `group` (`toast.show({ group, … })`), so a page can have more than one toast renderer. Without a group it renders the messages that have none.
+         */
+        "group"?: string;
+        /**
+          * Maximum width of each message in desktop mode; mobile messages span the screen width.
           * @default "24rem"
          */
         "maxWidth": string;
         /**
-          * Screen position of the message stack.
+          * Mobile: the most messages shown at once (the newest ones); older messages appear as these close. Their `life` keeps running meanwhile.
+          * @default 3
+         */
+        "mobileStackLimit": number;
+        /**
+          * Screen position of the message stack. In mobile mode the messages span the screen width at the top (`top-*`) or bottom (`bottom-*`) edge.
           * @default "top-right"
          */
         "position": | "top-right"
@@ -3952,7 +3970,7 @@ export namespace Components {
          */
         "pt"?: AnyToastPassThroughOptions;
         /**
-          * Shows a toast and returns its id.
+          * Shows a toast and returns its id. The message goes to this renderer's `group` unless it names its own.
          */
         "show": (message: ToastMessage) => Promise<string>;
         /**
@@ -5114,6 +5132,10 @@ export namespace Components {
          */
         "textId": string;
     }
+    interface ToastMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ToastPositions {
     }
     interface ToggleButtonDemo {
@@ -6128,6 +6150,11 @@ declare global {
     };
     /**
      * Toast renders messages shown through the shared `toast` store.
+     * In mobile mode (`deviceMode`) the messages span the screen width at the top
+     * or bottom edge (by `position`), keep clear of the safe areas, have a
+     * touch-sized close button and close with a sideways swipe; at most
+     * `mobileStackLimit` messages are shown at once, so the stack never covers
+     * the page.
      */
     interface HTMLAnyToastElement extends Components.AnyToast, HTMLStencilElement {
     }
@@ -7422,6 +7449,12 @@ declare global {
         prototype: HTMLToastExamplesElement;
         new (): HTMLToastExamplesElement;
     };
+    interface HTMLToastMobileElement extends Components.ToastMobile, HTMLStencilElement {
+    }
+    var HTMLToastMobileElement: {
+        prototype: HTMLToastMobileElement;
+        new (): HTMLToastMobileElement;
+    };
     interface HTMLToastPositionsElement extends Components.ToastPositions, HTMLStencilElement {
     }
     var HTMLToastPositionsElement: {
@@ -7732,6 +7765,7 @@ declare global {
         "tag-demo": HTMLTagDemoElement;
         "toast-basic": HTMLToastBasicElement;
         "toast-examples": HTMLToastExamplesElement;
+        "toast-mobile": HTMLToastMobileElement;
         "toast-positions": HTMLToastPositionsElement;
         "toggle-button-demo": HTMLToggleButtonDemoElement;
         "toggle-button-mobile": HTMLToggleButtonMobileElement;
@@ -11805,6 +11839,11 @@ declare namespace LocalJSX {
     }
     /**
      * Toast renders messages shown through the shared `toast` store.
+     * In mobile mode (`deviceMode`) the messages span the screen width at the top
+     * or bottom edge (by `position`), keep clear of the safe areas, have a
+     * touch-sized close button and close with a sideways swipe; at most
+     * `mobileStackLimit` messages are shown at once, so the stack never covers
+     * the page.
      */
     interface AnyToast {
         /**
@@ -11823,17 +11862,30 @@ declare namespace LocalJSX {
          */
         "baseZIndex"?: number;
         /**
+          * Presentation: `mobile` shows full-width messages with a touch-sized close button and swipe to dismiss; `desktop` keeps the floating stack and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * Maximum width of each message.
+          * Renders only the messages shown with the same `group` (`toast.show({ group, … })`), so a page can have more than one toast renderer. Without a group it renders the messages that have none.
+         */
+        "group"?: string;
+        /**
+          * Maximum width of each message in desktop mode; mobile messages span the screen width.
           * @default "24rem"
          */
         "maxWidth"?: string;
         /**
-          * Screen position of the message stack.
+          * Mobile: the most messages shown at once (the newest ones); older messages appear as these close. Their `life` keeps running meanwhile.
+          * @default 3
+         */
+        "mobileStackLimit"?: number;
+        /**
+          * Screen position of the message stack. In mobile mode the messages span the screen width at the top (`top-*`) or bottom (`bottom-*`) edge.
           * @default "top-right"
          */
         "position"?: | "top-right"
@@ -13048,6 +13100,10 @@ declare namespace LocalJSX {
          */
         "textId"?: string;
     }
+    interface ToastMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface ToastPositions {
     }
     interface ToggleButtonDemo {
@@ -13799,6 +13855,9 @@ declare namespace LocalJSX {
         "maxWidth": string;
         "baseZIndex": number;
         "ariaLabel": string;
+        "group": string;
+        "mobileStackLimit": number;
+        "deviceMode": DeviceMode;
         "anyStyle": string;
         "unstyled": boolean;
     }
@@ -14537,6 +14596,10 @@ declare namespace LocalJSX {
     interface ToastExamplesAttributes {
         "textId": string;
     }
+    interface ToastMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface ToggleButtonDemoAttributes {
         "textId": string;
         "textTitle": string;
@@ -14809,6 +14872,7 @@ declare namespace LocalJSX {
         "tag-demo": Omit<TagDemo, keyof TagDemoAttributes> & { [K in keyof TagDemo & keyof TagDemoAttributes]?: TagDemo[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `attr:${K}`]?: TagDemoAttributes[K] } & { [K in keyof TagDemo & keyof TagDemoAttributes as `prop:${K}`]?: TagDemo[K] };
         "toast-basic": ToastBasic;
         "toast-examples": Omit<ToastExamples, keyof ToastExamplesAttributes> & { [K in keyof ToastExamples & keyof ToastExamplesAttributes]?: ToastExamples[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `attr:${K}`]?: ToastExamplesAttributes[K] } & { [K in keyof ToastExamples & keyof ToastExamplesAttributes as `prop:${K}`]?: ToastExamples[K] };
+        "toast-mobile": Omit<ToastMobile, keyof ToastMobileAttributes> & { [K in keyof ToastMobile & keyof ToastMobileAttributes]?: ToastMobile[K] } & { [K in keyof ToastMobile & keyof ToastMobileAttributes as `attr:${K}`]?: ToastMobileAttributes[K] } & { [K in keyof ToastMobile & keyof ToastMobileAttributes as `prop:${K}`]?: ToastMobile[K] };
         "toast-positions": ToastPositions;
         "toggle-button-demo": Omit<ToggleButtonDemo, keyof ToggleButtonDemoAttributes> & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes]?: ToggleButtonDemo[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `attr:${K}`]?: ToggleButtonDemoAttributes[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `prop:${K}`]?: ToggleButtonDemo[K] };
         "toggle-button-mobile": Omit<ToggleButtonMobile, keyof ToggleButtonMobileAttributes> & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes]?: ToggleButtonMobile[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `attr:${K}`]?: ToggleButtonMobileAttributes[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `prop:${K}`]?: ToggleButtonMobile[K] };
@@ -15024,6 +15088,11 @@ declare module "@stencil/core" {
             "any-tag": LocalJSX.IntrinsicElements["any-tag"] & JSXBase.HTMLAttributes<HTMLAnyTagElement>;
             /**
              * Toast renders messages shown through the shared `toast` store.
+             * In mobile mode (`deviceMode`) the messages span the screen width at the top
+             * or bottom edge (by `position`), keep clear of the safe areas, have a
+             * touch-sized close button and close with a sideways swipe; at most
+             * `mobileStackLimit` messages are shown at once, so the stack never covers
+             * the page.
              */
             "any-toast": LocalJSX.IntrinsicElements["any-toast"] & JSXBase.HTMLAttributes<HTMLAnyToastElement>;
             /**
@@ -15243,6 +15312,7 @@ declare module "@stencil/core" {
             "tag-demo": LocalJSX.IntrinsicElements["tag-demo"] & JSXBase.HTMLAttributes<HTMLTagDemoElement>;
             "toast-basic": LocalJSX.IntrinsicElements["toast-basic"] & JSXBase.HTMLAttributes<HTMLToastBasicElement>;
             "toast-examples": LocalJSX.IntrinsicElements["toast-examples"] & JSXBase.HTMLAttributes<HTMLToastExamplesElement>;
+            "toast-mobile": LocalJSX.IntrinsicElements["toast-mobile"] & JSXBase.HTMLAttributes<HTMLToastMobileElement>;
             "toast-positions": LocalJSX.IntrinsicElements["toast-positions"] & JSXBase.HTMLAttributes<HTMLToastPositionsElement>;
             "toggle-button-demo": LocalJSX.IntrinsicElements["toggle-button-demo"] & JSXBase.HTMLAttributes<HTMLToggleButtonDemoElement>;
             "toggle-button-mobile": LocalJSX.IntrinsicElements["toggle-button-mobile"] & JSXBase.HTMLAttributes<HTMLToggleButtonMobileElement>;

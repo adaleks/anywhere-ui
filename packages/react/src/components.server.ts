@@ -1197,6 +1197,9 @@ export const AnyToast: StencilReactComponent<AnyToastElement, AnyToastEvents, Co
       maxWidth: 'max-width',
       baseZIndex: 'base-z-index',
       ariaLabel: 'aria-label',
+      group: 'group',
+      mobileStackLimit: 'mobile-stack-limit',
+      deviceMode: 'device-mode',
       anyStyle: 'any-style',
       unstyled: 'unstyled'
     },

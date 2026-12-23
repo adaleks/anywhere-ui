@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T09:51:37",
+  "timestamp": "2026-12-23T12:34:59",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -211,6 +211,7 @@
       "filePath": "src/components/app-showcase/pages/accordion/accordion-mobile/accordion-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "accordion-mobile",
+      "readme": "# accordion-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -27605,7 +27606,7 @@
       "encapsulation": "shadow",
       "tag": "any-toast",
       "readme": "# any-toast\n\n\n",
-      "docs": "Toast renders messages shown through the shared `toast` store.",
+      "docs": "Toast renders messages shown through the shared `toast` store.\n\nIn mobile mode (`deviceMode`) the messages span the screen width at the top\nor bottom edge (by `position`), keep clear of the safe areas, have a\ntouch-sized close button and close with a sideways swipe; at most\n`mobileStackLimit` messages are shown at once, so the stack never covers\nthe page.",
       "docsTags": [
         {
           "name": "part",
@@ -27730,6 +27731,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` shows full-width messages with a touch-sized close\nbutton and swipe to dismiss; `desktop` keeps the floating stack and `auto`\nfollows the viewport and touch input. Inherits the closest ancestor's\n`deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "externalStyles",
           "type": "AnywhereStyle[]",
           "complexType": {
@@ -27765,6 +27805,29 @@
           "setter": false
         },
         {
+          "name": "group",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "group",
+          "reflectToAttr": false,
+          "docs": "Renders only the messages shown with the same `group`\n(`toast.show({ group, … })`), so a page can have more than one toast\nrenderer. Without a group it renders the messages that have none.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "maxWidth",
           "type": "string",
           "complexType": {
@@ -27775,7 +27838,7 @@
           "mutable": false,
           "attr": "max-width",
           "reflectToAttr": false,
-          "docs": "Maximum width of each message.",
+          "docs": "Maximum width of each message in desktop mode; mobile messages span the\nscreen width.",
           "docsTags": [
             {
               "name": "default",
@@ -27794,6 +27857,35 @@
           "setter": false
         },
         {
+          "name": "mobileStackLimit",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "mobile-stack-limit",
+          "reflectToAttr": false,
+          "docs": "Mobile: the most messages shown at once (the newest ones); older\nmessages appear as these close. Their `life` keeps running meanwhile.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "3"
+            }
+          ],
+          "default": "3",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "position",
           "type": "\"bottom-center\" | \"bottom-left\" | \"bottom-right\" | \"top-center\" | \"top-left\" | \"top-right\"",
           "complexType": {
@@ -27804,7 +27896,7 @@
           "mutable": false,
           "attr": "position",
           "reflectToAttr": false,
-          "docs": "Screen position of the message stack.",
+          "docs": "Screen position of the message stack. In mobile mode the messages span\nthe screen width at the top (`top-*`) or bottom (`bottom-*`) edge.",
           "docsTags": [
             {
               "name": "default",
@@ -27968,7 +28060,7 @@
               "docs": ""
             }
           ],
-          "docs": "Shows a toast and returns its id.",
+          "docs": "Shows a toast and returns its id. The message goes to this renderer's\n`group` unless it names its own.",
           "docsTags": []
         }
       ],
@@ -32408,6 +32500,7 @@
       "filePath": "src/components/app-showcase/pages/breadcrumb/breadcrumb-mobile/breadcrumb-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "breadcrumb-mobile",
+      "readme": "# breadcrumb-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -42680,6 +42773,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/toast/toast-mobile/toast-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "toast-mobile",
+      "readme": "# toast-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/toast/toast-positions/toast-positions.tsx",
       "encapsulation": "scoped",
       "tag": "toast-positions",
@@ -43780,7 +43940,7 @@
       "path": "src/components/toast/toast-pt.ts"
     },
     "src/utils/toast.ts::ToastMessage": {
-      "declaration": "export interface ToastMessage {\n  /** Unique id; generated when omitted. */\n  id?: string;\n  severity?: ToastSeverity;\n  summary?: string;\n  detail?: string;\n  /** Auto-dismiss delay in milliseconds. `0` keeps the toast until closed. */\n  life?: number;\n  closable?: boolean;\n}",
+      "declaration": "export interface ToastMessage {\n  /** Unique id; generated when omitted. */\n  id?: string;\n  severity?: ToastSeverity;\n  summary?: string;\n  detail?: string;\n  /** Auto-dismiss delay in milliseconds. `0` keeps the toast until closed. */\n  life?: number;\n  /** Shows the close button and, in mobile mode, lets a sideways swipe dismiss the toast. */\n  closable?: boolean;\n  /**\n   * Renderer group: only an `any-toast` with the same `group` shows the\n   * message. Messages without a group go to the renderers without one.\n   */\n  group?: string;\n}",
       "docstring": "",
       "path": "src/utils/toast.ts"
     },
