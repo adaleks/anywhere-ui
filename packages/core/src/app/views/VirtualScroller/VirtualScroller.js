@@ -20,6 +20,11 @@ export default class extends AbstractView {
         label: "Prepopulated",
         component: "vs-prepopulated",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "vs-mobile",
+      },
     ];
   }
 

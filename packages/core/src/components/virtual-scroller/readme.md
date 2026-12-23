@@ -9,6 +9,11 @@
 
 Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
 
+In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
+scroll to itself (no scroll chaining into the page), and every row is at
+least `--anyTouchTarget` tall; the row height is measured, so `itemSize`
+smaller than that grows to it.
+
 ## Properties
 
 | Property           | Attribute            | Description                                                                                                                                                                                                                                                                                                          | Type                                   | Default     |
@@ -17,6 +22,7 @@ Virtual Scroller renders large collections efficiently by keeping only the visib
 | `contentElemClass` | `content-elem-class` | Class name of the content element where items will be rendered                                                                                                                                                                                                                                                       | `string`                               | `null`      |
 | `contentElemTag`   | `content-elem-tag`   | Tag name of content element whwre items will be rendered                                                                                                                                                                                                                                                             | `string`                               | `"div"`     |
 | `delay`            | `delay`              | Threshold in milliseconds to delay lazy loading during scrolling                                                                                                                                                                                                                                                     | `number`                               | `250`       |
+| `deviceMode`       | `device-mode`        | Presentation: `mobile` uses momentum scrolling contained in the list and touch-sized rows, `desktop` the compact rows and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.                                                            | `"auto" \| "desktop" \| "mobile"`      | `undefined` |
 | `itemElemClass`    | `item-elem-class`    | Class name of the item element                                                                                                                                                                                                                                                                                       | `string`                               | `null`      |
 | `itemSize`         | `item-size`          | Height of an item in the list                                                                                                                                                                                                                                                                                        | `number`                               | `null`      |
 | `itemTag`          | `item-tag`           | Tag name for supporting elements: spacing extra rows, empty-data row. It will be determined by itself once data provided, so it's optional. But if your data is not provided during initialization - it is better to specify this option because otherwise plugin will be unable to correctly render empty-data row. | `string`                               | `"div"`     |

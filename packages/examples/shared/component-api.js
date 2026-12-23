@@ -7959,6 +7959,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -8105,6 +8117,18 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -8396,7 +8420,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:stream",
     "description": "Render very large lists efficiently, with lazy pages.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },
@@ -8456,7 +8480,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:grip-lines",
     "description": "Hierarchical nodes with expand, collapse and selection.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

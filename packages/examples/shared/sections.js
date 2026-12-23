@@ -364,7 +364,7 @@ export const SECTIONS = [
     id: "tree",
     title: "Tree",
     tag: "any-tree",
-    description: "Hierarchical nodes with expansion and checkbox selection.",
+    description: "Hierarchical nodes with expansion and checkbox selection; touch-sized rows and a compact indentation in mobile mode.",
     model: "none",
     events: ["nodeSelect", "nodeExpand", "treeSelectionChange"],
     options: [
@@ -375,6 +375,7 @@ export const SECTIONS = [
       { key: "selectedKeys", type: "json", value: [] },
       { key: "disabled", type: "toggle", value: false },
       { key: "emptyMessage", type: "text", value: "No nodes" },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
       { key: "unstyled", type: "toggle", value: false },
       { key: "styleClass", type: "text", value: "" },
       { key: "anyStyle", type: "json", value: null },
@@ -480,7 +481,7 @@ export const SECTIONS = [
     id: "virtual-scroller",
     title: "VirtualScroller",
     tag: "any-virtual-scroller",
-    description: "Render large lists efficiently.",
+    description: "Render large lists efficiently; momentum scrolling contained in the list and touch-sized rows in mobile mode.",
     model: "none",
     events: [],
     options: [
@@ -493,6 +494,7 @@ export const SECTIONS = [
         value: "180px",
         choices: ["140px", "180px", "240px"],
       },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {

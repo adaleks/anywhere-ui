@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T13:56:53",
+  "timestamp": "2026-12-23T14:58:47",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -29887,8 +29887,25 @@
       "encapsulation": "shadow",
       "tag": "any-tree",
       "readme": "# any-tree\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Tree shows hierarchical data: nodes expand and collapse, and can be\nselected one at a time, several at a time, or with checkboxes.\n\nIn mobile mode (`deviceMode`) the rows, toggles and checkboxes are\ntouch-sized, the indentation is compact so deep levels still fit a 320px\nscreen, and a pressed row gets feedback instead of a hover state.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The tree host."
+        },
+        {
+          "name": "part",
+          "text": "tree - The list of top-level nodes."
+        },
+        {
+          "name": "part",
+          "text": "node - A node (the list item)."
+        },
+        {
+          "name": "part",
+          "text": "nodeContent - The row of a node."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -29902,7 +29919,7 @@
           "mutable": false,
           "attr": "any-style",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Inline style of the host.",
           "docsTags": [
             {
               "name": "default",
@@ -29931,7 +29948,7 @@
           "mutable": false,
           "attr": "checkbox",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Shows a checkbox per node that selects it.",
           "docsTags": [
             {
               "name": "default",
@@ -29950,6 +29967,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses touch-sized rows, toggles and checkboxes with\na compact indentation, `desktop` the compact rows and `auto` follows the\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "complexType": {
@@ -29960,7 +30016,7 @@
           "mutable": false,
           "attr": "disabled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Disables the whole tree: nothing expands, collapses or gets selected.",
           "docsTags": [
             {
               "name": "default",
@@ -29989,7 +30045,7 @@
           "mutable": false,
           "attr": "empty-message",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Text shown when there are no nodes.",
           "docsTags": [
             {
               "name": "default",
@@ -30017,7 +30073,7 @@
           },
           "mutable": true,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Keys (`key`, or `label` without one) of the expanded nodes.",
           "docsTags": [
             {
               "name": "default",
@@ -30052,7 +30108,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "External styles adopted into this component's shadow root.",
           "docsTags": [
             {
               "name": "default",
@@ -30086,7 +30142,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "The nodes to show; a node's `children` are shown when it is expanded.",
           "docsTags": [
             {
               "name": "default",
@@ -30121,7 +30177,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Pass Through options for the tree sections.",
           "docsTags": [
             {
               "name": "default",
@@ -30149,7 +30205,7 @@
           },
           "mutable": true,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Keys of the selected nodes.",
           "docsTags": [
             {
               "name": "default",
@@ -30178,7 +30234,7 @@
           "mutable": false,
           "attr": "selection-mode",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Selection: one node (`single`) or several (`multiple`); none when unset.",
           "docsTags": [
             {
               "name": "default",
@@ -30212,7 +30268,7 @@
           "mutable": false,
           "attr": "style-class",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Style class of the host.",
           "docsTags": [
             {
               "name": "default",
@@ -30241,7 +30297,7 @@
           "mutable": false,
           "attr": "unstyled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
           "docsTags": [
             {
               "name": "default",
@@ -30279,7 +30335,7 @@
           },
           "cancelable": true,
           "composed": false,
-          "docs": "",
+          "docs": "Emitted when a node expands or collapses.",
           "docsTags": []
         },
         {
@@ -30299,7 +30355,7 @@
           },
           "cancelable": true,
           "composed": false,
-          "docs": "",
+          "docs": "Emitted when a node is selected or unselected.",
           "docsTags": []
         },
         {
@@ -30319,14 +30375,37 @@
           },
           "cancelable": true,
           "composed": false,
-          "docs": "",
+          "docs": "Emitted with the selected keys after the selection changes.",
           "docsTags": []
         }
       ],
       "listeners": [],
-      "styles": [],
+      "styles": [
+        {
+          "name": "--any-tree-indent",
+          "annotation": "prop",
+          "docs": "Indentation per level."
+        }
+      ],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "node",
+          "docs": "A node (the list item)."
+        },
+        {
+          "name": "nodeContent",
+          "docs": "The row of a node."
+        },
+        {
+          "name": "root",
+          "docs": "The tree host."
+        },
+        {
+          "name": "tree",
+          "docs": "The list of top-level nodes."
+        }
+      ],
       "states": [],
       "dependents": [],
       "dependencies": [
@@ -30343,7 +30422,7 @@
       "encapsulation": "scoped",
       "tag": "any-virtual-scroller",
       "readme": "# any-virtual-scroller\r\n\r\n\r\n\r",
-      "docs": "Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.",
+      "docs": "Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.\r\n\r\nIn mobile mode (`deviceMode`) the list scrolls with momentum and keeps its\r\nscroll to itself (no scroll chaining into the page), and every row is at\r\nleast `--anyTouchTarget` tall; the row height is measured, so `itemSize`\r\nsmaller than that grows to it.",
       "docsTags": [
         {
           "name": "slot",
@@ -30476,6 +30555,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses momentum scrolling contained in the list and\r\ntouch-sized rows, `desktop` the compact rows and `auto` follows the\r\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\r\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -44027,6 +44145,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/tree/tree-mobile/tree-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "tree-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/tree/tree-selection/tree-selection.tsx",
       "encapsulation": "scoped",
       "tag": "tree-selection",
@@ -44098,6 +44282,72 @@
       "encapsulation": "scoped",
       "tag": "vs-lazy",
       "readme": "# vs-lazy\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/virtual-scroller/vs-mobile/vs-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "vs-mobile",
       "docs": "",
       "docsTags": [],
       "usage": {},

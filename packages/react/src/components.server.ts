@@ -1289,6 +1289,7 @@ export const AnyTree: StencilReactComponent<AnyTreeElement, AnyTreeEvents, Compo
       checkbox: 'checkbox',
       disabled: 'disabled',
       emptyMessage: 'empty-message',
+      deviceMode: 'device-mode',
       anyStyle: 'any-style',
       styleClass: 'style-class',
       unstyled: 'unstyled'

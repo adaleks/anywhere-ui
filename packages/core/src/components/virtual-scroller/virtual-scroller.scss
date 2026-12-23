@@ -21,6 +21,16 @@
   }
 }
 
+// Mobile: momentum scrolling that stays in the list (no scroll chaining into
+// the page). The touch-sized row height is inline on the rows (see
+// rowMinHeight), which Clusterize inserts outside the scoped styles.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-virtualscroller-scroll {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 :host(.any-unstyled) {
   all: revert;
   box-sizing: border-box;

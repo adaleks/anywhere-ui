@@ -9,6 +9,7 @@
     rowsPerPage,
     itemTag,
     itemElemClass,
+    deviceMode,
     itemTemplate = "#=item.label#",
     children,
     ...rest
@@ -17,7 +18,7 @@
 
 <AnyElement
   tag="any-virtual-scroller"
-  props={{ items, itemSize, scrollerHeight, lazy, rowsPerPage, itemTag, itemElemClass }}
+  props={{ items, itemSize, scrollerHeight, lazy, rowsPerPage, itemTag, itemElemClass, deviceMode }}
   {...rest}
 >
   {#if children}

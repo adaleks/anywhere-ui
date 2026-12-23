@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.tree-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tree-mobile__tree {
+  width: min(100%, 22rem);
+}
+
+.tree-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+  overflow-wrap: anywhere;
+}

@@ -81,3 +81,52 @@
         display: none;
     }
 }
+
+// Mobile demo (vs-mobile): contact rows. Clusterize renders the rows from the
+// item template outside the demo's scoped styles, so they are styled here.
+.contact {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.75rem;
+  align-content: center;
+  height: 100%;
+  padding: 0.375rem 0.875rem;
+  box-sizing: border-box;
+  color: var(--text-color);
+}
+
+.contact__avatar {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary-color) 16%, transparent);
+  color: var(--primary-color);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.contact__name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__phone {
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.contact--loading .contact__avatar {
+  background: var(--surface-hover);
+}
+
+.contact--loading .contact__name {
+  color: var(--text-color-secondary);
+  font-weight: 400;
+}
