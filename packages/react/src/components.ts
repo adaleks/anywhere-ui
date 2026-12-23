@@ -52,7 +52,7 @@ import { AnyToggleButton as AnyToggleButtonElement, defineCustomElement as defin
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyAccordionEvents = NonNullable<unknown>;
@@ -700,14 +700,18 @@ export const AnyTabPanel: StencilReactComponent<AnyTabPanelElement, AnyTabPanelE
     defineCustomElement: defineAnyTabPanel,
 });
 
-export type AnyTabViewEvents = NonNullable<unknown>;
+export type AnyTabViewEvents = {
+  onAOnTabChange: EventName<AnyTabViewCustomEvent<TabViewChangeEvent>>
+};
 
 export const AnyTabView: StencilReactComponent<AnyTabViewElement, AnyTabViewEvents, Components.AnyTabView> = /*@__PURE__*/ createComponent<AnyTabViewElement, AnyTabViewEvents, Components.AnyTabView>({
     tagName: 'any-tab-view',
     elementClass: AnyTabViewElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
-    events: {} as AnyTabViewEvents,
+    events: {
+      onAOnTabChange: 'aOnTabChange'
+    } as AnyTabViewEvents,
     defineCustomElement: defineAnyTabView,
 });
 

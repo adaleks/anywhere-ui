@@ -51,6 +51,15 @@ application-shell components added in 0.7.0.
 | Focus | the selected item remains in the roving focus order |
 | Disabled | `disabled` and `aria-disabled` on items |
 
+## TabView
+
+| Aspect | Contract |
+| --- | --- |
+| Roles | `tablist`; each tab is `tab` with `aria-selected`, a disabled tab has `aria-disabled` |
+| Focus | the tab list is one tab stop (roving `tabindex`): the active tab, or the first enabled one |
+| Keyboard | Arrow Left/Right move to the previous/next enabled tab and open it (wrapping), Home/End to the first/last; Enter and Space open the focused tab |
+| Mobile | touch-sized tabs; the tab list scrolls sideways and keeps the active tab in view; with `swipeable` a sideways swipe on the panels opens the next or previous tab, vertical scrolling is never blocked |
+
 ## Breadcrumb
 
 | Aspect | Contract |

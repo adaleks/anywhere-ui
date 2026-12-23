@@ -99,8 +99,9 @@
           transition: box-shadow var(--transitionDuration);
           margin: var(--tabviewHeaderMargin);
 
+          // a keyboard focus ring; a tap or a click opens the tab without one
           &:not(.any-disabled) {
-            &:focus {
+            &:focus-visible {
               outline: var(--focusOutline);
               outline-offset: var(--focusOutlineOffset);
               box-shadow: inset var(--focusShadow);
@@ -162,5 +163,69 @@
       border-bottom-right-radius: var(--borderRadius);
       border-bottom-left-radius: var(--borderRadius);
     }
+  }
+}
+// Mobile: touch-sized tabs in a tab list that scrolls sideways; the ends where
+// tabs are cut off fade out, so a phone shows that there is more to scroll.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-tabview-nav-content {
+    --any-tabview-fade-start: 0px;
+    --any-tabview-fade-end: 0px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--any-tabview-fade-start),
+      #000 calc(100% - var(--any-tabview-fade-end)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--any-tabview-fade-start),
+      #000 calc(100% - var(--any-tabview-fade-end)),
+      transparent 100%
+    );
+    // a sideways pan scrolls the tabs, a vertical one the page
+    touch-action: pan-x pan-y;
+  }
+
+  .any-tabview-fade-start .any-tabview-nav-content {
+    --any-tabview-fade-start: 1.5rem;
+  }
+
+  .any-tabview-fade-end .any-tabview-nav-content {
+    --any-tabview-fade-end: 1.5rem;
+  }
+
+  .any-tabview .any-tabview-nav li {
+    flex: 0 0 auto;
+
+    .any-tabview-nav-link {
+      min-height: var(--anyTouchTarget, 2.75rem);
+      font-size: 1rem;
+    }
+  }
+
+  // the panels claim sideways moves only; vertical scrolling and pinch zoom stay
+  .any-tabview-swipeable {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host .any-tabview-nav-content {
+    scroll-behavior: auto;
+  }
+}
+
+:host(.any-unstyled) {
+  .any-tabview .any-tabview-nav,
+  .any-tabview .any-tabview-nav li .any-tabview-nav-link,
+  .any-tabview .any-tabview-panels {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
   }
 }

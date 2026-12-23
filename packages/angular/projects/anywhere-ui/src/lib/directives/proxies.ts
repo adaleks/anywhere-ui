@@ -1532,17 +1532,19 @@ export declare interface AnyTabPanel extends Components.AnyTabPanel {}
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyTabView,
-  inputs: ['activeIndex', 'anyStyle', 'externalStyles', 'pt', 'styleClass', 'unstyled']
+  inputs: ['activeIndex', 'anyStyle', 'deviceMode', 'externalStyles', 'pt', 'styleClass', 'swipeable', 'unstyled']
 })
 @Component({
   selector: 'any-tab-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['activeIndex', 'anyStyle', 'externalStyles', 'pt', 'styleClass', 'unstyled'],
+  inputs: ['activeIndex', 'anyStyle', 'deviceMode', 'externalStyles', 'pt', 'styleClass', 'swipeable', 'unstyled'],
+  outputs: ['aOnTabChange'],
 })
 export class AnyTabView {
   protected el: HTMLAnyTabViewElement;
+  @Output() aOnTabChange = new EventEmitter<AnyTabViewCustomEvent<IAnyTabViewTabViewChangeEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1550,7 +1552,16 @@ export class AnyTabView {
 }
 
 
-export declare interface AnyTabView extends Components.AnyTabView {}
+import type { AnyTabViewCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { TabViewChangeEvent as IAnyTabViewTabViewChangeEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyTabView extends Components.AnyTabView {
+  /**
+   * Emitted when the user opens a tab (a click, the keyboard or a swipe); not
+when `activeIndex` is set from code.
+   */
+  aOnTabChange: EventEmitter<AnyTabViewCustomEvent<IAnyTabViewTabViewChangeEvent>>;
+}
 
 
 @ProxyCmp({

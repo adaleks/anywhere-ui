@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T21:09:29",
+  "timestamp": "2026-12-22T22:49:54",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -26567,8 +26567,37 @@
       "encapsulation": "shadow",
       "tag": "any-tab-view",
       "readme": "# any-tab-view\r\n\r\n\r\n\r",
-      "docs": "",
-      "docsTags": [],
+      "docs": "TabView groups content into tabs: each `any-tab-panel` child is a tab, its\n`header` the tab title. The tab list follows the WAI-ARIA tabs pattern: it\nis one tab stop, Arrow Left/Right (skipping disabled tabs), Home and End\nmove to a tab and open it, Enter and Space open the focused tab.\nIn mobile mode (`deviceMode`) the tabs are touch-sized, the tab list scrolls\nsideways with fade edges where tabs are cut off, the active tab is scrolled\ninto view, and `swipeable` lets a sideways swipe on the panels move to the\nnext or previous tab without blocking vertical scrolling.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- The `any-tab-panel` elements."
+        },
+        {
+          "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "nav - The tab navigation list."
+        },
+        {
+          "name": "part",
+          "text": "tab - A tab list item."
+        },
+        {
+          "name": "part",
+          "text": "navLink - The clickable tab."
+        },
+        {
+          "name": "part",
+          "text": "title - The tab title."
+        },
+        {
+          "name": "part",
+          "text": "panel - The panels container."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -26625,6 +26654,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` uses touch-sized tabs, a tab list\nthat scrolls sideways with fade edges and keeps the active tab in view, and\nhonours `swipeable`; `desktop` keeps the compact tabs and `auto` follows the\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -26729,6 +26797,35 @@
           "setter": false
         },
         {
+          "name": "swipeable",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "swipeable",
+          "reflectToAttr": false,
+          "docs": "Mobile: a sideways swipe on the panels moves to the next or previous\nenabled tab. Vertical scrolling keeps working (the panels only claim\nsideways moves), and a swipe that starts inside a sideways scrolling\nelement is left to that element.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -26759,19 +26856,64 @@
         }
       ],
       "methods": [],
-      "events": [],
+      "events": [
+        {
+          "event": "aOnTabChange",
+          "detail": "TabViewChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "TabViewChangeEvent",
+            "resolved": "TabViewChangeEvent",
+            "references": {
+              "TabViewChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tab-view/tab-view.tsx",
+                "id": "src/components/tab-view/tab-view.tsx::TabViewChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the user opens a tab (a click, the keyboard or a swipe); not\nwhen `activeIndex` is set from code.",
+          "docsTags": []
+        }
+      ],
       "listeners": [],
       "styles": [],
       "slots": [
         {
           "name": "",
-          "docs": "The default slot"
+          "docs": "The `any-tab-panel` elements."
         }
       ],
       "parts": [
         {
           "name": "any-ink",
           "docs": ""
+        },
+        {
+          "name": "nav",
+          "docs": "The tab navigation list."
+        },
+        {
+          "name": "navLink",
+          "docs": "The clickable tab."
+        },
+        {
+          "name": "panel",
+          "docs": "The panels container."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        },
+        {
+          "name": "tab",
+          "docs": "A tab list item."
+        },
+        {
+          "name": "title",
+          "docs": "The tab title."
         }
       ],
       "states": [],
@@ -41918,6 +42060,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/tab-view/tab-view-mobile/tab-view-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "tab-view-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/tab-view/tab-view-programmatic/tab-view-programmatic.tsx",
       "encapsulation": "scoped",
       "tag": "tab-view-programmatic",
@@ -43021,6 +43229,16 @@
       "docstring": "",
       "path": "src/components/slider/slider.tsx"
     },
+    "src/components/tab-view/tab-view-pt.ts::AnyTabViewPassThroughOptions": {
+      "declaration": "export interface AnyTabViewPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The tab navigation list. */\n  nav?: PTSection;\n  /** A tab list item. */\n  tab?: PTSection;\n  /** The clickable tab link. */\n  navLink?: PTSection;\n  /** The tab title. */\n  title?: PTSection;\n  /** The panels container. */\n  panel?: PTSection;\n}",
+      "docstring": "Pass Through options for the tab view.",
+      "path": "src/components/tab-view/tab-view-pt.ts"
+    },
+    "src/components/tab-view/tab-view.tsx::TabViewChangeEvent": {
+      "declaration": "export interface TabViewChangeEvent {\n  /** Index of the tab that became active. */\n  index: number;\n  /** The click, key or touch event that activated it. */\n  originalEvent?: Event;\n}",
+      "docstring": "Detail of `aOnTabChange`.",
+      "path": "src/components/tab-view/tab-view.tsx"
+    },
     "src/components/tree/tree.tsx::TreeNode": {
       "declaration": "export interface TreeNode {\n  key?: string | number;\n  label: string;\n  icon?: string;\n  children?: TreeNode[];\n  disabled?: boolean;\n  leaf?: boolean;\n}",
       "docstring": "",
@@ -43195,11 +43413,6 @@
       "declaration": "export interface AnySkeletonPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  shape?: PTSection;\n}",
       "docstring": "",
       "path": "src/components/skeleton/skeleton-pt.ts"
-    },
-    "src/components/tab-view/tab-view-pt.ts::AnyTabViewPassThroughOptions": {
-      "declaration": "export interface AnyTabViewPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The tab navigation list. */\n  nav?: PTSection;\n  /** A tab list item. */\n  tab?: PTSection;\n  /** The clickable tab link. */\n  navLink?: PTSection;\n  /** The tab title. */\n  title?: PTSection;\n  /** The panels container. */\n  panel?: PTSection;\n}",
-      "docstring": "Pass Through options for the tab view.",
-      "path": "src/components/tab-view/tab-view-pt.ts"
     },
     "src/components/tag/tag-pt.ts::AnyTagPassThroughOptions": {
       "declaration": "export interface AnyTagPassThroughOptions extends PTOptions {\n  /** The tag element. */\n  root?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The value or the slotted content. */\n  label?: PTSection;\n}",

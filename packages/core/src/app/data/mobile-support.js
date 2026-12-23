@@ -102,7 +102,7 @@ export const MOBILE_SUPPORT = [
   },
   { tag: "any-breadcrumb", status: "planned", milestone: "0.12.0", sections: [] },
   { tag: "any-toast", status: "planned", milestone: "0.12.0", sections: [] },
-  { tag: "any-tab-view", status: "planned", milestone: "0.12.0", sections: [] },
+  { tag: "any-tab-view", status: "supported", milestone: "0.12.0", issue: 326, sections: [] },
   { tag: "any-accordion", status: "planned", milestone: "0.12.0", sections: [] },
   { tag: "any-paginator", status: "planned", milestone: "0.12.0", sections: [] },
   { tag: "any-data-table", status: "planned", milestone: "0.12.0", sections: [] },
