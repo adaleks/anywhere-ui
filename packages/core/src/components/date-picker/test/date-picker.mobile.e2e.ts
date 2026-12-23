@@ -274,6 +274,9 @@ test.describe("any-date-picker mobile", () => {
 
   test("an inline calendar gets touch-sized days and keeps its own footer", async ({ page }) => {
     await setup(page, "inline");
+    // The value arrives after the first render: tap only once the calendar shows its
+    // month, or the tap lands on the month shown before (today's) on a slow frame.
+    await expect(title(page)).toContainText("2024");
     // poll: the mobile styles apply once the device mode reaches the inline panel
     await expect.poll(async () => (await day(page, 15).boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(TOUCH_TARGET);
     await expect(page.locator("#date .any-date-picker-panel .any-date-picker-footer")).toHaveCount(1);

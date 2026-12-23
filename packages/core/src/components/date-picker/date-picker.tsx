@@ -893,14 +893,22 @@ export class DatePicker {
       target.focus();
       return true;
     };
-    if (focus()) return;
-    window.setTimeout(() => {
-      // The user may already have moved on with the arrow keys: keep that.
-      const active = this.element.shadowRoot?.activeElement as HTMLElement;
-      if (active?.matches?.(".any-date-picker-grid-item, [data-date]")) return;
-      focus();
-    }, 120);
+    focus();
   }
+
+  /**
+   * The popup panel can only take the focus once the overlay shows it, which
+   * takes as many frames as the device needs (a fixed delay lost the focus on a
+   * slow one), so the open focus waits for the overlay's show events. Events
+   * from overlays nested in the panel are ignored; a day the user already
+   * reached with the arrow keys keeps the focus.
+   */
+  private onOverlayShow = (event: CustomEvent) => {
+    if (event.target !== event.currentTarget || !this.visible) return;
+    const active = this.element.shadowRoot?.activeElement as HTMLElement;
+    if (active?.matches?.(".any-date-picker-grid-item, [data-date]")) return;
+    this.focusFocusedDay();
+  };
 
   private moveFocusedDay(date: Date, days = 0, months = 0) {
     let target = months
@@ -1656,6 +1664,8 @@ export class DatePicker {
             pt={this.isMobile ? this.sheetPT() : undefined}
             unstyled={this.isMobile ? this.isUnstyled : undefined}
             onAOnDismiss={() => this.close()}
+            onAOnShowStart={this.onOverlayShow}
+            onAOnShow={this.onOverlayShow}
           >
             {this.renderPanel()}
             {this.inSheet() && this.renderSheetFooter()}
