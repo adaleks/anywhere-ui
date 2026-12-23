@@ -359,7 +359,7 @@ export const SECTIONS = [
   { id: "skeleton", title: "Skeleton", tag: "any-skeleton", description: "Loading placeholders.", model: "none", events: [], options: [{ key: "width", type: "text", value: "100%" }, { key: "height", type: "text", value: "1rem" }, { key: "shape", type: "select", value: "rectangle", choices: ["rectangle", "circle", "text"] }, { key: "animation", type: "select", value: "pulse", choices: ["shimmer", "wave", "pulse", "none"] }, { key: "borderRadius", type: "text", value: "" }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   { id: "progress-bar", title: "ProgressBar", tag: "any-progress-bar", description: "Determinate and indeterminate progress.", model: "none", events: [], options: [{ key: "value", type: "number", value: 65, min: 0, max: 100 }, { key: "max", type: "number", value: 100, min: 1, max: 1000 }, { key: "mode", type: "select", value: "determinate", choices: ["determinate", "indeterminate"] }, { key: "showValue", type: "toggle", value: true }, { key: "striped", type: "toggle", value: false }, { key: "animated", type: "toggle", value: false }, { key: "label", type: "text", value: "Uploading" }, { key: "unit", type: "text", value: "%" }, { key: "respectReducedMotion", type: "toggle", value: false }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   { id: "confirm-dialog", title: "ConfirmDialog", tag: "any-confirm-dialog", description: "Confirmation dialog with accept and reject actions.", model: "none", events: ["accept", "reject", "visibleChange"], options: [{ key: "header", type: "text", value: "Delete project" }, { key: "message", type: "text", value: "This cannot be undone." }, { key: "acceptLabel", type: "text", value: "Accept" }, { key: "rejectLabel", type: "text", value: "Cancel" }, { key: "visible", type: "toggle", value: false }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
-  { id: "accordion", title: "Accordion", tag: "any-accordion", description: "Collapsible panels.", model: "none", events: ["aOnToggle"], options: [{ key: "multiple", type: "toggle", value: false }, { key: "collapsible", type: "toggle", value: true }, { key: "disabled", type: "toggle", value: false }, { key: "activeIndex", type: "number", value: 0, min: -1, max: 6 }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
+  { id: "accordion", title: "Accordion", tag: "any-accordion", description: "Collapsible panels; touch-sized headers and pressed feedback in mobile mode.", model: "none", events: ["aOnToggle"], options: [{ key: "multiple", type: "toggle", value: false }, { key: "collapsible", type: "toggle", value: true }, { key: "disabled", type: "toggle", value: false }, { key: "activeIndex", type: "number", value: 0, min: -1, max: 6 }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   {
     id: "tree",
     title: "Tree",
@@ -652,10 +652,15 @@ export const SECTIONS = [
     id: "breadcrumb",
     title: "Breadcrumb",
     tag: "any-breadcrumb",
-    description: "Current location trail with current-page semantics.",
+    description: "Current location trail with current-page semantics; one line with the middle items in an overflow sheet in mobile mode.",
     model: "none",
     events: ["aOnItemSelect"],
-    options: [{ key: "items", type: "json", value: [{ label: "Home", url: "/" }, { label: "Components" }, { label: "Breadcrumb" }] }, { key: "separator", type: "text", value: "/" }],
+    options: [
+      { key: "items", type: "json", value: [{ label: "Home", url: "/" }, { label: "Components" }, { label: "Navigation" }, { label: "Breadcrumb" }] },
+      { key: "separator", type: "text", value: "/" },
+      { key: "overflowLabel", type: "text", value: "More pages" },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+    ],
   },
   {
     id: "contextmenu",

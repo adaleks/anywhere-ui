@@ -1930,6 +1930,46 @@
   inset: auto 0 0;
 }
 
+// a breadcrumb on a phone: one line, the middle items behind the overflow button
+.pt-mock-breadcrumb--mobile {
+  padding: 0.25rem 0.5rem;
+
+  .pt-mock-breadcrumb__list {
+    flex-wrap: nowrap;
+  }
+
+  .pt-mock-breadcrumb__item {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 35%;
+  }
+
+  .pt-mock-breadcrumb__item--current {
+    flex: 0 1 auto;
+    max-width: none;
+    font-weight: 650;
+  }
+
+  .pt-mock-breadcrumb__link {
+    display: block;
+    overflow: hidden;
+    min-width: 0;
+    padding: 0.6rem 0.3rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.pt-mock-breadcrumb__overflow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--border-radius);
+  font-size: 1.1rem;
+}
+
 // the row under the finger that opened the context menu
 .pt-mock-mobile-menu__item--pressed {
   background: var(--surface-hover, rgba(127, 127, 127, 0.14));

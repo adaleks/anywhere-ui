@@ -1,10 +1,107 @@
+@import "../../themes/anywhere.globals.scss";
+
 :host { display: block; }
+
 .any-accordion-panel { border-bottom: 1px solid var(--surface-border); }
-.any-accordion-header { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0.8rem 1rem; border: 0; background: transparent; color: var(--text-color); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
-.any-accordion-header:hover { background: var(--surface-hover); }
-.any-accordion-header:disabled { opacity: 0.5; cursor: default; }
-.any-accordion-icon { color: var(--text-color-secondary); font-size: 1.1rem; }
+
+.any-accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled { opacity: 0.5; cursor: default; }
+}
+
+// hover only where a pointer can hover: a tap must not leave a hover state behind
+@media (hover: hover) {
+  .any-accordion-header:not(:disabled):hover { background: var(--surface-hover); }
+}
+
+.any-accordion-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color-secondary);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+// the content grows from 0 to its height; it clips while it moves and shows
+// overflowing children (popups, focus rings) once it has settled
+.any-accordion-content-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.any-accordion-panel-open > .any-accordion-content-wrapper {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 200ms ease,
+    visibility 0s;
+}
+
+.any-accordion-content-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.any-accordion-panel-settled .any-accordion-content-clip { overflow: visible; }
+
 .any-accordion-content { padding: 0 1rem 0.9rem; color: var(--text-color); }
-.any-accordion-content[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .any-accordion-content-wrapper,
+  .any-accordion-panel-open > .any-accordion-content-wrapper {
+    transition: none;
+  }
+}
+
+// Mobile presentation (deviceMode): touch-sized headers and toggle icon, pressed
+// feedback instead of a hover state.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-accordion-header {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    -webkit-tap-highlight-color: transparent;
+
+    &:not(:disabled):active { background: var(--surface-hover); }
+  }
+
+  .any-accordion-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.35rem;
+  }
+
+  .any-accordion-content { padding: 0 1rem 1rem; }
+}
+
+// the accordion draws the outer border: the last panel needs no bottom line
+:host(:last-of-type) .any-accordion-panel { border-bottom: 0; }
+
 :host(.any-unstyled) .any-accordion-panel { border: 0; }
+:host(.any-unstyled) .any-accordion-header { padding: 0; gap: 0; }
 :host(.any-unstyled) .any-accordion-header:hover { background: transparent; }
+:host(.any-unstyled) .any-accordion-content { padding: 0; }

@@ -11,6 +11,7 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
     onAOnToggle,
     children,
     ...rest
@@ -33,6 +34,7 @@
     pt,
     unstyled,
     externalStyles,
+    deviceMode,
   }}
   {events}
   {...rest}

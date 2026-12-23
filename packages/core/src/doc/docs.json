@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T22:49:54",
+  "timestamp": "2026-12-23T09:51:37",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -208,6 +208,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/accordion/accordion-mobile/accordion-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "accordion-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/accordion/accordion-multiple/accordion-multiple.tsx",
       "encapsulation": "scoped",
       "tag": "accordion-multiple",
@@ -279,8 +345,17 @@
       "encapsulation": "shadow",
       "tag": "any-accordion",
       "readme": "# any-accordion-panel\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Accordion groups content into collapsible panels: each `any-accordion-panel`\nchild is a panel with a header button. The headers follow the WAI-ARIA\naccordion pattern (`aria-expanded`, `aria-controls`, a labelled `region`);\nArrow Up/Down move between the headers, Home and End to the first and last.\nThe accordion's `pt`, `unstyled`, `disabled` and `deviceMode` reach every\npanel that does not set its own.\n\nIn mobile mode (`deviceMode`) the headers and the toggle icon are\ntouch-sized and give pressed feedback instead of a hover state. Panels open\nand close with a height animation, turned off under reduced motion.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- `any-accordion-panel` elements."
+        },
+        {
+          "name": "part",
+          "text": "root - The host element."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -294,7 +369,7 @@
           "mutable": true,
           "attr": "active-index",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Index of the open panel, `-1` when none is open. With `multiple`, the\nfirst open panel. Updated when a header toggles a panel.",
           "docsTags": [
             {
               "name": "default",
@@ -323,7 +398,7 @@
           "mutable": false,
           "attr": "any-style",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Inline style of the accordion.",
           "docsTags": [
             {
               "name": "default",
@@ -352,7 +427,7 @@
           "mutable": false,
           "attr": "collapsible",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Lets a header close its open panel, so no panel is open. Without it one\npanel always stays open (when `multiple` is off).",
           "docsTags": [
             {
               "name": "default",
@@ -371,6 +446,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` uses touch-sized headers and\ntoggle icons with pressed feedback instead of a hover state; `desktop`\nkeeps the compact headers and `auto` follows the viewport and touch input.\nThe panels inherit it. Inherits the closest ancestor's `deviceMode`, then\nthe global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "complexType": {
@@ -381,7 +495,7 @@
           "mutable": false,
           "attr": "disabled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Disables every panel: the headers cannot be focused or toggled.",
           "docsTags": [
             {
               "name": "default",
@@ -416,7 +530,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "External styles adopted into this component's shadow root.",
           "docsTags": [
             {
               "name": "default",
@@ -445,7 +559,7 @@
           "mutable": false,
           "attr": "multiple",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Lets several panels be open at once. A header then toggles only its own\npanel.",
           "docsTags": [
             {
               "name": "default",
@@ -480,7 +594,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Pass Through options for the accordion sections. The panel sections\n(`panel`, `header`, `title`, `toggleIcon`, `content`) apply to every panel\nwithout its own `pt`.",
           "docsTags": [
             {
               "name": "default",
@@ -509,7 +623,7 @@
           "mutable": false,
           "attr": "style-class",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Style class of the accordion.",
           "docsTags": [
             {
               "name": "default",
@@ -538,7 +652,7 @@
           "mutable": false,
           "attr": "unstyled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Removes the default styles of the accordion and its panels. Falls back to\nthe global `unstyled` config.",
           "docsTags": [
             {
               "name": "default",
@@ -564,16 +678,26 @@
           "event": "aOnToggle",
           "capture": false,
           "passive": false
+        },
+        {
+          "event": "keydown",
+          "capture": false,
+          "passive": false
         }
       ],
       "styles": [],
       "slots": [
         {
           "name": "",
-          "docs": "The default slot"
+          "docs": "`any-accordion-panel` elements."
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "root",
+          "docs": "The host element."
+        }
+      ],
       "states": [],
       "dependents": [],
       "dependencies": [],
@@ -584,8 +708,37 @@
       "encapsulation": "shadow",
       "tag": "any-accordion-panel",
       "readme": "# any-accordion-panel\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "A panel of `any-accordion`: a header button that toggles the panel and its\ncontent. Without its own `pt`, `unstyled` or `deviceMode` it uses the\naccordion's, and the accordion's `disabled` disables it too.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- The panel content."
+        },
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "panel - The panel wrapper."
+        },
+        {
+          "name": "part",
+          "text": "header - The header button."
+        },
+        {
+          "name": "part",
+          "text": "title - The header title."
+        },
+        {
+          "name": "part",
+          "text": "toggleIcon - The expand indicator."
+        },
+        {
+          "name": "part",
+          "text": "content - The panel content."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -599,7 +752,7 @@
           "mutable": false,
           "attr": "any-style",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Inline style of the panel.",
           "docsTags": [
             {
               "name": "default",
@@ -618,6 +771,45 @@
           "setter": false
         },
         {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation of the header (touch-sized in `mobile`).\nInherits the accordion's `deviceMode`, then the global `deviceMode`\nconfig.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "disabled",
           "type": "boolean",
           "complexType": {
@@ -628,7 +820,7 @@
           "mutable": false,
           "attr": "disabled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Disables the panel: its header cannot be focused or toggled.",
           "docsTags": [
             {
               "name": "default",
@@ -663,7 +855,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "External styles adopted into this component's shadow root.",
           "docsTags": [
             {
               "name": "default",
@@ -692,7 +884,7 @@
           "mutable": false,
           "attr": "header",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Title shown in the header button.",
           "docsTags": [
             {
               "name": "default",
@@ -727,7 +919,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Pass Through options for the panel sections. Falls back to the accordion's\n`pt`.",
           "docsTags": [
             {
               "name": "default",
@@ -756,7 +948,7 @@
           "mutable": true,
           "attr": "selected",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Whether the panel is open. The accordion sets it from `activeIndex`.",
           "docsTags": [
             {
               "name": "default",
@@ -785,7 +977,7 @@
           "mutable": false,
           "attr": "style-class",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Style class of the panel.",
           "docsTags": [
             {
               "name": "default",
@@ -814,7 +1006,7 @@
           "mutable": false,
           "attr": "unstyled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Removes the default styles. Falls back to the accordion's `unstyled`, then\nthe global `unstyled` config.",
           "docsTags": [
             {
               "name": "default",
@@ -851,7 +1043,7 @@
           },
           "cancelable": true,
           "composed": true,
-          "docs": "",
+          "docs": "Emitted when the header is activated; the accordion opens or closes the\npanel.",
           "docsTags": []
         }
       ],
@@ -860,29 +1052,33 @@
       "slots": [
         {
           "name": "",
-          "docs": "The default slot"
+          "docs": "The panel content."
         }
       ],
       "parts": [
         {
           "name": "content",
-          "docs": ""
+          "docs": "The panel content."
         },
         {
           "name": "header",
-          "docs": ""
+          "docs": "The header button."
         },
         {
           "name": "panel",
-          "docs": ""
+          "docs": "The panel wrapper."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
         },
         {
           "name": "title",
-          "docs": ""
+          "docs": "The header title."
         },
         {
           "name": "toggleIcon",
-          "docs": ""
+          "docs": "The expand indicator."
         }
       ],
       "states": [],
@@ -2469,7 +2665,7 @@
       "encapsulation": "shadow",
       "tag": "any-breadcrumb",
       "readme": "# any-breadcrumb\n\n\n",
-      "docs": "Breadcrumb displays the current page location in a hierarchy.",
+      "docs": "Breadcrumb displays the current page location in a hierarchy.\n\nIn mobile mode (`deviceMode`) the trail stays on one line: with more than\nthree items the middle ones collapse into an overflow button that lists\nthem in a bottom sheet, long labels are truncated, and the links are\ntouch-sized.",
       "docsTags": [
         {
           "name": "part",
@@ -2498,6 +2694,10 @@
         {
           "name": "part",
           "text": "label - The label."
+        },
+        {
+          "name": "part",
+          "text": "overflow - Mobile: the button that opens the collapsed middle items."
         }
       ],
       "usage": {},
@@ -2556,6 +2756,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` keeps the trail on one line,\ncollapses the middle items into an overflow button with a bottom sheet\n(when there are more than three), truncates long labels and uses\ntouch-sized links; `desktop` shows every item and `auto` follows the\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -2623,6 +2862,35 @@
           "values": [
             {
               "type": "MenuItem[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "overflowLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "overflow-label",
+          "reflectToAttr": false,
+          "docs": "Mobile: accessible name of the overflow button and title of the sheet that\nlists the collapsed middle items.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"More pages\""
+            }
+          ],
+          "default": "\"More pages\"",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -2773,7 +3041,7 @@
           },
           "cancelable": true,
           "composed": true,
-          "docs": "Emitted when an item is selected.",
+          "docs": "Emitted when an item is selected (also from the mobile sheet).",
           "docsTags": []
         }
       ],
@@ -2802,6 +3070,10 @@
           "docs": "The ordered list."
         },
         {
+          "name": "overflow",
+          "docs": "Mobile: the button that opens the collapsed middle items."
+        },
+        {
           "name": "root",
           "docs": "The host element."
         },
@@ -2812,8 +3084,16 @@
       ],
       "states": [],
       "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
+      "dependencies": [
+        "any-overlay",
+        "any-menu"
+      ],
+      "dependencyGraph": {
+        "any-breadcrumb": [
+          "any-overlay",
+          "any-menu"
+        ]
+      }
     },
     {
       "filePath": "src/components/button/button.tsx",
@@ -19099,11 +19379,15 @@
       ],
       "states": [],
       "dependents": [
+        "any-breadcrumb",
         "any-contextmenu",
         "any-menubar"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-breadcrumb": [
+          "any-menu"
+        ],
         "any-contextmenu": [
           "any-menu"
         ],
@@ -21525,6 +21809,7 @@
       "states": [],
       "dependents": [
         "any-autocomplete",
+        "any-breadcrumb",
         "any-contextmenu",
         "any-date-picker",
         "any-dialog",
@@ -21537,6 +21822,9 @@
       "dependencies": [],
       "dependencyGraph": {
         "any-autocomplete": [
+          "any-overlay"
+        ],
+        "any-breadcrumb": [
           "any-overlay"
         ],
         "any-contextmenu": [
@@ -32117,6 +32405,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/breadcrumb/breadcrumb-mobile/breadcrumb-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "breadcrumb-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/button/button-badges/button-badges.tsx",
       "encapsulation": "scoped",
       "tag": "button-badges",
@@ -42063,6 +42417,7 @@
       "filePath": "src/components/app-showcase/pages/tab-view/tab-view-mobile/tab-view-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "tab-view-mobile",
+      "readme": "# tab-view-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -43250,8 +43605,8 @@
       "path": "src/components/tree/tree-pt.ts"
     },
     "src/components/accordion/accordion-pt.ts::AnyAccordionPassThroughOptions": {
-      "declaration": "export interface AnyAccordionPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  panel?: PTSection;\n  header?: PTSection;\n  title?: PTSection;\n  toggleIcon?: PTSection;\n  content?: PTSection;\n}",
-      "docstring": "",
+      "declaration": "export interface AnyAccordionPassThroughOptions extends PTOptions {\n  /** Host element (the accordion or a panel). */\n  root?: PTSection;\n  /** Panel wrapper. */\n  panel?: PTSection;\n  /** Header button. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Expand indicator. */\n  toggleIcon?: PTSection;\n  /** Panel content. */\n  content?: PTSection;\n}",
+      "docstring": "Pass Through options for the accordion and its panels. The panel sections\nset on the accordion apply to every panel without its own `pt`.",
       "path": "src/components/accordion/accordion-pt.ts"
     },
     "src/components/autocomplete/autocomplete-pt.ts::AnyAutocompletePassThroughOptions": {
@@ -43270,7 +43625,7 @@
       "path": "src/utils/menu-model.ts"
     },
     "src/components/breadcrumb/breadcrumb-pt.ts::AnyBreadcrumbPassThroughOptions": {
-      "declaration": "export interface AnyBreadcrumbPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Breadcrumb list. */\n  list?: PTSection;\n  /** Item wrapper. */\n  item?: PTSection;\n  /** Item link. */\n  link?: PTSection;\n  /** Separator. */\n  separator?: PTSection;\n  /** Item icon. */\n  icon?: PTSection;\n  /** Item label. */\n  label?: PTSection;\n}",
+      "declaration": "export interface AnyBreadcrumbPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Breadcrumb list. */\n  list?: PTSection;\n  /** Item wrapper. */\n  item?: PTSection;\n  /** Item link. */\n  link?: PTSection;\n  /** Separator. */\n  separator?: PTSection;\n  /** Item icon. */\n  icon?: PTSection;\n  /** Item label. */\n  label?: PTSection;\n  /** Mobile: the button that opens the collapsed middle items. */\n  overflow?: PTSection;\n  /** Mobile: dimmed layer behind the sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet with the collapsed items. */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: header with the sheet title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content area with the collapsed items. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the breadcrumb.",
       "path": "src/components/breadcrumb/breadcrumb-pt.ts"
     },

@@ -68,7 +68,8 @@ export const AnyAccordion: StencilReactComponent<AnyAccordionElement, AnyAccordi
       activeIndex: 'active-index',
       anyStyle: 'any-style',
       styleClass: 'style-class',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyAccordion as StencilReactComponent<AnyAccordionElement, AnyAccordionEvents, Components.AnyAccordion>,
@@ -87,7 +88,8 @@ export const AnyAccordionPanel: StencilReactComponent<AnyAccordionPanelElement, 
       selected: 'selected',
       anyStyle: 'any-style',
       styleClass: 'style-class',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyAccordionPanel as StencilReactComponent<AnyAccordionPanelElement, AnyAccordionPanelEvents, Components.AnyAccordionPanel>,
@@ -180,7 +182,9 @@ export const AnyBreadcrumb: StencilReactComponent<AnyBreadcrumbElement, AnyBread
       anyStyle: 'any-style',
       styleClass: 'style-class',
       ariaLabel: 'aria-label',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      overflowLabel: 'overflow-label',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyBreadcrumb as StencilReactComponent<AnyBreadcrumbElement, AnyBreadcrumbEvents, Components.AnyBreadcrumb>,

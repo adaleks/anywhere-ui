@@ -67,6 +67,17 @@ application-shell components added in 0.7.0.
 | Navigation | `nav` with `aria-label` (default `Breadcrumb`) |
 | Structure | ordered list; the current item has `aria-current="page"` |
 | Keyboard | native links; non-link items use `role="link"` and Enter/Space |
+| Mobile | one line; with more than three items the middle ones collapse into a button (`aria-haspopup="dialog"`, `aria-expanded`, named by `overflowLabel`) that lists them in a bottom sheet with focus inside; touch-sized links |
+
+## Accordion
+
+| Aspect | Contract |
+| --- | --- |
+| Headers | `button` with `aria-expanded` and `aria-controls`; a disabled panel (or accordion) disables its header |
+| Content | `region` labelled by its header; a closed panel's content is `inert` and hidden |
+| Keyboard | Tab between headers; Enter and Space toggle; Arrow Up/Down move to the previous/next enabled header (wrapping), Home/End to the first/last |
+| Motion | panels open and close with a height animation, none under `prefers-reduced-motion` |
+| Mobile | touch-sized headers and toggle icon; pressed feedback instead of a hover state |
 
 ## Toast
 
