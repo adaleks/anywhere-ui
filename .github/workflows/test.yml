@@ -51,6 +51,39 @@ jobs:
       - name: Run e2e tests
         run: npm run test:e2e
 
+  # Repeats the e2e tests a pull request affects (changed tests, the tests of the
+  # changed components and their demos), so a timing bug fails on its pull request
+  # instead of on main later (#358). Runs next to the regular e2e job.
+  e2e-changed:
+    name: E2E tests affected by the PR (repeated)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.0.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Remove unavailable Microsoft apt source
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Repeat the affected e2e tests
+        env:
+          E2E_BASE: origin/${{ github.base_ref }}
+        run: npm run test:e2e:changed
+
   examples:
     name: Build examples
     runs-on: ubuntu-latest

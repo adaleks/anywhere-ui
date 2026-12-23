@@ -204,6 +204,7 @@ npm start          # Stencil dev server + Sass watch on http://127.0.0.1:3333
 npm run build      # production build of the core and the framework bindings
 npm test           # unit tests (Vitest via @stencil/vitest)
 npm run test:e2e   # browser tests (Playwright via @stencil/playwright)
+npm run test:e2e:changed  # repeats the e2e tests your branch affects (catches timing bugs)
 ```
 
 The showcase app lives in `packages/core` (`src/app`, `src/components/app-showcase`), while the

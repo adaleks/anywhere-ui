@@ -266,6 +266,7 @@ npm start                 # showcase on http://127.0.0.1:3333
 npm run build             # core + framework bindings
 npm test                  # unit tests
 npm run test:e2e          # browser tests
+npm run test:e2e:changed  # repeats the browser tests the branch affects
 npm run audit:showcase
 npm run audit:pt
 npm run audit:inputs
