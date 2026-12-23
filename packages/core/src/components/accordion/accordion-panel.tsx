@@ -99,7 +99,9 @@ export class AccordionPanel {
   /** The open content has finished growing: it may show overflowing children. */
   @State() private settled = false;
 
-  private readonly id = `any-accordion-panel-${++panelIds}`;
+  // not `id`: in the custom elements build the instance is the host element,
+  // so an `id` field would set the host's id attribute in the constructor
+  private readonly panelId = `any-accordion-panel-${++panelIds}`;
 
   private appliedUnstyled?: boolean;
 
@@ -188,8 +190,8 @@ export class AccordionPanel {
     const titlePT = this.section("title", state);
     const iconPT = this.section("toggleIcon", state);
     const contentPT = this.section("content", state);
-    const headerId = `${this.id}-header`;
-    const contentId = `${this.id}-content`;
+    const headerId = `${this.panelId}-header`;
+    const contentId = `${this.panelId}-content`;
     return (
       <Host
         {...rootPT.attrs}

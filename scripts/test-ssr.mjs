@@ -11,6 +11,12 @@
 // 3. Client: the server HTML is opened in Chromium with the regular `dist` build.
 //    Every component must hydrate (`.hydrated`) without console errors and
 //    without rendering its content twice next to the server markup.
+// 4. Custom elements: every `dist/components` element (the build the Angular,
+//    React and Vue wrappers use) is defined and created with
+//    `document.createElement`. A constructor that sets an attribute makes the
+//    browser report an error and hand back a plain, never upgraded element. In
+//    that build the component instance is the host element, so a field named
+//    after an element member (`id`, `title`, `hidden`, ...) does that.
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -180,6 +186,10 @@ const server = createServer((request, response) => {
     response.writeHead(200, { "content-type": "text/html" });
     return response.end(document);
   }
+  if (url === "/elements") {
+    response.writeHead(200, { "content-type": "text/html" });
+    return response.end("<!doctype html><html><head><meta charset=\"utf-8\"></head><body></body></html>");
+  }
   const file = join(core, url);
   if (!file.startsWith(core) || !existsSync(file) || statSync(file).isDirectory()) {
     response.writeHead(404);
@@ -237,6 +247,34 @@ try {
     if (duplicates > 1) fail(`client: ${tag} rendered its content ${duplicates} times`);
   }
   for (const error of errors) fail(`client console: ${error.split("\n")[0]}`);
+
+  const elements = await browser.newPage();
+  await elements.goto(`http://127.0.0.1:${port}/elements`, { waitUntil: "load" });
+  const created = await elements.evaluate(async (files) => {
+    const problems = [];
+    // a failing constructor is reported to the window, not thrown to the caller
+    let reported = [];
+    window.addEventListener("error", (event) => reported.push(String(event.error?.message ?? event.message)));
+    for (const file of files) {
+      const tag = file.replace(/\.js$/, "");
+      try {
+        const module = await import(`/dist/components/${file}`);
+        module.defineCustomElement?.();
+        const definition = customElements.get(tag);
+        reported = [];
+        const element = document.createElement(tag);
+        for (const message of reported) problems.push(`${tag}: ${message.split("\n")[0]}`);
+        if (!definition || !(element instanceof definition)) problems.push(`${tag} was not upgraded`);
+        else if (element.attributes.length) {
+          problems.push(`${tag} was created with attributes: ${[...element.attributes].map((a) => a.name).join(", ")}`);
+        }
+      } catch (error) {
+        problems.push(`${tag}: ${String(error?.message ?? error).split("\n")[0]}`);
+      }
+    }
+    return problems;
+  }, elementModules);
+  for (const problem of created) fail(`dist/components createElement: ${problem}`);
 } finally {
   await browser.close();
   server.close();
@@ -248,5 +286,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `[ssr] OK: ${components.length} components, ${renders} server renders (Declarative Shadow DOM), ${elementModules.length + 1} dist/components modules import in Node, client hydration without duplicates or errors`
+  `[ssr] OK: ${components.length} components, ${renders} server renders (Declarative Shadow DOM), ${elementModules.length + 1} dist/components modules import in Node, client hydration without duplicates or errors, ${elementModules.length} dist/components elements created with createElement`
 );
