@@ -11,16 +11,34 @@ import { config } from "../../global/config";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { AnySkeletonPassThroughOptions } from "./skeleton-pt";
 
+/**
+ * Skeleton is a placeholder shown while content loads.
+ *
+ * In mobile mode (`deviceMode`) a `text` line without its own `height` is as
+ * tall as a line of the larger mobile text, so the placeholder matches the
+ * content that replaces it.
+ *
+ * @part root - The skeleton host.
+ * @part shape - The placeholder shape.
+ */
 @Component({ tag: "any-skeleton", styleUrl: "skeleton.scss", shadow: true })
 export class Skeleton {
   @Element() element: HTMLElement;
 
   /** Width of the skeleton. */
   @Prop() width: string = "100%";
-  /** Height of the skeleton. */
-  @Prop() height: string = "1rem";
+  /**
+   * Height of the skeleton. Without one it is `1rem`, and a mobile `text`
+   * line is `1.25rem`; a circle always uses `width`.
+   */
+  @Prop() height: string = null;
   /** Shape of the skeleton. */
   @Prop() shape: "rectangle" | "circle" | "text" = "rectangle";
   /** Animation style. */
@@ -35,6 +53,36 @@ export class Skeleton {
   @Prop() pt?: AnySkeletonPassThroughOptions = null;
   @Prop() unstyled?: boolean = undefined;
   @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
+   * Presentation: `mobile` sizes `text` lines for the larger mobile text,
+   * `desktop` keeps the compact lines and `auto` follows the viewport and
+   * touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global
+   * `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
 
   @State() private isUnstyled = false;
 
@@ -61,12 +109,17 @@ export class Skeleton {
 
   render() {
     const globalPT = config.get("pt", {});
-    const context = { props: this, state: { shape: this.shape }, instance: this };
+    const context = {
+      props: this,
+      state: { shape: this.shape, deviceMode: this.resolvedDeviceMode },
+      instance: this,
+    };
     const rootPT = splitPT(getPT("skeleton", "root", this.pt, context, globalPT));
     const shapePT = splitPT(getPT("skeleton", "shape", this.pt, context, globalPT));
     return (
       <Host
         {...rootPT.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         part={classNames("root", rootPT.part)}
         class={classNames(
           "any-element",
@@ -89,7 +142,7 @@ export class Skeleton {
           )}
           style={{
             width: this.width,
-            height: this.shape === "circle" ? this.width : this.height,
+            height: this.shape === "circle" ? this.width : this.height ?? undefined,
             borderRadius: this.borderRadius,
             ...(shapePT.style as any),
           }}

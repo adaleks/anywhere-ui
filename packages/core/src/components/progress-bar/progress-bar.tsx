@@ -3,8 +3,23 @@ import { config } from "../../global/config";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { AnyProgressBarPassThroughOptions } from "./progress-bar-pt";
 
+/**
+ * ProgressBar shows the progress of a task, determinate or indeterminate.
+ *
+ * In mobile mode (`deviceMode`) the track is thicker and the label and value
+ * use the larger mobile text.
+ *
+ * @part root - The progress bar host.
+ * @part track - The track.
+ * @part value - The filled part of the track.
+ */
 @Component({ tag: "any-progress-bar", styleUrl: "progress-bar.scss", shadow: true })
 export class ProgressBar {
   @Element() element: HTMLElement;
@@ -33,6 +48,35 @@ export class ProgressBar {
   @Prop() pt?: AnyProgressBarPassThroughOptions = null;
   @Prop() unstyled?: boolean = undefined;
   @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
+   * Presentation: `mobile` uses a thicker track and larger text, `desktop`
+   * the compact bar and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global
+   * `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
 
   @State() private isUnstyled = false;
 
@@ -66,7 +110,12 @@ export class ProgressBar {
     const globalPT = config.get("pt", {});
     const context = {
       props: this,
-      state: { value: this.value, max: this.max, mode: this.mode },
+      state: {
+        value: this.value,
+        max: this.max,
+        mode: this.mode,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const rootPT = splitPT(getPT("progress-bar", "root", this.pt, context, globalPT));
@@ -77,6 +126,7 @@ export class ProgressBar {
     return (
       <Host
         {...rootPT.attrs}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         part={classNames("root", rootPT.part)}
         class={classNames(
           "any-element",

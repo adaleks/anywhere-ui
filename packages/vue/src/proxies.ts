@@ -133,6 +133,7 @@ export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineC
   'severity',
   'value',
   'dot',
+  'deviceMode',
   'pt',
   'unstyled',
   'externalStyles'
@@ -234,6 +235,7 @@ export const AnyChip: StencilVueComponent<JSX.AnyChip> = /*@__PURE__*/ defineCon
   'removeAriaLabel',
   'disabled',
   'anyTabIndex',
+  'deviceMode',
   'anyStyle',
   'styleClass',
   'pt',
@@ -925,7 +927,8 @@ export const AnyProgressBar: StencilVueComponent<JSX.AnyProgressBar> = /*@__PURE
   'styleClass',
   'pt',
   'unstyled',
-  'externalStyles'
+  'externalStyles',
+  'deviceMode'
 ]);
 
 
@@ -973,6 +976,7 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
 
 export const AnyRippleEffect: StencilVueComponent<JSX.AnyRippleEffect> = /*@__PURE__*/ defineContainer<JSX.AnyRippleEffect>('any-ripple-effect', defineAnyRippleEffect, [
   'type',
+  'deviceMode',
   'anyStyle',
   'pt',
   'unstyled',
@@ -1027,7 +1031,8 @@ export const AnySkeleton: StencilVueComponent<JSX.AnySkeleton> = /*@__PURE__*/ d
   'styleClass',
   'pt',
   'unstyled',
-  'externalStyles'
+  'externalStyles',
+  'deviceMode'
 ]);
 
 
@@ -1100,7 +1105,8 @@ export const AnyTag: StencilVueComponent<JSX.AnyTag> = /*@__PURE__*/ defineConta
   'styleClass',
   'pt',
   'unstyled',
-  'externalStyles'
+  'externalStyles',
+  'deviceMode'
 ]);
 
 

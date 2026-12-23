@@ -35,6 +35,10 @@ $any-mobile-tokens: (
   inputSwitchHeight: 2rem,
   inputSwitchHandleWidth: 1.5rem,
   inputSwitchHandleHeight: 1.5rem,
+  // Counts stay legible next to touch-sized controls.
+  badgeMinWidth: 1.625rem,
+  badgeHeight: 1.625rem,
+  badgeFontSize: 0.875rem,
 );
 
 @function any-capitalize($name) {

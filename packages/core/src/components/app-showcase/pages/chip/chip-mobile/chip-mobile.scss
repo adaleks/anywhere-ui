@@ -1,0 +1,25 @@
+:host {
+  display: block;
+}
+
+.chip-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chip-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}
+
+// a phone-wide list, so the chips have to wrap
+.chip-mobile__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: min(100%, 18rem);
+}

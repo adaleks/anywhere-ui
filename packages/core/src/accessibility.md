@@ -89,6 +89,23 @@ application-shell components added in 0.7.0.
 | Motion | animation and the swipe's slide disabled under `prefers-reduced-motion` |
 | Mobile | full-width messages at the top or bottom edge, clear of the safe areas; a touch-sized close button; a sideways swipe dismisses a message, vertical drags still scroll the page; a finger on a message holds its `life`; at most `mobileStackLimit` messages are shown at once |
 
+## Chip / Badge / Tag
+
+| Aspect | Contract |
+| --- | --- |
+| Chip remove | `role="button"` named "Remove" plus the label (or `removeAriaLabel`); Enter, Space, Backspace and Delete remove it; a disabled chip's button is not focusable and does nothing |
+| Badge dot | a dot with a value is `role="img"` named by the value |
+| Mobile | larger text (Chip, Tag) and badge size from the mobile tokens; the chip's remove button has a 44px touch area that does not make the chip bigger |
+
+## ProgressBar / Skeleton / RippleEffect
+
+| Aspect | Contract |
+| --- | --- |
+| ProgressBar | `role="progressbar"` with `aria-valuemin`/`aria-valuemax` and, when determinate, `aria-valuenow`; named by `label` (default "Progress") |
+| Motion | under `prefers-reduced-motion` the progress transition, the animated stripes, the indeterminate bar and the ripple ink stop; Skeleton follows it with `respectReducedMotion` |
+| RippleEffect | decoration only (`pointer-events: none`); a touch ripples after a short rest or at once on a quick tap, never during a scroll, and never delays the click |
+| Mobile | a thicker progress track and larger text; mobile `text` skeleton lines match the 16px text; the ripple ink stays under a resting finger |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

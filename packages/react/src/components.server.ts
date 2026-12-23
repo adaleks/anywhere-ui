@@ -152,6 +152,7 @@ export const AnyBadge: StencilReactComponent<AnyBadgeElement, AnyBadgeEvents, Co
       severity: 'severity',
       value: 'value',
       dot: 'dot',
+      deviceMode: 'device-mode',
       unstyled: 'unstyled'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
@@ -273,6 +274,7 @@ export const AnyChip: StencilReactComponent<AnyChipElement, AnyChipEvents, Compo
       removeAriaLabel: 'remove-aria-label',
       disabled: 'disabled',
       anyTabIndex: 'any-tab-index',
+      deviceMode: 'device-mode',
       anyStyle: 'any-style',
       styleClass: 'style-class',
       unstyled: 'unstyled'
@@ -976,7 +978,8 @@ export const AnyProgressBar: StencilReactComponent<AnyProgressBarElement, AnyPro
       animated: 'animated',
       anyStyle: 'any-style',
       styleClass: 'style-class',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyProgressBar as StencilReactComponent<AnyProgressBarElement, AnyProgressBarEvents, Components.AnyProgressBar>,
@@ -1036,6 +1039,7 @@ export const AnyRippleEffect: StencilReactComponent<AnyRippleEffectElement, AnyR
     tagName: 'any-ripple-effect',
     properties: {
       type: 'type',
+      deviceMode: 'device-mode',
       anyStyle: 'any-style',
       unstyled: 'unstyled'
     },
@@ -1093,7 +1097,8 @@ export const AnySkeleton: StencilReactComponent<AnySkeletonElement, AnySkeletonE
       borderRadius: 'border-radius',
       anyStyle: 'any-style',
       styleClass: 'style-class',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnySkeleton as StencilReactComponent<AnySkeletonElement, AnySkeletonEvents, Components.AnySkeleton>,
@@ -1181,7 +1186,8 @@ export const AnyTag: StencilReactComponent<AnyTagElement, AnyTagEvents, Componen
       icon: 'icon',
       anyStyle: 'any-style',
       styleClass: 'style-class',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyTag as StencilReactComponent<AnyTagElement, AnyTagEvents, Components.AnyTag>,

@@ -10,6 +10,7 @@ export default class extends AbstractView {
       { id: "label", label: "Label", component: "progress-bar-label" },
       { id: "custom", label: "Custom max", component: "progress-bar-custom" },
       { id: "animated", label: "Animated", component: "progress-bar-animated" },
+      { id: "mobile", label: "Mobile", component: "progress-bar-mobile" },
     ];
   }
   async getHtml() { return fetch("app/views/ProgressBar/ProgressBar.html").then((r) => r.text()); }

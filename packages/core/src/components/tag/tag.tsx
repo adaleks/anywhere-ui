@@ -1,14 +1,22 @@
-import { Component, Element, Host, Prop, Watch, h } from "@stencil/core";
+import { Component, Element, Host, Prop, State, Watch, h } from "@stencil/core";
 import Iconify from "@iconify/iconify";
 import { config } from "../../global/config";
 import { loadIcons } from "../../utils/load-icons";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { AnyTagPassThroughOptions } from "./tag-pt";
 
 /**
  * Tag is a small label that shows a status or a category.
+ *
+ * In mobile mode (`deviceMode`) the text and padding are larger, so the label
+ * stays legible on a phone.
  *
  * @slot - Custom content shown instead of `value`.
  * @part root - The tag element.
@@ -60,6 +68,35 @@ export class AnyTag {
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
+  /**
+   * Presentation: `mobile` uses larger text and padding, `desktop` the
+   * compact tag and `auto` follows the viewport and touch input.
+   * Inherits the closest ancestor's `deviceMode`, then the global
+   * `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
   private isUnstyled = false;
   private hasDefaultSlot = false;
 
@@ -108,7 +145,7 @@ export class AnyTag {
   render() {
     const ptContext = {
       props: this,
-      state: { severity: this.severity },
+      state: { severity: this.severity, deviceMode: this.resolvedDeviceMode },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -117,7 +154,10 @@ export class AnyTag {
     const labelPT = splitPT(getPT("tag", "label", this.pt, ptContext, globalPT));
 
     return (
-      <Host class={classNames("any-element", this.isUnstyled && "any-unstyled")}>
+      <Host
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+        class={classNames("any-element", this.isUnstyled && "any-unstyled")}
+      >
         <span
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}

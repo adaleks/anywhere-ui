@@ -356,8 +356,8 @@ export const SECTIONS = [
       { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
-  { id: "skeleton", title: "Skeleton", tag: "any-skeleton", description: "Loading placeholders.", model: "none", events: [], options: [{ key: "width", type: "text", value: "100%" }, { key: "height", type: "text", value: "1rem" }, { key: "shape", type: "select", value: "rectangle", choices: ["rectangle", "circle", "text"] }, { key: "animation", type: "select", value: "pulse", choices: ["shimmer", "wave", "pulse", "none"] }, { key: "borderRadius", type: "text", value: "" }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
-  { id: "progress-bar", title: "ProgressBar", tag: "any-progress-bar", description: "Determinate and indeterminate progress.", model: "none", events: [], options: [{ key: "value", type: "number", value: 65, min: 0, max: 100 }, { key: "max", type: "number", value: 100, min: 1, max: 1000 }, { key: "mode", type: "select", value: "determinate", choices: ["determinate", "indeterminate"] }, { key: "showValue", type: "toggle", value: true }, { key: "striped", type: "toggle", value: false }, { key: "animated", type: "toggle", value: false }, { key: "label", type: "text", value: "Uploading" }, { key: "unit", type: "text", value: "%" }, { key: "respectReducedMotion", type: "toggle", value: false }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
+  { id: "skeleton", title: "Skeleton", tag: "any-skeleton", description: "Loading placeholders; mobile text lines match the larger mobile text.", model: "none", events: [], options: [{ key: "width", type: "text", value: "100%" }, { key: "height", type: "text", value: "" }, { key: "shape", type: "select", value: "rectangle", choices: ["rectangle", "circle", "text"] }, { key: "animation", type: "select", value: "pulse", choices: ["shimmer", "wave", "pulse", "none"] }, { key: "borderRadius", type: "text", value: "" }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
+  { id: "progress-bar", title: "ProgressBar", tag: "any-progress-bar", description: "Determinate and indeterminate progress; a thicker track in mobile mode.", model: "none", events: [], options: [{ key: "value", type: "number", value: 65, min: 0, max: 100 }, { key: "max", type: "number", value: 100, min: 1, max: 1000 }, { key: "mode", type: "select", value: "determinate", choices: ["determinate", "indeterminate"] }, { key: "showValue", type: "toggle", value: true }, { key: "striped", type: "toggle", value: false }, { key: "animated", type: "toggle", value: false }, { key: "label", type: "text", value: "Uploading" }, { key: "unit", type: "text", value: "%" }, { key: "respectReducedMotion", type: "toggle", value: false }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   { id: "confirm-dialog", title: "ConfirmDialog", tag: "any-confirm-dialog", description: "Confirmation dialog with accept and reject actions.", model: "none", events: ["accept", "reject", "visibleChange"], options: [{ key: "header", type: "text", value: "Delete project" }, { key: "message", type: "text", value: "This cannot be undone." }, { key: "acceptLabel", type: "text", value: "Accept" }, { key: "rejectLabel", type: "text", value: "Cancel" }, { key: "visible", type: "toggle", value: false }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   { id: "accordion", title: "Accordion", tag: "any-accordion", description: "Collapsible panels; touch-sized headers and pressed feedback in mobile mode.", model: "none", events: ["aOnToggle"], options: [{ key: "multiple", type: "toggle", value: false }, { key: "collapsible", type: "toggle", value: true }, { key: "disabled", type: "toggle", value: false }, { key: "activeIndex", type: "number", value: 0, min: -1, max: 6 }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   {
@@ -499,7 +499,7 @@ export const SECTIONS = [
     id: "badge",
     title: "Badge",
     tag: "any-badge",
-    description: "Small status indicator.",
+    description: "Small status indicator; larger and legible in mobile mode.",
     model: "none",
     events: [],
     options: [
@@ -512,13 +512,14 @@ export const SECTIONS = [
       },
       { key: "size", type: "select", value: "", choices: ["", "large", "xlarge"] },
       { key: "dot", type: "toggle", value: false },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
     ],
   },
   {
     id: "tag",
     title: "Tag",
     tag: "any-tag",
-    description: "Status and category labels.",
+    description: "Status and category labels; larger text in mobile mode.",
     model: "none",
     events: [],
     options: [
@@ -531,6 +532,7 @@ export const SECTIONS = [
       },
       { key: "rounded", type: "toggle", value: false },
       { key: "icon", type: "text", value: "fa-solid:check" },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
       { key: "unstyled", type: "toggle", value: false },
       { key: "styleClass", type: "text", value: "" },
       { key: "anyStyle", type: "json", value: null },
@@ -541,7 +543,7 @@ export const SECTIONS = [
     id: "chip",
     title: "Chip",
     tag: "any-chip",
-    description: "Compact value with an optional remove action.",
+    description: "Compact value with an optional remove action; touch-sized remove button in mobile mode.",
     model: "none",
     events: ["aOnRemove"],
     options: [
@@ -554,6 +556,7 @@ export const SECTIONS = [
       { key: "removeAriaLabel", type: "text", value: "" },
       { key: "disabled", type: "toggle", value: false },
       { key: "anyTabIndex", type: "number", value: 0, min: -1, max: 5 },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
       { key: "unstyled", type: "toggle", value: false },
       { key: "styleClass", type: "text", value: "" },
       { key: "anyStyle", type: "json", value: null },
@@ -564,11 +567,14 @@ export const SECTIONS = [
     id: "ripple-effect",
     title: "RippleEffect",
     tag: "any-ripple-effect",
-    description: "Material style ink for any host element.",
+    description: "Material style ink for any host element; never fires during a touch scroll, held under a finger in mobile mode.",
     model: "none",
     // the ripple emits no events: the preview logs the host click
     events: [],
-    options: [{ key: "type", type: "select", value: "bounded", choices: ["bounded", "unbounded"] }],
+    options: [
+      { key: "type", type: "select", value: "bounded", choices: ["bounded", "unbounded"] },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+    ],
   },
     {
     id: "dialog",

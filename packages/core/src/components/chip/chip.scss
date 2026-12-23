@@ -104,6 +104,43 @@
   cursor: default;
 }
 
+// Mobile: larger text, and a 44px hit area around the remove icon that
+// overlaps the chip's padding instead of growing the chip.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --chipPadding: 0.375rem 0.875rem;
+  --chipMinHeight: 2.25rem;
+  --chipImageSize: 2.25rem;
+
+  .any-chip {
+    font-size: 0.9375rem;
+  }
+
+  .any-chip-remove-icon {
+    position: relative;
+    margin-right: -0.125rem;
+    font-size: 1.125rem;
+  }
+
+  .any-chip-remove-icon::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--anyTouchTarget, 2.75rem);
+    height: var(--anyTouchTarget, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+
+  .any-chip:not(.any-disabled) .any-chip-remove-icon:active {
+    color: var(--text-color, #212529);
+  }
+
+  .any-chip-remove-icon:empty {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
 :host(.any-unstyled) {
   .any-chip {
     min-height: 0;

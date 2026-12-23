@@ -84,6 +84,22 @@
   height: 1em;
 }
 
+// Mobile: larger text and padding (an app can still set --tagFontSize and
+// --tagPadding on the element, which wins over these).
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --tagPadding: 0.3125rem 0.625rem;
+  --tagFontSize: 0.875rem;
+
+  .any-tag-icon {
+    font-size: 0.875rem;
+  }
+
+  .any-tag-icon:empty {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
 :host(.any-unstyled) {
   .any-tag {
     padding: 0 0.25rem;

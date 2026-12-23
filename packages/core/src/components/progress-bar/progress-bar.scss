@@ -76,6 +76,22 @@
   }
 }
 
+// Mobile: a thicker track and the larger mobile text.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-progress-header {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .any-progress-track {
+    height: 1rem;
+  }
+
+  .any-progress-striped .any-progress-value {
+    background-size: 1rem 1rem;
+  }
+}
+
 :host(.any-unstyled) .any-progress-track {
   background: transparent;
   border: 1px solid currentColor;
@@ -93,25 +109,11 @@
     transition: none;
   }
 
-  .any-progress-striped .any-progress-value {
-  background-image: linear-gradient(
-    45deg,
-    color-mix(in srgb, #fff 38%, transparent) 25%,
-    transparent 25%,
-    transparent 50%,
-    color-mix(in srgb, #fff 38%, transparent) 50%,
-    color-mix(in srgb, #fff 38%, transparent) 75%,
-    transparent 75%,
-    transparent
-  );
-  background-size: 0.75rem 0.75rem;
-}
+  .any-progress-animated .any-progress-value {
+    animation: none;
+  }
 
-.any-progress-animated .any-progress-value {
-  animation: any-progress-stripes 0.8s linear infinite;
-}
-
-.any-progress-indeterminate .any-progress-value {
+  .any-progress-indeterminate .any-progress-value {
     animation: none;
     width: 100%;
   }

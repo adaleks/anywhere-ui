@@ -6,6 +6,7 @@
     severity = "primary",
     rounded = false,
     icon,
+    deviceMode,
     anyStyle,
     styleClass,
     pt,
@@ -18,7 +19,7 @@
 
 <AnyElement
   tag="any-tag"
-  props={{ value, severity, rounded, icon, anyStyle, styleClass, pt, unstyled, externalStyles }}
+  props={{ value, severity, rounded, icon, deviceMode, anyStyle, styleClass, pt, unstyled, externalStyles }}
   {...rest}
 >
   {@render children?.()}

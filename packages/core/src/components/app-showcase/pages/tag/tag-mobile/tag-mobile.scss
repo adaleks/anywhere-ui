@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.tag-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tag-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}
+
+.tag-mobile__compare {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.tag-mobile__label {
+  color: var(--text-color-secondary);
+}

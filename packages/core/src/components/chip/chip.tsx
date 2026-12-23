@@ -15,6 +15,11 @@ import { loadIcons } from "../../utils/load-icons";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { AnyChipPassThroughOptions } from "./chip-pt";
 
 export interface ChipRemoveEvent {
@@ -29,6 +34,9 @@ const REMOVE_KEYS = ["Enter", " ", "Backspace", "Delete"];
 /**
  * Chip shows a compact value, such as a selected item or an applied filter,
  * optionally with an icon or image and a remove action.
+ *
+ * In mobile mode (`deviceMode`) the text is larger and the remove button gets
+ * a touch-sized hit area that does not make the chip bigger.
  *
  * @slot - Custom content shown instead of the label.
  * @part root - The chip element.
@@ -72,6 +80,14 @@ export class AnyChip {
   /** Tab index of the remove button; use `-1` when a parent handles the keyboard. */
   @Prop() anyTabIndex: number = 0;
 
+  /**
+   * Presentation: `mobile` uses larger text and a touch-sized remove button,
+   * `desktop` the compact chip and `auto` follows the viewport and touch
+   * input. Inherits the closest ancestor's `deviceMode`, then the global
+   * `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
   /** Inline style of the chip. */
   @Prop() anyStyle: any = null;
 
@@ -99,6 +115,27 @@ export class AnyChip {
 
   /** Set once the chip removed itself. */
   @State() removed: boolean = false;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => (this.resolvedDeviceMode = mode),
+    () => this.element
+  );
+
+  connectedCallback() {
+    this.deviceModeController.connect();
+  }
+
+  disconnectedCallback() {
+    this.deviceModeController.disconnect();
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
 
   private isUnstyled = false;
   private hasDefaultSlot = false;
@@ -160,7 +197,11 @@ export class AnyChip {
   render() {
     const ptContext = {
       props: this,
-      state: { disabled: this.disabled, removable: this.removable },
+      state: {
+        disabled: this.disabled,
+        removable: this.removable,
+        deviceMode: this.resolvedDeviceMode,
+      },
       instance: this,
     };
     const globalPT = config.get("pt", {});
@@ -173,6 +214,7 @@ export class AnyChip {
 
     return (
       <Host
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
         class={classNames("any-element", this.isUnstyled && "any-unstyled")}
         hidden={this.removed}
       >

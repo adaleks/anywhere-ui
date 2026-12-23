@@ -5,6 +5,7 @@
 
 .any-skeleton {
   display: block;
+  height: 1rem;
   overflow: hidden;
   position: relative;
   background: linear-gradient(90deg, var(--surface-border, #e5e7eb), color-mix(in srgb, var(--primary-color, #6366f1) 6%, var(--surface-border, #e5e7eb)));
@@ -72,6 +73,11 @@
   100% {
     transform: translateX(100%);
   }
+}
+
+// Mobile: a text line is as tall as a line of the 16px mobile text.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) .any-skeleton-text {
+  height: 1.25rem;
 }
 
 :host(.any-unstyled) .any-skeleton {

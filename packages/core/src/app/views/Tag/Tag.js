@@ -35,6 +35,11 @@ export default class extends AbstractView {
         label: "In a DataTable",
         component: "tag-demo",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "tag-mobile",
+      },
     ];
   }
 
