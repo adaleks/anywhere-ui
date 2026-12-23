@@ -270,6 +270,20 @@ test.describe("any-date-picker", () => {
     await expect.poll(() => focusedDate(page)).toBe("2024-5-17");
   });
 
+  test("the focus reaches the day when the panel shows late", async ({ page }) => {
+    await setup(page, { value: new Date(2024, 5, 14) });
+    // Slow frames: the overlay shows the panel well after the open (a fixed retry
+    // delay used to give up before that and leave the focus nowhere).
+    await page.evaluate(() => {
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (callback) => window.setTimeout(() => raf(callback), 300) as any;
+    });
+    await page.locator("any-date-picker .any-date-picker-input").click();
+    await expect.poll(() => focusedDate(page)).toBe("2024-5-14");
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => focusedDate(page)).toBe("2024-5-15");
+  });
+
   test("previews a range end with the keyboard", async ({ page }) => {
     await setup(page, { selectionMode: "range", value: null, inline: true });
     const picker = page.locator("any-date-picker");
