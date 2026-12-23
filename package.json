@@ -22,6 +22,7 @@
     "generate-changelog": "node scripts/changelog-unreleased.mjs --release",
     "changelog:unreleased": "node scripts/changelog-unreleased.mjs",
     "test:e2e": "npm -w @anywhere-ui/core run test.e2e",
+    "test:e2e:changed": "node scripts/test-e2e-changed.mjs",
     "example:vanilla": "npm -w @anywhere-ui/example-vanilla run dev",
     "example:react": "npm -w @anywhere-ui/example-react run dev",
     "example:vue": "npm -w @anywhere-ui/example-vue run dev",

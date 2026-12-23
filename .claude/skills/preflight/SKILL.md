@@ -36,6 +36,8 @@ of every failing output.
   process at the end, never a server the user started.
 - `npm run test:pt`
 - e2e: `npm run test:e2e` (full) or, from `packages/core`, `npx playwright test src/components/<name>`.
+- Always (quick and full): `npm run test:e2e:changed` — repeats the tests the branch affects 10×, as
+  the PR job does, so a timing bug shows up before the PR (`--list` shows the selection).
   Browsers live in `.playwright-browsers` (`PLAYWRIGHT_BROWSERS_PATH`, set in settings.local.json).
 
 ## 5. Examples (full only)

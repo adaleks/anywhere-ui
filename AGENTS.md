@@ -64,6 +64,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm run build-doc-json`           | Regenerates `src/doc/docs.json`                                               |
 | `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
+| `npm run test:e2e:changed`         | Repeats (10×) the e2e tests the branch affects compared with `origin/main`: changed `*.e2e.ts`, the tests of changed components and their showcase demos, the tests of changed `utils/<x>.ts` (`--base <ref>`, `--repeat <n>`, `--list`) |
 | `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
 | `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js, Nuxt, Angular, SvelteKit) and checks the server HTML, the page without JavaScript, hydration (no mismatch, no client re-render) and events |
 | `npm run generate`                 | Scaffold a component (bash script, needs bash)                                |
@@ -357,7 +358,19 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   not writable).
 - Locally `npm run test:e2e` reuses an already running dev server, so start `npm start` first
   (Playwright's own webServer start-up is unreliable on this Windows box, while CI starts it fine).
-- `.github/workflows/test.yml` runs Vitest and Playwright for every PR and push to `main`.
+- `.github/workflows/test.yml` runs Vitest and Playwright for every PR and push to `main`. On a PR the
+  "E2E tests affected by the PR (repeated)" job also runs `npm run test:e2e:changed`: every test the
+  PR affects runs 10 times (fewer, but at least 3, when a PR touches so many tests that the run would
+  pass ~3000 test runs). A flaky test then gets many chances to fail on its PR instead of on `main`
+  later, but repetition only raises the odds: the #358 race failed about once in 75 CI runs, which
+  10 repetitions catch about one time in eight. Run it locally before opening a PR (dev server
+  running); `main` is the last line of defence, not the place to find these.
+- **Timing-sensitive tests are deterministic.** A test that acts right after an open, an animation,
+  a deferred frame or a timer must not depend on the runner being fast or slow: slow the deferred
+  step down on purpose (patch `requestAnimationFrame` or the timer in `page.addInitScript`/
+  `page.evaluate`, as the AutoComplete test "keys typed before the open finished are kept" does) or
+  wait for the state the step produces, never a fixed `waitForTimeout` that only usually suffices.
+  Playwright runs without retries on purpose: a retry would turn these bugs green.
 
 ## Known pre-existing issues
 
