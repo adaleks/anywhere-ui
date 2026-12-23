@@ -4241,58 +4241,85 @@ export namespace Components {
          */
         "unstyled"?: boolean;
     }
+    /**
+     * Tree shows hierarchical data: nodes expand and collapse, and can be
+     * selected one at a time, several at a time, or with checkboxes.
+     * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+     * touch-sized, the indentation is compact so deep levels still fit a 320px
+     * screen, and a pressed row gets feedback instead of a hover state.
+     */
     interface AnyTree {
         /**
+          * Inline style of the host.
           * @default null
          */
         "anyStyle": any;
         /**
+          * Shows a checkbox per node that selects it.
           * @default false
          */
         "checkbox": boolean;
         /**
+          * Presentation: `mobile` uses touch-sized rows, toggles and checkboxes with a compact indentation, `desktop` the compact rows and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the whole tree: nothing expands, collapses or gets selected.
           * @default false
          */
         "disabled": boolean;
         /**
+          * Text shown when there are no nodes.
           * @default "No nodes"
          */
         "emptyMessage": string;
         /**
+          * Keys (`key`, or `label` without one) of the expanded nodes.
           * @default []
          */
         "expandedKeys": any[];
         /**
+          * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * The nodes to show; a node's `children` are shown when it is expanded.
           * @default []
          */
         "nodes": TreeNode[];
         /**
+          * Pass Through options for the tree sections.
           * @default null
          */
         "pt"?: AnyTreePassThroughOptions;
         /**
+          * Keys of the selected nodes.
           * @default []
          */
         "selectedKeys": any[];
         /**
+          * Selection: one node (`single`) or several (`multiple`); none when unset.
           * @default null
          */
         "selectionMode": "single" | "multiple";
         /**
+          * Style class of the host.
           * @default null
          */
         "styleClass": string;
         /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
     }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
+     * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
+     * scroll to itself (no scroll chaining into the page), and every row is at
+     * least `--anyTouchTarget` tall; the row height is measured, so `itemSize`
+     * smaller than that grows to it.
      */
     interface AnyVirtualScroller {
         /**
@@ -4315,6 +4342,10 @@ export namespace Components {
           * @default 250
          */
         "delay": number;
+        /**
+          * Presentation: `mobile` uses momentum scrolling contained in the list and touch-sized rows, `desktop` the compact rows and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Class name of the item element
           * @default null
@@ -5243,11 +5274,19 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface TreeMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TreeSelection {
         "textId": string;
         "textTitle": string;
     }
     interface VsLazy {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface VsMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -6310,6 +6349,13 @@ declare global {
         "nodeExpand": { node: TreeNode; expanded: boolean };
         "treeSelectionChange": { keys: any[]; node?: TreeNode };
     }
+    /**
+     * Tree shows hierarchical data: nodes expand and collapse, and can be
+     * selected one at a time, several at a time, or with checkboxes.
+     * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+     * touch-sized, the indentation is compact so deep levels still fit a 320px
+     * screen, and a pressed row gets feedback instead of a hover state.
+     */
     interface HTMLAnyTreeElement extends Components.AnyTree, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyTreeElementEventMap>(type: K, listener: (this: HTMLAnyTreeElement, ev: AnyTreeCustomEvent<HTMLAnyTreeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6333,6 +6379,10 @@ declare global {
     }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
+     * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
+     * scroll to itself (no scroll chaining into the page), and every row is at
+     * least `--anyTouchTarget` tall; the row height is measured, so `itemSize`
+     * smaller than that grows to it.
      */
     interface HTMLAnyVirtualScrollerElement extends Components.AnyVirtualScroller, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyVirtualScrollerElementEventMap>(type: K, listener: (this: HTMLAnyVirtualScrollerElement, ev: AnyVirtualScrollerCustomEvent<HTMLAnyVirtualScrollerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -7645,6 +7695,12 @@ declare global {
         prototype: HTMLTreeDisabledElement;
         new (): HTMLTreeDisabledElement;
     };
+    interface HTMLTreeMobileElement extends Components.TreeMobile, HTMLStencilElement {
+    }
+    var HTMLTreeMobileElement: {
+        prototype: HTMLTreeMobileElement;
+        new (): HTMLTreeMobileElement;
+    };
     interface HTMLTreeSelectionElement extends Components.TreeSelection, HTMLStencilElement {
     }
     var HTMLTreeSelectionElement: {
@@ -7656,6 +7712,12 @@ declare global {
     var HTMLVsLazyElement: {
         prototype: HTMLVsLazyElement;
         new (): HTMLVsLazyElement;
+    };
+    interface HTMLVsMobileElement extends Components.VsMobile, HTMLStencilElement {
+    }
+    var HTMLVsMobileElement: {
+        prototype: HTMLVsMobileElement;
+        new (): HTMLVsMobileElement;
     };
     interface HTMLVsPrepopulatedElement extends Components.VsPrepopulated, HTMLStencilElement {
     }
@@ -7912,8 +7974,10 @@ declare global {
         "tree-basic": HTMLTreeBasicElement;
         "tree-checkbox": HTMLTreeCheckboxElement;
         "tree-disabled": HTMLTreeDisabledElement;
+        "tree-mobile": HTMLTreeMobileElement;
         "tree-selection": HTMLTreeSelectionElement;
         "vs-lazy": HTMLVsLazyElement;
+        "vs-mobile": HTMLVsMobileElement;
         "vs-prepopulated": HTMLVsPrepopulatedElement;
     }
 }
@@ -12315,61 +12379,97 @@ declare namespace LocalJSX {
          */
         "unstyled"?: boolean;
     }
+    /**
+     * Tree shows hierarchical data: nodes expand and collapse, and can be
+     * selected one at a time, several at a time, or with checkboxes.
+     * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+     * touch-sized, the indentation is compact so deep levels still fit a 320px
+     * screen, and a pressed row gets feedback instead of a hover state.
+     */
     interface AnyTree {
         /**
+          * Inline style of the host.
           * @default null
          */
         "anyStyle"?: any;
         /**
+          * Shows a checkbox per node that selects it.
           * @default false
          */
         "checkbox"?: boolean;
         /**
+          * Presentation: `mobile` uses touch-sized rows, toggles and checkboxes with a compact indentation, `desktop` the compact rows and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the whole tree: nothing expands, collapses or gets selected.
           * @default false
          */
         "disabled"?: boolean;
         /**
+          * Text shown when there are no nodes.
           * @default "No nodes"
          */
         "emptyMessage"?: string;
         /**
+          * Keys (`key`, or `label` without one) of the expanded nodes.
           * @default []
          */
         "expandedKeys"?: any[];
         /**
+          * External styles adopted into this component's shadow root.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * The nodes to show; a node's `children` are shown when it is expanded.
           * @default []
          */
         "nodes"?: TreeNode[];
+        /**
+          * Emitted when a node expands or collapses.
+         */
         "onNodeExpand"?: (event: AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>) => void;
+        /**
+          * Emitted when a node is selected or unselected.
+         */
         "onNodeSelect"?: (event: AnyTreeCustomEvent<{ node: TreeNode }>) => void;
+        /**
+          * Emitted with the selected keys after the selection changes.
+         */
         "onTreeSelectionChange"?: (event: AnyTreeCustomEvent<{ keys: any[]; node?: TreeNode }>) => void;
         /**
+          * Pass Through options for the tree sections.
           * @default null
          */
         "pt"?: AnyTreePassThroughOptions;
         /**
+          * Keys of the selected nodes.
           * @default []
          */
         "selectedKeys"?: any[];
         /**
+          * Selection: one node (`single`) or several (`multiple`); none when unset.
           * @default null
          */
         "selectionMode"?: "single" | "multiple";
         /**
+          * Style class of the host.
           * @default null
          */
         "styleClass"?: string;
         /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
     }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
+     * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
+     * scroll to itself (no scroll chaining into the page), and every row is at
+     * least `--anyTouchTarget` tall; the row height is measured, so `itemSize`
+     * smaller than that grows to it.
      */
     interface AnyVirtualScroller {
         /**
@@ -12392,6 +12492,10 @@ declare namespace LocalJSX {
           * @default 250
          */
         "delay"?: number;
+        /**
+          * Presentation: `mobile` uses momentum scrolling contained in the list and touch-sized rows, `desktop` the compact rows and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Class name of the item element
           * @default null
@@ -13347,11 +13451,19 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface TreeMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface TreeSelection {
         "textId"?: string;
         "textTitle"?: string;
     }
     interface VsLazy {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface VsMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -14116,6 +14228,7 @@ declare namespace LocalJSX {
         "checkbox": boolean;
         "disabled": boolean;
         "emptyMessage": string;
+        "deviceMode": DeviceMode;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -14126,6 +14239,7 @@ declare namespace LocalJSX {
         "lazy": boolean;
         "rowsPerPage": number;
         "anyStyle": string;
+        "deviceMode": DeviceMode;
         "unstyled": boolean;
         "styleClass": string;
         "itemTag": string;
@@ -14864,11 +14978,19 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface TreeMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TreeSelectionAttributes {
         "textId": string;
         "textTitle": string;
     }
     interface VsLazyAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface VsMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -15126,8 +15248,10 @@ declare namespace LocalJSX {
         "tree-basic": Omit<TreeBasic, keyof TreeBasicAttributes> & { [K in keyof TreeBasic & keyof TreeBasicAttributes]?: TreeBasic[K] } & { [K in keyof TreeBasic & keyof TreeBasicAttributes as `attr:${K}`]?: TreeBasicAttributes[K] } & { [K in keyof TreeBasic & keyof TreeBasicAttributes as `prop:${K}`]?: TreeBasic[K] };
         "tree-checkbox": Omit<TreeCheckbox, keyof TreeCheckboxAttributes> & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes]?: TreeCheckbox[K] } & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes as `attr:${K}`]?: TreeCheckboxAttributes[K] } & { [K in keyof TreeCheckbox & keyof TreeCheckboxAttributes as `prop:${K}`]?: TreeCheckbox[K] };
         "tree-disabled": Omit<TreeDisabled, keyof TreeDisabledAttributes> & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes]?: TreeDisabled[K] } & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes as `attr:${K}`]?: TreeDisabledAttributes[K] } & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes as `prop:${K}`]?: TreeDisabled[K] };
+        "tree-mobile": Omit<TreeMobile, keyof TreeMobileAttributes> & { [K in keyof TreeMobile & keyof TreeMobileAttributes]?: TreeMobile[K] } & { [K in keyof TreeMobile & keyof TreeMobileAttributes as `attr:${K}`]?: TreeMobileAttributes[K] } & { [K in keyof TreeMobile & keyof TreeMobileAttributes as `prop:${K}`]?: TreeMobile[K] };
         "tree-selection": Omit<TreeSelection, keyof TreeSelectionAttributes> & { [K in keyof TreeSelection & keyof TreeSelectionAttributes]?: TreeSelection[K] } & { [K in keyof TreeSelection & keyof TreeSelectionAttributes as `attr:${K}`]?: TreeSelectionAttributes[K] } & { [K in keyof TreeSelection & keyof TreeSelectionAttributes as `prop:${K}`]?: TreeSelection[K] };
         "vs-lazy": Omit<VsLazy, keyof VsLazyAttributes> & { [K in keyof VsLazy & keyof VsLazyAttributes]?: VsLazy[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `attr:${K}`]?: VsLazyAttributes[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `prop:${K}`]?: VsLazy[K] };
+        "vs-mobile": Omit<VsMobile, keyof VsMobileAttributes> & { [K in keyof VsMobile & keyof VsMobileAttributes]?: VsMobile[K] } & { [K in keyof VsMobile & keyof VsMobileAttributes as `attr:${K}`]?: VsMobileAttributes[K] } & { [K in keyof VsMobile & keyof VsMobileAttributes as `prop:${K}`]?: VsMobile[K] };
         "vs-prepopulated": Omit<VsPrepopulated, keyof VsPrepopulatedAttributes> & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes]?: VsPrepopulated[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `attr:${K}`]?: VsPrepopulatedAttributes[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `prop:${K}`]?: VsPrepopulated[K] };
     }
 }
@@ -15375,9 +15499,20 @@ declare module "@stencil/core" {
              * content; otherwise use the `content` prop.
              */
             "any-tooltip": LocalJSX.IntrinsicElements["any-tooltip"] & JSXBase.HTMLAttributes<HTMLAnyTooltipElement>;
+            /**
+             * Tree shows hierarchical data: nodes expand and collapse, and can be
+             * selected one at a time, several at a time, or with checkboxes.
+             * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+             * touch-sized, the indentation is compact so deep levels still fit a 320px
+             * screen, and a pressed row gets feedback instead of a hover state.
+             */
             "any-tree": LocalJSX.IntrinsicElements["any-tree"] & JSXBase.HTMLAttributes<HTMLAnyTreeElement>;
             /**
              * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
+             * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
+             * scroll to itself (no scroll chaining into the page), and every row is at
+             * least `--anyTouchTarget` tall; the row height is measured, so `itemSize`
+             * smaller than that grows to it.
              */
             "any-virtual-scroller": LocalJSX.IntrinsicElements["any-virtual-scroller"] & JSXBase.HTMLAttributes<HTMLAnyVirtualScrollerElement>;
             "app-code": LocalJSX.IntrinsicElements["app-code"] & JSXBase.HTMLAttributes<HTMLAppCodeElement>;
@@ -15595,8 +15730,10 @@ declare module "@stencil/core" {
             "tree-basic": LocalJSX.IntrinsicElements["tree-basic"] & JSXBase.HTMLAttributes<HTMLTreeBasicElement>;
             "tree-checkbox": LocalJSX.IntrinsicElements["tree-checkbox"] & JSXBase.HTMLAttributes<HTMLTreeCheckboxElement>;
             "tree-disabled": LocalJSX.IntrinsicElements["tree-disabled"] & JSXBase.HTMLAttributes<HTMLTreeDisabledElement>;
+            "tree-mobile": LocalJSX.IntrinsicElements["tree-mobile"] & JSXBase.HTMLAttributes<HTMLTreeMobileElement>;
             "tree-selection": LocalJSX.IntrinsicElements["tree-selection"] & JSXBase.HTMLAttributes<HTMLTreeSelectionElement>;
             "vs-lazy": LocalJSX.IntrinsicElements["vs-lazy"] & JSXBase.HTMLAttributes<HTMLVsLazyElement>;
+            "vs-mobile": LocalJSX.IntrinsicElements["vs-mobile"] & JSXBase.HTMLAttributes<HTMLVsMobileElement>;
             "vs-prepopulated": LocalJSX.IntrinsicElements["vs-prepopulated"] & JSXBase.HTMLAttributes<HTMLVsPrepopulatedElement>;
         }
     }

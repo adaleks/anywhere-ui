@@ -105,7 +105,8 @@ const getItem = (
   slotNode: string,
   index: number,
   itemSize: number,
-  itemClass?: string
+  itemClass?: string,
+  minHeight?: string
 ) => {
   let itemHTML = "";
   let itmClass = itemClass ? " " + itemClass : "";
@@ -114,6 +115,9 @@ const getItem = (
   itemHTML += `<${itemTag} aria-selected="false" class="any-virtual-scroll-item${itmClass}" data-index="${index}" style="z-index:100;`;
   if (itemSize) {
     itemHTML += `height: ${itemSize + "px;"} `;
+  }
+  if (minHeight) {
+    itemHTML += `min-height: ${minHeight}; box-sizing: border-box; `;
   }
   itemHTML += `">`;
   itemHTML += `${newNode}`;
@@ -131,7 +135,8 @@ export const getRows = async (
   start?: number,
   end?: number,
   itemClass?: string,
-  loadingSlotNode?: string
+  loadingSlotNode?: string,
+  minHeight?: string
 ) => {
   const rows = [];
   if (!start) start = 0;
@@ -140,10 +145,10 @@ export const getRows = async (
     const item = items[index];
     if (!item && loadingSlotNode) {
       rows.push(
-        getItem(itemTag, item, loadingSlotNode, index, itemSize, itemClass)
+        getItem(itemTag, item, loadingSlotNode, index, itemSize, itemClass, minHeight)
       );
     } else {
-      rows.push(getItem(itemTag, item, slotNode, index, itemSize, itemClass));
+      rows.push(getItem(itemTag, item, slotNode, index, itemSize, itemClass, minHeight));
     }
     if (end > 0 && index == end - 1) {
       return rows;

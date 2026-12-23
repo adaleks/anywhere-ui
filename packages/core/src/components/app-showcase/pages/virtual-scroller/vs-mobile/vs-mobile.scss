@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+
+.vs-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vs-mobile__list {
+  display: block;
+  width: min(100%, 22rem);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.vs-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}

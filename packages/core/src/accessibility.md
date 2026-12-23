@@ -106,6 +106,16 @@ application-shell components added in 0.7.0.
 | RippleEffect | decoration only (`pointer-events: none`); a touch ripples after a short rest or at once on a quick tap, never during a scroll, and never delays the click |
 | Mobile | a thicker progress track and larger text; mobile `text` skeleton lines match the 16px text; the ripple ink stays under a resting finger |
 
+## Tree / VirtualScroller
+
+| Aspect | Contract |
+| --- | --- |
+| Tree roles | `role="tree"` with `treeitem` nodes (`aria-expanded` on a node with children, `aria-selected`, `aria-disabled`) and `group` children |
+| Tree keyboard | the toggle (named "Expand"/"Collapse") and the label are buttons: Tab reaches them, Enter and Space expand and select; a node checkbox is named "Select" plus the label |
+| Disabled | a disabled node or tree does not expand, collapse or select from a tap, a click or the keyboard |
+| VirtualScroller | rows are rendered from the item template; the template carries the roles and names a row needs |
+| Mobile | touch-sized tree rows, toggles and checkboxes with a compact indentation (320px fits six levels); the virtual list scrolls with momentum, does not chain its scroll into the page and keeps every row at least `--anyTouchTarget` tall |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

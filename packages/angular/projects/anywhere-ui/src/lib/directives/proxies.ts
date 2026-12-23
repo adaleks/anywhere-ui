@@ -1698,14 +1698,14 @@ export declare interface AnyTooltip extends Components.AnyTooltip {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyTree,
-  inputs: ['anyStyle', 'checkbox', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled']
+  inputs: ['anyStyle', 'checkbox', 'deviceMode', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-tree',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'checkbox', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'checkbox', 'deviceMode', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled'],
   outputs: ['nodeSelect', 'nodeExpand', 'treeSelectionChange'],
 })
 export class AnyTree {
@@ -1724,25 +1724,31 @@ import type { AnyTreeCustomEvent } from '@anywhere-ui/core/dist/components';
 import type { TreeNode as IAnyTreeTreeNode } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyTree extends Components.AnyTree {
-
+  /**
+   * Emitted when a node is selected or unselected.
+   */
   nodeSelect: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>;
-
+  /**
+   * Emitted when a node expands or collapses.
+   */
   nodeExpand: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>;
-
+  /**
+   * Emitted with the selected keys after the selection changes.
+   */
   treeSelectionChange: EventEmitter<AnyTreeCustomEvent<{ keys: any[]; node?: IAnyTreeTreeNode }>>;
 }
 
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyVirtualScroller,
-  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled']
+  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'deviceMode', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-virtual-scroller',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled'],
+  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'deviceMode', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled'],
   outputs: ['scrollingProgress', 'clusterChanged', 'clusterWillChange', 'aOnLazyLoad', 'aOnItemClick'],
 })
 export class AnyVirtualScroller {

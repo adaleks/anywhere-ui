@@ -14,6 +14,7 @@ export default class extends AbstractView {
       { id: "selection", label: "Selection", component: "tree-selection" },
       { id: "checkbox", label: "Checkbox", component: "tree-checkbox" },
       { id: "disabled", label: "Disabled nodes", component: "tree-disabled" },
+      { id: "mobile", label: "Mobile", component: "tree-mobile" },
     ];
   }
 

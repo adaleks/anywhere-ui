@@ -1,4 +1,9 @@
 :host {
+  /**
+    * @prop --any-tree-indent: Indentation per level.
+    */
+  --any-tree-indent: 1.25rem;
+
   display: block;
   color: var(--text-color);
 
@@ -17,12 +22,15 @@
     gap: 0.4rem;
     min-height: 2.25rem;
     padding-right: 0.5rem;
+    padding-left: calc(var(--any-tree-level, 0) * var(--any-tree-indent) + 0.25rem);
     border-radius: var(--border-radius);
     cursor: pointer;
   }
 
-  .any-tree-node-content:hover {
-    background: var(--surface-hover);
+  @media (hover: hover) {
+    .any-tree-node-content:hover {
+      background: var(--surface-hover);
+    }
   }
 
   .any-tree-node-selected {
@@ -80,6 +88,38 @@
     padding: 1.5rem;
     color: var(--text-color-secondary);
     text-align: center;
+  }
+}
+
+// Mobile: touch-sized rows and toggles, larger text, and a compact indentation
+// so deep levels still fit 320px; pressed feedback instead of a hover state.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --any-tree-indent: 0.875rem;
+
+  .any-tree-node-content {
+    gap: 0.25rem;
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-tree-node-content:not(.any-tree-node-disabled):active {
+    background: var(--surface-hover);
+  }
+
+  .any-tree-node-selected:not(.any-tree-node-disabled):active {
+    background: color-mix(in srgb, var(--primary-color) 22%, transparent);
+  }
+
+  .any-tree-toggle {
+    flex: none;
+    width: 2rem;
+    height: var(--anyTouchTarget, 2.75rem);
+    font-size: 0.9rem;
+  }
+
+  .any-tree-label {
+    align-self: stretch;
+    padding: 0.5rem 0;
+    font-size: 1rem;
   }
 }
 

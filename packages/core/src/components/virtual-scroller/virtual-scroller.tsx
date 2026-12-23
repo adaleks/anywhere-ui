@@ -8,8 +8,9 @@ import {
   Event,
   EventEmitter,
   Listen,
+  State,
 } from "@stencil/core";
-import { getRows, uuid, scrollStop } from "../../utils/utils";
+import { getRows, uuid } from "../../utils/utils";
 import { config } from "../../global/config";
 import {
   classNames,
@@ -17,10 +18,20 @@ import {
   mergeStyles,
   splitPT,
 } from "../../utils/pt";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import type { AnyVirtualScrollerPassThroughOptions } from "./virtual-scroller-pt";
 
 /**
  * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
+ *
+ * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
+ * scroll to itself (no scroll chaining into the page), and every row is at
+ * least `--anyTouchTarget` tall; the row height is measured, so `itemSize`
+ * smaller than that grows to it.
  *
  * @slot header - Content rendered above the list.
  * @slot item - Template for a single row; the #=item.field# placeholders are replaced per item.
@@ -43,6 +54,9 @@ export class AnyVirtualScroller {
   first: number = 0;
   firstInitCluster: boolean = false;
   private hasHeaderSlot: boolean;
+  /** The scroll element the lazy-load listener is on. */
+  private lazyScrollElement?: HTMLElement;
+  private lazyScrollTimer?: number;
 
   @Element() private element: HTMLElement;
 
@@ -75,6 +89,22 @@ export class AnyVirtualScroller {
    * Inline style of the component
    */
   @Prop() anyStyle: any = null;
+
+  /**
+   * Presentation: `mobile` uses momentum scrolling contained in the list and
+   * touch-sized rows, `desktop` the compact rows and `auto` follows the
+   * viewport and touch input. Inherits the closest ancestor's `deviceMode`,
+   * then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => this.applyDeviceMode(mode),
+    () => this.element
+  );
 
   /**
    * Pass Through options for the virtual scroller sections.
@@ -159,7 +189,33 @@ export class AnyVirtualScroller {
 
   @Listen("resize", { target: "window" })
   async handleWindowResize(_e: Event) {
+    // Once the list is built, Clusterize follows resizes itself. Rebuilding it
+    // here reset the scroll position whenever a phone's address bar hid during
+    // a fling, and added one more lazy-load listener each time.
+    if (this.clusterize) return;
     await this.checkAndLoadIfVisible();
+  }
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  private applyDeviceMode(mode: ResolvedDeviceMode) {
+    if (mode === this.resolvedDeviceMode) return;
+    this.resolvedDeviceMode = mode;
+    // the rows change height (touch-sized in mobile mode): render them again
+    if (this.clusterize) this.itemsChanged();
+  }
+
+  /**
+   * Minimum row height: a touch target in mobile mode. The rows are HTML
+   * strings Clusterize inserts, outside the scoped styles, so it is inline.
+   */
+  private get rowMinHeight(): string | undefined {
+    return this.resolvedDeviceMode === "mobile" && !this.isUnstyled
+      ? "var(--anyTouchTarget, 2.75rem)"
+      : undefined;
   }
 
   @Watch("items")
@@ -188,7 +244,8 @@ export class AnyVirtualScroller {
         null,
         null,
         this.itemElemClass,
-        loadingItemSlotNodeHTML
+        loadingItemSlotNodeHTML,
+        this.rowMinHeight
       );
       this.clusterize.update(rows);
       this.clusterize.refresh(true);
@@ -196,6 +253,7 @@ export class AnyVirtualScroller {
   }
 
   connectedCallback() {
+    this.deviceModeController.connect();
     this.instanceUuid = uuid();
     if (!this.rowsPerPage) {
       this.rowsPerPage = this.rowsInBlock * this.blocksInCluster;
@@ -219,6 +277,8 @@ export class AnyVirtualScroller {
   @Watch("unstyled")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    // the touch-sized row height is inline on the rows
+    if (this.clusterize) this.itemsChanged();
   }
 
   async checkAndLoadIfVisible() {
@@ -253,8 +313,40 @@ export class AnyVirtualScroller {
   }
 
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     this.clearVisibilityTimers();
+    this.detachLazyScroll();
   }
+
+  /**
+   * Emits `aOnLazyLoad` once the list stops scrolling (after `delay` ms
+   * without a scroll event, so a fling loads the page it settles on). One
+   * listener per scroll element, however often the list is rebuilt.
+   */
+  private attachLazyScroll(scrollElement: HTMLElement) {
+    if (!scrollElement || this.lazyScrollElement === scrollElement) return;
+    this.detachLazyScroll();
+    this.lazyScrollElement = scrollElement;
+    scrollElement.addEventListener("scroll", this.onLazyScroll, { passive: true });
+  }
+
+  private detachLazyScroll() {
+    window.clearTimeout(this.lazyScrollTimer);
+    this.lazyScrollElement?.removeEventListener("scroll", this.onLazyScroll);
+    this.lazyScrollElement = undefined;
+  }
+
+  private readonly onLazyScroll = () => {
+    window.clearTimeout(this.lazyScrollTimer);
+    this.lazyScrollTimer = window.setTimeout(() => {
+      if (this.lazy) {
+        this.aOnLazyLoad.emit({
+          first: this.first,
+          rows: this.rowsPerPage,
+        });
+      }
+    }, this.delay);
+  };
 
   async isElementVisible(element) {
     // No element or no IntersectionObserver (older browsers, jsdom/spec tests):
@@ -297,7 +389,9 @@ export class AnyVirtualScroller {
       itemSlotNode.outerHTML,
       0,
       this.rowsInBlock * this.blocksInCluster,
-      this.itemElemClass
+      this.itemElemClass,
+      undefined,
+      this.rowMinHeight
     );
     // initialilze Clusterize after worker get back prepared rows data
     await this.initClusterize();
@@ -309,28 +403,19 @@ export class AnyVirtualScroller {
       itemSlotNode.outerHTML,
       this.rowsInBlock * this.blocksInCluster,
       null,
-      this.itemElemClass
+      this.itemElemClass,
+      undefined,
+      this.rowMinHeight
     );
     if (this.clusterize) {
       this.clusterize.append(this.rows);
       this.clusterize.refresh(true);
     }
 
-    let scrollEl = this.element.querySelector(
-      "#any-virtualscroller-scroll-" + this.instanceUuid
-    ) as HTMLElement;
-
-    scrollStop(
-      scrollEl,
-      () => {
-        if (this.lazy) {
-          this.aOnLazyLoad.emit({
-            first: this.first,
-            rows: this.rowsPerPage,
-          });
-        }
-      },
-      this.delay
+    this.attachLazyScroll(
+      this.element.querySelector(
+        "#any-virtualscroller-scroll-" + this.instanceUuid
+      ) as HTMLElement
     );
   }
 
@@ -339,6 +424,8 @@ export class AnyVirtualScroller {
     // is loaded here, in the browser, and not with the component: importing
     // `dist/components` in Node (React server components, SSR) stays safe.
     const { default: Clusterize } = await import("clusterize.js");
+    // a rebuild (the list became visible again) replaces the old instance
+    this.clusterize?.destroy(true);
     this.clusterize = new Clusterize({
       rows: this.rows,
       scrollElem: this.element.querySelector(
@@ -462,7 +549,10 @@ export class AnyVirtualScroller {
     );
 
     return (
-      <Host class={this.isUnstyled ? "any-unstyled" : undefined}>
+      <Host
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
+        class={this.isUnstyled ? "any-unstyled" : undefined}
+      >
         <div class="any-element">
           <div style={{ display: "none" }}>
             <slot name="item" />
