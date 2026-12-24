@@ -1168,6 +1168,63 @@
   color: var(--text-color-secondary);
   font-size: 0.8rem;
 }
+
+// Multiple selection: the chips and the query share the field box.
+.pt-mock-autocomplete__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+.pt-mock-autocomplete__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+// The search bar of a multiple selection: the input, then the chosen chips under
+// it (wins over the row layout of .pt-mock-sheet__filter further down).
+.pt-mock-sheet__filter.pt-mock-sheet__search--chips {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.pt-mock-autocomplete__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.125rem 0.55rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--text-color, #212529) 9%, var(--surface-card, #fff));
+  color: var(--text-color);
+  font-size: 0.8rem;
+
+  span {
+    color: var(--text-color-secondary);
+  }
+}
+
+.pt-mock-autocomplete__query {
+  flex: 1 1 3rem;
+  min-width: 3rem;
+  color: var(--textColor);
+}
+
+.pt-mock-autocomplete__dropdown {
+  padding: 0 0.25rem;
+  color: var(--inputIconColor, var(--text-color-secondary));
+}
+
+.pt-mock-autocomplete__item--chosen {
+  display: flex;
+  justify-content: space-between;
+  background: var(--highlightBg, color-mix(in srgb, var(--primary-color) 14%, transparent));
+  color: var(--highlightTextColor, var(--textColor));
+}
 .pt-mock-datepicker__presets,
 .pt-mock-datepicker__time,
 .pt-mock-datepicker__grid {

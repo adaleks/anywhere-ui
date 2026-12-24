@@ -92,6 +92,7 @@ Type: `Promise<void>`
 
 ### Used by
 
+ - [any-autocomplete](../autocomplete)
  - [any-confirm-dialog](../confirm-dialog)
  - [any-data-table](../data-table)
  - [any-date-picker](../date-picker)
@@ -108,6 +109,7 @@ Type: `Promise<void>`
 graph TD;
   any-button --> any-badge
   any-button --> any-ripple-effect
+  any-autocomplete --> any-button
   any-confirm-dialog --> any-button
   any-data-table --> any-button
   any-date-picker --> any-button

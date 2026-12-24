@@ -271,6 +271,47 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "doneLabel",
+        "type": "string",
+        "default": "\"Done\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "dropdown",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "dropdownLabel",
+        "type": "string",
+        "default": "\"Show suggestions\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "dropdownMode",
+        "type": "\"blank\" | \"current\"",
+        "default": "\"blank\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "emptyMessage",
         "type": "string",
         "default": "\"No results\"",
@@ -380,6 +421,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ],
         "mutable": false
       },

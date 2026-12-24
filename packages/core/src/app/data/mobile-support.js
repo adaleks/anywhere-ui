@@ -59,7 +59,7 @@ export const MOBILE_SUPPORT = [
     status: "supported",
     milestone: "0.11.0",
     issue: 292,
-    sections: ["sheet", "sheetHeader", "sheetContent", "search"],
+    sections: ["sheet", "sheetHeader", "sheetContent", "search", "searchChips", "sheetFooter"],
   },
   {
     tag: "any-date-picker",

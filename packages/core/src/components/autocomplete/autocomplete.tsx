@@ -26,24 +26,38 @@ import {
 } from "../../utils/device-mode";
 
 /** Pass Through sections forwarded to the full-screen search of `any-overlay`. */
-const SHEET_SECTIONS = ["sheet", "sheetHeader", "sheetContent"] as const;
+const SHEET_SECTIONS = ["sheet", "sheetHeader", "sheetContent", "sheetFooter"] as const;
+
+/** Rows of chips the mobile field shows before the rest collapse into "+N". */
+const MOBILE_CHIP_ROWS = 2;
 
 const autocompleteIds = { current: 0 };
 
 /**
  * AutoComplete/Combobox with free-text search, local or async suggestions,
- * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
- * the field opens a full-screen search: the search input stays at the top, above
- * the on-screen keyboard, with touch-sized suggestions below it.
+ * optional custom values and overlay navigation. With `multiple` the chosen
+ * options show as chips in the field; `dropdown` adds a button that lists the
+ * suggestions without typing. In mobile mode (`deviceMode`) the field opens a
+ * full-screen search: the search input stays at the top, above the on-screen
+ * keyboard, with touch-sized suggestions below it.
  *
  * @part root - The component root.
  * @part input - The text input.
+ * @part container - Multiple selection: the field box with the chips and the input.
+ * @part chip - Multiple selection: the chip of a chosen option (in the field and the mobile search).
+ * @part dropdownButton - The button that shows the suggestions without typing (`dropdown`).
+ * @part searchChips - Mobile, multiple selection: the chosen chips above the suggestions.
  * @part panel - The suggestions overlay panel.
  * @part loading - The loading state.
  * @part empty - The empty results state.
  * @part helper - Helper or error text.
  * @part search - Mobile: the search input at the top of the full-screen search.
  */
+/** Writes `value` into an input whose text differs from it. */
+function syncInputElement(input: HTMLInputElement | undefined, value: string) {
+  if (input && input.value !== value) input.value = value;
+}
+
 @Component({
   tag: "any-autocomplete",
   // submits its value with a surrounding <form> through ElementInternals
@@ -65,8 +79,41 @@ export class AnyAutocomplete {
   /** Name of the value field of an option. */
   @Prop() optionValue: string = "value";
 
-  /** Controlled selected value. */
+  /**
+   * Controlled selected value: the option value, or with `multiple` an array of
+   * option values (a custom value is the typed text).
+   */
   @Prop({ mutable: true }) value: any = null;
+
+  /**
+   * Multiple selection: the value is an array and every chosen option shows as
+   * a chip in the field, before the query input. A suggestion that is already
+   * chosen is marked in the list and choosing it again removes it. Backspace in
+   * an empty query removes the last chip; Arrow Left and Right move through the
+   * chips and Backspace or Delete removes the active one. With `allowCustom`,
+   * Enter adds the typed text. In mobile mode the search stays open while
+   * options are picked, shows the chips above the suggestions and closes with
+   * Done.
+   */
+  @Prop() multiple: boolean = false;
+
+  /**
+   * Shows a button in the field that opens the suggestions without typing (it
+   * ignores `minLength`).
+   */
+  @Prop() dropdown: boolean = false;
+
+  /**
+   * What the dropdown button lists: `blank` every option (`aOnQuery` gets an
+   * empty query), `current` the suggestions for the typed text.
+   */
+  @Prop() dropdownMode: "blank" | "current" = "blank";
+
+  /** Accessible label of the dropdown button. */
+  @Prop() dropdownLabel: string = "Show suggestions";
+
+  /** Mobile, multiple selection: the label of the button that closes the search. */
+  @Prop() doneLabel: string = "Done";
 
   /** Placeholder text for the input. */
   @Prop() placeholder: string = "";
@@ -177,6 +224,13 @@ export class AnyAutocomplete {
   @State() activeIndex: number = -1;
   @State() hasItemSlot: boolean = false;
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+  /** Multiple selection: the chip the arrow keys made active (-1: the input). */
+  @State() activeChip: number = -1;
+  /**
+   * The suggestions were opened with the dropdown button: `blank` lists every
+   * option; both skip `minLength`. Typing returns to the regular suggestions.
+   */
+  @State() dropdownSource: "blank" | "current" | null = null;
 
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
@@ -195,6 +249,17 @@ export class AnyAutocomplete {
   private input: HTMLInputElement;
   private queryTimer: number;
   private blurTimer: number;
+  /** Labels of the chosen options, for chips whose option left `options` (async). */
+  private chosenLabels = new Map<any, string>();
+  private chipResizeObserver?: ResizeObserver;
+  /** The field box size the chips were last fitted to. */
+  private fittedSize = "";
+  /** The focused input was replaced by a `multiple` change: focus the new one. */
+  private refocusInput = false;
+  /** The `multiple` the field was last rendered with. */
+  private renderedMultiple: boolean;
+  /** The text the field input was last rendered with. */
+  private renderedFieldValue = "";
 
   connectedCallback() {
     this.deviceModeController.connect();
@@ -202,6 +267,8 @@ export class AnyAutocomplete {
 
   disconnectedCallback() {
     this.deviceModeController.disconnect();
+    this.chipResizeObserver?.disconnect();
+    this.chipResizeObserver = undefined;
   }
 
   @Watch("deviceMode")
@@ -230,6 +297,29 @@ export class AnyAutocomplete {
     if (this.isOpened && this.activeIndex >= 0) this.highlightActive();
   }
 
+  componentWillRender() {
+    // `multiple` moves the input into (or out of) the chip box, so it is
+    // rendered anew: a focused input gets the focus back once it is there.
+    this.refocusInput =
+      this.renderedMultiple !== this.multiple &&
+      !!this.input &&
+      this.element.shadowRoot?.activeElement === this.input;
+  }
+
+  componentDidRender() {
+    this.renderedMultiple = this.multiple;
+    // A query the component sets while the render of an input event is still
+    // pending (a pick right after typing) equals the last rendered value, so
+    // the vdom leaves the element alone: write what was rendered.
+    syncInputElement(this.input, this.renderedFieldValue);
+    syncInputElement(this.searchInput, this.inputValue);
+    this.fitChips();
+    if (this.refocusInput) {
+      this.refocusInput = false;
+      this.input?.focus();
+    }
+  }
+
   componentWillUnmount() {
     window.clearTimeout(this.queryTimer);
     window.clearTimeout(this.blurTimer);
@@ -253,12 +343,55 @@ export class AnyAutocomplete {
   @Watch("disabled")
   @Watch("readonly")
   disabledChanged() {
-    if (this.disabled || this.readonly) this.dismissSearch();
+    if (this.disabled || this.readonly) {
+      this.activeChip = -1;
+      this.dismissSearch();
+    }
+  }
+
+  @Watch("multiple")
+  multipleChanged() {
+    this.activeChip = -1;
+    this.close();
+    // single: the field shows the value's label; multiple: the query starts empty
+    if (this.multiple) this.inputValue = "";
+    else this.syncInputValue();
+  }
+
+  /** The chosen values (multiple selection); a single value counts as one. */
+  private get selectedValues(): any[] {
+    const value = this.value;
+    if (Array.isArray(value)) return value;
+    return value === null || value === undefined || value === "" ? [] : [value];
+  }
+
+  private optionValueOf(option: any) {
+    return get(this.optionValue.split("."), option);
+  }
+
+  private optionLabelOf(option: any): string {
+    return String(get(this.optionLabel.split("."), option) ?? "");
+  }
+
+  /** The label of a chosen value: its option, the label it was chosen with, or the value. */
+  private labelOf(value: any): string {
+    const option = (this.options ?? []).find((item) => isEqual(this.optionValueOf(item), value));
+    if (option) return this.optionLabelOf(option);
+    return this.chosenLabels.get(value) ?? String(value);
+  }
+
+  private isChosen(value: any) {
+    return this.selectedValues.some((item) => isEqual(item, value));
+  }
+
+  /** Suggestions shown although the query is shorter than `minLength`. */
+  private get showsSuggestions() {
+    return this.dropdownSource !== null || this.inputValue.length >= this.minLength;
   }
 
   private get filteredOptions(): any[] {
     const options = this.options ?? [];
-    if (!this.filter || !this.inputValue) return options;
+    if (!this.filter || !this.inputValue || this.dropdownSource === "blank") return options;
     const query = this.inputValue.toLocaleLowerCase();
     return options.filter((option) => {
       const label = String(get(this.optionLabel.split("."), option) ?? "").toLocaleLowerCase();
@@ -270,6 +403,8 @@ export class AnyAutocomplete {
   }
 
   private syncInputValue() {
+    // multiple: the input holds the query, the value shows as chips
+    if (this.multiple) return;
     if (this.value === null || this.value === undefined || this.value === "") {
       this.inputValue = "";
       return;
@@ -288,7 +423,7 @@ export class AnyAutocomplete {
       this.openSearch();
       return;
     }
-    if (this.inputValue.length < this.minLength) {
+    if (!this.showsSuggestions) {
       this.close();
       return;
     }
@@ -299,6 +434,7 @@ export class AnyAutocomplete {
   private close() {
     this.isOpened = false;
     this.activeIndex = -1;
+    this.dropdownSource = null;
     this.clearActiveHighlight();
   }
 
@@ -316,7 +452,37 @@ export class AnyAutocomplete {
   private dismissSearch() {
     if (!this.isOpened) return;
     this.close();
-    if (this.isMobile) this.syncInputValue();
+    if (!this.isMobile) return;
+    // multiple: every pick is already applied, the next search starts empty
+    if (this.multiple) this.inputValue = "";
+    else this.syncInputValue();
+  }
+
+  /**
+   * The dropdown button: lists the suggestions without typing (`blank`: every
+   * option, `current`: those for the typed text), or closes the open panel.
+   * Its mousedown keeps the focus in the input, so the panel does not close
+   * on blur first.
+   */
+  private onDropdownClick(event: MouseEvent) {
+    event.stopPropagation();
+    if (this.disabled || this.readonly) return;
+    if (this.isOpened && !this.isMobile) {
+      this.close();
+      return;
+    }
+    window.clearTimeout(this.queryTimer);
+    const source = this.dropdownMode === "current" ? "current" : "blank";
+    this.dropdownSource = source;
+    this.aOnQuery.emit({ query: source === "blank" ? "" : this.inputValue });
+    if (this.isMobile) {
+      this.openSearch();
+      return;
+    }
+    this.activeIndex = -1;
+    this.clearActiveHighlight();
+    this.isOpened = true;
+    this.input?.focus();
   }
 
   /**
@@ -338,6 +504,22 @@ export class AnyAutocomplete {
   /** Mobile: tapping the field opens the search. */
   private handleTriggerClick() {
     if (this.isMobile) this.openSearch();
+  }
+
+  /**
+   * Multiple selection: a click on the field box (not on a chip) focuses the
+   * input, or on a phone opens the search.
+   */
+  private onContainerClick(event: MouseEvent) {
+    if (this.disabled) return;
+    const onChip = (event.composedPath() as Element[]).some(
+      (node) => node.tagName === "ANY-CHIP"
+    );
+    if (this.isMobile) {
+      this.openSearch();
+      return;
+    }
+    if (!onChip && event.target !== this.input) this.input?.focus();
   }
 
   /** Mobile: Enter, Space and Arrow Down on the field open the search. */
@@ -365,6 +547,8 @@ export class AnyAutocomplete {
     if (this.disabled || this.readonly) return;
     this.inputValue = (event.target as HTMLInputElement).value;
     this.activeIndex = -1;
+    this.activeChip = -1;
+    this.dropdownSource = null;
     this.emitQuery();
     // The full-screen search stays open while the query is edited.
     if (this.isMobile) {
@@ -385,7 +569,7 @@ export class AnyAutocomplete {
     this.aOnFocus.emit(event);
     // On a phone the field opens the search only when tapped.
     if (this.isMobile) return;
-    if (this.inputValue.length >= this.minLength) {
+    if (this.showsSuggestions) {
       this.isOpened = true;
     }
   }
@@ -393,10 +577,12 @@ export class AnyAutocomplete {
   private handleBlur(event: FocusEvent) {
     this.aOnBlur.emit(event);
     window.clearTimeout(this.blurTimer);
+    this.activeChip = -1;
     // The focus moved into the full-screen search, which closes on its own terms.
     if (this.isMobile) return;
     this.blurTimer = window.setTimeout(() => {
-      if (this.allowCustom) this.commitCustom();
+      // multiple: a custom value is added with Enter, not by leaving the field
+      if (this.allowCustom && !this.multiple) this.commitCustom();
       this.close();
     }, 130);
   }
@@ -404,6 +590,10 @@ export class AnyAutocomplete {
   private commitCustom() {
     const value = this.inputValue.trim();
     if (!value) return;
+    if (this.multiple) {
+      this.addCustom(value);
+      return;
+    }
     const exists = (this.options ?? []).some(
       (option) => String(get(this.optionLabel.split("."), option)) === value
     );
@@ -412,8 +602,67 @@ export class AnyAutocomplete {
     this.valueChange.emit(value);
   }
 
+  /**
+   * Multiple selection: adds the typed text, or the option it names, as a
+   * chip; the query empties.
+   */
+  private addCustom(text: string) {
+    const option = (this.options ?? []).find(
+      (item) => this.optionLabelOf(item).toLocaleLowerCase() === text.toLocaleLowerCase()
+    );
+    const value = option ? this.optionValueOf(option) : text;
+    if (!this.isChosen(value)) {
+      this.chosenLabels.set(value, option ? this.optionLabelOf(option) : text);
+      this.setValues([...this.selectedValues, value]);
+    }
+    this.inputValue = "";
+    this.emitQuery();
+  }
+
+  private setValues(values: any[]) {
+    this.value = values;
+    this.valueChange.emit(values);
+  }
+
+  /**
+   * Multiple selection: adds an option, or removes it when it is already
+   * chosen. On a desktop the query empties and the input keeps the focus
+   * (the list stays open while `minLength` allows); on a phone the search
+   * stays as it is, so several suggestions can be picked.
+   */
+  private toggleOption(option: any) {
+    if (!option || this.disabled || this.readonly) return;
+    const value = this.optionValueOf(option);
+    if (this.isChosen(value)) {
+      this.setValues(this.selectedValues.filter((item) => !isEqual(item, value)));
+    } else {
+      this.chosenLabels.set(value, this.optionLabelOf(option));
+      this.setValues([...this.selectedValues, value]);
+    }
+    if (this.isMobile) return;
+    this.inputValue = "";
+    this.dropdownSource = null;
+    this.activeIndex = -1;
+    this.clearActiveHighlight();
+    this.emitQuery();
+    if (!this.showsSuggestions) this.close();
+    this.input?.focus();
+  }
+
+  /** Multiple selection: removes the chip at `index`. */
+  private removeChip(index: number) {
+    if (this.disabled || this.readonly) return;
+    const values = this.selectedValues;
+    if (index < 0 || index >= values.length) return;
+    this.setValues(values.filter((_, position) => position !== index));
+  }
+
   private selectOption(option: any) {
     if (!option) return;
+    if (this.multiple) {
+      this.toggleOption(option);
+      return;
+    }
     this.value = get(this.optionValue.split("."), option);
     this.inputValue = String(get(this.optionLabel.split("."), option));
     this.valueChange.emit(this.value);
@@ -422,6 +671,8 @@ export class AnyAutocomplete {
 
   private onListboxValueChange(event: CustomEvent<{ value: any }>) {
     event.stopPropagation();
+    // multiple: the clicks are handled in onPanelClickCapture
+    if (this.multiple) return;
     // The listbox also reports the value this component hands it (a value set
     // from code): only a different value is a choice.
     if (isEqual(event.detail?.value, this.value)) return;
@@ -438,16 +689,37 @@ export class AnyAutocomplete {
    * capture phase, before the listbox updates its value.
    */
   private onPanelClickCapture(event: MouseEvent) {
-    if (this.value === null || this.value === undefined) return;
     const item = (event.composedPath() as Element[]).find((node) =>
       node.classList?.contains("any-listbox-item")
     );
     if (!item) return;
-    const index = Array.from(this.listboxItems()).indexOf(item as HTMLElement);
-    const option = this.filteredOptions[index];
+    if (this.multiple) {
+      // The listbox only shows which options are chosen; the click toggles one
+      // here and never reaches the listbox.
+      event.stopPropagation();
+      event.preventDefault();
+      this.toggleOption(this.optionOfItem(item as HTMLElement));
+      return;
+    }
+    if (this.value === null || this.value === undefined) return;
+    const option = this.optionOfItem(item as HTMLElement);
     if (!option || !isEqual(get(this.optionValue.split("."), option), this.value)) return;
     this.inputValue = String(get(this.optionLabel.split("."), option));
     this.close();
+  }
+
+  /**
+   * The option a listbox item shows. The list may still show the suggestions
+   * of an earlier query (its render follows the query a frame later), so the
+   * item's position counts only when its label matches; otherwise the option
+   * is found by the label.
+   */
+  private optionOfItem(item: HTMLElement) {
+    const label = item.getAttribute("aria-label");
+    const index = Array.from(this.listboxItems()).indexOf(item);
+    const atIndex = this.filteredOptions[index];
+    if (atIndex && this.optionLabelOf(atIndex) === label) return atIndex;
+    return (this.options ?? []).find((option) => this.optionLabelOf(option) === label);
   }
 
   /** Mobile: empties the search query; the value stays until a choice is made. */
@@ -461,16 +733,49 @@ export class AnyAutocomplete {
 
   private clear(event: Event) {
     event.stopPropagation();
-    this.value = null;
+    if (this.disabled || this.readonly) return;
+    this.value = this.multiple ? [] : null;
     this.inputValue = "";
-    this.valueChange.emit(null);
+    this.activeChip = -1;
+    this.valueChange.emit(this.value);
     this.aOnClear.emit();
     this.close();
     this.input?.focus();
   }
 
+  /**
+   * Multiple selection: Arrow Left/Right move through the chips (from the
+   * start of the query), Backspace or Delete remove the active chip and
+   * Backspace in an empty query removes the last one. Returns whether the key
+   * was handled.
+   */
+  private handleChipKeys(event: KeyboardEvent): boolean {
+    const count = this.selectedValues.length;
+    const input = event.target as HTMLInputElement;
+    const atStart = input.selectionStart === 0 && input.selectionEnd === 0;
+    const active = this.activeChip;
+    if (event.key === "ArrowLeft" && count && (active >= 0 || atStart)) {
+      this.activeChip = active < 0 ? count - 1 : Math.max(0, active - 1);
+    } else if (event.key === "ArrowRight" && active >= 0) {
+      this.activeChip = active + 1 >= count ? -1 : active + 1;
+    } else if ((event.key === "Backspace" || event.key === "Delete") && active >= 0) {
+      this.removeChip(active);
+      const left = count - 1;
+      this.activeChip =
+        event.key === "Backspace" ? (left ? Math.max(0, active - 1) : -1) : active < left ? active : -1;
+    } else if (event.key === "Backspace" && count && !this.inputValue) {
+      this.removeChip(count - 1);
+    } else {
+      if (active >= 0 && event.key !== "Shift") this.activeChip = -1;
+      return false;
+    }
+    event.preventDefault();
+    return true;
+  }
+
   private handleKeyDown(event: KeyboardEvent) {
     if (this.disabled || this.readonly) return;
+    if (this.multiple && this.handleChipKeys(event)) return;
     if (event.key === "Escape") {
       if (this.isMobile) {
         event.preventDefault();
@@ -505,7 +810,8 @@ export class AnyAutocomplete {
         }
       } else if (this.allowCustom) {
         this.commitCustom();
-        this.close();
+        // multiple: the field stays ready for the next value
+        if (!this.multiple) this.close();
       }
     }
   }
@@ -541,6 +847,125 @@ export class AnyAutocomplete {
     });
   }
 
+  /**
+   * Mobile, multiple selection: keeps the field's chips to MOBILE_CHIP_ROWS
+   * rows. The chips that do not fit are hidden and counted in a "+N" chip;
+   * measured from the rendered layout, so it follows the field width, the
+   * label lengths and the font.
+   */
+  private fitChips() {
+    const list = this.element.shadowRoot?.querySelector(
+      ".any-autocomplete-field-chips"
+    ) as HTMLElement;
+    const more = list?.querySelector(".any-autocomplete-chip-more") as HTMLElement;
+    if (!list || !more) {
+      this.chipResizeObserver?.disconnect();
+      this.chipResizeObserver = undefined;
+      return;
+    }
+    // The chip list has no box of its own (display: contents), so the field box
+    // is watched: a new width, or a new height after a fit (chips that rendered
+    // their labels late), fits the chips again.
+    const box = list.parentElement;
+    if (!this.chipResizeObserver && typeof ResizeObserver !== "undefined" && box) {
+      this.chipResizeObserver = new ResizeObserver(() => {
+        if (`${box.clientWidth}x${box.clientHeight}` !== this.fittedSize) this.fitChips();
+      });
+      this.chipResizeObserver.observe(box);
+    }
+    try {
+      this.fitChipRows(list, more);
+    } finally {
+      if (box) this.fittedSize = `${box.clientWidth}x${box.clientHeight}`;
+    }
+  }
+
+  private fitChipRows(list: HTMLElement, more: HTMLElement) {
+    const chips = Array.from(list.querySelectorAll(".any-autocomplete-chip")) as HTMLElement[];
+    chips.forEach((chip) => (chip.style.display = ""));
+    more.style.display = "none";
+    // The field centres its items, so a row is told by the middle of an item.
+    // A row grows a little when the taller "+N" counter or the query input
+    // joins it, so an item still belongs to the last shown row up to halfway
+    // to the first hidden one.
+    const middle = (element: HTMLElement) => element.offsetTop + element.offsetHeight / 2;
+    const rows = Array.from(new Set(chips.map((chip) => Math.round(middle(chip)))));
+    if (rows.length <= MOBILE_CHIP_ROWS) return;
+
+    const limit = (rows[MOBILE_CHIP_ROWS - 1] + rows[MOBILE_CHIP_ROWS]) / 2;
+    let visible = chips.filter((chip) => middle(chip) < limit).length;
+    const show = () => {
+      chips.forEach((chip, index) => (chip.style.display = index < visible ? "" : "none"));
+      const hidden = chips.length - visible;
+      more.textContent = `+${hidden}`;
+      more.title = `${hidden} more selected`;
+    };
+    more.style.display = "";
+    show();
+    // The counter needs room on the last row too.
+    while (visible > 0 && middle(more) >= limit) {
+      visible--;
+      show();
+    }
+  }
+
+  /**
+   * Multiple selection: the chips of the chosen values. `field` chips sit in
+   * the field (removable on a desktop, a summary on a phone, where the search
+   * changes them); `search` chips sit above the mobile suggestions.
+   */
+  private renderChips(place: "field" | "search", chipPT: ReturnType<typeof splitPT>) {
+    const values = this.selectedValues;
+    const mobile = this.isMobile;
+    const removable =
+      !this.disabled && !this.readonly && (place === "search" || !mobile);
+    // the chips of the input that has the keyboard: the field's on a desktop, the search's on a phone
+    const keyboardPlace = mobile ? "search" : "field";
+    const chips = values.map((value, index) => {
+      const label = this.labelOf(value);
+      return (
+        <any-chip
+          {...chipPT.attrs}
+          key={`${place}-${String(value)}`}
+          id={`${this.inputId}-${place}-chip-${index}`}
+          part={classNames("chip", chipPT.part)}
+          class={classNames(
+            "any-autocomplete-chip",
+            place === keyboardPlace && index === this.activeChip && "any-autocomplete-chip-active",
+            chipPT.class
+          )}
+          style={chipPT.style}
+          role="option"
+          aria-selected="true"
+          aria-setsize={values.length}
+          aria-posinset={index + 1}
+          label={label}
+          removable={removable}
+          removeAriaLabel={`Remove ${label}`}
+          anyTabIndex={-1}
+          deviceMode={this.resolvedDeviceMode}
+          unstyled={this.isUnstyled}
+          onAOnRemove={(event: CustomEvent) => {
+            // the value changes here; the chip goes away with it
+            event.preventDefault();
+            event.stopPropagation();
+            this.removeChip(index);
+          }}
+        ></any-chip>
+      );
+    });
+    if (place === "search" || !mobile) return chips;
+    // Filled in by fitChips() when the chips need more than two rows.
+    return [
+      ...chips,
+      <span
+        key="any-autocomplete-chip-more"
+        class="any-autocomplete-chip-more"
+        style={{ display: "none" }}
+      ></span>,
+    ];
+  }
+
   @Listen("keydown", { target: "document" })
   handleDocumentKeyDown(event: KeyboardEvent) {
     // The full-screen search handles Escape itself.
@@ -560,6 +985,7 @@ export class AnyAutocomplete {
         disabled: this.disabled,
         opened: this.isOpened,
         invalid: this.invalid,
+        multiple: this.multiple,
         deviceMode: this.resolvedDeviceMode,
       },
       instance: this,
@@ -572,6 +998,14 @@ export class AnyAutocomplete {
     const emptyPT = splitPT(getPT("autocomplete", "empty", this.pt, ptContext, globalPT));
     const helperPT = splitPT(getPT("autocomplete", "helper", this.pt, ptContext, globalPT));
     const searchPT = splitPT(getPT("autocomplete", "search", this.pt, ptContext, globalPT));
+    const containerPT = splitPT(getPT("autocomplete", "container", this.pt, ptContext, globalPT));
+    const chipPT = splitPT(getPT("autocomplete", "chip", this.pt, ptContext, globalPT));
+    const dropdownPT = splitPT(
+      getPT("autocomplete", "dropdownButton", this.pt, ptContext, globalPT)
+    );
+    const searchChipsPT = splitPT(
+      getPT("autocomplete", "searchChips", this.pt, ptContext, globalPT)
+    );
     const mobile = this.isMobile;
     const sheetPT = mobile
       ? Object.fromEntries(
@@ -582,16 +1016,74 @@ export class AnyAutocomplete {
         )
       : undefined;
     // On a phone the search shows suggestions once the query is long enough.
-    const showSuggestions = !mobile || this.inputValue.length >= this.minLength;
+    const showSuggestions = !mobile || this.showsSuggestions;
     const options = this.filteredOptions;
     const panelId = `${this.inputId}-panel`;
     const header = this.header ?? (this.placeholder || "Search");
+    const multiple = this.multiple;
+    const values = this.selectedValues;
+    const locked = this.disabled || this.readonly;
+    // a phone's multiple field shows only the chips; the query is in the search
+    this.renderedFieldValue = mobile && multiple ? "" : this.inputValue;
+    const hasClear =
+      this.showClear && !locked && (multiple ? values.length > 0 || !!this.inputValue : !!this.inputValue);
+    // the chip the arrow keys made active, announced through the input
+    const activeChipId = (place: "field" | "search") =>
+      multiple && this.activeChip >= 0 && (place === "search") === mobile
+        ? `${this.inputId}-${place}-chip-${this.activeChip}`
+        : undefined;
 
     setFormValue(
       this.internals,
       this.name,
-      this.value === null || this.value === undefined ? "" : String(this.value),
+      multiple
+        ? values.join(",")
+        : this.value === null || this.value === undefined
+          ? ""
+          : String(this.value),
       this.disabled
+    );
+
+    const fieldInput = (
+      <input
+        {...inputPT.attrs}
+        part={classNames("input", inputPT.part)}
+        ref={(el) => (this.input = el as HTMLInputElement)}
+        id={this.inputId}
+        name={this.name}
+        class={classNames(
+          "any-autocomplete-input",
+          multiple ? "any-autocomplete-multiple-input" : "any-inputtext any-corner-all",
+          !multiple && this.invalid && "any-invalid",
+          inputPT.class
+        )}
+        style={inputPT.style}
+        type="text"
+        role="combobox"
+        aria-autocomplete={mobile ? undefined : "list"}
+        aria-haspopup={mobile ? "dialog" : undefined}
+        aria-expanded={`${this.isOpened}`}
+        aria-controls={this.isOpened && !mobile ? panelId : undefined}
+        aria-activedescendant={activeChipId("field")}
+        aria-invalid={this.invalid ? "true" : undefined}
+        aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+        aria-label={this.placeholder || "Search"}
+        // multiple: the placeholder only while no option is chosen
+        placeholder={multiple && values.length ? undefined : this.placeholder}
+        value={this.renderedFieldValue}
+        disabled={this.disabled}
+        // On a phone the field opens the search instead of the keyboard.
+        readOnly={this.readonly || mobile}
+        inputMode={mobile ? "none" : undefined}
+        required={this.required && !(multiple && values.length)}
+        onInput={(event) => this.handleInput(event)}
+        onFocus={(event) => this.handleFocus(event)}
+        onBlur={(event) => this.handleBlur(event)}
+        onClick={() => this.handleTriggerClick()}
+        onKeyDown={(event) =>
+          mobile ? this.handleTriggerKeyDown(event) : this.handleKeyDown(event)
+        }
+      />
     );
 
     return (
@@ -605,49 +1097,46 @@ export class AnyAutocomplete {
           class={classNames(
             "any-element any-component any-autocomplete",
             this.invalid && "any-invalid",
+            multiple && "any-autocomplete-multiple-mode",
+            this.dropdown && "any-autocomplete-has-dropdown",
+            hasClear && "any-autocomplete-has-clear",
             this.styleClass,
             rootPT.class
           )}
           style={mergeStyles(this.anyStyle, rootPT.style)}
         >
           <div class="any-autocomplete-input-wrap">
-            <input
-              {...inputPT.attrs}
-              part={classNames("input", inputPT.part)}
-              ref={(el) => (this.input = el as HTMLInputElement)}
-              id={this.inputId}
-              name={this.name}
-              class={classNames(
-                "any-autocomplete-input any-inputtext any-corner-all",
-                this.invalid && "any-invalid",
-                inputPT.class
-              )}
-              style={inputPT.style}
-              type="text"
-              role="combobox"
-              aria-autocomplete={mobile ? undefined : "list"}
-              aria-haspopup={mobile ? "dialog" : undefined}
-              aria-expanded={`${this.isOpened}`}
-              aria-controls={this.isOpened && !mobile ? panelId : undefined}
-              aria-invalid={this.invalid ? "true" : undefined}
-              aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
-              aria-label={this.placeholder || "Search"}
-              placeholder={this.placeholder}
-              value={this.inputValue}
-              disabled={this.disabled}
-              // On a phone the field opens the search instead of the keyboard.
-              readOnly={this.readonly || mobile}
-              inputMode={mobile ? "none" : undefined}
-              required={this.required}
-              onInput={(event) => this.handleInput(event)}
-              onFocus={(event) => this.handleFocus(event)}
-              onBlur={(event) => this.handleBlur(event)}
-              onClick={() => this.handleTriggerClick()}
-              onKeyDown={(event) =>
-                mobile ? this.handleTriggerKeyDown(event) : this.handleKeyDown(event)
-              }
-            />
-            {this.showClear && this.inputValue && (
+            {multiple ? (
+              <div
+                {...containerPT.attrs}
+                part={classNames("container", containerPT.part)}
+                class={classNames(
+                  "any-autocomplete-container any-inputtext any-corner-all",
+                  this.invalid && "any-invalid",
+                  this.disabled && "any-disabled",
+                  containerPT.class
+                )}
+                style={containerPT.style}
+                onClick={(event) => this.onContainerClick(event)}
+              >
+                {values.length > 0 && (
+                  <div
+                    class="any-autocomplete-chips any-autocomplete-field-chips"
+                    role="listbox"
+                    aria-orientation="horizontal"
+                    aria-label={`${header}: selected`}
+                    // a click on a chip keeps the focus where it is
+                    onMouseDown={(event) => event.preventDefault()}
+                  >
+                    {this.renderChips("field", chipPT)}
+                  </div>
+                )}
+                {fieldInput}
+              </div>
+            ) : (
+              fieldInput
+            )}
+            {hasClear && (
               <span
                 class="any-autocomplete-clear"
                 role="button"
@@ -656,6 +1145,27 @@ export class AnyAutocomplete {
               >
                 ×
               </span>
+            )}
+            {this.dropdown && (
+              <button
+                {...dropdownPT.attrs}
+                type="button"
+                part={classNames("dropdownButton", dropdownPT.part)}
+                class={classNames("any-autocomplete-dropdown", dropdownPT.class)}
+                style={dropdownPT.style}
+                aria-label={this.dropdownLabel}
+                aria-haspopup={mobile ? "dialog" : "listbox"}
+                aria-expanded={`${this.isOpened}`}
+                // the input keeps the focus; Arrow Down opens the list from the keyboard
+                tabIndex={-1}
+                disabled={locked}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={(event) => this.onDropdownClick(event)}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
             )}
           </div>
           {this.helperText && (
@@ -689,6 +1199,7 @@ export class AnyAutocomplete {
           >
             {mobile && (
               <div class="any-autocomplete-search">
+                <div class="any-autocomplete-search-field">
                 <input
                   {...searchPT.attrs}
                   part={classNames("search", searchPT.part)}
@@ -705,6 +1216,7 @@ export class AnyAutocomplete {
                   aria-autocomplete="list"
                   aria-expanded={showSuggestions && options.length ? "true" : "false"}
                   aria-controls={panelId}
+                  aria-activedescendant={activeChipId("search")}
                   aria-label={header}
                   placeholder={this.placeholder}
                   value={this.inputValue}
@@ -722,6 +1234,25 @@ export class AnyAutocomplete {
                   >
                     ×
                   </span>
+                )}
+                </div>
+                {multiple && values.length > 0 && (
+                  <div
+                    {...searchChipsPT.attrs}
+                    part={classNames("searchChips", searchChipsPT.part)}
+                    class={classNames(
+                      "any-autocomplete-chips any-autocomplete-search-chips",
+                      searchChipsPT.class
+                    )}
+                    style={searchChipsPT.style}
+                    role="listbox"
+                    aria-orientation="horizontal"
+                    aria-label={`${header}: selected`}
+                    // removing a chip keeps the focus (and the keyboard) in the search
+                    onPointerDown={(event) => event.preventDefault()}
+                  >
+                    {this.renderChips("search", chipPT)}
+                  </div>
                 )}
               </div>
             )}
@@ -757,14 +1288,16 @@ export class AnyAutocomplete {
                   options={options}
                   optionLabel={this.optionLabel}
                   optionValue={this.optionValue}
-                  value={this.value}
+                  value={multiple ? values : this.value}
+                  multiple={multiple}
+                  metaKeySelection={false}
                   filter={false}
                   disabled={this.disabled}
                   readonly={this.readonly}
                   // The full-screen search scrolls the list ("none", not null: a
                   // null prop gives way to the listbox default).
                   scrollerHeight={mobile ? "none" : this.panelScrollHeight}
-                  checkmark={mobile}
+                  checkmark={mobile || multiple}
                   emptyMessage={this.emptyMessage}
                   onValueChange={(event: CustomEvent) => this.onListboxValueChange(event)}
                 >
@@ -774,6 +1307,17 @@ export class AnyAutocomplete {
                 </any-listbox>
               )}
             </div>
+            {mobile && multiple && (
+              <div slot="footer" class="any-autocomplete-search-footer">
+                <any-button
+                  class="any-autocomplete-done"
+                  label={this.doneLabel}
+                  deviceMode="mobile"
+                  unstyled={this.isUnstyled}
+                  onClick={() => this.dismissSearch()}
+                ></any-button>
+              </div>
+            )}
           </any-overlay>
         </div>
       </Host>

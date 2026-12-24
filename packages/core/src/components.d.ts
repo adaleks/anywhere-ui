@@ -257,9 +257,11 @@ export namespace Components {
     }
     /**
      * AutoComplete/Combobox with free-text search, local or async suggestions,
-     * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
-     * the field opens a full-screen search: the search input stays at the top, above
-     * the on-screen keyboard, with touch-sized suggestions below it.
+     * optional custom values and overlay navigation. With `multiple` the chosen
+     * options show as chips in the field; `dropdown` adds a button that lists the
+     * suggestions without typing. In mobile mode (`deviceMode`) the field opens a
+     * full-screen search: the search input stays at the top, above the on-screen
+     * keyboard, with touch-sized suggestions below it.
      */
     interface AnyAutocomplete {
         /**
@@ -291,6 +293,26 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Mobile, multiple selection: the label of the button that closes the search.
+          * @default "Done"
+         */
+        "doneLabel": string;
+        /**
+          * Shows a button in the field that opens the suggestions without typing (it ignores `minLength`).
+          * @default false
+         */
+        "dropdown": boolean;
+        /**
+          * Accessible label of the dropdown button.
+          * @default "Show suggestions"
+         */
+        "dropdownLabel": string;
+        /**
+          * What the dropdown button lists: `blank` every option (`aOnQuery` gets an empty query), `current` the suggestions for the typed text.
+          * @default "blank"
+         */
+        "dropdownMode": "blank" | "current";
         /**
           * Message shown when no suggestions match.
           * @default "No results"
@@ -344,6 +366,11 @@ export namespace Components {
           * @default 0
          */
         "minLength": number;
+        /**
+          * Multiple selection: the value is an array and every chosen option shows as a chip in the field, before the query input. A suggestion that is already chosen is marked in the list and choosing it again removes it. Backspace in an empty query removes the last chip; Arrow Left and Right move through the chips and Backspace or Delete removes the active one. With `allowCustom`, Enter adds the typed text. In mobile mode the search stays open while options are picked, shows the chips above the suggestions and closes with Done.
+          * @default false
+         */
+        "multiple": boolean;
         /**
           * Form field name.
           * @default this.inputId
@@ -410,7 +437,7 @@ export namespace Components {
          */
         "unstyled"?: boolean;
         /**
-          * Controlled selected value.
+          * Controlled selected value: the option value, or with `multiple` an array of option values (a custom value is the typed text).
           * @default null
          */
         "value": any;
@@ -5571,9 +5598,11 @@ declare global {
     }
     /**
      * AutoComplete/Combobox with free-text search, local or async suggestions,
-     * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
-     * the field opens a full-screen search: the search input stays at the top, above
-     * the on-screen keyboard, with touch-sized suggestions below it.
+     * optional custom values and overlay navigation. With `multiple` the chosen
+     * options show as chips in the field; `dropdown` adds a button that lists the
+     * suggestions without typing. In mobile mode (`deviceMode`) the field opens a
+     * full-screen search: the search input stays at the top, above the on-screen
+     * keyboard, with touch-sized suggestions below it.
      */
     interface HTMLAnyAutocompleteElement extends Components.AnyAutocomplete, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyAutocompleteElementEventMap>(type: K, listener: (this: HTMLAnyAutocompleteElement, ev: AnyAutocompleteCustomEvent<HTMLAnyAutocompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8180,9 +8209,11 @@ declare namespace LocalJSX {
     }
     /**
      * AutoComplete/Combobox with free-text search, local or async suggestions,
-     * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
-     * the field opens a full-screen search: the search input stays at the top, above
-     * the on-screen keyboard, with touch-sized suggestions below it.
+     * optional custom values and overlay navigation. With `multiple` the chosen
+     * options show as chips in the field; `dropdown` adds a button that lists the
+     * suggestions without typing. In mobile mode (`deviceMode`) the field opens a
+     * full-screen search: the search input stays at the top, above the on-screen
+     * keyboard, with touch-sized suggestions below it.
      */
     interface AnyAutocomplete {
         /**
@@ -8214,6 +8245,26 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Mobile, multiple selection: the label of the button that closes the search.
+          * @default "Done"
+         */
+        "doneLabel"?: string;
+        /**
+          * Shows a button in the field that opens the suggestions without typing (it ignores `minLength`).
+          * @default false
+         */
+        "dropdown"?: boolean;
+        /**
+          * Accessible label of the dropdown button.
+          * @default "Show suggestions"
+         */
+        "dropdownLabel"?: string;
+        /**
+          * What the dropdown button lists: `blank` every option (`aOnQuery` gets an empty query), `current` the suggestions for the typed text.
+          * @default "blank"
+         */
+        "dropdownMode"?: "blank" | "current";
         /**
           * Message shown when no suggestions match.
           * @default "No results"
@@ -8271,6 +8322,11 @@ declare namespace LocalJSX {
           * @default 0
          */
         "minLength"?: number;
+        /**
+          * Multiple selection: the value is an array and every chosen option shows as a chip in the field, before the query input. A suggestion that is already chosen is marked in the list and choosing it again removes it. Backspace in an empty query removes the last chip; Arrow Left and Right move through the chips and Backspace or Delete removes the active one. With `allowCustom`, Enter adds the typed text. In mobile mode the search stays open while options are picked, shows the chips above the suggestions and closes with Done.
+          * @default false
+         */
+        "multiple"?: boolean;
         /**
           * Form field name.
           * @default this.inputId
@@ -8357,7 +8413,7 @@ declare namespace LocalJSX {
          */
         "unstyled"?: boolean;
         /**
-          * Controlled selected value.
+          * Controlled selected value: the option value, or with `multiple` an array of option values (a custom value is the typed text).
           * @default null
          */
         "value"?: any;
@@ -13609,6 +13665,11 @@ declare namespace LocalJSX {
         "optionLabel": string;
         "optionValue": string;
         "value": string;
+        "multiple": boolean;
+        "dropdown": boolean;
+        "dropdownMode": "blank" | "current";
+        "dropdownLabel": string;
+        "doneLabel": string;
         "placeholder": string;
         "inputId": string;
         "name": string;
@@ -15393,9 +15454,11 @@ declare module "@stencil/core" {
             "any-accordion-panel": LocalJSX.IntrinsicElements["any-accordion-panel"] & JSXBase.HTMLAttributes<HTMLAnyAccordionPanelElement>;
             /**
              * AutoComplete/Combobox with free-text search, local or async suggestions,
-             * optional custom values and overlay navigation. In mobile mode (`deviceMode`)
-             * the field opens a full-screen search: the search input stays at the top, above
-             * the on-screen keyboard, with touch-sized suggestions below it.
+             * optional custom values and overlay navigation. With `multiple` the chosen
+             * options show as chips in the field; `dropdown` adds a button that lists the
+             * suggestions without typing. In mobile mode (`deviceMode`) the field opens a
+             * full-screen search: the search input stays at the top, above the on-screen
+             * keyboard, with touch-sized suggestions below it.
              */
             "any-autocomplete": LocalJSX.IntrinsicElements["any-autocomplete"] & JSXBase.HTMLAttributes<HTMLAnyAutocompleteElement>;
             /**

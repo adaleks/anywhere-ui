@@ -36,6 +36,8 @@ export class AutocompleteMobile {
 
   @State() value: string = null;
 
+  @State() countries: string[] = ["Serbia", "Slovenia"];
+
   @State() lastQuery = "none";
 
   code: any = {
@@ -49,22 +51,41 @@ export class AutocompleteMobile {
     show-clear="true"
     device-mode="mobile"
   ></any-autocomplete>
+  <any-autocomplete
+    id="countries"
+    multiple
+    dropdown
+    placeholder="Search countries"
+    header="Choose countries"
+    done-label="Done"
+    device-mode="mobile"
+  ></any-autocomplete>
 </div>
-<p>Country: <span id="country-value">none</span></p>`,
+<p>Country: <span id="country-value">none</span> · Countries: <span id="countries-value">Serbia, Slovenia</span></p>`,
 
     javascript: `import { setDeviceMode } from "@anywhere-ui/core";
 
 // The full-screen search on phones and tablets, the anchored panel elsewhere.
 setDeviceMode("auto");
 
-const country = document.getElementById("country");
-country.options = ["Austria", "Croatia", "Germany", "Serbia", "Slovenia", "Spain"].map(
+const options = ["Austria", "Croatia", "Germany", "Serbia", "Slovenia", "Spain"].map(
   (name) => ({ label: name, value: name })
 );
+
+const country = document.getElementById("country");
+country.options = options;
 country.addEventListener("valueChange", (event) => {
   document.getElementById("country-value").textContent = event.detail ?? "none";
 });
-country.addEventListener("aOnQuery", (event) => console.log("query", event.detail.query));`,
+country.addEventListener("aOnQuery", (event) => console.log("query", event.detail.query));
+
+// multiple: picks keep the search open, the chips stay above the list, Done closes it
+const countries = document.getElementById("countries");
+countries.options = options;
+countries.value = ["Serbia", "Slovenia"];
+countries.addEventListener("valueChange", (event) => {
+  document.getElementById("countries-value").textContent = event.detail.join(", ") || "none";
+});`,
   };
 
   render() {
@@ -79,7 +100,10 @@ country.addEventListener("aOnQuery", (event) => console.log("query", event.detai
               a checkmark on the current value. Picking a suggestion returns it
               to the field; the close button or Escape leave the value
               unchanged, and the focus goes back to the field. The{" "}
-              <code>header</code> (or the placeholder) titles the search. Set{" "}
+              <code>header</code> (or the placeholder) titles the search. With{" "}
+              <code>multiple</code> the field sums the chips up in two rows (the
+              rest in a "+N" counter); the search keeps the chosen chips above
+              the suggestions, a pick does not close it and Done does. Set{" "}
               <code>deviceMode</code> on the autocomplete, on an ancestor or
               globally.
             </p>
@@ -104,10 +128,22 @@ country.addEventListener("aOnQuery", (event) => console.log("query", event.detai
                       (event as CustomEvent<{ query: string }>).detail.query || "empty")
                   }
                 ></any-autocomplete>
+                <any-autocomplete
+                  deviceMode={mode}
+                  multiple
+                  dropdown
+                  options={COUNTRIES}
+                  value={this.countries}
+                  placeholder="Search countries"
+                  header="Choose countries"
+                  anyStyle={{ width: "18rem", maxWidth: "100%" }}
+                  onValueChange={(event) => (this.countries = event.detail)}
+                ></any-autocomplete>
               </div>
             ))}
             <p class="device-compare__state">
-              Country: <strong>{this.value ?? "none"}</strong> · Last query:{" "}
+              Country: <strong>{this.value ?? "none"}</strong> · Countries:{" "}
+              <strong>{this.countries.join(", ") || "none"}</strong> · Last query:{" "}
               <strong>{this.lastQuery}</strong>
             </p>
           </div>

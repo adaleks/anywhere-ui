@@ -127,7 +127,9 @@ Components that open a sheet in mobile mode:
   that focus: the controller retries its initial focus on the next frame only
   when the first attempt did not land and nothing moved the focus since. The full-screen presentation has
   no handle and covers its backdrop, so a full-screen-only owner forwards just
-  `sheet`, `sheetHeader` and `sheetContent`.
+  `sheet`, `sheetHeader` and `sheetContent`, plus `sheetFooter` when it fills the
+  `footer` slot (the multiple selection of `any-autocomplete` puts its Done button
+  there: a pick keeps the search open, Done closes it).
 
 An owner that keeps its own panel in mobile mode closes it with its own gesture:
 a `left`, `right` or `top` `any-drawer` stays on its `OverlayController`, fits the
