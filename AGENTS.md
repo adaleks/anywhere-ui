@@ -156,7 +156,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `any-element` + `any-component`, CSS classes prefixed `any-`. CSS shadow parts are named after the
   Pass Through sections (`part={classNames("item", sections.item.part)}`, a few keep an older `any-*`
   alias) and listed with `@part` in the class JSDoc; every documented part must be rendered, which
-  `npm run audit:pt` checks.
+  `npm run audit:pt` checks, and the JSDoc must sit directly above `@Component` (a helper
+  between them takes the comment, and the readme, `docs.json` and API tables lose the
+  overview and the parts).
 - Props are documented with JSDoc comments — these become the generated readmes and `docs.json`.
 - Never name a component method or prop after an `HTMLElement`/`Object` member (`remove`, `focus`,
   `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced

@@ -33,6 +33,11 @@ const MOBILE_CHIP_ROWS = 2;
 
 const autocompleteIds = { current: 0 };
 
+/** Writes `value` into an input whose text differs from it. */
+function syncInputElement(input: HTMLInputElement | undefined, value: string) {
+  if (input && input.value !== value) input.value = value;
+}
+
 /**
  * AutoComplete/Combobox with free-text search, local or async suggestions,
  * optional custom values and overlay navigation. With `multiple` the chosen
@@ -53,11 +58,6 @@ const autocompleteIds = { current: 0 };
  * @part helper - Helper or error text.
  * @part search - Mobile: the search input at the top of the full-screen search.
  */
-/** Writes `value` into an input whose text differs from it. */
-function syncInputElement(input: HTMLInputElement | undefined, value: string) {
-  if (input && input.value !== value) input.value = value;
-}
-
 @Component({
   tag: "any-autocomplete",
   // submits its value with a surrounding <form> through ElementInternals

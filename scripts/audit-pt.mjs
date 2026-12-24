@@ -69,6 +69,16 @@ for (const name of readdirSync(COMPONENTS)) {
   const source = readFileSync(file, "utf8");
   const documented = [...source.matchAll(/@part\s+([\w-]+)/g)].map((match) => match[1]);
   if (!documented.length) continue;
+  // The @part tags count only in the class JSDoc right above @Component: anything
+  // between them (a helper function) takes the comment, and the generated readme,
+  // docs.json and API tables lose the overview and the parts.
+  const classDoc = source.match(/\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*@Component\(/)?.[1] ?? "";
+  const classParts = new Set([...classDoc.matchAll(/@part\s+([\w-]+)/g)].map((match) => match[1]));
+  for (const part of documented) {
+    if (!classParts.has(part)) {
+      problems.push(`${name}.tsx: @part ${part} is not in the class JSDoc directly above @Component`);
+    }
+  }
   const rendering = [
     ...partExpressions(source),
     ...[...source.matchAll(/part="([^"]*)"/g)].map((match) => `"${match[1]}"`),
