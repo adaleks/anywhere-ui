@@ -103,7 +103,11 @@ Components that open a sheet in mobile mode:
   mobile; `any-menubar` collapses behind a menu button and shows a mobile
   `any-menu` in the sheet, focusing its first item on `aOnShow`; `any-contextmenu`
   opens the same action sheet on a long press, detected by the shared
-  `LongPressController` in `utils/long-press.ts`, which `any-tooltip` uses too);
+  `LongPressController` in `utils/long-press.ts`, which `any-tooltip` uses too;
+  `any-breadcrumb` and `any-paginator` open a sheet from a button of their own, the
+  collapsed middle items in an `any-menu` and the rows-per-page choices in an
+  `any-listbox`, and stop the overlay's and the list's events so none leaves the
+  component);
 - may fill the `header` slot (custom title markup) and the `footer` slot: actions
   pinned below the scrolling content (`sheetFooter`), as `any-dialog` and
   `any-drawer` do by forwarding their own `footer` slot and `any-date-picker` does with Today, Clear

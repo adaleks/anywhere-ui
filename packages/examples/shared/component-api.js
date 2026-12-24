@@ -5767,6 +5767,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -5807,6 +5819,16 @@ export const COMPONENT_API = {
         "mutable": true
       },
       {
+        "name": "pageStatusTemplate",
+        "type": "string",
+        "default": "\"Page {page} of {pageCount}\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "pt",
         "type": "AnyPaginatorPassThroughOptions",
         "default": "null",
@@ -5825,6 +5847,16 @@ export const COMPONENT_API = {
           "number"
         ],
         "mutable": true
+      },
+      {
+        "name": "rowsPerPageLabel",
+        "type": "string",
+        "default": "\"Rows per page\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
       },
       {
         "name": "rowsPerPageOptions",
@@ -8430,7 +8462,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:list-ol",
     "description": "Page navigation with page links, row selection and reports.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

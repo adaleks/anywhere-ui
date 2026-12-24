@@ -1198,14 +1198,14 @@ Escape key or the full-screen close button. The owner closes it by setting
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyPaginator,
-  inputs: ['anyStyle', 'currentPageReportTemplate', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pt', 'rows', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled']
+  inputs: ['anyStyle', 'currentPageReportTemplate', 'deviceMode', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pageStatusTemplate', 'pt', 'rows', 'rowsPerPageLabel', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled']
 })
 @Component({
   selector: 'any-paginator',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'currentPageReportTemplate', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pt', 'rows', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled'],
+  inputs: ['anyStyle', 'currentPageReportTemplate', 'deviceMode', 'disabled', 'externalStyles', 'maxPageLinks', 'page', 'pageStatusTemplate', 'pt', 'rows', 'rowsPerPageLabel', 'rowsPerPageOptions', 'showCurrentPageReport', 'showPageLinks', 'showRowsPerPage', 'styleClass', 'totalRecords', 'unstyled'],
   outputs: ['pageChange'],
 })
 export class AnyPaginator {

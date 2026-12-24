@@ -35,6 +35,11 @@ export default class extends AbstractView {
         label: "Disabled",
         component: "paginator-disabled",
       },
+      {
+        id: "mobile",
+        label: "Mobile",
+        component: "paginator-mobile",
+      },
     ];
   }
 

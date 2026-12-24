@@ -147,6 +147,7 @@ Type: `Promise<void>`
  - [any-data-table](../data-table)
  - [any-dropdown](../dropdown)
  - [any-multiselect](../multiselect)
+ - [any-paginator](../paginator)
 
 ### Depends on
 
@@ -166,6 +167,7 @@ graph TD;
   any-data-table --> any-listbox
   any-dropdown --> any-listbox
   any-multiselect --> any-listbox
+  any-paginator --> any-listbox
   style any-listbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -83,6 +83,7 @@ slotted element has the `autofocus` attribute (a search field, for example).
  - [any-dropdown](../dropdown)
  - [any-menubar](../menubar)
  - [any-multiselect](../multiselect)
+ - [any-paginator](../paginator)
  - [any-popover](../popover)
 
 ### Graph
@@ -97,6 +98,7 @@ graph TD;
   any-dropdown --> any-overlay
   any-menubar --> any-overlay
   any-multiselect --> any-overlay
+  any-paginator --> any-overlay
   any-popover --> any-overlay
   style any-overlay fill:#f9f,stroke:#333,stroke-width:4px
 ```

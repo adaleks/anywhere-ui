@@ -24,8 +24,20 @@ export interface AnyPaginatorPassThroughOptions extends PTOptions {
   last?: PTSection;
   /** The rows-per-page container. */
   rowsPerPage?: PTSection;
-  /** The rows-per-page select. */
+  /** The rows-per-page select; in mobile mode the button that opens its sheet. */
   rowsPerPageDropdown?: PTSection;
   /** The current-page report. */
   report?: PTSection;
+  /** Mobile: the "Page X of Y" status between the previous and next buttons. */
+  pageStatus?: PTSection;
+  /** Mobile: dimmed layer behind the rows-per-page sheet. */
+  backdrop?: PTSection;
+  /** Mobile: the bottom sheet with the rows-per-page choices. */
+  sheet?: PTSection;
+  /** Mobile: drag handle of the sheet. */
+  sheetHandle?: PTSection;
+  /** Mobile: header with the sheet title and the close button. */
+  sheetHeader?: PTSection;
+  /** Mobile: scrollable content area with the choices. */
+  sheetContent?: PTSection;
 }

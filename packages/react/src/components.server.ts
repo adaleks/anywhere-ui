@@ -927,6 +927,9 @@ export const AnyPaginator: StencilReactComponent<AnyPaginatorElement, AnyPaginat
       showCurrentPageReport: 'show-current-page-report',
       currentPageReportTemplate: 'current-page-report-template',
       disabled: 'disabled',
+      pageStatusTemplate: 'page-status-template',
+      rowsPerPageLabel: 'rows-per-page-label',
+      deviceMode: 'device-mode',
       anyStyle: 'any-style',
       styleClass: 'style-class',
       unstyled: 'unstyled'

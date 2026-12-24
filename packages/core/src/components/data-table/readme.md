@@ -346,6 +346,8 @@ graph TD;
   any-listbox --> any-virtual-scroller
   any-dropdown --> any-overlay
   any-dropdown --> any-listbox
+  any-paginator --> any-overlay
+  any-paginator --> any-listbox
   style any-data-table fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

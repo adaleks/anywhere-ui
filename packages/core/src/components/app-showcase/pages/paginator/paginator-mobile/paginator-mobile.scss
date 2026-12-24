@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+
+.paginator-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+// a phone-wide strip, so the compact bar shows on every screen
+.paginator-mobile__phone {
+  width: min(100%, 20rem);
+  padding: 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+}
+
+.paginator-mobile__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}

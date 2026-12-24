@@ -271,8 +271,11 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "next", description: "Next-page button" },
     { name: "last", description: "Last-page button" },
     { name: "rowsPerPage", description: "Rows-per-page container" },
-    { name: "rowsPerPageDropdown", description: "Rows-per-page select" },
+    { name: "rowsPerPageDropdown", description: "Rows-per-page select (mobile: the button that opens its sheet)" },
     { name: "report", description: "Current-page report" },
+    { name: "pageStatus", mobile: true, description: "\"Page X of Y\" status between the previous and next buttons" },
+    // the rows-per-page choices open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
   ],
   "any-badge": [{ name: "root", description: "Badge host" }],
   "any-tag": [
