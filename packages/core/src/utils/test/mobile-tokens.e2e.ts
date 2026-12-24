@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "./playwright";
 
 const markup = (inner: string) => `
   <link rel="stylesheet" href="/build/anywhere-ui.css">

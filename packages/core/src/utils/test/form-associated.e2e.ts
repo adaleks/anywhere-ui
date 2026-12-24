@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "./playwright";
 
 // The form controls are form-associated custom elements: they hand their value
 // to the surrounding <form> through ElementInternals and add nothing to their

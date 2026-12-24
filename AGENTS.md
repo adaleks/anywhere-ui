@@ -64,7 +64,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm run build-doc-json`           | Regenerates `src/doc/docs.json`                                               |
 | `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
-| `npm run test:e2e:changed`         | Repeats (10×) the e2e tests the branch affects compared with `origin/main`: changed `*.e2e.ts`, the tests of changed components and their showcase demos, the tests of changed `utils/<x>.ts` (`--base <ref>`, `--repeat <n>`, `--list`) |
+| `npm run test:e2e:changed`         | Repeats (10×) the e2e tests the branch affects compared with `origin/main` (changed `*.e2e.ts`, the tests of changed components and their showcase demos, the tests of changed `utils/<x>.ts`), then runs them once with slow frames (`--base <ref>`, `--repeat <n>`, `--slow-frames <ms>`, `--list`) |
 | `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
 | `npm run test:ssr:apps`            | After `npm run build`: builds and serves the framework SSR apps in `packages/ssr/*` (Next.js, Nuxt, Angular, SvelteKit) and checks the server HTML, the page without JavaScript, hydration (no mismatch, no client re-render) and events |
 | `npm run generate`                 | Scaffold a component (bash script, needs bash)                                |
@@ -348,6 +348,15 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `npm run test:e2e` (config in `packages/core/playwright.config.ts`, specs are `*.e2e.ts`).
   The config starts/reuses the Stencil dev server and the specs use `page.setContent()` plus locator
   assertions (`await expect(page.locator("any-x")).toHaveClass(/hydrated/)`).
+- Every `*.e2e.ts` imports `test` from `src/utils/test/playwright.ts` (`@stencil/playwright`'s
+  `test`, or `appTest` for tests that open showcase routes with `page.goto()`), never straight from
+  `@stencil/playwright` or `@playwright/test`; `utils/test/e2e-fixture.spec.ts` (Vitest) fails
+  otherwise. The fixture carries the **slow-frames mode**: `E2E_SLOW_FRAMES=<ms>` runs every
+  `requestAnimationFrame` callback that much later, so work a component defers to a frame (a render,
+  a focus or selection after an open, a measurement) lands after the input that follows it. It found
+  #361 at once, where repetition had not, and across the suite the modal overlays' lost open focus
+  and TabView's arrow keys moving on from the wrong tab. The whole suite passes in this mode; keep it
+  that way.
 - Two adapter quirks are handled in `playwright.config.ts`: `STENCIL_ENTRY_PATH` is set to
   `./build/anywhere-ui` after `createConfig()` (the adapter derives it from the production library
   config, which has no `www` target) and
@@ -363,8 +372,9 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   PR affects runs 10 times (fewer, but at least 3, when a PR touches so many tests that the run would
   pass ~3000 test runs). A flaky test then gets many chances to fail on its PR instead of on `main`
   later, but repetition only raises the odds: the #358 race failed about once in 75 CI runs, which
-  10 repetitions catch about one time in eight. Run it locally before opening a PR (dev server
-  running); `main` is the last line of defence, not the place to find these.
+  10 repetitions catch about one time in eight. The job then runs the affected tests once with slow
+  frames (50ms), which exposes deferred-frame races on purpose. Run it locally before opening a PR
+  (dev server running); `main` is the last line of defence, not the place to find these.
 - **Timing-sensitive tests are deterministic.** A test that acts right after an open, an animation,
   a deferred frame or a timer must not depend on the runner being fast or slow: slow the deferred
   step down on purpose (patch `requestAnimationFrame` or the timer in `page.addInitScript`/

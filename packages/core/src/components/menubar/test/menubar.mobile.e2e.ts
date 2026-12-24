@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 import { deviceModeOf, hasHorizontalScroll, setMobileContent, settledBox, touchDrag } from "../../../utils/test/mobile";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).

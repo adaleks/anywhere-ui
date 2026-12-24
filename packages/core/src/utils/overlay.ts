@@ -241,6 +241,9 @@ const visitFocusable = (element: HTMLElement, found: HTMLElement[], seen: Set<El
   collectFocusable(element.shadowRoot ?? element, found, seen);
 };
 
+/** How many frames an overlay keeps trying to move the focus into a panel that is still hidden. */
+const FOCUS_RETRY_FRAMES = 30;
+
 /** The focused element, looking inside open shadow roots. */
 export const getDeepActiveElement = (): HTMLElement | null => {
   if (!isBrowser()) return null;
@@ -562,30 +565,33 @@ export class OverlayController {
 
   private focusInitial() {
     const explicit = this.options.initialFocus;
-    const target =
+    const resolveTarget = () =>
       (typeof explicit === "function" ? explicit() : explicit) ??
       this.panel.querySelector<HTMLElement>("[autofocus]") ??
       getFocusableElements(this.panel)[0] ??
       this.panel;
     const focus = () => {
-      if (this.isOpenState && target?.isConnected) {
-        target.focus?.();
-      }
+      const target = resolveTarget();
+      if (!this.isOpenState || !target?.isConnected) return false;
+      target.focus?.();
+      return getDeepActiveElement() === target;
     };
-    focus();
+    if (focus()) return;
     const settled = getDeepActiveElement();
-    // Component CSS often applies the visible state on the next render; retry
-    // once so auto-focus is not lost on a still-hidden panel. Only when the
-    // first attempt did not land and nothing moved focus since: an owner that
-    // focuses its own element on open (DatePicker focuses the selected day)
-    // must keep it, or the first key the user presses goes to the panel.
-    if (typeof window.requestAnimationFrame === "function") {
-      window.requestAnimationFrame(() => {
-        if (settled === target) return;
-        if (getDeepActiveElement() !== settled) return;
-        focus();
-      });
-    }
+    // Component CSS often applies the visible state on a later render, and a
+    // slow device needs more frames for it; retry each frame (the target is
+    // looked up again: its content may render meanwhile) until the focus lands,
+    // for at most FOCUS_RETRY_FRAMES frames. Only while nothing moved focus
+    // since: an owner that focuses its own element on open (DatePicker focuses
+    // the selected day) must keep it, or the first key goes to the panel.
+    if (typeof window.requestAnimationFrame !== "function") return;
+    let frames = 0;
+    const retry = () => {
+      if (!this.isOpenState || getDeepActiveElement() !== settled) return;
+      if (focus() || ++frames >= FOCUS_RETRY_FRAMES) return;
+      window.requestAnimationFrame(retry);
+    };
+    window.requestAnimationFrame(retry);
   }
 
   private focusable(): HTMLElement[] {

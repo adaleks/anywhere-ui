@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 async function setup(page: any, props: Record<string, unknown> = {}) {
   await page.setContent('<div style="width: 400px; padding: 2rem"><any-slider aria-label="Volume"></any-slider></div>');

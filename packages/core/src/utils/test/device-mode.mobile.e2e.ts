@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "./playwright";
 import { setMobileContent } from "./mobile";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).

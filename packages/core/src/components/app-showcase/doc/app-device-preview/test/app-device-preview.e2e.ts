@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { appTest as test } from "../../../../../utils/test/playwright";
 import type { Page } from "@playwright/test";
 
 // Showcase device preview (runs against the dev server, desktop project).

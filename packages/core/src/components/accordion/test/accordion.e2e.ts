@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 test("any-accordion opens a panel", async ({ page }) => {
   await page.setContent(

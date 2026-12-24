@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 const setup = async (page: any) => {
   await page.setContent("<any-data-table></any-data-table>");
@@ -584,10 +584,15 @@ test.describe("any-data-table", () => {
     await container.evaluate((el) => (el.scrollLeft = el.scrollWidth));
     const name = table.locator(".any-data-table-row").first().locator("td").nth(1);
     const age = table.locator(".any-data-table-row").first().locator("td").last();
-    await expect.poll(async () => Math.round((await name.boundingBox()).x - containerBox.x)).toBeLessThan(80);
-    const nameBox = await name.boundingBox();
-    // Name sits right after the pinned selection column.
-    expect(nameBox.x).toBeGreaterThanOrEqual(containerBox.x + 30);
+    // Name sits right after the pinned selection column. Poll for that position: the
+    // sticky offsets are measured after a render, and a cell that scrolled out to the
+    // left (a negative offset) is not pinned yet, though it also passes "< 80".
+    await expect
+      .poll(async () => {
+        const offset = Math.round((await name.boundingBox()).x - containerBox.x);
+        return offset >= 30 && offset < 80;
+      })
+      .toBe(true);
     const ageBox = await age.boundingBox();
     expect(Math.abs(ageBox.x + ageBox.width - (containerBox.x + containerBox.width))).toBeLessThan(4);
     await container.evaluate((el) => (el.scrollLeft = 0));

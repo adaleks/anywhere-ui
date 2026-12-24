@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 test.describe("any-drawer", () => {
   test("opens from the right and closes from the button", async ({ page }) => {

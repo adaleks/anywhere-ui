@@ -304,13 +304,13 @@ export class TabView {
     if (index < 0) return;
     this.open(event, this.tabs[index], index);
     if (!focus) return;
-    window.requestAnimationFrame?.(() =>
-      (
-        this.element.shadowRoot?.querySelector(
-          `[data-tab-index="${index}"]`
-        ) as HTMLElement
-      )?.focus()
-    );
+    // Focus at once: the tab is already rendered, and a focus deferred to the next
+    // frame let a quick second key reach the previous tab, which then moved on
+    // from the wrong place. Only a tab that is not rendered yet waits a frame.
+    const tab = () =>
+      this.element.shadowRoot?.querySelector(`[data-tab-index="${index}"]`) as HTMLElement;
+    if (tab()) tab().focus();
+    else window.requestAnimationFrame?.(() => tab()?.focus());
   }
 
   private onTabKeyDown(event: KeyboardEvent, index: number) {

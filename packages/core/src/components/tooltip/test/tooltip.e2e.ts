@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 test.describe("any-tooltip", () => {
   test("shows on hover and hides on leave", async ({ page }) => {

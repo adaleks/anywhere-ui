@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 test("any-skeleton renders a circle with wave animation", async ({ page }) => {
   await page.setContent('<any-skeleton shape="circle" width="3rem" animation="wave"></any-skeleton>');
