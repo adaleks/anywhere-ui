@@ -185,7 +185,8 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   scroll lock, drag to resize between the content and the full height, swipe/backdrop/Escape). It only emits `aOnDismiss`; the owner closes it by setting
   `visible`. Owners pass `deviceMode` and `header`, spread `MOBILE_SHEET_SECTIONS` into their PT sections
   and forward them to the overlay's `pt` (a full-screen-only owner such as AutoComplete forwards just
-  `sheet`, `sheetHeader`, `sheetContent`); a slotted `autofocus` element takes the sheet's initial focus
+  `sheet`, `sheetHeader`, `sheetContent`, plus `sheetFooter` when it fills the `footer` slot, as its
+  multiple selection does with Done); a slotted `autofocus` element takes the sheet's initial focus
   (see `utils/overlay.md`).
 - **Touch long press**: a component that acts on a resting finger uses `LongPressController` from
   `utils/long-press.ts` (Tooltip shows its text, ContextMenu opens its action sheet) instead of its own

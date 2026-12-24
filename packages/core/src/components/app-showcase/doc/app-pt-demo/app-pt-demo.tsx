@@ -244,25 +244,34 @@ export class AppPtDemo {
   }
 
   /**
-   * Mobile view of an autocomplete: a full-screen search with the search input
-   * at the top and the matching suggestions below it.
+   * Mobile view of an autocomplete with multiple selection: a full-screen
+   * search with the search input at the top, the chosen chips under it, the
+   * matching suggestions below and Done in the footer.
    */
   private mobileAutocompleteMockMarkup() {
     const suggestions = ["Serbia", "Slovakia", "Slovenia", "Spain"];
+    const chosen = ["Serbia", "Slovenia"];
     return `
       <div class="pt-mock pt-mock-phone">
         <div class="pt-mock-phone__screen">
           <div class="pt-mock-sheet pt-mock-sheet--fullscreen" data-pt-section="sheet">
-            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Choose a country<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Choose countries<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
             <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
-              <div class="pt-mock-sheet__filter pt-mock-sheet__search"><span class="pt-mock-input" data-pt-section="search">S</span></div>
+              <div class="pt-mock-sheet__filter pt-mock-sheet__search pt-mock-sheet__search--chips">
+                <span class="pt-mock-input" data-pt-section="search">S</span>
+                <div class="pt-mock-autocomplete__chips pt-mock-autocomplete__chips--search" data-pt-section="searchChips">
+                  <span class="pt-mock-autocomplete__chip">Serbia <span aria-hidden="true">×</span></span>
+                  <span class="pt-mock-autocomplete__chip">Slovenia <span aria-hidden="true">×</span></span>
+                </div>
+              </div>
               ${suggestions
-                .map(
-                  (option, index) =>
-                    `<div class="pt-mock-select__option${index === 2 ? " pt-mock-select__option--active" : ""}">${option}${index === 2 ? " <span>✓</span>" : ""}</div>`
-                )
+                .map((option) => {
+                  const active = chosen.includes(option);
+                  return `<div class="pt-mock-select__option${active ? " pt-mock-select__option--active" : ""}">${option}${active ? " <span>✓</span>" : ""}</div>`;
+                })
                 .join("")}
             </div>
+            <div class="pt-mock-sheet__footer" data-pt-section="sheetFooter"><span class="pt-mock-sheet__action pt-mock-sheet__action--primary pt-mock-sheet__action--block">Done</span></div>
           </div>
         </div>
       </div>`;
@@ -660,9 +669,14 @@ export class AppPtDemo {
     if (tag === "any-autocomplete") {
       return `
         <div class="pt-mock pt-mock-autocomplete" data-pt-section="root">
-          <div class="pt-mock-autocomplete__input" data-pt-section="input">Search a framework</div>
+          <div class="pt-mock-autocomplete__input pt-mock-autocomplete__container" data-pt-section="container">
+            <span class="pt-mock-autocomplete__chip" data-pt-section="chip">React <span aria-hidden="true">×</span></span>
+            <span class="pt-mock-autocomplete__chip">Svelte <span aria-hidden="true">×</span></span>
+            <span class="pt-mock-autocomplete__query" data-pt-section="input">Vu</span>
+            <span class="pt-mock-autocomplete__dropdown" data-pt-section="dropdownButton" aria-hidden="true">▾</span>
+          </div>
           <div class="pt-mock-autocomplete__panel" data-pt-section="panel">
-            <div class="pt-mock-autocomplete__item">React</div>
+            <div class="pt-mock-autocomplete__item pt-mock-autocomplete__item--chosen">React <span>✓</span></div>
             <div class="pt-mock-autocomplete__item">Vue</div>
             <div class="pt-mock-autocomplete__item">Angular</div>
             <div class="pt-mock-autocomplete__loading" data-pt-section="loading">Loading…</div>

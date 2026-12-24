@@ -134,6 +134,17 @@ application-shell components added in 0.7.0.
 | Mobile sheets | sorting, filters and the column chooser open in a bottom sheet (`role="dialog"`, named after its title) from buttons with `aria-haspopup="dialog"` and `aria-expanded`; the Sort and Filter buttons of the stack layout name the current sort and the number of active filters; the sheet focuses its list, the filter's value input or the first column checkbox, swaps its content in place (filter list → one filter) and returns the focus to its button when it closes |
 | Mobile (`mobileLayout="scroll"`) | the table keeps its header and semantics, scrolls sideways inside its container and pins its first data column (with the expander or drag handle before it) |
 
+## AutoComplete
+
+| Aspect | Contract |
+| --- | --- |
+| Roles | the input is a `combobox` (`aria-autocomplete="list"`, `aria-expanded`, `aria-controls` naming the suggestions); the suggestions are a `listbox` (`aria-multiselectable` with `multiple`) |
+| Keyboard | Arrow Up/Down move through the suggestions, Enter chooses (with `allowCustom` it commits the typed text), Escape closes |
+| Multiple | the chips are a horizontal `listbox` named `<header or placeholder>: selected`, each chip an `option`; Arrow Left (from the start of the query) and Arrow Right move through them and the input names the active one with `aria-activedescendant`; Backspace or Delete removes it, Backspace in an empty query removes the last one; a chip's remove button is named `Remove <label>`; a chosen suggestion has `aria-selected="true"` and choosing it again removes it |
+| Dropdown | the button (`aria-haspopup`, `aria-expanded`, named by `dropdownLabel`) stays out of the tab order and keeps the focus in the input; Arrow Down on the input opens the list from the keyboard |
+| Mobile | the field (`aria-haspopup="dialog"`) opens a full-screen search (`dialog`, named by `header`) whose input takes the focus; with `multiple` the chips stay above the suggestions, a pick does not close the search, Done (`doneLabel`) does, and the focus returns to the field |
+| Disabled | `disabled` and `readonly` block opening, choosing, the clear button, the dropdown button and removing chips |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

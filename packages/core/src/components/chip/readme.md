@@ -75,12 +75,14 @@ a touch-sized hit area that does not make the chip bigger.
 
 ### Used by
 
+ - [any-autocomplete](../autocomplete)
  - [any-data-table](../data-table)
  - [any-multiselect](../multiselect)
 
 ### Graph
 ```mermaid
 graph TD;
+  any-autocomplete --> any-chip
   any-data-table --> any-chip
   any-multiselect --> any-chip
   style any-chip fill:#f9f,stroke:#333,stroke-width:4px

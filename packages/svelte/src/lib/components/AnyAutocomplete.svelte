@@ -31,6 +31,11 @@
     deviceMode,
     header,
     closeLabel,
+    multiple = false,
+    dropdown = false,
+    dropdownMode = "blank",
+    dropdownLabel = "Show suggestions",
+    doneLabel = "Done",
     onValueChange,
     onAOnQuery,
     onAOnFocus,
@@ -80,6 +85,11 @@
     deviceMode,
     header,
     closeLabel,
+    multiple,
+    dropdown,
+    dropdownMode,
+    dropdownLabel,
+    doneLabel,
   }}
   bind:value
   onValueChange={onValueChange}

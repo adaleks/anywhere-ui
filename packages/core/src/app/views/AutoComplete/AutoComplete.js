@@ -16,6 +16,16 @@ export default class extends AbstractView {
         component: "autocomplete-demo",
       },
       {
+        id: "multiple",
+        label: "Multiple",
+        component: "autocomplete-demo",
+      },
+      {
+        id: "dropdown",
+        label: "Dropdown",
+        component: "autocomplete-demo",
+      },
+      {
         id: "disabled",
         label: "Disabled",
         component: "autocomplete-demo",

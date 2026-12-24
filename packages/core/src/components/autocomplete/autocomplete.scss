@@ -48,6 +48,142 @@
   user-select: none;
 }
 
+// The dropdown button sits in the field, like the Dropdown and DatePicker triggers.
+.any-autocomplete-dropdown {
+  position: absolute;
+  right: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--borderRadius);
+  background: transparent;
+  color: var(--inputIconColor, var(--text-color-secondary));
+  cursor: pointer;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--text-color);
+    background: var(--surface-hover);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: var(--disabledOpacity, 0.6);
+  }
+}
+
+// Room for the clear and dropdown buttons, so the text never runs under them.
+.any-autocomplete-has-clear .any-autocomplete-input-wrap > .any-autocomplete-input,
+.any-autocomplete-has-clear .any-autocomplete-container {
+  padding-right: 2rem;
+}
+
+.any-autocomplete-has-dropdown .any-autocomplete-input-wrap > .any-autocomplete-input,
+.any-autocomplete-has-dropdown .any-autocomplete-container {
+  padding-right: 2.75rem;
+}
+
+.any-autocomplete-has-dropdown.any-autocomplete-has-clear {
+  .any-autocomplete-input-wrap > .any-autocomplete-input,
+  .any-autocomplete-container {
+    padding-right: 4.25rem;
+  }
+
+  .any-autocomplete-clear {
+    right: 2.6rem;
+  }
+}
+
+// Multiple selection: the field box holds the chips and a borderless query
+// input; it takes the input skin and its focus ring.
+.any-autocomplete-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: text;
+
+  &:not(.any-disabled):hover {
+    border-color: var(--inputHoverBorderColor);
+  }
+
+  &:focus-within {
+    border-color: var(--inputFocusBorderColor);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
+    outline: none;
+  }
+
+  &.any-invalid {
+    border-color: var(--error-color, #dc3545);
+  }
+}
+
+// The query takes the rest of the last chip row; it moves to a row of its own
+// only when less than 3rem is left.
+.any-autocomplete-input.any-autocomplete-multiple-input {
+  flex: 1 1 3rem;
+  width: 3rem;
+  min-width: 3rem;
+  padding: 0.25rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fontSize);
+
+  &::placeholder {
+    color: var(--inputPlaceholderTextColor);
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.any-autocomplete-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+// The input skin pads the box like an input; the chips and the query input
+// share the vertical padding, so an empty field is as tall as a single one.
+.any-autocomplete-input-wrap > .any-autocomplete-container {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+// The field's chips flow in the field box itself, so the query input takes the
+// rest of the last chip row instead of a row of its own.
+.any-autocomplete-field-chips {
+  display: contents;
+}
+
+.any-autocomplete-chip {
+  --chipPadding: 0.125rem 0.5rem;
+  --chipMinHeight: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+// The chip the arrow keys made active.
+.any-autocomplete-chip-active::part(root) {
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
 .any-autocomplete-panel {
   width: 100%;
   max-height: 18rem;
@@ -94,6 +230,58 @@
     right: 0;
   }
 
+  .any-autocomplete-dropdown {
+    @include any-touch-target;
+    right: 0;
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  .any-autocomplete-has-clear .any-autocomplete-input-wrap > .any-autocomplete-input,
+  .any-autocomplete-has-clear .any-autocomplete-container,
+  .any-autocomplete-has-dropdown .any-autocomplete-input-wrap > .any-autocomplete-input,
+  .any-autocomplete-has-dropdown .any-autocomplete-container {
+    padding-right: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-autocomplete-has-dropdown.any-autocomplete-has-clear {
+    .any-autocomplete-input-wrap > .any-autocomplete-input,
+    .any-autocomplete-container {
+      padding-right: calc(2 * var(--anyTouchTarget, 2.75rem));
+    }
+
+    .any-autocomplete-clear {
+      right: var(--anyTouchTarget, 2.75rem);
+    }
+  }
+
+  // Multiple selection: the field is a summary of the chips (at most two rows,
+  // the rest in "+N"); a tap opens the search, where they change.
+  .any-autocomplete-container {
+    cursor: pointer;
+  }
+
+  // never a row of its own: the field opens the search wherever it is tapped
+  .any-autocomplete-input.any-autocomplete-multiple-input {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.5rem 0;
+  }
+
+  .any-autocomplete-chip-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 1rem;
+    color: var(--text-color, #212529);
+    background: color-mix(in srgb, var(--text-color, #212529) 9%, var(--surface-card, #ffffff));
+    font-weight: 600;
+  }
+
   .any-autocomplete-search {
     position: sticky;
     top: 0;
@@ -102,7 +290,39 @@
     background: var(--surface-overlay, var(--inputOverlayBg));
     border-bottom: 1px solid var(--surface-border, #dee2e6);
     display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .any-autocomplete-search-field {
+    position: relative;
+    display: flex;
     align-items: center;
+  }
+
+  // The chosen chips stay above the suggestions; many chips scroll here.
+  .any-autocomplete-search-chips {
+    max-height: 7.5rem;
+    overflow-y: auto;
+    gap: 0.375rem;
+  }
+
+  .any-autocomplete-search-chips .any-autocomplete-chip {
+    --chipPadding: 0.25rem 0.75rem;
+    --chipMinHeight: 2rem;
+  }
+
+  .any-autocomplete-search-footer {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .any-autocomplete-done {
+    flex: 1 1 auto;
+  }
+
+  .any-autocomplete-done::part(root) {
+    width: 100%;
   }
 
   .any-autocomplete-search-input {
@@ -117,7 +337,7 @@
   }
 
   .any-autocomplete-search-clear {
-    right: 1rem;
+    right: 0;
   }
 
   .any-autocomplete-search-input:focus {
@@ -153,4 +373,26 @@
   padding: 0;
   border: 0;
   background: transparent;
+}
+
+// Unstyled: the chips flow with the input, without the field box.
+:host(.any-unstyled) {
+  .any-autocomplete-container {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .any-autocomplete-chip-active::part(root) {
+    box-shadow: none;
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-autocomplete-container,
+  .any-autocomplete-dropdown {
+    transition: none;
+  }
 }

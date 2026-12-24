@@ -106,14 +106,14 @@ panel.
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyAutocomplete,
-  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
+  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'doneLabel', 'dropdown', 'dropdownLabel', 'dropdownMode', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'multiple', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-autocomplete',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
+  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'doneLabel', 'dropdown', 'dropdownLabel', 'dropdownMode', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'multiple', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnQuery', 'aOnFocus', 'aOnBlur', 'aOnClear'],
 })
 export class AnyAutocomplete {

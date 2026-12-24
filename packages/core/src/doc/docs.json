@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T16:03:07",
+  "timestamp": "2026-12-24T20:34:51",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -1092,7 +1092,7 @@
       "encapsulation": "shadow",
       "tag": "any-autocomplete",
       "readme": "# any-autocomplete\n\n\n",
-      "docs": "AutoComplete/Combobox with free-text search, local or async suggestions,\noptional custom values and overlay navigation. In mobile mode (`deviceMode`)\nthe field opens a full-screen search: the search input stays at the top, above\nthe on-screen keyboard, with touch-sized suggestions below it.",
+      "docs": "AutoComplete/Combobox with free-text search, local or async suggestions,\r\noptional custom values and overlay navigation. With `multiple` the chosen\r\noptions show as chips in the field; `dropdown` adds a button that lists the\r\nsuggestions without typing. In mobile mode (`deviceMode`) the field opens a\r\nfull-screen search: the search input stays at the top, above the on-screen\r\nkeyboard, with touch-sized suggestions below it.",
       "docsTags": [
         {
           "name": "part",
@@ -1101,6 +1101,22 @@
         {
           "name": "part",
           "text": "input - The text input."
+        },
+        {
+          "name": "part",
+          "text": "container - Multiple selection: the field box with the chips and the input."
+        },
+        {
+          "name": "part",
+          "text": "chip - Multiple selection: the chip of a chosen option (in the field and the mobile search)."
+        },
+        {
+          "name": "part",
+          "text": "dropdownButton - The button that shows the suggestions without typing (`dropdown`)."
+        },
+        {
+          "name": "part",
+          "text": "searchChips - Mobile, multiple selection: the chosen chips above the suggestions."
         },
         {
           "name": "part",
@@ -1259,7 +1275,7 @@
           "mutable": false,
           "attr": "device-mode",
           "reflectToAttr": false,
-          "docs": "Desktop or mobile presentation: `mobile` opens a full-screen search with the\ninput at the top and touch-sized suggestions, `desktop` the anchored panel\nand `auto` follows the viewport and touch input. Inherits the closest\nancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docs": "Desktop or mobile presentation: `mobile` opens a full-screen search with the\r\ninput at the top and touch-sized suggestions, `desktop` the anchored panel\r\nand `auto` follows the viewport and touch input. Inherits the closest\r\nancestor's `deviceMode`, then the global `deviceMode` config.",
           "docsTags": [],
           "values": [
             {
@@ -1302,6 +1318,127 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "done-label",
+          "reflectToAttr": false,
+          "docs": "Mobile, multiple selection: the label of the button that closes the search.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Done\""
+            }
+          ],
+          "default": "\"Done\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dropdown",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "dropdown",
+          "reflectToAttr": false,
+          "docs": "Shows a button in the field that opens the suggestions without typing (it\r\nignores `minLength`).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dropdownLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "dropdown-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the dropdown button.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Show suggestions\""
+            }
+          ],
+          "default": "\"Show suggestions\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "dropdownMode",
+          "type": "\"blank\" | \"current\"",
+          "complexType": {
+            "original": "\"blank\" | \"current\"",
+            "resolved": "\"blank\" | \"current\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "dropdown-mode",
+          "reflectToAttr": false,
+          "docs": "What the dropdown button lists: `blank` every option (`aOnQuery` gets an\r\nempty query), `current` the suggestions for the typed text.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"blank\""
+            }
+          ],
+          "default": "\"blank\"",
+          "values": [
+            {
+              "value": "blank",
+              "type": "string"
+            },
+            {
+              "value": "current",
+              "type": "string"
             }
           ],
           "optional": false,
@@ -1455,7 +1592,7 @@
           "mutable": false,
           "attr": "header",
           "reflectToAttr": false,
-          "docs": "Title of the mobile full-screen search, also its accessible name. Falls back\nto the placeholder.",
+          "docs": "Title of the mobile full-screen search, also its accessible name. Falls back\r\nto the placeholder.",
           "docsTags": [],
           "values": [
             {
@@ -1628,6 +1765,35 @@
           "values": [
             {
               "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "multiple",
+          "reflectToAttr": false,
+          "docs": "Multiple selection: the value is an array and every chosen option shows as\r\na chip in the field, before the query input. A suggestion that is already\r\nchosen is marked in the list and choosing it again removes it. Backspace in\r\nan empty query removes the last chip; Arrow Left and Right move through the\r\nchips and Backspace or Delete removes the active one. With `allowCustom`,\r\nEnter adds the typed text. In mobile mode the search stays open while\r\noptions are picked, shows the chips above the suggestions and closes with\r\nDone.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
             }
           ],
           "optional": false,
@@ -2028,7 +2194,7 @@
           "mutable": true,
           "attr": "value",
           "reflectToAttr": false,
-          "docs": "Controlled selected value.",
+          "docs": "Controlled selected value: the option value, or with `multiple` an array of\r\noption values (a custom value is the typed text).",
           "docsTags": [
             {
               "name": "default",
@@ -2219,6 +2385,18 @@
       "slots": [],
       "parts": [
         {
+          "name": "chip",
+          "docs": "Multiple selection: the chip of a chosen option (in the field and the mobile search)."
+        },
+        {
+          "name": "container",
+          "docs": "Multiple selection: the field box with the chips and the input."
+        },
+        {
+          "name": "dropdownButton",
+          "docs": "The button that shows the suggestions without typing (`dropdown`)."
+        },
+        {
           "name": "empty",
           "docs": "The empty results state."
         },
@@ -2245,24 +2423,36 @@
         {
           "name": "search",
           "docs": "Mobile: the search input at the top of the full-screen search."
+        },
+        {
+          "name": "searchChips",
+          "docs": "Mobile, multiple selection: the chosen chips above the suggestions."
         }
       ],
       "states": [],
       "dependents": [],
       "dependencies": [
+        "any-chip",
         "any-overlay",
-        "any-listbox"
+        "any-listbox",
+        "any-button"
       ],
       "dependencyGraph": {
         "any-autocomplete": [
+          "any-chip",
           "any-overlay",
-          "any-listbox"
+          "any-listbox",
+          "any-button"
         ],
         "any-listbox": [
           "any-checkbox",
           "any-ripple-effect",
           "any-input-text",
           "any-virtual-scroller"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
         ]
       }
     },
@@ -3919,6 +4109,7 @@
       ],
       "states": [],
       "dependents": [
+        "any-autocomplete",
         "any-confirm-dialog",
         "any-data-table",
         "any-date-picker",
@@ -3933,6 +4124,9 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ],
+        "any-autocomplete": [
+          "any-button"
         ],
         "any-confirm-dialog": [
           "any-button"
@@ -5373,11 +5567,15 @@
       ],
       "states": [],
       "dependents": [
+        "any-autocomplete",
         "any-data-table",
         "any-multiselect"
       ],
       "dependencies": [],
       "dependencyGraph": {
+        "any-autocomplete": [
+          "any-chip"
+        ],
         "any-data-table": [
           "any-chip"
         ],
@@ -45159,7 +45357,7 @@
       "path": "src/components/accordion/accordion-pt.ts"
     },
     "src/components/autocomplete/autocomplete-pt.ts::AnyAutocompletePassThroughOptions": {
-      "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** Mobile: the search input at the top of the full-screen search. */\n  search?: PTSection;\n  /** Mobile: the full-screen search surface (forwarded to `any-overlay`). */\n  sheet?: PTSection;\n  /** Mobile: the header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable content with the search input and the suggestions. */\n  sheetContent?: PTSection;\n}",
+      "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** Multiple selection: the field box with the chips and the input. */\n  container?: PTSection;\n  /** Multiple selection: the chip of a chosen option (in the field and the mobile search). */\n  chip?: PTSection;\n  /** The button that shows the suggestions without typing (`dropdown`). */\n  dropdownButton?: PTSection;\n  /** Mobile: the search input at the top of the full-screen search. */\n  search?: PTSection;\n  /** Mobile, multiple selection: the chosen chips above the suggestions. */\n  searchChips?: PTSection;\n  /** Mobile: the full-screen search surface (forwarded to `any-overlay`). */\n  sheet?: PTSection;\n  /** Mobile: the header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable content with the search input and the suggestions. */\n  sheetContent?: PTSection;\n  /** Mobile, multiple selection: the footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the autocomplete.",
       "path": "src/components/autocomplete/autocomplete-pt.ts"
     },

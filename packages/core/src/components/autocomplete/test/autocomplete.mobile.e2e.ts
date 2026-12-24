@@ -328,3 +328,177 @@ test.describe("any-autocomplete mobile", () => {
     await expect(search(page)).toHaveCount(0);
   });
 });
+
+test.describe("any-autocomplete mobile multiple", () => {
+  const container = (page: Page) => page.locator("#country .any-autocomplete-container");
+  const fieldChips = (page: Page) => page.locator("#country .any-autocomplete-field-chips any-chip");
+  const searchChips = (page: Page) => page.locator("#country .any-autocomplete-search-chips any-chip");
+  const done = (page: Page) => page.locator("#country .any-autocomplete-done");
+  const openMultiple = async (page: Page) => {
+    await container(page).tap();
+    await expect(sheet(page)).toBeVisible();
+    await page.waitForTimeout(400);
+  };
+
+  test("picking keeps the search open, shows the chips above the list and Done closes it", async ({ page }) => {
+    await setup(page, "multiple");
+    await expect(field(page)).toHaveAttribute("placeholder", "Search a country");
+    await openMultiple(page);
+    // a search that starts empty, with Done in the footer
+    await expect(search(page)).toHaveValue("");
+    await expect(page.locator("#country .any-overlay-sheet-footer")).toBeVisible();
+    expect((await done(page).boundingBox())!.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
+
+    await page.keyboard.type("s");
+    await option(page, "Serbia").tap();
+    // the first chip row pushes the list down: the next tap waits for it
+    await expect(searchChips(page)).toHaveCount(1);
+    await option(page, "Spain").tap();
+    // the search stays open with its query; the chips show above the suggestions
+    await expect(sheetRoot(page)).toHaveCount(1);
+    await expect(search(page)).toHaveValue("s");
+    await expect(searchChips(page)).toHaveCount(2);
+    const chipsBox = (await page.locator("#country .any-autocomplete-search-chips").boundingBox())!;
+    const firstOption = (await page.locator("#country .any-listbox-item").first().boundingBox())!;
+    expect(chipsBox.y + chipsBox.height).toBeLessThanOrEqual(firstOption.y + 1);
+    await expect(option(page, "Serbia")).toHaveAttribute("aria-selected", "true");
+
+    // a chosen suggestion tapped again is removed
+    await option(page, "Serbia").tap();
+    await expect(searchChips(page)).toHaveCount(1);
+
+    await done(page).tap();
+    await expectClosed(page);
+    expect(await values(page)).toEqual([["Serbia"], ["Serbia", "Spain"], ["Spain"]]);
+    await expect(fieldChips(page)).toHaveCount(1);
+    await expect(fieldChips(page).first()).toHaveJSProperty("label", "Spain");
+    await expect.poll(() => focusedClass(page)).toContain("any-autocomplete-input");
+    // the next search starts empty again
+    await openMultiple(page);
+    await expect(search(page)).toHaveValue("");
+  });
+
+  test("a chip in the search is removed with its touch-sized remove button", async ({ page }) => {
+    await setup(page, "multiple");
+    await page.evaluate(() => ((document.querySelector("#country") as any).value = ["Austria", "Croatia"]));
+    // the field's chips are a summary: they change in the search
+    await expect(fieldChips(page)).toHaveCount(2);
+    await expect(page.locator("#country .any-autocomplete-field-chips .any-chip-remove-icon")).toHaveCount(0);
+    await openMultiple(page);
+    const remove = searchChips(page).first().locator(".any-chip-remove-icon");
+    const hit = await remove.evaluate((icon) => {
+      const after = getComputedStyle(icon, "::before");
+      return { width: parseFloat(after.width), height: parseFloat(after.height) };
+    });
+    expect(Math.max(hit.width, hit.height)).toBeGreaterThanOrEqual(TOUCH_TARGET - 1);
+    await remove.tap();
+    await expect(searchChips(page)).toHaveCount(1);
+    await expect(sheetRoot(page)).toHaveCount(1);
+    expect(await values(page)).toEqual([["Croatia"]]);
+  });
+
+  test("Backspace in the empty search removes the last chip", async ({ page }) => {
+    await setup(page, "multiple");
+    await page.evaluate(() => ((document.querySelector("#country") as any).value = ["Austria", "Croatia"]));
+    await openMultiple(page);
+    await page.keyboard.press("Backspace");
+    await expect(searchChips(page)).toHaveCount(1);
+    await page.keyboard.press("ArrowLeft");
+    await expect(searchChips(page).first()).toHaveClass(/any-autocomplete-chip-active/);
+    await expect(search(page)).toHaveAttribute("aria-activedescendant", /search-chip-0$/);
+    expect(await values(page)).toEqual([["Austria"]]);
+  });
+
+  test("the field keeps many chips to two rows with a +N counter and fits 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await setup(page, "multiple dropdown show-clear");
+    await page.evaluate((countries) => {
+      (document.querySelector("#country") as any).value = countries;
+    }, COUNTRIES);
+    const more = page.locator("#country .any-autocomplete-chip-more");
+    await expect(more).toBeVisible();
+    const shown = await fieldChips(page).evaluateAll(
+      (chips) => chips.filter((chip) => (chip as HTMLElement).style.display !== "none")
+    );
+    await expect(more).toHaveText(`+${COUNTRIES.length - shown.length}`);
+    // two rows: every shown chip and the counter sit in the field's first two rows
+    const rows = await page.locator("#country .any-autocomplete-field-chips > *").evaluateAll((items) =>
+      Array.from(
+        new Set(
+          items
+            .filter((item) => (item as HTMLElement).style.display !== "none")
+            .map((item) => Math.round((item as HTMLElement).getBoundingClientRect().top / 8))
+        )
+      ).length
+    );
+    expect(rows).toBeLessThanOrEqual(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    // the dropdown and clear buttons stay touch targets inside the field
+    const field = (await container(page).boundingBox())!;
+    for (const selector of [".any-autocomplete-dropdown", ".any-autocomplete-clear"]) {
+      const box = (await page.locator(`#country ${selector}`).first().boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(TOUCH_TARGET);
+      expect(box.x + box.width).toBeLessThanOrEqual(field.x + field.width + 1);
+    }
+  });
+
+  test("the dropdown button opens the search with every option", async ({ page }) => {
+    await setup(page, "dropdown min-length=2");
+    await page.locator("#country .any-autocomplete-dropdown").tap();
+    await expect(sheet(page)).toBeVisible();
+    await expect(page.locator("#country .any-listbox-item")).toHaveCount(COUNTRIES.length);
+    expect(await page.evaluate(() => (window as any).queries)).toEqual([""]);
+    // typing returns to the regular suggestions and minLength
+    await page.waitForTimeout(400);
+    await page.keyboard.type("s");
+    await expect(page.locator("#country .any-listbox-item")).toHaveCount(0);
+  });
+
+  test("disabled and readonly block opening and removing chips", async ({ page }) => {
+    await setup(page, "multiple dropdown disabled");
+    await page.evaluate(() => ((document.querySelector("#country") as any).value = ["Austria"]));
+    await container(page).tap({ force: true });
+    await page.locator("#country .any-autocomplete-dropdown").tap({ force: true });
+    await page.waitForTimeout(300);
+    await expect(sheetRoot(page)).toHaveCount(0);
+
+    // making an open search readonly closes it, and nothing is removed
+    await page.evaluate(() => ((document.querySelector("#country") as any).disabled = false));
+    await openMultiple(page);
+    await page.evaluate(() => ((document.querySelector("#country") as any).readonly = true));
+    await expectClosed(page);
+    await container(page).tap();
+    await page.waitForTimeout(300);
+    await expect(sheetRoot(page)).toHaveCount(0);
+    await expect(fieldChips(page)).toHaveCount(1);
+    expect(await values(page)).toEqual([]);
+  });
+
+  test("Pass Through reaches the chips and the footer; unstyled keeps them plain", async ({ page }) => {
+    await setup(page, "multiple");
+    await page.evaluate(() => {
+      const autocomplete = document.querySelector("#country") as any;
+      autocomplete.value = ["Austria"];
+      autocomplete.pt = {
+        container: { class: "my-container" },
+        chip: ({ state }: any) => ({ class: `my-chip-${state.deviceMode}` }),
+        searchChips: { class: "my-search-chips" },
+        sheetFooter: { class: "my-footer" },
+      };
+    });
+    await expect(container(page)).toHaveClass(/my-container/);
+    await expect(fieldChips(page).first()).toHaveClass(/my-chip-mobile/);
+    await openMultiple(page);
+    await expect(page.locator("#country .any-autocomplete-search-chips")).toHaveClass(/my-search-chips/);
+    await expect(page.locator("#country .any-overlay-sheet-footer")).toHaveClass(/my-footer/);
+    await done(page).tap();
+    await expectClosed(page);
+
+    await page.evaluate(() => ((document.querySelector("#country") as any).unstyled = true));
+    await expect(page.locator("#country")).toHaveClass(/any-unstyled/);
+    const border = await container(page).evaluate((box) => getComputedStyle(box).borderTopWidth);
+    expect(border).toBe("0px");
+    await openMultiple(page);
+    await expect(done(page)).toHaveClass(/any-unstyled/);
+  });
+});

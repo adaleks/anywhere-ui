@@ -25,11 +25,69 @@ export class AutoCompleteDemo {
   @Prop() textTitle: string;
   @State() asyncOptions: any[] = [];
   @State() loading: boolean = false;
+  @State() frameworks: string[] = ["react", "svelte"];
+  @State() country: string = null;
+  @State() lastQuery = "none";
 
   private timer: number;
 
   private get code(): any {
     const tag = `<any-autocomplete`;
+    if (this.textId === "multiple") {
+      return {
+        basic: `${tag} multiple placeholder="Search frameworks"></any-autocomplete>`,
+        html: `<div class="full-card">
+  ${tag}
+    id="frameworks"
+    multiple
+    show-clear
+    placeholder="Search frameworks"
+  ></any-autocomplete>
+  <p>Selected: <span id="frameworks-value">react, svelte</span></p>
+</div>`,
+        javascript: `const frameworks = document.getElementById("frameworks");
+frameworks.options = [
+  { label: "React", value: "react" },
+  { label: "Vue", value: "vue" },
+  { label: "Angular", value: "angular" },
+  { label: "Svelte", value: "svelte" },
+];
+frameworks.value = ["react", "svelte"];
+frameworks.addEventListener("valueChange", (event) => {
+  document.getElementById("frameworks-value").textContent = event.detail.join(", ") || "none";
+});`,
+      };
+    }
+    if (this.textId === "dropdown") {
+      return {
+        basic: `${tag} dropdown placeholder="Pick a country"></any-autocomplete>`,
+        html: `<div class="full-card">
+  ${tag}
+    id="country"
+    dropdown
+    dropdown-mode="blank"
+    show-clear
+    placeholder="Pick a country"
+  ></any-autocomplete>
+  <p>Country: <span id="country-value">none</span> · Last query: <span id="country-query">none</span></p>
+</div>`,
+        javascript: `const country = document.getElementById("country");
+country.options = [
+  { label: "Serbia", value: "rs" },
+  { label: "Slovenia", value: "si" },
+  { label: "Croatia", value: "hr" },
+  { label: "Bosnia and Herzegovina", value: "ba" },
+  { label: "North Macedonia", value: "mk" },
+];
+country.addEventListener("valueChange", (event) => {
+  document.getElementById("country-value").textContent = event.detail ?? "none";
+});
+// the button sends an empty query (blank) or the typed text (current)
+country.addEventListener("aOnQuery", (event) => {
+  document.getElementById("country-query").textContent = event.detail.query || "empty";
+});`,
+      };
+    }
     if (this.textId === "disabled") {
       return {
         basic: `${tag} disabled value="react"></any-autocomplete>`,
@@ -95,6 +153,12 @@ ac.options = [
   }
 
   private describe(): string {
+    if (this.textId === "multiple") {
+      return "With multiple the value is an array and every chosen option is a chip in the field. Choosing a chosen suggestion again removes it; Backspace in an empty query removes the last chip, Arrow Left and Right move through the chips and Backspace or Delete removes the active one.";
+    }
+    if (this.textId === "dropdown") {
+      return "The dropdown button lists the suggestions without typing: dropdownMode blank shows every option (aOnQuery gets an empty query), current the suggestions for the typed text. It ignores minLength and keeps the focus in the input.";
+    }
     if (this.textId === "disabled") {
       return "The input and overlay are disabled; the selected value stays visible.";
     }
@@ -115,7 +179,43 @@ ac.options = [
             <p>{this.describe()}</p>
           </app-docsectiontext>
           <div class="full-card">
-            {this.textId === "disabled" ? (
+            {this.textId === "multiple" ? (
+              <div class="select-button-demo-stack">
+                <any-autocomplete
+                  multiple
+                  showClear
+                  options={FRAMEWORKS}
+                  value={this.frameworks}
+                  placeholder="Search frameworks"
+                  anyStyle={{ width: "18rem", maxWidth: "100%" }}
+                  onValueChange={(event) => (this.frameworks = event.detail)}
+                ></any-autocomplete>
+                <p class="select-button-demo-state">
+                  Selected: <strong>{this.frameworks.join(", ") || "none"}</strong>
+                </p>
+              </div>
+            ) : this.textId === "dropdown" ? (
+              <div class="select-button-demo-stack">
+                <any-autocomplete
+                  dropdown
+                  dropdownMode="blank"
+                  showClear
+                  options={COUNTRIES}
+                  value={this.country}
+                  placeholder="Pick a country"
+                  anyStyle={{ width: "18rem", maxWidth: "100%" }}
+                  onValueChange={(event) => (this.country = event.detail)}
+                  onAOnQuery={(event) =>
+                    (this.lastQuery =
+                      (event as CustomEvent<{ query: string }>).detail.query || "empty")
+                  }
+                ></any-autocomplete>
+                <p class="select-button-demo-state">
+                  Country: <strong>{this.country ?? "none"}</strong> · Last query:{" "}
+                  <strong>{this.lastQuery}</strong>
+                </p>
+              </div>
+            ) : this.textId === "disabled" ? (
               <any-autocomplete
                 options={FRAMEWORKS}
                 disabled
