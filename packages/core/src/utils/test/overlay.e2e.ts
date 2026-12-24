@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "esbuild";
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "./playwright";
 
 let bundlePromise: Promise<string> | null = null;
 
@@ -92,6 +92,44 @@ test.describe("overlay foundation", () => {
     expect(closed.hidden).toBe(true);
     expect(closed.overflow).toBe("");
     expect(closed.htmlOverflow).toBe("");
+  });
+
+  test("focuses a panel that becomes visible a few frames after the open", async ({ page }) => {
+    // A component that shows its panel on a later render (or a slow device) used to
+    // lose the open focus: the controller retried exactly one frame later.
+    const active = await page.evaluate(async () => {
+      const { OverlayController } = (window as any).OverlayFoundation;
+      const trigger = document.querySelector<HTMLButtonElement>("#trigger")!;
+      const panel = document.querySelector<HTMLDivElement>("#panel")!;
+      trigger.focus();
+      panel.style.visibility = "hidden";
+      const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+      new OverlayController({ panel, anchor: trigger, autoFocus: true, focusTrap: true }).open();
+      for (let i = 0; i < 3; i++) await frame();
+      panel.style.visibility = "";
+      for (let i = 0; i < 3; i++) await frame();
+      return document.activeElement?.id;
+    });
+    expect(active).toBe("first");
+  });
+
+  test("keeps the focus an owner moves on open", async ({ page }) => {
+    const active = await page.evaluate(async () => {
+      const { OverlayController } = (window as any).OverlayFoundation;
+      const trigger = document.querySelector<HTMLButtonElement>("#trigger")!;
+      const panel = document.querySelector<HTMLDivElement>("#panel")!;
+      trigger.focus();
+      panel.style.visibility = "hidden";
+      const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+      new OverlayController({ panel, anchor: trigger, autoFocus: true, focusTrap: true }).open();
+      await frame();
+      panel.style.visibility = "";
+      // The owner focuses its own element (DatePicker: the selected day).
+      document.querySelector<HTMLButtonElement>("#last")!.focus();
+      for (let i = 0; i < 5; i++) await frame();
+      return document.activeElement?.id;
+    });
+    expect(active).toBe("last");
   });
 
   test("closes on an outside pointer and keeps the anchor open", async ({

@@ -27,6 +27,7 @@
     "node_modules",
     "src/doc/docs.d.ts",
     "**/*.e2e.ts",
+    "src/utils/test/**",
     "**/*.spec.ts",
     "**/*.spec.tsx"
   ]

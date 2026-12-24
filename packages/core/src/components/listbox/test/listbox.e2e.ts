@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 // Desktop: the WAI-ARIA listbox pattern (#306) — the list is one tab stop,
 // aria-activedescendant points at the active option, arrows/Home/End/type-ahead

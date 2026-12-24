@@ -1,6 +1,6 @@
 import axe from "axe-core";
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "./utils/test/playwright";
 
 const scan = async (page: any) => {
   await page.addScriptTag({ content: axe.source });
@@ -34,17 +34,19 @@ test.describe("application-shell accessibility", () => {
     await expect(panel).toHaveAttribute("role", "dialog");
     await expect(panel).toHaveAttribute("aria-modal", "true");
     await expect(panel).toHaveAttribute("aria-label", "Settings");
-    await page.waitForTimeout(150);
-    expect(
-      await page.evaluate(() => {
-        const host = document.querySelector("any-dialog")!;
-        return !!host.shadowRoot?.activeElement;
-      })
-    ).toBe(true);
+    // The dialog moves the focus inside once it is shown; poll instead of a fixed
+    // wait, which a slow frame outlasts.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const host = document.querySelector("any-dialog")!;
+          return !!host.shadowRoot?.activeElement;
+        })
+      )
+      .toBe(true);
     await scan(page);
 
     await page.keyboard.press("Escape");
-    await page.waitForTimeout(250);
     await expect(panel).toBeHidden();
     await expect(page.locator("#trigger")).toBeFocused();
   });

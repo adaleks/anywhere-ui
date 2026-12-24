@@ -17,10 +17,16 @@
 // within about RUN_BUDGET test runs, but never below MIN_REPEAT; the regular e2e
 // job still runs the whole suite once.
 //
-// Usage: node scripts/test-e2e-changed.mjs [--base <ref>] [--repeat <n>] [--list]
-//   --base    branch or commit to compare with (default origin/main, or E2E_BASE)
-//   --repeat  runs per test (default 10, or E2E_REPEAT)
-//   --list    print the selected files and exit
+// Then the same tests run once more with slow frames (every requestAnimationFrame
+// callback 50ms later, `E2E_SLOW_FRAMES` in utils/test/playwright.ts): work a
+// component defers to a frame lands after the input that follows it, which
+// exposes races that repetition alone rarely hits (#361).
+//
+// Usage: node scripts/test-e2e-changed.mjs [--base <ref>] [--repeat <n>] [--slow-frames <ms>] [--list]
+//   --base         branch or commit to compare with (default origin/main, or E2E_BASE)
+//   --repeat       runs per test (default 10, or E2E_REPEAT)
+//   --slow-frames  frame delay of the extra run (default 50; 0 skips the run)
+//   --list         print the selected files and exit
 // Locally, the Stencil dev server must be running (npm start), as for test:e2e.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readdirSync, statSync } from "node:fs";
@@ -44,6 +50,11 @@ const base = option("base", process.env.E2E_BASE || "origin/main");
 const repeat = Number(option("repeat", process.env.E2E_REPEAT || 10));
 if (!Number.isInteger(repeat) || repeat < 1) {
   console.error(`[e2e:changed] --repeat must be a positive integer, got "${repeat}".`);
+  process.exit(1);
+}
+const slowFrames = Number(option("slow-frames", 50));
+if (!Number.isInteger(slowFrames) || slowFrames < 0) {
+  console.error(`[e2e:changed] --slow-frames must be a whole number of milliseconds, got "${slowFrames}".`);
   process.exit(1);
 }
 
@@ -114,10 +125,15 @@ if (args.includes("--list")) process.exit(0);
 // Playwright resolves the paths from packages/core (its config lives there).
 const testArgs = files.map((file) => file.slice("packages/core/".length));
 const cli = createRequire(join(core, "package.json")).resolve("@playwright/test/cli");
-const playwright = (...extra) =>
-  spawnSync(process.execPath, [cli, "test", ...testArgs, ...extra], { cwd: core, encoding: "utf8", stdio: extra.includes("--list") ? "pipe" : "inherit" });
+const playwright = (extra, env = {}) =>
+  spawnSync(process.execPath, [cli, "test", ...testArgs, ...extra], {
+    cwd: core,
+    encoding: "utf8",
+    env: { ...process.env, ...env },
+    stdio: extra.includes("--list") ? "pipe" : "inherit",
+  });
 
-const listed = playwright("--list");
+const listed = playwright(["--list"]);
 const total = Number(/Total: (\d+) tests?/.exec(listed.stdout ?? "")?.[1]);
 if (listed.status !== 0 || !total) {
   process.stdout.write(listed.stdout ?? "");
@@ -131,5 +147,12 @@ if (runs < repeat) {
 }
 console.log(`[e2e:changed] Running ${total} tests ${runs} times each.`);
 
-const result = playwright("--repeat-each", String(runs));
-process.exit(result.status ?? 1);
+const repeated = playwright(["--repeat-each", String(runs)]);
+let slow = { status: 0 };
+if (slowFrames) {
+  console.log(`[e2e:changed] Running ${total} tests once with slow frames (${slowFrames}ms per animation frame).`);
+  slow = playwright([], { E2E_SLOW_FRAMES: String(slowFrames) });
+}
+const failed = [repeated.status !== 0 && "repeated run", slow.status !== 0 && "slow-frames run"].filter(Boolean);
+if (failed.length) console.error(`[e2e:changed] Failed: ${failed.join(", ")}.`);
+process.exit(failed.length ? 1 : 0);

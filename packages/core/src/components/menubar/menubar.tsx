@@ -163,6 +163,9 @@ export class AnyMenubar {
 
   private readonly onSheetHide = (event: Event) => {
     event.stopPropagation();
+    // A sheet the switch to the bar removed still finishes closing a moment
+    // later: by then menuElement is the bar's menu, and its open submenu stays.
+    if (!(event.currentTarget as HTMLElement).isConnected) return;
     // the next opening starts at the root items
     this.menuElement?.closeSubmenus();
   };

@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 const setup = async (page: any, props: Record<string, unknown> = {}) => {
   await page.setContent("<any-date-picker></any-date-picker>");

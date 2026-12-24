@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 test("any-progress-bar renders determinate and indeterminate modes", async ({ page }) => {
   await page.setContent('<any-progress-bar value="50" label="Uploading"></any-progress-bar>');

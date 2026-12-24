@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 test("any-confirm-dialog accepts, rejects and applies PT", async ({ page }) => {
   await page.setContent('<any-confirm-dialog header="Delete" message="Sure?" visible></any-confirm-dialog>');

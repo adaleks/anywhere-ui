@@ -11,9 +11,16 @@ expect.extend(matchers);
 const STENCIL_ENTRY_PATH = "./build/anywhere-ui";
 process.env.STENCIL_ENTRY_PATH ??= STENCIL_ENTRY_PATH;
 
+// Slow-frames mode (E2E_SLOW_FRAMES, see src/utils/test/playwright.ts) slows every
+// render on purpose, so a heavy page needs longer to get where it is going on a
+// loaded runner. The waits get more time; a state that never arrives (a lost focus,
+// the wrong tab) still fails.
+const slowFrames = Number(process.env.E2E_SLOW_FRAMES) > 0;
+
 export default createConfig({
   testDir: "./src",
   testMatch: "**/*.e2e.ts",
+  ...(slowFrames ? { timeout: 60_000, expect: { timeout: 15_000 } } : {}),
   use: {
     // Stencil's default devServer.address is 0.0.0.0, which the browser cannot
     // load; the dev server is reachable on localhost for the test run.

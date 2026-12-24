@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "./playwright";
 import docs from "../../doc/docs.json";
 
 // Every component with an `unstyled` prop must react when it changes after the

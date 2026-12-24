@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test } from "@stencil/playwright";
+import { test } from "../../../utils/test/playwright";
 
 test.describe("any-chip", () => {
   test("removes a chip with the mouse and the keyboard", async ({ page }) => {

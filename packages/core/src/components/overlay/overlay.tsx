@@ -426,12 +426,27 @@ export class AnyOverlay {
           this.animatePanelAppearance("open");
         });
       } else {
-        if (this.inTopLayer) {
+        if (!this.showPanel) {
+          // The hide animation ended between this open and the visible change
+          // that started it: the panel is still in the DOM, but the render
+          // that removes it is pending. Keep it, placed as on a first open.
+          this.showTopLayer();
+          this.calculatePosition();
+          this.calculateSize();
+          this.showPanel = true;
+        } else if (this.inTopLayer) {
           this.showTopLayer();
           this.calculatePosition();
         }
         document.removeEventListener("animationend", () => {});
         overlayPanel.classList.remove(this.hideAnimation + "-animation");
+        // Reopened in the frame it was closed in, the panel never started its
+        // hide animation: re-adding the show animation would leave the computed
+        // animation unchanged, so it would not run again and neither
+        // animationstart nor animationend (aOnShowStart, aOnShow) would come.
+        // Apply the style without it first, so every open starts it over.
+        overlayPanel.classList.remove(this.showAnimation + "-animation");
+        void getComputedStyle(overlayPanel).animationName;
         overlayPanel.classList.add(this.showAnimation + "-animation");
         // overlayPanel.style.zIndex = this.baseZIndex ;
         if (this.openDown) {

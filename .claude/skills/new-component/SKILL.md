@@ -62,7 +62,8 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
 
 - `test/<name>.spec.tsx` — Vitest via `@stencil/vitest`, `render("<any-<name>></any-<name>>")` with an
   HTML **string**, props via `setProps()`. Cover render, main event, disabled, empty state.
-- `test/<name>.e2e.ts` — Playwright via `@stencil/playwright`: `page.setContent`, wait for
+- `test/<name>.e2e.ts` — Playwright via `@stencil/playwright`, with `test` imported from
+  `../../../utils/test/playwright` (the shared fixture; a Vitest guard checks it): `page.setContent`, wait for
   `toHaveClass(/hydrated/)`, set props with `page.evaluate(Object.assign…)`. Cover the happy path,
   keyboard, disabled (regression), empty/loading, and a 320px viewport when layout matters.
 - `test/<name>.mobile.e2e.ts` (when the mobile mode is `supported`) — runs in the `mobile` Playwright
