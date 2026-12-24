@@ -136,6 +136,23 @@ test.describe("any-autocomplete multiple and dropdown", () => {
       autocomplete.addEventListener("aOnClear", () => (window as any).clears++);
     });
   const values = (page: any) => page.evaluate(() => (window as any).values);
+  // Holds every animation frame (the component's deferred renders) until
+  // releaseFrames(), so input that follows lands before the render; clicks in
+  // between need `force`, because Playwright's stability check waits for frames.
+  // A frame requested before the hold is still real and would flush every
+  // render queued until it runs, so the hold waits for it to pass.
+  const holdFrames = (page: any) =>
+    page.evaluate(() => {
+      const held: FrameRequestCallback[] = [];
+      const raf = window.requestAnimationFrame.bind(window);
+      (window as any).releaseHeldFrames = () => {
+        window.requestAnimationFrame = raf;
+        held.splice(0).forEach((callback) => raf(callback));
+      };
+      window.requestAnimationFrame = (callback) => held.push(callback);
+      return new Promise<void>((resolve) => raf(() => setTimeout(resolve)));
+    });
+  const releaseFrames = (page: any) => page.evaluate(() => (window as any).releaseHeldFrames());
   const focused = (page: any) =>
     page.evaluate(() => {
       let active: Element | null = document.activeElement;
@@ -167,6 +184,23 @@ test.describe("any-autocomplete multiple and dropdown", () => {
     expect(await values(page)).toEqual([["react"], ["react", "angular"], ["angular"]]);
     // the placeholder only shows while nothing is chosen
     await expect(input(page)).not.toHaveAttribute("placeholder", /./);
+  });
+
+  test("a pick right after typing chooses the clicked option from the list of the last query and empties the query", async ({ page }) => {
+    await setup(page, { multiple: true });
+    await record(page);
+    await input(page).click();
+    await expect(item(page, "Angular")).toBeVisible();
+    // the render of the typed query waits for a frame: hold the frames
+    await holdFrames(page);
+    await input(page).fill("an");
+    // the list still shows every option: Angular is its second item but the
+    // only suggestion for "an"
+    await expect(page.locator("any-autocomplete .any-listbox-item")).toHaveCount(4);
+    await item(page, "Angular").click({ force: true });
+    await releaseFrames(page);
+    await expect.poll(() => values(page)).toEqual([["angular"]]);
+    await expect(input(page)).toHaveValue("");
   });
 
   test("keyboard: Enter adds, Backspace removes the last chip, arrows move through the chips", async ({ page }) => {
@@ -259,23 +293,6 @@ test.describe("any-autocomplete multiple and dropdown", () => {
     });
     await expect(page.locator('any-autocomplete .any-listbox-item[aria-label="Qwik"]')).toHaveCount(1);
     await expect(chips(page).nth(0)).toHaveJSProperty("label", "Svelte");
-  });
-
-  test("a click right after typing chooses the clicked option, also from the list of the last query", async ({ page }) => {
-    await setup(page, { multiple: true });
-    await record(page);
-    await input(page).click();
-    await expect(page.locator("any-autocomplete .any-listbox-item")).toHaveCount(4);
-    // the filtered list renders a frame after the query; hold that frame back
-    await page.evaluate(() => {
-      const raf = window.requestAnimationFrame.bind(window);
-      window.requestAnimationFrame = (callback) => raf((time) => setTimeout(() => callback(time), 300));
-    });
-    await input(page).fill("sve");
-    // the list still shows every option: Svelte is the fourth item, the only suggestion
-    await expect(page.locator("any-autocomplete .any-listbox-item")).toHaveCount(4);
-    await item(page, "Svelte").click();
-    await expect.poll(() => values(page)).toEqual([["svelte"]]);
   });
 
   test("the form gets the chosen values", async ({ page }) => {

@@ -53,6 +53,11 @@ const autocompleteIds = { current: 0 };
  * @part helper - Helper or error text.
  * @part search - Mobile: the search input at the top of the full-screen search.
  */
+/** Writes `value` into an input whose text differs from it. */
+function syncInputElement(input: HTMLInputElement | undefined, value: string) {
+  if (input && input.value !== value) input.value = value;
+}
+
 @Component({
   tag: "any-autocomplete",
   // submits its value with a surrounding <form> through ElementInternals
@@ -253,6 +258,8 @@ export class AnyAutocomplete {
   private refocusInput = false;
   /** The `multiple` the field was last rendered with. */
   private renderedMultiple: boolean;
+  /** The text the field input was last rendered with. */
+  private renderedFieldValue = "";
 
   connectedCallback() {
     this.deviceModeController.connect();
@@ -301,6 +308,11 @@ export class AnyAutocomplete {
 
   componentDidRender() {
     this.renderedMultiple = this.multiple;
+    // A query the component sets while the render of an input event is still
+    // pending (a pick right after typing) equals the last rendered value, so
+    // the vdom leaves the element alone: write what was rendered.
+    syncInputElement(this.input, this.renderedFieldValue);
+    syncInputElement(this.searchInput, this.inputValue);
     this.fitChips();
     if (this.refocusInput) {
       this.refocusInput = false;
@@ -1011,6 +1023,8 @@ export class AnyAutocomplete {
     const multiple = this.multiple;
     const values = this.selectedValues;
     const locked = this.disabled || this.readonly;
+    // a phone's multiple field shows only the chips; the query is in the search
+    this.renderedFieldValue = mobile && multiple ? "" : this.inputValue;
     const hasClear =
       this.showClear && !locked && (multiple ? values.length > 0 || !!this.inputValue : !!this.inputValue);
     // the chip the arrow keys made active, announced through the input
@@ -1056,7 +1070,7 @@ export class AnyAutocomplete {
         aria-label={this.placeholder || "Search"}
         // multiple: the placeholder only while no option is chosen
         placeholder={multiple && values.length ? undefined : this.placeholder}
-        value={mobile && multiple ? "" : this.inputValue}
+        value={this.renderedFieldValue}
         disabled={this.disabled}
         // On a phone the field opens the search instead of the keyboard.
         readOnly={this.readonly || mobile}
