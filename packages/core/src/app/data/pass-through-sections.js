@@ -262,6 +262,11 @@ export const PASS_THROUGH_SECTIONS = {
     // the mobile stack layout shows every row as a card of labelled values
     { name: "cellLabel", mobile: true, description: "Column label at the start of a card line (mobile stack layout)" },
     { name: "stackHeader", mobile: true, description: "Select-all bar above the cards (mobile stack layout)" },
+    { name: "sortButton", mobile: true, description: "Toolbar button that opens the sort sheet (mobile stack layout)" },
+    { name: "filterButton", mobile: true, description: "Toolbar button that opens the column filter list (mobile stack layout)" },
+    // sorting, filters and the column chooser open in the shared bottom sheet in mobile mode
+    ...MOBILE_SHEET_SECTIONS,
+    MOBILE_SHEET_FOOTER_SECTION,
   ],
   "any-paginator": [
     { name: "root", description: "Paginator host" },

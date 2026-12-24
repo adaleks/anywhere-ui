@@ -406,9 +406,10 @@ export class AppPtDemo {
   }
 
   /**
-   * Mobile view of a data table (stack layout): the select-all bar, then every
-   * row as a card whose controls share the first line and whose values carry
-   * their column label.
+   * Mobile view of a data table (stack layout): the Sort and Filter buttons,
+   * the select-all bar, then every row as a card whose controls share the first
+   * line and whose values carry their column label; a column's filter is open
+   * in the sheet.
    */
   private mobileDataTableMockMarkup() {
     const line = (label: string, value: string) =>
@@ -419,6 +420,10 @@ export class AppPtDemo {
         <div class="pt-mock-phone__screen pt-mock-phone__screen--top">
           <div class="pt-mock-phone__bar"><strong>Files</strong></div>
           <div class="pt-mock-datatable pt-mock-datatable--mobile" data-pt-section="root">
+            <div class="pt-mock-datatable-mobile-toolbar">
+              <span class="pt-mock-datatable-mobile-toolbar__button" data-pt-section="sortButton">Sort: Name ↑</span>
+              <span class="pt-mock-datatable-mobile-toolbar__button" data-pt-section="filterButton">Filter (1)</span>
+            </div>
             <div class="pt-mock-datatable-stack-header" data-pt-section="stackHeader">
               <span class="pt-mock-datatable__selection">−</span> Select all
             </div>
@@ -446,6 +451,16 @@ export class AppPtDemo {
                 </div>
               </div>
             </div>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Filter Size<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content pt-mock-datatable-sheet" data-pt-section="sheetContent">
+              <span class="pt-mock-input">Greater than ▾</span>
+              <span class="pt-mock-input">1 MB</span>
+            </div>
+            <div class="pt-mock-sheet__footer pt-mock-sheet__footer--split" data-pt-section="sheetFooter"><span class="pt-mock-sheet__action">Clear</span><span class="pt-mock-sheet__action pt-mock-sheet__action--primary">Apply</span></div>
           </div>
         </div>
       </div>`;

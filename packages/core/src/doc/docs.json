@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T14:51:37",
+  "timestamp": "2026-12-24T16:03:07",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -9296,6 +9296,7 @@
         "any-button",
         "any-dropdown",
         "any-chip",
+        "any-overlay",
         "any-checkbox",
         "any-skeleton",
         "any-paginator"
@@ -9309,6 +9310,7 @@
           "any-button",
           "any-dropdown",
           "any-chip",
+          "any-overlay",
           "any-checkbox",
           "any-skeleton",
           "any-paginator"
@@ -21987,6 +21989,7 @@
         "any-autocomplete",
         "any-breadcrumb",
         "any-contextmenu",
+        "any-data-table",
         "any-date-picker",
         "any-dialog",
         "any-drawer",
@@ -22005,6 +22008,9 @@
           "any-overlay"
         ],
         "any-contextmenu": [
+          "any-overlay"
+        ],
+        "any-data-table": [
           "any-overlay"
         ],
         "any-date-picker": [
@@ -44968,12 +44974,12 @@
       "path": "src/components/data-table/data-table.tsx"
     },
     "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions": {
-      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** A header cell above several columns (column `group`). */\n  headerGroup?: PTSection;\n  /** The resize handle at the end of a header cell (`resizableColumns`). */\n  columnResizer?: PTSection;\n  /** The editor wrapper in an edited cell (`editMode`). */\n  editor?: PTSection;\n  /** The Edit button of a row (column `rowEditor`). */\n  rowEditorInit?: PTSection;\n  /** The Save button of an edited row. */\n  rowEditorSave?: PTSection;\n  /** The Cancel button of an edited row. */\n  rowEditorCancel?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n  /** Mobile stack layout: the column label at the start of a cell. */\n  cellLabel?: PTSection;\n  /** Mobile stack layout: the bar above the cards with the select-all checkbox. */\n  stackHeader?: PTSection;\n}",
+      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** A header cell above several columns (column `group`). */\n  headerGroup?: PTSection;\n  /** The resize handle at the end of a header cell (`resizableColumns`). */\n  columnResizer?: PTSection;\n  /** The editor wrapper in an edited cell (`editMode`). */\n  editor?: PTSection;\n  /** The Edit button of a row (column `rowEditor`). */\n  rowEditorInit?: PTSection;\n  /** The Save button of an edited row. */\n  rowEditorSave?: PTSection;\n  /** The Cancel button of an edited row. */\n  rowEditorCancel?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n  /** Mobile stack layout: the column label at the start of a cell. */\n  cellLabel?: PTSection;\n  /** Mobile stack layout: the bar above the cards with the select-all checkbox. */\n  stackHeader?: PTSection;\n  /** Mobile stack layout: the toolbar button that opens the sort sheet. */\n  sortButton?: PTSection;\n  /** Mobile stack layout: the toolbar button that opens the column filter list. */\n  filterButton?: PTSection;\n  /** Mobile: dimmed layer behind the sort, filter or column sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet (sorting, filters, one filter, columns). */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: header with the sheet title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet. */\n  sheetContent?: PTSection;\n  /** Mobile: the sheet actions (Apply/Clear, Clear all, Show all). */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the data table.",
       "path": "src/components/data-table/data-table-pt.ts"
     },
     "src/components/data-table/data-table.tsx::DataTableSortEvent": {
-      "declaration": "export interface DataTableSortEvent {\n  /** The column whose header was activated. */\n  field: string;\n  /**\n   * Its new direction; `null` when Ctrl/Meta+click removed it from a\n   * multiple sort.\n   */\n  order: 1 | -1 | null;\n  /** Every sorted column in priority order (`sortMode=\"multiple\"`). */\n  multiSortMeta?: DataTableSortMeta[];\n}",
+      "declaration": "export interface DataTableSortEvent {\n  /**\n   * The column whose header was activated; `null` when the mobile sort sheet\n   * removed the sort.\n   */\n  field: string;\n  /**\n   * Its new direction; `null` when Ctrl/Meta+click removed it from a\n   * multiple sort.\n   */\n  order: 1 | -1 | null;\n  /** Every sorted column in priority order (`sortMode=\"multiple\"`). */\n  multiSortMeta?: DataTableSortMeta[];\n}",
       "docstring": "",
       "path": "src/components/data-table/data-table.tsx"
     },

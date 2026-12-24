@@ -77,6 +77,7 @@ slotted element has the `autofocus` attribute (a search field, for example).
  - [any-autocomplete](../autocomplete)
  - [any-breadcrumb](../breadcrumb)
  - [any-contextmenu](../contextmenu)
+ - [any-data-table](../data-table)
  - [any-date-picker](../date-picker)
  - [any-dialog](../dialog)
  - [any-drawer](../drawer)
@@ -92,6 +93,7 @@ graph TD;
   any-autocomplete --> any-overlay
   any-breadcrumb --> any-overlay
   any-contextmenu --> any-overlay
+  any-data-table --> any-overlay
   any-date-picker --> any-overlay
   any-dialog --> any-overlay
   any-drawer --> any-overlay

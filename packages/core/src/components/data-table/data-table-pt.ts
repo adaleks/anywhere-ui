@@ -82,4 +82,20 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   cellLabel?: PTSection;
   /** Mobile stack layout: the bar above the cards with the select-all checkbox. */
   stackHeader?: PTSection;
+  /** Mobile stack layout: the toolbar button that opens the sort sheet. */
+  sortButton?: PTSection;
+  /** Mobile stack layout: the toolbar button that opens the column filter list. */
+  filterButton?: PTSection;
+  /** Mobile: dimmed layer behind the sort, filter or column sheet. */
+  backdrop?: PTSection;
+  /** Mobile: the bottom sheet (sorting, filters, one filter, columns). */
+  sheet?: PTSection;
+  /** Mobile: drag handle of the sheet. */
+  sheetHandle?: PTSection;
+  /** Mobile: header with the sheet title and the close button. */
+  sheetHeader?: PTSection;
+  /** Mobile: scrollable content of the sheet. */
+  sheetContent?: PTSection;
+  /** Mobile: the sheet actions (Apply/Clear, Clear all, Show all). */
+  sheetFooter?: PTSection;
 }
