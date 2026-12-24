@@ -172,6 +172,9 @@ export class AppPtDemo {
     if (tag === "any-paginator") {
       return this.mobilePaginatorMockMarkup();
     }
+    if (tag === "any-data-table") {
+      return this.mobileDataTableMockMarkup();
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -395,6 +398,52 @@ export class AppPtDemo {
                 ${["Electronics", "Computers", "Laptops"]
                   .map((label) => `<div class="pt-mock-mobile-menu__item">${label}</div>`)
                   .join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /**
+   * Mobile view of a data table (stack layout): the select-all bar, then every
+   * row as a card whose controls share the first line and whose values carry
+   * their column label.
+   */
+  private mobileDataTableMockMarkup() {
+    const line = (label: string, value: string) =>
+      `<div class="pt-mock-datatable-card__line"><span class="pt-mock-datatable-card__label">${label}</span>` +
+      `<span class="pt-mock-datatable-card__value">${value}</span></div>`;
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen pt-mock-phone__screen--top">
+          <div class="pt-mock-phone__bar"><strong>Files</strong></div>
+          <div class="pt-mock-datatable pt-mock-datatable--mobile" data-pt-section="root">
+            <div class="pt-mock-datatable-stack-header" data-pt-section="stackHeader">
+              <span class="pt-mock-datatable__selection">−</span> Select all
+            </div>
+            <div class="pt-mock-datatable__container" data-pt-section="container">
+              <div class="pt-mock-datatable__body" data-pt-section="body">
+                <div class="pt-mock-datatable-card pt-mock-datatable-card--selected" data-pt-section="row">
+                  <div class="pt-mock-datatable-card__controls">
+                    <span class="pt-mock-datatable__selection" data-pt-section="selection">✓</span>
+                    <span class="pt-mock-datatable__toggler" data-pt-section="rowToggler">›</span>
+                    <span class="pt-mock-datatable__row-editor" data-pt-section="rowEditorInit">✎</span>
+                  </div>
+                  <div class="pt-mock-datatable-card__line" data-pt-section="cell">
+                    <span class="pt-mock-datatable-card__label" data-pt-section="cellLabel">Name</span>
+                    <span class="pt-mock-datatable-card__value">Report.pdf</span>
+                  </div>
+                  ${line("Status", "Ready")}${line("Size", "2 MB")}
+                </div>
+                <div class="pt-mock-datatable-card">
+                  <div class="pt-mock-datatable-card__controls">
+                    <span class="pt-mock-datatable__selection"></span>
+                    <span class="pt-mock-datatable__toggler">›</span>
+                    <span class="pt-mock-datatable__row-editor">✎</span>
+                  </div>
+                  ${line("Name", "Invoice.pdf")}${line("Status", "Pending")}${line("Size", "1 MB")}
+                </div>
               </div>
             </div>
           </div>

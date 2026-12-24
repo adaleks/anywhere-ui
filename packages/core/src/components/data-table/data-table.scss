@@ -1131,3 +1131,331 @@
     break-inside: avoid;
   }
 }
+
+/* ---------- Mobile (deviceMode) ---------- */
+
+// Both mobile layouts: touch-sized controls, pressed feedback instead of a
+// hover state, the toolbar's own content on a full line.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-data-table-row-toggler,
+  .any-data-table-row-group-toggle,
+  .any-data-table-row-handle,
+  .any-data-table-row-editor-button {
+    width: var(--anyTouchTarget, 2.75rem);
+    height: var(--anyTouchTarget, 2.75rem);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .any-data-table-row-toggler:active,
+  .any-data-table-row-group-toggle:active,
+  .any-data-table-row-handle:active,
+  .any-data-table-row-editor-button:active:not(:disabled) {
+    background: var(--surface-hover);
+  }
+
+  .any-data-table-chevron,
+  .any-data-table-row-editor-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .any-data-table-control-cell:has(.any-data-table-row-editor) {
+    width: auto;
+  }
+
+  .any-data-table-toolbar-start {
+    flex: 1 1 100%;
+  }
+
+  // the compact mobile paginator spans the table
+  .any-data-table-paginator any-paginator {
+    width: 100%;
+  }
+
+  .any-data-table-toolbar-start ::slotted(*) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  @media (hover: none) {
+    .any-data-table-row:hover {
+      background: var(--any-data-table-row-bg, transparent);
+    }
+
+    .any-data-table-row-selected:hover {
+      background: color-mix(in srgb, var(--primary-color) 10%, var(--surface-card));
+    }
+  }
+}
+
+// Scroll layout: the table scrolls sideways (the first column is pinned) and
+// the scroll stays in the table instead of moving the page.
+:host(.any-data-table-mobile-scroll:not(.any-unstyled)) {
+  .any-data-table-container {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+// Stack layout: every row is a card of label/value lines; the header is
+// replaced by the labels (and the select-all bar above the cards).
+:host(.any-data-table-stack:not(.any-unstyled)) {
+  .any-data-table-container {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .any-data-table,
+  .any-data-table-body,
+  .any-data-table-foot {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .any-data-table-head,
+  colgroup {
+    display: none;
+  }
+
+  .any-data-table-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .any-data-table-row,
+  .any-data-table-loading-row,
+  .any-data-table-row-expansion,
+  .any-data-table-body > tr:has(> .any-data-table-empty),
+  .any-data-table-foot > tr {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    background: var(--surface-card);
+    color: var(--text-color);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+  }
+
+  .any-data-table-row:hover {
+    background: var(--surface-card);
+  }
+
+  .any-data-table-row-selected,
+  .any-data-table-row-selected:hover {
+    border-color: color-mix(in srgb, var(--primary-color) 55%, var(--surface-border));
+    background: color-mix(in srgb, var(--primary-color) 8%, var(--surface-card));
+  }
+
+  .any-data-table-row:focus-visible {
+    outline-offset: 2px;
+  }
+
+  // a card and its expanded content read as one card
+  .any-data-table-row:has(+ .any-data-table-row-expansion) {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .any-data-table-row-expansion {
+    margin-top: -0.75rem;
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .any-data-table-row-expansion > td,
+  .any-data-table-row-group-header > td,
+  .any-data-table-row-group-footer > td,
+  .any-data-table-body > tr > .any-data-table-empty {
+    display: block;
+  }
+
+  // The controls (selection, expander, drag handle, row editor) share the first
+  // line of a card; every data column is a label/value line below them.
+  .any-data-table-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .any-data-table-row > td {
+    flex: 1 1 100%;
+  }
+
+  .any-data-table-row > .any-data-table-selection-cell,
+  .any-data-table-row > .any-data-table-control-cell {
+    display: flex;
+    flex: 0 0 auto;
+    order: -1;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: var(--anyTouchTarget, 2.75rem);
+    padding: 0.25rem 0.375rem;
+    border: 0;
+  }
+
+  // the row editor ends the line
+  .any-data-table-row > .any-data-table-row-editor-cell {
+    margin-left: auto;
+  }
+
+  .any-data-table-row > td:not(.any-data-table-selection-cell, .any-data-table-control-cell) {
+    border-top: 1px solid var(--surface-border);
+  }
+
+  .any-data-table-row:not(:has(> .any-data-table-selection-cell, > .any-data-table-control-cell)) > td:first-child {
+    border-top: 0;
+  }
+
+  // a label/value line
+  .any-data-table-row > td:not(.any-data-table-selection-cell, .any-data-table-control-cell),
+  .any-data-table-foot > tr > td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 0.75rem;
+    width: auto;
+    min-height: var(--anyTouchTarget, 2.75rem);
+    box-sizing: border-box;
+    padding: 0.4rem 0.875rem;
+    border-bottom: 0;
+    text-align: left;
+  }
+
+  .any-data-table-foot > tr > td + td {
+    border-top: 1px solid var(--surface-border);
+  }
+
+  .any-data-table-cell-label {
+    overflow: hidden;
+    color: var(--text-color-secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .any-data-table-cell-value {
+    min-width: 0;
+    color: var(--text-color);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  // an editor takes the whole line, below its label
+  .any-data-table-cell-editing,
+  .any-data-table-row-editing > .any-data-table-cell:not(.any-data-table-control-cell) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .any-data-table-cell-editing .any-data-table-cell-value {
+    text-align: left;
+  }
+
+  .any-data-table-editor {
+    min-width: 0;
+  }
+
+  .any-data-table-row-editing > td,
+  .any-data-table-row-editing > td.any-data-table-frozen {
+    background: transparent;
+  }
+
+  .any-data-table-row-editing {
+    border-color: var(--primary-color);
+  }
+
+  .any-data-table-row-drop-before > td,
+  .any-data-table-row-drop-after > td {
+    box-shadow: none;
+  }
+
+  .any-data-table-row-drop-before {
+    box-shadow: 0 -3px 0 var(--primary-color);
+  }
+
+  .any-data-table-row-drop-after {
+    box-shadow: 0 3px 0 var(--primary-color);
+  }
+
+  .any-data-table-row-group-header > td {
+    padding: 0.25rem 0.125rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .any-data-table-row-group-footer > td {
+    padding: 0 0.125rem;
+    border: 0;
+  }
+
+  .any-data-table-loading-row > td {
+    display: block;
+    padding: 0.75rem 0.875rem;
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .any-data-table-loading-row > td:last-child {
+    border-bottom: 0;
+  }
+
+  .any-data-table-foot > tr {
+    margin-top: 0.75rem;
+    background: var(--surface-section);
+  }
+
+  .any-data-table-foot > tr > td {
+    border-top: 0;
+    background: transparent;
+    white-space: normal;
+  }
+
+  // Virtual scrolling places rows by one measured height, which leaves a gap
+  // out: the cards become one list with a divider between them.
+  .any-data-table-virtual .any-data-table-body {
+    gap: 0;
+  }
+
+  .any-data-table-virtual .any-data-table-row,
+  .any-data-table-virtual .any-data-table-loading-row {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .any-data-table-virtual .any-data-table-row + .any-data-table-row,
+  .any-data-table-virtual .any-data-table-loading-row + .any-data-table-row,
+  .any-data-table-virtual .any-data-table-row + .any-data-table-loading-row {
+    border-top: 0;
+  }
+
+  // one line per value, so every card has the measured height
+  .any-data-table-virtual .any-data-table-cell-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .any-data-table-virtual-spacer > td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .any-data-table-stack-header {
+    display: flex;
+    align-items: center;
+    min-height: var(--anyTouchTarget, 2.75rem);
+    box-sizing: border-box;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.875rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    background: var(--surface-section, var(--surface-card));
+  }
+}

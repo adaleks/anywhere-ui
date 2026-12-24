@@ -1034,6 +1034,10 @@ export namespace Components {
          */
         "density": "compact" | "comfortable" | "spacious";
         /**
+          * Desktop or mobile presentation: in `mobile` mode the table follows `mobileLayout` (cards or a sideways-scrolling table), its controls are touch-sized and its paginator is the compact mobile one; `desktop` shows the table and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * Disables the table: no editing, selection, sorting, filtering, paging or resizing and reordering, from the pointer, the keyboard or the methods.
           * @default false
          */
@@ -1141,6 +1145,11 @@ export namespace Components {
           * @default null
          */
         "loadingRows": number;
+        /**
+          * Mobile: `stack` shows every row as a card of label/value lines (the column headers become the labels; the select-all checkbox moves to a bar above the cards); `scroll` keeps the table, scrolling sideways with its first data column (and the expander or drag handle before it) pinned, unless a column sets `frozen`.
+          * @default "stack"
+         */
+        "mobileLayout": "stack" | "scroll";
         /**
           * Sorted columns in priority order when `sortMode` is `multiple`.
           * @default []
@@ -4776,6 +4785,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableMultiSort {
         "textId": string;
         "textTitle": string;
@@ -6927,6 +6940,12 @@ declare global {
         prototype: HTMLDataTableLoadingElement;
         new (): HTMLDataTableLoadingElement;
     };
+    interface HTMLDataTableMobileElement extends Components.DataTableMobile, HTMLStencilElement {
+    }
+    var HTMLDataTableMobileElement: {
+        prototype: HTMLDataTableMobileElement;
+        new (): HTMLDataTableMobileElement;
+    };
     interface HTMLDataTableMultiSortElement extends Components.DataTableMultiSort, HTMLStencilElement {
     }
     var HTMLDataTableMultiSortElement: {
@@ -7877,6 +7896,7 @@ declare global {
         "data-table-frozen": HTMLDataTableFrozenElement;
         "data-table-lazy": HTMLDataTableLazyElement;
         "data-table-loading": HTMLDataTableLoadingElement;
+        "data-table-mobile": HTMLDataTableMobileElement;
         "data-table-multi-sort": HTMLDataTableMultiSortElement;
         "data-table-pagination": HTMLDataTablePaginationElement;
         "data-table-persist": HTMLDataTablePersistElement;
@@ -8988,6 +9008,10 @@ declare namespace LocalJSX {
          */
         "density"?: "compact" | "comfortable" | "spacious";
         /**
+          * Desktop or mobile presentation: in `mobile` mode the table follows `mobileLayout` (cards or a sideways-scrolling table), its controls are touch-sized and its paginator is the compact mobile one; `desktop` shows the table and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
           * Disables the table: no editing, selection, sorting, filtering, paging or resizing and reordering, from the pointer, the keyboard or the methods.
           * @default false
          */
@@ -9087,6 +9111,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "loadingRows"?: number;
+        /**
+          * Mobile: `stack` shows every row as a card of label/value lines (the column headers become the labels; the select-all checkbox moves to a bar above the cards); `scroll` keeps the table, scrolling sideways with its first data column (and the expander or drag handle before it) pinned, unless a column sets `frozen`.
+          * @default "stack"
+         */
+        "mobileLayout"?: "stack" | "scroll";
         /**
           * Sorted columns in priority order when `sortMode` is `multiple`.
           * @default []
@@ -12990,6 +13019,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface DataTableMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DataTableMultiSort {
         "textId"?: string;
         "textTitle"?: string;
@@ -13740,6 +13773,8 @@ declare namespace LocalJSX {
         "scrollViewportHeight": string;
         "virtualScroll": boolean;
         "virtualRowHeight": number;
+        "deviceMode": DeviceMode;
+        "mobileLayout": "stack" | "scroll";
         "exportFilename": string;
         "csvSeparator": string;
         "emptyMessage": string;
@@ -14573,6 +14608,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DataTableMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DataTableMultiSortAttributes {
         "textId": string;
         "textTitle": string;
@@ -15183,6 +15222,7 @@ declare namespace LocalJSX {
         "data-table-frozen": Omit<DataTableFrozen, keyof DataTableFrozenAttributes> & { [K in keyof DataTableFrozen & keyof DataTableFrozenAttributes]?: DataTableFrozen[K] } & { [K in keyof DataTableFrozen & keyof DataTableFrozenAttributes as `attr:${K}`]?: DataTableFrozenAttributes[K] } & { [K in keyof DataTableFrozen & keyof DataTableFrozenAttributes as `prop:${K}`]?: DataTableFrozen[K] };
         "data-table-lazy": Omit<DataTableLazy, keyof DataTableLazyAttributes> & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes]?: DataTableLazy[K] } & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes as `attr:${K}`]?: DataTableLazyAttributes[K] } & { [K in keyof DataTableLazy & keyof DataTableLazyAttributes as `prop:${K}`]?: DataTableLazy[K] };
         "data-table-loading": Omit<DataTableLoading, keyof DataTableLoadingAttributes> & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes]?: DataTableLoading[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `attr:${K}`]?: DataTableLoadingAttributes[K] } & { [K in keyof DataTableLoading & keyof DataTableLoadingAttributes as `prop:${K}`]?: DataTableLoading[K] };
+        "data-table-mobile": Omit<DataTableMobile, keyof DataTableMobileAttributes> & { [K in keyof DataTableMobile & keyof DataTableMobileAttributes]?: DataTableMobile[K] } & { [K in keyof DataTableMobile & keyof DataTableMobileAttributes as `attr:${K}`]?: DataTableMobileAttributes[K] } & { [K in keyof DataTableMobile & keyof DataTableMobileAttributes as `prop:${K}`]?: DataTableMobile[K] };
         "data-table-multi-sort": Omit<DataTableMultiSort, keyof DataTableMultiSortAttributes> & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes]?: DataTableMultiSort[K] } & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes as `attr:${K}`]?: DataTableMultiSortAttributes[K] } & { [K in keyof DataTableMultiSort & keyof DataTableMultiSortAttributes as `prop:${K}`]?: DataTableMultiSort[K] };
         "data-table-pagination": Omit<DataTablePagination, keyof DataTablePaginationAttributes> & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes]?: DataTablePagination[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `attr:${K}`]?: DataTablePaginationAttributes[K] } & { [K in keyof DataTablePagination & keyof DataTablePaginationAttributes as `prop:${K}`]?: DataTablePagination[K] };
         "data-table-persist": Omit<DataTablePersist, keyof DataTablePersistAttributes> & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes]?: DataTablePersist[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `attr:${K}`]?: DataTablePersistAttributes[K] } & { [K in keyof DataTablePersist & keyof DataTablePersistAttributes as `prop:${K}`]?: DataTablePersist[K] };
@@ -15672,6 +15712,7 @@ declare module "@stencil/core" {
             "data-table-frozen": LocalJSX.IntrinsicElements["data-table-frozen"] & JSXBase.HTMLAttributes<HTMLDataTableFrozenElement>;
             "data-table-lazy": LocalJSX.IntrinsicElements["data-table-lazy"] & JSXBase.HTMLAttributes<HTMLDataTableLazyElement>;
             "data-table-loading": LocalJSX.IntrinsicElements["data-table-loading"] & JSXBase.HTMLAttributes<HTMLDataTableLoadingElement>;
+            "data-table-mobile": LocalJSX.IntrinsicElements["data-table-mobile"] & JSXBase.HTMLAttributes<HTMLDataTableMobileElement>;
             "data-table-multi-sort": LocalJSX.IntrinsicElements["data-table-multi-sort"] & JSXBase.HTMLAttributes<HTMLDataTableMultiSortElement>;
             "data-table-pagination": LocalJSX.IntrinsicElements["data-table-pagination"] & JSXBase.HTMLAttributes<HTMLDataTablePaginationElement>;
             "data-table-persist": LocalJSX.IntrinsicElements["data-table-persist"] & JSXBase.HTMLAttributes<HTMLDataTablePersistElement>;

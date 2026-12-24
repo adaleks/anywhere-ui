@@ -1715,6 +1715,18 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "default": "false",
@@ -1913,6 +1925,17 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "mobileLayout",
+        "type": "\"scroll\" | \"stack\"",
+        "default": "\"stack\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -8522,7 +8545,7 @@ export const COMPONENT_META = {
     "icon": "fa-solid:table",
     "description": "Sortable, filterable rows with selection and pagination.",
     "mobile": {
-      "status": "planned",
+      "status": "supported",
       "milestone": "0.12.0"
     }
   },

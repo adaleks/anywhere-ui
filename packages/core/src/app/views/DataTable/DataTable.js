@@ -43,6 +43,7 @@ export default class extends AbstractView {
       { id: "scrollable", label: "Scrollable", component: "data-table-scrollable" },
       { id: "density", label: "Density and stripes", component: "data-table-density" },
       { id: "loading", label: "Loading and empty", component: "data-table-loading" },
+      { id: "mobile", label: "Mobile", component: "data-table-mobile" },
     ];
   }
 

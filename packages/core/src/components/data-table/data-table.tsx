@@ -13,6 +13,11 @@ import {
 } from "@stencil/core";
 import { config } from "../../global/config";
 import { OverlayController } from "../../utils/overlay";
+import {
+  DeviceMode,
+  DeviceModeController,
+  ResolvedDeviceMode,
+} from "../../utils/device-mode";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
@@ -444,6 +449,8 @@ export interface DataTableSelectionClearEvent {
  * @part rowEditorInit - The Edit button of a row (column `rowEditor`).
  * @part rowEditorSave - The Save button of an edited row.
  * @part rowEditorCancel - The Cancel button of an edited row.
+ * @part cellLabel - Mobile stack layout: the column label at the start of a cell.
+ * @part stackHeader - Mobile stack layout: the bar above the cards with the select-all checkbox.
  * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
  * @slot empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.
  * When rows exist but the filters hide them all, `emptyFilterMessage` is shown instead.
@@ -696,6 +703,24 @@ export class DataTable {
 
   /** Height of a row in pixels with `virtualScroll`. Measured from the first row when not set. */
   @Prop() virtualRowHeight: number = null;
+
+  /**
+   * Desktop or mobile presentation: in `mobile` mode the table follows
+   * `mobileLayout` (cards or a sideways-scrolling table), its controls are
+   * touch-sized and its paginator is the compact mobile one; `desktop` shows
+   * the table and `auto` follows the viewport and touch input. Inherits the
+   * closest ancestor's `deviceMode`, then the global `deviceMode` config.
+   */
+  @Prop() deviceMode?: DeviceMode;
+
+  /**
+   * Mobile: `stack` shows every row as a card of label/value lines (the column
+   * headers become the labels; the select-all checkbox moves to a bar above
+   * the cards); `scroll` keeps the table, scrolling sideways with its first
+   * data column (and the expander or drag handle before it) pinned, unless a
+   * column sets `frozen`.
+   */
+  @Prop() mobileLayout: "stack" | "scroll" = "stack";
 
   /** File name of `exportCSV()` (`.csv` is added). */
   @Prop() exportFilename: string = "data";
@@ -1263,7 +1288,100 @@ export class DataTable {
     (day ?? input ?? panel).focus();
   }
 
+  @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  private readonly deviceModeController = new DeviceModeController(
+    () => this.deviceMode,
+    (mode) => this.applyDeviceMode(mode),
+    () => this.element
+  );
+
+  @Watch("deviceMode")
+  deviceModeChanged() {
+    this.deviceModeController.overrideChanged();
+  }
+
+  @Watch("mobileLayout")
+  mobileLayoutChanged() {
+    this.closeHeaderPanels();
+    // a card is taller than a table row: virtual scrolling measures again
+    this.measuredRowHeight = null;
+  }
+
+  private applyDeviceMode(mode: ResolvedDeviceMode) {
+    if (mode === this.resolvedDeviceMode) return;
+    this.closeHeaderPanels();
+    this.measuredRowHeight = null;
+    this.resolvedDeviceMode = mode;
+  }
+
+  /** The other layout has other header buttons: close what they opened. */
+  private closeHeaderPanels() {
+    this.menuOverlay?.close();
+    this.chooserOverlay?.close();
+    this.stopColumnDrag();
+    this.resizeDrag = null;
+  }
+
+  private get isMobile() {
+    return this.resolvedDeviceMode === "mobile";
+  }
+
+  /** Mobile stack layout: every row is a card of label/value lines. */
+  private get stacked() {
+    return this.isMobile && this.mobileLayout !== "scroll";
+  }
+
+  /**
+   * Mobile scroll layout: the first data column is pinned together with the
+   * control columns before it (expander, drag handle), so the order stays;
+   * nothing is pinned automatically when a column pins itself (`frozen`).
+   */
+  private get autoFrozenColumns(): Set<DataTableColumn> {
+    const pinned = new Set<DataTableColumn>();
+    if (!this.isMobile || this.mobileLayout !== "scroll") return pinned;
+    if (this.columnList.some((column) => column.frozen)) return pinned;
+    const hidden = new Set(Array.isArray(this.hiddenColumns) ? this.hiddenColumns : []);
+    for (const column of this.orderedColumns) {
+      if (hidden.has(this.columnKey(column))) continue;
+      pinned.add(column);
+      if (!this.isControlColumn(column)) return pinned;
+    }
+    // only control columns: nothing to keep in view
+    return new Set();
+  }
+
+  /** The label of a data column in a stacked cell. */
+  private stackLabel(column: DataTableColumn): string {
+    return column.header ?? column.field ?? "";
+  }
+
+  /** Stack layout: a cell's content after its column label. */
+  private stackedCell(label: string, content: any, state: Record<string, unknown>) {
+    const labelPT = this.section("cellLabel", state);
+    return [
+      <span
+        {...labelPT.attrs}
+        part={classNames("cellLabel", labelPT.part)}
+        class={classNames("any-data-table-cell-label", labelPT.class)}
+        style={labelPT.style}
+      >
+        {label}
+      </span>,
+      <div class="any-data-table-cell-value">{content}</div>,
+    ];
+  }
+
+  /** Stack layout: explicit roles, as the cards no longer display as a table. */
+  private stackRole(kind: "table" | "rowgroup" | "row" | "cell") {
+    if (!this.stacked) return {};
+    if (kind === "table") return { role: this.cellNavigation ? "grid" : "table" };
+    if (kind === "cell") return { role: this.cellNavigation ? "gridcell" : "cell" };
+    return { role: kind };
+  }
+
   connectedCallback() {
+    this.deviceModeController.connect();
     // A disabled table takes no input: stop it before any inner handler.
     ["pointerdown", "mousedown", "click", "dblclick", "keydown", "contextmenu"].forEach((type) =>
       this.element.addEventListener(type, this.blockWhenDisabled, true)
@@ -1339,6 +1457,7 @@ export class DataTable {
   };
 
   disconnectedCallback() {
+    this.deviceModeController.disconnect();
     ["pointerdown", "mousedown", "click", "dblclick", "keydown", "contextmenu"].forEach((type) =>
       this.element.removeEventListener(type, this.blockWhenDisabled, true)
     );
@@ -1416,8 +1535,10 @@ export class DataTable {
   }
 
   private frozenSide(column: DataTableColumn): "start" | "end" | null {
-    const frozen = column?.frozen;
-    if (!frozen) return null;
+    // the cards of the stack layout have no columns to pin
+    if (!column || this.stacked) return null;
+    const frozen = column.frozen;
+    if (!frozen) return this.autoFrozenColumns.has(column) ? "start" : null;
     return frozen === "end" ? "end" : "start";
   }
 
@@ -3854,8 +3975,9 @@ export class DataTable {
         part={classNames("rowGroupHeader", groupHeaderPT.part)}
         class={classNames("any-data-table-row-group-header", groupHeaderPT.class)}
         style={groupHeaderPT.style}
+        {...this.stackRole("row")}
       >
-        <td colSpan={colspan} class="any-data-table-row-group-cell">
+        <td colSpan={colspan} class="any-data-table-row-group-cell" {...this.stackRole("cell")}>
           {expandable ? (
             <button
               type="button"
@@ -3883,8 +4005,11 @@ export class DataTable {
         part={classNames("rowGroupFooter", groupFooterPT.part)}
         class={classNames("any-data-table-row-group-footer", groupFooterPT.class)}
         style={groupFooterPT.style}
+        {...this.stackRole("row")}
       >
-        <td colSpan={colspan}>{this.renderBody(this.groupFooter(value, rows))}</td>
+        <td colSpan={colspan} {...this.stackRole("cell")}>
+          {this.renderBody(this.groupFooter(value, rows))}
+        </td>
       </tr>
     );
   }
@@ -4200,6 +4325,31 @@ export class DataTable {
     );
   }
 
+  private renderRowCheckbox(row: any, rowIndex: number, selected: boolean) {
+    return (
+      <any-checkbox
+        binary
+        checked={selected}
+        anyTabIndex={-1}
+        pt={{ input: { "aria-label": this.rowLabel(row, rowIndex) } }}
+        onValueChange={this.onRowCheckboxChange}
+      ></any-checkbox>
+    );
+  }
+
+  /** What a body cell shows: a control, its editor, the column's `body` or the text. */
+  private cellContent(
+    row: any,
+    rowIndex: number,
+    column: DataTableColumn,
+    control: boolean,
+    editing: boolean
+  ) {
+    if (control) return this.renderControlCell(column, row, rowIndex);
+    if (editing) return this.renderEditor(row, rowIndex, column);
+    return column.body ? this.renderBody(column.body(row, column)) : this.cellText(row, column);
+  }
+
   private renderBodyRows(
     visibleColumns: DataTableColumn[],
     showSelection: boolean,
@@ -4275,6 +4425,7 @@ export class DataTable {
             rowPT.style
           )}
           key={virtual ? `row-${rowIndex}` : undefined}
+          {...this.stackRole("row")}
           data-row-index={rowIndex}
           aria-rowindex={virtual ? this.headRowCount + rowIndex + 1 : undefined}
           tabindex={rowFocusable && !this.cellNavigation ? (rowIndex === tabRow ? 0 : -1) : undefined}
@@ -4303,14 +4454,9 @@ export class DataTable {
                 selectionPT.class
               )}
               style={mergeStyles(this.frozenCell("__selection").style, selectionPT.style)}
+              {...this.stackRole("cell")}
             >
-              <any-checkbox
-                binary
-                checked={selected}
-                anyTabIndex={-1}
-                pt={{ input: { "aria-label": this.rowLabel(row, rowIndex) } }}
-                onValueChange={this.onRowCheckboxChange}
-              ></any-checkbox>
+              {this.renderRowCheckbox(row, rowIndex, selected)}
             </td>
           )}
           {visibleColumns.map((column, colIndex) => {
@@ -4333,6 +4479,7 @@ export class DataTable {
                 class={classNames(
                   "any-data-table-cell",
                   control && "any-data-table-control-cell",
+                  column.rowEditor && "any-data-table-row-editor-cell",
                   this.cellMode && !control && "any-data-table-cell-selectable",
                   cellSelected && "any-data-table-cell-selected",
                   this.editMode === "cell" && editable && !editing && "any-data-table-cell-editable",
@@ -4342,6 +4489,7 @@ export class DataTable {
                 )}
                 style={mergeStyles({ textAlign: column.align, ...frozen.style }, cellPT.style)}
                 data-col-index={colIndex}
+                {...this.stackRole("cell")}
                 data-field={editing ? column.field : undefined}
                 tabindex={
                   this.cellNavigation
@@ -4376,13 +4524,13 @@ export class DataTable {
                   this.selectCell(row, column, event);
                 }}
               >
-                {control
-                  ? this.renderControlCell(column, row, rowIndex)
-                  : editing
-                    ? this.renderEditor(row, rowIndex, column)
-                    : column.body
-                    ? this.renderBody(column.body(row, column))
-                    : this.cellText(row, column)}
+                {this.stacked && !control
+                  ? this.stackedCell(this.stackLabel(column), this.cellContent(row, rowIndex, column, control, editing), {
+                      row,
+                      rowIndex,
+                      column,
+                    })
+                  : this.cellContent(row, rowIndex, column, control, editing)}
               </td>
             );
           })}
@@ -4396,8 +4544,11 @@ export class DataTable {
             part={classNames("rowExpansion", expansionPT.part)}
             class={classNames("any-data-table-row-expansion", expansionPT.class)}
             style={expansionPT.style}
+            {...this.stackRole("row")}
           >
-            <td colSpan={colspan}>{this.renderBody(this.rowExpansion(row, rowIndex))}</td>
+            <td colSpan={colspan} {...this.stackRole("cell")}>
+              {this.renderBody(this.rowExpansion(row, rowIndex))}
+            </td>
           </tr>
         );
       }
@@ -4700,9 +4851,10 @@ export class DataTable {
         part={classNames("footer", footerPT.part)}
         class={classNames("any-data-table-foot", footerPT.class)}
         style={footerPT.style}
+        {...this.stackRole("rowgroup")}
       >
-        <tr>
-          {showSelection && (
+        <tr {...this.stackRole("row")}>
+          {showSelection && !this.stacked && (
             <td
               class={classNames(
                 "any-data-table-selection-cell",
@@ -4713,6 +4865,8 @@ export class DataTable {
             ></td>
           )}
           {visibleColumns.map((column) => {
+            // the stacked summary card lists only the columns with a footer
+            if (this.stacked && column.footer == null && !column.aggregate) return null;
             const footerCellPT = this.section("footerCell", { column, rows });
             return (
               <td
@@ -4727,8 +4881,15 @@ export class DataTable {
                   { textAlign: column.align, ...this.frozenCell(this.columnKey(column)).style },
                   footerCellPT.style
                 )}
+                {...this.stackRole("cell")}
               >
-                {this.footerContent(column, rows)}
+                {this.stacked
+                  ? this.stackedCell(this.stackLabel(column), this.footerContent(column, rows), {
+                      column,
+                      rowIndex: null,
+                      row: null,
+                    })
+                  : this.footerContent(column, rows)}
               </td>
             );
           })}
@@ -4825,9 +4986,10 @@ export class DataTable {
     const filtered = this.hasActiveFilters && (this.lazy || (this.value || []).length > 0);
     const content = this.renderEmptyContent(filtered);
     return (
-      <tr>
+      <tr {...this.stackRole("row")}>
         <td
           {...emptyPT.attrs}
+          {...this.stackRole("cell")}
           part={classNames("empty", emptyPT.part)}
           class={classNames("any-data-table-state", "any-data-table-empty", emptyPT.class)}
           style={emptyPT.style}
@@ -4897,6 +5059,10 @@ export class DataTable {
       checked: allSelected,
       indeterminate: someSelected,
     });
+    const stackHeaderPT = this.section("stackHeader", {
+      checked: allSelected,
+      indeterminate: someSelected,
+    });
     const visibleColumns = this.visibleColumns;
     const colspan = visibleColumns.length + (showSelection ? 1 : 0);
     const hasFilters =
@@ -4921,13 +5087,33 @@ export class DataTable {
           this.isUnstyled && "any-unstyled",
           `any-data-table-${this.density || "comfortable"}`,
           this.disabled && "any-data-table-disabled",
+          this.stacked && "any-data-table-stack",
+          this.isMobile && !this.stacked && "any-data-table-mobile-scroll",
           rootPT.class,
           this.styleClass
         )}
         style={rootPT.style || this.anyStyle}
+        {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
       >
         {this.renderToolbar(visibleColumns)}
         {this.renderFilterChips()}
+        {this.stacked && showSelection && multiple && this.showSelectAll && (
+          <div
+            {...stackHeaderPT.attrs}
+            part={classNames("stackHeader", stackHeaderPT.part)}
+            class={classNames("any-data-table-stack-header", stackHeaderPT.class)}
+            style={stackHeaderPT.style}
+          >
+            <any-checkbox
+              binary
+              checked={allSelected}
+              indeterminate={someSelected}
+              disabled={this.loading || !scopeRows.length}
+              label={this.selectAllScope === "page" ? "Select all on this page" : "Select all"}
+              onValueChange={this.onSelectAllChange}
+            ></any-checkbox>
+          </div>
+        )}
         <div
           {...containerPT.attrs}
           part={classNames("container", containerPT.part)}
@@ -4955,7 +5141,7 @@ export class DataTable {
             aria-busy={this.loading ? "true" : undefined}
             aria-disabled={this.disabled ? "true" : undefined}
             aria-readonly={this.cellNavigation && this.readonly ? "true" : undefined}
-            role={this.cellNavigation ? "grid" : undefined}
+            role={this.cellNavigation ? "grid" : this.stacked ? "table" : undefined}
             aria-multiselectable={this.cellMode ? "true" : undefined}
             aria-rowcount={virtual ? this.headRowCount + visibleRows.length : undefined}
             style={mergeStyles(this.tableStyle(visibleColumns, showSelection), tablePT.style)}
@@ -5061,6 +5247,7 @@ export class DataTable {
               {...bodyPT.attrs}
               part={classNames("body", bodyPT.part)}
               class={classNames("any-data-table-body", bodyPT.class)}
+              {...this.stackRole("rowgroup")}
             >
               {showLoading && this.renderLoadingRows(visibleColumns, showSelection)}
               {!showLoading &&
@@ -5107,6 +5294,7 @@ export class DataTable {
             class={classNames("any-data-table-paginator", paginatorPT.class)}
           >
             <any-paginator
+              deviceMode={this.resolvedDeviceMode}
               totalRecords={this.totalRows}
               rows={this.rows}
               page={this.page}

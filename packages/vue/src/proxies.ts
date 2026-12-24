@@ -346,6 +346,8 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'scrollViewportHeight',
   'virtualScroll',
   'virtualRowHeight',
+  'deviceMode',
+  'mobileLayout',
   'exportFilename',
   'csvSeparator',
   'emptyMessage',

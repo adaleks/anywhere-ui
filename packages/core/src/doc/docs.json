@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T10:49:42",
+  "timestamp": "2026-12-24T14:51:37",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -6422,6 +6422,14 @@
           "text": "rowEditorCancel - The Cancel button of an edited row."
         },
         {
+          "name": "part",
+          "text": "cellLabel - Mobile stack layout: the column label at the start of a cell."
+        },
+        {
+          "name": "part",
+          "text": "stackHeader - Mobile stack layout: the bar above the cards with the select-all checkbox."
+        },
+        {
           "name": "slot",
           "text": "toolbar - Content at the start of the toolbar above the table, next to the column chooser button."
         },
@@ -6748,6 +6756,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: in `mobile` mode the table follows\n`mobileLayout` (cards or a sideways-scrolling table), its controls are\ntouch-sized and its paginator is the compact mobile one; `desktop` shows\nthe table and `auto` follows the viewport and touch input. Inherits the\nclosest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -7342,6 +7389,40 @@
           "values": [
             {
               "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "mobileLayout",
+          "type": "\"scroll\" | \"stack\"",
+          "complexType": {
+            "original": "\"stack\" | \"scroll\"",
+            "resolved": "\"scroll\" | \"stack\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "mobile-layout",
+          "reflectToAttr": false,
+          "docs": "Mobile: `stack` shows every row as a card of label/value lines (the column\nheaders become the labels; the select-all checkbox moves to a bar above\nthe cards); `scroll` keeps the table, scrolling sideways with its first\ndata column (and the expander or drag handle before it) pinned, unless a\ncolumn sets `frozen`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"stack\""
+            }
+          ],
+          "default": "\"stack\"",
+          "values": [
+            {
+              "value": "scroll",
+              "type": "string"
+            },
+            {
+              "value": "stack",
+              "type": "string"
             }
           ],
           "optional": false,
@@ -9141,6 +9222,10 @@
       ],
       "parts": [
         {
+          "name": "cellLabel",
+          "docs": "Mobile stack layout: the column label at the start of a cell."
+        },
+        {
           "name": "columnResizer",
           "docs": "The resize handle at the end of a header cell (`resizableColumns`)."
         },
@@ -9195,6 +9280,10 @@
         {
           "name": "sortBadge",
           "docs": "The sort priority number of a column in a multiple sort."
+        },
+        {
+          "name": "stackHeader",
+          "docs": "Mobile stack layout: the bar above the cards with the select-all checkbox."
         }
       ],
       "states": [],
@@ -36259,6 +36348,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/data-table/data-table-mobile/data-table-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "data-table-mobile",
+      "readme": "# data-table-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/data-table/data-table-multi-sort/data-table-multi-sort.tsx",
       "encapsulation": "scoped",
       "tag": "data-table-multi-sort",
@@ -41709,6 +41865,7 @@
       "filePath": "src/components/app-showcase/pages/paginator/paginator-mobile/paginator-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "paginator-mobile",
+      "readme": "# paginator-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -44811,7 +44968,7 @@
       "path": "src/components/data-table/data-table.tsx"
     },
     "src/components/data-table/data-table-pt.ts::AnyDataTablePassThroughOptions": {
-      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** A header cell above several columns (column `group`). */\n  headerGroup?: PTSection;\n  /** The resize handle at the end of a header cell (`resizableColumns`). */\n  columnResizer?: PTSection;\n  /** The editor wrapper in an edited cell (`editMode`). */\n  editor?: PTSection;\n  /** The Edit button of a row (column `rowEditor`). */\n  rowEditorInit?: PTSection;\n  /** The Save button of an edited row. */\n  rowEditorSave?: PTSection;\n  /** The Cancel button of an edited row. */\n  rowEditorCancel?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n}",
+      "declaration": "export interface AnyDataTablePassThroughOptions extends PTOptions {\n  /** The table host. */\n  root?: PTSection;\n  /** The horizontal scroll container. */\n  container?: PTSection;\n  /** The table element. */\n  table?: PTSection;\n  /** The table head. */\n  header?: PTSection;\n  /** A header cell. */\n  headerCell?: PTSection;\n  /** Header content wrapper. */\n  headerContent?: PTSection;\n  /** Sort icon. */\n  sortIcon?: PTSection;\n  /** The sort priority number of a column in a multiple sort. */\n  sortBadge?: PTSection;\n  /** The filter field of a column in the filter row (input, range or summary). */\n  filter?: PTSection;\n  /** The filter menu button in a header cell. */\n  filterMenuButton?: PTSection;\n  /** The filter menu panel (match mode, value and Clear/Apply). */\n  filterMenu?: PTSection;\n  /** The toolbar above the table (holds the column chooser button). */\n  toolbar?: PTSection;\n  /** The bar of active filter chips (`showFilterChips`). */\n  filterChips?: PTSection;\n  /** One active filter chip. */\n  filterChip?: PTSection;\n  /** The \"Columns\" button that opens the column chooser. */\n  columnChooserButton?: PTSection;\n  /** The column chooser panel. */\n  columnChooser?: PTSection;\n  /** The table foot. */\n  footer?: PTSection;\n  /** A footer cell (footer text and aggregate). */\n  footerCell?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A body row. */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a row (column with `expander: true`). */\n  rowToggler?: PTSection;\n  /** The row below an expanded row that holds the `rowExpansion` content. */\n  rowExpansion?: PTSection;\n  /** The header row of a row group (`groupRowsBy`). */\n  rowGroupHeader?: PTSection;\n  /** The row after a row group (`groupFooter`). */\n  rowGroupFooter?: PTSection;\n  /** The drag handle of a row (column with `rowReorder: true`). */\n  rowReorderHandle?: PTSection;\n  /** A header cell above several columns (column `group`). */\n  headerGroup?: PTSection;\n  /** The resize handle at the end of a header cell (`resizableColumns`). */\n  columnResizer?: PTSection;\n  /** The editor wrapper in an edited cell (`editMode`). */\n  editor?: PTSection;\n  /** The Edit button of a row (column `rowEditor`). */\n  rowEditorInit?: PTSection;\n  /** The Save button of an edited row. */\n  rowEditorSave?: PTSection;\n  /** The Cancel button of an edited row. */\n  rowEditorCancel?: PTSection;\n  /** The selection cell/checkbox of a body row. */\n  selection?: PTSection;\n  /** The header cell holding the select-all checkbox. */\n  selectAll?: PTSection;\n  /** Loading state. */\n  loading?: PTSection;\n  /** Empty state. */\n  empty?: PTSection;\n  /** The paginator wrapper. */\n  paginator?: PTSection;\n  /** Mobile stack layout: the column label at the start of a cell. */\n  cellLabel?: PTSection;\n  /** Mobile stack layout: the bar above the cards with the select-all checkbox. */\n  stackHeader?: PTSection;\n}",
       "docstring": "Pass Through options for the data table.",
       "path": "src/components/data-table/data-table-pt.ts"
     },

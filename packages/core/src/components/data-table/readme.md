@@ -19,6 +19,7 @@
 | `csvSeparator`          | `csv-separator`            | Field separator of `exportCSV()`.                                                                                                                                                                                                                                                                                                                                                                  | `string`                                                 | `","`                          |
 | `dataKey`               | `data-key`                 | Property used to identify rows for selection. Set it when the row objects can be replaced (e.g. after reloading `value`); without it rows are matched by object identity.                                                                                                                                                                                                                          | `string`                                                 | `null`                         |
 | `density`               | `density`                  | Row height and cell padding.                                                                                                                                                                                                                                                                                                                                                                       | `"comfortable" \| "compact" \| "spacious"`               | `"comfortable"`                |
+| `deviceMode`            | `device-mode`              | Desktop or mobile presentation: in `mobile` mode the table follows `mobileLayout` (cards or a sideways-scrolling table), its controls are touch-sized and its paginator is the compact mobile one; `desktop` shows the table and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.                                   | `"auto" \| "desktop" \| "mobile"`                        | `undefined`                    |
 | `disabled`              | `disabled`                 | Disables the table: no editing, selection, sorting, filtering, paging or resizing and reordering, from the pointer, the keyboard or the methods.                                                                                                                                                                                                                                                   | `boolean`                                                | `false`                        |
 | `editMode`              | `edit-mode`                | Inline editing of the columns with an `editor`. `cell` edits one cell at a time: click it, or press Enter or F2 on a focused cell; Tab saves and moves to the next editable cell. `row` edits every editable cell of a row through the `rowEditor` column's Edit, Save and Cancel buttons. Enter saves, Escape cancels, and a saved row is replaced by an edited copy in `value` (`editComplete`). | `"cell" \| "row"`                                        | `null`                         |
 | `emptyFilterMessage`    | `empty-filter-message`     | Message shown when rows exist but none match the filters. Column filters can then be cleared from the empty state.                                                                                                                                                                                                                                                                                 | `string`                                                 | `"No rows match the filters."` |
@@ -39,6 +40,7 @@
 | `lazy`                  | `lazy`                     | Server-side mode: `value` holds only the current page, the table does not sort, filter or slice it, and every page, sort or filter change emits `lazyLoad` (once after load as well). Set `totalRecords` for the paginator.                                                                                                                                                                        | `boolean`                                                | `false`                        |
 | `loading`               | `loading`                  | Loading state: Skeleton rows replace the body and the table is marked `aria-busy`.                                                                                                                                                                                                                                                                                                                 | `boolean`                                                | `false`                        |
 | `loadingRows`           | `loading-rows`             | Number of Skeleton rows shown while loading. Defaults to the page size (at most 10) with the paginator, otherwise 5.                                                                                                                                                                                                                                                                               | `number`                                                 | `null`                         |
+| `mobileLayout`          | `mobile-layout`            | Mobile: `stack` shows every row as a card of label/value lines (the column headers become the labels; the select-all checkbox moves to a bar above the cards); `scroll` keeps the table, scrolling sideways with its first data column (and the expander or drag handle before it) pinned, unless a column sets `frozen`.                                                                          | `"scroll" \| "stack"`                                    | `"stack"`                      |
 | `multiSortMeta`         | --                         | Sorted columns in priority order when `sortMode` is `multiple`.                                                                                                                                                                                                                                                                                                                                    | `DataTableSortMeta[]`                                    | `[]`                           |
 | `page`                  | `page`                     | Current page, 1-based.                                                                                                                                                                                                                                                                                                                                                                             | `number`                                                 | `1`                            |
 | `paginator`             | `paginator`                | Enables the paginator below the table.                                                                                                                                                                                                                                                                                                                                                             | `boolean`                                                | `false`                        |
@@ -288,22 +290,24 @@ Type: `Promise<boolean>`
 
 ## Shadow Parts
 
-| Part                 | Description                                                          |
-| -------------------- | -------------------------------------------------------------------- |
-| `"columnResizer"`    | The resize handle at the end of a header cell (`resizableColumns`).  |
-| `"editor"`           | The editor in an edited cell (`editMode`, column `editor`).          |
-| `"filterChip"`       | One active filter chip.                                              |
-| `"filterChips"`      | The bar of active filter chips (`showFilterChips`).                  |
-| `"headerGroup"`      | A header cell above several columns (column `group`).                |
-| `"rowEditorCancel"`  | The Cancel button of an edited row.                                  |
-| `"rowEditorInit"`    | The Edit button of a row (column `rowEditor`).                       |
-| `"rowEditorSave"`    | The Save button of an edited row.                                    |
-| `"rowExpansion"`     | The row below an expanded row that holds the `rowExpansion` content. |
-| `"rowGroupFooter"`   | The row after a row group (`groupFooter`).                           |
-| `"rowGroupHeader"`   | The header row of a row group (`groupRowsBy`).                       |
-| `"rowReorderHandle"` | The drag handle of a row (column with `rowReorder: true`).           |
-| `"rowToggler"`       | The expand/collapse button of a row (column with `expander: true`).  |
-| `"sortBadge"`        | The sort priority number of a column in a multiple sort.             |
+| Part                 | Description                                                                |
+| -------------------- | -------------------------------------------------------------------------- |
+| `"cellLabel"`        | Mobile stack layout: the column label at the start of a cell.              |
+| `"columnResizer"`    | The resize handle at the end of a header cell (`resizableColumns`).        |
+| `"editor"`           | The editor in an edited cell (`editMode`, column `editor`).                |
+| `"filterChip"`       | One active filter chip.                                                    |
+| `"filterChips"`      | The bar of active filter chips (`showFilterChips`).                        |
+| `"headerGroup"`      | A header cell above several columns (column `group`).                      |
+| `"rowEditorCancel"`  | The Cancel button of an edited row.                                        |
+| `"rowEditorInit"`    | The Edit button of a row (column `rowEditor`).                             |
+| `"rowEditorSave"`    | The Save button of an edited row.                                          |
+| `"rowExpansion"`     | The row below an expanded row that holds the `rowExpansion` content.       |
+| `"rowGroupFooter"`   | The row after a row group (`groupFooter`).                                 |
+| `"rowGroupHeader"`   | The header row of a row group (`groupRowsBy`).                             |
+| `"rowReorderHandle"` | The drag handle of a row (column with `rowReorder: true`).                 |
+| `"rowToggler"`       | The expand/collapse button of a row (column with `expander: true`).        |
+| `"sortBadge"`        | The sort priority number of a column in a multiple sort.                   |
+| `"stackHeader"`      | Mobile stack layout: the bar above the cards with the select-all checkbox. |
 
 
 ## Dependencies
