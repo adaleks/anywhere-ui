@@ -107,7 +107,10 @@ Components that open a sheet in mobile mode:
   `any-breadcrumb` and `any-paginator` open a sheet from a button of their own, the
   collapsed middle items in an `any-menu` and the rows-per-page choices in an
   `any-listbox`, and stop the overlay's and the list's events so none leaves the
-  component);
+  component; `any-data-table` shows one sheet for its sort choices, its column filter
+  list, one column's filter (Clear and Apply in the footer) and its column chooser,
+  in place of the desktop `OverlayController` popups, and swaps the content while the
+  sheet stays open);
 - may fill the `header` slot (custom title markup) and the `footer` slot: actions
   pinned below the scrolling content (`sheetFooter`), as `any-dialog` and
   `any-drawer` do by forwarding their own `footer` slot and `any-date-picker` does with Today, Clear

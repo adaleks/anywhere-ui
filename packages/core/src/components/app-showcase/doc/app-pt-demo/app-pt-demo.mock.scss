@@ -2091,3 +2091,27 @@
   font-size: 0.8em;
   font-weight: 500;
 }
+
+.pt-mock-datatable-mobile-toolbar {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pt-mock-datatable-mobile-toolbar__button {
+  flex: 1 1 0;
+  padding: 0.35rem 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  color: var(--textColor);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-mock-datatable-sheet {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+}

@@ -131,6 +131,7 @@ application-shell components added in 0.7.0.
 | Structure | a native table (`role="grid"` with `cellNavigation`); sortable headers expose `aria-sort`, selectable rows `aria-selected`, expanders `aria-expanded` and an "Expand/Collapse <row>" name; row checkboxes are named after the row |
 | Keyboard | Arrow Up/Down move between rows, Enter/Space select (or expand), Arrow Right/Left expand and collapse; the row editor and drag handle are buttons with names |
 | Mobile (`mobileLayout="stack"`) | the rows render as cards; the table keeps explicit `table`/`rowgroup`/`row`/`cell` roles because its CSS display changes, and every value carries its column header as a visible label; the hidden header row is replaced by a "Select all" checkbox bar (multiple selection); every control is touch-sized and the paginator is the compact mobile bar |
+| Mobile sheets | sorting, filters and the column chooser open in a bottom sheet (`role="dialog"`, named after its title) from buttons with `aria-haspopup="dialog"` and `aria-expanded`; the Sort and Filter buttons of the stack layout name the current sort and the number of active filters; the sheet focuses its list, the filter's value input or the first column checkbox, swaps its content in place (filter list → one filter) and returns the focus to its button when it closes |
 | Mobile (`mobileLayout="scroll"`) | the table keeps its header and semantics, scrolls sideways inside its container and pins its first data column (with the expander or drag handle before it) |
 
 ## Consumer responsibilities

@@ -1459,3 +1459,97 @@
     background: var(--surface-section, var(--surface-card));
   }
 }
+
+// Mobile sheets (sort, filters, one filter, columns): the content of the
+// table's any-overlay sheet. It sits in the table's shadow root.
+.any-data-table-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.any-data-table-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.any-data-table-filter-menu-sheet,
+.any-data-table-column-chooser-sheet .any-data-table-column-chooser-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+// a form in the sheet keeps the sheet's side padding (lists run edge to edge)
+.any-data-table-filter-menu-sheet,
+.any-data-table-column-chooser-sheet {
+  padding: 0.5rem 1rem 0.75rem;
+}
+
+.any-data-table-filter-menu-sheet any-dropdown,
+.any-data-table-filter-menu-sheet .any-data-table-filter-menu-value > * {
+  display: block;
+  width: 100%;
+}
+
+.any-data-table-column-chooser-sheet .any-data-table-column-chooser-list {
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.any-data-table-column-chooser-sheet any-checkbox {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--anyTouchTarget, 2.75rem);
+}
+
+.any-data-table-sheet-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  // Sort, Filter and Columns share one line below a full-width search field;
+  // a long label (the sorted column) is cut instead of wrapping the line.
+  .any-data-table-toolbar-actions {
+    flex: 2 1 0;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .any-data-table-column-chooser-button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .any-data-table-toolbar-actions > any-button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .any-data-table-toolbar-actions > any-button::part(root),
+  .any-data-table-column-chooser-button::part(root) {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--anyTouchTarget, 2.75rem);
+    padding-inline: 0.5rem;
+  }
+
+  .any-data-table-toolbar-actions > any-button::part(label),
+  .any-data-table-column-chooser-button::part(label) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .any-data-table-sheet-footer > any-button {
+    flex: 1 1 0;
+  }
+
+  .any-data-table-sheet-footer > any-button::part(root) {
+    width: 100%;
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+}

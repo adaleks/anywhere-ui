@@ -321,6 +321,7 @@ Type: `Promise<boolean>`
 - [any-button](../button)
 - [any-dropdown](../dropdown)
 - [any-chip](../chip)
+- [any-overlay](../overlay)
 - [any-checkbox](../checkbox)
 - [any-skeleton](../skeleton)
 - [any-paginator](../paginator)
@@ -335,6 +336,7 @@ graph TD;
   any-data-table --> any-button
   any-data-table --> any-dropdown
   any-data-table --> any-chip
+  any-data-table --> any-overlay
   any-data-table --> any-checkbox
   any-data-table --> any-skeleton
   any-data-table --> any-paginator

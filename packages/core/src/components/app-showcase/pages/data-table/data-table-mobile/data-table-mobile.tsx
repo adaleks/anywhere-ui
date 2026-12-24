@@ -10,11 +10,32 @@ const LAYOUT_OPTIONS = [
 
 const COLUMNS = [
   { expander: true },
-  { field: "item", header: "Item", sortable: true },
-  { field: "category", header: "Category" },
-  { field: "quantity", header: "Qty", align: "right" as const, aggregate: "sum" as const, footer: "Total" },
-  { field: "price", header: "Price", align: "right" as const },
+  { field: "item", header: "Item", sortable: true, filter: true },
+  {
+    field: "category",
+    header: "Category",
+    filter: true,
+    filterOptions: [
+      { label: "Accessories", value: "Accessories" },
+      { label: "Displays", value: "Displays" },
+      { label: "Video", value: "Video" },
+    ],
+  },
+  {
+    field: "quantity",
+    header: "Qty",
+    sortable: true,
+    filter: true,
+    filterType: "numeric" as const,
+    align: "right" as const,
+    aggregate: "sum" as const,
+    footer: "Total",
+  },
+  { field: "price", header: "Price", sortable: true, align: "right" as const },
 ];
+
+const describeSort = (event: CustomEvent) =>
+  event.detail?.field ? `${event.detail.field} ${event.detail.order === -1 ? "descending" : "ascending"}` : "none";
 
 @Component({
   tag: "data-table-mobile",
@@ -33,6 +54,10 @@ export class DataTableMobile {
 
   @State() page = 1;
 
+  @State() search = "";
+
+  @State() sort = "none";
+
   code: any = {
     basic: `<any-data-table device-mode="mobile" mobile-layout="stack"></any-data-table>`,
 
@@ -44,10 +69,13 @@ export class DataTableMobile {
     mobile-layout="stack"
     selection-mode="multiple"
     data-key="item"
+    show-column-chooser
     paginator
     rows="3"
-  ></any-data-table>
-  <p id="orders-state">Layout: stack, 0 selected, page 1</p>
+  >
+    <any-input-text slot="toolbar" id="orders-search" placeholder="Search orders"></any-input-text>
+  </any-data-table>
+  <p id="orders-state">Layout: stack, 0 selected, page 1, sort: none</p>
 </div>`,
 
     javascript: `import { setDeviceMode } from "@anywhere-ui/core";
@@ -58,13 +86,25 @@ setDeviceMode("auto");
 const table = document.getElementById("orders");
 const layout = document.getElementById("layout");
 const state = document.getElementById("orders-state");
+const search = document.getElementById("orders-search");
 
+// Sortable and filterable columns: in the stack layout the Sort and Filter
+// buttons open them in a bottom sheet, like the Columns chooser.
 table.columns = [
   { expander: true },
-  { field: "item", header: "Item", sortable: true },
-  { field: "category", header: "Category" },
-  { field: "quantity", header: "Qty", align: "right", aggregate: "sum", footer: "Total" },
-  { field: "price", header: "Price", align: "right" },
+  { field: "item", header: "Item", sortable: true, filter: true },
+  {
+    field: "category",
+    header: "Category",
+    filter: true,
+    filterOptions: [
+      { label: "Accessories", value: "Accessories" },
+      { label: "Displays", value: "Displays" },
+      { label: "Video", value: "Video" },
+    ],
+  },
+  { field: "quantity", header: "Qty", sortable: true, filter: true, filterType: "numeric", align: "right", aggregate: "sum", footer: "Total" },
+  { field: "price", header: "Price", sortable: true, align: "right" },
 ];
 table.value = [
   { item: "Keyboard", category: "Accessories", quantity: 12, price: 49.9 },
@@ -83,10 +123,23 @@ layout.options = [
 ];
 layout.value = "stack";
 
+// the search field takes the toolbar's full line on a phone
+search.inputStyle = { width: "100%" };
+search.addEventListener("valueChange", (event) => {
+  table.globalFilter = event.detail || "";
+});
+
 let page = 1;
+let sort = "none";
 const render = () => {
-  state.textContent = \`Layout: \${table.mobileLayout}, \${table.selection.length} selected, page \${page}\`;
+  state.textContent = \`Layout: \${table.mobileLayout}, \${table.selection.length} selected, page \${page}, sort: \${sort}\`;
 };
+table.addEventListener("sortChange", (event) => {
+  sort = event.detail.field
+    ? \`\${event.detail.field} \${event.detail.order === -1 ? "descending" : "ascending"}\`
+    : "none";
+  render();
+});
 layout.addEventListener("valueChange", (event) => {
   table.mobileLayout = event.detail.value; // "stack" (cards) | "scroll" (pinned first column)
   render();
@@ -116,6 +169,14 @@ table.addEventListener("pageChange", (event) => {
               <code>frozen</code> column wins). Both use touch-sized
               controls, and the paginator switches to its compact mobile bar.
             </p>
+            <p>
+              Sorting, filtering and the column chooser open in a bottom sheet. In the stack
+              layout the toolbar gets Sort (a column and direction) and Filter (the filterable
+              columns, then one column's filter with Clear and Apply) next to Columns, and the
+              <code>toolbar</code> slot (a global search field) takes the full line above them.
+              In the scroll layout the header keeps sorting, and its filter menus open in the
+              sheet.
+            </p>
           </app-docsectiontext>
           <div class="full-card">
             <div class="data-table-mobile__toolbar">
@@ -142,14 +203,26 @@ table.addEventListener("pageChange", (event) => {
                 selectionMode="multiple"
                 selection={this.selection}
                 rowExpansion={this.expansion}
+                globalFilter={this.search}
+                showColumnChooser
                 paginator
                 rows={3}
                 onRowSelectionChange={(event) => (this.selection = event.detail.selection)}
                 onPageChange={(event) => (this.page = event.detail.page)}
-              ></any-data-table>
+                onSortChange={(event) => (this.sort = describeSort(event))}
+              >
+                <any-input-text
+                  slot="toolbar"
+                  placeholder="Search orders"
+                  value={this.search}
+                  inputStyle={{ width: "100%" }}
+                  onValueChange={(event) => (this.search = event.detail || "")}
+                ></any-input-text>
+              </any-data-table>
             </div>
             <p class="any-data-table-demo-state">
-              Layout: {this.layout}, {this.selection.length} selected, page {this.page}
+              Layout: {this.layout}, {this.selection.length} selected, page {this.page}, sort:{" "}
+              {this.sort}
             </p>
           </div>
           <app-code code={this.code} selector="data-table-mobile"></app-code>

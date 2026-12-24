@@ -25,6 +25,12 @@ import type { AnyDataTablePassThroughOptions } from "./data-table-pt";
 import { AGGREGATE_LABELS, computeAggregate, formatAggregate } from "./data-table-aggregate";
 import type { DataTableAggregate } from "./data-table-aggregate";
 import { csvField, downloadCsv, markPrint, unmarkPrint } from "./data-table-export";
+
+/** The sheet sections of `any-overlay` the table forwards (mobile sort, filter and column sheets). */
+/** The "No sorting" choice of the mobile sort sheet (listbox values are `field:order`). */
+const NO_SORT = "__none";
+
+const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"];
 import {
   FILTER_MATCH_MODE_LABELS,
   defaultMatchMode,
@@ -312,7 +318,10 @@ export interface DataTableSortMeta {
 }
 
 export interface DataTableSortEvent {
-  /** The column whose header was activated. */
+  /**
+   * The column whose header was activated; `null` when the mobile sort sheet
+   * removed the sort.
+   */
   field: string;
   /**
    * Its new direction; `null` when Ctrl/Meta+click removed it from a
@@ -871,6 +880,17 @@ export class DataTable {
   /** Whether the column chooser panel is open. */
   @State() private chooserOpen = false;
 
+  /** Mobile: the bottom sheet that is open (sort, the filter list, one filter, columns). */
+  @State() private mobileSheet: "sort" | "filters" | "filter" | "columns" | null = null;
+
+  /** Mobile: the button that opened the sheet, focused again when it closes. */
+  private sheetAnchor: HTMLElement = null;
+
+  /** Mobile: the sheet content changed while open; focus its first control after the render. */
+  private pendingSheetFocus = false;
+
+  private sheetContent: HTMLElement;
+
   private readonly tableId = `any-data-table-${dataTableIds++}`;
   private menuPanel: HTMLElement;
   private menuAnchor: HTMLElement;
@@ -1206,6 +1226,10 @@ export class DataTable {
       });
       this.focusMenuEditor();
     }
+    if (this.pendingSheetFocus && this.mobileSheet) {
+      this.pendingSheetFocus = false;
+      this.focusSheet();
+    }
     if (this.pendingChooserOpen && this.chooserPanel && this.chooserAnchor) {
       this.pendingChooserOpen = false;
       this.chooserOverlay?.destroy();
@@ -1319,6 +1343,7 @@ export class DataTable {
   private closeHeaderPanels() {
     this.menuOverlay?.close();
     this.chooserOverlay?.close();
+    this.closeSheet(false);
     this.stopColumnDrag();
     this.resizeDrag = null;
   }
@@ -1396,6 +1421,7 @@ export class DataTable {
     if (this.disabled) {
       this.menuOverlay?.close();
       this.chooserOverlay?.close();
+      this.closeSheet(false);
       this.stopColumnDrag();
       this.resizeDrag = null;
     }
@@ -1491,6 +1517,7 @@ export class DataTable {
     // Close the filter menu of a column that no longer exists.
     if (this.menuField && !this.columns?.some((column) => column.field === this.menuField)) {
       this.menuOverlay?.close();
+      if (this.mobileSheet === "filter") this.closeSheet(false);
     }
   }
 
@@ -1924,6 +1951,10 @@ export class DataTable {
   }
 
   private toggleChooser(anchor: HTMLElement) {
+    if (this.isMobile) {
+      this.openSheet("columns", anchor);
+      return;
+    }
     if (this.chooserOverlay?.isOpen) {
       this.chooserOverlay.close();
       return;
@@ -2086,20 +2117,148 @@ export class DataTable {
   }
 
   private openFilterMenu(column: DataTableColumn, anchor: HTMLElement) {
+    if (this.isMobile) {
+      this.startMenuDraft(column);
+      this.openSheet("filter", anchor);
+      return;
+    }
     if (this.menuField === column.field && this.menuOverlay?.isOpen) {
       this.menuOverlay.close();
       return;
     }
     this.menuOverlay?.close();
+    this.startMenuDraft(column);
+    this.menuAnchor = anchor;
+    this.pendingMenuOpen = true;
+  }
+
+  /** The filter menu edits a copy of the column's filter until Apply. */
+  private startMenuDraft(column: DataTableColumn) {
     const current = this.filterOf(column);
     this.menuField = column.field;
     this.menuDraft = {
       matchMode: current.matchMode,
       value: Array.isArray(current.value) ? [...current.value] : current.value,
     };
-    this.menuAnchor = anchor;
-    this.pendingMenuOpen = true;
   }
+
+  /* ---------- Mobile sheets ---------- */
+
+  /** Mobile: opens a sheet (a second tap on its button closes it). */
+  private openSheet(sheet: "sort" | "filters" | "filter" | "columns", anchor: HTMLElement) {
+    if (this.disabled) return;
+    if (this.mobileSheet === sheet && anchor === this.sheetAnchor && sheet !== "filter") {
+      this.closeSheet();
+      return;
+    }
+    if (this.mobileSheet && this.mobileSheet !== sheet) this.pendingSheetFocus = true;
+    this.sheetAnchor = anchor;
+    this.chooserOpen = sheet === "columns";
+    if (sheet !== "filter") {
+      this.menuField = null;
+      this.menuDraft = null;
+    }
+    this.mobileSheet = sheet;
+  }
+
+  /** Mobile: the filter list opens one column's filter in the same sheet. */
+  private showSheetFilter(column: DataTableColumn) {
+    this.startMenuDraft(column);
+    this.pendingSheetFocus = true;
+    this.mobileSheet = "filter";
+  }
+
+  private closeSheet(restoreFocus = true) {
+    if (!this.mobileSheet) return;
+    this.mobileSheet = null;
+    this.menuField = null;
+    this.menuDraft = null;
+    this.chooserOpen = false;
+    const anchor = this.sheetAnchor;
+    this.sheetAnchor = null;
+    if (restoreFocus && anchor?.isConnected) this.focusButton(anchor);
+  }
+
+  /** The sheet asks to close (swipe, backdrop, Escape, close button). */
+  private readonly onSheetDismiss = (event: CustomEvent) => {
+    event.stopPropagation();
+    this.closeSheet();
+  };
+
+  /** any-overlay's own events stay inside the table. */
+  private readonly stopOverlayEvent = (event: Event) => event.stopPropagation();
+
+  private readonly onSheetShow = (event: Event) => {
+    event.stopPropagation();
+    this.focusSheet();
+  };
+
+  /** Focuses the first control of the sheet: a list, a filter editor or a checkbox. */
+  private async focusSheet() {
+    const content = this.sheetContent;
+    if (!content || !this.mobileSheet) return;
+    const ready = (element: any) => element?.componentOnReady?.().catch(() => undefined);
+    const components = Array.from(content.querySelectorAll("*")).filter((element) =>
+      element.tagName.startsWith("ANY-")
+    );
+    await Promise.all(components.map(ready));
+    if (!this.mobileSheet || !content.isConnected) return;
+    const listbox = content.querySelector<any>("any-listbox");
+    if (listbox?.setListFocus) {
+      await listbox.setListFocus();
+      return;
+    }
+    const checkbox = content.querySelector<any>("any-checkbox:not([disabled])");
+    if (checkbox?.inputFocus) {
+      await checkbox.inputFocus();
+      return;
+    }
+    const day = content
+      .querySelector("any-date-picker")
+      ?.shadowRoot?.querySelector<HTMLElement>("[data-date][tabindex='0']");
+    const input = content.querySelector<HTMLElement>(".any-data-table-filter-menu-value input");
+    (day ?? input)?.focus();
+  }
+
+  private get sortableColumns(): DataTableColumn[] {
+    return this.visibleColumns.filter((column) => column.sortable && column.field);
+  }
+
+  private get filterableColumns(): DataTableColumn[] {
+    return this.visibleColumns.filter((column) => column.filter && column.field);
+  }
+
+  /** Mobile sort sheet: one column and direction (a multiple sort keeps one column). */
+  private applySheetSort(value: string) {
+    if (value === NO_SORT) {
+      if (this.sortMode === "multiple") this.multiSortMeta = [];
+      else this.sortField = null;
+      this.sortChange.emit({ field: null, order: null, ...(this.sortMode === "multiple" ? { multiSortMeta: [] } : {}) });
+      this.announce("Sorting removed");
+      return;
+    }
+    const separator = value.lastIndexOf(":");
+    const field = value.slice(0, separator);
+    const order: 1 | -1 = value.slice(separator + 1) === "-1" ? -1 : 1;
+    const column = this.columnList.find((item) => item.field === field);
+    if (!column) return;
+    if (this.sortMode === "multiple") {
+      const next = [{ field, order }];
+      this.multiSortMeta = next;
+      this.sortChange.emit({ field, order, multiSortMeta: next });
+    } else {
+      this.sortField = field;
+      this.sortOrder = order;
+      this.sortChange.emit({ field, order });
+    }
+    this.announce(`Sorted by ${column.header}, ${order === 1 ? "ascending" : "descending"}`);
+  }
+
+  /** A tap on a list item closes the sheet, also on the current value (no valueChange). */
+  private readonly onSortSheetClick = (event: MouseEvent) => {
+    const path = event.composedPath() as Element[];
+    if (path.some((node) => node.classList?.contains("any-listbox-item"))) this.closeSheet();
+  };
 
   private changeDraftMatchMode(matchMode: DataTableFilterMatchMode) {
     if (!this.menuDraft || matchMode === this.menuDraft.matchMode) return;
@@ -2116,11 +2275,13 @@ export class DataTable {
       this.updateFilter(column.field, isFilterActive(this.menuDraft) ? { ...this.menuDraft } : null);
     }
     this.menuOverlay?.close();
+    this.closeSheet();
   }
 
   private clearMenu() {
     if (this.menuField) this.updateFilter(this.menuField, null);
     this.menuOverlay?.close();
+    this.closeSheet();
   }
 
   private onMenuKeyDown = (event: KeyboardEvent) => {
@@ -3726,11 +3887,51 @@ export class DataTable {
     );
   }
 
+  /** The match mode and value editor of the filter menu (popup or sheet). */
+  private renderFilterMenuBody(column: DataTableColumn, draft: DataTableFilterMeta) {
+    const modes = matchModesFor(column);
+    return [
+      modes.length > 1 && (
+        <any-dropdown
+          class="any-data-table-filter-match-mode"
+          options={modes.map((mode) => ({
+            label: FILTER_MATCH_MODE_LABELS[mode],
+            value: mode,
+          }))}
+          value={draft.matchMode}
+          anyStyle={{ width: "100%" }}
+          onValueChange={(event: CustomEvent) => {
+            event.stopPropagation();
+            const mode = event.detail?.value;
+            if (mode) this.changeDraftMatchMode(mode);
+          }}
+        ></any-dropdown>
+      ),
+      <div class="any-data-table-filter-menu-value">
+        {this.renderValueEditor(column, draft, "menu", (value) => {
+          this.menuDraft = { ...this.menuDraft, value };
+        })}
+      </div>,
+    ];
+  }
+
+  private renderFilterMenuActions() {
+    return [
+      <any-button
+        label="Clear"
+        styleClass="any-button-secondary any-button-outlined"
+        onAOnClick={() => this.clearMenu()}
+      ></any-button>,
+      <any-button label="Apply" onAOnClick={() => this.applyMenu()}></any-button>,
+    ];
+  }
+
   private renderFilterMenu() {
+    // mobile: the filter opens in the table's sheet
+    if (this.isMobile) return null;
     const column = this.columnList.find((item) => item.field === this.menuField);
     const draft = this.menuDraft;
     const menuPT = this.section("filterMenu", { column, filter: draft });
-    const modes = column ? matchModesFor(column) : [];
     return (
       <div
         {...menuPT.attrs}
@@ -3749,35 +3950,8 @@ export class DataTable {
         onKeyDown={this.onMenuKeyDown}
       >
         {column && draft && [
-          modes.length > 1 && (
-            <any-dropdown
-              class="any-data-table-filter-match-mode"
-              options={modes.map((mode) => ({
-                label: FILTER_MATCH_MODE_LABELS[mode],
-                value: mode,
-              }))}
-              value={draft.matchMode}
-              anyStyle={{ width: "100%" }}
-              onValueChange={(event: CustomEvent) => {
-                event.stopPropagation();
-                const mode = event.detail?.value;
-                if (mode) this.changeDraftMatchMode(mode);
-              }}
-            ></any-dropdown>
-          ),
-          <div class="any-data-table-filter-menu-value">
-            {this.renderValueEditor(column, draft, "menu", (value) => {
-              this.menuDraft = { ...this.menuDraft, value };
-            })}
-          </div>,
-          <div class="any-data-table-filter-menu-footer">
-            <any-button
-              label="Clear"
-              styleClass="any-button-secondary any-button-outlined"
-              onAOnClick={() => this.clearMenu()}
-            ></any-button>
-            <any-button label="Apply" onAOnClick={() => this.applyMenu()}></any-button>
-          </div>,
+          ...this.renderFilterMenuBody(column, draft),
+          <div class="any-data-table-filter-menu-footer">{this.renderFilterMenuActions()}</div>,
         ]}
       </div>
     );
@@ -3831,7 +4005,12 @@ export class DataTable {
   }
 
   private renderToolbar(visibleColumns: DataTableColumn[]) {
-    if (!this.showColumnChooser && !this.hasToolbarSlot) return null;
+    // the stack layout has no header: sorting and filtering move to the toolbar
+    const sortable = this.stacked ? this.sortableColumns : [];
+    const filterable = this.stacked ? this.filterableColumns : [];
+    if (!this.showColumnChooser && !this.hasToolbarSlot && !sortable.length && !filterable.length) {
+      return null;
+    }
     const toolbarPT = this.section("toolbar");
     const buttonPT = this.section("columnChooserButton", { open: this.chooserOpen });
     const total = this.columnList.length;
@@ -3845,12 +4024,25 @@ export class DataTable {
         <div class="any-data-table-toolbar-start">
           <slot name="toolbar" />
         </div>
+        {(sortable.length > 0 || filterable.length > 0) && (
+          <div class="any-data-table-toolbar-actions">
+            {sortable.length > 0 && this.renderSortButton()}
+            {filterable.length > 0 && this.renderFilterButton()}
+          </div>
+        )}
         {this.showColumnChooser && (
         <any-button
           {...buttonPT.attrs}
           part={classNames("columnChooserButton", buttonPT.part)}
           class={classNames("any-data-table-column-chooser-button", buttonPT.class)}
-          label={`Columns (${visibleColumns.length}/${total})`}
+          label={
+            // mobile: a short label beside Sort and Filter, the count once columns are hidden
+            this.isMobile
+              ? visibleColumns.length < total
+                ? `Columns ${visibleColumns.length}/${total}`
+                : "Columns"
+              : `Columns (${visibleColumns.length}/${total})`
+          }
           styleClass="any-button-secondary any-button-outlined"
           pt={{
             root: {
@@ -3869,13 +4061,247 @@ export class DataTable {
     );
   }
 
-  private renderColumnChooser(visibleColumns: DataTableColumn[]) {
-    if (!this.showColumnChooser) return null;
-    const chooserPT = this.section("columnChooser", { open: this.chooserOpen });
+  /** Mobile stack layout: opens the sort sheet. */
+  private renderSortButton() {
+    const meta = this.sortMetas[0];
+    const column = meta && this.columnList.find((item) => item.field === meta.field);
+    const sortPT = this.section("sortButton", { sortMeta: meta, open: this.mobileSheet === "sort" });
+    const current = column ? `${column.header}, ${meta.order === 1 ? "ascending" : "descending"}` : "none";
+    return (
+      <any-button
+        {...sortPT.attrs}
+        part={classNames("sortButton", sortPT.part)}
+        class={classNames("any-data-table-sort-button", sortPT.class)}
+        style={sortPT.style}
+        label={column ? `Sort: ${column.header} ${meta.order === 1 ? "↑" : "↓"}` : "Sort"}
+        styleClass="any-button-secondary any-button-outlined"
+        disabled={this.disabled}
+        pt={{
+          root: {
+            "aria-label": `Sort, current: ${current}`,
+            "aria-haspopup": "dialog",
+            "aria-expanded": String(this.mobileSheet === "sort"),
+          },
+        }}
+        onAOnClick={(event: CustomEvent) => this.openSheet("sort", event.currentTarget as HTMLElement)}
+      ></any-button>
+    );
+  }
+
+  /** Mobile stack layout: opens the list of column filters. */
+  private renderFilterButton() {
+    const active = this.activeFilters.length;
+    const open = this.mobileSheet === "filters" || this.mobileSheet === "filter";
+    const filterPT = this.section("filterButton", { active, open });
+    return (
+      <any-button
+        {...filterPT.attrs}
+        part={classNames("filterButton", filterPT.part)}
+        class={classNames("any-data-table-filter-button", filterPT.class)}
+        style={filterPT.style}
+        label={active ? `Filter (${active})` : "Filter"}
+        styleClass="any-button-secondary any-button-outlined"
+        disabled={this.disabled}
+        pt={{
+          root: {
+            "aria-label": active ? `Filter, ${active} active` : "Filter",
+            "aria-haspopup": "dialog",
+            "aria-expanded": String(open),
+          },
+        }}
+        onAOnClick={(event: CustomEvent) => this.openSheet("filters", event.currentTarget as HTMLElement)}
+      ></any-button>
+    );
+  }
+
+  /**
+   * Mobile: one bottom sheet for sorting, the filter list, a column's filter
+   * and the column chooser (`any-overlay`, its sections forwarded).
+   */
+  private renderMobileSheet(visibleColumns: DataTableColumn[]) {
+    if (!this.isMobile) return null;
+    const sheet = this.mobileSheet;
+    const globalPT = config.get("pt", {});
+    const context = { props: this, state: { sheet }, instance: this };
+    const sheetPT = Object.fromEntries(
+      SHEET_SECTIONS.map((section) => [section, getPT("data-table", section, this.pt, context, globalPT)])
+    );
+    const column = sheet === "filter" ? this.columnList.find((item) => item.field === this.menuField) : null;
+    let header = "Filter";
+    let content: any = null;
+    let footer: any = null;
+    if (sheet === "sort") {
+      header = "Sort by";
+      const metas = this.sortMetas;
+      const current = metas[0] ? `${metas[0].field}:${metas[0].order === -1 ? -1 : 1}` : null;
+      const options = [
+        ...(metas.length ? [{ label: "No sorting", value: NO_SORT }] : []),
+        ...this.sortableColumns.flatMap((item) => [
+          { label: `${item.header}, ascending`, value: `${item.field}:1` },
+          { label: `${item.header}, descending`, value: `${item.field}:-1` },
+        ]),
+      ];
+      content = (
+        <any-listbox
+          key="sort"
+          class="any-data-table-sheet-list"
+          options={options}
+          value={current}
+          deviceMode="mobile"
+          checkmark={true}
+          scrollerHeight="none"
+          ariaLabel="Sort by"
+          unstyled={this.isUnstyled}
+          onValueChange={(event: CustomEvent<{ value: any }>) => {
+            event.stopPropagation();
+            if (event.detail?.value != null) this.applySheetSort(String(event.detail.value));
+            this.closeSheet();
+          }}
+          onClick={this.onSortSheetClick}
+        ></any-listbox>
+      );
+    } else if (sheet === "filters") {
+      const options = this.filterableColumns.map((item) => {
+        const meta = this.filterMap[item.field];
+        const active = isFilterActive(meta);
+        return {
+          label: active ? `${item.header}: ${describeFilter(meta, item)}` : item.header,
+          value: item.field,
+        };
+      });
+      content = (
+        <any-listbox
+          key="filters"
+          class="any-data-table-sheet-list"
+          options={options}
+          value={null}
+          deviceMode="mobile"
+          scrollerHeight="none"
+          ariaLabel="Filter by column"
+          unstyled={this.isUnstyled}
+          onValueChange={(event: CustomEvent<{ value: any }>) => {
+            event.stopPropagation();
+            const picked = this.columnList.find((item) => item.field === event.detail?.value);
+            if (picked) this.showSheetFilter(picked);
+          }}
+        ></any-listbox>
+      );
+      if (this.activeFilters.length) {
+        footer = (
+          <any-button
+            label="Clear all"
+            styleClass="any-button-secondary any-button-outlined"
+            onAOnClick={() => {
+              this.clearFilters();
+              this.closeSheet();
+            }}
+          ></any-button>
+        );
+      }
+    } else if (sheet === "filter" && column && this.menuDraft) {
+      header = `Filter ${column.header}`;
+      const menuPT = this.section("filterMenu", { column, filter: this.menuDraft });
+      content = (
+        <div
+          {...menuPT.attrs}
+          key="filter"
+          id={`${this.tableId}-filter-menu`}
+          part={classNames("filterMenu", menuPT.part)}
+          class={classNames("any-data-table-filter-menu-sheet", menuPT.class)}
+          style={menuPT.style}
+          onKeyDown={this.onMenuKeyDown}
+        >
+          {this.renderFilterMenuBody(column, this.menuDraft)}
+        </div>
+      );
+      footer = this.renderFilterMenuActions();
+    } else if (sheet === "columns") {
+      header = "Columns";
+      const chooserPT = this.section("columnChooser", { open: true });
+      content = (
+        <div
+          {...chooserPT.attrs}
+          key="columns"
+          id={`${this.tableId}-column-chooser`}
+          part={classNames("columnChooser", chooserPT.part)}
+          class={classNames("any-data-table-column-chooser-sheet", chooserPT.class)}
+          style={chooserPT.style}
+        >
+          {this.renderChooserList(visibleColumns)}
+        </div>
+      );
+      footer = this.renderChooserReset(visibleColumns);
+    }
+    return (
+      <any-overlay
+        visible={!!sheet}
+        deviceMode="mobile"
+        mobilePresentation="sheet"
+        header={header}
+        showClose={true}
+        unstyled={this.isUnstyled}
+        pt={sheetPT}
+        onAOnDismiss={this.onSheetDismiss}
+        onAOnShowStart={this.stopOverlayEvent}
+        onAOnHideStart={this.stopOverlayEvent}
+        onAOnShow={this.onSheetShow}
+        onAOnHide={this.stopOverlayEvent}
+      >
+        <div class="any-data-table-sheet" ref={(element) => (this.sheetContent = element)}>
+          {content}
+        </div>
+        {footer && (
+          <div slot="footer" class="any-data-table-sheet-footer">
+            {footer}
+          </div>
+        )}
+      </any-overlay>
+    );
+  }
+
+  /** The column checkboxes of the chooser (popup or sheet). */
+  private renderChooserList(visibleColumns: DataTableColumn[]) {
     const hideable = this.orderedColumns.filter(
       (column) => column.hideable !== false && !this.isControlColumn(column)
     );
     const lastVisible = visibleColumns.length <= 1;
+    return (
+      <div class="any-data-table-column-chooser-list" role="group" aria-label="Visible columns">
+        {hideable.map((column) => {
+          const key = this.columnKey(column);
+          const visible = visibleColumns.includes(column);
+          return (
+            <any-checkbox
+              key={key}
+              data-column-key={key}
+              binary
+              label={column.header}
+              checked={visible}
+              disabled={visible && lastVisible}
+              onValueChange={this.onChooserChange}
+            ></any-checkbox>
+          );
+        })}
+      </div>
+    );
+  }
+
+  private renderChooserReset(visibleColumns: DataTableColumn[]) {
+    return (
+      <any-button
+        class="any-data-table-column-chooser-reset"
+        label="Show all"
+        styleClass="any-button-secondary any-button-outlined"
+        disabled={visibleColumns.length === this.columnList.length}
+        onAOnClick={() => this.showAllColumns()}
+      ></any-button>
+    );
+  }
+
+  private renderColumnChooser(visibleColumns: DataTableColumn[]) {
+    // mobile: the chooser opens in the table's sheet
+    if (!this.showColumnChooser || this.isMobile) return null;
+    const chooserPT = this.section("columnChooser", { open: this.chooserOpen });
     return (
       <div
         {...chooserPT.attrs}
@@ -3889,30 +4315,8 @@ export class DataTable {
         hidden={!this.chooserOpen}
       >
         {this.chooserOpen && [
-          <div class="any-data-table-column-chooser-list" role="group" aria-label="Visible columns">
-            {hideable.map((column) => {
-              const key = this.columnKey(column);
-              const visible = visibleColumns.includes(column);
-              return (
-                <any-checkbox
-                  key={key}
-                  data-column-key={key}
-                  binary
-                  label={column.header}
-                  checked={visible}
-                  disabled={visible && lastVisible}
-                  onValueChange={this.onChooserChange}
-                ></any-checkbox>
-              );
-            })}
-          </div>,
-          <any-button
-            class="any-data-table-column-chooser-reset"
-            label="Show all"
-            styleClass="any-button-secondary any-button-outlined"
-            disabled={visibleColumns.length === this.columnList.length}
-            onAOnClick={() => this.showAllColumns()}
-          ></any-button>,
+          this.renderChooserList(visibleColumns),
+          this.renderChooserReset(visibleColumns),
         ]}
       </div>
     );
@@ -5287,6 +5691,7 @@ export class DataTable {
         </span>
         {this.renderFilterMenu()}
         {this.renderColumnChooser(visibleColumns)}
+        {this.renderMobileSheet(visibleColumns)}
         {this.paginator && !this.virtualData && !this.printing && (
           <div
             {...paginatorPT.attrs}
