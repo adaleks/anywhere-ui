@@ -1,5 +1,13 @@
 @import "../../themes/anywhere.globals.scss";
 
+// The ink takes the text color of the element it decorates (white on a filled
+// button, the primary color on a text button, the text color on a list item),
+// so it shows on light and dark surfaces alike; `--rippleColor` overrides it.
+@mixin any-ink-color {
+  background: rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, var(--rippleColor, currentColor) 35%, transparent);
+}
+
 :host {
   display: block;
   position: absolute;
@@ -20,18 +28,18 @@
   }
 
   .any-ink-active {
-    background: rgba(255, 255, 255, 0.5);
+    @include any-ink-color;
     animation: ripple 0.4s linear;
   }
 
   // mobile: the ink grows under a resting finger and stays until it lifts
   .any-ink-held {
-    background: rgba(255, 255, 255, 0.5);
+    @include any-ink-color;
     animation: any-ripple-hold 0.4s ease-out forwards;
   }
 
   .any-ink-release {
-    background: rgba(255, 255, 255, 0.5);
+    @include any-ink-color;
     transform: scale(2.5);
     animation: any-ripple-release 0.25s linear forwards;
   }
@@ -59,13 +67,4 @@
 // the ink is decoration only: unstyled has none
 :host(.any-unstyled) .any-ink {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :host .any-ink-active,
-  :host .any-ink-held,
-  :host .any-ink-release {
-    animation: none;
-    background: transparent;
-  }
 }

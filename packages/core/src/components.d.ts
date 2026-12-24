@@ -3526,6 +3526,13 @@ export namespace Components {
      * shows none, so the ripple never fires while the page scrolls and never
      * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
      * holds the element and fades when it lifts.
+     * The ink takes the text color (`currentColor`) of the element it decorates,
+     * so it shows on filled, text and outlined surfaces in light and dark themes;
+     * set the `--rippleColor` custom property on the element or an ancestor to
+     * choose the color.
+     * The ripple is short press feedback, so it also plays when the system asks
+     * for reduced motion (`prefers-reduced-motion`); turn it off everywhere with
+     * the `rippleEffect: false` config.
      */
     interface AnyRippleEffect {
         /**
@@ -5226,6 +5233,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface RippleEffectColor {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RippleEffectMobile {
         "textId": string;
         "textTitle": string;
@@ -6243,6 +6254,13 @@ declare global {
      * shows none, so the ripple never fires while the page scrolls and never
      * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
      * holds the element and fades when it lifts.
+     * The ink takes the text color (`currentColor`) of the element it decorates,
+     * so it shows on filled, text and outlined surfaces in light and dark themes;
+     * set the `--rippleColor` custom property on the element or an ancestor to
+     * choose the color.
+     * The ripple is short press feedback, so it also plays when the system asks
+     * for reduced motion (`prefers-reduced-motion`); turn it off everywhere with
+     * the `rippleEffect: false` config.
      */
     interface HTMLAnyRippleEffectElement extends Components.AnyRippleEffect, HTMLStencilElement {
     }
@@ -7605,6 +7623,12 @@ declare global {
         prototype: HTMLRippleEffectBasicElement;
         new (): HTMLRippleEffectBasicElement;
     };
+    interface HTMLRippleEffectColorElement extends Components.RippleEffectColor, HTMLStencilElement {
+    }
+    var HTMLRippleEffectColorElement: {
+        prototype: HTMLRippleEffectColorElement;
+        new (): HTMLRippleEffectColorElement;
+    };
     interface HTMLRippleEffectMobileElement extends Components.RippleEffectMobile, HTMLStencilElement {
     }
     var HTMLRippleEffectMobileElement: {
@@ -8031,6 +8055,7 @@ declare global {
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
         "radio-button-mobile": HTMLRadioButtonMobileElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
+        "ripple-effect-color": HTMLRippleEffectColorElement;
         "ripple-effect-mobile": HTMLRippleEffectMobileElement;
         "select-button-demo": HTMLSelectButtonDemoElement;
         "select-button-mobile": HTMLSelectButtonMobileElement;
@@ -11714,6 +11739,13 @@ declare namespace LocalJSX {
      * shows none, so the ripple never fires while the page scrolls and never
      * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
      * holds the element and fades when it lifts.
+     * The ink takes the text color (`currentColor`) of the element it decorates,
+     * so it shows on filled, text and outlined surfaces in light and dark themes;
+     * set the `--rippleColor` custom property on the element or an ancestor to
+     * choose the color.
+     * The ripple is short press feedback, so it also plays when the system asks
+     * for reduced motion (`prefers-reduced-motion`); turn it off everywhere with
+     * the `rippleEffect: false` config.
      */
     interface AnyRippleEffect {
         /**
@@ -13489,6 +13521,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface RippleEffectColor {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface RippleEffectMobile {
         "textId"?: string;
         "textTitle"?: string;
@@ -15048,6 +15084,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface RippleEffectColorAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RippleEffectMobileAttributes {
         "textId": string;
         "textTitle": string;
@@ -15389,6 +15429,7 @@ declare namespace LocalJSX {
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
         "radio-button-mobile": Omit<RadioButtonMobile, keyof RadioButtonMobileAttributes> & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes]?: RadioButtonMobile[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `attr:${K}`]?: RadioButtonMobileAttributes[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `prop:${K}`]?: RadioButtonMobile[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
+        "ripple-effect-color": Omit<RippleEffectColor, keyof RippleEffectColorAttributes> & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes]?: RippleEffectColor[K] } & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes as `attr:${K}`]?: RippleEffectColorAttributes[K] } & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes as `prop:${K}`]?: RippleEffectColor[K] };
         "ripple-effect-mobile": Omit<RippleEffectMobile, keyof RippleEffectMobileAttributes> & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes]?: RippleEffectMobile[K] } & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes as `attr:${K}`]?: RippleEffectMobileAttributes[K] } & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes as `prop:${K}`]?: RippleEffectMobile[K] };
         "select-button-demo": Omit<SelectButtonDemo, keyof SelectButtonDemoAttributes> & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes]?: SelectButtonDemo[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `attr:${K}`]?: SelectButtonDemoAttributes[K] } & { [K in keyof SelectButtonDemo & keyof SelectButtonDemoAttributes as `prop:${K}`]?: SelectButtonDemo[K] };
         "select-button-mobile": Omit<SelectButtonMobile, keyof SelectButtonMobileAttributes> & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes]?: SelectButtonMobile[K] } & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes as `attr:${K}`]?: SelectButtonMobileAttributes[K] } & { [K in keyof SelectButtonMobile & keyof SelectButtonMobileAttributes as `prop:${K}`]?: SelectButtonMobile[K] };
@@ -15617,6 +15658,13 @@ declare module "@stencil/core" {
              * shows none, so the ripple never fires while the page scrolls and never
              * delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
              * holds the element and fades when it lifts.
+             * The ink takes the text color (`currentColor`) of the element it decorates,
+             * so it shows on filled, text and outlined surfaces in light and dark themes;
+             * set the `--rippleColor` custom property on the element or an ancestor to
+             * choose the color.
+             * The ripple is short press feedback, so it also plays when the system asks
+             * for reduced motion (`prefers-reduced-motion`); turn it off everywhere with
+             * the `rippleEffect: false` config.
              */
             "any-ripple-effect": LocalJSX.IntrinsicElements["any-ripple-effect"] & JSXBase.HTMLAttributes<HTMLAnyRippleEffectElement>;
             /**
@@ -15881,6 +15929,7 @@ declare module "@stencil/core" {
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
             "radio-button-mobile": LocalJSX.IntrinsicElements["radio-button-mobile"] & JSXBase.HTMLAttributes<HTMLRadioButtonMobileElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
+            "ripple-effect-color": LocalJSX.IntrinsicElements["ripple-effect-color"] & JSXBase.HTMLAttributes<HTMLRippleEffectColorElement>;
             "ripple-effect-mobile": LocalJSX.IntrinsicElements["ripple-effect-mobile"] & JSXBase.HTMLAttributes<HTMLRippleEffectMobileElement>;
             "select-button-demo": LocalJSX.IntrinsicElements["select-button-demo"] & JSXBase.HTMLAttributes<HTMLSelectButtonDemoElement>;
             "select-button-mobile": LocalJSX.IntrinsicElements["select-button-mobile"] & JSXBase.HTMLAttributes<HTMLSelectButtonMobileElement>;
