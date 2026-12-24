@@ -15,6 +15,15 @@ shows none, so the ripple never fires while the page scrolls and never
 delays the tap. In mobile mode (`deviceMode`) the ink stays while a finger
 holds the element and fades when it lifts.
 
+The ink takes the text color (`currentColor`) of the element it decorates,
+so it shows on filled, text and outlined surfaces in light and dark themes;
+set the `--rippleColor` custom property on the element or an ancestor to
+choose the color.
+
+The ripple is short press feedback, so it also plays when the system asks
+for reduced motion (`prefers-reduced-motion`); turn it off everywhere with
+the `rippleEffect: false` config.
+
 ## Properties
 
 | Property         | Attribute     | Description                                                                                                                                                                                                                                                                                                              | Type                                | Default     |

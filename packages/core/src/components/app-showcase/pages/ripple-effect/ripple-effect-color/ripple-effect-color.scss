@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.ripple-effect-color {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ripple-effect-color__boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ripple-effect-color__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 6.5rem;
+  height: 5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-card);
+  color: var(--text-color);
+  cursor: pointer;
+  user-select: none;
+
+  small {
+    color: var(--text-color-secondary);
+    font-size: 0.75rem;
+  }
+}
+
+.ripple-effect-color__box--accent {
+  color: var(--primary-color);
+}
+
+.ripple-effect-color__box--brand {
+  --rippleColor: #22c55e;
+}
+
+.ripple-effect-color__state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  text-align: center;
+}

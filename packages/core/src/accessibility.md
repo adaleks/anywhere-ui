@@ -102,8 +102,8 @@ application-shell components added in 0.7.0.
 | Aspect | Contract |
 | --- | --- |
 | ProgressBar | `role="progressbar"` with `aria-valuemin`/`aria-valuemax` and, when determinate, `aria-valuenow`; named by `label` (default "Progress") |
-| Motion | under `prefers-reduced-motion` the progress transition, the animated stripes, the indeterminate bar and the ripple ink stop; Skeleton follows it with `respectReducedMotion` |
-| RippleEffect | decoration only (`pointer-events: none`); a touch ripples after a short rest or at once on a quick tap, never during a scroll, and never delays the click |
+| Motion | under `prefers-reduced-motion` the progress transition, the animated stripes and the indeterminate bar stop; Skeleton follows it with `respectReducedMotion`; the ripple is short press feedback and keeps playing (turn it off with the `rippleEffect: false` config) |
+| RippleEffect | decoration only (`pointer-events: none`); a touch ripples after a short rest or at once on a quick tap, never during a scroll, and never delays the click; the ink takes the element's text color (`--rippleColor` overrides it), so it shows on filled, text and outlined surfaces in light and dark |
 | Mobile | a thicker progress track and larger text; mobile `text` skeleton lines match the 16px text; the ripple ink stays under a resting finger |
 
 ## Tree / VirtualScroller

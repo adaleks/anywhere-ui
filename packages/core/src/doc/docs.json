@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T20:34:51",
+  "timestamp": "2026-12-24T22:33:13",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -1092,7 +1092,7 @@
       "encapsulation": "shadow",
       "tag": "any-autocomplete",
       "readme": "# any-autocomplete\n\n\n",
-      "docs": "AutoComplete/Combobox with free-text search, local or async suggestions,\r\noptional custom values and overlay navigation. With `multiple` the chosen\r\noptions show as chips in the field; `dropdown` adds a button that lists the\r\nsuggestions without typing. In mobile mode (`deviceMode`) the field opens a\r\nfull-screen search: the search input stays at the top, above the on-screen\r\nkeyboard, with touch-sized suggestions below it.",
+      "docs": "AutoComplete/Combobox with free-text search, local or async suggestions,\noptional custom values and overlay navigation. With `multiple` the chosen\noptions show as chips in the field; `dropdown` adds a button that lists the\nsuggestions without typing. In mobile mode (`deviceMode`) the field opens a\nfull-screen search: the search input stays at the top, above the on-screen\nkeyboard, with touch-sized suggestions below it.",
       "docsTags": [
         {
           "name": "part",
@@ -1275,7 +1275,7 @@
           "mutable": false,
           "attr": "device-mode",
           "reflectToAttr": false,
-          "docs": "Desktop or mobile presentation: `mobile` opens a full-screen search with the\r\ninput at the top and touch-sized suggestions, `desktop` the anchored panel\r\nand `auto` follows the viewport and touch input. Inherits the closest\r\nancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docs": "Desktop or mobile presentation: `mobile` opens a full-screen search with the\ninput at the top and touch-sized suggestions, `desktop` the anchored panel\nand `auto` follows the viewport and touch input. Inherits the closest\nancestor's `deviceMode`, then the global `deviceMode` config.",
           "docsTags": [],
           "values": [
             {
@@ -1365,7 +1365,7 @@
           "mutable": false,
           "attr": "dropdown",
           "reflectToAttr": false,
-          "docs": "Shows a button in the field that opens the suggestions without typing (it\r\nignores `minLength`).",
+          "docs": "Shows a button in the field that opens the suggestions without typing (it\nignores `minLength`).",
           "docsTags": [
             {
               "name": "default",
@@ -1423,7 +1423,7 @@
           "mutable": false,
           "attr": "dropdown-mode",
           "reflectToAttr": false,
-          "docs": "What the dropdown button lists: `blank` every option (`aOnQuery` gets an\r\nempty query), `current` the suggestions for the typed text.",
+          "docs": "What the dropdown button lists: `blank` every option (`aOnQuery` gets an\nempty query), `current` the suggestions for the typed text.",
           "docsTags": [
             {
               "name": "default",
@@ -1592,7 +1592,7 @@
           "mutable": false,
           "attr": "header",
           "reflectToAttr": false,
-          "docs": "Title of the mobile full-screen search, also its accessible name. Falls back\r\nto the placeholder.",
+          "docs": "Title of the mobile full-screen search, also its accessible name. Falls back\nto the placeholder.",
           "docsTags": [],
           "values": [
             {
@@ -1783,7 +1783,7 @@
           "mutable": false,
           "attr": "multiple",
           "reflectToAttr": false,
-          "docs": "Multiple selection: the value is an array and every chosen option shows as\r\na chip in the field, before the query input. A suggestion that is already\r\nchosen is marked in the list and choosing it again removes it. Backspace in\r\nan empty query removes the last chip; Arrow Left and Right move through the\r\nchips and Backspace or Delete removes the active one. With `allowCustom`,\r\nEnter adds the typed text. In mobile mode the search stays open while\r\noptions are picked, shows the chips above the suggestions and closes with\r\nDone.",
+          "docs": "Multiple selection: the value is an array and every chosen option shows as\na chip in the field, before the query input. A suggestion that is already\nchosen is marked in the list and choosing it again removes it. Backspace in\nan empty query removes the last chip; Arrow Left and Right move through the\nchips and Backspace or Delete removes the active one. With `allowCustom`,\nEnter adds the typed text. In mobile mode the search stays open while\noptions are picked, shows the chips above the suggestions and closes with\nDone.",
           "docsTags": [
             {
               "name": "default",
@@ -2194,7 +2194,7 @@
           "mutable": true,
           "attr": "value",
           "reflectToAttr": false,
-          "docs": "Controlled selected value: the option value, or with `multiple` an array of\r\noption values (a custom value is the typed text).",
+          "docs": "Controlled selected value: the option value, or with `multiple` an array of\noption values (a custom value is the typed text).",
           "docsTags": [
             {
               "name": "default",
@@ -24990,7 +24990,7 @@
       "encapsulation": "shadow",
       "tag": "any-ripple-effect",
       "readme": "# any-ripple-effect\r\n\r\n\r\n\r",
-      "docs": "RippleEffect adds an ink ripple to its parent element.\r\n\r\nA mouse or pen starts the ripple on press. A finger starts it after a short\r\nrest (or at once when it lifts sooner), and a touch that moves or scrolls\r\nshows none, so the ripple never fires while the page scrolls and never\r\ndelays the tap. In mobile mode (`deviceMode`) the ink stays while a finger\r\nholds the element and fades when it lifts.",
+      "docs": "RippleEffect adds an ink ripple to its parent element.\r\n\r\nA mouse or pen starts the ripple on press. A finger starts it after a short\r\nrest (or at once when it lifts sooner), and a touch that moves or scrolls\r\nshows none, so the ripple never fires while the page scrolls and never\r\ndelays the tap. In mobile mode (`deviceMode`) the ink stays while a finger\r\nholds the element and fades when it lifts.\r\n\r\nThe ink takes the text color (`currentColor`) of the element it decorates,\r\nso it shows on filled, text and outlined surfaces in light and dark themes;\r\nset the `--rippleColor` custom property on the element or an ancestor to\r\nchoose the color.\r\n\r\nThe ripple is short press feedback, so it also plays when the system asks\r\nfor reduced motion (`prefers-reduced-motion`); turn it off everywhere with\r\nthe `rippleEffect: false` config.",
       "docsTags": [
         {
           "name": "part",
@@ -43026,6 +43026,73 @@
       "encapsulation": "scoped",
       "tag": "ripple-effect-basic",
       "readme": "# ripple-effect-basic\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/ripple-effect/ripple-effect-color/ripple-effect-color.tsx",
+      "encapsulation": "scoped",
+      "tag": "ripple-effect-color",
+      "readme": "# ripple-effect-color\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
