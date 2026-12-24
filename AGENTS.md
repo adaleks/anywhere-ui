@@ -354,9 +354,12 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   otherwise. The fixture carries the **slow-frames mode**: `E2E_SLOW_FRAMES=<ms>` runs every
   `requestAnimationFrame` callback that much later, so work a component defers to a frame (a render,
   a focus or selection after an open, a measurement) lands after the input that follows it. It found
-  #361 at once, where repetition had not, and across the suite the modal overlays' lost open focus
-  and TabView's arrow keys moving on from the wrong tab. The whole suite passes in this mode; keep it
-  that way.
+  #361 at once, where repetition had not, and across the suite the modal overlays' lost open focus,
+  TabView's arrow keys moving on from the wrong tab, `any-overlay` losing its panel and its
+  `aOnShowStart`/`aOnShow` when reopened right after a close, DataTable's row editor without focus
+  and Menubar closing a submenu when the sheet it left finished closing. The whole suite passes in this mode; keep it
+  that way. In this mode `playwright.config.ts` gives waits more time (`expect` 15s, a test 60s),
+  because every render is slower on purpose; a state that never arrives still fails.
 - Two adapter quirks are handled in `playwright.config.ts`: `STENCIL_ENTRY_PATH` is set to
   `./build/anywhere-ui` after `createConfig()` (the adapter derives it from the production library
   config, which has no `www` target) and

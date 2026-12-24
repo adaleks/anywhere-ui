@@ -164,12 +164,20 @@ test.describe("any-menubar mobile", () => {
   test("switching the device mode moves between the bar and the menu button", async ({ page }) => {
     await setup(page);
     await open(page);
+    // The removed sheet still finishes closing after the switch (aOnHide):
+    // record it, so the submenu below is checked after that moment too.
+    await page.evaluate(() => {
+      const sheet = document.querySelector("#bar").shadowRoot.querySelector("any-overlay");
+      sheet.addEventListener("aOnHide", () => ((window as any).sheetHidden = true));
+    });
     await page.evaluate(() => ((document.querySelector("#bar") as any).deviceMode = "desktop"));
     await expect(sheetRoot(page)).toHaveCount(0);
     await expect(button(page)).toHaveCount(0);
     await expect(page.locator("#bar .any-menu-horizontal")).toBeVisible();
     expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
     await item(page, "File").tap();
+    await expect(page.locator("#bar .any-menu-submenu")).toBeVisible();
+    await page.waitForFunction(() => (window as any).sheetHidden === true);
     await expect(page.locator("#bar .any-menu-submenu")).toBeVisible();
 
     await page.evaluate(() => ((document.querySelector("#bar") as any).deviceMode = "mobile"));

@@ -184,6 +184,9 @@
 // the list in place (drill-down) with a back item at the top.
 :host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
   display: block;
+  // The drill-down slides the list 1.5rem sideways; clip it, or a full-width menu
+  // on a narrow phone scrolls the page sideways while the animation runs.
+  overflow-x: clip;
 
   // a mobile menu is a list on its surface (a page, a sheet or a drawer)
   .any-menu-list {

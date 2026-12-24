@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
-import { deviceModeOf, hasHorizontalScroll, setMobileContent, touchDrag } from "../../../utils/test/mobile";
+import { deviceModeOf, hasHorizontalScroll, settledBox, setMobileContent, touchDrag } from "../../../utils/test/mobile";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).
 
@@ -63,7 +63,8 @@ test.describe("any-toast mobile", () => {
     await setup(page);
     await show(page, { summary: "Saved", life: 0 });
     const close = page.locator("#toast .any-toast-close");
-    const box = await close.boundingBox();
+    // Measure once the message has slid in: mid-animation the box is a fraction short.
+    const box = await settledBox(close);
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);
     // the hit area does not make a one-line message taller

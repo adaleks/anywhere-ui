@@ -1140,7 +1140,10 @@ export class DataTable {
       this.renderWaiters = [];
       waiters.forEach((resolve) => resolve());
     }
-    if (this.pendingEditorFocus && this.editing) {
+    // Keep the request until the editor is in the DOM: a render that started before
+    // the edit opened can finish (after its children loaded) once `editing` is set,
+    // and consuming the request there lost the focus.
+    if (this.pendingEditorFocus && this.editing && this.editorOf(this.pendingEditorFocus)) {
       const field = this.pendingEditorFocus;
       this.pendingEditorFocus = null;
       this.focusEditor(field);
@@ -2998,13 +3001,18 @@ export class DataTable {
     this.startEditing(next, target.field, event);
   }
 
-  /** Focuses the editor of `field` (its inner input once it has rendered). */
-  private async focusEditor(field: string) {
+  /** The rendered editor element of `field`, if its cell is in edit mode. */
+  private editorOf(field: string): HTMLElement | null {
     const cells = Array.from(
       this.element.shadowRoot?.querySelectorAll<HTMLElement>(".any-data-table-cell-editing") ?? []
     );
     const cell = cells.find((item) => item.getAttribute("data-field") === field);
-    const editor = cell?.querySelector<HTMLElement>(".any-data-table-editor > *");
+    return cell?.querySelector<HTMLElement>(".any-data-table-editor > *") ?? null;
+  }
+
+  /** Focuses the editor of `field` (its inner input once it has rendered). */
+  private async focusEditor(field: string) {
+    const editor = this.editorOf(field);
     if (!editor) return;
     await (editor as any).componentOnReady?.().catch(() => undefined);
     if (!editor.isConnected) return;
