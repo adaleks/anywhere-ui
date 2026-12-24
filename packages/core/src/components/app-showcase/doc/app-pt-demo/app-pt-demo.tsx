@@ -169,6 +169,9 @@ export class AppPtDemo {
     if (tag === "any-breadcrumb") {
       return this.mobileBreadcrumbMockMarkup();
     }
+    if (tag === "any-paginator") {
+      return this.mobilePaginatorMockMarkup();
+    }
     const title = tag === "any-overlay" ? "Choose a city" : "Select an option";
     const options = tag === "any-overlay"
       ? ["Belgrade", "Novi Sad", "Nis", "Kragujevac"]
@@ -393,6 +396,53 @@ export class AppPtDemo {
                   .map((label) => `<div class="pt-mock-mobile-menu__item">${label}</div>`)
                   .join("")}
               </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /**
+   * Mobile view of a paginator: a list on a phone with the compact bar below it
+   * (previous, the page status, next; rows per page and the report) and the
+   * rows-per-page sheet open.
+   */
+  private mobilePaginatorMockMarkup() {
+    return `
+      <div class="pt-mock pt-mock-phone">
+        <div class="pt-mock-phone__screen pt-mock-phone__screen--top">
+          <div class="pt-mock-phone__bar"><strong>Orders</strong></div>
+          <div class="pt-mock-mobile-menu" aria-hidden="true">
+            ${["#1042 · Shipped", "#1041 · Paid", "#1040 · Shipped"]
+              .map((label) => `<div class="pt-mock-mobile-menu__item">${label}</div>`)
+              .join("")}
+          </div>
+          <div class="pt-mock-paginator pt-mock-paginator--mobile" data-pt-section="root">
+            <div class="pt-mock-paginator__container" data-pt-section="container">
+              <div class="pt-mock-paginator__bar">
+                <span class="pt-mock-paginator__button" data-pt-section="previous">‹</span>
+                <span class="pt-mock-paginator__status" data-pt-section="pageStatus">Page 2 of 12</span>
+                <span class="pt-mock-paginator__button" data-pt-section="next">›</span>
+              </div>
+              <div class="pt-mock-paginator__meta">
+                <span class="pt-mock-paginator__rows" data-pt-section="rowsPerPage">
+                  <span class="pt-mock-paginator__dropdown" data-pt-section="rowsPerPageDropdown">Rows per page <strong>10</strong> ▾</span>
+                </span>
+                <span class="pt-mock-paginator__report" data-pt-section="report">11 to 20 of 120</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-mock-sheet__backdrop" data-pt-section="backdrop"></div>
+          <div class="pt-mock-sheet" data-pt-section="sheet">
+            <div class="pt-mock-sheet__handle" data-pt-section="sheetHandle"><span></span></div>
+            <div class="pt-mock-sheet__header" data-pt-section="sheetHeader">Rows per page<span class="pt-mock-sheet__close" aria-hidden="true">×</span></div>
+            <div class="pt-mock-sheet__content" data-pt-section="sheetContent">
+              ${[10, 25, 50]
+                .map(
+                  (value, index) =>
+                    `<div class="pt-mock-select__option${index === 0 ? " pt-mock-select__option--active" : ""}">${value}${index === 0 ? " <span>✓</span>" : ""}</div>`
+                )
+                .join("")}
             </div>
           </div>
         </div>

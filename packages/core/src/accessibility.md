@@ -116,6 +116,14 @@ application-shell components added in 0.7.0.
 | VirtualScroller | rows are rendered from the item template; the template carries the roles and names a row needs |
 | Mobile | touch-sized tree rows, toggles and checkboxes with a compact indentation (320px fits six levels); the virtual list scrolls with momentum, does not chain its scroll into the page and keeps every row at least `--anyTouchTarget` tall |
 
+## Paginator
+
+| Aspect | Contract |
+| --- | --- |
+| Navigation | `role="navigation"` named "Pagination"; every button has an `aria-label`, the current page link `aria-current="page"` |
+| Disabled | `disabled` disables every control; previous/first and next/last are disabled on the first and the last page |
+| Mobile | previous and next are touch-sized; the page status (`pageStatusTemplate`) is a polite live region; the rows-per-page button (`aria-haspopup="dialog"`, `aria-expanded`, named "`rowsPerPageLabel`: N") opens a bottom sheet with a single-select listbox that takes the focus and returns it to the button when it closes |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

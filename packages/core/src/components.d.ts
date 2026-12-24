@@ -3108,6 +3108,12 @@ export namespace Components {
          */
         "visible": boolean;
     }
+    /**
+     * Paginator splits a long list of records into pages.
+     * In mobile mode (`deviceMode`) it shows a compact bar: previous, the
+     * "Page X of Y" status and next as touch-sized controls, with the
+     * rows-per-page choice in a bottom sheet.
+     */
     interface AnyPaginator {
         /**
           * Inline style of the component.
@@ -3115,10 +3121,14 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
-          * Report template. Supports {first}, {last}, {totalRecords} and {page}.
+          * Report template. Supports {first}, {last}, {totalRecords}, {page} and {pageCount}.
           * @default "{first} to {last} of {totalRecords}"
          */
         "currentPageReportTemplate": string;
+        /**
+          * Desktop or mobile presentation: `mobile` shows previous, the page status (`pageStatusTemplate`) and next as touch-sized controls and picks the rows per page in a bottom sheet; `desktop` shows the page links and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode` (a mobile DataTable), then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables all paginator controls.
           * @default false
@@ -3140,6 +3150,11 @@ export namespace Components {
          */
         "page": number;
         /**
+          * Mobile: the status between the previous and next buttons. Supports {page}, {pageCount}, {first}, {last} and {totalRecords}.
+          * @default "Page {page} of {pageCount}"
+         */
+        "pageStatusTemplate": string;
+        /**
           * Pass Through options for the paginator sections.
           * @default null
          */
@@ -3149,6 +3164,11 @@ export namespace Components {
           * @default 10
          */
         "rows": number;
+        /**
+          * Label of the rows-per-page choice; in mobile mode also the title of its sheet.
+          * @default "Rows per page"
+         */
+        "rowsPerPageLabel": string;
         /**
           * Available rows-per-page values.
           * @default [10, 20, 50]
@@ -5100,6 +5120,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface PaginatorMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface PaginatorReport {
         "textId": string;
         "textTitle": string;
@@ -6078,6 +6102,12 @@ declare global {
     interface HTMLAnyPaginatorElementEventMap {
         "pageChange": PaginatorPageChangeEvent;
     }
+    /**
+     * Paginator splits a long list of records into pages.
+     * In mobile mode (`deviceMode`) it shows a compact bar: previous, the
+     * "Page X of Y" status and next as touch-sized controls, with the
+     * rows-per-page choice in a bottom sheet.
+     */
     interface HTMLAnyPaginatorElement extends Components.AnyPaginator, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyPaginatorElementEventMap>(type: K, listener: (this: HTMLAnyPaginatorElement, ev: AnyPaginatorCustomEvent<HTMLAnyPaginatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -7425,6 +7455,12 @@ declare global {
         prototype: HTMLPaginatorDisabledElement;
         new (): HTMLPaginatorDisabledElement;
     };
+    interface HTMLPaginatorMobileElement extends Components.PaginatorMobile, HTMLStencilElement {
+    }
+    var HTMLPaginatorMobileElement: {
+        prototype: HTMLPaginatorMobileElement;
+        new (): HTMLPaginatorMobileElement;
+    };
     interface HTMLPaginatorReportElement extends Components.PaginatorReport, HTMLStencilElement {
     }
     var HTMLPaginatorReportElement: {
@@ -7929,6 +7965,7 @@ declare global {
         "paginator-basic": HTMLPaginatorBasicElement;
         "paginator-controlled": HTMLPaginatorControlledElement;
         "paginator-disabled": HTMLPaginatorDisabledElement;
+        "paginator-mobile": HTMLPaginatorMobileElement;
         "paginator-report": HTMLPaginatorReportElement;
         "paginator-rows": HTMLPaginatorRowsElement;
         "popover-basic": HTMLPopoverBasicElement;
@@ -11186,6 +11223,12 @@ declare namespace LocalJSX {
          */
         "visible"?: boolean;
     }
+    /**
+     * Paginator splits a long list of records into pages.
+     * In mobile mode (`deviceMode`) it shows a compact bar: previous, the
+     * "Page X of Y" status and next as touch-sized controls, with the
+     * rows-per-page choice in a bottom sheet.
+     */
     interface AnyPaginator {
         /**
           * Inline style of the component.
@@ -11193,10 +11236,14 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
-          * Report template. Supports {first}, {last}, {totalRecords} and {page}.
+          * Report template. Supports {first}, {last}, {totalRecords}, {page} and {pageCount}.
           * @default "{first} to {last} of {totalRecords}"
          */
         "currentPageReportTemplate"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` shows previous, the page status (`pageStatusTemplate`) and next as touch-sized controls and picks the rows per page in a bottom sheet; `desktop` shows the page links and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode` (a mobile DataTable), then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
         /**
           * Disables all paginator controls.
           * @default false
@@ -11222,6 +11269,11 @@ declare namespace LocalJSX {
          */
         "page"?: number;
         /**
+          * Mobile: the status between the previous and next buttons. Supports {page}, {pageCount}, {first}, {last} and {totalRecords}.
+          * @default "Page {page} of {pageCount}"
+         */
+        "pageStatusTemplate"?: string;
+        /**
           * Pass Through options for the paginator sections.
           * @default null
          */
@@ -11231,6 +11283,11 @@ declare namespace LocalJSX {
           * @default 10
          */
         "rows"?: number;
+        /**
+          * Label of the rows-per-page choice; in mobile mode also the title of its sheet.
+          * @default "Rows per page"
+         */
+        "rowsPerPageLabel"?: string;
         /**
           * Available rows-per-page values.
           * @default [10, 20, 50]
@@ -13277,6 +13334,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface PaginatorMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface PaginatorReport {
         "textId"?: string;
         "textTitle"?: string;
@@ -14022,6 +14083,9 @@ declare namespace LocalJSX {
         "showCurrentPageReport": boolean;
         "currentPageReportTemplate": string;
         "disabled": boolean;
+        "pageStatusTemplate": string;
+        "rowsPerPageLabel": string;
+        "deviceMode": DeviceMode;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -14825,6 +14889,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface PaginatorMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface PaginatorReportAttributes {
         "textId": string;
         "textTitle": string;
@@ -15203,6 +15271,7 @@ declare namespace LocalJSX {
         "paginator-basic": Omit<PaginatorBasic, keyof PaginatorBasicAttributes> & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes]?: PaginatorBasic[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `attr:${K}`]?: PaginatorBasicAttributes[K] } & { [K in keyof PaginatorBasic & keyof PaginatorBasicAttributes as `prop:${K}`]?: PaginatorBasic[K] };
         "paginator-controlled": Omit<PaginatorControlled, keyof PaginatorControlledAttributes> & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes]?: PaginatorControlled[K] } & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes as `attr:${K}`]?: PaginatorControlledAttributes[K] } & { [K in keyof PaginatorControlled & keyof PaginatorControlledAttributes as `prop:${K}`]?: PaginatorControlled[K] };
         "paginator-disabled": Omit<PaginatorDisabled, keyof PaginatorDisabledAttributes> & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes]?: PaginatorDisabled[K] } & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes as `attr:${K}`]?: PaginatorDisabledAttributes[K] } & { [K in keyof PaginatorDisabled & keyof PaginatorDisabledAttributes as `prop:${K}`]?: PaginatorDisabled[K] };
+        "paginator-mobile": Omit<PaginatorMobile, keyof PaginatorMobileAttributes> & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes]?: PaginatorMobile[K] } & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes as `attr:${K}`]?: PaginatorMobileAttributes[K] } & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes as `prop:${K}`]?: PaginatorMobile[K] };
         "paginator-report": Omit<PaginatorReport, keyof PaginatorReportAttributes> & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes]?: PaginatorReport[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `attr:${K}`]?: PaginatorReportAttributes[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `prop:${K}`]?: PaginatorReport[K] };
         "paginator-rows": Omit<PaginatorRows, keyof PaginatorRowsAttributes> & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes]?: PaginatorRows[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `attr:${K}`]?: PaginatorRowsAttributes[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `prop:${K}`]?: PaginatorRows[K] };
         "popover-basic": PopoverBasic;
@@ -15416,6 +15485,12 @@ declare module "@stencil/core" {
              * slotted element has the `autofocus` attribute (a search field, for example).
              */
             "any-overlay": LocalJSX.IntrinsicElements["any-overlay"] & JSXBase.HTMLAttributes<HTMLAnyOverlayElement>;
+            /**
+             * Paginator splits a long list of records into pages.
+             * In mobile mode (`deviceMode`) it shows a compact bar: previous, the
+             * "Page X of Y" status and next as touch-sized controls, with the
+             * rows-per-page choice in a bottom sheet.
+             */
             "any-paginator": LocalJSX.IntrinsicElements["any-paginator"] & JSXBase.HTMLAttributes<HTMLAnyPaginatorElement>;
             /**
              * Popover displays interactive content anchored to a trigger. In mobile mode
@@ -15685,6 +15760,7 @@ declare module "@stencil/core" {
             "paginator-basic": LocalJSX.IntrinsicElements["paginator-basic"] & JSXBase.HTMLAttributes<HTMLPaginatorBasicElement>;
             "paginator-controlled": LocalJSX.IntrinsicElements["paginator-controlled"] & JSXBase.HTMLAttributes<HTMLPaginatorControlledElement>;
             "paginator-disabled": LocalJSX.IntrinsicElements["paginator-disabled"] & JSXBase.HTMLAttributes<HTMLPaginatorDisabledElement>;
+            "paginator-mobile": LocalJSX.IntrinsicElements["paginator-mobile"] & JSXBase.HTMLAttributes<HTMLPaginatorMobileElement>;
             "paginator-report": LocalJSX.IntrinsicElements["paginator-report"] & JSXBase.HTMLAttributes<HTMLPaginatorReportElement>;
             "paginator-rows": LocalJSX.IntrinsicElements["paginator-rows"] & JSXBase.HTMLAttributes<HTMLPaginatorRowsElement>;
             "popover-basic": LocalJSX.IntrinsicElements["popover-basic"] & JSXBase.HTMLAttributes<HTMLPopoverBasicElement>;

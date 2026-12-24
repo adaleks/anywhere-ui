@@ -1970,6 +1970,48 @@
   font-size: 1.1rem;
 }
 
+// a paginator on a phone: previous / page status / next, then rows per page and
+// the report; the rows-per-page sheet covers the lower half of the screen
+.pt-mock-paginator--mobile {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 0.5rem;
+
+  .pt-mock-paginator__container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+
+  .pt-mock-paginator__button {
+    min-width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--borderRadius);
+    font-size: 1.2rem;
+  }
+
+  .pt-mock-paginator__rows,
+  .pt-mock-paginator__report {
+    margin-left: 0;
+  }
+}
+
+.pt-mock-paginator__bar,
+.pt-mock-paginator__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pt-mock-paginator__status {
+  flex: 1 1 auto;
+  color: var(--textColor);
+  font-weight: 650;
+  text-align: center;
+}
+
 // the row under the finger that opened the context menu
 .pt-mock-mobile-menu__item--pressed {
   background: var(--surface-hover, rgba(127, 127, 127, 0.14));

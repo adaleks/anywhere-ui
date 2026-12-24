@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T14:58:47",
+  "timestamp": "2026-12-24T10:49:42",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -9243,6 +9243,10 @@
           "any-virtual-scroller"
         ],
         "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "any-paginator": [
           "any-overlay",
           "any-listbox"
         ]
@@ -18943,7 +18947,8 @@
         "any-autocomplete",
         "any-data-table",
         "any-dropdown",
-        "any-multiselect"
+        "any-multiselect",
+        "any-paginator"
       ],
       "dependencies": [
         "any-checkbox",
@@ -18968,6 +18973,9 @@
           "any-listbox"
         ],
         "any-multiselect": [
+          "any-listbox"
+        ],
+        "any-paginator": [
           "any-listbox"
         ]
       }
@@ -21896,6 +21904,7 @@
         "any-dropdown",
         "any-menubar",
         "any-multiselect",
+        "any-paginator",
         "any-popover"
       ],
       "dependencies": [],
@@ -21927,6 +21936,9 @@
         "any-multiselect": [
           "any-overlay"
         ],
+        "any-paginator": [
+          "any-overlay"
+        ],
         "any-popover": [
           "any-overlay"
         ]
@@ -21937,8 +21949,61 @@
       "encapsulation": "shadow",
       "tag": "any-paginator",
       "readme": "# any-paginator\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "Paginator splits a long list of records into pages.\r\n\r\nIn mobile mode (`deviceMode`) it shows a compact bar: previous, the\r\n\"Page X of Y\" status and next as touch-sized controls, with the\r\nrows-per-page choice in a bottom sheet.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "container - The controls container."
+        },
+        {
+          "name": "part",
+          "text": "first - The first-page button (desktop)."
+        },
+        {
+          "name": "part",
+          "text": "previous - The previous-page button."
+        },
+        {
+          "name": "part",
+          "text": "pages - The page-number list (desktop)."
+        },
+        {
+          "name": "part",
+          "text": "page - A page-number button (desktop)."
+        },
+        {
+          "name": "part",
+          "text": "current - The active page-number button (desktop)."
+        },
+        {
+          "name": "part",
+          "text": "next - The next-page button."
+        },
+        {
+          "name": "part",
+          "text": "last - The last-page button (desktop)."
+        },
+        {
+          "name": "part",
+          "text": "rowsPerPage - The rows-per-page container."
+        },
+        {
+          "name": "part",
+          "text": "rowsPerPageDropdown - The rows-per-page select; in mobile mode the button that opens its sheet."
+        },
+        {
+          "name": "part",
+          "text": "report - The current-page report."
+        },
+        {
+          "name": "part",
+          "text": "pageStatus - Mobile: the \"Page X of Y\" status between previous and next."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -21981,7 +22046,7 @@
           "mutable": false,
           "attr": "current-page-report-template",
           "reflectToAttr": false,
-          "docs": "Report template. Supports {first}, {last}, {totalRecords} and {page}.",
+          "docs": "Report template. Supports {first}, {last}, {totalRecords}, {page} and {pageCount}.",
           "docsTags": [
             {
               "name": "default",
@@ -21995,6 +22060,45 @@
             }
           ],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` shows previous, the page status\r\n(`pageStatusTemplate`) and next as touch-sized controls and picks the rows\r\nper page in a bottom sheet; `desktop` shows the page links and `auto`\r\nfollows the viewport and touch input. Inherits the closest ancestor's\r\n`deviceMode` (a mobile DataTable), then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -22122,6 +22226,35 @@
           "setter": false
         },
         {
+          "name": "pageStatusTemplate",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "page-status-template",
+          "reflectToAttr": false,
+          "docs": "Mobile: the status between the previous and next buttons. Supports\r\n{page}, {pageCount}, {first}, {last} and {totalRecords}.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Page {page} of {pageCount}\""
+            }
+          ],
+          "default": "\"Page {page} of {pageCount}\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "pt",
           "type": "AnyPaginatorPassThroughOptions",
           "complexType": {
@@ -22178,6 +22311,35 @@
           "values": [
             {
               "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "rowsPerPageLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "rows-per-page-label",
+          "reflectToAttr": false,
+          "docs": "Label of the rows-per-page choice; in mobile mode also the title of its sheet.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"Rows per page\""
+            }
+          ],
+          "default": "\"Rows per page\"",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -22414,13 +22576,79 @@
       "listeners": [],
       "styles": [],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "container",
+          "docs": "The controls container."
+        },
+        {
+          "name": "current",
+          "docs": "The active page-number button (desktop)."
+        },
+        {
+          "name": "first",
+          "docs": "The first-page button (desktop)."
+        },
+        {
+          "name": "last",
+          "docs": "The last-page button (desktop)."
+        },
+        {
+          "name": "next",
+          "docs": "The next-page button."
+        },
+        {
+          "name": "page",
+          "docs": "A page-number button (desktop)."
+        },
+        {
+          "name": "pageStatus",
+          "docs": "Mobile: the \"Page X of Y\" status between previous and next."
+        },
+        {
+          "name": "pages",
+          "docs": "The page-number list (desktop)."
+        },
+        {
+          "name": "previous",
+          "docs": "The previous-page button."
+        },
+        {
+          "name": "report",
+          "docs": "The current-page report."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        },
+        {
+          "name": "rowsPerPage",
+          "docs": "The rows-per-page container."
+        },
+        {
+          "name": "rowsPerPageDropdown",
+          "docs": "The rows-per-page select; in mobile mode the button that opens its sheet."
+        }
+      ],
       "states": [],
       "dependents": [
         "any-data-table"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "any-overlay",
+        "any-listbox"
+      ],
       "dependencyGraph": {
+        "any-paginator": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
+        ],
         "any-data-table": [
           "any-paginator"
         ]
@@ -41478,6 +41706,72 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/paginator/paginator-mobile/paginator-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "paginator-mobile",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/paginator/paginator-report/paginator-report.tsx",
       "encapsulation": "scoped",
       "tag": "paginator-report",
@@ -44148,6 +44442,7 @@
       "filePath": "src/components/app-showcase/pages/tree/tree-mobile/tree-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "tree-mobile",
+      "readme": "# tree-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -44348,6 +44643,7 @@
       "filePath": "src/components/app-showcase/pages/virtual-scroller/vs-mobile/vs-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "vs-mobile",
+      "readme": "# vs-mobile\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -44635,12 +44931,12 @@
       "path": "src/components/overlay/overlay.tsx"
     },
     "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions": {
-      "declaration": "export interface AnyPaginatorPassThroughOptions extends PTOptions {\n  /** The paginator host. */\n  root?: PTSection;\n  /** The paginator content container. */\n  container?: PTSection;\n  /** The first-page button. */\n  first?: PTSection;\n  /** The previous-page button. */\n  previous?: PTSection;\n  /** The page-number list. */\n  pages?: PTSection;\n  /** A page-number button. */\n  page?: PTSection;\n  /** The active page-number button. */\n  current?: PTSection;\n  /** The next-page button. */\n  next?: PTSection;\n  /** The last-page button. */\n  last?: PTSection;\n  /** The rows-per-page container. */\n  rowsPerPage?: PTSection;\n  /** The rows-per-page select. */\n  rowsPerPageDropdown?: PTSection;\n  /** The current-page report. */\n  report?: PTSection;\n}",
+      "declaration": "export interface AnyPaginatorPassThroughOptions extends PTOptions {\n  /** The paginator host. */\n  root?: PTSection;\n  /** The paginator content container. */\n  container?: PTSection;\n  /** The first-page button. */\n  first?: PTSection;\n  /** The previous-page button. */\n  previous?: PTSection;\n  /** The page-number list. */\n  pages?: PTSection;\n  /** A page-number button. */\n  page?: PTSection;\n  /** The active page-number button. */\n  current?: PTSection;\n  /** The next-page button. */\n  next?: PTSection;\n  /** The last-page button. */\n  last?: PTSection;\n  /** The rows-per-page container. */\n  rowsPerPage?: PTSection;\n  /** The rows-per-page select; in mobile mode the button that opens its sheet. */\n  rowsPerPageDropdown?: PTSection;\n  /** The current-page report. */\n  report?: PTSection;\n  /** Mobile: the \"Page X of Y\" status between the previous and next buttons. */\n  pageStatus?: PTSection;\n  /** Mobile: dimmed layer behind the rows-per-page sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet with the rows-per-page choices. */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: header with the sheet title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content area with the choices. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the paginator.",
       "path": "src/components/paginator/paginator-pt.ts"
     },
     "src/components/paginator/paginator.tsx::PaginatorPageChangeEvent": {
-      "declaration": "export interface PaginatorPageChangeEvent {\n  /** Current page, 1-based. */\n  page: number;\n  /** Zero-based index of the first record. */\n  first: number;\n  /** Number of rows per page. */\n  rows: number;\n  /** Total number of pages. */\n  pageCount: number;\n}",
+      "declaration": "export interface PaginatorPageChangeEvent {\r\n  /** Current page, 1-based. */\r\n  page: number;\r\n  /** Zero-based index of the first record. */\r\n  first: number;\r\n  /** Number of rows per page. */\r\n  rows: number;\r\n  /** Total number of pages. */\r\n  pageCount: number;\r\n}",
       "docstring": "Emitted when the page or rows-per-page value changes.",
       "path": "src/components/paginator/paginator.tsx"
     },

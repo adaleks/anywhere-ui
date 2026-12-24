@@ -457,7 +457,7 @@ export const SECTIONS = [
     id: "paginator",
     title: "Paginator",
     tag: "any-paginator",
-    description: "Page navigation with rows per page and reports.",
+    description: "Page navigation with rows per page and reports; a compact previous / page status / next bar with the rows per page in a sheet in mobile mode.",
     model: "none",
     events: ["pageChange"],
     options: [
@@ -470,6 +470,9 @@ export const SECTIONS = [
       { key: "maxPageLinks", type: "number", value: 5, min: 3, max: 9 },
       { key: "showCurrentPageReport", type: "toggle", value: true },
       { key: "currentPageReportTemplate", type: "text", value: "{first} to {last} of {totalRecords}" },
+      { key: "pageStatusTemplate", type: "text", value: "Page {page} of {pageCount}" },
+      { key: "rowsPerPageLabel", type: "text", value: "Rows per page" },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
       { key: "disabled", type: "toggle", value: false },
       { key: "unstyled", type: "toggle", value: false },
       { key: "styleClass", type: "text", value: "" },
