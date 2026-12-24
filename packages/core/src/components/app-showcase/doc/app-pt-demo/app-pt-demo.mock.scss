@@ -2016,3 +2016,78 @@
 .pt-mock-mobile-menu__item--pressed {
   background: var(--surface-hover, rgba(127, 127, 127, 0.14));
 }
+
+// a data table on a phone (stack layout): a select-all bar and every row as a
+// card; the controls share the first line, each value carries its column label
+.pt-mock-datatable--mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+
+  .pt-mock-datatable__container,
+  .pt-mock-datatable__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .pt-mock-datatable__selection {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .pt-mock-datatable__row-editor {
+    margin-left: auto;
+  }
+}
+
+.pt-mock-datatable-stack-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  color: var(--textColor);
+}
+
+.pt-mock-datatable-card {
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  color: var(--textColor);
+}
+
+.pt-mock-datatable-card--selected {
+  border-color: color-mix(in srgb, var(--primaryColor) 55%, var(--surface-border));
+  background: color-mix(in srgb, var(--primaryColor) 8%, var(--surface-a));
+}
+
+.pt-mock-datatable-card__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.pt-mock-datatable-card__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.pt-mock-datatable-card__label {
+  color: var(--text-color-secondary);
+  font-size: 0.8em;
+  font-weight: 500;
+}

@@ -259,6 +259,9 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "loading", description: "Skeleton row while loading" },
     { name: "empty", description: "Empty state" },
     { name: "paginator", description: "Paginator wrapper" },
+    // the mobile stack layout shows every row as a card of labelled values
+    { name: "cellLabel", mobile: true, description: "Column label at the start of a card line (mobile stack layout)" },
+    { name: "stackHeader", mobile: true, description: "Select-all bar above the cards (mobile stack layout)" },
   ],
   "any-paginator": [
     { name: "root", description: "Paginator host" },

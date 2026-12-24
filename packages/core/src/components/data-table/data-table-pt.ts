@@ -78,4 +78,8 @@ export interface AnyDataTablePassThroughOptions extends PTOptions {
   empty?: PTSection;
   /** The paginator wrapper. */
   paginator?: PTSection;
+  /** Mobile stack layout: the column label at the start of a cell. */
+  cellLabel?: PTSection;
+  /** Mobile stack layout: the bar above the cards with the select-all checkbox. */
+  stackHeader?: PTSection;
 }

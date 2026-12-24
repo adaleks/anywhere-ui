@@ -124,6 +124,15 @@ application-shell components added in 0.7.0.
 | Disabled | `disabled` disables every control; previous/first and next/last are disabled on the first and the last page |
 | Mobile | previous and next are touch-sized; the page status (`pageStatusTemplate`) is a polite live region; the rows-per-page button (`aria-haspopup="dialog"`, `aria-expanded`, named "`rowsPerPageLabel`: N") opens a bottom sheet with a single-select listbox that takes the focus and returns it to the button when it closes |
 
+## DataTable
+
+| Aspect | Contract |
+| --- | --- |
+| Structure | a native table (`role="grid"` with `cellNavigation`); sortable headers expose `aria-sort`, selectable rows `aria-selected`, expanders `aria-expanded` and an "Expand/Collapse <row>" name; row checkboxes are named after the row |
+| Keyboard | Arrow Up/Down move between rows, Enter/Space select (or expand), Arrow Right/Left expand and collapse; the row editor and drag handle are buttons with names |
+| Mobile (`mobileLayout="stack"`) | the rows render as cards; the table keeps explicit `table`/`rowgroup`/`row`/`cell` roles because its CSS display changes, and every value carries its column header as a visible label; the hidden header row is replaced by a "Select all" checkbox bar (multiple selection); every control is touch-sized and the paginator is the compact mobile bar |
+| Mobile (`mobileLayout="scroll"`) | the table keeps its header and semantics, scrolls sideways inside its container and pins its first data column (with the expander or drag handle before it) |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

@@ -1,0 +1,20 @@
+:host {
+  display: block;
+}
+
+// a phone-wide strip, so the mobile layouts show on every screen
+.data-table-mobile__phone {
+  width: min(100%, 24rem);
+  margin: 0 auto;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  background: var(--surface-ground, var(--surface-b));
+}
+
+.data-table-mobile__toolbar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}

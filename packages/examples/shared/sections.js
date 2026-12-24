@@ -443,6 +443,8 @@ export const SECTIONS = [
       { key: "scrollViewportHeight", type: "text", value: "18rem" },
       { key: "virtualScroll", type: "toggle", value: false },
       { key: "virtualRowHeight", type: "number", value: 0, min: 0, max: 120 },
+      { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
+      { key: "mobileLayout", type: "select", value: "stack", choices: ["stack", "scroll"] },
       { key: "exportFilename", type: "text", value: "people" },
       { key: "csvSeparator", type: "select", value: ",", choices: [",", ";", "\t"] },
       { key: "emptyMessage", type: "text", value: "No records found." },

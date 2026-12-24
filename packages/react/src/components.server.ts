@@ -397,6 +397,8 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
       scrollViewportHeight: 'scroll-viewport-height',
       virtualScroll: 'virtual-scroll',
       virtualRowHeight: 'virtual-row-height',
+      deviceMode: 'device-mode',
+      mobileLayout: 'mobile-layout',
       exportFilename: 'export-filename',
       csvSeparator: 'csv-separator',
       emptyMessage: 'empty-message',
