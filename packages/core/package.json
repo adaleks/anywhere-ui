@@ -34,7 +34,7 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/index.js",
+      "import": "./dist/esm/index.js",
       "require": "./dist/index.cjs.js"
     },
     "./hydrate": {
@@ -45,7 +45,7 @@
     },
     "./loader": {
       "types": "./loader/index.d.ts",
-      "import": "./loader/index.js",
+      "import": "./loader/index.mjs",
       "require": "./loader/index.cjs.js"
     },
     "./dist/components": {
@@ -66,7 +66,7 @@
   "scripts": {
     "prestart": "node scripts/sync-app-version.mjs",
     "prebuild": "node scripts/sync-app-version.mjs",
-    "build": "stencil build --docs && npm run build.showcase",
+    "build": "stencil build --docs && node scripts/mark-esm.mjs && npm run build.showcase",
     "build.showcase": "stencil build --config stencil.showcase.config.ts",
     "build-doc-json": "stencil build --docs-json src/doc/docs.json",
     "build.watch": "stencil build --dev --watch --serve",

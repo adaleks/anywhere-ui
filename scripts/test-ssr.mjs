@@ -7,7 +7,10 @@
 //    styles before any JavaScript runs.
 // 2. Node imports: every `dist/components` module must load in plain Node (no
 //    `window`, no `document`), because React server components and other SSR
-//    frameworks import the element classes on the server.
+//    frameworks import the element classes on the server. The package entries
+//    (`@anywhere-ui/core`, `/loader`, `/dist/components`, `/hydrate`) are imported
+//    too, and Node must not print `MODULE_TYPELESS_PACKAGE_JSON` (an ES module file
+//    outside a folder marked `"type": "module"`, see `scripts/mark-esm.mjs`).
 // 3. Client: the server HTML is opened in Chromium with the regular `dist` build.
 //    Every component must hydrate (`.hydrated`) without console errors and
 //    without rendering its content twice next to the server markup.
@@ -17,7 +20,7 @@
 //    browser report an error and hand back a plain, never upgraded element. In
 //    that build the component instance is the host element, so a field named
 //    after an element member (`id`, `title`, `hidden`, ...) does that.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
@@ -146,23 +149,27 @@ for (const { tag } of components) {
 // A fresh Node process without any DOM globals imports each module on its own,
 // so a library that touches `document` at module evaluation is named exactly.
 const elementModules = readdirSync(join(core, "dist/components")).filter((file) => /^any-.*\.js$/.test(file));
+const PACKAGE_ENTRIES = ["@anywhere-ui/core", "@anywhere-ui/core/loader", "@anywhere-ui/core/dist/components", "@anywhere-ui/core/hydrate"];
 const importCheck = `
 const dir = process.argv[1];
 const failed = [];
 for (const file of process.argv.slice(2)) {
-  try { await import(new URL(file, dir).href); }
+  try { await import(file.startsWith("@") ? file : new URL(file, dir).href); }
   catch (error) { failed.push(file + ": " + String(error.message).split("\\n")[0]); }
 }
 process.stdout.write(JSON.stringify(failed));
 `;
-const importFailures = JSON.parse(
-  execFileSync(
-    process.execPath,
-    ["--input-type=module", "-e", importCheck, pathToFileURL(join(core, "dist/components/")).href, "index.js", ...elementModules],
-    { encoding: "utf8" }
-  )
+const importRun = spawnSync(
+  process.execPath,
+  ["--input-type=module", "-e", importCheck, pathToFileURL(join(core, "dist/components/")).href, ...PACKAGE_ENTRIES, "index.js", ...elementModules],
+  // the package resolves its own name (self-reference through the `exports` map)
+  { cwd: core, encoding: "utf8" }
 );
-for (const failure of importFailures) fail(`node import of dist/components/${failure}`);
+if (importRun.status !== 0) fail(`node imports exited with ${importRun.status}: ${importRun.stderr}`);
+for (const failure of JSON.parse(importRun.stdout || "[]")) fail(`node import of ${failure.startsWith("@") ? "" : "dist/components/"}${failure}`);
+for (const line of importRun.stderr.split("\n").filter((line) => line.includes("MODULE_TYPELESS_PACKAGE_JSON"))) {
+  fail(`node import warning: ${line.trim()}`);
+}
 
 // ------------------------------------------------------------------ client
 

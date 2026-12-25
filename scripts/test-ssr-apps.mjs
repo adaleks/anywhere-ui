@@ -243,8 +243,9 @@ try {
       }
 
       for (const error of errors) fail(`browser console: ${error.split("\n")[0]}`);
-      // warnings of the server integration (`@anywhere-ui/vue/nuxt`)
-      for (const line of output.join("").split("\n").filter((line) => line.includes("[anywhere-ui]"))) {
+      // warnings of the server integration (`@anywhere-ui/vue/nuxt`), and Node parsing a core
+      // ES module as CommonJS first (`scripts/mark-esm.mjs` marks the ES module folders)
+      for (const line of output.join("").split("\n").filter((line) => line.includes("[anywhere-ui]") || line.includes("MODULE_TYPELESS_PACKAGE_JSON"))) {
         fail(`server log: ${line.trim()}`);
       }
       await context.close();

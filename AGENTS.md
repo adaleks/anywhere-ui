@@ -39,7 +39,12 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
   builds only; git-ignored, published as `@anywhere-ui/core/hydrate`). Core's `package.json` has an
   `exports` map (`.`, `./hydrate`, `./loader`, `./dist/components`, the React JSX types and `./*` for
   every other file) because Node's ES module resolution cannot import the `hydrate` folder without
-  it; add an entry there for a new folder entry point.
+  it; add an entry there for a new folder entry point. The package has no `"type": "module"` (its
+  CommonJS files use `.js`), so `scripts/mark-esm.mjs` runs after `stencil build` and writes a
+  `{ "type": "module" }` `package.json` into the ES module folders (`dist/esm`, `dist/components`,
+  `dist/collection`) plus `loader/index.mjs`; `exports` sends `import` of `.` to `dist/esm/index.js`
+  and of `./loader` to `loader/index.mjs`. Without it Node parses every module twice and prints
+  `MODULE_TYPELESS_PACKAGE_JSON`, which `npm run test:ssr` and `test:ssr:apps` fail on.
 - `packages/core/www/` — build output of the showcase (git-ignored).
 
 ## Toolchain
