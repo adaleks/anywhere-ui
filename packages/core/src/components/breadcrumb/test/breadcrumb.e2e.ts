@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
+import { mockIconifyApi } from "../../../utils/test/iconify";
 
 test.describe("any-breadcrumb", () => {
   test.beforeEach(async ({ page }) => {
@@ -75,6 +76,23 @@ test.describe("any-breadcrumb", () => {
       });
     }, parts);
     expect(outlined).toEqual(parts.map(() => "rgb(1, 2, 3)"));
+  });
+
+  test("renders Iconify icons as inline SVG inside the shadow root", async ({ page }) => {
+    await mockIconifyApi(page);
+    await page.evaluate(() => {
+      (document.querySelector("any-breadcrumb") as any).items = [
+        { label: "Home", icon: "fa-solid:home", url: "/" },
+        { label: "Library", icon: "text:L", url: "/library" },
+        { label: "Data", icon: "fa-solid:database" },
+      ];
+    });
+    const icons = page.locator("any-breadcrumb .any-breadcrumb-icon");
+    await expect(icons).toHaveCount(3);
+    await expect(icons.nth(0).locator('svg path[data-icon-name="home"]')).toHaveCount(1);
+    await expect(icons.nth(0).locator("svg")).toBeVisible();
+    await expect(icons.nth(1)).toHaveText("L");
+    await expect(icons.nth(2).locator('svg path[data-icon-name="database"]')).toHaveCount(1);
   });
 });
 

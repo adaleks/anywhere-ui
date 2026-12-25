@@ -2,6 +2,7 @@ import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
 import { deviceModeOf, hasHorizontalScroll, setMobileContent } from "../../../utils/test/mobile";
+import { mockIconifyApi } from "../../../utils/test/iconify";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).
 
@@ -91,6 +92,17 @@ test.describe("any-breadcrumb mobile", () => {
     await expect.poll(() => focused(page)).toBe("Electronics");
     // a disabled item stays disabled
     await expect(sheetItem(page, "Laptops")).toBeDisabled();
+  });
+
+  test("Iconify icons render in the trail and in the sheet's menu", async ({ page }) => {
+    await mockIconifyApi(page);
+    await setup(page, "", ITEMS.map((item, index) => ({ ...item, icon: index === 2 ? "fa-solid:desktop" : "fa-solid:home" })));
+    await expect(page.locator('#trail .any-breadcrumb-icon svg path[data-icon-name="home"]').first()).toBeVisible();
+    await overflow(page).tap();
+    await expect(sheet(page)).toBeVisible();
+    // the hidden items keep their icons in the sheet (any-menu renders them)
+    await expect(page.locator('#trail any-overlay any-menu .any-menu-icon svg path[data-icon-name="desktop"]')).toHaveCount(1);
+    await expect(page.locator("#trail any-overlay any-menu .any-menu-icon svg").first()).toBeVisible();
   });
 
   test("a page picked in the sheet is selected and followed like a link", async ({ page }) => {

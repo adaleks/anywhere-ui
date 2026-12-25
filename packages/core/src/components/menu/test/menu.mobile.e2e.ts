@@ -2,6 +2,7 @@ import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
 import { deviceModeOf, hasHorizontalScroll, setMobileContent } from "../../../utils/test/mobile";
+import { mockIconifyApi } from "../../../utils/test/iconify";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).
 
@@ -52,6 +53,22 @@ const focusedText = (page: Page) =>
   });
 
 test.describe("any-menu mobile", () => {
+  test("Iconify icons render as inline SVG, also in a drilled-in submenu", async ({ page }) => {
+    await mockIconifyApi(page);
+    await setup(page);
+    await page.evaluate(() => {
+      (document.querySelector("#menu") as any).items = [
+        { label: "Share", icon: "fa-solid:share", items: [{ label: "Email", icon: "fa-solid:envelope" }] },
+        { label: "Settings", icon: "fa-solid:cog" },
+      ];
+    });
+    await expect(page.locator('#menu .any-menu-icon svg path[data-icon-name="share"]')).toHaveCount(1);
+    await expect(page.locator("#menu .any-menu-icon svg").first()).toBeVisible();
+    await item(page, "Share").tap();
+    await expect(page.locator('#menu .any-menu-icon svg path[data-icon-name="envelope"]')).toHaveCount(1);
+    await expect(page.locator("#menu .any-menu-icon svg").first()).toBeVisible();
+  });
+
   test("a submenu opens in place with a back item instead of a flyout", async ({ page }) => {
     await setup(page);
     expect(await deviceModeOf(page, "#menu")).toBe("mobile");

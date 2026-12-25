@@ -16,6 +16,7 @@ import {
   mergeStyles,
   splitPT,
 } from "../../utils/pt";
+import { isIconifyIcon, renderIconify } from "../../utils/iconify";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import type { MenuItem, MenuItemCommandEvent } from "../../utils/menu-model";
@@ -373,10 +374,10 @@ export class AnyBreadcrumb {
                       part={classNames("icon", sections.icon.part)}
                       class={classNames(
                         "any-breadcrumb-icon",
-                        item.icon?.includes(":") ? "iconify" : item.icon,
+                        isIconifyIcon(item.icon) ? null : item.icon,
                         sections.icon.class
                       )}
-                      data-icon={item.icon?.includes(":") ? item.icon : undefined}
+                      ref={(el) => renderIconify(el, item.icon)}
                       style={sections.icon.style}
                       aria-hidden="true"
                     />
