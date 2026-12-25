@@ -15,10 +15,11 @@ follows the showcase live (localStorage).
 
 ## Properties
 
-| Property  | Attribute | Description                                         | Type     | Default     |
-| --------- | --------- | --------------------------------------------------- | -------- | ----------- |
-| `path`    | `path`    | Showcase route to preview, for example `/dropdown`. | `string` | `"/mobile"` |
-| `section` | `section` | Id of the section to scroll to inside the preview.  | `string` | `undefined` |
+| Property  | Attribute | Description                                                                                                                                     | Type      | Default     |
+| --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
+| `compact` | `compact` | Only the phone, without the toolbar, and framed at every width (scaled down instead): the live phone on the home page. The iframe loads lazily. | `boolean` | `false`     |
+| `path`    | `path`    | Showcase route to preview, for example `/dropdown`.                                                                                             | `string`  | `"/mobile"` |
+| `section` | `section` | Id of the section to scroll to inside the preview.                                                                                              | `string`  | `undefined` |
 
 
 ----------------------------------------------

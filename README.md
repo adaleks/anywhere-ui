@@ -21,19 +21,26 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 - **Documentation:** [Get Started](https://adaleks.github.io/anywhere-ui-showcase-production/setup),
   [Components](https://adaleks.github.io/anywhere-ui-showcase-production/components),
   [Theming](https://adaleks.github.io/anywhere-ui-showcase-production/theming)
-- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- **What's new:** [Release notes](https://adaleks.github.io/anywhere-ui-showcase-production/release-notes) with the highlights of every version ·
+  [CHANGELOG.md](CHANGELOG.md)
 
 ## Features
 
 - Framework agnostic Web Components — use them in Angular, React, Vue, Svelte or plain HTML
 - 37 components: AutoComplete, DatePicker, SelectButton, ToggleButton, Slider, Tag, Chip, DataTable, Tree, Accordion, TabView, Dropdown, MultiSelect, overlays, navigation and more
+- [Mobile mode](#mobile-mode) for every component: bottom sheets, action sheets, stacked DataTable cards,
+  full-screen search, touch targets and safe areas, switched with one `deviceMode` setting
+- [Server-side rendering](#server-side-rendering) with Declarative Shadow DOM, ready for Next.js, Nuxt,
+  Angular SSR and SvelteKit
+- Form-associated controls: inputs, selects, switches and pickers submit with a plain `<form>` and `FormData`,
+  and share `invalid`, `helperText` and `required`
 - Shared `any-overlay` engine with automatic positioning, flip and selectable open/close animations
 - Inputs themed through shared `--input*` tokens in light and dark mode
 - Theming through CSS variables and shadow parts: 8 color themes, light and dark modes
 - Pass Through (`pt`) and fully unstyled modes
 - Accessible, keyboard friendly and written in TypeScript
-- Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
-- Small bindings for Angular, React, Vue and Svelte on top of the same core
+- Small bindings for Angular, React, Vue and Svelte on top of the same core; React 19 apps can also use the
+  `any-*` tags directly with typed JSX
 
 ## Packages
 
@@ -165,13 +172,47 @@ surface presets, design themes (Material / Sharp / Soft) and typography styles. 
 [Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the full token list,
 or the theme sources in [`packages/core/src/themes`](packages/core/src/themes).
 
+## Mobile mode
+
+Every component has a desktop and a touch presentation with the same element, props, events and Pass Through
+sections. Menus open as action sheets, selects and pickers as bottom sheets you can drag between the content
+and the full height, DataTable becomes stacked cards, AutoComplete searches full screen, and touch targets and
+safe areas follow the mobile tokens.
+
+```js
+import { setupConfig, setDeviceMode } from "@anywhere-ui/core";
+
+setupConfig({ deviceMode: "auto", mobileBreakpoint: 768 }); // phones and touch-only devices
+setDeviceMode("mobile"); // or switch at runtime; a component's own device-mode attribute wins
+```
+
+The default stays `desktop` until 1.0.0. See the
+[Mobile Mode guide](https://adaleks.github.io/anywhere-ui-showcase-production/mobile) for the sheets, the tokens and a live device preview of every component.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/mobile-dark.png">
+  <img src="assets/readme/mobile-light.png" alt="AnywhereUI mobile mode: DataTable stacked cards, a ContextMenu action sheet and the AutoComplete full-screen search on phones">
+</picture>
+
+## Server-side rendering
+
+`@anywhere-ui/core/hydrate` renders every component to Declarative Shadow DOM, so the server HTML is styled
+before JavaScript runs and hydrates without a mismatch. Each binding ships the integration for its framework:
+
+| Framework   | Setup                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------- |
+| Next.js     | import the components from `@anywhere-ui/react/next` ([React README](packages/react/README.md))           |
+| Nuxt        | `modules: ["@anywhere-ui/vue/nuxt"]` ([Vue README](packages/vue/README.md))                               |
+| Angular SSR | `provideAnywhereUIServerRendering()` from `@anywhere-ui/angular/ssr` ([Angular README](packages/angular/README.md)) |
+| SvelteKit   | `export { handleAnywhereUI as handle } from "@anywhere-ui/svelte/kit"` ([Svelte README](packages/svelte/README.md)) |
+
 ## Components
 
 `AutoComplete` · `Checkbox` · `Dropdown` · `InputSwitch` · `InputText` · `InputTextarea` · `InputNumber` ·
-`DatePicker` · `Listbox` · `MultiSelect` · `RadioButton` · `Button` · `VirtualScroller` ·
-`Paginator` · `ConfirmDialog` · `Skeleton` · `ProgressBar` · `Accordion` · `Tree` ·
-`DataTable` · `TabView` · `Badge` · `RippleEffect` · `Dialog` · `Drawer` · `Tooltip` ·
-`Popover` · `Menu` · `Menubar` · `Breadcrumb` · `ContextMenu` · `Toast`
+`DatePicker` · `Listbox` · `MultiSelect` · `RadioButton` · `SelectButton` · `Slider` · `ToggleButton` ·
+`Button` · `VirtualScroller` · `Paginator` · `ConfirmDialog` · `Skeleton` · `ProgressBar` · `Accordion` ·
+`Tree` · `DataTable` · `TabView` · `Badge` · `Tag` · `Chip` · `RippleEffect` · `Dialog` · `Drawer` ·
+`Tooltip` · `Popover` · `Menu` · `Menubar` · `Breadcrumb` · `ContextMenu` · `Toast`
 
 Every component is documented with live examples, an API table, events, CSS custom properties and
 shadow parts:

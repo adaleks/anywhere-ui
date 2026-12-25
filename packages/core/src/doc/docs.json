@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T22:33:13",
+  "timestamp": "2026-12-25T06:57:09",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -31822,6 +31822,30 @@
       "docsTags": [],
       "usage": {},
       "props": [
+        {
+          "name": "compact",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "compact",
+          "reflectToAttr": false,
+          "docs": "Only the phone, without the toolbar, and framed at every width (scaled\ndown instead): the live phone on the home page. The iframe loads lazily.",
+          "docsTags": [],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
         {
           "name": "path",
           "type": "string",

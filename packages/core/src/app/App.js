@@ -44,6 +44,7 @@ import Menubar from "./views/Menubar/Menubar.js";
 import Breadcrumb from "./views/Breadcrumb/Breadcrumb.js";
 import ContextMenu from "./views/ContextMenu/ContextMenu.js";
 import Toast from "./views/Toast/Toast.js";
+import ReleaseNotes from "./views/ReleaseNotes/ReleaseNotes.js";
 import { appUrl, getRoutePath, routeFromPathname } from "./navigation.js";
 
 // A cache to store HTML templates with expiration time
@@ -205,6 +206,10 @@ const router = async () => {
     {
       path: "/mobile",
       view: MobileMode,
+    },
+    {
+      path: "/release-notes",
+      view: ReleaseNotes,
     },
     {
       path: "/listbox",
@@ -399,7 +404,7 @@ const router = async () => {
   }
 
   view.executeScript();
-  document.body.classList.toggle("landing-page", viewPath === "/");
+  document.body.classList.toggle("landing-page", viewPath === "/" || viewPath === "/release-notes");
 
   const sectionByPath = {
     "/": "Home",
@@ -408,6 +413,7 @@ const router = async () => {
     "/components": "Components",
     "/theming": "Theming",
     "/pass-through": "Pass Through",
+    "/release-notes": "Release notes",
   };
   const activeSection = sectionByPath[viewPath] ?? "";
   document.querySelectorAll(".landing-nav a").forEach((link) => {
@@ -487,15 +493,55 @@ if (isEmbed()) {
   });
 }
 
-/** In the device preview, scrolls to the section named by ?section=. */
+/**
+ * In the device preview, scrolls to the section named by ?section=. The demo
+ * sections of a component page are rendered by app-doc after the view, so the
+ * target may not exist yet: wait for it, then keep it aligned while the
+ * components above it load and change their height.
+ */
 const scrollEmbedSection = () => {
   if (!isEmbed()) return false;
   const section = new URLSearchParams(location.search).get("section");
   if (!section) return false;
-  const target = document.getElementById(section);
-  if (!target) return false;
-  const top = target.getBoundingClientRect().top + window.scrollY;
-  window.scrollTo({ top, left: 0, behavior: "instant" });
+  const align = () => {
+    let target = document.getElementById(section);
+    if (!target) return false;
+    // a section id sits on its heading's "#" link, which embed mode hides:
+    // align the closest element that is rendered
+    while (target && !target.getClientRects().length) target = target.parentElement;
+    if (!target) return false;
+    const top = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, left: 0, behavior: "instant" });
+    return true;
+  };
+  const settle = () => {
+    if (typeof ResizeObserver === "undefined") return;
+    const resize = new ResizeObserver(() => align());
+    // the body keeps the viewport height; the layout inside it grows
+    [document.body, ...Array.from(document.body.children)].forEach((element) => resize.observe(element));
+    // the user takes over once they scroll themselves
+    const stop = () => {
+      resize.disconnect();
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+    };
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.setTimeout(stop, 4000);
+  };
+  if (align()) {
+    settle();
+    return true;
+  }
+  if (typeof MutationObserver === "undefined") return false;
+  window.scrollTo(0, 0);
+  const observer = new MutationObserver(() => {
+    if (!align()) return;
+    observer.disconnect();
+    settle();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  window.setTimeout(() => observer.disconnect(), 5000);
   return true;
 };
 

@@ -19,7 +19,9 @@ exact file set (`git show --stat fd313f8` = `chore(release): prepare 0.8.0`).
    vue, svelte, examples — mirror the previous release commit), run `npm run sync:examples`, update
    version mentions in READMEs, `npm run build` and `/preflight full`.
 4. **Changelog**: `GITHUB_TOKEN=$(gh auth token) npm run generate-changelog` (replaces `Unreleased` with
-   the dated, tag-linked section). Review the diff.
+   the dated, tag-linked section). Review the diff. Check that the version has an entry in
+   `packages/core/src/app/data/release-notes.js` (the showcase `/release-notes` page; its full lists
+   come from `CHANGELOG.md`), and add one with highlights and screenshots if it is missing.
 5. **Gate** — ask to commit (`chore(release): prepare <version>`), push and open the release PR. Then
    ask again to merge it.
 6. **Gate** — ask to tag and publish: `git tag v<version>` on the merge commit, `git push origin

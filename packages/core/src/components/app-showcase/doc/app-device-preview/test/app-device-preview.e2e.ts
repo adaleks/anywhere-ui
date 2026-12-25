@@ -76,6 +76,42 @@ test.describe("app-device-preview", () => {
     expect(scroll).toBeLessThanOrEqual(0);
   });
 
+  test("section= waits for a demo that app-doc renders later and keeps it aligned", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/data-table?embed=1&anywhere-ui:deviceMode=mobile&section=mobile");
+    // the id sits on the heading's hidden "#" link; the heading is what lines up
+    const headingTop = () =>
+      page.evaluate(() => {
+        const heading = document.getElementById("mobile")?.closest("h2, h3");
+        return heading ? Math.round(heading.getBoundingClientRect().top) : null;
+      });
+    await expect.poll(headingTop).toBe(0);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+    // content above the section grows while the page loads: the section stays in place
+    await page.evaluate(() => {
+      const spacer = document.createElement("div");
+      spacer.style.height = "600px";
+      document.querySelector(".layout-content-inner")!.prepend(spacer);
+    });
+    await expect.poll(headingTop).toBe(0);
+  });
+
+  test("compact shows only the phone, framed even on a narrow screen", async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 900 });
+    await page.goto("/");
+    const phone = page.locator("#landing-phone");
+    await phone.scrollIntoViewIfNeeded();
+    await expect(phone).toHaveAttribute("data-device", "phone");
+    await expect(phone.locator(".device-preview__toolbar")).toHaveCount(0);
+    await expect(phone.locator("iframe")).toHaveAttribute("loading", "lazy");
+    const box = await phone.locator(".device-preview__holder").boundingBox();
+    expect(box!.width).toBeLessThanOrEqual(400);
+    await expect(page.frameLocator("#landing-phone iframe").locator("any-data-table").first()).toBeVisible();
+    // the select button switches the page the phone shows
+    await page.locator("#landing-mobile-pick").getByText("AutoComplete", { exact: true }).click();
+    await expect(phone.locator("iframe")).toHaveAttribute("src", /\/autocomplete\?.*section=mobile/);
+  });
+
   test("the settings panel device mode applies and is remembered", async ({ page }) => {
     await page.goto("/mobile");
     await expect(page.locator("html")).toHaveAttribute("data-any-device-mode", "desktop");

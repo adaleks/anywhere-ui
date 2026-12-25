@@ -4506,6 +4506,11 @@ export namespace Components {
      */
     interface AppDevicePreview {
         /**
+          * Only the phone, without the toolbar, and framed at every width (scaled down instead): the live phone on the home page. The iframe loads lazily.
+          * @default false
+         */
+        "compact": boolean;
+        /**
           * Showcase route to preview, for example `/dropdown`.
           * @default "/mobile"
          */
@@ -12787,6 +12792,11 @@ declare namespace LocalJSX {
      */
     interface AppDevicePreview {
         /**
+          * Only the phone, without the toolbar, and framed at every width (scaled down instead): the live phone on the home page. The iframe loads lazily.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
           * Showcase route to preview, for example `/dropdown`.
           * @default "/mobile"
          */
@@ -14457,6 +14467,7 @@ declare namespace LocalJSX {
     interface AppDevicePreviewAttributes {
         "path": string;
         "section": string;
+        "compact": boolean;
     }
     interface AppDocAttributes {
         "docTitle": string;

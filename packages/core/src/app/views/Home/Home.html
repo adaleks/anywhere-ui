@@ -3,10 +3,11 @@
     <div class="landing-hero__bg" aria-hidden="true"></div>
     <div class="landing-hero__inner">
       <div class="landing-hero__copy">
-        <span class="landing-eyebrow">
-          <i class="iconify" data-icon="fa-brands:github"></i>
-          Open Source
-        </span>
+        <a class="landing-eyebrow landing-eyebrow--link" href="release-notes" data-link>
+          <span class="landing-eyebrow__tag">New in 0.12</span>
+          Mobile everywhere, rendered on the server
+          <i class="iconify" data-icon="fa-solid:arrow-right"></i>
+        </a>
         <h1 class="landing-title">
           Build interfaces<br />
           <span class="landing-title__accent">without limits.</span>
@@ -14,7 +15,8 @@
         <p class="landing-lead">Rich Web Components. Any Framework.</p>
         <p class="landing-description">
           A powerful collection of customizable Web Components built with Stencil — ready for Angular,
-          React, Vue, Svelte and more.
+          React, Vue, Svelte and more, with a touch presentation on phones and server-side rendering
+          in every framework.
         </p>
         <div class="landing-actions">
           <any-button id="landing-explore" label="Explore Components" icon="fa-solid:arrow-right"
@@ -100,34 +102,120 @@
       <span>Framework bindings</span>
     </div>
     <div class="landing-stat">
-      <strong>100%</strong>
-      <span>Open source</span>
+      <strong id="landing-mobile-count">100%</strong>
+      <span>Mobile-ready</span>
+    </div>
+  </section>
+
+  <section class="landing-section landing-news">
+    <div class="landing-news__head">
+      <div>
+        <span class="landing-section__eyebrow">What's new</span>
+        <h2 class="landing-section__title">New in <span id="landing-news-version">0.12</span></h2>
+      </div>
+      <a class="landing-link" href="release-notes" data-link>
+        All release notes <i class="iconify" data-icon="fa-solid:arrow-right"></i>
+      </a>
+    </div>
+    <div class="landing-news__grid" id="landing-news"></div>
+  </section>
+
+  <section class="landing-section landing-mobile">
+    <div class="landing-mobile__copy">
+      <span class="landing-section__eyebrow">Mobile mode</span>
+      <h2 class="landing-section__title">Every component speaks touch.</h2>
+      <p class="landing-description">
+        Set <code>deviceMode</code> once — globally or per component — and menus become action sheets,
+        selects and pickers open bottom sheets you can drag, DataTable turns into stacked cards and
+        AutoComplete searches full screen. The same props, events and Pass Through sections; only
+        the presentation changes.
+      </p>
+      <ul class="landing-checks">
+        <li><i class="iconify" data-icon="fa-solid:check"></i> Bottom sheets with drag to resize, swipe and focus trap</li>
+        <li><i class="iconify" data-icon="fa-solid:check"></i> Touch targets, safe areas and long press built in</li>
+        <li><i class="iconify" data-icon="fa-solid:check"></i> <code>auto</code> follows the device; <code>unstyled</code> drops it all</li>
+      </ul>
+      <any-select-button id="landing-mobile-pick"></any-select-button>
+      <div class="landing-actions">
+        <any-button id="landing-mobile-docs" label="Mobile mode guide" icon="fa-solid:mobile-alt"
+          style-class="any-button-outlined"></any-button>
+      </div>
+    </div>
+    <div class="landing-mobile__phone">
+      <app-device-preview id="landing-phone" compact path="/data-table" section="mobile"></app-device-preview>
+    </div>
+  </section>
+
+  <section class="landing-section landing-ssr">
+    <span class="landing-section__eyebrow">Server-side rendering</span>
+    <h2 class="landing-section__title">Rendered on the server, in every framework.</h2>
+    <p class="landing-description landing-ssr__lead">
+      The components arrive as Declarative Shadow DOM with their styles, so the first paint is
+      complete before any JavaScript runs — and hydration keeps it without a mismatch.
+    </p>
+    <div class="landing-ssr__grid">
+      <div class="landing-ssr__card">
+        <span class="landing-ssr__logo"><i class="iconify" data-icon="simple-icons:nextdotjs"></i></span>
+        <h3>Next.js</h3>
+        <pre class="landing-snippet"><code>import { AnyButton } from
+  "@anywhere-ui/react/next";</code></pre>
+      </div>
+      <div class="landing-ssr__card">
+        <span class="landing-ssr__logo"><i class="iconify" data-icon="simple-icons:nuxtdotjs"></i></span>
+        <h3>Nuxt</h3>
+        <pre class="landing-snippet"><code>export default defineNuxtConfig({
+  modules: ["@anywhere-ui/vue/nuxt"],
+});</code></pre>
+      </div>
+      <div class="landing-ssr__card">
+        <span class="landing-ssr__logo"><i class="iconify" data-icon="fa-brands:angular"></i></span>
+        <h3>Angular SSR</h3>
+        <pre class="landing-snippet"><code>providers: [
+  provideAnywhereUIServerRendering(),
+]</code></pre>
+      </div>
+      <div class="landing-ssr__card">
+        <span class="landing-ssr__logo"><i class="iconify" data-icon="simple-icons:svelte"></i></span>
+        <h3>SvelteKit</h3>
+        <pre class="landing-snippet"><code>export { handleAnywhereUI as handle }
+  from "@anywhere-ui/svelte/kit";</code></pre>
+      </div>
     </div>
   </section>
 
   <section class="landing-section landing-why">
     <span class="landing-section__eyebrow">Why AnywhereUI?</span>
     <h2 class="landing-section__title">A modern UI library for modern developers</h2>
-    <div class="landing-features">
+    <div class="landing-features landing-features--six">
       <div class="landing-feature">
         <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:bolt"></i></span>
         <h3>Framework Agnostic</h3>
-        <p>One set of Web Components for Angular, React, Vue, Svelte and more.</p>
+        <p>One set of Web Components for Angular, React, Vue, Svelte and plain HTML.</p>
       </div>
       <div class="landing-feature">
-        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:gem"></i></span>
-        <h3>Rich Components</h3>
-        <p>Advanced functionality out of the box, from dropdowns to virtual lists.</p>
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:mobile-alt"></i></span>
+        <h3>Mobile-ready</h3>
+        <p>Every component has a touch presentation: sheets, stacked cards, touch targets and safe areas.</p>
+      </div>
+      <div class="landing-feature">
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:server"></i></span>
+        <h3>Server-side Rendering</h3>
+        <p>Declarative Shadow DOM in Next.js, Nuxt, Angular SSR and SvelteKit, hydrated without mismatches.</p>
+      </div>
+      <div class="landing-feature">
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:clipboard-check"></i></span>
+        <h3>Native Forms</h3>
+        <p>Form-associated controls submit with FormData and share invalid, helperText and required.</p>
+      </div>
+      <div class="landing-feature">
+        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:universal-access"></i></span>
+        <h3>Accessible</h3>
+        <p>Keyboard support, ARIA roles and focus management, tested in real browsers.</p>
       </div>
       <div class="landing-feature">
         <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:palette"></i></span>
         <h3>Customizable</h3>
-        <p>Powerful theming with CSS variables and shadow parts.</p>
-      </div>
-      <div class="landing-feature">
-        <span class="landing-feature__icon"><i class="iconify" data-icon="fa-solid:code"></i></span>
-        <h3>Developer Friendly</h3>
-        <p>TypeScript, great docs and a predictable API.</p>
+        <p>Eight themes, CSS tokens, shadow parts, Pass Through and an unstyled mode.</p>
       </div>
     </div>
   </section>
@@ -142,11 +230,12 @@
     </div>
     <div class="landing-gallery__grid">
       <div class="landing-gallery__card">
-        <div class="landing-mini">
+        <div class="landing-mini landing-mini--column">
+          <any-autocomplete id="landing-mini-ac" multiple placeholder="Frameworks"></any-autocomplete>
           <any-checkbox label="Accept terms" checked="true"></any-checkbox>
         </div>
         <h3>Form Components</h3>
-        <p>Checkbox, Input, Dropdown</p>
+        <p>AutoComplete, Checkbox, DatePicker</p>
       </div>
       <div class="landing-gallery__card">
         <div class="landing-mini landing-mini--column">
@@ -287,7 +376,7 @@ defineCustomElements();</code></pre>
       <div class="landing-footer__links">
         <a href="setup" data-link>Documentation</a>
         <a href="https://github.com/adaleks/anywhere-ui" target="_blank">GitHub</a>
-        <a href="https://github.com/adaleks/anywhere-ui/blob/main/CHANGELOG.md" target="_blank">Changelog</a>
+        <a href="release-notes" data-link>Release notes</a>
       </div>
     </div>
   </footer>

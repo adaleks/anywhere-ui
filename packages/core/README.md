@@ -25,6 +25,10 @@ npm install @anywhere-ui/core
 
 - Small, lazily loaded Web Components with no framework runtime
 - 37 production components: forms, AutoComplete, SelectButton, ToggleButton, Slider, Tag, Chip, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation and messages
+- Mobile mode for every component: bottom and action sheets, stacked DataTable cards, full-screen search,
+  touch targets and safe areas
+- Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
+- Form-associated controls that submit with `FormData`
 - Shared overlay engine with automatic positioning, flip and open/close animations
 - Controlled overlays with `isOpened`/`visible` state plus `open()` and `close()` methods
 - Inputs themed through `--inputBgColor`, `--inputBorder`, `--inputPadding`, `--inputFocusBorderColor` and `--inputIconColor`
@@ -192,6 +196,29 @@ page, including the `dist/components` build the React, Angular and Svelte bindin
 `toast.show(message)` renders the message in every `<any-toast>` on the page that has no `group`; a
 second renderer (a different position, a mobile presentation) gets a `group`, and messages shown with
 `toast.show({ group, … })` or through that element's `show()` go only to it.
+
+## Mobile mode
+
+Every component renders a desktop or a touch presentation, chosen by `deviceMode`:
+
+- `desktop` (the default until 1.0.0) and `mobile` force one presentation;
+- `auto` is mobile up to `mobileBreakpoint` (768px) and on touch-only devices, and follows resizes live.
+
+```ts
+import { setupConfig, setDeviceMode, setMobileBreakpoint } from "@anywhere-ui/core";
+
+setupConfig({ deviceMode: "auto", mobileBreakpoint: 768 });
+setDeviceMode("mobile"); // at runtime
+setMobileBreakpoint(1024);
+```
+
+A component's own `device-mode` attribute wins over the global value, and components inside it (a dialog's
+buttons and inputs) inherit it. The resolved mode is exposed as `data-any-device-mode` on `<html>` and on each
+host, and as `state.deviceMode` in Pass Through. In mobile mode anchored panels become bottom sheets (drag to
+resize, swipe, Escape and the backdrop dismiss, focus trap and scroll lock), menus become action sheets and
+DataTable becomes stacked cards (`mobileLayout="scroll"` keeps the table). The sheets have their own Pass
+Through sections, sizes come from the mobile tokens and `unstyled` drops the mobile styles too. The
+[Mobile Mode guide](https://adaleks.github.io/anywhere-ui-showcase-production/mobile) has a live device preview of every component.
 
 ## Pass Through and unstyled
 
