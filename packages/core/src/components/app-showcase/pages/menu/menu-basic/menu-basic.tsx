@@ -11,14 +11,14 @@ export class MenuBasic {
   @State() selected = "No item selected";
 
   private readonly items: MenuItem[] = [
-    { label: "New file", icon: "text:▤" },
+    { label: "New file", icon: "fa-solid:file" },
     {
       label: "Open recent",
-      icon: "text:↺",
+      icon: "fa-solid:history",
       items: [{ label: "Project A" }, { label: "Project B" }],
     },
     { separator: true },
-    { label: "Settings", icon: "text:⚙" },
+    { label: "Settings", icon: "fa-solid:cog" },
     { label: "Disabled", disabled: true },
   ];
 
@@ -28,6 +28,18 @@ export class MenuBasic {
   <any-menu></any-menu>
 </div>`,
     javascript: `const menu = document.querySelector("any-menu");
+
+menu.items = [
+  { label: "New file", icon: "fa-solid:file" },
+  {
+    label: "Open recent",
+    icon: "fa-solid:history",
+    items: [{ label: "Project A" }, { label: "Project B" }],
+  },
+  { separator: true },
+  { label: "Settings", icon: "fa-solid:cog" },
+  { label: "Disabled", disabled: true },
+];
 
 menu.addEventListener("aOnItemSelect", (event) => {
   console.log("selected:", event.detail.item.label);
