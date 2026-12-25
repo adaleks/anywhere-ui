@@ -1,7 +1,7 @@
 {
   "name": "@anywhere-ui/ssr-next",
   "private": true,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Next.js (App Router) smoke app for AnywhereUI server-side rendering",
   "scripts": {
     "build": "next build",
