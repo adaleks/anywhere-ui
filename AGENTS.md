@@ -131,9 +131,8 @@ This also applies to small or generated changes (changelog refreshes, version bu
   `src/assets/images/release-notes/<name>-light.webp` / `-dark.webp` (1600×1000, showcase-only, not
   in the npm package). The home page's "New in" strip shows the first four highlights of the newest
   curated version. `app-doc/test/release-notes.spec.ts` covers these cases.
-- `0.11.0` is released (tag `v0.11.0`, all packages on npm `latest`). The next release is `0.12.0`
-  (mobile rollout continued, output target upgrades and SSR); 1.0.0 freezes the API and makes
-  `deviceMode: "auto"` the default.
+- `0.12.0` is released (tag `v0.12.0`, all packages on npm `latest`). The next release is `1.0.0`
+  (API freeze and `deviceMode: "auto"` as the default).
 - GitHub release titles use the `AnywhereUI <version>` form (for example `AnywhereUI 0.9.0`), not the raw tag.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
