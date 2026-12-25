@@ -118,14 +118,19 @@ This also applies to small or generated changes (changelog refreshes, version bu
   the tag, commit `CHANGELOG.md` and `gh release create`.
 - Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
   version follow `@anywhere-ui/core`.
-- The showcase **release notes** page (`/release-notes`, `src/app/views/ReleaseNotes/`) joins the
-  curated highlights in `src/app/data/release-notes.js` (title, summary, highlights with an icon, a
-  link and optional media) with the full feature/fix lists it parses from `CHANGELOG.md`, which the
-  showcase build copies into `www`. `## [Unreleased]` belongs to the newest highlighted version that
-  the changelog does not list yet (shown as "Upcoming"). Every release adds its entry there;
-  screenshots are `src/assets/images/release-notes/<name>-light.webp` / `-dark.webp` (1600×1000,
-  showcase-only, not in the npm package). The home page's "New in" strip shows the first four
-  highlights of the newest entry.
+- The showcase **release notes** page (`/release-notes`, `src/app/views/ReleaseNotes/`) follows
+  `CHANGELOG.md`, which the showcase build copies into `www`: every version in the changelog is
+  listed with its features and fixes, so refreshing the changelog (`changelog:unreleased` while
+  working, `generate-changelog` at the release) and deploying is all the upkeep it needs. The story
+  of a release (title, summary, highlights with an icon, a link and optional media) comes from
+  `src/app/data/release-notes.js`, newest first; a version without an entry still shows, with
+  "AnywhereUI X" and a summary counted from its changes. `## [Unreleased]` belongs to the oldest
+  curated version the changelog does not list yet ("Upcoming"), or shows as "Next" without one.
+  `npm run audit:showcase` fails when the version in `packages/core/package.json` has no entry, so
+  the release PR adds it (with the version bump); screenshots are
+  `src/assets/images/release-notes/<name>-light.webp` / `-dark.webp` (1600×1000, showcase-only, not
+  in the npm package). The home page's "New in" strip shows the first four highlights of the newest
+  curated version. `app-doc/test/release-notes.spec.ts` covers these cases.
 - `0.11.0` is released (tag `v0.11.0`, all packages on npm `latest`). The next release is `0.12.0`
   (mobile rollout continued, output target upgrades and SSR); 1.0.0 freezes the API and makes
   `deviceMode: "auto"` the default.
