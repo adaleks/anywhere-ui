@@ -1,8 +1,21 @@
 // Curated highlights for the showcase release notes (/release-notes).
-// The complete list of features and fixes of every version is read from
-// CHANGELOG.md (copied next to the showcase), so only the story of a release
-// lives here. Images are in assets/images/release-notes as `<image>-light.webp`
-// and `<image>-dark.webp`; `media.type` "ssr" and "forms" are drawn in HTML.
+// The versions and the complete list of features and fixes come from
+// CHANGELOG.md (copied next to the showcase): a version without an entry here
+// is still listed, with a generated title and summary. Only the story of a
+// release lives here, newest first; `npm run audit:showcase` fails when the
+// version in packages/core/package.json has no entry. Images are in
+// assets/images/release-notes as `<image>-light.webp` and `<image>-dark.webp`;
+// `media.type` "ssr" and "forms" are drawn in HTML.
+
+/** Sorts "x.y.z" versions newest first. */
+export const compareVersions = (a, b) => {
+  const left = a.split(".").map(Number);
+  const right = b.split(".").map(Number);
+  for (let index = 0; index < 3; index++) {
+    if ((right[index] || 0) !== (left[index] || 0)) return (right[index] || 0) - (left[index] || 0);
+  }
+  return 0;
+};
 
 export const RELEASE_HIGHLIGHTS = [
   {

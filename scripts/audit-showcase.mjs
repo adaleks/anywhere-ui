@@ -8,6 +8,7 @@ import { COMPONENTS } from "../packages/core/src/app/data/components-meta.js";
 import { SECTIONS } from "../packages/examples/shared/sections.js";
 import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
+import { RELEASE_HIGHLIGHTS, compareVersions } from "../packages/core/src/app/data/release-notes.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -151,11 +152,46 @@ if (SECTIONS.length !== COMPONENTS.length) {
   );
 }
 
+// Release notes (/release-notes): the versions and their changes come from
+// CHANGELOG.md, the story of each release from release-notes.js. The version
+// being prepared (packages/core/package.json, bumped in the release PR) needs
+// its story, so a release cannot ship with a bare entry.
+const coreVersion = JSON.parse(read("packages/core/package.json")).version;
+const curatedVersions = RELEASE_HIGHLIGHTS.map((release) => release.version);
+if (!curatedVersions.includes(coreVersion)) {
+  problems.push(
+    `release notes: packages/core is ${coreVersion}, but src/app/data/release-notes.js has no entry for it`
+  );
+}
+if (new Set(curatedVersions).size !== curatedVersions.length) {
+  problems.push("release notes: a version is listed twice in src/app/data/release-notes.js");
+}
+if ([...curatedVersions].sort(compareVersions).join() !== curatedVersions.join()) {
+  problems.push("release notes: src/app/data/release-notes.js must list the versions newest first");
+}
+for (const release of RELEASE_HIGHLIGHTS) {
+  if (!release.title || !release.summary) {
+    problems.push(`release notes ${release.version}: title and summary are required`);
+  }
+  for (const highlight of release.highlights ?? []) {
+    if (!highlight.icon || !highlight.title || !highlight.text) {
+      problems.push(`release notes ${release.version}: "${highlight.title}" needs an icon, a title and a text`);
+    }
+    if (highlight.media?.type === "image") {
+      for (const theme of ["light", "dark"]) {
+        const image = `packages/core/src/assets/images/release-notes/${highlight.media.image}-${theme}.webp`;
+        if (!existsSync(join(root, image))) problems.push(`release notes ${release.version}: missing ${image}`);
+      }
+      if (!highlight.media.alt) problems.push(`release notes ${release.version}: "${highlight.title}" image needs alt text`);
+    }
+  }
+}
+
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
 
 console.log(
-  `[showcase] OK: ${COMPONENTS.length} components, ${SECTIONS.length} example sections, ${audited.length} audited pages`
+  `[showcase] OK: ${COMPONENTS.length} components, ${SECTIONS.length} example sections, ${audited.length} audited pages, release notes for ${RELEASE_HIGHLIGHTS.length} versions`
 );

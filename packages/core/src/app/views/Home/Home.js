@@ -1,7 +1,7 @@
 import AbstractView from "../AbstractView.js";
 import { COMPONENTS } from "../../data/components-meta.js";
 import { MOBILE_SUPPORT } from "../../data/mobile-support.js";
-import { RELEASE_HIGHLIGHTS } from "../../data/release-notes.js";
+import { RELEASE_HIGHLIGHTS, compareVersions } from "../../data/release-notes.js";
 import { appUrl, navigate } from "../../navigation.js";
 
 /** Pages the live phone on the home page can show (their "mobile" section). */
@@ -138,7 +138,10 @@ export default class extends AbstractView {
   /** The newest release's highlights, from the same data as /release-notes. */
   renderNews() {
     const host = document.querySelector("#landing-news");
-    const latest = RELEASE_HIGHLIGHTS[0];
+    // the newest curated version with highlights
+    const latest = [...RELEASE_HIGHLIGHTS]
+      .filter((release) => release.highlights?.length)
+      .sort((a, b) => compareVersions(a.version, b.version))[0];
     if (!host || !latest?.highlights) return;
     const versionLabel = document.querySelector("#landing-news-version");
     if (versionLabel) versionLabel.textContent = latest.version.replace(/\.0$/, "");

@@ -1,5 +1,5 @@
 import AbstractView from "../AbstractView.js";
-import { RELEASE_HIGHLIGHTS } from "../../data/release-notes.js";
+import { RELEASE_HIGHLIGHTS, compareVersions } from "../../data/release-notes.js";
 import { appUrl } from "../../navigation.js";
 
 const REPO = "https://github.com/adaleks/anywhere-ui";
@@ -46,20 +46,62 @@ export const parseChangelog = (markdown) => {
   return versions;
 };
 
-/** Curated highlights joined with the changelog; Unreleased goes to the newest unlisted version. */
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+
+/** A summary for a version without curated highlights, from its changelog groups. */
+const summarize = (groups) => {
+  const count = (pattern) =>
+    groups.filter((group) => pattern.test(group.title)).reduce((total, group) => total + group.items.length, 0);
+  const parts = [
+    plural(count(/feature|enhancement/i), "new feature or enhancement", "new features and enhancements"),
+    plural(count(/fix|bug/i), "fix", "fixes"),
+    plural(count(/doc/i), "documentation change", "documentation changes"),
+  ].filter((part) => !part.startsWith("0 "));
+  if (!parts.length) return "";
+  const last = parts.pop();
+  return `${parts.length ? `${parts.join(", ")} and ${last}` : last}.`;
+};
+
+/**
+ * The releases to show, newest first. CHANGELOG.md decides which versions
+ * exist; the curated highlights add the story. `## [Unreleased]` belongs to the
+ * oldest curated version the changelog does not list yet (the next one), or
+ * shows as "Next" when there is none; a curated version further ahead is
+ * listed as upcoming without changes.
+ */
 export const mergeReleases = (highlights, changelog) => {
-  const unreleased = changelog.find((entry) => entry.version === null);
-  let unreleasedUsed = false;
-  return highlights.map((release) => {
-    let entry = changelog.find((candidate) => candidate.version === release.version);
-    let upcoming = false;
-    if (!entry && unreleased && !unreleasedUsed) {
-      entry = unreleased;
-      unreleasedUsed = true;
-      upcoming = true;
-    }
-    return { ...release, date: entry?.date ?? null, groups: entry?.groups ?? [], upcoming, released: !!entry && !upcoming };
-  });
+  const curated = new Map(highlights.map((release) => [release.version, release]));
+  const listed = new Set(changelog.filter((entry) => entry.version).map((entry) => entry.version));
+  const unreleased = changelog.find(
+    (entry) => entry.version === null && entry.groups.some((group) => group.items.length)
+  );
+  const pending = highlights.map((release) => release.version).filter((version) => !listed.has(version));
+  pending.sort(compareVersions);
+
+  const release = (version, entry, upcoming) => {
+    const story = (version && curated.get(version)) || {};
+    const groups = entry?.groups ?? [];
+    return {
+      title: version ? `AnywhereUI ${version}` : "The next release",
+      summary: summarize(groups),
+      ...story,
+      version,
+      date: upcoming ? null : entry?.date ?? null,
+      groups,
+      upcoming,
+      released: !upcoming,
+    };
+  };
+
+  const upcoming = pending.map((version, index) =>
+    release(version, index === pending.length - 1 ? unreleased : null, true)
+  );
+  if (unreleased && !pending.length) upcoming.push(release(null, unreleased, true));
+  const released = changelog
+    .filter((entry) => entry.version)
+    .sort((a, b) => compareVersions(a.version, b.version))
+    .map((entry) => release(entry.version, entry, false));
+  return [...upcoming, ...released];
 };
 
 const imageMedia = (media) => {
@@ -157,6 +199,8 @@ const renderGroups = (release) => {
     </details>`;
 };
 
+const versionLabel = (release) => (release.version ? `v${release.version}` : "Next");
+
 const renderRelease = (release, index, latest) => {
   const tag = release.upcoming ? "Upcoming" : index === latest ? "Latest" : "";
   const date = release.upcoming ? "Coming soon" : release.date ?? "";
@@ -166,12 +210,12 @@ const renderRelease = (release, index, latest) => {
       <div class="rn-release__marker" aria-hidden="true"><span></span></div>
       <header class="rn-release__head">
         <div class="rn-release__meta">
-          <span class="rn-version">v${release.version}</span>
+          <span class="rn-version">${versionLabel(release)}</span>
           ${tag ? `<span class="rn-badge rn-badge--${tag.toLowerCase()}">${tag}</span>` : ""}
           ${date ? `<time>${escapeHtml(date)}</time>` : ""}
         </div>
         <h2>${escapeHtml(release.title)}</h2>
-        <p class="rn-release__summary">${inline(release.summary)}</p>
+        ${release.summary ? `<p class="rn-release__summary">${inline(release.summary)}</p>` : ""}
         <a class="rn-link rn-link--muted" href="${github}" target="_blank" rel="noopener">
           ${release.released ? "GitHub release" : "Changelog"} <i class="iconify" data-icon="fa-solid:external-link-alt"></i>
         </a>
@@ -185,12 +229,15 @@ const renderRelease = (release, index, latest) => {
     </section>`;
 };
 
-const versionId = (release) => `v${release.version.replace(/\./g, "-")}`;
+const versionId = (release) => (release.version ? `v${release.version.replace(/\./g, "-")}` : "unreleased");
 
-const renderVersionLink = (release, index, latest) => {
-  const note = release.upcoming ? "soon" : index === latest ? "latest" : release.date?.replace(/ \d{4}$/, "") ?? "";
+/** The list note: "soon", "latest", "19 Dec" in the year of the latest release, "Feb 2022" before it. */
+const renderVersionLink = (release, index, latest, latestYear) => {
+  const [day, month, year] = (release.date ?? "").split(" ");
+  const date = !year ? "" : year === latestYear ? `${day} ${month}` : `${month} ${year}`;
+  const note = release.upcoming ? "soon" : index === latest ? "latest" : date;
   return `<a href="#${versionId(release)}" data-version="${versionId(release)}">
-      <span class="rn-versions__name">v${release.version}</span>
+      <span class="rn-versions__name">${versionLabel(release)}</span>
       ${note ? `<span class="rn-versions__note">${escapeHtml(note)}</span>` : ""}
     </a>`;
 };
@@ -300,7 +347,7 @@ export default class extends AbstractView {
     const latest = releases.findIndex((release) => release.released);
     timeline.innerHTML = releases.map((release, index) => renderRelease(release, index, latest)).join("");
     document.querySelector("#rn-versions").innerHTML = releases
-      .map((release, index) => renderVersionLink(release, index, latest))
+      .map((release, index) => renderVersionLink(release, index, latest, releases[latest]?.date?.split(" ")[2]))
       .join("");
     setupVersionNav(document.querySelector(".release-notes"));
   }
