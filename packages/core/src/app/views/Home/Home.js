@@ -1,6 +1,19 @@
 import AbstractView from "../AbstractView.js";
 import { COMPONENTS } from "../../data/components-meta.js";
-import { navigate } from "../../navigation.js";
+import { MOBILE_SUPPORT } from "../../data/mobile-support.js";
+import { RELEASE_HIGHLIGHTS } from "../../data/release-notes.js";
+import { appUrl, navigate } from "../../navigation.js";
+
+/** Pages the live phone on the home page can show (their "mobile" section). */
+const PHONE_PAGES = [
+  { label: "DataTable", value: "/data-table" },
+  { label: "AutoComplete", value: "/autocomplete" },
+  { label: "ContextMenu", value: "/contextmenu" },
+  { label: "DatePicker", value: "/date-picker" },
+];
+
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 
 export default class extends AbstractView {
   constructor(params) {
@@ -13,6 +26,15 @@ export default class extends AbstractView {
     if (componentCount) {
       componentCount.textContent = String(COMPONENTS.length);
     }
+
+    const mobileCount = document.querySelector("#landing-mobile-count");
+    if (mobileCount && MOBILE_SUPPORT.length) {
+      const supported = MOBILE_SUPPORT.filter((entry) => entry.status === "supported").length;
+      mobileCount.textContent = `${Math.round((supported / MOBILE_SUPPORT.length) * 100)}%`;
+    }
+
+    this.renderNews();
+    this.setupPhone();
 
     const version = document.querySelector("#any-ui-version");
     const landingVersion = document.querySelector(".landing-version");
@@ -71,6 +93,18 @@ export default class extends AbstractView {
       dropdown.anyStyle = { width: "100%" };
     }
 
+    const miniAutocomplete = document.querySelector("#landing-mini-ac");
+    if (miniAutocomplete) {
+      miniAutocomplete.options = [
+        { label: "Angular", value: "angular" },
+        { label: "React", value: "react" },
+        { label: "Svelte", value: "svelte" },
+        { label: "Vue", value: "vue" },
+      ];
+      miniAutocomplete.value = ["react", "svelte"];
+      miniAutocomplete.anyStyle = { width: "100%" };
+    }
+
     const toggle = document.querySelector("#landing-switch");
     if (toggle) {
       toggle.checked = true;
@@ -79,7 +113,7 @@ export default class extends AbstractView {
     // Reveal the sections as they scroll into view.
     const reveals = Array.from(
       document.querySelectorAll(
-        ".landing-section, .landing-feature, .landing-gallery__card, .landing-stats, .landing-footer"
+        ".landing-section, .landing-feature, .landing-gallery__card, .landing-news__card, .landing-ssr__card, .landing-stats, .landing-footer"
       )
     );
     reveals.forEach((element) => element.classList.add("reveal"));
@@ -99,6 +133,44 @@ export default class extends AbstractView {
     } else {
       reveals.forEach((element) => element.classList.add("is-visible"));
     }
+  }
+
+  /** The newest release's highlights, from the same data as /release-notes. */
+  renderNews() {
+    const host = document.querySelector("#landing-news");
+    const latest = RELEASE_HIGHLIGHTS[0];
+    if (!host || !latest?.highlights) return;
+    const versionLabel = document.querySelector("#landing-news-version");
+    if (versionLabel) versionLabel.textContent = latest.version.replace(/\.0$/, "");
+    host.innerHTML = latest.highlights
+      .slice(0, 4)
+      .map(
+        (highlight) => `
+        <a class="landing-news__card" href="${appUrl(highlight.link?.href ?? "release-notes")}" data-link>
+          <span class="landing-feature__icon"><i class="iconify" data-icon="${highlight.icon}"></i></span>
+          <h3>${escapeHtml(highlight.title)}</h3>
+          <p>${escapeHtml(highlight.text.replace(/`/g, ""))}</p>
+          <span class="landing-link">${escapeHtml(highlight.link?.label ?? "Release notes")}
+            <i class="iconify" data-icon="fa-solid:arrow-right"></i></span>
+        </a>`
+      )
+      .join("");
+  }
+
+  /** The live phone: a select button switches the page it shows. */
+  setupPhone() {
+    const phone = document.querySelector("#landing-phone");
+    const pick = document.querySelector("#landing-mobile-pick");
+    if (pick) {
+      pick.options = PHONE_PAGES;
+      pick.value = phone?.getAttribute("path") ?? PHONE_PAGES[0].value;
+      pick.addEventListener("valueChange", (event) => {
+        if (phone && event.detail?.value) phone.path = event.detail.value;
+      });
+    }
+    document
+      .querySelector("#landing-mobile-docs")
+      ?.addEventListener("aOnClick", () => navigate("mobile"));
   }
 
   async getHtml() {

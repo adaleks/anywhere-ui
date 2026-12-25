@@ -1,0 +1,151 @@
+// Curated highlights for the showcase release notes (/release-notes).
+// The complete list of features and fixes of every version is read from
+// CHANGELOG.md (copied next to the showcase), so only the story of a release
+// lives here. Images are in assets/images/release-notes as `<image>-light.webp`
+// and `<image>-dark.webp`; `media.type` "ssr" and "forms" are drawn in HTML.
+
+export const RELEASE_HIGHLIGHTS = [
+  {
+    version: "0.12.0",
+    title: "Mobile everywhere, rendered on the server",
+    summary:
+      "The mobile rollout is complete: every component has a touch presentation. All four bindings render on the server, and form controls submit like native inputs.",
+    highlights: [
+      {
+        icon: "fa-solid:mobile-alt",
+        title: "Every component speaks mobile",
+        text: "Menus, ContextMenu and Menubar open as action sheets; DataTable becomes stacked cards with sort, filters and the column chooser in bottom sheets; Tree, TabView, Accordion, Toast and the rest follow the same touch tokens, safe areas and sheets.",
+        link: { label: "Mobile Mode", href: "mobile" },
+        media: { type: "image", image: "mobile-sheets", alt: "Phones showing DataTable stacked cards and a ContextMenu action sheet" },
+      },
+      {
+        icon: "fa-solid:server",
+        title: "Server-side rendering in every framework",
+        text: "Next.js, Nuxt, Angular SSR and SvelteKit send the components as Declarative Shadow DOM with their styles, so the page looks right before any JavaScript runs, and hydrate without mismatches.",
+        link: { label: "Get Started", href: "setup" },
+        media: { type: "ssr" },
+      },
+      {
+        icon: "fa-solid:tags",
+        title: "AutoComplete with chips",
+        text: "multiple turns the chosen options into removable chips with full keyboard support, a dropdown button lists the suggestions without typing, and the mobile full-screen search keeps the chips above the list.",
+        link: { label: "AutoComplete", href: "autocomplete" },
+        media: { type: "image", image: "autocomplete-chips", alt: "AutoComplete with chips and the suggestion list open" },
+      },
+      {
+        icon: "fa-solid:clipboard-check",
+        title: "Forms that just submit",
+        text: "Inputs, selects, switches and pickers are form-associated custom elements: a plain <form> and new FormData() see their values, disabled controls are left out.",
+        link: { label: "Documentation", href: "documentation" },
+        media: { type: "forms" },
+      },
+      {
+        icon: "fa-brands:react",
+        title: "Current output targets, React 19 without wrappers",
+        text: "Stencil output targets and the frameworks are up to date, and React 19 apps can use the any-* tags directly with typed JSX.",
+      },
+      {
+        icon: "fa-solid:stopwatch",
+        title: "Timing bugs caught before main",
+        text: "Pull requests repeat the e2e tests they touch and run them with slowed animation frames, which exposed and fixed a series of focus and overlay races.",
+      },
+    ],
+  },
+  {
+    version: "0.11.0",
+    title: "Mobile mode for form controls",
+    summary:
+      "Checkboxes, switches, sliders and pickers get their touch presentation, the sheets learn to resize, and Angular goes standalone.",
+    highlights: [
+      {
+        icon: "fa-solid:calendar-alt",
+        title: "Bottom sheets for pickers",
+        text: "DatePicker, Listbox and MultiSelect open as bottom sheets you can drag between the content and the full height; AutoComplete searches full screen.",
+        link: { label: "DatePicker", href: "date-picker" },
+        media: { type: "image", image: "datepicker-sheet", alt: "DatePicker in a mobile bottom sheet" },
+      },
+      {
+        icon: "fa-brands:angular",
+        title: "Standalone Angular",
+        text: "Standalone wrappers, provideAnywhereUI(), zoneless apps and Signal Forms.",
+      },
+    ],
+  },
+  {
+    version: "0.10.0",
+    title: "DataTable grows up, mobile mode begins",
+    summary:
+      "Lazy data, editing, virtual scrolling and pinned columns for DataTable, plus the foundation of the mobile mode.",
+    highlights: [
+      {
+        icon: "fa-solid:table",
+        title: "A complete DataTable",
+        text: "Lazy and controlled data, multi-sort, range filters, selection, grouping, row reorder, column resize and pinning, inline editing, virtual scrolling and CSV export.",
+        link: { label: "DataTable", href: "data-table" },
+        media: { type: "image", image: "datatable", alt: "DataTable with sorting, filters and selection" },
+      },
+      {
+        icon: "fa-solid:mobile-alt",
+        title: "The mobile foundation",
+        text: "deviceMode (auto, mobile, desktop), touch tokens, bottom sheets and the device preview in the showcase.",
+      },
+    ],
+  },
+  {
+    version: "0.9.0",
+    title: "New form controls",
+    summary: "AutoComplete, SelectButton, ToggleButton, Slider, Tag and Chip, with validation states across every input.",
+    highlights: [
+      {
+        icon: "fa-solid:sliders-h",
+        title: "More ways to pick a value",
+        text: "AutoComplete, SelectButton, ToggleButton and Slider, plus Tag and Chip for statuses and selections, and helper and error text on every input.",
+        link: { label: "Components", href: "components" },
+        media: { type: "image", image: "form-controls", alt: "SelectButton, Slider, Tags and Chips" },
+      },
+    ],
+  },
+  {
+    version: "0.8.0",
+    title: "Data and structure",
+    summary: "Paginator, DataTable, DatePicker, Tree, Accordion, ConfirmDialog, Skeleton and ProgressBar.",
+    highlights: [
+      {
+        icon: "fa-solid:sitemap",
+        title: "Trees, tables and dates",
+        text: "The first DataTable and DatePicker, a Tree, Accordion panels and loading states with Skeleton and ProgressBar.",
+        link: { label: "Tree", href: "tree" },
+        media: { type: "image", image: "tree-accordion", alt: "Tree and Accordion" },
+      },
+    ],
+  },
+  {
+    version: "0.7.0",
+    title: "Overlays and navigation",
+    summary: "A shared overlay engine with Dialog, Drawer, Tooltip, Popover, menus and Toast.",
+    highlights: [
+      {
+        icon: "fa-solid:layer-group",
+        title: "One overlay engine",
+        text: "Positioning, flipping, focus and Escape handling shared by Dialog, Drawer, Tooltip, Popover, Menu, Menubar, Breadcrumb, ContextMenu and Toast.",
+        link: { label: "Dialog", href: "dialog" },
+        media: { type: "image", image: "overlays", alt: "A Dialog and a Menu" },
+      },
+    ],
+  },
+  {
+    version: "0.6.0",
+    title: "Svelte and the examples playground",
+    summary: "Svelte on the showcase, every prop and event in the examples, and automated interaction checks.",
+  },
+  {
+    version: "0.5.0",
+    title: "Pass Through and unstyled mode",
+    summary: "Style every section of every component with the pt API, or start from a blank unstyled component.",
+  },
+  {
+    version: "0.4.0",
+    title: "MultiSelect",
+    summary: "MultiSelect, with filtering and multiple selection in Listbox.",
+  },
+];

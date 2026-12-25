@@ -118,6 +118,14 @@ This also applies to small or generated changes (changelog refreshes, version bu
   the tag, commit `CHANGELOG.md` and `gh release create`.
 - Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
   version follow `@anywhere-ui/core`.
+- The showcase **release notes** page (`/release-notes`, `src/app/views/ReleaseNotes/`) joins the
+  curated highlights in `src/app/data/release-notes.js` (title, summary, highlights with an icon, a
+  link and optional media) with the full feature/fix lists it parses from `CHANGELOG.md`, which the
+  showcase build copies into `www`. `## [Unreleased]` belongs to the newest highlighted version that
+  the changelog does not list yet (shown as "Upcoming"). Every release adds its entry there;
+  screenshots are `src/assets/images/release-notes/<name>-light.webp` / `-dark.webp` (1600×1000,
+  showcase-only, not in the npm package). The home page's "New in" strip shows the first four
+  highlights of the newest entry.
 - `0.11.0` is released (tag `v0.11.0`, all packages on npm `latest`). The next release is `0.12.0`
   (mobile rollout continued, output target upgrades and SSR); 1.0.0 freezes the API and makes
   `deviceMode: "auto"` the default.
@@ -199,7 +207,10 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   frame (`?embed=1` hides the showcase chrome, `section=` scrolls to a demo, `safe-*` sets
   `--anySafeArea*`; the frame raises `mobileBreakpoint` so `auto` behaves like on a touch device). It is
   the "Mobile" tab of every `supported` component and the gallery on `/mobile`; the settings panel's
-  Device mode (`anywhereDeviceMode` in localStorage) switches the whole showcase.
+  Device mode (`anywhereDeviceMode` in localStorage) switches the whole showcase. `compact` drops the
+  toolbar, keeps the frame at every width and loads the iframe lazily (the live phone on the home
+  page). `section=` waits for a demo section that `app-doc` renders after the view and keeps it
+  aligned while the page above it grows.
 - **Mobile e2e tests** are `test/<name>.mobile.e2e.ts`; Playwright runs them only in the `mobile`
   project (Pixel 7 emulation: touch, `isMobile`, 412px) and every other `*.e2e.ts` only in `desktop`.
 - **Server-side rendering**: `@anywhere-ui/core/hydrate` (`renderToString`) runs every component on the

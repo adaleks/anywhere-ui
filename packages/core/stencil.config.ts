@@ -116,6 +116,8 @@ export const showcaseOutputTarget = {
     { src: "app" },
     { src: "docs/SHOWCASE_README.md", dest: "README.md" },
     { src: "docs/SHOWCASE_LICENSE", dest: "LICENSE" },
+    // read by the release notes page (/release-notes)
+    { src: "../../../CHANGELOG.md", dest: "CHANGELOG.md" },
     {
       src: "../../../node_modules/@anywhere-ui/flex/anywhere-flex.css",
       dest: "assets/css/anywhere-flex.css",

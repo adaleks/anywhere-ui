@@ -78,6 +78,12 @@ export class AppDevicePreview {
   /** Id of the section to scroll to inside the preview. */
   @Prop() section?: string;
 
+  /**
+   * Only the phone, without the toolbar, and framed at every width (scaled
+   * down instead): the live phone on the home page. The iframe loads lazily.
+   */
+  @Prop() compact: boolean = false;
+
   @State() device: PreviewDevice = "phone";
   @State() orientation: PreviewOrientation = "portrait";
   @State() mode: PreviewMode = "auto";
@@ -90,7 +96,7 @@ export class AppDevicePreview {
   private observer?: ResizeObserver;
 
   componentWillLoad() {
-    this.framed = window.innerWidth >= FRAMELESS_BELOW;
+    this.framed = this.compact || window.innerWidth >= FRAMELESS_BELOW;
     this.src = this.buildSrc();
   }
 
@@ -144,7 +150,7 @@ export class AppDevicePreview {
   private measure() {
     if (!this.stage) return;
     const available = this.stage.clientWidth;
-    const framed = window.innerWidth >= FRAMELESS_BELOW;
+    const framed = this.compact || window.innerWidth >= FRAMELESS_BELOW;
     if (framed !== this.framed) {
       this.framed = framed;
       this.applyToFrame();
@@ -249,6 +255,7 @@ export class AppDevicePreview {
         title={`Device preview of ${this.path}`}
         src={this.src}
         ref={(el) => (this.iframe = el)}
+        loading={this.compact ? "lazy" : undefined}
         onLoad={() => this.applyToFrame()}
       ></iframe>
     );
@@ -259,7 +266,7 @@ export class AppDevicePreview {
         data-orientation={this.orientation}
         data-mode={this.mode}
       >
-        {this.renderToolbar()}
+        {!this.compact && this.renderToolbar()}
         <div class="device-preview__stage" ref={(el) => (this.stage = el)}>
           {this.framed ? (
             <div
