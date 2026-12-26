@@ -6,23 +6,19 @@
   --surface-d: #383838;
   --surface-e: #1e1e1e;
   --surface-f: #1e1e1e;
-  --text-color: rgba(255, 255, 255, 0.87);
-  --text-color-secondary: rgba(255, 255, 255, 0.6);
-  --primary-color: var(--primaryColor);
-  --primary-color-text: #ffffff;
-  --font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji,
-    Segoe UI Emoji, Segoe UI Symbol;
-  --surface-0: #121212;
-  --surface-50: #2a2a2a;
-  --surface-100: #414141;
-  --surface-200: #595959;
-  --surface-300: #717171;
-  --surface-400: #898989;
-  --surface-500: #a0a0a0;
-  --surface-600: #b8b8b8;
-  --surface-700: #d0d0d0;
-  --surface-800: #e7e7e7;
-  --surface-900: #ffffff;
+  --any-text-emphasis: rgba(255, 255, 255, 0.87);
+  --any-surface-0: #121212;
+  --any-surface-50: #2a2a2a;
+  --any-surface-100: #414141;
+  --any-surface-200: #595959;
+  --any-surface-300: #717171;
+  --any-surface-400: #898989;
+  --any-surface-500: #a0a0a0;
+  --any-surface-600: #b8b8b8;
+  --any-surface-700: #d0d0d0;
+  --any-surface-800: #e7e7e7;
+  --any-surface-900: #ffffff;
+  --any-surface-950: #ffffff;
   --gray-50: #e7e7e7;
   --gray-100: #d0d0d0;
   --gray-200: #b8b8b8;
@@ -35,12 +31,10 @@
   --gray-900: #121212;
   --content-padding: 1rem;
   --inline-spacing: 0.5rem;
-  --border-radius: 3px;
   --surface-ground: #121212;
   --surface-section: #121212;
-  --surface-card: #1e1e1e;
-  --surface-overlay: #1e1e1e;
-  --surface-border: #383838;
+  --any-content-bg: #1e1e1e;
+  --any-border: #383838;
   --surface-hover: rgba(255, 255, 255, 0.03);
   --maskbg: rgba(0, 0, 0, 0.4);
   --highlight-bg: rgba(150, 111, 214, 0.16);
@@ -155,30 +149,29 @@
 :root[theme="anywhere-default-dark-purple"],
 :root[data-theme="anywhere-default-dark-purple"] {
   //main color scheme
-  --primaryColor: #966fd6;
+  --any-primary-500: #966fd6;
   --primaryColorRGBValue: 150, 111, 214;
-  --primaryDarkColor: #835ccc;
+  --any-primary-600: #835ccc;
   --primaryDarkColorRGBValue: 131, 92, 204;
-  --primaryDarkerColor: #6840bc;
+  --any-primary-700: #6840bc;
   --primaryDarkerColorRGBValue: 104, 64, 188;
-  --primaryTextColor: #ffffff;
+  --any-primary-contrast: #ffffff;
   //hsl colors
   --primary-color-h: 263;
   --primary-color-s: 44%;
   --primary-color-l: 64%;
 
-  --textColor: rgba(255, 255, 255, 0.87);
-  --textSecondaryColor: rgba(255, 255, 255, 0.6);
+  --any-text: rgba(255, 255, 255, 0.87);
+  --any-text-muted: rgba(255, 255, 255, 0.6);
 
-  --focusOutlineColor: hsl(var(--primary-color-h), var(--primary-color-s), calc(var(--primary-color-l) + 10%));
+  --any-focus-color: hsl(from var(--any-primary-500) h s calc(l + 10));
   --focusShadow: 0 0 0 0.2rem var(--focusOutlineColor);
 
-  --inputBgColor: #121212;
-  --inputBorder: 1px solid #383838;
+  --any-field-bg: #121212;
+  --any-field-border: #383838;
   --inputHoverBorderColor: var(--primaryDarkColor);
   --inputPlaceholderTextColor: var(--textSecondaryColor);
 
-  --inputListBg: #1e1e1e;
   --inputListItemHoverBgColor: rgba(255, 255, 255, 0.04);
   --inputListItemHoverTextColor: var(--textColor);
   --inputListHeaderBg: #1e1e1e;
@@ -191,7 +184,6 @@
 
   --checkboxBorder: 2px solid #383838;
 
-  --panelContentBg: #1e1e1e;
 
   --tabviewNavBg: transparent;
   --tabviewNavBorder: 2px solid #383838;

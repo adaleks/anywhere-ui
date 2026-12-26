@@ -14,21 +14,20 @@
     style: "anywhereStyle",
   };
 
+  // The seed tokens (the older names such as --primaryColor derive from them), plus
+  // the deprecated RGB / HSL channels, which CSS cannot derive from a color.
   var PRIMARY_TOKENS = [
-    "--primaryColor",
-    "--primary-color",
-    "--primary-color-text",
+    "--any-primary-500",
+    "--any-primary-600",
+    "--any-primary-700",
+    "--any-primary-contrast",
     "--primaryColorRGBValue",
-    "--primaryDarkColor",
     "--primaryDarkColorRGBValue",
-    "--primaryDarkerColor",
     "--primaryDarkerColorRGBValue",
     "--primary-color-h",
     "--primary-color-s",
     "--primary-color-l",
-    "--primaryTextColor",
     "--highlight-text-color",
-    "--highlightColorText",
   ];
 
   var clamp = function (value, min, max) {
@@ -140,15 +139,15 @@
     var contrastWithBlack = (colorLuminance + 0.05) / 0.05;
     var textColor = contrastWithBlack >= contrastWithWhite ? "#212529" : "#ffffff";
 
-    set("--primaryColor", hex);
-    set("--primary-color", hex);
+    set("--any-primary-500", hex);
+    set("--any-primary-600", dark);
+    set("--any-primary-700", darker);
+    set("--any-primary-contrast", textColor);
     set("--primaryColorRGBValue", rgb.r + ", " + rgb.g + ", " + rgb.b);
-    set("--primaryDarkColor", dark);
     set(
       "--primaryDarkColorRGBValue",
       darkRgb.r + ", " + darkRgb.g + ", " + darkRgb.b
     );
-    set("--primaryDarkerColor", darker);
     set(
       "--primaryDarkerColorRGBValue",
       darkerRgb.r + ", " + darkerRgb.g + ", " + darkerRgb.b
@@ -156,10 +155,7 @@
     set("--primary-color-h", hsl.h.toFixed(1));
     set("--primary-color-s", hsl.s.toFixed(1) + "%");
     set("--primary-color-l", hsl.l.toFixed(1) + "%");
-    set("--primaryTextColor", textColor);
-    set("--primary-color-text", textColor);
     set("--highlight-text-color", textColor);
-    set("--highlightColorText", textColor);
   };
 
   var root = document.documentElement;

@@ -136,8 +136,9 @@ This also applies to small or generated changes (changelog refreshes, version bu
   `src/assets/images/release-notes/<name>-light.webp` / `-dark.webp` (1600×1000, showcase-only, not
   in the npm package). The home page's "New in" strip shows the first four highlights of the newest
   curated version. `app-doc/test/release-notes.spec.ts` covers these cases.
-- `0.12.0` is released (tag `v0.12.0`, all packages on npm `latest`). The next release is `1.0.0`
-  (API freeze and `deviceMode: "auto"` as the default).
+- `0.12.0` is released (tag `v0.12.0`, all packages on npm `latest`). The next release is `0.13.0`,
+  the 1.0 release candidate (milestone 0.13.0: new names land with the old ones deprecated); `1.0.0`
+  then freezes the API, removes the deprecated names and makes `deviceMode: "auto"` the default.
 - GitHub release titles use the `AnywhereUI <version>` form (for example `AnywhereUI 0.9.0`), not the raw tag.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
@@ -195,6 +196,18 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   and inputs inside a mobile dialog follow it: pass the host as the controller's third argument and
   call `overrideChanged()` from the `deviceMode` watcher. Mobile styles that are not tokens go under
   `:host([data-any-device-mode="mobile"]:not(.any-unstyled))`, so `unstyled` drops them.
+- **Seed tokens** (#388) are the public theming contract: `--any-primary-50…950` and
+  `--any-primary-contrast`, `--any-surface-0…950`, `--any-text`, `--any-text-emphasis`,
+  `--any-text-muted`, `--any-border`, `--any-content-bg`, `--any-field-bg`, `--any-field-border`,
+  `--any-highlight-bg`/`-text`, `--any-focus-color`, `--any-error`, `--any-radius`,
+  `--any-font-family`. Every theme sets them; `themes/anywhere.tokens.scss` (imported before the
+  themes) derives the missing primary steps with `color-mix()` / relative `hsl(from …)` and keeps the
+  older names (`--primaryColor`, `--surface-border`, `--text-color`, `--inputBorder`, …) as aliases
+  of the seeds, so a theme sets the seed and never the alias. Custom properties resolve where they
+  are declared, so seeds are overridden on `:root` after the AnywhereUI stylesheet. Component styles
+  read colors and radii through tokens (`color-mix(in srgb, var(--token) N%, transparent)` instead of
+  the deprecated `--*RGBValue` triplets); `npm run audit:tokens` checks that, that every seed is listed
+  in `src/app/data/seed-tokens.js` (the Theming page) and that themes do not set an alias.
 - **Mobile tokens** live in `themes/anywhere.mobile.scss` (`$any-mobile-tokens`): size tokens switch to
   touch values in a mobile scope and back to the theme's desktop values in a desktop scope. Read
   sizes through tokens, use `--anyTouchTarget` and the `any-mobile` / `any-touch-target` /
@@ -444,7 +457,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] The component is listed in `src/app/data/mobile-support.js`; if its mobile mode is `supported`:
       mobile PT sections, `unstyled` reset, `test/<name>.mobile.e2e.ts`, a "mobile" showcase section, a
       `deviceMode` examples option and a light/dark check in the device preview.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run audit:api`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`, `npm run test:ssr:apps`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run audit:api`, `npm run audit:tokens`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`, `npm run test:ssr:apps`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 

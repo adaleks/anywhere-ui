@@ -42,6 +42,7 @@
     "audit:packages": "node scripts/audit-packages.mjs",
     "audit:svelte": "node scripts/audit-svelte-parity.mjs",
     "audit:api": "node scripts/audit-api.mjs",
+    "audit:tokens": "node scripts/audit-tokens.mjs",
     "test:pt": "node scripts/test-pt-previews.mjs",
     "test.examples": "node scripts/test-examples-interactions.mjs",
     "test:ssr": "node scripts/test-ssr.mjs",

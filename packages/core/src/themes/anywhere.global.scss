@@ -1,4 +1,7 @@
 @import "./anywhere.globals.scss";
+// Seed tokens and the older names derived from them: before the themes, so a
+// theme's own value of a derived seed (such as --any-primary-600) wins.
+@import "./anywhere.tokens.scss";
 @import "./anywhere.theme.default.scss";
 @import "./anywhere.theme.default.dark-violet.scss";
 @import "./anywhere.theme.default.dark-purple.scss";

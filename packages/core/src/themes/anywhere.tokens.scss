@@ -1,0 +1,74 @@
+// Public seed tokens (#388).
+//
+// CSS custom properties are the only styling that crosses a component's shadow
+// boundary, so every theme, the CSS framework integrations (Tailwind, Bootstrap,
+// Bulma) and an app restyle AnywhereUI through this small, stable set. Every theme
+// sets the seeds; the component tokens (`--buttonBg`, `--inputBorder`, ...) and the
+// older names below derive from them, so changing a seed restyles every component.
+//
+// Set them on `:root` (or on the element that carries `data-theme`): the derived
+// tokens are computed there. The list is documented on the Theming page
+// (`src/app/data/seed-tokens.js`), and `npm run audit:api` keeps both in step.
+//
+// The surface scale runs from the page background (0) to the strongest foreground
+// (900/950), in light and in dark themes alike.
+:root {
+  // Primary palette: a theme sets 500 and usually 600 (hover) and 700 (active);
+  // the other steps mix 500 with white or black.
+  --any-primary-50: color-mix(in srgb, var(--any-primary-500) 8%, #ffffff);
+  --any-primary-100: color-mix(in srgb, var(--any-primary-500) 18%, #ffffff);
+  --any-primary-200: color-mix(in srgb, var(--any-primary-500) 36%, #ffffff);
+  --any-primary-300: color-mix(in srgb, var(--any-primary-500) 56%, #ffffff);
+  --any-primary-400: color-mix(in srgb, var(--any-primary-500) 78%, #ffffff);
+  --any-primary-600: hsl(from var(--any-primary-500) h s calc(l * 0.8));
+  --any-primary-700: hsl(from var(--any-primary-500) h s calc(l * 0.6));
+  --any-primary-800: hsl(from var(--any-primary-500) h s calc(l * 0.45));
+  --any-primary-900: hsl(from var(--any-primary-500) h s calc(l * 0.32));
+  --any-primary-950: hsl(from var(--any-primary-500) h s calc(l * 0.2));
+
+  // a light theme's strongest step; a dark theme sets it (its 900 is already white)
+  --any-surface-950: color-mix(in srgb, var(--any-surface-900) 85%, #000000);
+
+  --any-highlight-bg: var(--any-primary-500);
+  --any-highlight-text: var(--any-primary-contrast);
+  --any-focus-color: hsl(from var(--any-primary-500) h s calc(l + 30));
+
+  // ---------------------------------------------------------------- older names
+  // Kept working: they read the seeds, so components and apps that use them follow.
+  --primaryColor: var(--any-primary-500);
+  --primary-color: var(--any-primary-500);
+  --primaryDarkColor: var(--any-primary-600);
+  --primaryDarkerColor: var(--any-primary-700);
+  --primaryTextColor: var(--any-primary-contrast);
+  --primary-color-text: var(--any-primary-contrast);
+  --textColor: var(--any-text);
+  --text-color: var(--any-text-emphasis);
+  --textSecondaryColor: var(--any-text-muted);
+  --text-color-secondary: var(--any-text-muted);
+  --borderRadius: var(--any-radius);
+  --border-radius: var(--any-radius);
+  --fontFamily: var(--any-font-family);
+  --font-family: var(--any-font-family);
+  --errorColor: var(--any-error);
+  --surface-border: var(--any-border);
+  --surface-card: var(--any-content-bg);
+  --surface-overlay: var(--any-content-bg);
+  --inputListBg: var(--any-content-bg);
+  --panelContentBg: var(--any-content-bg);
+  --inputBgColor: var(--any-field-bg);
+  --inputBorder: 1px solid var(--any-field-border);
+  --highlightBgColor: var(--any-highlight-bg);
+  --highlightColorText: var(--any-highlight-text);
+  --focusOutlineColor: var(--any-focus-color);
+  --surface-0: var(--any-surface-0);
+  --surface-50: var(--any-surface-50);
+  --surface-100: var(--any-surface-100);
+  --surface-200: var(--any-surface-200);
+  --surface-300: var(--any-surface-300);
+  --surface-400: var(--any-surface-400);
+  --surface-500: var(--any-surface-500);
+  --surface-600: var(--any-surface-600);
+  --surface-700: var(--any-surface-700);
+  --surface-800: var(--any-surface-800);
+  --surface-900: var(--any-surface-900);
+}

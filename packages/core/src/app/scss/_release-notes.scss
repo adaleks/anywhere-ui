@@ -116,7 +116,7 @@
     background: linear-gradient(
       180deg,
       var(--primaryColor),
-      rgba(var(--primaryColorRGBValue), 0.25) 30%,
+      color-mix(in srgb, var(--any-primary-500) 25%, transparent) 30%,
       var(--surface-border)
     );
   }
@@ -149,7 +149,7 @@
   }
 
   &--featured &__marker {
-    box-shadow: 0 0 0 6px rgba(var(--primaryColorRGBValue), 0.18);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--any-primary-500) 18%, transparent);
   }
 
   &__meta {
@@ -191,7 +191,7 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  background: rgba(var(--primaryColorRGBValue), 0.14);
+  background: color-mix(in srgb, var(--any-primary-500) 14%, transparent);
   color: var(--primaryColor);
 
   &--upcoming {
@@ -242,8 +242,8 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 
   &:hover {
-    border-color: rgba(var(--primaryColorRGBValue), 0.55);
-    box-shadow: 0 22px 44px -34px rgba(var(--primaryColorRGBValue), 0.7);
+    border-color: color-mix(in srgb, var(--any-primary-500) 55%, transparent);
+    box-shadow: 0 22px 44px -34px color-mix(in srgb, var(--any-primary-500) 70%, transparent);
   }
 
   h3 {
@@ -269,7 +269,7 @@
     width: 2.6rem;
     height: 2.6rem;
     border-radius: 12px;
-    background: rgba(var(--primaryColorRGBValue), 0.14);
+    background: color-mix(in srgb, var(--any-primary-500) 14%, transparent);
     color: var(--primaryColor);
     font-size: 1.1rem;
   }
@@ -303,7 +303,7 @@
     border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--surface-border);
-    box-shadow: 0 28px 60px -36px rgba(var(--primaryColorRGBValue), 0.6);
+    box-shadow: 0 28px 60px -36px color-mix(in srgb, var(--any-primary-500) 60%, transparent);
     background: var(--surface-b);
   }
 
@@ -379,7 +379,7 @@
   color: #e6e6ef;
   font-size: 0.82rem;
   line-height: 1.7;
-  box-shadow: 0 28px 60px -36px rgba(var(--primaryColorRGBValue), 0.6);
+  box-shadow: 0 28px 60px -36px color-mix(in srgb, var(--any-primary-500) 60%, transparent);
 
   code {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -446,7 +446,7 @@
   &__count {
     padding: 0 0.5rem;
     border-radius: 999px;
-    background: rgba(var(--primaryColorRGBValue), 0.14);
+    background: color-mix(in srgb, var(--any-primary-500) 14%, transparent);
     color: var(--primaryColor);
     font-size: 0.8rem;
   }

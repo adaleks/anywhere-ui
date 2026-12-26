@@ -6,23 +6,18 @@
     --surface-d: #dee2e6;
     --surface-e: #ffffff;
     --surface-f: #ffffff;
-    --text-color: #212529;
-    --text-color-secondary: #6c757d;
-    --primary-color: var(--primaryColor);
-    --primary-color-text: #ffffff;
-    --font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji,
-        Segoe UI Emoji, Segoe UI Symbol;
-    --surface-0: #ffffff;
-    --surface-50: #f9fafb;
-    --surface-100: #f8f9fa;
-    --surface-200: #e9ecef;
-    --surface-300: #dee2e6;
-    --surface-400: #ced4da;
-    --surface-500: #adb5bd;
-    --surface-600: #6c757d;
-    --surface-700: #495057;
-    --surface-800: #343a40;
-    --surface-900: #212529;
+    --any-text-emphasis: #212529;
+    --any-surface-0: #ffffff;
+    --any-surface-50: #f9fafb;
+    --any-surface-100: #f8f9fa;
+    --any-surface-200: #e9ecef;
+    --any-surface-300: #dee2e6;
+    --any-surface-400: #ced4da;
+    --any-surface-500: #adb5bd;
+    --any-surface-600: #6c757d;
+    --any-surface-700: #495057;
+    --any-surface-800: #343a40;
+    --any-surface-900: #212529;
     --content-padding: 1.25rem;
     --inline-spacing: 0.5rem;
     --cog-icon: url("https://api.iconify.design/fa-solid/cog.svg?color=%23ffffff&height=26");
@@ -138,13 +133,13 @@
 :root[theme="anywhere-default-light-purple"],
 :root[data-theme="anywhere-default-light-purple"] {
     //main color scheme
-    --primaryColor: #9932cc;
+    --any-primary-500: #9932cc;
     --primaryColorRGBValue: 153, 50, 204;
-    --primaryDarkColor: #8626c0;
+    --any-primary-600: #8626c0;
     --primaryDarkColorRGBValue: 134, 38, 192;
-    --primaryDarkerColor: #6b13ad;
+    --any-primary-700: #6b13ad;
     --primaryDarkerColorRGBValue: 107, 19, 173;
-    --primaryTextColor: #ffffff;
+    --any-primary-contrast: #ffffff;
     //hsl colors
     --primary-color-h: 280;
     --primary-color-s: 61%;

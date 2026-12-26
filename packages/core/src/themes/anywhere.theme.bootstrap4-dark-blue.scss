@@ -6,23 +6,19 @@
   --surface-d: #3f4b5b;
   --surface-e: #2a323d;
   --surface-f: #2a323d;
-  --text-color: rgba(255, 255, 255, 0.87);
-  --text-color-secondary: rgba(255, 255, 255, 0.6);
-  --primary-color: #8dd0ff;
-  --primary-color-text: #151515;
-  --font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji,
-    Segoe UI Emoji, Segoe UI Symbol;
-  --surface-0: #20262e;
-  --surface-50: #363c43;
-  --surface-100: #4d5158;
-  --surface-200: #63676d;
-  --surface-300: #797d82;
-  --surface-400: #909397;
-  --surface-500: #a6a8ab;
-  --surface-600: #bcbec0;
-  --surface-700: #d2d4d5;
-  --surface-800: #e9e9ea;
-  --surface-900: #ffffff;
+  --any-text-emphasis: rgba(255, 255, 255, 0.87);
+  --any-surface-0: #20262e;
+  --any-surface-50: #363c43;
+  --any-surface-100: #4d5158;
+  --any-surface-200: #63676d;
+  --any-surface-300: #797d82;
+  --any-surface-400: #909397;
+  --any-surface-500: #a6a8ab;
+  --any-surface-600: #bcbec0;
+  --any-surface-700: #d2d4d5;
+  --any-surface-800: #e9e9ea;
+  --any-surface-900: #ffffff;
+  --any-surface-950: #ffffff;
   --gray-50: #e9e9ea;
   --gray-100: #d2d4d5;
   --gray-200: #bcbec0;
@@ -35,12 +31,10 @@
   --gray-900: #20262e;
   --content-padding: 1.25rem;
   --inline-spacing: 0.5rem;
-  --border-radius: 4px;
   --surface-ground: #20262e;
   --surface-section: #20262e;
-  --surface-card: #2a323d;
-  --surface-overlay: #2a323d;
-  --surface-border: #3f4b5b;
+  --any-content-bg: #2a323d;
+  --any-border: #3f4b5b;
   --surface-hover: rgba(255, 255, 255, 0.04);
   --maskbg: rgba(0, 0, 0, 0.4);
   --focus-ring: 0 0 0 1px #e3f3fe;
@@ -157,35 +151,34 @@
 
 :root[theme="bootstrap4-dark-blue"],
 :root[data-theme="bootstrap4-dark-blue"] {
-  --primaryColor: #8dd0ff;
+  --any-primary-500: #8dd0ff;
   --primaryColorRGBValue: 141, 208, 255;
-  --primaryDarkColor: #56bdff;
+  --any-primary-600: #56bdff;
   --primaryDarkColorRGBValue: 86, 189, 255;
-  --primaryDarkerColor: #1dadff;
+  --any-primary-700: #1dadff;
   --primaryDarkerColorRGBValue: 29, 173, 255;
-  --primaryTextColor: #151515;
+  --any-primary-contrast: #151515;
 
   --primary-color-h: 205;
   --primary-color-s: 100%;
   --primary-color-l: 78%;
 
-  --textColor: rgba(255, 255, 255, 0.87);
-  --textSecondaryColor: rgba(255, 255, 255, 0.6);
+  --any-text: rgba(255, 255, 255, 0.87);
+  --any-text-muted: rgba(255, 255, 255, 0.6);
 
-  --borderRadius: 4px;
-  --focusOutlineColor: hsl(var(--primary-color-h), var(--primary-color-s), calc(var(--primary-color-l) + 10%));
+  --any-radius: 4px;
+  --any-focus-color: hsl(from var(--any-primary-500) h s calc(l + 10));
   --focusShadow: 0 0 0 1px var(--focusOutlineColor);
 
   --buttonPadding: 0.5rem 0.75rem;
 
-  --inputBgColor: #20262e;
-  --inputBorder: 1px solid #3f4b5b;
+  --any-field-bg: #20262e;
+  --any-field-border: #3f4b5b;
   --inputHoverBorderColor: #3f4b5b;
   --inputPadding: 0.5rem 0.75rem;
   --inputPlaceholderTextColor: rgba(255, 255, 255, 0.6);
 
   --inputListItemPadding: 0.5rem 1.5rem;
-  --inputListBg: #2a323d;
   --inputListItemHoverBgColor: rgba(255, 255, 255, 0.04);
   --inputListItemHoverTextColor: rgba(255, 255, 255, 0.87);
   --inputListHeaderBg: #2a323d;
@@ -203,7 +196,6 @@
   --inputSwitchHandleOnBg: var(--primaryTextColor);
 
   --panelHeaderPadding: 0.75rem 1rem;
-  --panelContentBg: #2a323d;
 
   --checkboxBorder: 1px solid #3f4b5b;
 

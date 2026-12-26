@@ -145,7 +145,7 @@
 
       &.active {
         color: var(--primaryColor) !important;
-        background-color: rgba(var(--primaryColorRGBValue), 0.12);
+        background-color: color-mix(in srgb, var(--any-primary-500) 12%, transparent);
         font-weight: 600;
       }
     }

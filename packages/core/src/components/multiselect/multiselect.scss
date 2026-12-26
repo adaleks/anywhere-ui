@@ -155,8 +155,8 @@
       background: transparent;
       color: var(--text-color-secondary);
       width: 2.357rem;
-      border-top-right-radius: 3px;
-      border-bottom-right-radius: 3px;
+      border-top-right-radius: var(--borderRadius);
+      border-bottom-right-radius: var(--borderRadius);
       svg {
         transition-duration: var(--transitionDuration);
         transition-property: transform;
@@ -235,7 +235,7 @@
         &:focus {
           outline: 0 none;
           outline-offset: 0;
-          box-shadow: 0 0 0 0.2rem rgba(38, 143, 255, 0.5);
+          box-shadow: var(--focusShadow);
         }
       }
     }
@@ -260,7 +260,7 @@
         &:focus {
           outline: 0 none;
           outline-offset: 0;
-          box-shadow: inset 0 0 0 0.15rem rgba(38, 143, 255, 0.5);
+          box-shadow: inset 0 0 0 0.15rem var(--focusOutlineColor);
         }
         .any-checkbox {
           margin-right: 0.5rem;

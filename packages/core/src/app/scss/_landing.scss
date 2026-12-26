@@ -100,7 +100,7 @@ body.landing-page {
     height: 55rem;
     background: radial-gradient(
       closest-side,
-      rgba(var(--primaryColorRGBValue), 0.42),
+      color-mix(in srgb, var(--any-primary-500) 42%, transparent),
       transparent 100%
     );
     filter: blur(30px);
@@ -192,7 +192,7 @@ body.landing-page {
   border: 1px solid var(--surface-border);
   border-radius: 18px;
   padding: 1rem;
-  box-shadow: 0 28px 60px -34px rgba(var(--primaryColorRGBValue), 0.55);
+  box-shadow: 0 28px 60px -34px color-mix(in srgb, var(--any-primary-500) 55%, transparent);
 
   &--tabs {
     grid-column: 1 / -1;
@@ -249,7 +249,7 @@ body.landing-page {
     height: 0.7rem;
     border-radius: 50%;
     background: var(--primaryColor);
-    box-shadow: 0 0 0 6px rgba(var(--primaryColorRGBValue), 0.18);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--any-primary-500) 18%, transparent);
     flex: 0 0 auto;
   }
 }
@@ -265,7 +265,7 @@ body.landing-page {
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
-  background: rgba(var(--primaryColorRGBValue), 0.55);
+  background: color-mix(in srgb, var(--any-primary-500) 55%, transparent);
 }
 
 .landing-code {
@@ -321,7 +321,7 @@ body.landing-page {
   &:hover {
     transform: translateY(-3px);
     border-color: var(--primaryColor);
-    box-shadow: 0 18px 32px -26px rgba(var(--primaryColorRGBValue), 0.65);
+    box-shadow: 0 18px 32px -26px color-mix(in srgb, var(--any-primary-500) 65%, transparent);
   }
 
   background: var(--surface-card);
@@ -347,7 +347,7 @@ body.landing-page {
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 12px;
-    background: rgba(var(--primaryColorRGBValue), 0.14);
+    background: color-mix(in srgb, var(--any-primary-500) 14%, transparent);
     color: var(--primaryColor);
     font-size: 1.15rem;
   }
@@ -422,7 +422,7 @@ body.landing-page {
   border-top: 1px solid var(--surface-border);
   background: linear-gradient(
     90deg,
-    rgba(var(--primaryColorRGBValue), 0.16),
+    color-mix(in srgb, var(--any-primary-500) 16%, transparent),
     transparent 65%
   );
 
@@ -516,7 +516,7 @@ body.landing-page {
     &.active {
       color: var(--primaryColor);
       opacity: 1;
-      background: rgba(var(--primaryColorRGBValue), 0.12);
+      background: color-mix(in srgb, var(--any-primary-500) 12%, transparent);
       font-weight: 600;
     }
   }
@@ -572,12 +572,12 @@ body.landing-page {
     background:
       radial-gradient(
         55% 65% at 85% 5%,
-        rgba(var(--primaryColorRGBValue), 0.45),
+        color-mix(in srgb, var(--any-primary-500) 45%, transparent),
         transparent 62%
       ),
       radial-gradient(
         45% 55% at 5% 95%,
-        rgba(var(--primaryColorRGBValue), 0.22),
+        color-mix(in srgb, var(--any-primary-500) 22%, transparent),
         transparent 62%
       ),
       var(--surface-b);
@@ -876,7 +876,7 @@ body.landing-page {
   border-radius: 24px;
   background: radial-gradient(
     circle at 50% 0%,
-    rgba(var(--primaryColorRGBValue), 0.16),
+    color-mix(in srgb, var(--any-primary-500) 16%, transparent),
     var(--surface-card) 65%
   );
 
@@ -930,7 +930,7 @@ body.landing-page {
   &:hover,
   &:focus-visible {
     border-color: var(--primaryColor);
-    box-shadow: 0 10px 24px -18px rgba(var(--primaryColorRGBValue), 0.9);
+    box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--any-primary-500) 90%, transparent);
   }
 
   .iconify {
@@ -1005,7 +1005,7 @@ body.landing-page {
     &:focus-visible {
       transform: translateY(-3px);
       border-color: var(--primaryColor);
-      box-shadow: 0 18px 32px -26px rgba(var(--primaryColorRGBValue), 0.65);
+      box-shadow: 0 18px 32px -26px color-mix(in srgb, var(--any-primary-500) 65%, transparent);
     }
 
     h3 {
@@ -1131,7 +1131,7 @@ body.landing-page {
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 12px;
-    background: rgba(var(--primaryColorRGBValue), 0.14);
+    background: color-mix(in srgb, var(--any-primary-500) 14%, transparent);
     color: var(--primaryColor);
     font-size: 1.3rem;
   }

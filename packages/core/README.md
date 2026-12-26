@@ -220,6 +220,41 @@ DataTable becomes stacked cards (`mobileLayout="scroll"` keeps the table). The s
 Through sections, sizes come from the mobile tokens and `unstyled` drops the mobile styles too. The
 [Mobile Mode guide](https://adaleks.github.io/anywhere-ui-showcase-production/mobile) has a live device preview of every component.
 
+## Theming
+
+A theme is a small set of public **seed tokens**; every component token derives from them, so one
+stylesheet restyles every component:
+
+| Seed | What it is |
+| ---- | ---------- |
+| `--any-primary-50` … `--any-primary-950` | Primary palette (500 is the brand color, 600 hover, 700 active; the other steps derive from 500) |
+| `--any-primary-contrast` | Text and icons on a primary background |
+| `--any-surface-0` … `--any-surface-950` | Neutral scale from the page background to the strongest foreground |
+| `--any-text`, `--any-text-emphasis`, `--any-text-muted` | Body, emphasized and secondary text |
+| `--any-border`, `--any-content-bg` | Borders; cards, panels, overlays and menus |
+| `--any-field-bg`, `--any-field-border` | Inputs, selects and pickers |
+| `--any-highlight-bg`, `--any-highlight-text` | Selected options, rows, days and nodes |
+| `--any-focus-color`, `--any-error` | Focus ring; invalid fields and error text |
+| `--any-radius`, `--any-font-family` | Corner radius and font of every component |
+
+```css
+/* after the AnywhereUI stylesheet */
+:root,
+:root[data-theme] {
+  --any-primary-500: #0f766e;
+  --any-primary-600: #0d655e; /* hover (the named themes set their own) */
+  --any-primary-700: #0a524c; /* active */
+  --any-primary-contrast: #ffffff;
+  --any-radius: 6px;
+}
+```
+
+Set the seeds on `:root`: the derived tokens are computed there. The older names (`--primaryColor`,
+`--surface-border`, `--text-color`, …) keep working and read the seeds; the `--*RGBValue` and
+`--primary-color-h/s/l` channels are deprecated (use `color-mix()` on the seed). See the
+[Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the values of
+every theme.
+
 ## Pass Through and unstyled
 
 Every component supports `pt` overrides per section and an `unstyled` property. The same options can

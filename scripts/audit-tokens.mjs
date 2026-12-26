@@ -1,0 +1,142 @@
+// Seed token audit (#388): the public seed tokens are the contract between the
+// themes, the CSS framework integrations and the components.
+//
+//   npm run audit:tokens
+//
+// Rules:
+//   documented   every `--any-*` seed the themes declare is listed on the Theming
+//                page (`src/app/data/seed-tokens.js`) and every listed seed is declared;
+//   aliases      a theme never sets a legacy name that `anywhere.tokens.scss` derives
+//                from a seed (`--primaryColor`, `--surface-border`, ...): the theme
+//                sets the seed, otherwise overriding the seed would not reach it;
+//   colors       component styles read colors through tokens: a color literal is
+//                only allowed as a `var()` fallback, as neutral black/white (shadows,
+//                scrims, mixing), or `transparent` / `currentColor`;
+//   radius       a corner radius is the theme's (`var(--borderRadius)` and friends) or
+//                one of the shapes listed in SHAPES (pills, circles, sheets).
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const CORE = "packages/core/src";
+const THEMES = `${CORE}/themes`;
+const TOKENS_FILE = `${THEMES}/anywhere.tokens.scss`;
+const THEME_FILES = readdirSync(THEMES).filter((name) => /^anywhere\.theme\..+\.scss$/.test(name));
+
+/** Radii that are a shape of the part, not the theme's corner. Key: `<component>: <value>`. */
+const SHAPES = {
+  "autocomplete: 1rem": "the +N chip counter is a pill",
+  "badge: 10px": "a badge is a pill (its height is 20px)",
+  "checkbox: 1px": "the indeterminate dash has rounded ends",
+  "data-table: 999px": "pill (column resizer, row-count chip)",
+  "data-table: 2px": "the column divider line is drawn with rounded ends",
+  "data-table: 6px": "the drag handle of a reorderable row",
+  "date-picker: 999px": "today / range markers are pills",
+  "multiselect: 1rem": "the +N chip counter is a pill",
+  "overlay: 1rem 1rem 0 0": "the mobile bottom sheet has rounded top corners",
+  "overlay: 999px": "the bottom sheet's drag handle is a pill",
+  "progress-bar: 999px": "the bar is a pill",
+  "skeleton: 0.25rem": "the text placeholder line",
+  "tag: 10rem": "a rounded tag is a pill",
+};
+
+const failures = [];
+const fail = (rule, message) => failures.push(`${rule}: ${message}`);
+
+// keeps the line breaks of a block comment, so the reported line numbers stay right
+const stripComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, "")).replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+const declarations = (text) =>
+  [...stripComments(text).matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)].map((match) => ({
+    name: match[1],
+    value: match[2].replace(/\s+/g, " ").trim(),
+  }));
+
+// ------------------------------------------------------------------ documented
+// a data: URL, because packages/core has no "type": "module" for its src files
+const { SEED_TOKENS } = await import(
+  `data:text/javascript,${encodeURIComponent(readFileSync(`${CORE}/app/data/seed-tokens.js`, "utf8"))}`
+);
+const documented = new Set(SEED_TOKENS.map((token) => token.name));
+const tokensText = readFileSync(TOKENS_FILE, "utf8");
+const declared = new Set();
+for (const file of [TOKENS_FILE, ...THEME_FILES.map((name) => `${THEMES}/${name}`)]) {
+  for (const { name } of declarations(readFileSync(file, "utf8"))) {
+    if (name.startsWith("--any-")) declared.add(name);
+  }
+}
+for (const name of declared) if (!documented.has(name)) fail("documented", `${name} is declared but not listed in seed-tokens.js`);
+for (const name of documented) if (!declared.has(name)) fail("documented", `${name} is listed in seed-tokens.js but no theme declares it`);
+
+// -------------------------------------------------------------------- aliases
+const aliases = new Set(
+  declarations(tokensText)
+    .filter(({ name, value }) => !name.startsWith("--any-") && /var\(--any-/.test(value))
+    .map(({ name }) => name)
+);
+for (const file of THEME_FILES) {
+  for (const { name } of declarations(readFileSync(`${THEMES}/${file}`, "utf8"))) {
+    if (aliases.has(name)) fail("aliases", `${file} sets ${name}; set the seed it is derived from instead`);
+  }
+}
+
+// ------------------------------------------------------------ colors / radius
+const files = [];
+const walk = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) {
+      if (name !== "app-showcase") walk(path);
+    } else if (name.endsWith(".scss")) files.push(path);
+  }
+};
+walk(`${CORE}/components`);
+
+/** Replaces every `var(...)` (fallbacks included) with a placeholder. */
+const withoutVars = (value) => {
+  let out = "";
+  for (let index = 0; index < value.length; ) {
+    if (value.startsWith("var(", index)) {
+      let depth = 0;
+      let end = index;
+      for (; end < value.length; end++) {
+        if (value[end] === "(") depth++;
+        else if (value[end] === ")" && --depth === 0) break;
+      }
+      out += "VAR";
+      index = end + 1;
+    } else out += value[index++];
+  }
+  return out;
+};
+const NEUTRAL = /^(?:#(?:000(?:000)?|fff(?:fff)?)(?:[0-9a-f]{1,2})?|rgba?\(\s*(?:0[\s,]+0[\s,]+0|255[\s,]+255[\s,]+255)\b[^)]*\)|black|white)$/i;
+const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\([^)]*\)|\b(?:black|white|red|blue|green|gray|grey)\b/gi;
+const usedShapes = new Set();
+
+let checked = 0;
+for (const file of files) {
+  const component = relative(`${CORE}/components`, file).split(/[\\/]/)[0];
+  const text = stripComments(readFileSync(file, "utf8"));
+  // every declaration, also several on one line; custom properties and Sass variables are skipped
+  for (const match of text.matchAll(/(?<![\w$-])([a-z][a-z-]*)\s*:\s*([^;{}]+)(?=[;}])/gi)) {
+    const [, property, raw] = match;
+    const value = withoutVars(raw);
+    const where = `${relative(CORE, file).replace(/\\/g, "/")}:${text.slice(0, match.index).split("\n").length}`;
+    checked++;
+    for (const color of value.match(COLOR) || []) {
+      if (!NEUTRAL.test(color.trim())) fail("colors", `${where} ${property}: ${raw.trim()} (use a token for ${color})`);
+    }
+    if (/radius/.test(property) && /\d(?:px|rem|em)\b/.test(value) && !/VAR/.test(value)) {
+      const key = `${component}: ${value.trim()}`;
+      if (SHAPES[key]) usedShapes.add(key);
+      else fail("radius", `${where} ${property}: ${raw.trim()} (use var(--borderRadius), or list the shape in SHAPES)`);
+    }
+  }
+}
+for (const key of Object.keys(SHAPES)) if (!usedShapes.has(key)) fail("radius", `SHAPES lists "${key}" but no style uses it (stale)`);
+
+if (failures.length) {
+  console.error(`[tokens] ${failures.length} problem(s):\n  ${failures.join("\n  ")}`);
+  process.exit(1);
+}
+console.log(
+  `[tokens] OK: ${documented.size} seed tokens, ${aliases.size} legacy aliases, ${THEME_FILES.length} themes, ${checked} declarations in ${files.length} component stylesheets`
+);
