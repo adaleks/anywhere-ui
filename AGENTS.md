@@ -118,6 +118,12 @@ This also applies to small or generated changes (changelog refreshes, version bu
   It rewrites only the `## [Unreleased]` section of `CHANGELOG.md` (idempotent); `--dry-run` prints the
   section without touching the file. A token is read from `GITHUB_TOKEN`/`GREN_GITHUB_TOKEN` or
   `gh auth token`.
+- A PR closes its issue only when it merges, so it cannot list that issue in `Unreleased` itself.
+  The preview deploy (`.github/workflows/deploy.yml`, every push to `main`) therefore runs
+  `changelog:unreleased` before the showcase build: the deployed release notes always list the next
+  milestone's closed issues, while the committed section may lag until someone refreshes it (at the
+  latest `generate-changelog` at the release). A GitHub API failure there keeps the committed
+  section and does not fail the deploy.
 - Release: `GITHUB_TOKEN=$(gh auth token) npm run generate-changelog` renders the dated
   `## [vX.Y.Z](…/tree/vX.Y.Z)` section from the same issues and replaces `Unreleased`. Then tag, push
   the tag, commit `CHANGELOG.md` and `gh release create`.
@@ -125,8 +131,8 @@ This also applies to small or generated changes (changelog refreshes, version bu
   version follow `@anywhere-ui/core`.
 - The showcase **release notes** page (`/release-notes`, `src/app/views/ReleaseNotes/`) follows
   `CHANGELOG.md`, which the showcase build copies into `www`: every version in the changelog is
-  listed with its features and fixes, so refreshing the changelog (`changelog:unreleased` while
-  working, `generate-changelog` at the release) and deploying is all the upkeep it needs. The story
+  listed with its features and fixes, so closing issues in the milestone (the preview deploy
+  refreshes `Unreleased`) and `generate-changelog` at the release are all the upkeep it needs. The story
   of a release (title, summary, highlights with an icon, a link and optional media) comes from
   `src/app/data/release-notes.js`, newest first; a version without an entry still shows, with
   "AnywhereUI X" and a summary counted from its changes. `## [Unreleased]` belongs to the oldest
