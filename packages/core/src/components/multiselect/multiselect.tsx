@@ -83,6 +83,12 @@ const parseValue = (value: any) => {
  * @slot item - Custom content for an option row in the list.
  * @slot selectedItem - Custom content for the chip of a selected option.
  * @part chip - The root of each selected value's chip (`any-chip`) in the chip display.
+ * @part ink - The ripple ink of an option (from the inner `any-listbox`).
+ * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
+ * @part root - Component root.
+ * @part label - Selected values label.
+ * @part trigger - Trigger container.
+ * @part panel - Overlay panel.
  */
 @Component({
   tag: "any-multiselect",
@@ -1003,7 +1009,7 @@ export class AnyMultiselect {
             onAOnShow={(e) => this.onOverlayShow(e)}
           >
             <any-listbox
-              exportparts="any-ink: any-ink"
+              exportparts="ink, any-ink"
               name={name}
               disabled={disabled}
               readonly={readonly}

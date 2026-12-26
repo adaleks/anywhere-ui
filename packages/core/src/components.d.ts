@@ -879,6 +879,11 @@ export namespace Components {
          */
         "unstyled"?: boolean;
     }
+    /**
+     * ConfirmDialog asks the user to confirm or cancel an action in a modal dialog with an accept
+     * and a reject button. In mobile mode (`deviceMode`) it opens as a bottom sheet with
+     * full-width actions.
+     */
     interface AnyConfirmDialog {
         /**
           * Label of the accept button.
@@ -5777,6 +5782,11 @@ declare global {
         "reject": void;
         "visibleChange": boolean;
     }
+    /**
+     * ConfirmDialog asks the user to confirm or cancel an action in a modal dialog with an accept
+     * and a reject button. In mobile mode (`deviceMode`) it opens as a bottom sheet with
+     * full-width actions.
+     */
     interface HTMLAnyConfirmDialogElement extends Components.AnyConfirmDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyConfirmDialogElementEventMap>(type: K, listener: (this: HTMLAnyConfirmDialogElement, ev: AnyConfirmDialogCustomEvent<HTMLAnyConfirmDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -8943,6 +8953,11 @@ declare namespace LocalJSX {
          */
         "unstyled"?: boolean;
     }
+    /**
+     * ConfirmDialog asks the user to confirm or cancel an action in a modal dialog with an accept
+     * and a reject button. In mobile mode (`deviceMode`) it opens as a bottom sheet with
+     * full-width actions.
+     */
     interface AnyConfirmDialog {
         /**
           * Label of the accept button.
@@ -15707,6 +15722,11 @@ declare module "@stencil/core" {
              * a touch-sized hit area that does not make the chip bigger.
              */
             "any-chip": LocalJSX.IntrinsicElements["any-chip"] & JSXBase.HTMLAttributes<HTMLAnyChipElement>;
+            /**
+             * ConfirmDialog asks the user to confirm or cancel an action in a modal dialog with an accept
+             * and a reject button. In mobile mode (`deviceMode`) it opens as a bottom sheet with
+             * full-width actions.
+             */
             "any-confirm-dialog": LocalJSX.IntrinsicElements["any-confirm-dialog"] & JSXBase.HTMLAttributes<HTMLAnyConfirmDialogElement>;
             /**
              * ContextMenu opens a menu at the pointer position, usually on right click.

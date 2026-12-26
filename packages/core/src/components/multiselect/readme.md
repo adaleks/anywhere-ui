@@ -104,8 +104,13 @@ Type: `Promise<void>`
 
 | Part        | Description                                                              |
 | ----------- | ------------------------------------------------------------------------ |
-| `"any-ink"` |                                                                          |
+| `"any-ink"` | Deprecated: use `ink`; removed in 1.0.0.                                 |
 | `"chip"`    | The root of each selected value's chip (`any-chip`) in the chip display. |
+| `"ink"`     | The ripple ink of an option (from the inner `any-listbox`).              |
+| `"label"`   | Selected values label.                                                   |
+| `"panel"`   | Overlay panel.                                                           |
+| `"root"`    | Component root.                                                          |
+| `"trigger"` | Trigger container.                                                       |
 
 
 ## CSS Custom Properties

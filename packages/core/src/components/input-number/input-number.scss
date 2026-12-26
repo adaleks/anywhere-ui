@@ -24,7 +24,7 @@
   .any-inputnumber,
   .any-inputnumber-buttons {
     display: inline-flex;
-    ::part(any-button):focus {
+    any-button::part(root):focus {
       box-shadow: none;
     }
   }
@@ -38,13 +38,13 @@
     flex: 0 0 auto;
   }
 
-  .any-inputnumber-buttons-stacked .any-inputnumber-button ::part(any-button-label),
-  .any-inputnumber-buttons-horizontal .any-inputnumber-button ::part(any-button-label) {
+  .any-inputnumber-buttons-stacked .any-inputnumber-button any-button::part(label),
+  .any-inputnumber-buttons-horizontal .any-inputnumber-button any-button::part(label) {
     display: none;
   }
 
   .any-inputnumber-buttons-stacked .any-inputnumber-button-up {
-    ::part(any-button) {
+    any-button::part(root) {
       border-top-left-radius: 0;
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
@@ -58,7 +58,7 @@
     border-bottom-right-radius: 0;
   }
 
-  .any-inputnumber-buttons-stacked .any-inputnumber-button-down ::part(any-button) {
+  .any-inputnumber-buttons-stacked .any-inputnumber-button-down any-button::part(root) {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     border-bottom-left-radius: 0;
@@ -78,7 +78,7 @@
 
   .any-inputnumber-buttons-horizontal .any-inputnumber-button-up {
     // order: 1;
-    ::part(any-button) {
+    any-button::part(root) {
       border-top-left-radius: 0;
       border-bottom-left-radius: 0;
       margin-right: 0;
@@ -93,7 +93,7 @@
 
   .any-inputnumber-buttons-horizontal .any-inputnumber-button-down {
     // order: 3;
-    ::part(any-button) {
+    any-button::part(root) {
       border-top-right-radius: 0;
       border-bottom-right-radius: 0;
       display: flex;
@@ -110,7 +110,7 @@
     any-button {
       width: 100%;
     }
-    ::part(any-button) {
+    any-button::part(root) {
       width: 100%;
       // order: 1;
       border-bottom-left-radius: 0;
@@ -128,7 +128,7 @@
     any-button {
       width: 100%;
     }
-    ::part(any-button) {
+    any-button::part(root) {
       // order: 3;
       border-top-left-radius: 0;
       border-top-right-radius: 0;
@@ -186,15 +186,15 @@
     flex-direction: row-reverse;
   }
 
-  .any-inputnumber-buttons-stacked .any-inputnumber-button-up ::part(any-button) {
+  .any-inputnumber-buttons-stacked .any-inputnumber-button-up any-button::part(root) {
     border-radius: 0 var(--borderRadius) var(--borderRadius) 0;
   }
 
-  .any-inputnumber-buttons-stacked .any-inputnumber-button-down ::part(any-button) {
+  .any-inputnumber-buttons-stacked .any-inputnumber-button-down any-button::part(root) {
     border-radius: 0;
   }
 
-  .any-inputnumber-button ::part(any-button) {
+  .any-inputnumber-button any-button::part(root) {
     min-width: var(--anyTouchTarget, 2.75rem);
   }
 }

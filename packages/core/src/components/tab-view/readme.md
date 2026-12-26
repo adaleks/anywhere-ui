@@ -46,15 +46,16 @@ next or previous tab without blocking vertical scrolling.
 
 ## Shadow Parts
 
-| Part        | Description              |
-| ----------- | ------------------------ |
-| `"any-ink"` |                          |
-| `"nav"`     | The tab navigation list. |
-| `"navLink"` | The clickable tab.       |
-| `"panel"`   | The panels container.    |
-| `"root"`    | The component root.      |
-| `"tab"`     | A tab list item.         |
-| `"title"`   | The tab title.           |
+| Part        | Description                                         |
+| ----------- | --------------------------------------------------- |
+| `"any-ink"` | Deprecated: use `ink`; removed in 1.0.0.            |
+| `"ink"`     | The ripple ink of a tab (from `any-ripple-effect`). |
+| `"nav"`     | The tab navigation list.                            |
+| `"navLink"` | The clickable tab.                                  |
+| `"panel"`   | The panels container.                               |
+| `"root"`    | The component root.                                 |
+| `"tab"`     | A tab list item.                                    |
+| `"title"`   | The tab title.                                      |
 
 
 ## Dependencies

@@ -73,7 +73,15 @@ const parseValue = (value: any) => {
  * Dropdown, also known as Select, is used to choose an item from a collection of options.
  * In mobile mode (`deviceMode`) the options open in a bottom sheet.
  *
- * @part any-dropdown - This refers to the actual component.
+ * @part root - Component root.
+ * @part label - Selected value label.
+ * @part trigger - Trigger container.
+ * @part panel - Overlay panel.
+ * @part rootFocused - The root while the dropdown has the focus (together with `root`).
+ * @part ink - The ripple ink of an option (from the inner `any-listbox`).
+ * @part any-dropdown - Deprecated: use `root`; removed in 1.0.0.
+ * @part any-dropdown-focused - Deprecated: use `rootFocused`; removed in 1.0.0.
+ * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  * @slot item - Represents individual items in the dropdown list.
  *   Use this slot to customize the appearance of each item in the list.
  * @slot selectedItem - Represents the currently selected item in the dropdown.
@@ -208,6 +216,9 @@ export class AnyDropdown {
   @Prop() closeLabel: string = "Close";
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  /** Whether the root has the focus: adds the `rootFocused` part. */
+  @State() private hasFocus = false;
 
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
@@ -748,12 +759,8 @@ export class AnyDropdown {
   }
 
   private syncFocusPart(focused: boolean) {
-    const parts = (this.dropdownWrapper.getAttribute("part") || "any-dropdown")
-      .split(/\s+/)
-      .filter(Boolean)
-      .filter((part) => part !== "any-dropdown-focused");
-    if (focused) parts.push("any-dropdown-focused");
-    this.dropdownWrapper.setAttribute("part", parts.join(" ") || "any-dropdown");
+    // rendered (not set on the element), so a render while focused keeps it
+    this.hasFocus = focused;
   }
   onFocusCallback(e: FocusEvent) {
     if (this.readonly) return;
@@ -817,7 +824,13 @@ export class AnyDropdown {
       >
         <div
           {...rootPT.attrs}
-          part={classNames("any-dropdown", "root", rootPT.part)}
+          part={classNames(
+            "root",
+            this.hasFocus && "rootFocused",
+            "any-dropdown",
+            this.hasFocus && "any-dropdown-focused",
+            rootPT.part
+          )}
           style={mergeStyles(this.anyStyle, rootPT.style)}
           class={classNames(
             "any-component any-dropdown any-corner-all",
@@ -939,7 +952,7 @@ export class AnyDropdown {
             onAOnShow={(e) => this.onOverlayShow(e)}
           >
             <any-listbox
-              exportparts="any-ink: any-ink"
+              exportparts="ink, any-ink"
               name={name}
               disabled={this.disabled}
               readonly={this.readonly}

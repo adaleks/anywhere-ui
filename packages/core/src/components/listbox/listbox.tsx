@@ -74,6 +74,11 @@ const hasSomeParentTheClass = (element, classname) => {
  * @part item - An option.
  * @part empty - The empty or "no results" message.
  * @part group - The sticky header of an option group when "group" is enabled.
+ * @part box - The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`).
+ * @part boxChecked - The checkbox box of a selected option (together with `box`).
+ * @part ink - The ripple ink of an option (from `any-ripple-effect`).
+ * @part any-checkbox-box-highlight - Deprecated: use `boxChecked`; removed in 1.0.0.
+ * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  * @slot item - Represents individual items in the listbox.
  *   Use this slot to customize the appearance of each item in the list.
  */
@@ -1159,7 +1164,7 @@ export class AnyListbox {
       >
         {this.multiple && this.checkbox && (
           <any-checkbox
-            exportparts="any-checkbox-box-highlight"
+            exportparts="box, boxChecked, any-checkbox-box-highlight"
             inputId={"cb" + key}
             id={"cb" + key}
             // The option is the control (aria-selected): its checkbox is
@@ -1177,7 +1182,7 @@ export class AnyListbox {
           <div innerHTML={this.getContent("item", option)}></div>
         )}
         <any-ripple-effect
-          exportparts="any-ink: any-ink"
+          exportparts="ink, any-ink"
           anyStyle={{ zIndex: 100 }}
         ></any-ripple-effect>
       </li>

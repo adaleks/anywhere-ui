@@ -461,6 +461,31 @@ export interface DataTableSelectionClearEvent {
  * @part rowEditorCancel - The Cancel button of an edited row.
  * @part cellLabel - Mobile stack layout: the column label at the start of a cell.
  * @part stackHeader - Mobile stack layout: the bar above the cards with the select-all checkbox.
+ * @part filterMenuButton - Header filter menu button.
+ * @part filterMenu - Filter menu panel.
+ * @part toolbar - Toolbar above the table.
+ * @part columnChooserButton - Columns button.
+ * @part sortButton - Toolbar button that opens the sort sheet (mobile stack layout).
+ * @part filterButton - Toolbar button that opens the column filter list (mobile stack layout).
+ * @part columnChooser - Column chooser panel.
+ * @part row - Body row.
+ * @part selection - Row selection cell.
+ * @part cell - Body cell.
+ * @part headerCell - Header cell.
+ * @part headerContent - Header content.
+ * @part sortIcon - Sort indicator.
+ * @part footer - Table foot.
+ * @part footerCell - Footer cell with aggregate.
+ * @part loading - Skeleton row while loading.
+ * @part empty - Empty state.
+ * @part root - Table host.
+ * @part container - Horizontal scroll container.
+ * @part table - Table element.
+ * @part header - Table head.
+ * @part selectAll - Select-all header cell.
+ * @part filter - Filter row field of a column.
+ * @part body - Table body.
+ * @part paginator - Paginator wrapper.
  * @slot toolbar - Content at the start of the toolbar above the table, next to the column chooser button.
  * @slot empty - Custom empty state shown in place of the icon and `emptyMessage` when there are no rows.
  * When rows exist but the filters hide them all, `emptyFilterMessage` is shown instead.

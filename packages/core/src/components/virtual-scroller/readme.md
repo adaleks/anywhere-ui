@@ -61,6 +61,17 @@ smaller than that grows to it.
 | `"loadingItem"` | Row placeholder rendered while a lazy page is loading.                           |
 
 
+## Shadow Parts
+
+| Part         | Description        |
+| ------------ | ------------------ |
+| `"content"`  | Content container. |
+| `"footer"`   | Footer region.     |
+| `"header"`   | Header region.     |
+| `"root"`     | Component root.    |
+| `"scroller"` | Scroll container.  |
+
+
 ## Dependencies
 
 ### Used by

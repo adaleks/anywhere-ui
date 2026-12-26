@@ -313,7 +313,7 @@
   }
 
   .any-highlight {
-    &::part(any-checkbox-box-highlight) {
+    &::part(boxChecked) {
       border-color: var(--primaryTextColor) !important;
     }
   }
@@ -399,7 +399,7 @@
     flex: 1 1 auto;
   }
 
-  .any-multiselect-done::part(any-button) {
+  .any-multiselect-done::part(root) {
     width: 100%;
     justify-content: center;
   }

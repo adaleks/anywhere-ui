@@ -94,6 +94,31 @@ const resolvePresetDate = (value: DatePickerPresetDate | undefined): Date | null
  * calendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized
  * cells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.
  *
+ * @part header - Calendar header.
+ * @part navButton - Previous/next navigation buttons.
+ * @part title - Month and year title.
+ * @part table - Calendar grid.
+ * @part weekHeader - Week number column header.
+ * @part weekday - Weekday label.
+ * @part weekNumber - Week number cell.
+ * @part day - Day button.
+ * @part monthButton - Month picker option.
+ * @part yearButton - Year picker option.
+ * @part group - One month: header and day grid.
+ * @part panel - Calendar panel.
+ * @part presets - Quick preset container.
+ * @part presetButton - Quick preset button.
+ * @part groups - Container of the month calendars.
+ * @part time - Time controls container.
+ * @part timeSelect - Hour or minute select.
+ * @part footer - Footer actions container.
+ * @part todayButton - Today action.
+ * @part clearButton - Clear action.
+ * @part footerContent - Custom footer slot container.
+ * @part root - Date picker host.
+ * @part input - Text input.
+ * @part helper - Helper or error message.
+ * @part inline - Inline calendar wrapper.
  * @slot footer - Custom content rendered at the bottom of the calendar panel, below the Today and
  * Clear actions.
  */

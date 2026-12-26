@@ -35,14 +35,16 @@ import { containComponentEvents } from "../../utils/events";
  * Button is an extension to the standard button element with icons and theming.
  *
  * @slot content - Custom content rendered inside the button.
- * @part any-button - The native button element.
  * @part root - The native button element.
  * @part content - The custom content span.
- * @part any-button-label - The label element.
  * @part label - The label element.
  * @part icon - The icon element.
  * @part loadingIcon - The icon element while loading.
  * @part badge - The badge element.
+ * @part ink - The ripple ink (from `any-ripple-effect`).
+ * @part any-button - Deprecated: use `root`; removed in 1.0.0.
+ * @part any-button-label - Deprecated: use `label`; removed in 1.0.0.
+ * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  */
 @Component({
   tag: "any-button",
@@ -373,7 +375,7 @@ export class AnyButton {
         </div>
         <button
           {...rootPT.attrs}
-          part={classNames("any-button", "root", rootPT.part)}
+          part={classNames("root", "any-button", rootPT.part)}
           type={this.type}
           style={mergeStyles(this.anyStyle, rootPT.style)}
           class={classNames(
@@ -413,7 +415,7 @@ export class AnyButton {
             (this.label ? (
               <span
                 {...labelPT.attrs}
-                part={classNames("any-button-label", "label", labelPT.part)}
+                part={classNames("label", "any-button-label", labelPT.part)}
                 class={classNames("any-button-label", labelPT.class)}
                 style={labelPT.style}
               >
@@ -422,7 +424,7 @@ export class AnyButton {
             ) : (
               <span
                 {...labelPT.attrs}
-                part={classNames("any-button-label", "label", labelPT.part)}
+                part={classNames("label", "any-button-label", labelPT.part)}
                 class={classNames("any-button-label", labelPT.class)}
                 style={labelPT.style}
               >
@@ -439,7 +441,7 @@ export class AnyButton {
               styleClass={this.badgeClass}
             ></any-badge>
           )}
-          <any-ripple-effect exportparts="any-ink: any-ink"></any-ripple-effect>
+          <any-ripple-effect exportparts="ink, any-ink"></any-ripple-effect>
         </button>
       </Host>
     );

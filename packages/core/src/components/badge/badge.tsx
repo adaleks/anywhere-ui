@@ -3,6 +3,7 @@ import { config } from "../../global/config";
 import {
   classNames,
   getPT,
+  mergeStyles,
   splitPT,
 } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
@@ -22,7 +23,8 @@ import type { AnyBadgePassThroughOptions } from "./badge-pt";
  * legible on a phone.
  *
  * @part root - The badge host.
- * @part any-badge - The badge element.
+ * @part badge - The badge element with the value (or the dot).
+ * @part any-badge - Deprecated: use `badge`; removed in 1.0.0.
  */
 @Component({
   tag: "any-badge",
@@ -134,19 +136,13 @@ export class AnyBadge {
   }
 
   render() {
-    const rootPT = splitPT(
-      getPT(
-        "badge",
-        "root",
-        this.pt,
-        {
-          props: this,
-          state: { value: this.value, dot: this.isDot, deviceMode: this.resolvedDeviceMode },
-          instance: this,
-        },
-        config.get("pt", {})
-      )
-    );
+    const context = {
+      props: this,
+      state: { value: this.value, dot: this.isDot, deviceMode: this.resolvedDeviceMode },
+      instance: this,
+    };
+    const rootPT = splitPT(getPT("badge", "root", this.pt, context, config.get("pt", {})));
+    const badgePT = splitPT(getPT("badge", "badge", this.pt, context, config.get("pt", {})));
 
     return (
       <Host
@@ -161,9 +157,10 @@ export class AnyBadge {
         style={rootPT.style}
       >
         <span
-          part="any-badge"
-          class={this.containerClass()}
-          style={this.anyStyle}
+          {...badgePT.attrs}
+          part={classNames("badge", "any-badge", badgePT.part)}
+          class={classNames(this.containerClass(), badgePT.class)}
+          style={mergeStyles(this.anyStyle, badgePT.style)}
           role={this.isDot && this.value ? "img" : undefined}
           aria-label={this.isDot && this.value ? String(this.value) : undefined}
         >

@@ -303,24 +303,49 @@ Type: `Promise<boolean>`
 
 ## Shadow Parts
 
-| Part                 | Description                                                                |
-| -------------------- | -------------------------------------------------------------------------- |
-| `"cellLabel"`        | Mobile stack layout: the column label at the start of a cell.              |
-| `"columnResizer"`    | The resize handle at the end of a header cell (`resizableColumns`).        |
-| `"editor"`           | The editor in an edited cell (`editMode`, column `editor`).                |
-| `"filterChip"`       | One active filter chip.                                                    |
-| `"filterChips"`      | The bar of active filter chips (`showFilterChips`).                        |
-| `"headerGroup"`      | A header cell above several columns (column `group`).                      |
-| `"rowEditorCancel"`  | The Cancel button of an edited row.                                        |
-| `"rowEditorInit"`    | The Edit button of a row (column `rowEditor`).                             |
-| `"rowEditorSave"`    | The Save button of an edited row.                                          |
-| `"rowExpansion"`     | The row below an expanded row that holds the `rowExpansion` content.       |
-| `"rowGroupFooter"`   | The row after a row group (`groupFooter`).                                 |
-| `"rowGroupHeader"`   | The header row of a row group (`groupRowsBy`).                             |
-| `"rowReorderHandle"` | The drag handle of a row (column with `rowReorder: true`).                 |
-| `"rowToggler"`       | The expand/collapse button of a row (column with `expander: true`).        |
-| `"sortBadge"`        | The sort priority number of a column in a multiple sort.                   |
-| `"stackHeader"`      | Mobile stack layout: the bar above the cards with the select-all checkbox. |
+| Part                    | Description                                                                |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `"body"`                | Table body.                                                                |
+| `"cell"`                | Body cell.                                                                 |
+| `"cellLabel"`           | Mobile stack layout: the column label at the start of a cell.              |
+| `"columnChooser"`       | Column chooser panel.                                                      |
+| `"columnChooserButton"` | Columns button.                                                            |
+| `"columnResizer"`       | The resize handle at the end of a header cell (`resizableColumns`).        |
+| `"container"`           | Horizontal scroll container.                                               |
+| `"editor"`              | The editor in an edited cell (`editMode`, column `editor`).                |
+| `"empty"`               | Empty state.                                                               |
+| `"filter"`              | Filter row field of a column.                                              |
+| `"filterButton"`        | Toolbar button that opens the column filter list (mobile stack layout).    |
+| `"filterChip"`          | One active filter chip.                                                    |
+| `"filterChips"`         | The bar of active filter chips (`showFilterChips`).                        |
+| `"filterMenu"`          | Filter menu panel.                                                         |
+| `"filterMenuButton"`    | Header filter menu button.                                                 |
+| `"footer"`              | Table foot.                                                                |
+| `"footerCell"`          | Footer cell with aggregate.                                                |
+| `"header"`              | Table head.                                                                |
+| `"headerCell"`          | Header cell.                                                               |
+| `"headerContent"`       | Header content.                                                            |
+| `"headerGroup"`         | A header cell above several columns (column `group`).                      |
+| `"loading"`             | Skeleton row while loading.                                                |
+| `"paginator"`           | Paginator wrapper.                                                         |
+| `"root"`                | Table host.                                                                |
+| `"row"`                 | Body row.                                                                  |
+| `"rowEditorCancel"`     | The Cancel button of an edited row.                                        |
+| `"rowEditorInit"`       | The Edit button of a row (column `rowEditor`).                             |
+| `"rowEditorSave"`       | The Save button of an edited row.                                          |
+| `"rowExpansion"`        | The row below an expanded row that holds the `rowExpansion` content.       |
+| `"rowGroupFooter"`      | The row after a row group (`groupFooter`).                                 |
+| `"rowGroupHeader"`      | The header row of a row group (`groupRowsBy`).                             |
+| `"rowReorderHandle"`    | The drag handle of a row (column with `rowReorder: true`).                 |
+| `"rowToggler"`          | The expand/collapse button of a row (column with `expander: true`).        |
+| `"selectAll"`           | Select-all header cell.                                                    |
+| `"selection"`           | Row selection cell.                                                        |
+| `"sortBadge"`           | The sort priority number of a column in a multiple sort.                   |
+| `"sortButton"`          | Toolbar button that opens the sort sheet (mobile stack layout).            |
+| `"sortIcon"`            | Sort indicator.                                                            |
+| `"stackHeader"`         | Mobile stack layout: the bar above the cards with the select-all checkbox. |
+| `"table"`               | Table element.                                                             |
+| `"toolbar"`             | Toolbar above the table.                                                   |
 
 
 ## Dependencies

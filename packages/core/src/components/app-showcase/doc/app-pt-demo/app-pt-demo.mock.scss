@@ -1413,9 +1413,15 @@
 
 .pt-mock-badge {
   display: inline-flex;
+  width: auto;
+  max-width: none;
+  padding: 0.25rem;
+}
+
+.pt-mock-badge__value {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: auto;
   min-width: 1.5rem;
   height: 1.5rem;
   max-width: none;

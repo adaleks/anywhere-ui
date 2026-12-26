@@ -95,10 +95,17 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part             | Description                          |
-| ---------------- | ------------------------------------ |
-| `"any-dropdown"` | This refers to the actual component. |
-| `"any-ink"`      |                                      |
+| Part                     | Description                                                       |
+| ------------------------ | ----------------------------------------------------------------- |
+| `"any-dropdown"`         | Deprecated: use `root`; removed in 1.0.0.                         |
+| `"any-dropdown-focused"` | Deprecated: use `rootFocused`; removed in 1.0.0.                  |
+| `"any-ink"`              | Deprecated: use `ink`; removed in 1.0.0.                          |
+| `"ink"`                  | The ripple ink of an option (from the inner `any-listbox`).       |
+| `"label"`                | Selected value label.                                             |
+| `"panel"`                | Overlay panel.                                                    |
+| `"root"`                 | Component root.                                                   |
+| `"rootFocused"`          | The root while the dropdown has the focus (together with `root`). |
+| `"trigger"`              | Trigger container.                                                |
 
 
 ## CSS Custom Properties

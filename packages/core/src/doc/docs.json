@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T14:44:27",
+  "timestamp": "2026-12-26T21:05:51",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -2469,7 +2469,11 @@
         },
         {
           "name": "part",
-          "text": "any-badge - The badge element."
+          "text": "badge - The badge element with the value (or the dot)."
+        },
+        {
+          "name": "part",
+          "text": "any-badge - Deprecated: use `badge`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -2817,7 +2821,11 @@
       "parts": [
         {
           "name": "any-badge",
-          "docs": "The badge element."
+          "docs": "Deprecated: use `badge`; removed in 1.0.0."
+        },
+        {
+          "name": "badge",
+          "docs": "The badge element with the value (or the dot)."
         },
         {
           "name": "root",
@@ -3338,19 +3346,11 @@
         },
         {
           "name": "part",
-          "text": "any-button - The native button element."
-        },
-        {
-          "name": "part",
           "text": "root - The native button element."
         },
         {
           "name": "part",
           "text": "content - The custom content span."
-        },
-        {
-          "name": "part",
-          "text": "any-button-label - The label element."
         },
         {
           "name": "part",
@@ -3367,6 +3367,22 @@
         {
           "name": "part",
           "text": "badge - The badge element."
+        },
+        {
+          "name": "part",
+          "text": "ink - The ripple ink (from `any-ripple-effect`)."
+        },
+        {
+          "name": "part",
+          "text": "any-button - Deprecated: use `root`; removed in 1.0.0."
+        },
+        {
+          "name": "part",
+          "text": "any-button-label - Deprecated: use `label`; removed in 1.0.0."
+        },
+        {
+          "name": "part",
+          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -4087,15 +4103,15 @@
       "parts": [
         {
           "name": "any-button",
-          "docs": "The native button element."
+          "docs": "Deprecated: use `root`; removed in 1.0.0."
         },
         {
           "name": "any-button-label",
-          "docs": "The label element."
+          "docs": "Deprecated: use `label`; removed in 1.0.0."
         },
         {
           "name": "any-ink",
-          "docs": ""
+          "docs": "Deprecated: use `ink`; removed in 1.0.0."
         },
         {
           "name": "badge",
@@ -4108,6 +4124,10 @@
         {
           "name": "icon",
           "docs": "The icon element."
+        },
+        {
+          "name": "ink",
+          "docs": "The ripple ink (from `any-ripple-effect`)."
         },
         {
           "name": "label",
@@ -4181,6 +4201,10 @@
         },
         {
           "name": "part",
+          "text": "boxChecked - The box while it is checked or indeterminate (together with `box`)."
+        },
+        {
+          "name": "part",
           "text": "icon - The check icon."
         },
         {
@@ -4189,11 +4213,11 @@
         },
         {
           "name": "part",
-          "text": "any-checkbox-box-highlight - This represents the container that encapsulates the checkbox mark and its associated visual elements."
+          "text": "any-checkbox-box - Deprecated: use `box`; the unchecked box, removed in 1.0.0."
         },
         {
           "name": "part",
-          "text": "any-checkbox-box - This refers to the actual checkmark symbol within the checkbox, indicating the checked state of the component."
+          "text": "any-checkbox-box-highlight - Deprecated: use `boxChecked`; removed in 1.0.0."
         },
         {
           "name": "slot",
@@ -4964,15 +4988,19 @@
       "parts": [
         {
           "name": "any-checkbox-box",
-          "docs": "This refers to the actual checkmark symbol within the checkbox, indicating the checked state of the component."
+          "docs": "Deprecated: use `box`; the unchecked box, removed in 1.0.0."
         },
         {
           "name": "any-checkbox-box-highlight",
-          "docs": "This represents the container that encapsulates the checkbox mark and its associated visual elements."
+          "docs": "Deprecated: use `boxChecked`; removed in 1.0.0."
         },
         {
           "name": "box",
           "docs": "The visual checkbox box."
+        },
+        {
+          "name": "boxChecked",
+          "docs": "The box while it is checked or indeterminate (together with `box`)."
         },
         {
           "name": "icon",
@@ -5610,8 +5638,17 @@
       "encapsulation": "shadow",
       "tag": "any-confirm-dialog",
       "readme": "# any-confirm-dialog\n\n\n",
-      "docs": "",
-      "docsTags": [],
+      "docs": "ConfirmDialog asks the user to confirm or cancel an action in a modal dialog with an accept\nand a reject button. In mobile mode (`deviceMode`) it opens as a bottom sheet with\nfull-width actions.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - Confirm dialog host."
+        },
+        {
+          "name": "part",
+          "text": "actions - Footer actions."
+        }
+      ],
       "usage": {},
       "props": [
         {
@@ -6072,7 +6109,16 @@
       "listeners": [],
       "styles": [],
       "slots": [],
-      "parts": [],
+      "parts": [
+        {
+          "name": "actions",
+          "docs": "Footer actions."
+        },
+        {
+          "name": "root",
+          "docs": "Confirm dialog host."
+        }
+      ],
       "states": [],
       "dependents": [],
       "dependencies": [
@@ -6687,6 +6733,106 @@
         {
           "name": "part",
           "text": "stackHeader - Mobile stack layout: the bar above the cards with the select-all checkbox."
+        },
+        {
+          "name": "part",
+          "text": "filterMenuButton - Header filter menu button."
+        },
+        {
+          "name": "part",
+          "text": "filterMenu - Filter menu panel."
+        },
+        {
+          "name": "part",
+          "text": "toolbar - Toolbar above the table."
+        },
+        {
+          "name": "part",
+          "text": "columnChooserButton - Columns button."
+        },
+        {
+          "name": "part",
+          "text": "sortButton - Toolbar button that opens the sort sheet (mobile stack layout)."
+        },
+        {
+          "name": "part",
+          "text": "filterButton - Toolbar button that opens the column filter list (mobile stack layout)."
+        },
+        {
+          "name": "part",
+          "text": "columnChooser - Column chooser panel."
+        },
+        {
+          "name": "part",
+          "text": "row - Body row."
+        },
+        {
+          "name": "part",
+          "text": "selection - Row selection cell."
+        },
+        {
+          "name": "part",
+          "text": "cell - Body cell."
+        },
+        {
+          "name": "part",
+          "text": "headerCell - Header cell."
+        },
+        {
+          "name": "part",
+          "text": "headerContent - Header content."
+        },
+        {
+          "name": "part",
+          "text": "sortIcon - Sort indicator."
+        },
+        {
+          "name": "part",
+          "text": "footer - Table foot."
+        },
+        {
+          "name": "part",
+          "text": "footerCell - Footer cell with aggregate."
+        },
+        {
+          "name": "part",
+          "text": "loading - Skeleton row while loading."
+        },
+        {
+          "name": "part",
+          "text": "empty - Empty state."
+        },
+        {
+          "name": "part",
+          "text": "root - Table host."
+        },
+        {
+          "name": "part",
+          "text": "container - Horizontal scroll container."
+        },
+        {
+          "name": "part",
+          "text": "table - Table element."
+        },
+        {
+          "name": "part",
+          "text": "header - Table head."
+        },
+        {
+          "name": "part",
+          "text": "selectAll - Select-all header cell."
+        },
+        {
+          "name": "part",
+          "text": "filter - Filter row field of a column."
+        },
+        {
+          "name": "part",
+          "text": "body - Table body."
+        },
+        {
+          "name": "part",
+          "text": "paginator - Paginator wrapper."
         },
         {
           "name": "slot",
@@ -9819,16 +9965,48 @@
       ],
       "parts": [
         {
+          "name": "body",
+          "docs": "Table body."
+        },
+        {
+          "name": "cell",
+          "docs": "Body cell."
+        },
+        {
           "name": "cellLabel",
           "docs": "Mobile stack layout: the column label at the start of a cell."
+        },
+        {
+          "name": "columnChooser",
+          "docs": "Column chooser panel."
+        },
+        {
+          "name": "columnChooserButton",
+          "docs": "Columns button."
         },
         {
           "name": "columnResizer",
           "docs": "The resize handle at the end of a header cell (`resizableColumns`)."
         },
         {
+          "name": "container",
+          "docs": "Horizontal scroll container."
+        },
+        {
           "name": "editor",
           "docs": "The editor in an edited cell (`editMode`, column `editor`)."
+        },
+        {
+          "name": "empty",
+          "docs": "Empty state."
+        },
+        {
+          "name": "filter",
+          "docs": "Filter row field of a column."
+        },
+        {
+          "name": "filterButton",
+          "docs": "Toolbar button that opens the column filter list (mobile stack layout)."
         },
         {
           "name": "filterChip",
@@ -9839,8 +10017,52 @@
           "docs": "The bar of active filter chips (`showFilterChips`)."
         },
         {
+          "name": "filterMenu",
+          "docs": "Filter menu panel."
+        },
+        {
+          "name": "filterMenuButton",
+          "docs": "Header filter menu button."
+        },
+        {
+          "name": "footer",
+          "docs": "Table foot."
+        },
+        {
+          "name": "footerCell",
+          "docs": "Footer cell with aggregate."
+        },
+        {
+          "name": "header",
+          "docs": "Table head."
+        },
+        {
+          "name": "headerCell",
+          "docs": "Header cell."
+        },
+        {
+          "name": "headerContent",
+          "docs": "Header content."
+        },
+        {
           "name": "headerGroup",
           "docs": "A header cell above several columns (column `group`)."
+        },
+        {
+          "name": "loading",
+          "docs": "Skeleton row while loading."
+        },
+        {
+          "name": "paginator",
+          "docs": "Paginator wrapper."
+        },
+        {
+          "name": "root",
+          "docs": "Table host."
+        },
+        {
+          "name": "row",
+          "docs": "Body row."
         },
         {
           "name": "rowEditorCancel",
@@ -9875,12 +10097,36 @@
           "docs": "The expand/collapse button of a row (column with `expander: true`)."
         },
         {
+          "name": "selectAll",
+          "docs": "Select-all header cell."
+        },
+        {
+          "name": "selection",
+          "docs": "Row selection cell."
+        },
+        {
           "name": "sortBadge",
           "docs": "The sort priority number of a column in a multiple sort."
         },
         {
+          "name": "sortButton",
+          "docs": "Toolbar button that opens the sort sheet (mobile stack layout)."
+        },
+        {
+          "name": "sortIcon",
+          "docs": "Sort indicator."
+        },
+        {
           "name": "stackHeader",
           "docs": "Mobile stack layout: the bar above the cards with the select-all checkbox."
+        },
+        {
+          "name": "table",
+          "docs": "Table element."
+        },
+        {
+          "name": "toolbar",
+          "docs": "Toolbar above the table."
         }
       ],
       "states": [],
@@ -9947,6 +10193,106 @@
       "readme": "# any-date-picker\n\n\n",
       "docs": "DatePicker selects a date, a range, a time, a month or a year from a calendar panel or an inline\ncalendar. In mobile mode (`deviceMode`) the calendar opens in a bottom sheet with touch-sized\ncells, a horizontal swipe to change the month and Today, Clear and Done actions pinned below it.",
       "docsTags": [
+        {
+          "name": "part",
+          "text": "header - Calendar header."
+        },
+        {
+          "name": "part",
+          "text": "navButton - Previous/next navigation buttons."
+        },
+        {
+          "name": "part",
+          "text": "title - Month and year title."
+        },
+        {
+          "name": "part",
+          "text": "table - Calendar grid."
+        },
+        {
+          "name": "part",
+          "text": "weekHeader - Week number column header."
+        },
+        {
+          "name": "part",
+          "text": "weekday - Weekday label."
+        },
+        {
+          "name": "part",
+          "text": "weekNumber - Week number cell."
+        },
+        {
+          "name": "part",
+          "text": "day - Day button."
+        },
+        {
+          "name": "part",
+          "text": "monthButton - Month picker option."
+        },
+        {
+          "name": "part",
+          "text": "yearButton - Year picker option."
+        },
+        {
+          "name": "part",
+          "text": "group - One month: header and day grid."
+        },
+        {
+          "name": "part",
+          "text": "panel - Calendar panel."
+        },
+        {
+          "name": "part",
+          "text": "presets - Quick preset container."
+        },
+        {
+          "name": "part",
+          "text": "presetButton - Quick preset button."
+        },
+        {
+          "name": "part",
+          "text": "groups - Container of the month calendars."
+        },
+        {
+          "name": "part",
+          "text": "time - Time controls container."
+        },
+        {
+          "name": "part",
+          "text": "timeSelect - Hour or minute select."
+        },
+        {
+          "name": "part",
+          "text": "footer - Footer actions container."
+        },
+        {
+          "name": "part",
+          "text": "todayButton - Today action."
+        },
+        {
+          "name": "part",
+          "text": "clearButton - Clear action."
+        },
+        {
+          "name": "part",
+          "text": "footerContent - Custom footer slot container."
+        },
+        {
+          "name": "part",
+          "text": "root - Date picker host."
+        },
+        {
+          "name": "part",
+          "text": "input - Text input."
+        },
+        {
+          "name": "part",
+          "text": "helper - Helper or error message."
+        },
+        {
+          "name": "part",
+          "text": "inline - Inline calendar wrapper."
+        },
         {
           "name": "slot",
           "text": "footer - Custom content rendered at the bottom of the calendar panel, below the Today and\nClear actions."
@@ -11241,7 +11587,108 @@
           "docs": "Custom content rendered at the bottom of the calendar panel, below the Today and\nClear actions."
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "clearButton",
+          "docs": "Clear action."
+        },
+        {
+          "name": "day",
+          "docs": "Day button."
+        },
+        {
+          "name": "footer",
+          "docs": "Footer actions container."
+        },
+        {
+          "name": "footerContent",
+          "docs": "Custom footer slot container."
+        },
+        {
+          "name": "group",
+          "docs": "One month: header and day grid."
+        },
+        {
+          "name": "groups",
+          "docs": "Container of the month calendars."
+        },
+        {
+          "name": "header",
+          "docs": "Calendar header."
+        },
+        {
+          "name": "helper",
+          "docs": "Helper or error message."
+        },
+        {
+          "name": "inline",
+          "docs": "Inline calendar wrapper."
+        },
+        {
+          "name": "input",
+          "docs": "Text input."
+        },
+        {
+          "name": "monthButton",
+          "docs": "Month picker option."
+        },
+        {
+          "name": "navButton",
+          "docs": "Previous/next navigation buttons."
+        },
+        {
+          "name": "panel",
+          "docs": "Calendar panel."
+        },
+        {
+          "name": "presetButton",
+          "docs": "Quick preset button."
+        },
+        {
+          "name": "presets",
+          "docs": "Quick preset container."
+        },
+        {
+          "name": "root",
+          "docs": "Date picker host."
+        },
+        {
+          "name": "table",
+          "docs": "Calendar grid."
+        },
+        {
+          "name": "time",
+          "docs": "Time controls container."
+        },
+        {
+          "name": "timeSelect",
+          "docs": "Hour or minute select."
+        },
+        {
+          "name": "title",
+          "docs": "Month and year title."
+        },
+        {
+          "name": "todayButton",
+          "docs": "Today action."
+        },
+        {
+          "name": "weekHeader",
+          "docs": "Week number column header."
+        },
+        {
+          "name": "weekNumber",
+          "docs": "Week number cell."
+        },
+        {
+          "name": "weekday",
+          "docs": "Weekday label."
+        },
+        {
+          "name": "yearButton",
+          "docs": "Year picker option."
+        }
+      ],
       "states": [],
       "dependents": [
         "any-data-table"
@@ -13088,7 +13535,39 @@
       "docsTags": [
         {
           "name": "part",
-          "text": "any-dropdown - This refers to the actual component."
+          "text": "root - Component root."
+        },
+        {
+          "name": "part",
+          "text": "label - Selected value label."
+        },
+        {
+          "name": "part",
+          "text": "trigger - Trigger container."
+        },
+        {
+          "name": "part",
+          "text": "panel - Overlay panel."
+        },
+        {
+          "name": "part",
+          "text": "rootFocused - The root while the dropdown has the focus (together with `root`)."
+        },
+        {
+          "name": "part",
+          "text": "ink - The ripple ink of an option (from the inner `any-listbox`)."
+        },
+        {
+          "name": "part",
+          "text": "any-dropdown - Deprecated: use `root`; removed in 1.0.0."
+        },
+        {
+          "name": "part",
+          "text": "any-dropdown-focused - Deprecated: use `rootFocused`; removed in 1.0.0."
+        },
+        {
+          "name": "part",
+          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         },
         {
           "name": "slot",
@@ -14347,11 +14826,39 @@
       "parts": [
         {
           "name": "any-dropdown",
-          "docs": "This refers to the actual component."
+          "docs": "Deprecated: use `root`; removed in 1.0.0."
+        },
+        {
+          "name": "any-dropdown-focused",
+          "docs": "Deprecated: use `rootFocused`; removed in 1.0.0."
         },
         {
           "name": "any-ink",
-          "docs": ""
+          "docs": "Deprecated: use `ink`; removed in 1.0.0."
+        },
+        {
+          "name": "ink",
+          "docs": "The ripple ink of an option (from the inner `any-listbox`)."
+        },
+        {
+          "name": "label",
+          "docs": "Selected value label."
+        },
+        {
+          "name": "panel",
+          "docs": "Overlay panel."
+        },
+        {
+          "name": "root",
+          "docs": "Component root."
+        },
+        {
+          "name": "rootFocused",
+          "docs": "The root while the dropdown has the focus (together with `root`)."
+        },
+        {
+          "name": "trigger",
+          "docs": "Trigger container."
         }
       ],
       "states": [],
@@ -14412,6 +14919,14 @@
         {
           "name": "part",
           "text": "downButton - The decrement button wrapper."
+        },
+        {
+          "name": "part",
+          "text": "input - The input element of the inner `any-input-text`. InputNumber has no shadow root:\r\nstyle it with `any-input-number any-input-text::part(input)`; inside another component's\r\nshadow root that component's host exposes it."
+        },
+        {
+          "name": "part",
+          "text": "any-inputtext - Deprecated: use `input`; removed in 1.0.0."
         },
         {
           "name": "slot",
@@ -15830,7 +16345,7 @@
       "parts": [
         {
           "name": "any-inputtext",
-          "docs": ""
+          "docs": "Deprecated: use `input`; removed in 1.0.0."
         },
         {
           "name": "buttonGroup",
@@ -15839,6 +16354,10 @@
         {
           "name": "downButton",
           "docs": "The decrement button wrapper."
+        },
+        {
+          "name": "input",
+          "docs": "The input element of the inner `any-input-text`. InputNumber has no shadow root:\r\nstyle it with `any-input-number any-input-text::part(input)`; inside another component's\r\nshadow root that component's host exposes it."
         },
         {
           "name": "root",
@@ -16592,10 +17111,6 @@
         },
         {
           "name": "part",
-          "text": "any-inputtext - The main input text element."
-        },
-        {
-          "name": "part",
           "text": "input - The main input text element."
         },
         {
@@ -16605,6 +17120,14 @@
         {
           "name": "part",
           "text": "iconRight - The right icon wrapper."
+        },
+        {
+          "name": "part",
+          "text": "any-inputtext - Deprecated: use `input`; removed in 1.0.0."
+        },
+        {
+          "name": "part",
+          "text": "inputHolder - The wrapper of the input and its start and end slots."
         },
         {
           "name": "slot",
@@ -17495,7 +18018,7 @@
       "parts": [
         {
           "name": "any-inputtext",
-          "docs": "The main input text element."
+          "docs": "Deprecated: use `input`; removed in 1.0.0."
         },
         {
           "name": "iconLeft",
@@ -17508,6 +18031,10 @@
         {
           "name": "input",
           "docs": "The main input text element."
+        },
+        {
+          "name": "inputHolder",
+          "docs": "The wrapper of the input and its start and end slots."
         },
         {
           "name": "label",
@@ -18459,6 +18986,26 @@
         {
           "name": "part",
           "text": "group - The sticky header of an option group when \"group\" is enabled."
+        },
+        {
+          "name": "part",
+          "text": "box - The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`)."
+        },
+        {
+          "name": "part",
+          "text": "boxChecked - The checkbox box of a selected option (together with `box`)."
+        },
+        {
+          "name": "part",
+          "text": "ink - The ripple ink of an option (from `any-ripple-effect`)."
+        },
+        {
+          "name": "part",
+          "text": "any-checkbox-box-highlight - Deprecated: use `boxChecked`; removed in 1.0.0."
+        },
+        {
+          "name": "part",
+          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         },
         {
           "name": "slot",
@@ -19679,11 +20226,19 @@
       "parts": [
         {
           "name": "any-checkbox-box-highlight",
-          "docs": ""
+          "docs": "Deprecated: use `boxChecked`; removed in 1.0.0."
         },
         {
           "name": "any-ink",
-          "docs": ""
+          "docs": "Deprecated: use `ink`; removed in 1.0.0."
+        },
+        {
+          "name": "box",
+          "docs": "The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`)."
+        },
+        {
+          "name": "boxChecked",
+          "docs": "The checkbox box of a selected option (together with `box`)."
         },
         {
           "name": "empty",
@@ -19696,6 +20251,10 @@
         {
           "name": "header",
           "docs": "The header with the filter input, when `filter` is enabled."
+        },
+        {
+          "name": "ink",
+          "docs": "The ripple ink of an option (from `any-ripple-effect`)."
         },
         {
           "name": "item",
@@ -20660,6 +21219,30 @@
         {
           "name": "part",
           "text": "chip - The root of each selected value's chip (`any-chip`) in the chip display."
+        },
+        {
+          "name": "part",
+          "text": "ink - The ripple ink of an option (from the inner `any-listbox`)."
+        },
+        {
+          "name": "part",
+          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
+        },
+        {
+          "name": "part",
+          "text": "root - Component root."
+        },
+        {
+          "name": "part",
+          "text": "label - Selected values label."
+        },
+        {
+          "name": "part",
+          "text": "trigger - Trigger container."
+        },
+        {
+          "name": "part",
+          "text": "panel - Overlay panel."
         }
       ],
       "usage": {},
@@ -22050,11 +22633,31 @@
       "parts": [
         {
           "name": "any-ink",
-          "docs": ""
+          "docs": "Deprecated: use `ink`; removed in 1.0.0."
         },
         {
           "name": "chip",
           "docs": "The root of each selected value's chip (`any-chip`) in the chip display."
+        },
+        {
+          "name": "ink",
+          "docs": "The ripple ink of an option (from the inner `any-listbox`)."
+        },
+        {
+          "name": "label",
+          "docs": "Selected values label."
+        },
+        {
+          "name": "panel",
+          "docs": "Overlay panel."
+        },
+        {
+          "name": "root",
+          "docs": "Component root."
+        },
+        {
+          "name": "trigger",
+          "docs": "Trigger container."
         }
       ],
       "states": [],
@@ -25569,11 +26172,11 @@
         },
         {
           "name": "part",
-          "text": "any-ink - The ripple ink element."
+          "text": "ink - The ripple ink element."
         },
         {
           "name": "part",
-          "text": "ink - The ripple ink element."
+          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -25788,7 +26391,7 @@
       "parts": [
         {
           "name": "any-ink",
-          "docs": "The ripple ink element."
+          "docs": "Deprecated: use `ink`; removed in 1.0.0."
         },
         {
           "name": "ink",
@@ -28242,6 +28845,14 @@
         {
           "name": "part",
           "text": "panel - The panels container."
+        },
+        {
+          "name": "part",
+          "text": "ink - The ripple ink of a tab (from `any-ripple-effect`)."
+        },
+        {
+          "name": "part",
+          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -28535,7 +29146,11 @@
       "parts": [
         {
           "name": "any-ink",
-          "docs": ""
+          "docs": "Deprecated: use `ink`; removed in 1.0.0."
+        },
+        {
+          "name": "ink",
+          "docs": "The ripple ink of a tab (from `any-ripple-effect`)."
         },
         {
           "name": "nav",
@@ -31595,6 +32210,26 @@
       "docs": "Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.\r\n\r\nIn mobile mode (`deviceMode`) the list scrolls with momentum and keeps its\r\nscroll to itself (no scroll chaining into the page), and every row is at\r\nleast `--anyTouchTarget` tall; the row height is measured, so `itemSize`\r\nsmaller than that grows to it.",
       "docsTags": [
         {
+          "name": "part",
+          "text": "root - Component root."
+        },
+        {
+          "name": "part",
+          "text": "header - Header region."
+        },
+        {
+          "name": "part",
+          "text": "scroller - Scroll container."
+        },
+        {
+          "name": "part",
+          "text": "content - Content container."
+        },
+        {
+          "name": "part",
+          "text": "footer - Footer region."
+        },
+        {
           "name": "slot",
           "text": "header - Content rendered above the list."
         },
@@ -32330,7 +32965,28 @@
           "docs": "Row placeholder rendered while a lazy page is loading."
         }
       ],
-      "parts": [],
+      "parts": [
+        {
+          "name": "content",
+          "docs": "Content container."
+        },
+        {
+          "name": "footer",
+          "docs": "Footer region."
+        },
+        {
+          "name": "header",
+          "docs": "Header region."
+        },
+        {
+          "name": "root",
+          "docs": "Component root."
+        },
+        {
+          "name": "scroller",
+          "docs": "Scroll container."
+        }
+      ],
       "states": [],
       "dependents": [
         "any-listbox"
@@ -46320,7 +46976,7 @@
       "path": "src/components/autocomplete/autocomplete-pt.ts"
     },
     "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
-      "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n}",
+      "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n  /** The badge element with the value (or the dot). */\n  badge?: PTSection;\n}",
       "docstring": "Pass Through options for the badge.",
       "path": "src/components/badge/badge-pt.ts"
     },
