@@ -24,10 +24,10 @@ import { AnyDataTablePassThroughOptions } from "./components/data-table/data-tab
 import { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
 import { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
-import { OverlayAnimationDetail, OverlayMobilePresentation } from "./components/overlay/overlay";
+import { OverlayMobilePresentation } from "./components/overlay/overlay";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
-import { DropdownChangeEvent } from "./components/dropdown/dropdown";
+import { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 import { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
 import { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
@@ -41,8 +41,8 @@ import { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-import { MultiSelectChangeEvent } from "./components/multiselect/multiselect";
-import { OverlayAnimationDetail as OverlayAnimationDetail1, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
+import { MultiSelectChangeEvent, MultiSelectPanelEvent } from "./components/multiselect/multiselect";
+import { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
 import { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
@@ -89,10 +89,10 @@ export { AnyDataTablePassThroughOptions } from "./components/data-table/data-tab
 export { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
 export { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
-export { OverlayAnimationDetail, OverlayMobilePresentation } from "./components/overlay/overlay";
+export { OverlayMobilePresentation } from "./components/overlay/overlay";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
-export { DropdownChangeEvent } from "./components/dropdown/dropdown";
+export { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 export { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
 export { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
@@ -106,8 +106,8 @@ export { SelectChangeEventDetail } from "./components/listbox/listbox-interface"
 export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-export { MultiSelectChangeEvent } from "./components/multiselect/multiselect";
-export { OverlayAnimationDetail as OverlayAnimationDetail1, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
+export { MultiSelectChangeEvent, MultiSelectPanelEvent } from "./components/multiselect/multiselect";
+export { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
 export { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
@@ -5946,10 +5946,10 @@ declare global {
     };
     interface HTMLAnyDropdownElementEventMap {
         "valueChange": DropdownChangeEvent;
-        "aOnPanelShow": CustomEvent<OverlayAnimationDetail>;
-        "aOnPanelShowStart": CustomEvent<OverlayAnimationDetail>;
-        "aOnPanelHide": CustomEvent<OverlayAnimationDetail>;
-        "aOnPanelHideStart": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelShow": DropdownPanelEvent;
+        "aOnPanelShowStart": DropdownPanelEvent;
+        "aOnPanelHide": DropdownPanelEvent;
+        "aOnPanelHideStart": DropdownPanelEvent;
         "aOnFocus": FocusEvent;
         "aOnBlur": FocusEvent;
         "aOnClick": MouseEvent;
@@ -6139,10 +6139,10 @@ declare global {
     };
     interface HTMLAnyMultiselectElementEventMap {
         "valueChange": MultiSelectChangeEvent;
-        "aOnPanelShow": CustomEvent<OverlayAnimationDetail>;
-        "aOnPanelShowStart": CustomEvent<OverlayAnimationDetail>;
-        "aOnPanelHide": CustomEvent<OverlayAnimationDetail>;
-        "aOnPanelHideStart": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelShow": MultiSelectPanelEvent;
+        "aOnPanelShowStart": MultiSelectPanelEvent;
+        "aOnPanelHide": MultiSelectPanelEvent;
+        "aOnPanelHideStart": MultiSelectPanelEvent;
         "aOnFocus": FocusEvent;
         "aOnBlur": FocusEvent;
         "aOnClick": MouseEvent;
@@ -6168,10 +6168,10 @@ declare global {
         new (): HTMLAnyMultiselectElement;
     };
     interface HTMLAnyOverlayElementEventMap {
-        "aOnShow": OverlayAnimationDetail1;
-        "aOnShowStart": OverlayAnimationDetail1;
-        "aOnHide": OverlayAnimationDetail1;
-        "aOnHideStart": OverlayAnimationDetail1;
+        "aOnShow": OverlayAnimationDetail;
+        "aOnShowStart": OverlayAnimationDetail;
+        "aOnHide": OverlayAnimationDetail;
+        "aOnHideStart": OverlayAnimationDetail;
         "aOnDismiss": { reason: OverlayDismissReason };
     }
     /**
@@ -10146,19 +10146,19 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when dropdown overlay gets hidden.
          */
-        "onAOnPanelHide"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelHide"?: (event: AnyDropdownCustomEvent<DropdownPanelEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets hidden.
          */
-        "onAOnPanelHideStart"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelHideStart"?: (event: AnyDropdownCustomEvent<DropdownPanelEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay gets visible.
          */
-        "onAOnPanelShow"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelShow"?: (event: AnyDropdownCustomEvent<DropdownPanelEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets visible.
          */
-        "onAOnPanelShowStart"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelShowStart"?: (event: AnyDropdownCustomEvent<DropdownPanelEvent>) => void;
         /**
           * Callback to invoke when value of dropdown changes.
          */
@@ -11265,19 +11265,19 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when dropdown overlay gets hidden
          */
-        "onAOnPanelHide"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelHide"?: (event: AnyMultiselectCustomEvent<MultiSelectPanelEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets hidden
          */
-        "onAOnPanelHideStart"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelHideStart"?: (event: AnyMultiselectCustomEvent<MultiSelectPanelEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay gets visible
          */
-        "onAOnPanelShow"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelShow"?: (event: AnyMultiselectCustomEvent<MultiSelectPanelEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets visible
          */
-        "onAOnPanelShowStart"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
+        "onAOnPanelShowStart"?: (event: AnyMultiselectCustomEvent<MultiSelectPanelEvent>) => void;
         /**
           * Callback to invoke when value of dropdown changes
          */
@@ -11420,19 +11420,19 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when the dropdown overlay becomes hidden.
          */
-        "onAOnHide"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
+        "onAOnHide"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail>) => void;
         /**
           * Callback to invoke when the dropdown overlay is about to become hidden.
          */
-        "onAOnHideStart"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
+        "onAOnHideStart"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail>) => void;
         /**
           * Callback to invoke when the dropdown overlay becomes visible.
          */
-        "onAOnShow"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
+        "onAOnShow"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail>) => void;
         /**
           * Callback to invoke when the dropdown overlay is about to become visible.
          */
-        "onAOnShowStart"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
+        "onAOnShowStart"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail>) => void;
         /**
           * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader`, `sheetContent` and `sheetFooter`.
          */

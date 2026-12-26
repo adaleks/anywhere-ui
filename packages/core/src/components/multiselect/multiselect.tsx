@@ -37,6 +37,12 @@ import {
 import { containComponentEvents } from "../../utils/events";
 import type { OverlayAnimationDetail } from "../overlay/overlay";
 
+/**
+ * Detail of the MultiSelect panel events (`aOnPanelShow`, `aOnPanelHide`, ...): the event of
+ * the inner `any-overlay`, whose own detail is the `OverlayAnimationDetail`.
+ */
+export type MultiSelectPanelEvent = CustomEvent<OverlayAnimationDetail>;
+
 /** Detail of the MultiSelect `valueChange` event. */
 export interface MultiSelectChangeEvent {
   /** The event that changed the value (`null` for a change without one). */
@@ -312,22 +318,22 @@ export class AnyMultiselect {
   /**
    * Callback to invoke when dropdown overlay gets visible
    */
-  @Event() aOnPanelShow?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelShow?: EventEmitter<MultiSelectPanelEvent>;
 
   /**
    * Callback to invoke when dropdown overlay before gets visible
    */
-  @Event() aOnPanelShowStart?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelShowStart?: EventEmitter<MultiSelectPanelEvent>;
 
   /**
    * Callback to invoke when dropdown overlay gets hidden
    */
-  @Event() aOnPanelHide?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelHide?: EventEmitter<MultiSelectPanelEvent>;
 
   /**
    * Callback to invoke when dropdown overlay before gets hidden
    */
-  @Event() aOnPanelHideStart?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelHideStart?: EventEmitter<MultiSelectPanelEvent>;
 
   /**
    * Callback to invoke when dropdown gets focus

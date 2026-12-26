@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T14:18:04",
+  "timestamp": "2026-12-26T14:44:27",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -14153,18 +14153,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "DropdownPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "DropdownPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/dropdown/dropdown.tsx",
+                "id": "src/components/dropdown/dropdown.tsx::DropdownPanelEvent"
               }
             }
           },
@@ -14178,18 +14173,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "DropdownPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "DropdownPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/dropdown/dropdown.tsx",
+                "id": "src/components/dropdown/dropdown.tsx::DropdownPanelEvent"
               }
             }
           },
@@ -14203,18 +14193,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "DropdownPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "DropdownPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/dropdown/dropdown.tsx",
+                "id": "src/components/dropdown/dropdown.tsx::DropdownPanelEvent"
               }
             }
           },
@@ -14228,18 +14213,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "DropdownPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "DropdownPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/dropdown/dropdown.tsx",
+                "id": "src/components/dropdown/dropdown.tsx::DropdownPanelEvent"
               }
             }
           },
@@ -21881,18 +21861,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "MultiSelectPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "MultiSelectPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/multiselect/multiselect.tsx",
+                "id": "src/components/multiselect/multiselect.tsx::MultiSelectPanelEvent"
               }
             }
           },
@@ -21906,18 +21881,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "MultiSelectPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "MultiSelectPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/multiselect/multiselect.tsx",
+                "id": "src/components/multiselect/multiselect.tsx::MultiSelectPanelEvent"
               }
             }
           },
@@ -21931,18 +21901,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "MultiSelectPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "MultiSelectPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/multiselect/multiselect.tsx",
+                "id": "src/components/multiselect/multiselect.tsx::MultiSelectPanelEvent"
               }
             }
           },
@@ -21956,18 +21921,13 @@
           "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "CustomEvent<OverlayAnimationDetail>",
+            "original": "MultiSelectPanelEvent",
             "resolved": "CustomEvent<OverlayAnimationDetail>",
             "references": {
-              "CustomEvent": {
-                "location": "global",
-                "id": "global::CustomEvent"
-              },
-              "OverlayAnimationDetail": {
-                "location": "import",
-                "path": "../overlay/overlay",
-                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
-                "referenceLocation": "OverlayAnimationDetail"
+              "MultiSelectPanelEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/multiselect/multiselect.tsx",
+                "id": "src/components/multiselect/multiselect.tsx::MultiSelectPanelEvent"
               }
             }
           },
@@ -46204,6 +46164,11 @@
       "docstring": "Detail of the Dropdown `valueChange` event.",
       "path": "src/components/dropdown/dropdown.tsx"
     },
+    "src/components/dropdown/dropdown.tsx::DropdownPanelEvent": {
+      "declaration": "export type DropdownPanelEvent = CustomEvent<OverlayAnimationDetail>;",
+      "docstring": "Detail of the Dropdown panel events (`aOnPanelShow`, `aOnPanelHide`, ...): the event of\r\nthe inner `any-overlay`, whose own detail is the `OverlayAnimationDetail`.",
+      "path": "src/components/dropdown/dropdown.tsx"
+    },
     "src/components/input-number/input-number-pt.ts::AnyInputNumberPassThroughOptions": {
       "declaration": "export interface AnyInputNumberPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The stacked button group. */\n  buttonGroup?: PTSection;\n  /** The increment button wrapper. */\n  upButton?: PTSection;\n  /** The decrement button wrapper. */\n  downButton?: PTSection;\n}",
       "docstring": "Pass Through options for the input number.",
@@ -46252,6 +46217,11 @@
     "src/components/multiselect/multiselect.tsx::MultiSelectChangeEvent": {
       "declaration": "export interface MultiSelectChangeEvent {\r\n  /** The event that changed the value (`null` for a change without one). */\r\n  originalEvent: Event | null;\r\n  /** The selected values. */\r\n  value: any[];\r\n}",
       "docstring": "Detail of the MultiSelect `valueChange` event.",
+      "path": "src/components/multiselect/multiselect.tsx"
+    },
+    "src/components/multiselect/multiselect.tsx::MultiSelectPanelEvent": {
+      "declaration": "export type MultiSelectPanelEvent = CustomEvent<OverlayAnimationDetail>;",
+      "docstring": "Detail of the MultiSelect panel events (`aOnPanelShow`, `aOnPanelHide`, ...): the event of\r\nthe inner `any-overlay`, whose own detail is the `OverlayAnimationDetail`.",
       "path": "src/components/multiselect/multiselect.tsx"
     },
     "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions": {

@@ -815,10 +815,10 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 export class AnyDropdown {
   protected el: HTMLAnyDropdownElement;
   @Output() valueChange = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownChangeEvent>>();
-  @Output() aOnPanelShow = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>();
-  @Output() aOnPanelShowStart = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>();
-  @Output() aOnPanelHide = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>();
-  @Output() aOnPanelHideStart = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>();
+  @Output() aOnPanelShow = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
+  @Output() aOnPanelShowStart = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
+  @Output() aOnPanelHide = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
+  @Output() aOnPanelHideStart = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
   @Output() aOnFocus = new EventEmitter<AnyDropdownCustomEvent<FocusEvent>>();
   @Output() aOnBlur = new EventEmitter<AnyDropdownCustomEvent<FocusEvent>>();
   @Output() aOnClick = new EventEmitter<AnyDropdownCustomEvent<MouseEvent>>();
@@ -831,7 +831,7 @@ export class AnyDropdown {
 
 import type { AnyDropdownCustomEvent } from '@anywhere-ui/core/dist/components';
 import type { DropdownChangeEvent as IAnyDropdownDropdownChangeEvent } from '@anywhere-ui/core/dist/components';
-import type { OverlayAnimationDetail as IAnyDropdownOverlayAnimationDetail } from '@anywhere-ui/core/dist/components';
+import type { DropdownPanelEvent as IAnyDropdownDropdownPanelEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyDropdown extends Components.AnyDropdown {
   /**
@@ -841,19 +841,19 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
   /**
    * Callback to invoke when dropdown overlay gets visible.
    */
-  aOnPanelShow: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>;
+  aOnPanelShow: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets visible.
    */
-  aOnPanelShowStart: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>;
+  aOnPanelShowStart: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay gets hidden.
    */
-  aOnPanelHide: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>;
+  aOnPanelHide: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets hidden.
    */
-  aOnPanelHideStart: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownCustomEvent<IAnyDropdownOverlayAnimationDetail>>>;
+  aOnPanelHideStart: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown gets focus.
    */
@@ -1171,10 +1171,10 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 export class AnyMultiselect {
   protected el: HTMLAnyMultiselectElement;
   @Output() valueChange = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectChangeEvent>>();
-  @Output() aOnPanelShow = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>();
-  @Output() aOnPanelShowStart = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>();
-  @Output() aOnPanelHide = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>();
-  @Output() aOnPanelHideStart = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>();
+  @Output() aOnPanelShow = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
+  @Output() aOnPanelShowStart = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
+  @Output() aOnPanelHide = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
+  @Output() aOnPanelHideStart = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
   @Output() aOnFocus = new EventEmitter<AnyMultiselectCustomEvent<FocusEvent>>();
   @Output() aOnBlur = new EventEmitter<AnyMultiselectCustomEvent<FocusEvent>>();
   @Output() aOnClick = new EventEmitter<AnyMultiselectCustomEvent<MouseEvent>>();
@@ -1187,7 +1187,7 @@ export class AnyMultiselect {
 
 import type { AnyMultiselectCustomEvent } from '@anywhere-ui/core/dist/components';
 import type { MultiSelectChangeEvent as IAnyMultiselectMultiSelectChangeEvent } from '@anywhere-ui/core/dist/components';
-import type { OverlayAnimationDetail as IAnyMultiselectOverlayAnimationDetail } from '@anywhere-ui/core/dist/components';
+import type { MultiSelectPanelEvent as IAnyMultiselectMultiSelectPanelEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyMultiselect extends Components.AnyMultiselect {
   /**
@@ -1197,19 +1197,19 @@ export declare interface AnyMultiselect extends Components.AnyMultiselect {
   /**
    * Callback to invoke when dropdown overlay gets visible
    */
-  aOnPanelShow: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>;
+  aOnPanelShow: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets visible
    */
-  aOnPanelShowStart: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>;
+  aOnPanelShowStart: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay gets hidden
    */
-  aOnPanelHide: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>;
+  aOnPanelHide: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets hidden
    */
-  aOnPanelHideStart: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectCustomEvent<IAnyMultiselectOverlayAnimationDetail>>>;
+  aOnPanelHideStart: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown gets focus
    */

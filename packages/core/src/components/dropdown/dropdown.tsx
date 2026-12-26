@@ -36,6 +36,12 @@ import {
 import { containComponentEvents } from "../../utils/events";
 import type { OverlayAnimationDetail } from "../overlay/overlay";
 
+/**
+ * Detail of the Dropdown panel events (`aOnPanelShow`, `aOnPanelHide`, ...): the event of
+ * the inner `any-overlay`, whose own detail is the `OverlayAnimationDetail`.
+ */
+export type DropdownPanelEvent = CustomEvent<OverlayAnimationDetail>;
+
 /** Detail of the Dropdown `valueChange` event. */
 export interface DropdownChangeEvent {
   /** The event that changed the value (`null` for a change without one, such as `clear()`). */
@@ -268,22 +274,22 @@ export class AnyDropdown {
   /**
    * Callback to invoke when dropdown overlay gets visible.
    */
-  @Event() aOnPanelShow?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelShow?: EventEmitter<DropdownPanelEvent>;
 
   /**
    * Callback to invoke when dropdown overlay before gets visible.
    */
-  @Event() aOnPanelShowStart?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelShowStart?: EventEmitter<DropdownPanelEvent>;
 
   /**
    * Callback to invoke when dropdown overlay gets hidden.
    */
-  @Event() aOnPanelHide?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelHide?: EventEmitter<DropdownPanelEvent>;
 
   /**
    * Callback to invoke when dropdown overlay before gets hidden.
    */
-  @Event() aOnPanelHideStart?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
+  @Event() aOnPanelHideStart?: EventEmitter<DropdownPanelEvent>;
 
   /**
    * Callback to invoke when dropdown gets focus.
