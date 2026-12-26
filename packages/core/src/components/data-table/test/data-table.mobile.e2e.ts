@@ -26,9 +26,9 @@ const setup = async (page: Page, script = "", attributes = "") => {
     for (const name of ["aOnShow", "aOnHide", "aOnShowStart", "aOnHideStart", "aOnDismiss", "valueChange"]) {
       document.addEventListener(name, () => (window as any).leaked.push(name));
     }
-    for (const name of ["rowSelectionChange", "rowToggle", "editComplete", "pageChange", "sortChange", "filterChange", "columnVisibilityChange"]) {
+    for (const name of ["rowSelectionChange", "aOnRowToggle", "aOnEditComplete", "pageChange", "sortChange", "filterChange", "columnVisibilityChange"]) {
       table.addEventListener(name, (event: CustomEvent) =>
-        (window as any).events.push(name === "rowToggle" ? (event.detail.expanded ? "expand" : "collapse") : name)
+        (window as any).events.push(name === "aOnRowToggle" ? (event.detail.expanded ? "expand" : "collapse") : name)
       );
     }
     new Function("table", extra)(table);
@@ -230,7 +230,7 @@ test.describe("any-data-table mobile", () => {
       ["Name", "Grace Hopper"],
       ["Role", "Admiral"],
     ]);
-    expect(await events(page)).toContain("editComplete");
+    expect(await events(page)).toContain("aOnEditComplete");
   });
 
   test("keyboard: a focused card selects with Enter and moves with the arrows", async ({ page }) => {

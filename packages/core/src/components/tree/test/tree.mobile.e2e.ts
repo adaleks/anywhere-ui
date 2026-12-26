@@ -24,7 +24,7 @@ const setup = async (page: Page, props: Record<string, unknown> = {}, attributes
       const tree = document.querySelector("#tree") as any;
       Object.assign(tree, { nodes, selectionMode: "single", ...props });
       (window as any).events = [];
-      tree.addEventListener("nodeExpand", (event: CustomEvent) =>
+      tree.addEventListener("aOnNodeToggle", (event: CustomEvent) =>
         (window as any).events.push(`expand:${event.detail.node.key}:${event.detail.expanded}`)
       );
       tree.addEventListener("treeSelectionChange", (event: CustomEvent) =>

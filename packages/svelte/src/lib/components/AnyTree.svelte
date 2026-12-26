@@ -15,15 +15,19 @@
     pt,
     unstyled,
     externalStyles,
+    onAOnNodeSelect,
     onNodeSelect,
+    onAOnNodeToggle,
     onNodeExpand,
     onTreeSelectionChange,
     ...rest
   }: any = $props();
 
   const events = $derived({
-    nodeSelect: onNodeSelect,
-    nodeExpand: onNodeExpand,
+    aOnNodeSelect: onAOnNodeSelect,
+    nodeSelect: onNodeSelect, // deprecated name, removed in 1.0.0
+    aOnNodeToggle: onAOnNodeToggle,
+    nodeExpand: onNodeExpand, // deprecated name, removed in 1.0.0
     treeSelectionChange: onTreeSelectionChange,
   });
 </script>

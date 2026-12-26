@@ -22,6 +22,23 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { containComponentEvents } from "../../utils/events";
+
+/** Detail of the InputNumber `aOnInput` event. */
+export interface InputNumberInputEvent {
+  /** The keyboard, input or button event that changed the text. */
+  originalEvent: Event;
+  /** The number the text now parses to (`null` while it is empty). */
+  value: number | null;
+}
+
+/** Detail of the InputNumber `valueChange` event. */
+export interface InputNumberChangeEvent {
+  /** The event that changed the value (`null` when Enter or blur committed it). */
+  originalEvent: Event | null;
+  /** The new value (`null` when the field was emptied). */
+  value: number | null;
+}
 
 /**
  * InputNumber is a component for numeric input, allowing users to input numeric values.
@@ -308,27 +325,27 @@ export class InputNumber {
   /**
    * Callback to invoke when the value is entered.
    */
-  @Event() aOnInput: EventEmitter<any>;
+  @Event() aOnInput: EventEmitter<InputNumberInputEvent>;
 
   /**
    * Callback to invoke when input receives focus.
    */
-  @Event() aOnFocus: EventEmitter<any>;
+  @Event() aOnFocus: EventEmitter<FocusEvent>;
 
   /**
    * Callback to invoke when input loses focus.
    */
-  @Event() aOnBlur: EventEmitter<any>;
+  @Event() aOnBlur: EventEmitter<FocusEvent>;
 
   /**
    * Callback to invoke when keyboard key is down.
    */
-  @Event() aOnKeyDown: EventEmitter<any>;
+  @Event() aOnKeyDown: EventEmitter<KeyboardEvent>;
 
   /**
    * Callback to invoke when value of componnt changes
    */
-  @Event() valueChange: EventEmitter;
+  @Event() valueChange: EventEmitter<InputNumberChangeEvent>;
 
   private input?: HTMLInputElement;
   private upButton?: HTMLButtonElement;
@@ -1598,7 +1615,8 @@ export class InputNumber {
         class={this.isUnstyled ? "any-unstyled" : undefined}
         {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
       >
-        <div class="any-element">
+        {/* no shadow DOM: the wrapper keeps the events of the inner any-* components inside */}
+        <div class="any-element" ref={(wrapper) => containComponentEvents(wrapper)}>
           <span
             {...rootPT.attrs}
             part={classNames("root", rootPT.part)}

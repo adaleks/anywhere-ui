@@ -79,7 +79,7 @@ table.columns = [
 
 let latest = 0;
 // Emitted after load and on every page, sort or filter change.
-table.addEventListener("lazyLoad", async (event) => {
+table.addEventListener("aOnLazyLoad", async (event) => {
   const request = event.detail;
   const id = ++latest;
   state.textContent = \`Request: page \${request.page} · \${request.rows} rows · sort \${request.sortField ?? "none"} · filters \${JSON.stringify(request.filters)}\`;
@@ -115,7 +115,7 @@ table.addEventListener("lazyLoad", async (event) => {
               With <code>lazy</code> the table leaves paging, sorting and filtering to the
               server: <code>value</code> holds only the current page and{" "}
               <code>totalRecords</code> sizes the paginator. The table emits{" "}
-              <code>lazyLoad</code> after load and on every page, sort or filter change, and
+              <code>aOnLazyLoad</code> after load and on every page, sort or filter change, and
               typing in the filter row waits <code>filterDelay</code> milliseconds (300 by
               default in lazy mode) before it asks again.
             </p>

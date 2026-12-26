@@ -24,6 +24,37 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import type { AnyVirtualScrollerPassThroughOptions } from "./virtual-scroller-pt";
+import { emitRenamed } from "../../utils/events";
+
+/** Detail of the VirtualScroller `aOnLazyLoad` and `aOnClusterChange` events. */
+export interface VirtualScrollerRangeEvent {
+  /** Index of the first rendered item. */
+  first: number;
+  /** Number of items in a cluster. */
+  rows: number;
+}
+
+/** Detail of the VirtualScroller `aOnClusterWillChange` event. */
+export interface VirtualScrollerClusterWillChangeEvent {
+  /** Index of the item the next cluster starts at. */
+  next: number;
+  /** Number of items in a cluster. */
+  rows: number;
+}
+
+/** Detail of the VirtualScroller `aOnScrollProgress` event. */
+export interface VirtualScrollerScrollProgressEvent {
+  /** How far the list is scrolled, from 0 to 100. */
+  progress: number;
+}
+
+/** Detail of the VirtualScroller `aOnItemClick` event. */
+export interface VirtualScrollerItemClickEvent {
+  /** The click on the item. */
+  originalEvent: MouseEvent;
+  /** Index of the clicked item in `items`. */
+  index: number;
+}
 
 /**
  * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
@@ -165,27 +196,45 @@ export class AnyVirtualScroller {
   /**
    * Will be called on scrolling. Returns progress position
    */
-  @Event() scrollingProgress?: EventEmitter;
+  @Event() aOnScrollProgress: EventEmitter<VirtualScrollerScrollProgressEvent>;
+
+  /**
+   * Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0.
+   * @deprecated Use `aOnScrollProgress`; this name is removed in 1.0.0.
+   */
+  @Event() scrollingProgress: EventEmitter<VirtualScrollerScrollProgressEvent>;
 
   /**
    * Will be called right after replacing previous cluster with new one
    */
-  @Event() clusterChanged?: EventEmitter;
+  @Event() aOnClusterChange: EventEmitter<VirtualScrollerRangeEvent>;
+
+  /**
+   * Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0.
+   * @deprecated Use `aOnClusterChange`; this name is removed in 1.0.0.
+   */
+  @Event() clusterChanged: EventEmitter<VirtualScrollerRangeEvent>;
 
   /**
    * Will be called right before replacing previous cluster with new one
    */
-  @Event() clusterWillChange?: EventEmitter;
+  @Event() aOnClusterWillChange: EventEmitter<VirtualScrollerClusterWillChangeEvent>;
+
+  /**
+   * Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0.
+   * @deprecated Use `aOnClusterWillChange`; this name is removed in 1.0.0.
+   */
+  @Event() clusterWillChange: EventEmitter<VirtualScrollerClusterWillChangeEvent>;
 
   /**
    * Callback to invoke in lazy mode to load new data
    */
-  @Event() aOnLazyLoad?: EventEmitter;
+  @Event() aOnLazyLoad?: EventEmitter<VirtualScrollerRangeEvent>;
 
   /**
    * Callback when item is clicked
    */
-  @Event() aOnItemClick?: EventEmitter;
+  @Event() aOnItemClick?: EventEmitter<VirtualScrollerItemClickEvent>;
 
   @Listen("resize", { target: "window" })
   async handleWindowResize(_e: Event) {
@@ -454,7 +503,7 @@ export class AnyVirtualScroller {
               firstItemInCluster.getAttribute("data-index")
             );
           // console.log("CLUSTER CHANGED", this.rows);
-          this.clusterChanged.emit({
+          emitRenamed(this.aOnClusterChange, this.clusterChanged, {
             first: this.first,
             rows: this.rowsPerPage,
           });
@@ -464,7 +513,7 @@ export class AnyVirtualScroller {
             this.first + this.rowsPerPage >= this.items.length
               ? this.items.length - 1
               : this.first + this.rowsPerPage;
-          this.clusterWillChange.emit({
+          emitRenamed(this.aOnClusterWillChange, this.clusterWillChange, {
             next: next,
             rows: this.rowsPerPage,
           });
@@ -476,7 +525,7 @@ export class AnyVirtualScroller {
           }
         },
         scrollingProgress: (progress) => {
-          this.scrollingProgress.emit({
+          emitRenamed(this.aOnScrollProgress, this.scrollingProgress, {
             progress: progress,
           });
         },

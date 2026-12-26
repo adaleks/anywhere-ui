@@ -211,7 +211,7 @@ export const SECTIONS = [
     description: "Number or range input with draggable handles, steps and ticks.",
     model: "value",
     initial: 40,
-    events: ["valueChange", "slideEnd"],
+    events: ["valueChange", "aOnSlideEnd"],
     options: [
       { key: "min", type: "number", value: 0, min: -100, max: 100 },
       { key: "max", type: "number", value: 100, min: 1, max: 1000 },
@@ -363,7 +363,7 @@ export const SECTIONS = [
   },
   { id: "skeleton", title: "Skeleton", tag: "any-skeleton", description: "Loading placeholders; mobile text lines match the larger mobile text.", model: "none", events: [], options: [{ key: "width", type: "text", value: "100%" }, { key: "height", type: "text", value: "" }, { key: "shape", type: "select", value: "rectangle", choices: ["rectangle", "circle", "text"] }, { key: "animation", type: "select", value: "pulse", choices: ["shimmer", "wave", "pulse", "none"] }, { key: "borderRadius", type: "text", value: "" }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   { id: "progress-bar", title: "ProgressBar", tag: "any-progress-bar", description: "Determinate and indeterminate progress; a thicker track in mobile mode.", model: "none", events: [], options: [{ key: "value", type: "number", value: 65, min: 0, max: 100 }, { key: "max", type: "number", value: 100, min: 1, max: 1000 }, { key: "mode", type: "select", value: "determinate", choices: ["determinate", "indeterminate"] }, { key: "showValue", type: "toggle", value: true }, { key: "striped", type: "toggle", value: false }, { key: "animated", type: "toggle", value: false }, { key: "label", type: "text", value: "Uploading" }, { key: "unit", type: "text", value: "%" }, { key: "respectReducedMotion", type: "toggle", value: false }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
-  { id: "confirm-dialog", title: "ConfirmDialog", tag: "any-confirm-dialog", description: "Confirmation dialog with accept and reject actions.", model: "none", events: ["accept", "reject", "visibleChange"], options: [{ key: "header", type: "text", value: "Delete project" }, { key: "message", type: "text", value: "This cannot be undone." }, { key: "acceptLabel", type: "text", value: "Accept" }, { key: "rejectLabel", type: "text", value: "Cancel" }, { key: "visible", type: "toggle", value: false }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
+  { id: "confirm-dialog", title: "ConfirmDialog", tag: "any-confirm-dialog", description: "Confirmation dialog with accept and reject actions.", model: "none", events: ["aOnAccept", "aOnReject", "visibleChange"], options: [{ key: "header", type: "text", value: "Delete project" }, { key: "message", type: "text", value: "This cannot be undone." }, { key: "acceptLabel", type: "text", value: "Accept" }, { key: "rejectLabel", type: "text", value: "Cancel" }, { key: "visible", type: "toggle", value: false }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   { id: "accordion", title: "Accordion", tag: "any-accordion", description: "Collapsible panels; touch-sized headers and pressed feedback in mobile mode.", model: "none", events: ["aOnToggle"], options: [{ key: "multiple", type: "toggle", value: false }, { key: "collapsible", type: "toggle", value: true }, { key: "disabled", type: "toggle", value: false }, { key: "activeIndex", type: "number", value: 0, min: -1, max: 6 }, { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] }, { key: "unstyled", type: "toggle", value: false }, { key: "styleClass", type: "text", value: "" }, { key: "anyStyle", type: "json", value: null }, { key: "pt", type: "json", value: null }] },
   {
     id: "tree",
@@ -371,7 +371,7 @@ export const SECTIONS = [
     tag: "any-tree",
     description: "Hierarchical nodes with expansion and checkbox selection; touch-sized rows and a compact indentation in mobile mode.",
     model: "none",
-    events: ["nodeSelect", "nodeExpand", "treeSelectionChange"],
+    events: ["aOnNodeSelect", "aOnNodeToggle", "treeSelectionChange"],
     options: [
       { key: "nodes", type: "json", value: [{ key: "src", label: "src", children: [{ key: "app", label: "app" }] }, { key: "readme", label: "README.md" }] },
       { key: "selectionMode", type: "select", value: "single", choices: ["", "single", "multiple"] },
@@ -393,7 +393,7 @@ export const SECTIONS = [
     tag: "any-data-table",
     description: "Sortable, filterable rows with selection and pagination.",
     model: "none",
-    events: ["rowSelectionChange", "sortChange", "pageChange", "aOnSelectionClear", "filterChange", "columnVisibilityChange", "lazyLoad", "stateRestore", "rowClick", "rowDblClick", "rowContextMenu", "cellSelectionChange", "rowToggle", "rowGroupToggle", "rowReorder", "columnResize", "columnReorder", "editInit", "editComplete", "editCancel", "virtualRangeChange"],
+    events: ["rowSelectionChange", "sortChange", "pageChange", "aOnSelectionClear", "filterChange", "columnVisibilityChange", "aOnLazyLoad", "aOnStateRestore", "aOnRowClick", "aOnRowDblClick", "aOnRowContextMenu", "cellSelectionChange", "aOnRowToggle", "aOnRowGroupToggle", "aOnRowReorder", "aOnColumnResize", "aOnColumnReorder", "aOnEditInit", "aOnEditComplete", "aOnEditCancel", "virtualRangeChange"],
     options: [
       { key: "columns", type: "json", value: [{ field: "name", header: "Name", sortable: true, filter: true, aggregate: "count", footer: "People", editor: "text", required: true }, { field: "role", header: "Role", filter: true, filterOptions: [{ label: "Engineer", value: "Engineer" }, { label: "Admiral", value: "Admiral" }], editor: "dropdown", editorProps: { options: [{ label: "Engineer", value: "Engineer" }, { label: "Admiral", value: "Admiral" }] } }, { field: "born", header: "Born", sortable: true, filter: true, filterType: "numeric", showFilterMenu: true, align: "right", editor: "number" }] },
       { key: "value", type: "json", value: [{ name: "Ada", role: "Engineer", born: 1815 }, { name: "Grace", role: "Admiral", born: 1906 }, { name: "Linus", role: "Engineer", born: 1969 }] },

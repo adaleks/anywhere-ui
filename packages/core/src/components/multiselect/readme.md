@@ -57,16 +57,16 @@ values show as chips that wrap in the field.
 
 ## Events
 
-| Event               | Description                                                  | Type               |
-| ------------------- | ------------------------------------------------------------ | ------------------ |
-| `aOnBlur`           | Callback to invoke when dropdown loses focus                 | `CustomEvent<any>` |
-| `aOnClick`          | Callback to invoke when component is clicked                 | `CustomEvent<any>` |
-| `aOnFocus`          | Callback to invoke when dropdown gets focus                  | `CustomEvent<any>` |
-| `aOnPanelHide`      | Callback to invoke when dropdown overlay gets hidden         | `CustomEvent<any>` |
-| `aOnPanelHideStart` | Callback to invoke when dropdown overlay before gets hidden  | `CustomEvent<any>` |
-| `aOnPanelShow`      | Callback to invoke when dropdown overlay gets visible        | `CustomEvent<any>` |
-| `aOnPanelShowStart` | Callback to invoke when dropdown overlay before gets visible | `CustomEvent<any>` |
-| `valueChange`       | Callback to invoke when value of dropdown changes            | `CustomEvent<any>` |
+| Event               | Description                                                  | Type                                               |
+| ------------------- | ------------------------------------------------------------ | -------------------------------------------------- |
+| `aOnBlur`           | Callback to invoke when dropdown loses focus                 | `CustomEvent<FocusEvent>`                          |
+| `aOnClick`          | Callback to invoke when component is clicked                 | `CustomEvent<MouseEvent>`                          |
+| `aOnFocus`          | Callback to invoke when dropdown gets focus                  | `CustomEvent<FocusEvent>`                          |
+| `aOnPanelHide`      | Callback to invoke when dropdown overlay gets hidden         | `CustomEvent<CustomEvent<OverlayAnimationDetail>>` |
+| `aOnPanelHideStart` | Callback to invoke when dropdown overlay before gets hidden  | `CustomEvent<CustomEvent<OverlayAnimationDetail>>` |
+| `aOnPanelShow`      | Callback to invoke when dropdown overlay gets visible        | `CustomEvent<CustomEvent<OverlayAnimationDetail>>` |
+| `aOnPanelShowStart` | Callback to invoke when dropdown overlay before gets visible | `CustomEvent<CustomEvent<OverlayAnimationDetail>>` |
+| `valueChange`       | Callback to invoke when value of dropdown changes            | `CustomEvent<MultiSelectChangeEvent>`              |
 
 
 ## Methods

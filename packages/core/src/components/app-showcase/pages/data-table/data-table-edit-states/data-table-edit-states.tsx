@@ -130,7 +130,7 @@ lock.addEventListener("valueChange", (event) => {
   table.disabled = event.detail.value === "disabled";
   state.textContent = event.detail.value;
 });
-table.addEventListener("editComplete", (event) => {
+table.addEventListener("aOnEditComplete", (event) => {
   state.textContent = "Saved " + event.detail.newRow.task;
 });`,
   };

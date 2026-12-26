@@ -27,14 +27,14 @@ describe("any-slider", () => {
     expect(root.querySelector("input")).toBeNull();
   });
 
-  it("changes the value with the keyboard and emits valueChange and slideEnd", async () => {
+  it("changes the value with the keyboard and emits valueChange and aOnSlideEnd", async () => {
     const { root, setProps, waitForChanges } = await render("<any-slider></any-slider>");
     await setProps({ value: 50, step: 5 });
     await waitForChanges();
     const changes: any[] = [];
     const ends: any[] = [];
     root.addEventListener("valueChange", (event: CustomEvent) => changes.push(event.detail.value));
-    root.addEventListener("slideEnd", (event: CustomEvent) => ends.push(event.detail.value));
+    root.addEventListener("aOnSlideEnd", (event: CustomEvent) => ends.push(event.detail.value));
     const [handle] = handles(root);
 
     key(handle, "ArrowRight");

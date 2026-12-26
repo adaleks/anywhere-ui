@@ -57,15 +57,15 @@ table.externalStyles = [".project-paused { opacity: 0.55; }"];
 table.rowClass = (row) => (row.status === "Paused" ? "project-paused" : "");
 table.rowStyle = (row) => (row.budget > 150000 ? { fontWeight: "600" } : {});
 
-table.addEventListener("rowClick", (event) => {
+table.addEventListener("aOnRowClick", (event) => {
   output.textContent = "Clicked " + event.detail.row.name;
 });
-table.addEventListener("rowDblClick", (event) => {
+table.addEventListener("aOnRowDblClick", (event) => {
   output.textContent = "Double-clicked " + event.detail.row.name;
 });
 
 // Right-click (or the context menu key) opens a menu for the row.
-table.addEventListener("rowContextMenu", (event) => {
+table.addEventListener("aOnRowContextMenu", (event) => {
   event.detail.originalEvent.preventDefault();
   menu.openAt(event.detail.x, event.detail.y);
 });
@@ -90,7 +90,7 @@ menu.addEventListener("aOnHide", () => {
         <section class="py-4">
           <app-docsectiontext textTitle={this.textTitle} textId={this.textId}>
             <p>
-              <code>rowClick</code>, <code>rowDblClick</code> and <code>rowContextMenu</code> report
+              <code>aOnRowClick</code>, <code>aOnRowDblClick</code> and <code>aOnRowContextMenu</code> report
               the row and its index; clicks on buttons, links and inputs inside a row are ignored.
               Open an <code>any-contextmenu</code> at the event's <code>x</code>/<code>y</code>: the
               row stays highlighted through <code>contextMenuSelection</code> until the menu closes.

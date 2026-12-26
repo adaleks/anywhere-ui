@@ -28,6 +28,7 @@ import {
 import { LongPressController } from "../../utils/long-press";
 import type { MenuItem, MenuItemCommandEvent } from "../../utils/menu-model";
 import type { AnyContextMenuPassThroughOptions } from "./contextmenu-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /** Sections of the mobile action sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -171,6 +172,8 @@ export class AnyContextMenu {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

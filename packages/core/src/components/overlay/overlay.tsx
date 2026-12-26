@@ -29,6 +29,12 @@ export type OverlayMobilePresentation = "sheet" | "fullscreen";
 /** What dismissed the mobile sheet. */
 export type OverlayDismissReason = "backdrop" | "swipe" | "escape" | "close";
 
+/**
+ * Detail of the overlay's show and hide events: the panel's `animationstart` or
+ * `animationend` event on the desktop, `{ presentation }` for the mobile sheet.
+ */
+export type OverlayAnimationDetail = AnimationEvent | { presentation: OverlayMobilePresentation };
+
 /** Duration of the sheet enter/leave transition, in milliseconds. */
 const SHEET_TRANSITION_MS = 220;
 
@@ -164,22 +170,22 @@ export class AnyOverlay {
   /**
    * Callback to invoke when the dropdown overlay becomes visible.
    */
-  @Event() aOnShow?: EventEmitter;
+  @Event() aOnShow?: EventEmitter<OverlayAnimationDetail>;
 
   /**
    * Callback to invoke when the dropdown overlay is about to become visible.
    */
-  @Event() aOnShowStart?: EventEmitter;
+  @Event() aOnShowStart?: EventEmitter<OverlayAnimationDetail>;
 
   /**
    * Callback to invoke when the dropdown overlay becomes hidden.
    */
-  @Event() aOnHide?: EventEmitter;
+  @Event() aOnHide?: EventEmitter<OverlayAnimationDetail>;
 
   /**
    * Callback to invoke when the dropdown overlay is about to become hidden.
    */
-  @Event() aOnHideStart?: EventEmitter;
+  @Event() aOnHideStart?: EventEmitter<OverlayAnimationDetail>;
 
   /**
    * Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the

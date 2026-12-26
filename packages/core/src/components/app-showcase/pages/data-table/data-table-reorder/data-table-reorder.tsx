@@ -35,7 +35,7 @@ table.value = [
 ];
 
 // The table sets value to the reordered rows and reports the move.
-table.addEventListener("rowReorder", (event) => {
+table.addEventListener("aOnRowReorder", (event) => {
   const { row, dragIndex, dropIndex } = event.detail;
   state.textContent = \`Moved "\${row.step}" from \${dragIndex + 1} to \${dropIndex + 1}\`;
 });`,
@@ -50,7 +50,7 @@ table.addEventListener("rowReorder", (event) => {
               A column with <code>rowReorder: true</code> renders a drag handle. Drag it with a
               pointer, or focus it and press Arrow Up or Arrow Down (Alt+Arrow Up/Down on a focused
               row works too). The table sets <code>value</code> to the reordered rows, emits{" "}
-              <code>rowReorder</code> with the old and new index and announces the new position to
+              <code>aOnRowReorder</code> with the old and new index and announces the new position to
               screen readers.
             </p>
           </app-docsectiontext>

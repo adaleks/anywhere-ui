@@ -193,7 +193,7 @@ export class AnyInputText {
   /**
    * Callback to invoke when value of input text changes
    */
-  @Event() valueChange: EventEmitter;
+  @Event() valueChange: EventEmitter<string>;
 
   @Watch("value")
   valueChanged() {

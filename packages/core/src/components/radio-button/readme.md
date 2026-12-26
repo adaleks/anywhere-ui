@@ -29,11 +29,11 @@
 
 ## Events
 
-| Event       | Description                                              | Type               |
-| ----------- | -------------------------------------------------------- | ------------------ |
-| `aOnBlur`   | Callback to invoke when the radio button loses focus.    | `CustomEvent<any>` |
-| `aOnFocus`  | Callback to invoke when the radio button receives focus. | `CustomEvent<any>` |
-| `aOnSelect` | Callback to invoke on radio button select.               | `CustomEvent<any>` |
+| Event       | Description                                              | Type                      |
+| ----------- | -------------------------------------------------------- | ------------------------- |
+| `aOnBlur`   | Callback to invoke when the radio button loses focus.    | `CustomEvent<FocusEvent>` |
+| `aOnFocus`  | Callback to invoke when the radio button receives focus. | `CustomEvent<FocusEvent>` |
+| `aOnSelect` | Callback to invoke on radio button select.               | `CustomEvent<MouseEvent>` |
 
 
 ## Methods

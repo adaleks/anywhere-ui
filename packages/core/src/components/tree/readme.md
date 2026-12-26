@@ -35,11 +35,13 @@ screen, and a pressed row gets feedback instead of a hover state.
 
 ## Events
 
-| Event                 | Description                                                 | Type                                                  |
-| --------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
-| `nodeExpand`          | Emitted when a node expands or collapses.                   | `CustomEvent<{ node: TreeNode; expanded: boolean; }>` |
-| `nodeSelect`          | Emitted when a node is selected or unselected.              | `CustomEvent<{ node: TreeNode; }>`                    |
-| `treeSelectionChange` | Emitted with the selected keys after the selection changes. | `CustomEvent<{ keys: any[]; node?: TreeNode; }>`      |
+| Event                 | Description                                                                                                                                                                   | Type                                                  |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `aOnNodeSelect`       | Emitted when a node is selected or unselected.                                                                                                                                | `CustomEvent<{ node: TreeNode; }>`                    |
+| `aOnNodeToggle`       | Emitted when a node expands or collapses.                                                                                                                                     | `CustomEvent<{ node: TreeNode; expanded: boolean; }>` |
+| `nodeExpand`          | <span style="color:red">**[DEPRECATED]**</span> Use `aOnNodeToggle`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0. | `CustomEvent<{ node: TreeNode; expanded: boolean; }>` |
+| `nodeSelect`          | <span style="color:red">**[DEPRECATED]**</span> Use `aOnNodeSelect`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0. | `CustomEvent<{ node: TreeNode; }>`                    |
+| `treeSelectionChange` | Emitted with the selected keys after the selection changes.                                                                                                                   | `CustomEvent<{ keys: any[]; node?: TreeNode; }>`      |
 
 
 ## Shadow Parts

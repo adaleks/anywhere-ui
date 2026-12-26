@@ -32,10 +32,10 @@ tree.nodes = nodes;
 tree.selectionMode = "single";
 tree.expandedKeys = ["src"];
 
-tree.addEventListener("nodeSelect", (event) => {
+tree.addEventListener("aOnNodeSelect", (event) => {
   console.log("selected", event.detail.node.key);
 });
-tree.addEventListener("nodeExpand", (event) => {
+tree.addEventListener("aOnNodeToggle", (event) => {
   console.log("expanded", event.detail.node.key, event.detail.expanded);
 });`,
   };

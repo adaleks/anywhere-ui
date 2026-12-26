@@ -40,13 +40,13 @@ slotted element has the `autofocus` attribute (a search field, for example).
 
 ## Events
 
-| Event          | Description                                                                                                                                                                  | Type                                             |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `aOnDismiss`   | Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the Escape key or the full-screen close button. The owner closes it by setting `visible` to `false`. | `CustomEvent<{ reason: OverlayDismissReason; }>` |
-| `aOnHide`      | Callback to invoke when the dropdown overlay becomes hidden.                                                                                                                 | `CustomEvent<any>`                               |
-| `aOnHideStart` | Callback to invoke when the dropdown overlay is about to become hidden.                                                                                                      | `CustomEvent<any>`                               |
-| `aOnShow`      | Callback to invoke when the dropdown overlay becomes visible.                                                                                                                | `CustomEvent<any>`                               |
-| `aOnShowStart` | Callback to invoke when the dropdown overlay is about to become visible.                                                                                                     | `CustomEvent<any>`                               |
+| Event          | Description                                                                                                                                                                  | Type                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `aOnDismiss`   | Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the Escape key or the full-screen close button. The owner closes it by setting `visible` to `false`. | `CustomEvent<{ reason: OverlayDismissReason; }>`                              |
+| `aOnHide`      | Callback to invoke when the dropdown overlay becomes hidden.                                                                                                                 | `CustomEvent<AnimationEvent \| { presentation: OverlayMobilePresentation; }>` |
+| `aOnHideStart` | Callback to invoke when the dropdown overlay is about to become hidden.                                                                                                      | `CustomEvent<AnimationEvent \| { presentation: OverlayMobilePresentation; }>` |
+| `aOnShow`      | Callback to invoke when the dropdown overlay becomes visible.                                                                                                                | `CustomEvent<AnimationEvent \| { presentation: OverlayMobilePresentation; }>` |
+| `aOnShowStart` | Callback to invoke when the dropdown overlay is about to become visible.                                                                                                     | `CustomEvent<AnimationEvent \| { presentation: OverlayMobilePresentation; }>` |
 
 
 ## Slots

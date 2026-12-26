@@ -129,7 +129,7 @@ export class AnyMenu {
   /**
    * Emitted when an item is selected.
    */
-  @Event({ bubbles: false }) aOnItemSelect: EventEmitter<MenuItemCommandEvent>;
+  @Event() aOnItemSelect: EventEmitter<MenuItemCommandEvent>;
 
   @State() openPath: number[] = [];
 

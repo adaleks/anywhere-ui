@@ -43,7 +43,7 @@ The InputTextarea component is a wrapper to the HTML textarea element with custo
 | `aOnBlur`     | Emitted when the input loses focus.       | `CustomEvent<FocusEvent>`                |
 | `aOnFocus`    | Emitted when the input has focus.         | `CustomEvent<FocusEvent>`                |
 | `aOnInput`    | Emitted when a keyboard input occurred.   | `CustomEvent<InputEvent>`                |
-| `aOnResize`   | Emitted when the input has resized.       | `CustomEvent<any>`                       |
+| `aOnResize`   | Emitted when the input has resized.       | `CustomEvent<TextareaResizeEvent>`       |
 | `valueChange` | Emitted when the input value has changed. | `CustomEvent<TextareaChangeEventDetail>` |
 
 

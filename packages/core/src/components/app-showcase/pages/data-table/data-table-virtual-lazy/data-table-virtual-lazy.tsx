@@ -58,7 +58,7 @@ table.columns = [
 let requests = 0;
 // One block of \`rows\` per request: the table asks for the next missing block
 // in view once the previous one has arrived, and shows Skeleton rows meanwhile.
-table.addEventListener("lazyLoad", async (event) => {
+table.addEventListener("aOnLazyLoad", async (event) => {
   const { first, rows } = event.detail;
   requests += 1;
   state.textContent = \`Requested rows \${first + 1}–\${first + rows} · \${requests} requests\`;
@@ -87,7 +87,7 @@ table.addEventListener("lazyLoad", async (event) => {
             <p>
               With <code>lazy</code> and <code>virtualScroll</code> the rows come from the
               server in blocks of <code>rows</code> as they scroll into view.{" "}
-              <code>totalRecords</code> sets the scroll height, <code>lazyLoad</code> asks for
+              <code>totalRecords</code> sets the scroll height, <code>aOnLazyLoad</code> asks for
               one block at a time (its <code>first</code> and <code>rows</code>), and the
               block you set as <code>value</code> is kept, so scrolling back needs no new
               request. Rows that are not loaded yet show as Skeleton rows; sorting starts over

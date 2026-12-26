@@ -16,7 +16,7 @@ const setup = async (page: Page, attributes = "") => {
   await page.evaluate(() => {
     const confirm = document.querySelector("#confirm");
     (window as any).events = [];
-    for (const name of ["accept", "reject", "visibleChange"]) {
+    for (const name of ["aOnAccept", "aOnReject", "visibleChange"]) {
       confirm.addEventListener(name, (event: CustomEvent) =>
         (window as any).events.push(`${name}:${JSON.stringify(event.detail ?? null)}`)
       );
@@ -60,15 +60,15 @@ test.describe("any-confirm-dialog mobile", () => {
     await open(page);
     await actions(page).nth(1).tap();
     await expectClosed(page);
-    await expect.poll(() => events(page)).toEqual(["accept:null", "visibleChange:false"]);
+    await expect.poll(() => events(page)).toEqual(["aOnAccept:null", "visibleChange:false"]);
 
     await open(page);
     await actions(page).nth(0).tap();
     await expectClosed(page);
     await expect.poll(() => events(page)).toEqual([
-      "accept:null",
+      "aOnAccept:null",
       "visibleChange:false",
-      "reject:null",
+      "aOnReject:null",
       "visibleChange:false",
     ]);
   });

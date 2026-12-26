@@ -28,6 +28,14 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 
+/** Detail of the InputSwitch `valueChange` event. */
+export interface InputSwitchChangeEvent {
+  /** The click or key press that toggled the switch. */
+  originalEvent: Event;
+  /** Whether the switch is on now. */
+  checked: boolean;
+}
+
 /**
  * InputSwitch is used to select a boolean value.
  *
@@ -157,17 +165,17 @@ export class InputSwitch {
   /**
    * Callback to invoke when value of dropdown changes.
    */
-  @Event() valueChange?: EventEmitter;
+  @Event() valueChange?: EventEmitter<InputSwitchChangeEvent>;
 
   /**
    * Emitted when the toggle has focus.
    */
-  @Event() aOnFocus?: EventEmitter;
+  @Event() aOnFocus?: EventEmitter<void>;
 
   /**
    * Emitted when the toggle loses focus.
    */
-  @Event() aOnBlur?: EventEmitter;
+  @Event() aOnBlur?: EventEmitter<void>;
 
   connectedCallback() {
     this.deviceModeController.connect();

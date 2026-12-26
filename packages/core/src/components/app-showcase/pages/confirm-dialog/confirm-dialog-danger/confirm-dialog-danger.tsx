@@ -23,12 +23,12 @@ trigger.addEventListener("click", () => {
   dialog.visible = true;
 });
 
-dialog.addEventListener("accept", () => {
+dialog.addEventListener("aOnAccept", () => {
   console.log("confirmed");
   dialog.visible = false;
 });
 
-dialog.addEventListener("reject", () => {
+dialog.addEventListener("aOnReject", () => {
   console.log("rejected");
   dialog.visible = false;
 });`,

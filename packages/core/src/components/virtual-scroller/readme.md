@@ -39,13 +39,16 @@ smaller than that grows to it.
 
 ## Events
 
-| Event               | Description                                                         | Type               |
-| ------------------- | ------------------------------------------------------------------- | ------------------ |
-| `aOnItemClick`      | Callback when item is clicked                                       | `CustomEvent<any>` |
-| `aOnLazyLoad`       | Callback to invoke in lazy mode to load new data                    | `CustomEvent<any>` |
-| `clusterChanged`    | Will be called right after replacing previous cluster with new one  | `CustomEvent<any>` |
-| `clusterWillChange` | Will be called right before replacing previous cluster with new one | `CustomEvent<any>` |
-| `scrollingProgress` | Will be called on scrolling. Returns progress position              | `CustomEvent<any>` |
+| Event                  | Description                                                                                                                                                                                 | Type                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `aOnClusterChange`     | Will be called right after replacing previous cluster with new one                                                                                                                          | `CustomEvent<VirtualScrollerRangeEvent>`             |
+| `aOnClusterWillChange` | Will be called right before replacing previous cluster with new one                                                                                                                         | `CustomEvent<VirtualScrollerClusterWillChangeEvent>` |
+| `aOnItemClick`         | Callback when item is clicked                                                                                                                                                               | `CustomEvent<VirtualScrollerItemClickEvent>`         |
+| `aOnLazyLoad`          | Callback to invoke in lazy mode to load new data                                                                                                                                            | `CustomEvent<VirtualScrollerRangeEvent>`             |
+| `aOnScrollProgress`    | Will be called on scrolling. Returns progress position                                                                                                                                      | `CustomEvent<VirtualScrollerScrollProgressEvent>`    |
+| `clusterChanged`       | <span style="color:red">**[DEPRECATED]**</span> Use `aOnClusterChange`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0.         | `CustomEvent<VirtualScrollerRangeEvent>`             |
+| `clusterWillChange`    | <span style="color:red">**[DEPRECATED]**</span> Use `aOnClusterWillChange`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0. | `CustomEvent<VirtualScrollerClusterWillChangeEvent>` |
+| `scrollingProgress`    | <span style="color:red">**[DEPRECATED]**</span> Use `aOnScrollProgress`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0.       | `CustomEvent<VirtualScrollerScrollProgressEvent>`    |
 
 
 ## Slots

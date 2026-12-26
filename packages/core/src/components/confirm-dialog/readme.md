@@ -25,11 +25,13 @@
 
 ## Events
 
-| Event           | Description                                                                                         | Type                   |
-| --------------- | --------------------------------------------------------------------------------------------------- | ---------------------- |
-| `accept`        | Emitted when the user clicks the accept button.                                                     | `CustomEvent<void>`    |
-| `reject`        | Emitted when the user clicks the reject button.                                                     | `CustomEvent<void>`    |
-| `visibleChange` | Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe. | `CustomEvent<boolean>` |
+| Event           | Description                                                                                                                                                           | Type                   |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `accept`        | <span style="color:red">**[DEPRECATED]**</span> Use `aOnAccept`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnAccept`, emitted with it until 1.0.0. | `CustomEvent<void>`    |
+| `aOnAccept`     | Emitted when the user clicks the accept button.                                                                                                                       | `CustomEvent<void>`    |
+| `aOnReject`     | Emitted when the user clicks the reject button.                                                                                                                       | `CustomEvent<void>`    |
+| `reject`        | <span style="color:red">**[DEPRECATED]**</span> Use `aOnReject`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnReject`, emitted with it until 1.0.0. | `CustomEvent<void>`    |
+| `visibleChange` | Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.                                                                   | `CustomEvent<boolean>` |
 
 
 ## Dependencies

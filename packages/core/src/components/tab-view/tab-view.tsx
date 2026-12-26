@@ -26,6 +26,7 @@ import {
 } from "../../utils/device-mode";
 import { isTouchPointer } from "../../utils/long-press";
 import type { AnyTabViewPassThroughOptions } from "./tab-view-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /** How far a finger has to travel sideways on the panels to change the tab. */
 const SWIPE_DISTANCE_PX = 56;
@@ -180,6 +181,8 @@ export class TabView {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     this.didInit = true;
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,

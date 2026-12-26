@@ -154,17 +154,17 @@ export class RadioButton {
   /**
    * Callback to invoke on radio button select.
    */
-  @Event() aOnSelect?: EventEmitter;
+  @Event() aOnSelect?: EventEmitter<MouseEvent>;
 
   /**
    * Callback to invoke when the radio button receives focus.
    */
-  @Event() aOnFocus?: EventEmitter;
+  @Event() aOnFocus?: EventEmitter<FocusEvent>;
 
   /**
    * Callback to invoke when the radio button loses focus.
    */
-  @Event() aOnBlur?: EventEmitter;
+  @Event() aOnBlur?: EventEmitter<FocusEvent>;
 
   /**
    * Applies focus.

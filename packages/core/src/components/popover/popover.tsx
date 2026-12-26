@@ -28,6 +28,7 @@ import {
 } from "../../utils/device-mode";
 import type { OverlayDismissReason } from "../overlay/overlay";
 import type { AnyPopoverPassThroughOptions } from "./popover-pt";
+import { containComponentEvents } from "../../utils/events";
 
 let popoverIds = 0;
 
@@ -172,6 +173,8 @@ export class AnyPopover {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

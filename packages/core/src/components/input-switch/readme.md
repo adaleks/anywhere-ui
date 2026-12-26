@@ -35,11 +35,11 @@ InputSwitch is used to select a boolean value.
 
 ## Events
 
-| Event         | Description                                        | Type               |
-| ------------- | -------------------------------------------------- | ------------------ |
-| `aOnBlur`     | Emitted when the toggle loses focus.               | `CustomEvent<any>` |
-| `aOnFocus`    | Emitted when the toggle has focus.                 | `CustomEvent<any>` |
-| `valueChange` | Callback to invoke when value of dropdown changes. | `CustomEvent<any>` |
+| Event         | Description                                        | Type                                  |
+| ------------- | -------------------------------------------------- | ------------------------------------- |
+| `aOnBlur`     | Emitted when the toggle loses focus.               | `CustomEvent<void>`                   |
+| `aOnFocus`    | Emitted when the toggle has focus.                 | `CustomEvent<void>`                   |
+| `valueChange` | Callback to invoke when value of dropdown changes. | `CustomEvent<InputSwitchChangeEvent>` |
 
 
 ## Shadow Parts

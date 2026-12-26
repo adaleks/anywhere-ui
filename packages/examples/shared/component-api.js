@@ -1533,6 +1533,8 @@ export const COMPONENT_API = {
     ],
     "events": [
       "accept",
+      "aOnAccept",
+      "aOnReject",
       "reject",
       "visibleChange"
     ]
@@ -2318,7 +2320,20 @@ export const COMPONENT_API = {
       }
     ],
     "events": [
+      "aOnColumnReorder",
+      "aOnColumnResize",
+      "aOnEditCancel",
+      "aOnEditComplete",
+      "aOnEditInit",
+      "aOnLazyLoad",
+      "aOnRowClick",
+      "aOnRowContextMenu",
+      "aOnRowDblClick",
+      "aOnRowGroupToggle",
+      "aOnRowReorder",
+      "aOnRowToggle",
       "aOnSelectionClear",
+      "aOnStateRestore",
       "cellSelectionChange",
       "columnReorder",
       "columnResize",
@@ -7272,6 +7287,7 @@ export const COMPONENT_API = {
     "events": [
       "aOnBlur",
       "aOnFocus",
+      "aOnSlideEnd",
       "slideEnd",
       "valueChange"
     ]
@@ -8179,6 +8195,8 @@ export const COMPONENT_API = {
       }
     ],
     "events": [
+      "aOnNodeSelect",
+      "aOnNodeToggle",
       "nodeExpand",
       "nodeSelect",
       "treeSelectionChange"
@@ -8360,8 +8378,11 @@ export const COMPONENT_API = {
       }
     ],
     "events": [
+      "aOnClusterChange",
+      "aOnClusterWillChange",
       "aOnItemClick",
       "aOnLazyLoad",
+      "aOnScrollProgress",
       "clusterChanged",
       "clusterWillChange",
       "scrollingProgress"

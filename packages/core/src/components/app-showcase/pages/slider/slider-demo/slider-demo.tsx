@@ -87,9 +87,9 @@ slider.addEventListener("valueChange", (event) => {
   input.value = event.detail.value;
   state.textContent = \`Amount: \${event.detail.value}%, last event: valueChange\`;
 });
-// slideEnd fires once when a drag or a key press ends: a good moment to save.
-slider.addEventListener("slideEnd", (event) => {
-  state.textContent = \`Amount: \${event.detail.value}%, last event: slideEnd\`;
+// aOnSlideEnd fires once when a drag or a key press ends: a good moment to save.
+slider.addEventListener("aOnSlideEnd", (event) => {
+  state.textContent = \`Amount: \${event.detail.value}%, last event: aOnSlideEnd\`;
 });
 input.addEventListener("aOnInput", (event) => {
   slider.value = event.detail.value ?? 0;
@@ -154,7 +154,7 @@ slider.addEventListener("valueChange", (event) => {
         return (
           <p>
             <code>valueChange</code> fires on every move, so an InputNumber can follow the
-            slider live, while <code>slideEnd</code> fires once when a drag or a key press ends,
+            slider live, while <code>aOnSlideEnd</code> fires once when a drag or a key press ends,
             a good moment to save. Typing in the input moves the slider.
           </p>
         );
@@ -240,7 +240,7 @@ slider.addEventListener("valueChange", (event) => {
               this.amount = event.detail.value as number;
               this.lastEvent = "valueChange";
             }}
-            onSlideEnd={() => (this.lastEvent = "slideEnd")}
+            onAOnSlideEnd={() => (this.lastEvent = "aOnSlideEnd")}
           ></any-slider>,
           <p class="select-button-demo-state">
             Amount: {this.amount}%, last event: {this.lastEvent}

@@ -72,19 +72,32 @@
     onAOnSelectionClear,
     onFilterChange,
     onColumnVisibilityChange,
+    onAOnLazyLoad,
     onLazyLoad,
+    onAOnStateRestore,
     onStateRestore,
+    onAOnRowClick,
     onRowClick,
+    onAOnRowDblClick,
     onRowDblClick,
+    onAOnRowContextMenu,
     onRowContextMenu,
     onCellSelectionChange,
+    onAOnRowToggle,
     onRowToggle,
+    onAOnRowGroupToggle,
     onRowGroupToggle,
+    onAOnRowReorder,
     onRowReorder,
+    onAOnColumnResize,
     onColumnResize,
+    onAOnColumnReorder,
     onColumnReorder,
+    onAOnEditInit,
     onEditInit,
+    onAOnEditComplete,
     onEditComplete,
+    onAOnEditCancel,
     onEditCancel,
     onVirtualRangeChange,
     ...rest
@@ -97,20 +110,33 @@
     aOnSelectionClear: onAOnSelectionClear,
     filterChange: onFilterChange,
     columnVisibilityChange: onColumnVisibilityChange,
-    lazyLoad: onLazyLoad,
-    stateRestore: onStateRestore,
-    rowClick: onRowClick,
-    rowDblClick: onRowDblClick,
-    rowContextMenu: onRowContextMenu,
+    aOnLazyLoad: onAOnLazyLoad,
+    lazyLoad: onLazyLoad, // deprecated name, removed in 1.0.0
+    aOnStateRestore: onAOnStateRestore,
+    stateRestore: onStateRestore, // deprecated name, removed in 1.0.0
+    aOnRowClick: onAOnRowClick,
+    rowClick: onRowClick, // deprecated name, removed in 1.0.0
+    aOnRowDblClick: onAOnRowDblClick,
+    rowDblClick: onRowDblClick, // deprecated name, removed in 1.0.0
+    aOnRowContextMenu: onAOnRowContextMenu,
+    rowContextMenu: onRowContextMenu, // deprecated name, removed in 1.0.0
     cellSelectionChange: onCellSelectionChange,
-    rowToggle: onRowToggle,
-    rowGroupToggle: onRowGroupToggle,
-    rowReorder: onRowReorder,
-    columnResize: onColumnResize,
-    columnReorder: onColumnReorder,
-    editInit: onEditInit,
-    editComplete: onEditComplete,
-    editCancel: onEditCancel,
+    aOnRowToggle: onAOnRowToggle,
+    rowToggle: onRowToggle, // deprecated name, removed in 1.0.0
+    aOnRowGroupToggle: onAOnRowGroupToggle,
+    rowGroupToggle: onRowGroupToggle, // deprecated name, removed in 1.0.0
+    aOnRowReorder: onAOnRowReorder,
+    rowReorder: onRowReorder, // deprecated name, removed in 1.0.0
+    aOnColumnResize: onAOnColumnResize,
+    columnResize: onColumnResize, // deprecated name, removed in 1.0.0
+    aOnColumnReorder: onAOnColumnReorder,
+    columnReorder: onColumnReorder, // deprecated name, removed in 1.0.0
+    aOnEditInit: onAOnEditInit,
+    editInit: onEditInit, // deprecated name, removed in 1.0.0
+    aOnEditComplete: onAOnEditComplete,
+    editComplete: onEditComplete, // deprecated name, removed in 1.0.0
+    aOnEditCancel: onAOnEditCancel,
+    editCancel: onEditCancel, // deprecated name, removed in 1.0.0
     virtualRangeChange: onVirtualRangeChange,
   });
 </script>

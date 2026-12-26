@@ -10,7 +10,7 @@ async function setup(page: any, props: Record<string, unknown> = {}) {
     (window as any).changes = [];
     (window as any).ends = [];
     slider.addEventListener("valueChange", (event: any) => (window as any).changes.push(event.detail.value));
-    slider.addEventListener("slideEnd", (event: any) => (window as any).ends.push(event.detail.value));
+    slider.addEventListener("aOnSlideEnd", (event: any) => (window as any).ends.push(event.detail.value));
   }, props);
 }
 

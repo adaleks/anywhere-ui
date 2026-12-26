@@ -26,6 +26,14 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 
+/** Detail of the InputTextarea `aOnResize` event. */
+export interface TextareaResizeEvent {
+  /** The textarea's new height in pixels. */
+  inputHeight: number;
+  /** The textarea's new width in pixels. */
+  inputWidth: number;
+}
+
 /**
  * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
  *
@@ -175,7 +183,7 @@ export class InputTextarea {
   /**
    * Emitted when the input has resized.
    */
-  @Event() aOnResize!: EventEmitter<any>;
+  @Event() aOnResize!: EventEmitter<TextareaResizeEvent>;
 
   /**
    * Emitted when a keyboard input occurred.

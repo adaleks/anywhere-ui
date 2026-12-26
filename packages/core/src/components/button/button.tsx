@@ -29,6 +29,7 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import type { AnyButtonPassThroughOptions } from "./button-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /**
  * Button is an extension to the standard button element with icons and theming.
@@ -163,17 +164,17 @@ export class AnyButton {
   /**
    * Callback to execute when button is clicked.
    */
-  @Event() aOnClick?: EventEmitter;
+  @Event() aOnClick?: EventEmitter<MouseEvent>;
 
   /**
    * Callback to execute when button is focused.
    */
-  @Event() aOnFocus?: EventEmitter;
+  @Event() aOnFocus?: EventEmitter<FocusEvent>;
 
   /**
    * Callback to execute when button loses focus.
    */
-  @Event() aOnBlur?: EventEmitter;
+  @Event() aOnBlur?: EventEmitter<FocusEvent>;
 
   @Watch("loading")
   valueChanged() {
@@ -227,6 +228,8 @@ export class AnyButton {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
@@ -293,7 +296,7 @@ export class AnyButton {
         }
       }
     }
-    this.aOnClick.emit(ev);
+    this.aOnClick.emit(ev as MouseEvent);
   };
 
   /**

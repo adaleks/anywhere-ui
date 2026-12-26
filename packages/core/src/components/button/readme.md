@@ -36,11 +36,11 @@ Button is an extension to the standard button element with icons and theming.
 
 ## Events
 
-| Event      | Description                                  | Type               |
-| ---------- | -------------------------------------------- | ------------------ |
-| `aOnBlur`  | Callback to execute when button loses focus. | `CustomEvent<any>` |
-| `aOnClick` | Callback to execute when button is clicked.  | `CustomEvent<any>` |
-| `aOnFocus` | Callback to execute when button is focused.  | `CustomEvent<any>` |
+| Event      | Description                                  | Type                      |
+| ---------- | -------------------------------------------- | ------------------------- |
+| `aOnBlur`  | Callback to execute when button loses focus. | `CustomEvent<FocusEvent>` |
+| `aOnClick` | Callback to execute when button is clicked.  | `CustomEvent<MouseEvent>` |
+| `aOnFocus` | Callback to execute when button is focused.  | `CustomEvent<FocusEvent>` |
 
 
 ## Methods

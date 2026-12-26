@@ -24,6 +24,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { containComponentEvents } from "../../utils/events";
 
 /** Pass Through sections forwarded to the full-screen search of `any-overlay`. */
 const SHEET_SECTIONS = ["sheet", "sheetHeader", "sheetContent", "sheetFooter"] as const;
@@ -287,6 +288,8 @@ export class AnyAutocomplete {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

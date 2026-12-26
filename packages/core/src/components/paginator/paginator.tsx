@@ -20,6 +20,7 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import type { AnyPaginatorPassThroughOptions } from "./paginator-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /** Sections of the mobile rows-per-page sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -132,7 +133,7 @@ export class Paginator {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /** Emitted when the page or rows-per-page value changes. */
-  @Event({ composed: false }) pageChange: EventEmitter<PaginatorPageChangeEvent>;
+  @Event() pageChange: EventEmitter<PaginatorPageChangeEvent>;
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
@@ -181,6 +182,8 @@ export class Paginator {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

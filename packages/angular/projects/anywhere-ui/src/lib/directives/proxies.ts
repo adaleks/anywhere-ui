@@ -250,9 +250,9 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
 })
 export class AnyButton {
   protected el: HTMLAnyButtonElement;
-  @Output() aOnClick = new EventEmitter<AnyButtonCustomEvent<any>>();
-  @Output() aOnFocus = new EventEmitter<AnyButtonCustomEvent<any>>();
-  @Output() aOnBlur = new EventEmitter<AnyButtonCustomEvent<any>>();
+  @Output() aOnClick = new EventEmitter<AnyButtonCustomEvent<MouseEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyButtonCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyButtonCustomEvent<FocusEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -266,15 +266,15 @@ export declare interface AnyButton extends Components.AnyButton {
   /**
    * Callback to execute when button is clicked.
    */
-  aOnClick: EventEmitter<AnyButtonCustomEvent<any>>;
+  aOnClick: EventEmitter<AnyButtonCustomEvent<MouseEvent>>;
   /**
    * Callback to execute when button is focused.
    */
-  aOnFocus: EventEmitter<AnyButtonCustomEvent<any>>;
+  aOnFocus: EventEmitter<AnyButtonCustomEvent<FocusEvent>>;
   /**
    * Callback to execute when button loses focus.
    */
-  aOnBlur: EventEmitter<AnyButtonCustomEvent<any>>;
+  aOnBlur: EventEmitter<AnyButtonCustomEvent<FocusEvent>>;
 }
 
 
@@ -293,9 +293,9 @@ export declare interface AnyButton extends Components.AnyButton {
 })
 export class AnyCheckbox {
   protected el: HTMLAnyCheckboxElement;
-  @Output() valueChange = new EventEmitter<AnyCheckboxCustomEvent<any>>();
-  @Output() aOnFocus = new EventEmitter<AnyCheckboxCustomEvent<any>>();
-  @Output() aOnBlur = new EventEmitter<AnyCheckboxCustomEvent<any>>();
+  @Output() valueChange = new EventEmitter<AnyCheckboxCustomEvent<IAnyCheckboxCheckboxChangeEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyCheckboxCustomEvent<void>>();
+  @Output() aOnBlur = new EventEmitter<AnyCheckboxCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -304,20 +304,21 @@ export class AnyCheckbox {
 
 
 import type { AnyCheckboxCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { CheckboxChangeEvent as IAnyCheckboxCheckboxChangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyCheckbox extends Components.AnyCheckbox {
   /**
-   * Callback to invoke when value of dropdown changes.
+   * Emitted when the box is checked or unchecked: `checked` and, for a `binary` box, the new state as `value`.
    */
-  valueChange: EventEmitter<AnyCheckboxCustomEvent<any>>;
+  valueChange: EventEmitter<AnyCheckboxCustomEvent<IAnyCheckboxCheckboxChangeEvent>>;
   /**
    * Emitted when the toggle has focus.
    */
-  aOnFocus: EventEmitter<AnyCheckboxCustomEvent<any>>;
+  aOnFocus: EventEmitter<AnyCheckboxCustomEvent<void>>;
   /**
    * Emitted when the toggle loses focus.
    */
-  aOnBlur: EventEmitter<AnyCheckboxCustomEvent<any>>;
+  aOnBlur: EventEmitter<AnyCheckboxCustomEvent<void>>;
 }
 
 
@@ -366,11 +367,13 @@ cancelled with `preventDefault()`, for example when a list re-renders it.
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['acceptLabel', 'anyStyle', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'styleClass', 'unstyled', 'visible'],
-  outputs: ['accept', 'reject', 'visibleChange'],
+  outputs: ['aOnAccept', 'accept', 'aOnReject', 'reject', 'visibleChange'],
 })
 export class AnyConfirmDialog {
   protected el: HTMLAnyConfirmDialogElement;
+  @Output() aOnAccept = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
   @Output() accept = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
+  @Output() aOnReject = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
   @Output() reject = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
   @Output() visibleChange = new EventEmitter<AnyConfirmDialogCustomEvent<boolean>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
@@ -386,9 +389,17 @@ export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
   /**
    * Emitted when the user clicks the accept button.
    */
+  aOnAccept: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
+  /**
+   * Deprecated name of `aOnAccept`, emitted with it until 1.0.0. @deprecated Use `aOnAccept`; this name is removed in 1.0.0.
+   */
   accept: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
   /**
    * Emitted when the user clicks the reject button.
+   */
+  aOnReject: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
+  /**
+   * Deprecated name of `aOnReject`, emitted with it until 1.0.0. @deprecated Use `aOnReject`; this name is removed in 1.0.0.
    */
   reject: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
   /**
@@ -453,7 +464,7 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'csvSeparator', 'dataKey', 'density', 'deviceMode', 'disabled', 'editMode', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'exportFilename', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'mobileLayout', 'multiSortMeta', 'page', 'paginator', 'pt', 'readonly', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value', 'virtualRowHeight', 'virtualScroll'],
-  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'lazyLoad', 'stateRestore', 'rowClick', 'rowDblClick', 'rowContextMenu', 'cellSelectionChange', 'rowToggle', 'rowGroupToggle', 'rowReorder', 'columnResize', 'columnReorder', 'editInit', 'editComplete', 'editCancel', 'virtualRangeChange'],
+  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'aOnLazyLoad', 'lazyLoad', 'aOnStateRestore', 'stateRestore', 'aOnRowClick', 'rowClick', 'aOnRowDblClick', 'rowDblClick', 'aOnRowContextMenu', 'rowContextMenu', 'cellSelectionChange', 'aOnRowToggle', 'rowToggle', 'aOnRowGroupToggle', 'rowGroupToggle', 'aOnRowReorder', 'rowReorder', 'aOnColumnResize', 'columnResize', 'aOnColumnReorder', 'columnReorder', 'aOnEditInit', 'editInit', 'aOnEditComplete', 'editComplete', 'aOnEditCancel', 'editCancel', 'virtualRangeChange'],
 })
 export class AnyDataTable {
   protected el: HTMLAnyDataTableElement;
@@ -463,19 +474,32 @@ export class AnyDataTable {
   @Output() pageChange = new EventEmitter<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>();
   @Output() filterChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableFilterEvent>>();
   @Output() columnVisibilityChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnVisibilityEvent>>();
+  @Output() aOnLazyLoad = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>();
   @Output() lazyLoad = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>();
+  @Output() aOnStateRestore = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>();
   @Output() stateRestore = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>();
+  @Output() aOnRowClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
   @Output() rowClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
+  @Output() aOnRowDblClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
   @Output() rowDblClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
+  @Output() aOnRowContextMenu = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>();
   @Output() rowContextMenu = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>();
   @Output() cellSelectionChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableCellSelectionEvent>>();
+  @Output() aOnRowToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>();
   @Output() rowToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>();
+  @Output() aOnRowGroupToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>();
   @Output() rowGroupToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>();
+  @Output() aOnRowReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>();
   @Output() rowReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>();
+  @Output() aOnColumnResize = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>();
   @Output() columnResize = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>();
+  @Output() aOnColumnReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>();
   @Output() columnReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>();
+  @Output() aOnEditInit = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
   @Output() editInit = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
+  @Output() aOnEditComplete = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>();
   @Output() editComplete = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>();
+  @Output() aOnEditCancel = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
   @Output() editCancel = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
   @Output() virtualRangeChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableVirtualRangeEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
@@ -536,23 +560,43 @@ export declare interface AnyDataTable extends Components.AnyDataTable {
    * `lazy` mode: emitted after load and whenever the page, rows, sorting or
 filters change. Load the requested page into `value` and set `totalRecords`.
    */
+  aOnLazyLoad: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>;
+  /**
+   * Deprecated name of `aOnLazyLoad`, emitted with it until 1.0.0. @deprecated Use `aOnLazyLoad`; this name is removed in 1.0.0.
+   */
   lazyLoad: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>;
   /**
    * Emitted after load when `stateKey` restored a saved state, so the page can
 sync its own controls (for example a global search input).
    */
+  aOnStateRestore: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>;
+  /**
+   * Deprecated name of `aOnStateRestore`, emitted with it until 1.0.0. @deprecated Use `aOnStateRestore`; this name is removed in 1.0.0.
+   */
   stateRestore: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>;
   /**
    * Emitted when a body row is clicked (not on a button, link or input inside it).
+   */
+  aOnRowClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
+  /**
+   * Deprecated name of `aOnRowClick`, emitted with it until 1.0.0. @deprecated Use `aOnRowClick`; this name is removed in 1.0.0.
    */
   rowClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
   /**
    * Emitted when a body row is double-clicked.
    */
+  aOnRowDblClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
+  /**
+   * Deprecated name of `aOnRowDblClick`, emitted with it until 1.0.0. @deprecated Use `aOnRowDblClick`; this name is removed in 1.0.0.
+   */
   rowDblClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
   /**
    * Emitted on a right-click or the context menu key on a row. Call
 `originalEvent.preventDefault()` and open a menu at `x`/`y`.
+   */
+  aOnRowContextMenu: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>;
+  /**
+   * Deprecated name of `aOnRowContextMenu`, emitted with it until 1.0.0. @deprecated Use `aOnRowContextMenu`; this name is removed in 1.0.0.
    */
   rowContextMenu: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>;
   /**
@@ -562,34 +606,66 @@ sync its own controls (for example a global search input).
   /**
    * Emitted when a row is expanded or collapsed.
    */
+  aOnRowToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>;
+  /**
+   * Deprecated name of `aOnRowToggle`, emitted with it until 1.0.0. @deprecated Use `aOnRowToggle`; this name is removed in 1.0.0.
+   */
   rowToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>;
   /**
    * Emitted when a row group is expanded or collapsed.
+   */
+  aOnRowGroupToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>;
+  /**
+   * Deprecated name of `aOnRowGroupToggle`, emitted with it until 1.0.0. @deprecated Use `aOnRowGroupToggle`; this name is removed in 1.0.0.
    */
   rowGroupToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>;
   /**
    * Emitted after a row was moved with its drag handle or the keyboard.
    */
+  aOnRowReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>;
+  /**
+   * Deprecated name of `aOnRowReorder`, emitted with it until 1.0.0. @deprecated Use `aOnRowReorder`; this name is removed in 1.0.0.
+   */
   rowReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>;
   /**
    * Emitted when a column resize ends (pointer released, or each key press).
+   */
+  aOnColumnResize: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>;
+  /**
+   * Deprecated name of `aOnColumnResize`, emitted with it until 1.0.0. @deprecated Use `aOnColumnResize`; this name is removed in 1.0.0.
    */
   columnResize: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>;
   /**
    * Emitted after a column was moved by dragging its header or with the keyboard.
    */
+  aOnColumnReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>;
+  /**
+   * Deprecated name of `aOnColumnReorder`, emitted with it until 1.0.0. @deprecated Use `aOnColumnReorder`; this name is removed in 1.0.0.
+   */
   columnReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>;
   /**
    * A cell or row editor opened (`editMode`).
+   */
+  aOnEditInit: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
+  /**
+   * Deprecated name of `aOnEditInit`, emitted with it until 1.0.0. @deprecated Use `aOnEditInit`; this name is removed in 1.0.0.
    */
   editInit: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
   /**
    * A valid edit is saved: `newRow` replaces the row in `value`. Call
 `preventDefault()` to reject it; the editor then stays open.
    */
+  aOnEditComplete: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>;
+  /**
+   * Deprecated name of `aOnEditComplete`, emitted with it until 1.0.0. @deprecated Use `aOnEditComplete`; this name is removed in 1.0.0.
+   */
   editComplete: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>;
   /**
    * An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).
+   */
+  aOnEditCancel: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
+  /**
+   * Deprecated name of `aOnEditCancel`, emitted with it until 1.0.0. @deprecated Use `aOnEditCancel`; this name is removed in 1.0.0.
    */
   editCancel: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
   /**
@@ -738,14 +814,14 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 })
 export class AnyDropdown {
   protected el: HTMLAnyDropdownElement;
-  @Output() valueChange = new EventEmitter<AnyDropdownCustomEvent<any>>();
-  @Output() aOnPanelShow = new EventEmitter<AnyDropdownCustomEvent<any>>();
-  @Output() aOnPanelShowStart = new EventEmitter<AnyDropdownCustomEvent<any>>();
-  @Output() aOnPanelHide = new EventEmitter<AnyDropdownCustomEvent<any>>();
-  @Output() aOnPanelHideStart = new EventEmitter<AnyDropdownCustomEvent<any>>();
-  @Output() aOnFocus = new EventEmitter<AnyDropdownCustomEvent<any>>();
-  @Output() aOnBlur = new EventEmitter<AnyDropdownCustomEvent<any>>();
-  @Output() aOnClick = new EventEmitter<AnyDropdownCustomEvent<any>>();
+  @Output() valueChange = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownChangeEvent>>();
+  @Output() aOnPanelShow = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
+  @Output() aOnPanelShowStart = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
+  @Output() aOnPanelHide = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
+  @Output() aOnPanelHideStart = new EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyDropdownCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyDropdownCustomEvent<FocusEvent>>();
+  @Output() aOnClick = new EventEmitter<AnyDropdownCustomEvent<MouseEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -754,40 +830,42 @@ export class AnyDropdown {
 
 
 import type { AnyDropdownCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { DropdownChangeEvent as IAnyDropdownDropdownChangeEvent } from '@anywhere-ui/core/dist/components';
+import type { DropdownPanelEvent as IAnyDropdownDropdownPanelEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyDropdown extends Components.AnyDropdown {
   /**
    * Callback to invoke when value of dropdown changes.
    */
-  valueChange: EventEmitter<AnyDropdownCustomEvent<any>>;
+  valueChange: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownChangeEvent>>;
   /**
    * Callback to invoke when dropdown overlay gets visible.
    */
-  aOnPanelShow: EventEmitter<AnyDropdownCustomEvent<any>>;
+  aOnPanelShow: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets visible.
    */
-  aOnPanelShowStart: EventEmitter<AnyDropdownCustomEvent<any>>;
+  aOnPanelShowStart: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay gets hidden.
    */
-  aOnPanelHide: EventEmitter<AnyDropdownCustomEvent<any>>;
+  aOnPanelHide: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets hidden.
    */
-  aOnPanelHideStart: EventEmitter<AnyDropdownCustomEvent<any>>;
+  aOnPanelHideStart: EventEmitter<AnyDropdownCustomEvent<IAnyDropdownDropdownPanelEvent>>;
   /**
    * Callback to invoke when dropdown gets focus.
    */
-  aOnFocus: EventEmitter<AnyDropdownCustomEvent<any>>;
+  aOnFocus: EventEmitter<AnyDropdownCustomEvent<FocusEvent>>;
   /**
    * Callback to invoke when dropdown loses focus.
    */
-  aOnBlur: EventEmitter<AnyDropdownCustomEvent<any>>;
+  aOnBlur: EventEmitter<AnyDropdownCustomEvent<FocusEvent>>;
   /**
    * Callback to invoke when component is clicked.
    */
-  aOnClick: EventEmitter<AnyDropdownCustomEvent<any>>;
+  aOnClick: EventEmitter<AnyDropdownCustomEvent<MouseEvent>>;
 }
 
 
@@ -805,11 +883,11 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
 })
 export class AnyInputNumber {
   protected el: HTMLAnyInputNumberElement;
-  @Output() aOnInput = new EventEmitter<AnyInputNumberCustomEvent<any>>();
-  @Output() aOnFocus = new EventEmitter<AnyInputNumberCustomEvent<any>>();
-  @Output() aOnBlur = new EventEmitter<AnyInputNumberCustomEvent<any>>();
-  @Output() aOnKeyDown = new EventEmitter<AnyInputNumberCustomEvent<any>>();
-  @Output() valueChange = new EventEmitter<AnyInputNumberCustomEvent<any>>();
+  @Output() aOnInput = new EventEmitter<AnyInputNumberCustomEvent<IAnyInputNumberInputNumberInputEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyInputNumberCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyInputNumberCustomEvent<FocusEvent>>();
+  @Output() aOnKeyDown = new EventEmitter<AnyInputNumberCustomEvent<KeyboardEvent>>();
+  @Output() valueChange = new EventEmitter<AnyInputNumberCustomEvent<IAnyInputNumberInputNumberChangeEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -818,28 +896,30 @@ export class AnyInputNumber {
 
 
 import type { AnyInputNumberCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { InputNumberInputEvent as IAnyInputNumberInputNumberInputEvent } from '@anywhere-ui/core/dist/components';
+import type { InputNumberChangeEvent as IAnyInputNumberInputNumberChangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyInputNumber extends Components.AnyInputNumber {
   /**
    * Callback to invoke when the value is entered.
    */
-  aOnInput: EventEmitter<AnyInputNumberCustomEvent<any>>;
+  aOnInput: EventEmitter<AnyInputNumberCustomEvent<IAnyInputNumberInputNumberInputEvent>>;
   /**
    * Callback to invoke when input receives focus.
    */
-  aOnFocus: EventEmitter<AnyInputNumberCustomEvent<any>>;
+  aOnFocus: EventEmitter<AnyInputNumberCustomEvent<FocusEvent>>;
   /**
    * Callback to invoke when input loses focus.
    */
-  aOnBlur: EventEmitter<AnyInputNumberCustomEvent<any>>;
+  aOnBlur: EventEmitter<AnyInputNumberCustomEvent<FocusEvent>>;
   /**
    * Callback to invoke when keyboard key is down.
    */
-  aOnKeyDown: EventEmitter<AnyInputNumberCustomEvent<any>>;
+  aOnKeyDown: EventEmitter<AnyInputNumberCustomEvent<KeyboardEvent>>;
   /**
    * Callback to invoke when value of componnt changes
    */
-  valueChange: EventEmitter<AnyInputNumberCustomEvent<any>>;
+  valueChange: EventEmitter<AnyInputNumberCustomEvent<IAnyInputNumberInputNumberChangeEvent>>;
 }
 
 
@@ -857,9 +937,9 @@ export declare interface AnyInputNumber extends Components.AnyInputNumber {
 })
 export class AnyInputSwitch {
   protected el: HTMLAnyInputSwitchElement;
-  @Output() valueChange = new EventEmitter<AnyInputSwitchCustomEvent<any>>();
-  @Output() aOnFocus = new EventEmitter<AnyInputSwitchCustomEvent<any>>();
-  @Output() aOnBlur = new EventEmitter<AnyInputSwitchCustomEvent<any>>();
+  @Output() valueChange = new EventEmitter<AnyInputSwitchCustomEvent<IAnyInputSwitchInputSwitchChangeEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyInputSwitchCustomEvent<void>>();
+  @Output() aOnBlur = new EventEmitter<AnyInputSwitchCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -868,20 +948,21 @@ export class AnyInputSwitch {
 
 
 import type { AnyInputSwitchCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { InputSwitchChangeEvent as IAnyInputSwitchInputSwitchChangeEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
   /**
    * Callback to invoke when value of dropdown changes.
    */
-  valueChange: EventEmitter<AnyInputSwitchCustomEvent<any>>;
+  valueChange: EventEmitter<AnyInputSwitchCustomEvent<IAnyInputSwitchInputSwitchChangeEvent>>;
   /**
    * Emitted when the toggle has focus.
    */
-  aOnFocus: EventEmitter<AnyInputSwitchCustomEvent<any>>;
+  aOnFocus: EventEmitter<AnyInputSwitchCustomEvent<void>>;
   /**
    * Emitted when the toggle loses focus.
    */
-  aOnBlur: EventEmitter<AnyInputSwitchCustomEvent<any>>;
+  aOnBlur: EventEmitter<AnyInputSwitchCustomEvent<void>>;
 }
 
 
@@ -900,7 +981,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 })
 export class AnyInputText {
   protected el: HTMLAnyInputTextElement;
-  @Output() valueChange = new EventEmitter<AnyInputTextCustomEvent<any>>();
+  @Output() valueChange = new EventEmitter<AnyInputTextCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -914,7 +995,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
   /**
    * Callback to invoke when value of input text changes
    */
-  valueChange: EventEmitter<AnyInputTextCustomEvent<any>>;
+  valueChange: EventEmitter<AnyInputTextCustomEvent<string>>;
 }
 
 
@@ -935,7 +1016,7 @@ export class AnyInputTextarea {
   protected el: HTMLAnyInputTextareaElement;
   @Output() aOnBlur = new EventEmitter<AnyInputTextareaCustomEvent<FocusEvent>>();
   @Output() aOnFocus = new EventEmitter<AnyInputTextareaCustomEvent<FocusEvent>>();
-  @Output() aOnResize = new EventEmitter<AnyInputTextareaCustomEvent<any>>();
+  @Output() aOnResize = new EventEmitter<AnyInputTextareaCustomEvent<IAnyInputTextareaTextareaResizeEvent>>();
   @Output() aOnInput = new EventEmitter<AnyInputTextareaCustomEvent<InputEvent>>();
   @Output() valueChange = new EventEmitter<AnyInputTextareaCustomEvent<IAnyInputTextareaTextareaChangeEventDetail>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
@@ -946,6 +1027,7 @@ export class AnyInputTextarea {
 
 
 import type { AnyInputTextareaCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { TextareaResizeEvent as IAnyInputTextareaTextareaResizeEvent } from '@anywhere-ui/core/dist/components';
 import type { TextareaChangeEventDetail as IAnyInputTextareaTextareaChangeEventDetail } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
@@ -960,7 +1042,7 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
   /**
    * Emitted when the input has resized.
    */
-  aOnResize: EventEmitter<AnyInputTextareaCustomEvent<any>>;
+  aOnResize: EventEmitter<AnyInputTextareaCustomEvent<IAnyInputTextareaTextareaResizeEvent>>;
   /**
    * Emitted when a keyboard input occurred.
    */
@@ -1088,14 +1170,14 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 })
 export class AnyMultiselect {
   protected el: HTMLAnyMultiselectElement;
-  @Output() valueChange = new EventEmitter<AnyMultiselectCustomEvent<any>>();
-  @Output() aOnPanelShow = new EventEmitter<AnyMultiselectCustomEvent<any>>();
-  @Output() aOnPanelShowStart = new EventEmitter<AnyMultiselectCustomEvent<any>>();
-  @Output() aOnPanelHide = new EventEmitter<AnyMultiselectCustomEvent<any>>();
-  @Output() aOnPanelHideStart = new EventEmitter<AnyMultiselectCustomEvent<any>>();
-  @Output() aOnFocus = new EventEmitter<AnyMultiselectCustomEvent<any>>();
-  @Output() aOnBlur = new EventEmitter<AnyMultiselectCustomEvent<any>>();
-  @Output() aOnClick = new EventEmitter<AnyMultiselectCustomEvent<any>>();
+  @Output() valueChange = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectChangeEvent>>();
+  @Output() aOnPanelShow = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
+  @Output() aOnPanelShowStart = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
+  @Output() aOnPanelHide = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
+  @Output() aOnPanelHideStart = new EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyMultiselectCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyMultiselectCustomEvent<FocusEvent>>();
+  @Output() aOnClick = new EventEmitter<AnyMultiselectCustomEvent<MouseEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1104,40 +1186,42 @@ export class AnyMultiselect {
 
 
 import type { AnyMultiselectCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { MultiSelectChangeEvent as IAnyMultiselectMultiSelectChangeEvent } from '@anywhere-ui/core/dist/components';
+import type { MultiSelectPanelEvent as IAnyMultiselectMultiSelectPanelEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyMultiselect extends Components.AnyMultiselect {
   /**
    * Callback to invoke when value of dropdown changes
    */
-  valueChange: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  valueChange: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectChangeEvent>>;
   /**
    * Callback to invoke when dropdown overlay gets visible
    */
-  aOnPanelShow: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  aOnPanelShow: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets visible
    */
-  aOnPanelShowStart: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  aOnPanelShowStart: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay gets hidden
    */
-  aOnPanelHide: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  aOnPanelHide: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown overlay before gets hidden
    */
-  aOnPanelHideStart: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  aOnPanelHideStart: EventEmitter<AnyMultiselectCustomEvent<IAnyMultiselectMultiSelectPanelEvent>>;
   /**
    * Callback to invoke when dropdown gets focus
    */
-  aOnFocus: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  aOnFocus: EventEmitter<AnyMultiselectCustomEvent<FocusEvent>>;
   /**
    * Callback to invoke when dropdown loses focus
    */
-  aOnBlur: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  aOnBlur: EventEmitter<AnyMultiselectCustomEvent<FocusEvent>>;
   /**
    * Callback to invoke when component is clicked
    */
-  aOnClick: EventEmitter<AnyMultiselectCustomEvent<any>>;
+  aOnClick: EventEmitter<AnyMultiselectCustomEvent<MouseEvent>>;
 }
 
 
@@ -1155,10 +1239,10 @@ export declare interface AnyMultiselect extends Components.AnyMultiselect {
 })
 export class AnyOverlay {
   protected el: HTMLAnyOverlayElement;
-  @Output() aOnShow = new EventEmitter<AnyOverlayCustomEvent<any>>();
-  @Output() aOnShowStart = new EventEmitter<AnyOverlayCustomEvent<any>>();
-  @Output() aOnHide = new EventEmitter<AnyOverlayCustomEvent<any>>();
-  @Output() aOnHideStart = new EventEmitter<AnyOverlayCustomEvent<any>>();
+  @Output() aOnShow = new EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>();
+  @Output() aOnShowStart = new EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>();
+  @Output() aOnHide = new EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>();
+  @Output() aOnHideStart = new EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>();
   @Output() aOnDismiss = new EventEmitter<AnyOverlayCustomEvent<{ reason: IAnyOverlayOverlayDismissReason }>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1168,25 +1252,26 @@ export class AnyOverlay {
 
 
 import type { AnyOverlayCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { OverlayAnimationDetail as IAnyOverlayOverlayAnimationDetail } from '@anywhere-ui/core/dist/components';
 import type { OverlayDismissReason as IAnyOverlayOverlayDismissReason } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyOverlay extends Components.AnyOverlay {
   /**
    * Callback to invoke when the dropdown overlay becomes visible.
    */
-  aOnShow: EventEmitter<AnyOverlayCustomEvent<any>>;
+  aOnShow: EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>;
   /**
    * Callback to invoke when the dropdown overlay is about to become visible.
    */
-  aOnShowStart: EventEmitter<AnyOverlayCustomEvent<any>>;
+  aOnShowStart: EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>;
   /**
    * Callback to invoke when the dropdown overlay becomes hidden.
    */
-  aOnHide: EventEmitter<AnyOverlayCustomEvent<any>>;
+  aOnHide: EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>;
   /**
    * Callback to invoke when the dropdown overlay is about to become hidden.
    */
-  aOnHideStart: EventEmitter<AnyOverlayCustomEvent<any>>;
+  aOnHideStart: EventEmitter<AnyOverlayCustomEvent<IAnyOverlayOverlayAnimationDetail>>;
   /**
    * Mobile: the user dismissed the sheet with a backdrop tap, a swipe down, the
 Escape key or the full-screen close button. The owner closes it by setting
@@ -1310,9 +1395,9 @@ export declare interface AnyProgressBar extends Components.AnyProgressBar {}
 })
 export class AnyRadioButton {
   protected el: HTMLAnyRadioButtonElement;
-  @Output() aOnSelect = new EventEmitter<AnyRadioButtonCustomEvent<any>>();
-  @Output() aOnFocus = new EventEmitter<AnyRadioButtonCustomEvent<any>>();
-  @Output() aOnBlur = new EventEmitter<AnyRadioButtonCustomEvent<any>>();
+  @Output() aOnSelect = new EventEmitter<AnyRadioButtonCustomEvent<MouseEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyRadioButtonCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyRadioButtonCustomEvent<FocusEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1326,15 +1411,15 @@ export declare interface AnyRadioButton extends Components.AnyRadioButton {
   /**
    * Callback to invoke on radio button select.
    */
-  aOnSelect: EventEmitter<AnyRadioButtonCustomEvent<any>>;
+  aOnSelect: EventEmitter<AnyRadioButtonCustomEvent<MouseEvent>>;
   /**
    * Callback to invoke when the radio button receives focus.
    */
-  aOnFocus: EventEmitter<AnyRadioButtonCustomEvent<any>>;
+  aOnFocus: EventEmitter<AnyRadioButtonCustomEvent<FocusEvent>>;
   /**
    * Callback to invoke when the radio button loses focus.
    */
-  aOnBlur: EventEmitter<AnyRadioButtonCustomEvent<any>>;
+  aOnBlur: EventEmitter<AnyRadioButtonCustomEvent<FocusEvent>>;
 }
 
 
@@ -1472,11 +1557,12 @@ export declare interface AnySkeleton extends Components.AnySkeleton {}
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
-  outputs: ['valueChange', 'slideEnd', 'aOnFocus', 'aOnBlur'],
+  outputs: ['valueChange', 'aOnSlideEnd', 'slideEnd', 'aOnFocus', 'aOnBlur'],
 })
 export class AnySlider {
   protected el: HTMLAnySliderElement;
   @Output() valueChange = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
+  @Output() aOnSlideEnd = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
   @Output() slideEnd = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
   @Output() aOnFocus = new EventEmitter<AnySliderCustomEvent<FocusEvent>>();
   @Output() aOnBlur = new EventEmitter<AnySliderCustomEvent<FocusEvent>>();
@@ -1497,6 +1583,10 @@ export declare interface AnySlider extends Components.AnySlider {
   valueChange: EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>;
   /**
    * Emitted once when a drag or a key press ends.
+   */
+  aOnSlideEnd: EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>;
+  /**
+   * Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0. @deprecated Use `aOnSlideEnd`; this name is removed in 1.0.0.
    */
   slideEnd: EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>;
   /**
@@ -1706,11 +1796,13 @@ export declare interface AnyTooltip extends Components.AnyTooltip {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'checkbox', 'deviceMode', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled'],
-  outputs: ['nodeSelect', 'nodeExpand', 'treeSelectionChange'],
+  outputs: ['aOnNodeSelect', 'nodeSelect', 'aOnNodeToggle', 'nodeExpand', 'treeSelectionChange'],
 })
 export class AnyTree {
   protected el: HTMLAnyTreeElement;
+  @Output() aOnNodeSelect = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>();
   @Output() nodeSelect = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>();
+  @Output() aOnNodeToggle = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>();
   @Output() nodeExpand = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>();
   @Output() treeSelectionChange = new EventEmitter<AnyTreeCustomEvent<{ keys: any[]; node?: IAnyTreeTreeNode }>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
@@ -1727,9 +1819,17 @@ export declare interface AnyTree extends Components.AnyTree {
   /**
    * Emitted when a node is selected or unselected.
    */
+  aOnNodeSelect: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>;
+  /**
+   * Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0. @deprecated Use `aOnNodeSelect`; this name is removed in 1.0.0.
+   */
   nodeSelect: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>;
   /**
    * Emitted when a node expands or collapses.
+   */
+  aOnNodeToggle: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>;
+  /**
+   * Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0. @deprecated Use `aOnNodeToggle`; this name is removed in 1.0.0.
    */
   nodeExpand: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>;
   /**
@@ -1749,15 +1849,18 @@ export declare interface AnyTree extends Components.AnyTree {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'deviceMode', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled'],
-  outputs: ['scrollingProgress', 'clusterChanged', 'clusterWillChange', 'aOnLazyLoad', 'aOnItemClick'],
+  outputs: ['aOnScrollProgress', 'scrollingProgress', 'aOnClusterChange', 'clusterChanged', 'aOnClusterWillChange', 'clusterWillChange', 'aOnLazyLoad', 'aOnItemClick'],
 })
 export class AnyVirtualScroller {
   protected el: HTMLAnyVirtualScrollerElement;
-  @Output() scrollingProgress = new EventEmitter<AnyVirtualScrollerCustomEvent<any>>();
-  @Output() clusterChanged = new EventEmitter<AnyVirtualScrollerCustomEvent<any>>();
-  @Output() clusterWillChange = new EventEmitter<AnyVirtualScrollerCustomEvent<any>>();
-  @Output() aOnLazyLoad = new EventEmitter<AnyVirtualScrollerCustomEvent<any>>();
-  @Output() aOnItemClick = new EventEmitter<AnyVirtualScrollerCustomEvent<any>>();
+  @Output() aOnScrollProgress = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>();
+  @Output() scrollingProgress = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>();
+  @Output() aOnClusterChange = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>();
+  @Output() clusterChanged = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>();
+  @Output() aOnClusterWillChange = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>();
+  @Output() clusterWillChange = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>();
+  @Output() aOnLazyLoad = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>();
+  @Output() aOnItemClick = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerItemClickEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -1766,28 +1869,44 @@ export class AnyVirtualScroller {
 
 
 import type { AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { VirtualScrollerScrollProgressEvent as IAnyVirtualScrollerVirtualScrollerScrollProgressEvent } from '@anywhere-ui/core/dist/components';
+import type { VirtualScrollerRangeEvent as IAnyVirtualScrollerVirtualScrollerRangeEvent } from '@anywhere-ui/core/dist/components';
+import type { VirtualScrollerClusterWillChangeEvent as IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent } from '@anywhere-ui/core/dist/components';
+import type { VirtualScrollerItemClickEvent as IAnyVirtualScrollerVirtualScrollerItemClickEvent } from '@anywhere-ui/core/dist/components';
 
 export declare interface AnyVirtualScroller extends Components.AnyVirtualScroller {
   /**
    * Will be called on scrolling. Returns progress position
    */
-  scrollingProgress: EventEmitter<AnyVirtualScrollerCustomEvent<any>>;
+  aOnScrollProgress: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>;
+  /**
+   * Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0. @deprecated Use `aOnScrollProgress`; this name is removed in 1.0.0.
+   */
+  scrollingProgress: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>;
   /**
    * Will be called right after replacing previous cluster with new one
    */
-  clusterChanged: EventEmitter<AnyVirtualScrollerCustomEvent<any>>;
+  aOnClusterChange: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>;
+  /**
+   * Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0. @deprecated Use `aOnClusterChange`; this name is removed in 1.0.0.
+   */
+  clusterChanged: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>;
   /**
    * Will be called right before replacing previous cluster with new one
    */
-  clusterWillChange: EventEmitter<AnyVirtualScrollerCustomEvent<any>>;
+  aOnClusterWillChange: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>;
+  /**
+   * Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0. @deprecated Use `aOnClusterWillChange`; this name is removed in 1.0.0.
+   */
+  clusterWillChange: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>;
   /**
    * Callback to invoke in lazy mode to load new data
    */
-  aOnLazyLoad: EventEmitter<AnyVirtualScrollerCustomEvent<any>>;
+  aOnLazyLoad: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>;
   /**
    * Callback when item is clicked
    */
-  aOnItemClick: EventEmitter<AnyVirtualScrollerCustomEvent<any>>;
+  aOnItemClick: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerItemClickEvent>>;
 }
 
 

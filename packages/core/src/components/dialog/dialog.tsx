@@ -28,6 +28,7 @@ import {
 } from "../../utils/device-mode";
 import type { OverlayDismissReason, OverlayMobilePresentation } from "../overlay/overlay";
 import type { AnyDialogPassThroughOptions } from "./dialog-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /** Sections of the mobile sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = [
@@ -232,6 +233,8 @@ export class AnyDialog {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

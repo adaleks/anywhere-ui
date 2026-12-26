@@ -27,6 +27,7 @@ import type {
   DatePickerPreset,
   DatePickerPresetDate,
 } from "./date-picker-types";
+import { containComponentEvents } from "../../utils/events";
 
 type DateValue = Date | string | null;
 type PanelView = "days" | "months" | "years";
@@ -231,10 +232,10 @@ export class DatePicker {
   @Prop() doneLabel: string = "Done";
 
   /** Emitted when the selected date or range changes. */
-  @Event({ composed: false }) valueChange: EventEmitter<Date | Date[] | null>;
+  @Event() valueChange: EventEmitter<Date | Date[] | null>;
 
   /** Emitted when the calendar opens or closes. */
-  @Event({ composed: false }) visibleChange: EventEmitter<boolean>;
+  @Event() visibleChange: EventEmitter<boolean>;
 
   /** Controls calendar visibility. */
   @Prop({ mutable: true }) visible: boolean = false;
@@ -296,6 +297,8 @@ export class DatePicker {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

@@ -19,6 +19,7 @@ import {
 } from "../../utils/device-mode";
 import type { MenuItem, MenuItemCommandEvent } from "../../utils/menu-model";
 import type { AnyMenubarPassThroughOptions } from "./menubar-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /** Sections of the mobile bottom sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -114,6 +115,8 @@ export class AnyMenubar {
   @Event() aOnItemSelect: EventEmitter<MenuItemCommandEvent>;
 
   connectedCallback() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     this.deviceModeController.connect();
   }
 

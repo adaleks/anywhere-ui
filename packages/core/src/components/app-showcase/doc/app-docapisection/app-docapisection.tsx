@@ -185,7 +185,8 @@ export class AppDocapisection {
       type: prop.type,
       default: prop.default ? prop.default : "null",
       description: prop.docs,
-      deprecated: prop.deprecated ?? "",
+      // docs.json calls it `deprecation` (the JSDoc @deprecated text)
+      deprecated: prop.deprecation ?? prop.deprecated ?? "",
       optional: prop.optional,
     }));
   }
@@ -194,6 +195,7 @@ export class AppDocapisection {
     return events.map((event: any) => ({
       name: event.event,
       description: event.docs,
+      deprecated: event.deprecation ?? "",
     }));
   }
 
