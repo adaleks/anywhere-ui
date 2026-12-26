@@ -172,9 +172,12 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
 
 - Tag `any-<name>`, `shadow: true`, `styleUrl: "<name>.scss"`, class `Any<Name>`, root wrapper
   `any-element` + `any-component`, CSS classes prefixed `any-`. CSS shadow parts are named after the
-  Pass Through sections (`part={classNames("item", sections.item.part)}`, a few keep an older `any-*`
-  alias) and listed with `@part` in the class JSDoc; every documented part must be rendered, which
-  `npm run audit:pt` checks, and the JSDoc must sit directly above `@Component` (a helper
+  Pass Through sections (`part={classNames("item", sections.item.part)}`; a state adds a part next to
+  the section's, such as `boxChecked` or `rootFocused`, and a forwarded part keeps the child's name:
+  `exportparts="ink"`) and listed with `@part` in the class JSDoc. The older `any-*` aliases listed in
+  `scripts/deprecated-api.mjs` are rendered until 1.0.0 and documented as "Deprecated: use `<name>`";
+  `npm run audit:pt` and `audit:api` fail on any other `any-*` part or an undocumented one. Every
+  documented part must be rendered, which `npm run audit:pt` checks, and the JSDoc must sit directly above `@Component` (a helper
   between them takes the comment, and the readme, `docs.json` and API tables lose the
   overview and the parts).
 - Props are documented with JSDoc comments — these become the generated readmes and `docs.json`.
@@ -258,7 +261,7 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   from `utils/events.ts` in `componentDidLoad`, so their events stay inside it (a DataTable reports
   one `pageChange`, not also its Paginator's); a new event name goes into `COMPONENT_EVENTS` there.
   A rename keeps the old name until the next major: emit both with `emitRenamed()`, mark the old
-  one `@deprecated` and list it in `KNOWN["event-names"]` of `scripts/audit-api.mjs`, the only place
+  one `@deprecated` and list it in `DEPRECATED_EVENTS` of `scripts/deprecated-api.mjs`, the only place
   that may break the convention (`npm run audit:api` checks names, `composed`, details, the alias
   and the list). Vue `v-model` mappings live in `vueComponentModels` in `stencil.config.ts` and
   must match the emitted event name (`valueChange`) and target prop (`value` / `checked`).

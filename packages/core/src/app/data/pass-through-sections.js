@@ -290,7 +290,10 @@ export const PASS_THROUGH_SECTIONS = {
     // the rows-per-page choices open in the shared bottom sheet in mobile mode
     ...MOBILE_SHEET_SECTIONS,
   ],
-  "any-badge": [{ name: "root", description: "Badge host" }],
+  "any-badge": [
+    { name: "root", description: "Badge host" },
+    { name: "badge", description: "Badge element with the value" },
+  ],
   "any-tag": [
     { name: "root", description: "Tag element" },
     { name: "icon", description: "Icon" },

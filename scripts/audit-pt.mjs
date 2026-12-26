@@ -1,6 +1,7 @@
 import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { DEPRECATED_PARTS } from "./deprecated-api.mjs";
 
 const problems = [];
 const tags = Object.keys(PASS_THROUGH_SECTIONS);
@@ -93,6 +94,13 @@ for (const name of readdirSync(COMPONENTS)) {
     checkedParts++;
     if (!rendered.has(part)) {
       problems.push(`${name}.tsx: documents @part ${part}, but no part attribute renders it`);
+    }
+  }
+  // Parts are named after the PT sections (#382): an any-* part is one of the deprecated
+  // aliases (scripts/deprecated-api.mjs), never a new one.
+  for (const part of rendered) {
+    if (part.startsWith("any-") && !DEPRECATED_PARTS[name]?.[part]) {
+      problems.push(`${name}.tsx: renders the part ${part}: name parts after the Pass Through sections, any-* names are deprecated aliases`);
     }
   }
 }

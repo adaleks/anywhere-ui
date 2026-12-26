@@ -31,10 +31,11 @@ import {
  * @part root - The component root.
  * @part wrapper - The input wrapper.
  * @part label - The label.
- * @part any-inputtext - The main input text element.
  * @part input - The main input text element.
  * @part iconLeft - The left icon wrapper.
  * @part iconRight - The right icon wrapper.
+ * @part any-inputtext - Deprecated: use `input`; removed in 1.0.0.
+ * @part inputHolder - The wrapper of the input and its start and end slots.
  * @slot iconLeft - Slot for an icon to be placed on the left side of the input.
  * @slot start - Slot for content to be placed at the start of the input.
  * @slot end - Slot for content to be placed at the end of the input.
@@ -333,7 +334,7 @@ export class AnyInputText {
               <slot name="start" />
               <input
                 {...inputPT.attrs}
-                part={classNames("any-inputtext", "input", inputPT.part)}
+                part={classNames("input", "any-inputtext", inputPT.part)}
                 id={this.inputId}
                 name={this.name}
                 disabled={this.disabled}

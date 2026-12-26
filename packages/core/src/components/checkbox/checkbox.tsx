@@ -40,10 +40,11 @@ export interface CheckboxChangeEvent {
  * @part root - The component root.
  * @part input - The native checkbox input.
  * @part box - The visual checkbox box.
+ * @part boxChecked - The box while it is checked or indeterminate (together with `box`).
  * @part icon - The check icon.
  * @part label - The label.
- * @part any-checkbox-box-highlight - This represents the container that encapsulates the checkbox mark and its associated visual elements.
- * @part any-checkbox-box - This refers to the actual checkmark symbol within the checkbox, indicating the checked state of the component.
+ * @part any-checkbox-box - Deprecated: use `box`; the unchecked box, removed in 1.0.0.
+ * @part any-checkbox-box-highlight - Deprecated: use `boxChecked`; removed in 1.0.0.
  * @slot label - Represents the label or content associated with the checkbox.
  *   Use this slot to provide descriptive text or additional content that accompanies the checkbox.
  */
@@ -433,8 +434,9 @@ export class AnyCheckbox {
             <div
               {...boxAttrs}
               part={classNames(
-                checked || mixed ? "any-checkbox-box-highlight" : "any-checkbox-box",
                 "box",
+                (checked || mixed) && "boxChecked",
+                checked || mixed ? "any-checkbox-box-highlight" : "any-checkbox-box",
                 boxPart
               )}
               class={classNames(

@@ -112,6 +112,37 @@ Type: `Promise<void>`
 | `"footer"` | Custom content rendered at the bottom of the calendar panel, below the Today and Clear actions. |
 
 
+## Shadow Parts
+
+| Part              | Description                       |
+| ----------------- | --------------------------------- |
+| `"clearButton"`   | Clear action.                     |
+| `"day"`           | Day button.                       |
+| `"footer"`        | Footer actions container.         |
+| `"footerContent"` | Custom footer slot container.     |
+| `"group"`         | One month: header and day grid.   |
+| `"groups"`        | Container of the month calendars. |
+| `"header"`        | Calendar header.                  |
+| `"helper"`        | Helper or error message.          |
+| `"inline"`        | Inline calendar wrapper.          |
+| `"input"`         | Text input.                       |
+| `"monthButton"`   | Month picker option.              |
+| `"navButton"`     | Previous/next navigation buttons. |
+| `"panel"`         | Calendar panel.                   |
+| `"presetButton"`  | Quick preset button.              |
+| `"presets"`       | Quick preset container.           |
+| `"root"`          | Date picker host.                 |
+| `"table"`         | Calendar grid.                    |
+| `"time"`          | Time controls container.          |
+| `"timeSelect"`    | Hour or minute select.            |
+| `"title"`         | Month and year title.             |
+| `"todayButton"`   | Today action.                     |
+| `"weekHeader"`    | Week number column header.        |
+| `"weekNumber"`    | Week number cell.                 |
+| `"weekday"`       | Weekday label.                    |
+| `"yearButton"`    | Year picker option.               |
+
+
 ## Dependencies
 
 ### Used by

@@ -5,6 +5,12 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+ConfirmDialog asks the user to confirm or cancel an action in a modal dialog with an accept
+and a reject button. In mobile mode (`deviceMode`) it opens as a bottom sheet with
+full-width actions.
+
 ## Properties
 
 | Property         | Attribute      | Description                                                                                                                                                                                                                                                                     | Type                              | Default           |
@@ -32,6 +38,14 @@
 | `aOnReject`     | Emitted when the user clicks the reject button.                                                                                                                       | `CustomEvent<void>`    |
 | `reject`        | <span style="color:red">**[DEPRECATED]**</span> Use `aOnReject`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnReject`, emitted with it until 1.0.0. | `CustomEvent<void>`    |
 | `visibleChange` | Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.                                                                   | `CustomEvent<boolean>` |
+
+
+## Shadow Parts
+
+| Part        | Description          |
+| ----------- | -------------------- |
+| `"actions"` | Footer actions.      |
+| `"root"`    | Confirm dialog host. |
 
 
 ## Dependencies

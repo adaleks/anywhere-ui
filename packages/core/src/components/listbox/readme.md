@@ -95,17 +95,20 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part                           | Description                                                   |
-| ------------------------------ | ------------------------------------------------------------- |
-| `"any-checkbox-box-highlight"` |                                                               |
-| `"any-ink"`                    |                                                               |
-| `"empty"`                      | The empty or "no results" message.                            |
-| `"group"`                      | The sticky header of an option group when "group" is enabled. |
-| `"header"`                     | The header with the filter input, when `filter` is enabled.   |
-| `"item"`                       | An option.                                                    |
-| `"items"`                      | The list of options.                                          |
-| `"list"`                       | The list of options (the same element as `items`).            |
-| `"root"`                       | The listbox container.                                        |
+| Part                           | Description                                                                      |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `"any-checkbox-box-highlight"` | Deprecated: use `boxChecked`; removed in 1.0.0.                                  |
+| `"any-ink"`                    | Deprecated: use `ink`; removed in 1.0.0.                                         |
+| `"box"`                        | The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`). |
+| `"boxChecked"`                 | The checkbox box of a selected option (together with `box`).                     |
+| `"empty"`                      | The empty or "no results" message.                                               |
+| `"group"`                      | The sticky header of an option group when "group" is enabled.                    |
+| `"header"`                     | The header with the filter input, when `filter` is enabled.                      |
+| `"ink"`                        | The ripple ink of an option (from `any-ripple-effect`).                          |
+| `"item"`                       | An option.                                                                       |
+| `"items"`                      | The list of options.                                                             |
+| `"list"`                       | The list of options (the same element as `items`).                               |
+| `"root"`                       | The listbox container.                                                           |
 
 
 ## CSS Custom Properties

@@ -309,6 +309,35 @@ be set globally through `setupConfig({ unstyled: true, pt: { ... } })`, or per e
 See the [Pass Through documentation](https://adaleks.github.io/anywhere-ui-showcase-production/pass-through)
 for the section list of each component.
 
+### CSS parts
+
+The shadow parts are named after the Pass Through sections, so `::part()` reaches the same elements
+as `pt`. A part that only exists in a state is added next to the section's part, and a component
+forwards the parts of the components it renders under their own names:
+
+```css
+any-button::part(root) { border-radius: 2rem; }
+any-checkbox::part(boxChecked) { background: var(--any-primary-700); } /* with box */
+any-dropdown::part(rootFocused) { box-shadow: none; } /* with root */
+any-listbox::part(ink) { background: rgb(0 0 0 / 0.1); } /* from its options' ripple */
+```
+
+0.13.0 renamed the older `any-*` parts. They are still rendered next to the new names and 1.0.0
+removes them:
+
+| Component | Old part (deprecated) | New part |
+| --------- | --------------------- | -------- |
+| Badge | `any-badge` | `badge` |
+| Button | `any-button`, `any-button-label`, `any-ink` | `root`, `label`, `ink` |
+| Checkbox | `any-checkbox-box`, `any-checkbox-box-highlight` | `box`, `boxChecked` |
+| Dropdown | `any-dropdown`, `any-dropdown-focused`, `any-ink` | `root`, `rootFocused`, `ink` |
+| InputText, InputNumber | `any-inputtext` | `input` |
+| Listbox | `any-checkbox-box-highlight`, `any-ink` | `boxChecked`, `ink` |
+| MultiSelect, TabView, RippleEffect | `any-ink` | `ink` |
+
+`any-checkbox-box` matched only an unchecked box; `box` matches every box, so pair it with
+`boxChecked` for the checked state.
+
 ## Server-side rendering
 
 `@anywhere-ui/core/hydrate` renders the components on the server (Node). Pass your page's HTML

@@ -74,15 +74,16 @@ The input element, or null if not found.
 
 ## Shadow Parts
 
-| Part              | Description                  |
-| ----------------- | ---------------------------- |
-| `"any-inputtext"` | The main input text element. |
-| `"iconLeft"`      | The left icon wrapper.       |
-| `"iconRight"`     | The right icon wrapper.      |
-| `"input"`         | The main input text element. |
-| `"label"`         | The label.                   |
-| `"root"`          | The component root.          |
-| `"wrapper"`       | The input wrapper.           |
+| Part              | Description                                           |
+| ----------------- | ----------------------------------------------------- |
+| `"any-inputtext"` | Deprecated: use `input`; removed in 1.0.0.            |
+| `"iconLeft"`      | The left icon wrapper.                                |
+| `"iconRight"`     | The right icon wrapper.                               |
+| `"input"`         | The main input text element.                          |
+| `"inputHolder"`   | The wrapper of the input and its start and end slots. |
+| `"label"`         | The label.                                            |
+| `"root"`          | The component root.                                   |
+| `"wrapper"`       | The input wrapper.                                    |
 
 
 ## CSS Custom Properties

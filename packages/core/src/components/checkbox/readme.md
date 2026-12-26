@@ -67,15 +67,16 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part                           | Description                                                                                                    |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `"any-checkbox-box"`           | This refers to the actual checkmark symbol within the checkbox, indicating the checked state of the component. |
-| `"any-checkbox-box-highlight"` | This represents the container that encapsulates the checkbox mark and its associated visual elements.          |
-| `"box"`                        | The visual checkbox box.                                                                                       |
-| `"icon"`                       | The check icon.                                                                                                |
-| `"input"`                      | The native checkbox input.                                                                                     |
-| `"label"`                      | The label.                                                                                                     |
-| `"root"`                       | The component root.                                                                                            |
+| Part                           | Description                                                         |
+| ------------------------------ | ------------------------------------------------------------------- |
+| `"any-checkbox-box"`           | Deprecated: use `box`; the unchecked box, removed in 1.0.0.         |
+| `"any-checkbox-box-highlight"` | Deprecated: use `boxChecked`; removed in 1.0.0.                     |
+| `"box"`                        | The visual checkbox box.                                            |
+| `"boxChecked"`                 | The box while it is checked or indeterminate (together with `box`). |
+| `"icon"`                       | The check icon.                                                     |
+| `"input"`                      | The native checkbox input.                                          |
+| `"label"`                      | The label.                                                          |
+| `"root"`                       | The component root.                                                 |
 
 
 ## CSS Custom Properties

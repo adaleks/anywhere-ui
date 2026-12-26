@@ -50,8 +50,8 @@ interface PendingPress {
  * the `rippleEffect: false` config.
  *
  * @part root - The ripple host.
- * @part any-ink - The ripple ink element.
  * @part ink - The ripple ink element.
+ * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  */
 @Component({
   tag: "any-ripple-effect",
@@ -318,7 +318,7 @@ export class RippleEffect {
       >
         <span
           {...inkPT.attrs}
-          part={classNames("any-ink", "ink", inkPT.part)}
+          part={classNames("ink", "any-ink", inkPT.part)}
           class={classNames("any-ink", inkPT.class)}
           style={inkPT.style}
         ></span>

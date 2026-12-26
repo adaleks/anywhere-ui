@@ -12,6 +12,7 @@
 // renames or removes a member, delete its KNOWN entries in the same PR.
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
+import { DEPRECATED_EVENTS, DEPRECATED_PARTS } from "./deprecated-api.mjs";
 
 const docs = JSON.parse(readFileSync("packages/core/src/doc/docs.json", "utf8"));
 const components = docs.components.filter((component) => component.tag.startsWith("any-"));
@@ -57,27 +58,6 @@ for (let proto = dom.window.HTMLElement.prototype; proto; proto = Object.getProt
 for (const name of Object.getOwnPropertyNames(Object.prototype)) HOST_MEMBERS.add(name);
 HOST_MEMBERS.delete("constructor");
 
-// The old event names #381 renamed: still emitted after the new name (the value), with the
-// same detail, until 1.0.0 removes them (#386). The only names outside the convention; the
-// migration guide lists them.
-const DEPRECATED_EVENTS = {
-  "confirm-dialog": { accept: "aOnAccept", reject: "aOnReject" },
-  "data-table": {
-    columnReorder: "aOnColumnReorder", columnResize: "aOnColumnResize", editCancel: "aOnEditCancel",
-    editComplete: "aOnEditComplete", editInit: "aOnEditInit", lazyLoad: "aOnLazyLoad",
-    rowClick: "aOnRowClick", rowContextMenu: "aOnRowContextMenu", rowDblClick: "aOnRowDblClick",
-    rowGroupToggle: "aOnRowGroupToggle", rowReorder: "aOnRowReorder", rowToggle: "aOnRowToggle",
-    stateRestore: "aOnStateRestore",
-  },
-  slider: { slideEnd: "aOnSlideEnd" },
-  tree: { nodeExpand: "aOnNodeToggle", nodeSelect: "aOnNodeSelect" },
-  // clusterWillChange reads like a state change but is none: aOn, like the rest
-  "virtual-scroller": {
-    clusterChanged: "aOnClusterChange", clusterWillChange: "aOnClusterWillChange",
-    scrollingProgress: "aOnScrollProgress",
-  },
-};
-
 // ------------------------------------------------------------------ accepted exceptions
 
 // Decisions of the API audit (#380): #394 renames (old names deprecated until 1.0.0)
@@ -85,22 +65,6 @@ const DEPRECATED_EVENTS = {
 // form-associated, #381 / #382 settle events and parts.
 const accepted = "accepted";
 const KNOWN = {
-  documented: {
-    "button::any-ink": "#382", "dropdown::any-ink": "#382", "input-number::any-inputtext": "#382",
-    "listbox::any-checkbox-box-highlight": "#382", "listbox::any-ink": "#382", "multiselect::any-ink": "#382",
-    "tab-view::any-ink": "#382",
-  },
-  // parts the template renders (`part={classNames("x", ...)}`) without a `@part` line,
-  // so the readme, docs.json and the API tables do not list them
-  "parts-rendered": Object.fromEntries([
-    ["confirm-dialog", "root actions"],
-    ["data-table", "filterMenuButton filterMenu toolbar columnChooserButton sortButton filterButton columnChooser row selection cell headerCell headerContent sortIcon footer footerCell loading empty root container table header selectAll filter body paginator"],
-    ["date-picker", "header navButton title table weekHeader weekday weekNumber day monthButton yearButton group panel presets presetButton groups time timeSelect footer todayButton clearButton footerContent root input helper inline"],
-    ["dropdown", "root label trigger panel"],
-    ["input-text", "inputHolder"],
-    ["multiselect", "root label trigger panel"],
-    ["virtual-scroller", "root header scroller content footer"],
-  ].flatMap(([tag, parts]) => parts.split(" ").map((part) => [`${tag}::${part}`, "#382"]))),
   // TabPanel and BadgeOverlay are styled through their parent
   "shared-props": {
     "badge-overlay.anyStyle": accepted, "badge-overlay.externalStyles": accepted, "badge-overlay.pt": accepted,
@@ -233,10 +197,25 @@ for (const component of components) {
   }
 
   for (const part of component.parts) {
-    if (!PART_NAME.test(part.name)) report("part-names", `${name}::${part.name}`, "part outside the Pass Through naming (#382)");
+    const replacement = DEPRECATED_PARTS[name]?.[part.name];
+    if (!replacement && !PART_NAME.test(part.name)) report("part-names", `${name}::${part.name}`, "part outside the Pass Through naming (#382)");
+    if (replacement) {
+      if (!component.parts.some((other) => other.name === replacement)) {
+        report("part-alias", `${name}::${part.name}`, `deprecated alias of ${replacement}, which the component does not document`);
+      }
+      if (!part.docs.startsWith(`Deprecated: use \`${replacement}\``)) {
+        report("part-alias", `${name}::${part.name}`, `document it as "Deprecated: use \`${replacement}\`; removed in 1.0.0."`);
+      }
+    }
   }
 }
 
+for (const [name, aliases] of Object.entries(DEPRECATED_PARTS)) {
+  const component = components.find((candidate) => short(candidate) === name);
+  for (const alias of Object.keys(aliases)) {
+    if (!component?.parts.some((part) => part.name === alias)) report("part-alias", `${name}::${alias}`, "listed in DEPRECATED_PARTS but not documented: remove it");
+  }
+}
 for (const [name, renames] of Object.entries(DEPRECATED_EVENTS)) {
   const component = components.find((candidate) => short(candidate) === name);
   for (const old of Object.keys(renames)) {
@@ -260,9 +239,8 @@ for (const event of boundary) {
 
 // ------------------------------------------------------------------ result
 
-// part-names starts as a report: #382 decides its exceptions (or fixes them), until
-// then every current violation counts as known.
-const REPORT_ONLY = new Set(["part-names"]);
+// every rule fails; KNOWN lists the accepted exceptions
+const REPORT_ONLY = new Set([]);
 const found = new Set(violations.map((violation) => `${violation.rule}|${violation.key}`));
 const failures = violations.filter((violation) => !REPORT_ONLY.has(violation.rule) && !KNOWN[violation.rule]?.[violation.key]);
 const stale = Object.entries(KNOWN).flatMap(([rule, entries]) =>

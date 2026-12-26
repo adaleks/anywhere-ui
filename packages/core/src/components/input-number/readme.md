@@ -82,13 +82,14 @@ InputNumber is a component for numeric input, allowing users to input numeric va
 
 ## Shadow Parts
 
-| Part              | Description                   |
-| ----------------- | ----------------------------- |
-| `"any-inputtext"` |                               |
-| `"buttonGroup"`   | The stacked button group.     |
-| `"downButton"`    | The decrement button wrapper. |
-| `"root"`          | The component root.           |
-| `"upButton"`      | The increment button wrapper. |
+| Part              | Description                                                                                                                                                                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"any-inputtext"` | Deprecated: use `input`; removed in 1.0.0.                                                                                                                                                                              |
+| `"buttonGroup"`   | The stacked button group.                                                                                                                                                                                               |
+| `"downButton"`    | The decrement button wrapper.                                                                                                                                                                                           |
+| `"input"`         | The input element of the inner `any-input-text`. InputNumber has no shadow root: style it with `any-input-number any-input-text::part(input)`; inside another component's shadow root that component's host exposes it. |
+| `"root"`          | The component root.                                                                                                                                                                                                     |
+| `"upButton"`      | The increment button wrapper.                                                                                                                                                                                           |
 
 
 ## CSS Custom Properties

@@ -16,19 +16,19 @@
         }
 
         &.styled-box-green {
-            ::part(any-ink) {
+            ::part(ink) {
                 background: rgba(#4baf50, 0.3);
             }
         }
 
         &.styled-box-orange {
-            ::part(any-ink) {
+            ::part(ink) {
                 background: rgba(#ffc106, 0.3);
             }
         }
 
         &.styled-box-purple {
-            ::part(any-ink) {
+            ::part(ink) {
                 background: rgba(#9c27b0, 0.3);
             }
         }

@@ -10,7 +10,7 @@
   width: 100%;
 }
 
-.any-confirm-danger::part(any-button) {
+.any-confirm-danger::part(root) {
   background: var(--red-500, #ef4444);
   border-color: var(--red-500, #ef4444);
   color: #fff;
@@ -31,7 +31,7 @@
     min-width: 0;
   }
 
-  .any-confirm-actions any-button::part(any-button) {
+  .any-confirm-actions any-button::part(root) {
     width: 100%;
   }
 }

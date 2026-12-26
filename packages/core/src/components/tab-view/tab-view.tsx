@@ -59,6 +59,8 @@ export interface TabViewChangeEvent {
  * @part navLink - The clickable tab.
  * @part title - The tab title.
  * @part panel - The panels container.
+ * @part ink - The ripple ink of a tab (from `any-ripple-effect`).
+ * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  */
 @Component({
   tag: "any-tab-view",
@@ -541,7 +543,7 @@ export class TabView {
                             >
                               {tab.header}
                             </span>
-                            <any-ripple-effect exportparts="any-ink: any-ink"></any-ripple-effect>
+                            <any-ripple-effect exportparts="ink, any-ink"></any-ripple-effect>
                           </a>
                         </li>
                       );

@@ -826,7 +826,7 @@ export class AppPtDemo {
         </div>`;
     }
     if (tag === "any-badge") {
-      return `<span class="pt-mock pt-mock-badge" data-pt-section="root">3</span>`;
+      return `<span class="pt-mock pt-mock-badge" data-pt-section="root"><span class="pt-mock-badge__value" data-pt-section="badge">3</span></span>`;
     }
     if (tag === "any-paginator") {
       return `

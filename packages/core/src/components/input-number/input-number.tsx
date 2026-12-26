@@ -50,6 +50,10 @@ export interface InputNumberChangeEvent {
  * @part buttonGroup - The stacked button group.
  * @part upButton - The increment button wrapper.
  * @part downButton - The decrement button wrapper.
+ * @part input - The input element of the inner `any-input-text`. InputNumber has no shadow root:
+ *   style it with `any-input-number any-input-text::part(input)`; inside another component's
+ *   shadow root that component's host exposes it.
+ * @part any-inputtext - Deprecated: use `input`; removed in 1.0.0.
  * @slot start - Represents the content or elements to be placed before the numeric input.
  *   Use this slot to add any content or components before the input field.
  * @slot end - Represents the content or elements to be placed after the numeric input.
@@ -1637,7 +1641,7 @@ export class InputNumber {
             )}
           >
             <any-input-text
-              exportparts="any-inputtext"
+              exportparts="input, any-inputtext"
               // The inner field's valueChange carries the raw text; only the
               // number's own valueChange may reach listeners of this element.
               onValueChange={(event: Event) => event.stopPropagation()}

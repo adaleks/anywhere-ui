@@ -9,6 +9,14 @@ import { containComponentEvents, emitRenamed } from "../../utils/events";
 /** Sections of the mobile sheet, forwarded to the dialog. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"];
 
+/**
+ * ConfirmDialog asks the user to confirm or cancel an action in a modal dialog with an accept
+ * and a reject button. In mobile mode (`deviceMode`) it opens as a bottom sheet with
+ * full-width actions.
+ *
+ * @part root - Confirm dialog host.
+ * @part actions - Footer actions.
+ */
 @Component({ tag: "any-confirm-dialog", styleUrl: "confirm-dialog.scss", shadow: true })
 export class ConfirmDialog {
   @Element() element: HTMLElement;

@@ -64,6 +64,11 @@ export interface VirtualScrollerItemClickEvent {
  * least `--anyTouchTarget` tall; the row height is measured, so `itemSize`
  * smaller than that grows to it.
  *
+ * @part root - Component root.
+ * @part header - Header region.
+ * @part scroller - Scroll container.
+ * @part content - Content container.
+ * @part footer - Footer region.
  * @slot header - Content rendered above the list.
  * @slot item - Template for a single row; the #=item.field# placeholders are replaced per item.
  * @slot loadingItem - Row placeholder rendered while a lazy page is loading.

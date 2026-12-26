@@ -14,23 +14,23 @@
 @import "./anywhere.mobile.scss";
 
 .any-ripple-disabled {
-  any-button::part(any-ink) {
+  any-button::part(ink) {
     display: none !important;
   }
 
-  any-tab-view::part(any-ink) {
+  any-tab-view::part(ink) {
     display: none !important;
   }
 
-  any-listbox::part(any-ink) {
+  any-listbox::part(ink) {
     display: none !important;
   }
 
-  any-dropdown::part(any-ink) {
+  any-dropdown::part(ink) {
     display: none !important;
   }
 
-  ::part(any-ink) {
+  ::part(ink) {
     display: none !important;
   }
 }
@@ -49,22 +49,22 @@
   }
 
   any-checkbox {
-    &::part(any-checkbox-box) {
+    &::part(box) {
       background-color: var(--inputFilledBg) !important;
     }
 
-    &::part(any-checkbox-box-highlight) {
+    &::part(boxChecked) {
       background: var(--checkboxActiveBg) !important;
     }
 
     &:not(.any-checkbox-disabled) {
-      &::part(any-checkbox-box) {
+      &::part(box) {
         &:hover {
           background-color: var(--inputFilledBg) !important;
         }
       }
 
-      &::part(any-checkbox-box-highlight) {
+      &::part(boxChecked) {
         &:hover {
           background: var(--checkboxActiveBg) !important;
         }
@@ -73,7 +73,7 @@
   }
 
   any-dropdown {
-    &::part(any-dropdown) {
+    &::part(root) {
       background: var(--inputFilledBg);
 
       &:hover {
@@ -81,7 +81,7 @@
       }
     }
 
-    &::part(any-dropdown-focused) {
+    &::part(rootFocused) {
       background-color: var(--inputFilledFocusBg);
     }
   }

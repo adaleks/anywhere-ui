@@ -1,4 +1,4 @@
-.buttons-intro any-button::part(any-button) {
+.buttons-intro any-button::part(root) {
   margin-right: 0.5rem;
 }
 
@@ -7,7 +7,7 @@
   display: inline-flex;
 
   any-button {
-    &::part(any-button) {
+    &::part(root) {
       margin: 0;
       margin-right: 0;
 
@@ -17,20 +17,20 @@
       }
     }
 
-    &:not(:last-child)::part(any-button) {
+    &:not(:last-child)::part(root) {
       border-right: 0 none;
     }
 
-    &:not(:first-of-type):not(:last-of-type)::part(any-button) {
+    &:not(:first-of-type):not(:last-of-type)::part(root) {
       border-radius: 0;
     }
 
-    &:first-of-type::part(any-button) {
+    &:first-of-type::part(root) {
       border-top-right-radius: 0;
       border-bottom-right-radius: 0;
     }
 
-    &:last-of-type::part(any-button) {
+    &:last-of-type::part(root) {
       border-top-left-radius: 0;
       border-bottom-left-radius: 0;
     }
@@ -39,7 +39,7 @@
 
 @media screen and (max-width: 960px) {
   .buttons-intro any-button {
-    &::part(any-button) {
+    &::part(root) {
       margin-bottom: 0.5rem;
     }
   }
@@ -48,7 +48,7 @@
     any-button {
       width: 100%;
 
-      &::part(any-button) {
+      &::part(root) {
         width: 100%;
         margin-bottom: 0.5rem;
 
@@ -58,7 +58,7 @@
       }
     }
 
-    &:not(.any-button-icon-only)::part(any-button) {
+    &:not(.any-button-icon-only)::part(root) {
       display: flex;
       width: 100%;
     }
@@ -67,22 +67,22 @@
       display: block;
 
       any-button {
-        &::part(any-button) {
+        &::part(root) {
           margin-bottom: 0;
         }
 
-        &:not(:first-of-type):not(:last-of-type)::part(any-button) {
+        &:not(:first-of-type):not(:last-of-type)::part(root) {
           border-radius: 0;
         }
 
-        &:first-of-type::part(any-button) {
+        &:first-of-type::part(root) {
           border-top-right-radius: var(--borderRadius);
           border-top-left-radius: var(--borderRadius);
           border-bottom-right-radius: 0;
           border-bottom-left-radius: 0;
         }
 
-        &:last-of-type::part(any-button) {
+        &:last-of-type::part(root) {
           border-bottom-right-radius: var(--borderRadius);
           border-bottom-left-radius: var(--borderRadius);
           border-top-right-radius: 0;
