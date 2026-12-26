@@ -6,6 +6,9 @@
  **Implemented New Features and Enhancements:**
 
 - API audit before 1.0: inventory of props, events, methods and parts [#380](https://github.com/adaleks/anywhere-ui/issues/380)
+- One event naming convention, old names deprecated [#381](https://github.com/adaleks/anywhere-ui/issues/381)
+- Deprecate the old any-* CSS part aliases [#382](https://github.com/adaleks/anywhere-ui/issues/382)
+- Public seed tokens that the CSS framework integrations map to [#388](https://github.com/adaleks/anywhere-ui/issues/388)
 
  **Fixed Bugs:**
 

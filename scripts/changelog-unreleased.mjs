@@ -199,10 +199,8 @@ const cleanedRest = rest
 
 let nextText;
 if (unreleasedRe.test(cleanedRest)) {
-  nextText = cleanedRest.replace(
-    unreleasedRe,
-    section.replace(/\n---\n$/, "\n")
-  );
+  // keep the separator the section ends with, so a refresh changes only the issues
+  nextText = cleanedRest.replace(unreleasedRe, () => section);
 } else {
   nextText = `${section}\n${cleanedRest}`;
 }

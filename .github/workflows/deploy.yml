@@ -16,6 +16,9 @@ jobs:
   deploy_preview:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      issues: read
     environment:
       name: Preview
       url: https://adaleks.github.io/anywhere-ui-showcase-preview
@@ -32,6 +35,16 @@ jobs:
 
       - name: Install dependencies
         run: cd anywhere-ui && npm ci && npm run install-all && npm install grunt -g
+      # The release notes page reads CHANGELOG.md. A merged PR closes its issue only
+      # when it lands on main, so the PR cannot list it in "Unreleased" itself: refresh
+      # the section from the next milestone's closed issues here, for the deployed
+      # page only (the repository's copy is refreshed at the release). A GitHub API
+      # failure keeps the committed section instead of failing the deploy.
+      - name: Refresh the Unreleased changelog section
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: cd anywhere-ui && npm run changelog:unreleased
       - name: Build Code
         run: |
           cd anywhere-ui
