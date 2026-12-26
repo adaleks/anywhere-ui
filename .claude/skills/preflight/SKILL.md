@@ -25,7 +25,7 @@ of every failing output.
 
 ## 2. Static audits (fast, no server)
 `npm run audit:showcase` · `npm run audit:demo-code` · `npm run audit:pt` · `npm run audit:inputs` ·
-`npm run audit:packages` · `npm run audit:svelte` · `npm run audit:examples` · `npm run audit:api`
+`npm run audit:packages` · `npm run audit:svelte` · `npm run audit:examples` · `npm run audit:api` · `npm run audit:tokens`
 
 ## 3. Unit tests
 `npm test` (Vitest via stencil-test).

@@ -123,6 +123,9 @@ jobs:
       - name: Audit public API conventions
         run: npm run audit:api
 
+      - name: Audit seed tokens
+        run: npm run audit:tokens
+
       - name: Audit mobile tokens
         run: npm run audit:mobile
 

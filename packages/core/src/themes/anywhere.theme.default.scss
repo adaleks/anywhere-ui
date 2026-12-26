@@ -5,23 +5,18 @@
   --surface-d: #dee2e6;
   --surface-e: #ffffff;
   --surface-f: #ffffff;
-  --text-color: #212529;
-  --text-color-secondary: #6c757d;
-  --primary-color: var(--primaryColor);
-  --primary-color-text: #ffffff;
-  --font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji,
-    Segoe UI Emoji, Segoe UI Symbol;
-  --surface-0: #ffffff;
-  --surface-50: #f9fafb;
-  --surface-100: #f8f9fa;
-  --surface-200: #e9ecef;
-  --surface-300: #dee2e6;
-  --surface-400: #ced4da;
-  --surface-500: #adb5bd;
-  --surface-600: #6c757d;
-  --surface-700: #495057;
-  --surface-800: #343a40;
-  --surface-900: #212529;
+  --any-text-emphasis: #212529;
+  --any-surface-0: #ffffff;
+  --any-surface-50: #f9fafb;
+  --any-surface-100: #f8f9fa;
+  --any-surface-200: #e9ecef;
+  --any-surface-300: #dee2e6;
+  --any-surface-400: #ced4da;
+  --any-surface-500: #adb5bd;
+  --any-surface-600: #6c757d;
+  --any-surface-700: #495057;
+  --any-surface-800: #343a40;
+  --any-surface-900: #212529;
   --gray-50: #fafafa;
   --gray-100: #f5f5f5;
   --gray-200: #eeeeee;
@@ -34,12 +29,10 @@
   --gray-900: #212121;
   --content-padding: 1rem;
   --inline-spacing: 0.5rem;
-  --border-radius: 3px;
   --surface-ground: #f8f9fa;
   --surface-section: #ffffff;
-  --surface-card: #ffffff;
-  --surface-overlay: #ffffff;
-  --surface-border: #dee2e6;
+  --any-content-bg: #ffffff;
+  --any-border: #dee2e6;
   --surface-hover: #e9ecef;
   --maskbg: rgba(0, 0, 0, 0.4);
   --highlight-bg: #f4e5ff;
@@ -154,30 +147,28 @@
 
 :root {
   //main color scheme
-  --primaryColor: #8f00ff;
+  --any-primary-500: #8f00ff;
   --primaryColorRGBValue: 143, 0, 255;
-  --primaryDarkColor: #7200cc;
   --primaryDarkColorRGBValue: 114, 0, 204;
-  --primaryDarkerColor: #550099;
   --primaryDarkerColorRGBValue: 85, 0, 153;
-  --primaryTextColor: #ffffff;
+  --any-primary-contrast: #ffffff;
   //hsl colors
   --primary-color-h: 273.6;
   --primary-color-s: 100%;
   --primary-color-l: 50%;
 
   //Global
-  --fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji,
+  --any-font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji,
     Segoe UI Emoji, Segoe UI Symbol;
   --fontSize: 1rem;
   --fontWeight: normal;
-  --textColor: #495057;
-  --textSecondaryColor: #6c757d;
-  --borderRadius: 3px;
+  --any-text: #495057;
+  --any-text-muted: #6c757d;
+  --any-radius: 3px;
   --transitionDuration: 0.2s;
   --anyIconFontSize: 1rem;
   --disabledOpacity: 0.6;
-  --errorColor: #e4677e;
+  --any-error: #e4677e;
   --formElementTransition: background-color var(--transitionDuration), color var(--transitionDuration),
     border-color var(--transitionDuration), box-shadow var(--transitionDuration);
 
@@ -187,19 +178,17 @@
   --linkActiveColor: var(--primaryDarkerColor);
 
   //highlight
-  --highlightBgColor: var(--primaryColor);
-  --highlightColorText: var(--primaryTextColor);
 
   //focus
-  --focusOutlineColor: hsl(var(--primary-color-h), var(--primary-color-s), calc(var(--primary-color-l) + 30%));
+  --any-focus-color: hsl(from var(--any-primary-500) h s calc(l + 30));
   --focusOutline: 0 none;
   --focusOutlineOffset: 0;
   --focusShadow: 0 0 0 0.2rem var(--focusOutlineColor);
 
   //input field (e.g. inputtext, spinner, inputmask)
   --inputPadding: 0.5rem 0.5rem;
-  --inputBgColor: #ffffff;
-  --inputBorder: 1px solid #ced4da;
+  --any-field-bg: #ffffff;
+  --any-field-border: #ced4da;
   --inputTextColor: var(--textColor);
   --inputHoverBorderColor: var(--primaryColor);
   --inputFocusBorderColor: var(--primaryColor);
@@ -214,7 +203,6 @@
 
   //input lists (e.g. dropdown, autocomplete, multiselect, orderlist)
   --inputListMinWidth: 12.5em;
-  --inputListBg: #ffffff;
   --inputListPadding: 0.5rem 0;
   --inputListItemPadding: 0.5rem 1rem;
 
@@ -295,7 +283,6 @@
   --panelHeaderTextHoverColor: #495057;
   --panelContentBorderColor: #dee2;
   --panelContentBorder: 1px solid #dee2e6;
-  --panelContentBg: #ffffff;
   --panelContentTextColor: var(--textColor);
   --panelContentPadding: 1rem;
   --panelFooterBorder: 1px solid #dee2e6;

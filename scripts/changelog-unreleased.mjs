@@ -4,7 +4,8 @@
  * always has (see `.grenrc.json` → `groupBy`).
  *
  * Default mode keeps the `## [Unreleased]` section up to date from the closed
- * issues of the currently open (next) milestone. This is what you run while a
+ * issues of the next release: the lowest open X.Y.Z milestone (later releases,
+ * such as 1.0.0 while 0.13.0 is in progress, can be open too). This is what you run while a
  * release is still in progress.
  *
  * `--release` renders the same issues as a dated, tag-linked section and
@@ -17,7 +18,7 @@
  * Flags:
  *   --release   render a "## [vX.Y.Z](tree/vX.Y.Z) (dd/mm/yyyy)" section
  *               (version taken from the open milestone title)
- *   --milestone X.Y.Z  use this open milestone instead of the highest open one
+ *   --milestone X.Y.Z  use this open milestone instead of the lowest open one
  *   --dry-run   print the generated section instead of writing CHANGELOG.md
  *
  * A token is read from GITHUB_TOKEN / GREN_GITHUB_TOKEN, or from `gh auth token`.
@@ -96,11 +97,13 @@ function compareVersions(a, b) {
 const milestones = await api(
   `/repos/${username}/${repo}/milestones?state=open&per_page=100`
 );
+// The next release is the lowest open version: later milestones (1.0.0, 1.1.0)
+// are planned at the same time and must not take the next release's issues.
 const next = requestedMilestone
   ? milestones.find((m) => m.title === requestedMilestone)
   : milestones
       .filter((m) => /^\d+\.\d+\.\d+$/.test(m.title))
-      .sort((a, b) => compareVersions(b.title, a.title))[0];
+      .sort((a, b) => compareVersions(a.title, b.title))[0];
 
 if (!next) {
   if (release) {

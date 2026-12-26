@@ -84,16 +84,6 @@ const parseColor = (value: string) => {
   };
 };
 
-const relativeLuminance = ({ r, g, b }: { r: number; g: number; b: number }) => {
-  const channel = (value: number) => {
-    const normalized = value / 255;
-    return normalized <= 0.03928
-      ? normalized / 12.92
-      : Math.pow((normalized + 0.055) / 1.055, 2.4);
-  };
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-};
-
 @Component({
   tag: "app-config",
   styleUrl: "app-config.scss",
@@ -332,60 +322,21 @@ export class AppConfig {
     this.updatePanelState();
   }
 
+  // One implementation for the boot script and the panel: src/app/theme-boot.js sets
+  // the primary seed tokens (and the deprecated RGB / HSL channels) on <html>.
+  private get themeBoot(): { applyPrimary(hex: string): void; tokens: string[] } | undefined {
+    return (window as any).AnywhereThemeBoot;
+  }
+
   private applyPrimary(hex: string) {
-    const root = document.documentElement;
-    const rgb = hexToRgb(hex);
-    const hsl = rgbToHsl(rgb);
-    const dark = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.8, 8, 92));
-    const darker = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.62, 5, 88));
-    const darkRgb = hexToRgb(dark);
-    const darkerRgb = hexToRgb(darker);
-    const set = (name: string, value: string) =>
-      root.style.setProperty(name, value);
-
-    set("--primaryColor", hex);
-    set("--primary-color", hex);
-    set("--primaryColorRGBValue", `${rgb.r}, ${rgb.g}, ${rgb.b}`);
-    set("--primaryDarkColor", dark);
-    set("--primaryDarkColorRGBValue", `${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}`);
-    set("--primaryDarkerColor", darker);
-    set("--primaryDarkerColorRGBValue", `${darkerRgb.r}, ${darkerRgb.g}, ${darkerRgb.b}`);
-    set("--primary-color-h", hsl.h.toFixed(1));
-    set("--primary-color-s", `${hsl.s.toFixed(1)}%`);
-    set("--primary-color-l", `${hsl.l.toFixed(1)}%`);
-    // Pick the text color with the higher contrast against the primary color.
-    const luminance = relativeLuminance(rgb);
-    const contrastWithWhite = 1.05 / (luminance + 0.05);
-    const contrastWithBlack = (luminance + 0.05) / 0.05;
-    const textColor =
-      contrastWithBlack >= contrastWithWhite ? "#212529" : "#ffffff";
-    set("--primaryTextColor", textColor);
-    set("--primary-color-text", textColor);
-    set("--highlight-text-color", textColor);
-    set("--highlightColorText", textColor);
-
+    this.themeBoot?.applyPrimary(hex);
     localStorage.setItem("anywherePrimaryColor", hex);
     this.updatePanelState();
   }
 
   private clearPrimary() {
     const root = document.documentElement;
-    [
-      "--primaryColor",
-      "--primary-color",
-      "--primary-color-text",
-      "--highlight-text-color",
-      "--highlightColorText",
-      "--primaryColorRGBValue",
-      "--primaryDarkColor",
-      "--primaryDarkColorRGBValue",
-      "--primaryDarkerColor",
-      "--primaryDarkerColorRGBValue",
-      "--primary-color-h",
-      "--primary-color-s",
-      "--primary-color-l",
-      "--primaryTextColor",
-    ].forEach((name) => root.style.removeProperty(name));
+    this.themeBoot?.tokens.forEach((name) => root.style.removeProperty(name));
     localStorage.removeItem("anywherePrimaryColor");
     this.updatePanelState();
   }

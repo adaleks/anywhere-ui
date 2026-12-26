@@ -115,19 +115,13 @@
       border: var(--outlinedButtonBorder);
 
       &:enabled:hover {
-        background: rgba(
-          var(--primaryDarkColorRGBValue),
-          var(--textButtonHoverBgOpacity)
-        );
+        background: color-mix(in srgb, var(--any-primary-600) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
         color: var(--buttonBg);
         border: var(--outlinedButtonBorder);
       }
 
       &:enabled:active {
-        background: rgba(
-          var(--primaryDarkerColorRGBValue),
-          var(--textButtonActiveBgOpacity)
-        );
+        background: color-mix(in srgb, var(--any-primary-700) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
         color: var(--buttonBg);
         border: var(--outlinedButtonBorder);
       }
@@ -154,19 +148,13 @@
       border-color: transparent;
 
       &:enabled:hover {
-        background: rgba(
-          var(--primaryDarkColorRGBValue),
-          var(--textButtonHoverBgOpacity)
-        );
+        background: color-mix(in srgb, var(--any-primary-600) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
         color: var(--buttonBg);
         border-color: transparent;
       }
 
       &:enabled:active {
-        background: rgba(
-          var(--primaryDarkerColorRGBValue),
-          var(--textButtonActiveBgOpacity)
-        );
+        background: color-mix(in srgb, var(--any-primary-700) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
         color: var(--buttonBg);
         border-color: transparent;
       }
@@ -342,7 +330,7 @@
     > .any-button.any-button-outlined:enabled:hover,
   .any-splitbutton.any-button-secondary
     > .any-button.any-button-outlined:enabled:hover {
-    background: rgba(84, 110, 122, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--secondaryButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     color: var(--secondaryButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -352,7 +340,7 @@
     > .any-button.any-button-outlined:enabled:active,
   .any-splitbutton.any-button-secondary
     > .any-button.any-button-outlined:enabled:active {
-    background: rgba(69, 90, 100, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--secondaryButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     color: var(--secondaryButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -370,7 +358,7 @@
     > .any-button.any-button-text:enabled:hover,
   .any-splitbutton.any-button-secondary
     > .any-button.any-button-text:enabled:hover {
-    background: rgba(84, 110, 122, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--secondaryButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--secondaryButtonBg);
   }
@@ -380,7 +368,7 @@
     > .any-button.any-button-text:enabled:active,
   .any-splitbutton.any-button-secondary
     > .any-button.any-button-text:enabled:active {
-    background: rgba(69, 90, 100, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--secondaryButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--secondaryButtonBg);
   }
@@ -428,7 +416,7 @@
     > .any-button.any-button-outlined:enabled:hover,
   .any-splitbutton.any-button-info
     > .any-button.any-button-outlined:enabled:hover {
-    background: rgba(3, 155, 229, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--infoButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     color: var(--infoButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -438,7 +426,7 @@
     > .any-button.any-button-outlined:enabled:active,
   .any-splitbutton.any-button-info
     > .any-button.any-button-outlined:enabled:active {
-    background: rgba(2, 136, 209, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--infoButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     color: var(--infoButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -454,7 +442,7 @@
   .any-button.any-button-info.any-button-text:enabled:hover,
   .any-buttonset.any-button-info > .any-button.any-button-text:enabled:hover,
   .any-splitbutton.any-button-info > .any-button.any-button-text:enabled:hover {
-    background: rgba(3, 155, 229, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--infoButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--infoButtonBg);
   }
@@ -463,7 +451,7 @@
   .any-buttonset.any-button-info > .any-button.any-button-text:enabled:active,
   .any-splitbutton.any-button-info
     > .any-button.any-button-text:enabled:active {
-    background: rgba(2, 136, 209, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--infoButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--infoButtonBg);
   }
@@ -511,7 +499,7 @@
     > .any-button.any-button-outlined:enabled:hover,
   .any-splitbutton.any-button-success
     > .any-button.any-button-outlined:enabled:hover {
-    background: rgba(67, 160, 71, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--successButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     color: var(--successButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -521,7 +509,7 @@
     > .any-button.any-button-outlined:enabled:active,
   .any-splitbutton.any-button-success
     > .any-button.any-button-outlined:enabled:active {
-    background: rgba(56, 142, 60, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--successButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     color: var(--successButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -538,7 +526,7 @@
   .any-buttonset.any-button-success > .any-button.any-button-text:enabled:hover,
   .any-splitbutton.any-button-success
     > .any-button.any-button-text:enabled:hover {
-    background: rgba(67, 160, 71, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--successButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--successButtonBg);
   }
@@ -548,7 +536,7 @@
     > .any-button.any-button-text:enabled:active,
   .any-splitbutton.any-button-success
     > .any-button.any-button-text:enabled:active {
-    background: rgba(56, 142, 60, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--successButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--successButtonBg);
   }
@@ -596,7 +584,7 @@
     > .any-button.any-button-outlined:enabled:hover,
   .any-splitbutton.any-button-warning
     > .any-button.any-button-outlined:enabled:hover {
-    background: rgba(255, 179, 0, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--warningButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     color: var(--warningButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -606,7 +594,7 @@
     > .any-button.any-button-outlined:enabled:active,
   .any-splitbutton.any-button-warning
     > .any-button.any-button-outlined:enabled:active {
-    background: rgba(255, 160, 0, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--warningButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     color: var(--warningButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -623,7 +611,7 @@
   .any-buttonset.any-button-warning > .any-button.any-button-text:enabled:hover,
   .any-splitbutton.any-button-warning
     > .any-button.any-button-text:enabled:hover {
-    background: rgba(255, 179, 0, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--warningButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--warningButtonBg);
   }
@@ -633,7 +621,7 @@
     > .any-button.any-button-text:enabled:active,
   .any-splitbutton.any-button-warning
     > .any-button.any-button-text:enabled:active {
-    background: rgba(255, 160, 0, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--warningButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--warningButtonBg);
   }
@@ -681,7 +669,7 @@
     > .any-button.any-button-outlined:enabled:hover,
   .any-splitbutton.any-button-help
     > .any-button.any-button-outlined:enabled:hover {
-    background: rgba(142, 36, 170, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--helpButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     color: var(--helpButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -691,7 +679,7 @@
     > .any-button.any-button-outlined:enabled:active,
   .any-splitbutton.any-button-help
     > .any-button.any-button-outlined:enabled:active {
-    background: rgba(123, 31, 162, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--helpButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     color: var(--helpButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -707,7 +695,7 @@
   .any-button.any-button-help.any-button-text:enabled:hover,
   .any-buttonset.any-button-help > .any-button.any-button-text:enabled:hover,
   .any-splitbutton.any-button-help > .any-button.any-button-text:enabled:hover {
-    background: rgba(142, 36, 170, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--helpButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--helpButtonBg);
   }
@@ -716,7 +704,7 @@
   .any-buttonset.any-button-help > .any-button.any-button-text:enabled:active,
   .any-splitbutton.any-button-help
     > .any-button.any-button-text:enabled:active {
-    background: rgba(123, 31, 162, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--helpButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--helpButtonBg);
   }
@@ -764,7 +752,7 @@
     > .any-button.any-button-outlined:enabled:hover,
   .any-splitbutton.any-button-danger
     > .any-button.any-button-outlined:enabled:hover {
-    background: rgba(229, 57, 53, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--dangerButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     color: var(--dangerButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -774,7 +762,7 @@
     > .any-button.any-button-outlined:enabled:active,
   .any-splitbutton.any-button-danger
     > .any-button.any-button-outlined:enabled:active {
-    background: rgba(211, 47, 47, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--dangerButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     color: var(--dangerButtonBg);
     border: var(--outlinedButtonBorder);
   }
@@ -791,7 +779,7 @@
   .any-buttonset.any-button-danger > .any-button.any-button-text:enabled:hover,
   .any-splitbutton.any-button-danger
     > .any-button.any-button-text:enabled:hover {
-    background: rgba(229, 57, 53, var(--textButtonHoverBgOpacity));
+    background: color-mix(in srgb, var(--dangerButtonHoverBg) calc(var(--textButtonHoverBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--dangerButtonBg);
   }
@@ -800,7 +788,7 @@
   .any-buttonset.any-button-danger > .any-button.any-button-text:enabled:active,
   .any-splitbutton.any-button-danger
     > .any-button.any-button-text:enabled:active {
-    background: rgba(211, 47, 47, var(--textButtonActiveBgOpacity));
+    background: color-mix(in srgb, var(--dangerButtonActiveBg) calc(var(--textButtonActiveBgOpacity) * 100%), transparent);
     border-color: transparent;
     color: var(--dangerButtonBg);
   }

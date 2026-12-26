@@ -37,7 +37,10 @@ test.describe("release notes", () => {
       await page.goto("/release-notes");
       const aside = page.locator(".rn-aside");
       const link = page.locator('#rn-versions a[data-version="v0-9-0"]');
-      await expect(page.locator("#rn-versions a.is-active")).toHaveAttribute("data-version", "v0-12-0");
+      // the newest entry (the upcoming release while CHANGELOG.md has an Unreleased section) is marked first
+      const newest = await page.locator("#rn-versions a").first().getAttribute("data-version");
+      expect(newest).toBeTruthy();
+      await expect(page.locator("#rn-versions a.is-active")).toHaveAttribute("data-version", newest!);
 
       await link.click();
       await expect(link).toHaveClass(/is-active/);

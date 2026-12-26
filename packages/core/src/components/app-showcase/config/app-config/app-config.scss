@@ -317,6 +317,6 @@ a:hover {
   &.active {
     border-color: var(--primaryColor);
     color: var(--primaryColor);
-    background: rgba(var(--primaryColorRGBValue), 0.1);
+    background: color-mix(in srgb, var(--any-primary-500) 10%, transparent);
   }
 }
