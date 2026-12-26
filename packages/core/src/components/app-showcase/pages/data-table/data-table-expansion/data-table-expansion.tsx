@@ -59,7 +59,7 @@ table.rowExpansion = (row) => {
   return list;
 };
 
-table.addEventListener("rowToggle", (event) => {
+table.addEventListener("aOnRowToggle", (event) => {
   state.textContent =
     "Expanded: " + (event.detail.expandedRows.map((row) => row.name).join(", ") || "none");
 });`,
@@ -73,7 +73,7 @@ table.addEventListener("rowToggle", (event) => {
             <p>
               A column with <code>expander: true</code> renders a toggle that shows the{" "}
               <code>rowExpansion</code> content below the row. <code>expandedRows</code> holds the
-              expanded rows (matched by <code>dataKey</code>) and <code>rowToggle</code> reports
+              expanded rows (matched by <code>dataKey</code>) and <code>aOnRowToggle</code> reports
               every change. On a focused row Arrow Right expands it, Arrow Left collapses it and
               Space or Enter toggles it.
             </p>

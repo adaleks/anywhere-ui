@@ -57,6 +57,27 @@ for (let proto = dom.window.HTMLElement.prototype; proto; proto = Object.getProt
 for (const name of Object.getOwnPropertyNames(Object.prototype)) HOST_MEMBERS.add(name);
 HOST_MEMBERS.delete("constructor");
 
+// The old event names #381 renamed: still emitted after the new name (the value), with the
+// same detail, until 1.0.0 removes them (#386). The only names outside the convention; the
+// migration guide lists them.
+const DEPRECATED_EVENTS = {
+  "confirm-dialog": { accept: "aOnAccept", reject: "aOnReject" },
+  "data-table": {
+    columnReorder: "aOnColumnReorder", columnResize: "aOnColumnResize", editCancel: "aOnEditCancel",
+    editComplete: "aOnEditComplete", editInit: "aOnEditInit", lazyLoad: "aOnLazyLoad",
+    rowClick: "aOnRowClick", rowContextMenu: "aOnRowContextMenu", rowDblClick: "aOnRowDblClick",
+    rowGroupToggle: "aOnRowGroupToggle", rowReorder: "aOnRowReorder", rowToggle: "aOnRowToggle",
+    stateRestore: "aOnStateRestore",
+  },
+  slider: { slideEnd: "aOnSlideEnd" },
+  tree: { nodeExpand: "aOnNodeToggle", nodeSelect: "aOnNodeSelect" },
+  // clusterWillChange reads like a state change but is none: aOn, like the rest
+  "virtual-scroller": {
+    clusterChanged: "aOnClusterChange", clusterWillChange: "aOnClusterWillChange",
+    scrollingProgress: "aOnScrollProgress",
+  },
+};
+
 // ------------------------------------------------------------------ accepted exceptions
 
 // Decisions of the API audit (#380): #394 renames (old names deprecated until 1.0.0)
@@ -125,6 +146,7 @@ const KNOWN = {
   },
   "event-names": {},
   "event-composed": {},
+  "event-detail": {},
   "part-names": {},
 };
 
@@ -194,7 +216,17 @@ for (const component of components) {
   }
 
   for (const event of component.events) {
-    if (!EVENT_NAME.test(event.event)) report("event-names", `${name}.${event.event}`, "event outside the convention (#381)");
+    const replacement = DEPRECATED_EVENTS[name]?.[event.event];
+    if (!replacement && !EVENT_NAME.test(event.event)) report("event-names", `${name}.${event.event}`, "event outside the convention (#381)");
+    if (replacement) {
+      const target = component.events.find((other) => other.event === replacement);
+      if (event.deprecation === undefined) report("event-alias", `${name}.${event.event}`, "deprecated alias without a @deprecated JSDoc tag");
+      if (!target) report("event-alias", `${name}.${event.event}`, `deprecated alias of ${replacement}, which the component does not emit`);
+      else if (target.detail !== event.detail) report("event-alias", `${name}.${event.event}`, `detail differs from ${replacement}`);
+    }
+    // a typed detail; `any` only where it mirrors a `value` prop that is `any` itself
+    const mirrorsValue = event.event === "valueChange" && component.props.some((prop) => prop.name === "value" && prop.type === "any");
+    if (/^any$/.test(event.detail.trim()) && !mirrorsValue) report("event-detail", `${name}.${event.event}`, "detail typed as any: export an interface for it");
     if (!event.bubbles || !event.composed) {
       report("event-composed", `${name}.${event.event}`, `event is ${event.bubbles ? "" : "not bubbling, "}${event.composed ? "" : "not composed"}`.replace(/, $/, ""));
     }
@@ -205,11 +237,32 @@ for (const component of components) {
   }
 }
 
+for (const [name, renames] of Object.entries(DEPRECATED_EVENTS)) {
+  const component = components.find((candidate) => short(candidate) === name);
+  for (const old of Object.keys(renames)) {
+    if (!component?.events.some((event) => event.event === old)) report("event-alias", `${name}.${old}`, "listed in DEPRECATED_EVENTS but not emitted: remove it");
+  }
+}
+
+// containComponentEvents() (utils/events.ts) stops the events of the any-* components a
+// component renders for itself by name: the list must hold every event there is.
+const eventsSource = readFileSync("packages/core/src/utils/events.ts", "utf8");
+const boundary = new Set(
+  [...(eventsSource.match(/COMPONENT_EVENTS[^=]*=\s*\[([\s\S]*?)\];/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((match) => match[1])
+);
+const emitted = new Set(components.flatMap((component) => component.events.map((event) => event.event)));
+for (const event of emitted) {
+  if (!boundary.has(event)) report("event-boundary", event, "missing from COMPONENT_EVENTS in utils/events.ts");
+}
+for (const event of boundary) {
+  if (!emitted.has(event)) report("event-boundary", event, "listed in COMPONENT_EVENTS but no component emits it");
+}
+
 // ------------------------------------------------------------------ result
 
-// event-names, event-composed and part-names start as reports: #381 and #382 decide
-// their exceptions (or fix them), until then every current violation counts as known.
-const REPORT_ONLY = new Set(["event-names", "event-composed", "part-names"]);
+// part-names starts as a report: #382 decides its exceptions (or fixes them), until
+// then every current violation counts as known.
+const REPORT_ONLY = new Set(["part-names"]);
 const found = new Set(violations.map((violation) => `${violation.rule}|${violation.key}`));
 const failures = violations.filter((violation) => !REPORT_ONLY.has(violation.rule) && !KNOWN[violation.rule]?.[violation.key]);
 const stale = Object.entries(KNOWN).flatMap(([rule, entries]) =>

@@ -32,7 +32,7 @@ table.value = [
 
 // The table keeps the order in columnOrder (column keys) and reports moves.
 const state = document.querySelector("#order-state");
-table.addEventListener("columnReorder", (event) => {
+table.addEventListener("aOnColumnReorder", (event) => {
   state.textContent = "Order: " + event.detail.columnOrder.join(", ");
 });`,
   };
@@ -47,7 +47,7 @@ table.addEventListener("columnReorder", (event) => {
               <code>reorderableColumns</code> lets the user drag a header to a new place; a line
               shows where it will land and a click that ends a drag does not sort. From the
               keyboard, focus a header and press Alt+Arrow Left or Alt+Arrow Right. The order is
-              kept in <code>columnOrder</code> as column keys and <code>columnReorder</code>{" "}
+              kept in <code>columnOrder</code> as column keys and <code>aOnColumnReorder</code>{" "}
               reports every move. <code>reorderable: false</code> keeps a column in place, and
               pinned columns never move.
             </p>

@@ -136,3 +136,8 @@
     }
   }
 }
+
+// a deprecated prop or event: struck through, its replacement in the title
+.doc-option-name.line-through {
+  text-decoration: line-through;
+}

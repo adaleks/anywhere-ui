@@ -52,7 +52,7 @@ import { AnyToast as AnyToastElement } from '@anywhere-ui/core/dist/components/a
 import { AnyToggleButton as AnyToggleButtonElement } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
 import { AnyTooltip as AnyTooltipElement } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement } from '@anywhere-ui/core/dist/components/any-tree.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, AnyDropdownCustomEvent, AnyInputNumberCustomEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, OverlayAnimationDetail, AnyDropdownCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MultiSelectChangeEvent, AnyMultiselectCustomEvent, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export const serializeShadowRoot: SerializeShadowRootOptions = "declarative-shadow-dom";
@@ -198,9 +198,9 @@ export const AnyBreadcrumb: StencilReactComponent<AnyBreadcrumbElement, AnyBread
 });
 
 export type AnyButtonEvents = {
-  onAOnClick: EventName<AnyButtonCustomEvent<any>>,
-  onAOnFocus: EventName<AnyButtonCustomEvent<any>>,
-  onAOnBlur: EventName<AnyButtonCustomEvent<any>>
+  onAOnClick: EventName<AnyButtonCustomEvent<MouseEvent>>,
+  onAOnFocus: EventName<AnyButtonCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyButtonCustomEvent<FocusEvent>>
 };
 
 export const AnyButton: StencilReactComponent<AnyButtonElement, AnyButtonEvents, Components.AnyButton> = /*@__PURE__*/ createComponent<AnyButtonElement, AnyButtonEvents, Components.AnyButton>({
@@ -230,9 +230,9 @@ export const AnyButton: StencilReactComponent<AnyButtonElement, AnyButtonEvents,
 });
 
 export type AnyCheckboxEvents = {
-  onValueChange: EventName<AnyCheckboxCustomEvent<any>>,
-  onAOnFocus: EventName<AnyCheckboxCustomEvent<any>>,
-  onAOnBlur: EventName<AnyCheckboxCustomEvent<any>>
+  onValueChange: EventName<AnyCheckboxCustomEvent<CheckboxChangeEvent>>,
+  onAOnFocus: EventName<AnyCheckboxCustomEvent<void>>,
+  onAOnBlur: EventName<AnyCheckboxCustomEvent<void>>
 };
 
 export const AnyCheckbox: StencilReactComponent<AnyCheckboxElement, AnyCheckboxEvents, Components.AnyCheckbox> = /*@__PURE__*/ createComponent<AnyCheckboxElement, AnyCheckboxEvents, Components.AnyCheckbox>({
@@ -290,7 +290,9 @@ export const AnyChip: StencilReactComponent<AnyChipElement, AnyChipEvents, Compo
 });
 
 export type AnyConfirmDialogEvents = {
+  onAOnAccept: EventName<AnyConfirmDialogCustomEvent<void>>,
   onAccept: EventName<AnyConfirmDialogCustomEvent<void>>,
+  onAOnReject: EventName<AnyConfirmDialogCustomEvent<void>>,
   onReject: EventName<AnyConfirmDialogCustomEvent<void>>,
   onVisibleChange: EventName<AnyConfirmDialogCustomEvent<boolean>>
 };
@@ -344,19 +346,32 @@ export type AnyDataTableEvents = {
   onPageChange: EventName<AnyDataTableCustomEvent<{ page: number; rows: number; first: number; pageCount: number; }>>,
   onFilterChange: EventName<AnyDataTableCustomEvent<DataTableFilterEvent>>,
   onColumnVisibilityChange: EventName<AnyDataTableCustomEvent<DataTableColumnVisibilityEvent>>,
+  onAOnLazyLoad: EventName<AnyDataTableCustomEvent<DataTableLazyLoadEvent>>,
   onLazyLoad: EventName<AnyDataTableCustomEvent<DataTableLazyLoadEvent>>,
+  onAOnStateRestore: EventName<AnyDataTableCustomEvent<DataTableState>>,
   onStateRestore: EventName<AnyDataTableCustomEvent<DataTableState>>,
+  onAOnRowClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
   onRowClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
+  onAOnRowDblClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
   onRowDblClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
+  onAOnRowContextMenu: EventName<AnyDataTableCustomEvent<DataTableRowContextMenuEvent>>,
   onRowContextMenu: EventName<AnyDataTableCustomEvent<DataTableRowContextMenuEvent>>,
   onCellSelectionChange: EventName<AnyDataTableCustomEvent<DataTableCellSelectionEvent>>,
+  onAOnRowToggle: EventName<AnyDataTableCustomEvent<DataTableRowToggleEvent>>,
   onRowToggle: EventName<AnyDataTableCustomEvent<DataTableRowToggleEvent>>,
+  onAOnRowGroupToggle: EventName<AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>>,
   onRowGroupToggle: EventName<AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>>,
+  onAOnRowReorder: EventName<AnyDataTableCustomEvent<DataTableRowReorderEvent>>,
   onRowReorder: EventName<AnyDataTableCustomEvent<DataTableRowReorderEvent>>,
+  onAOnColumnResize: EventName<AnyDataTableCustomEvent<DataTableColumnResizeEvent>>,
   onColumnResize: EventName<AnyDataTableCustomEvent<DataTableColumnResizeEvent>>,
+  onAOnColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
   onColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
+  onAOnEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
+  onAOnEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
   onEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
+  onAOnEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onVirtualRangeChange: EventName<AnyDataTableCustomEvent<DataTableVirtualRangeEvent>>
 };
@@ -534,14 +549,14 @@ export const AnyDrawer: StencilReactComponent<AnyDrawerElement, AnyDrawerEvents,
 });
 
 export type AnyDropdownEvents = {
-  onValueChange: EventName<AnyDropdownCustomEvent<any>>,
-  onAOnPanelShow: EventName<AnyDropdownCustomEvent<any>>,
-  onAOnPanelShowStart: EventName<AnyDropdownCustomEvent<any>>,
-  onAOnPanelHide: EventName<AnyDropdownCustomEvent<any>>,
-  onAOnPanelHideStart: EventName<AnyDropdownCustomEvent<any>>,
-  onAOnFocus: EventName<AnyDropdownCustomEvent<any>>,
-  onAOnBlur: EventName<AnyDropdownCustomEvent<any>>,
-  onAOnClick: EventName<AnyDropdownCustomEvent<any>>
+  onValueChange: EventName<AnyDropdownCustomEvent<DropdownChangeEvent>>,
+  onAOnPanelShow: EventName<AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnPanelShowStart: EventName<AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnPanelHide: EventName<AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnPanelHideStart: EventName<AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnFocus: EventName<AnyDropdownCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyDropdownCustomEvent<FocusEvent>>,
+  onAOnClick: EventName<AnyDropdownCustomEvent<MouseEvent>>
 };
 
 export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownEvents, Components.AnyDropdown> = /*@__PURE__*/ createComponent<AnyDropdownElement, AnyDropdownEvents, Components.AnyDropdown>({
@@ -583,11 +598,11 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
 });
 
 export type AnyInputNumberEvents = {
-  onAOnInput: EventName<AnyInputNumberCustomEvent<any>>,
-  onAOnFocus: EventName<AnyInputNumberCustomEvent<any>>,
-  onAOnBlur: EventName<AnyInputNumberCustomEvent<any>>,
-  onAOnKeyDown: EventName<AnyInputNumberCustomEvent<any>>,
-  onValueChange: EventName<AnyInputNumberCustomEvent<any>>
+  onAOnInput: EventName<AnyInputNumberCustomEvent<InputNumberInputEvent>>,
+  onAOnFocus: EventName<AnyInputNumberCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyInputNumberCustomEvent<FocusEvent>>,
+  onAOnKeyDown: EventName<AnyInputNumberCustomEvent<KeyboardEvent>>,
+  onValueChange: EventName<AnyInputNumberCustomEvent<InputNumberChangeEvent>>
 };
 
 export const AnyInputNumber: StencilReactComponent<AnyInputNumberElement, AnyInputNumberEvents, Components.AnyInputNumber> = /*@__PURE__*/ createComponent<AnyInputNumberElement, AnyInputNumberEvents, Components.AnyInputNumber>({
@@ -645,9 +660,9 @@ export const AnyInputNumber: StencilReactComponent<AnyInputNumberElement, AnyInp
 });
 
 export type AnyInputSwitchEvents = {
-  onValueChange: EventName<AnyInputSwitchCustomEvent<any>>,
-  onAOnFocus: EventName<AnyInputSwitchCustomEvent<any>>,
-  onAOnBlur: EventName<AnyInputSwitchCustomEvent<any>>
+  onValueChange: EventName<AnyInputSwitchCustomEvent<InputSwitchChangeEvent>>,
+  onAOnFocus: EventName<AnyInputSwitchCustomEvent<void>>,
+  onAOnBlur: EventName<AnyInputSwitchCustomEvent<void>>
 };
 
 export const AnyInputSwitch: StencilReactComponent<AnyInputSwitchElement, AnyInputSwitchEvents, Components.AnyInputSwitch> = /*@__PURE__*/ createComponent<AnyInputSwitchElement, AnyInputSwitchEvents, Components.AnyInputSwitch>({
@@ -676,7 +691,7 @@ export const AnyInputSwitch: StencilReactComponent<AnyInputSwitchElement, AnyInp
 });
 
 export type AnyInputTextEvents = {
-  onValueChange: EventName<AnyInputTextCustomEvent<any>>
+  onValueChange: EventName<AnyInputTextCustomEvent<string>>
 };
 
 export const AnyInputText: StencilReactComponent<AnyInputTextElement, AnyInputTextEvents, Components.AnyInputText> = /*@__PURE__*/ createComponent<AnyInputTextElement, AnyInputTextEvents, Components.AnyInputText>({
@@ -716,7 +731,7 @@ export const AnyInputText: StencilReactComponent<AnyInputTextElement, AnyInputTe
 export type AnyInputTextareaEvents = {
   onAOnBlur: EventName<AnyInputTextareaCustomEvent<FocusEvent>>,
   onAOnFocus: EventName<AnyInputTextareaCustomEvent<FocusEvent>>,
-  onAOnResize: EventName<AnyInputTextareaCustomEvent<any>>,
+  onAOnResize: EventName<AnyInputTextareaCustomEvent<TextareaResizeEvent>>,
   onAOnInput: EventName<AnyInputTextareaCustomEvent<InputEvent>>,
   onValueChange: EventName<AnyInputTextareaCustomEvent<TextareaChangeEventDetail>>
 };
@@ -835,14 +850,14 @@ export const AnyMenubar: StencilReactComponent<AnyMenubarElement, AnyMenubarEven
 });
 
 export type AnyMultiselectEvents = {
-  onValueChange: EventName<AnyMultiselectCustomEvent<any>>,
-  onAOnPanelShow: EventName<AnyMultiselectCustomEvent<any>>,
-  onAOnPanelShowStart: EventName<AnyMultiselectCustomEvent<any>>,
-  onAOnPanelHide: EventName<AnyMultiselectCustomEvent<any>>,
-  onAOnPanelHideStart: EventName<AnyMultiselectCustomEvent<any>>,
-  onAOnFocus: EventName<AnyMultiselectCustomEvent<any>>,
-  onAOnBlur: EventName<AnyMultiselectCustomEvent<any>>,
-  onAOnClick: EventName<AnyMultiselectCustomEvent<any>>
+  onValueChange: EventName<AnyMultiselectCustomEvent<MultiSelectChangeEvent>>,
+  onAOnPanelShow: EventName<AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnPanelShowStart: EventName<AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnPanelHide: EventName<AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnPanelHideStart: EventName<AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>>,
+  onAOnFocus: EventName<AnyMultiselectCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyMultiselectCustomEvent<FocusEvent>>,
+  onAOnClick: EventName<AnyMultiselectCustomEvent<MouseEvent>>
 };
 
 export const AnyMultiselect: StencilReactComponent<AnyMultiselectElement, AnyMultiselectEvents, Components.AnyMultiselect> = /*@__PURE__*/ createComponent<AnyMultiselectElement, AnyMultiselectEvents, Components.AnyMultiselect>({
@@ -889,10 +904,10 @@ export const AnyMultiselect: StencilReactComponent<AnyMultiselectElement, AnyMul
 });
 
 export type AnyOverlayEvents = {
-  onAOnShow: EventName<AnyOverlayCustomEvent<any>>,
-  onAOnShowStart: EventName<AnyOverlayCustomEvent<any>>,
-  onAOnHide: EventName<AnyOverlayCustomEvent<any>>,
-  onAOnHideStart: EventName<AnyOverlayCustomEvent<any>>,
+  onAOnShow: EventName<AnyOverlayCustomEvent<OverlayAnimationDetail>>,
+  onAOnShowStart: EventName<AnyOverlayCustomEvent<OverlayAnimationDetail>>,
+  onAOnHide: EventName<AnyOverlayCustomEvent<OverlayAnimationDetail>>,
+  onAOnHideStart: EventName<AnyOverlayCustomEvent<OverlayAnimationDetail>>,
   onAOnDismiss: EventName<AnyOverlayCustomEvent<{ reason: OverlayDismissReason }>>
 };
 
@@ -997,9 +1012,9 @@ export const AnyProgressBar: StencilReactComponent<AnyProgressBarElement, AnyPro
 });
 
 export type AnyRadioButtonEvents = {
-  onAOnSelect: EventName<AnyRadioButtonCustomEvent<any>>,
-  onAOnFocus: EventName<AnyRadioButtonCustomEvent<any>>,
-  onAOnBlur: EventName<AnyRadioButtonCustomEvent<any>>
+  onAOnSelect: EventName<AnyRadioButtonCustomEvent<MouseEvent>>,
+  onAOnFocus: EventName<AnyRadioButtonCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyRadioButtonCustomEvent<FocusEvent>>
 };
 
 export const AnyRadioButton: StencilReactComponent<AnyRadioButtonElement, AnyRadioButtonEvents, Components.AnyRadioButton> = /*@__PURE__*/ createComponent<AnyRadioButtonElement, AnyRadioButtonEvents, Components.AnyRadioButton>({
@@ -1117,6 +1132,7 @@ export const AnySkeleton: StencilReactComponent<AnySkeletonElement, AnySkeletonE
 
 export type AnySliderEvents = {
   onValueChange: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
+  onAOnSlideEnd: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
   onSlideEnd: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
   onAOnFocus: EventName<AnySliderCustomEvent<FocusEvent>>,
   onAOnBlur: EventName<AnySliderCustomEvent<FocusEvent>>
@@ -1287,7 +1303,9 @@ export const AnyTooltip: StencilReactComponent<AnyTooltipElement, AnyTooltipEven
 });
 
 export type AnyTreeEvents = {
+  onAOnNodeSelect: EventName<AnyTreeCustomEvent<{ node: TreeNode }>>,
   onNodeSelect: EventName<AnyTreeCustomEvent<{ node: TreeNode }>>,
+  onAOnNodeToggle: EventName<AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>>,
   onNodeExpand: EventName<AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>>,
   onTreeSelectionChange: EventName<AnyTreeCustomEvent<{ keys: any[]; node?: TreeNode }>>
 };

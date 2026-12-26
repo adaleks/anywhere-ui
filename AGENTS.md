@@ -251,9 +251,17 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   entry is submitted under the `name` prop and left out while disabled. Specs read it with
   `recordFormValues()`/`formValue()` from `utils/test/form.ts` (jsdom has no `setFormValue`);
   `utils/test/form-associated.e2e.ts` checks real `FormData`.
-- Events use `@Event()` (`valueChange`, `aOnFocus`, …); Vue `v-model` mappings live in
-  `vueComponentModels` in `stencil.config.ts` and must match the emitted event name (`valueChange`)
-  and target prop (`value` / `checked`).
+- Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
+  interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
+  `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A
+  component that renders `any-*` children calls `containComponentEvents(this.element.shadowRoot)`
+  from `utils/events.ts` in `componentDidLoad`, so their events stay inside it (a DataTable reports
+  one `pageChange`, not also its Paginator's); a new event name goes into `COMPONENT_EVENTS` there.
+  A rename keeps the old name until the next major: emit both with `emitRenamed()`, mark the old
+  one `@deprecated` and list it in `KNOWN["event-names"]` of `scripts/audit-api.mjs`, the only place
+  that may break the convention (`npm run audit:api` checks names, `composed`, details, the alias
+  and the list). Vue `v-model` mappings live in `vueComponentModels` in `stencil.config.ts` and
+  must match the emitted event name (`valueChange`) and target prop (`value` / `checked`).
 - Tests: `test/<name>.spec.tsx` using `render()` from `@stencil/vitest`; browser tests are
   `test/<name>.e2e.ts` and run with Playwright (`npm run test:e2e`).
 - Adding a showcase page touches: a demo component under `app-showcase/pages/`, a view under

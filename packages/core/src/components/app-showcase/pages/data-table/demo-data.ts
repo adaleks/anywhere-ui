@@ -413,7 +413,7 @@ export const ROW_EDIT_COLUMNS = [
   { rowEditor: true, frozen: "end" as const },
 ];
 
-/** Describes the changes of an `editComplete` event. */
+/** Describes the changes of an `aOnEditComplete` event. */
 export const describeChanges = (changes: Record<string, any>) => {
   const entries = Object.entries(changes || {});
   if (!entries.length) return "no changes";

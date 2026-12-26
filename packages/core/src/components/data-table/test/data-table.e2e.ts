@@ -231,7 +231,7 @@ test.describe("any-data-table", () => {
         { field: "id", header: "ID", sortable: true },
         { field: "name", header: "Name", sortable: true, filter: true },
       ];
-      table.addEventListener("lazyLoad", (event: any) => {
+      table.addEventListener("aOnLazyLoad", (event: any) => {
         const { first, rows, sortField, sortOrder, filters } = event.detail;
         (window as any).requests.push(event.detail);
         let result = all.filter((row) =>
@@ -428,8 +428,8 @@ test.describe("any-data-table", () => {
     const table = await mountPeople(
       page,
       `table.selectionMode = "multiple";
-      table.addEventListener("rowDblClick", (e) => window.log.push("dbl " + e.detail.row.name));
-      table.addEventListener("rowContextMenu", (e) => {
+      table.addEventListener("aOnRowDblClick", (e) => window.log.push("dbl " + e.detail.row.name));
+      table.addEventListener("aOnRowContextMenu", (e) => {
         e.detail.originalEvent.preventDefault();
         window.log.push("ctx " + e.detail.row.name);
       });`
@@ -518,7 +518,7 @@ test.describe("any-data-table", () => {
       page,
       `table.resizableColumns = true;
       table.columns = table.columns.map((column) => ({ ...column, minWidth: 80 }));
-      table.addEventListener("columnResize", (e) => window.log.push(e.detail.column + " " + e.detail.width));`
+      table.addEventListener("aOnColumnResize", (e) => window.log.push(e.detail.column + " " + e.detail.width));`
     );
     const name = table.locator('th[data-column-key="name"]');
     const team = table.locator('th[data-column-key="team"]');
@@ -608,7 +608,7 @@ test.describe("any-data-table", () => {
     },
     { field: "age", header: "Age", align: "right", editor: "number", validator: (v) => (v < 18 ? "Too young" : null) },
   ];
-  ["editInit", "editComplete", "editCancel"].forEach((name) =>
+  ["aOnEditInit", "aOnEditComplete", "aOnEditCancel"].forEach((name) =>
     table.addEventListener(name, (e) => window.log.push(name + " " + (e.detail.field || "") + " " + JSON.stringify(e.detail.changes || {})))
   );`;
   const names = (page: any) =>
@@ -651,14 +651,14 @@ test.describe("any-data-table", () => {
       ["Ken", "Ops", 51],
     ]);
     expect(await page.evaluate(() => (window as any).log)).toEqual([
-      'editInit name {}',
-      'editComplete name {"name":"Ada Lovelace"}',
-      "editInit name {}",
-      "editComplete name {}",
-      "editInit team {}",
-      'editComplete team {"team":"Ops"}',
-      "editInit age {}",
-      "editCancel age {}",
+      'aOnEditInit name {}',
+      'aOnEditComplete name {"name":"Ada Lovelace"}',
+      "aOnEditInit name {}",
+      "aOnEditComplete name {}",
+      "aOnEditInit team {}",
+      'aOnEditComplete team {"team":"Ops"}',
+      "aOnEditInit age {}",
+      "aOnEditCancel age {}",
     ]);
   });
 
@@ -785,7 +785,7 @@ test.describe("any-data-table", () => {
     const table = await mountMany(
       page,
       `table.lazy = true; table.rows = 50; table.totalRecords = 2000;
-      table.addEventListener("lazyLoad", (e) => {
+      table.addEventListener("aOnLazyLoad", (e) => {
         const { first, rows } = e.detail;
         window.log.push(first);
         setTimeout(() => {

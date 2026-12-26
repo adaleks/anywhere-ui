@@ -48,15 +48,15 @@ table.value = [
 ];
 
 const state = document.querySelector("#row-edit-state");
-table.addEventListener("editInit", (event) => {
+table.addEventListener("aOnEditInit", (event) => {
   state.textContent = "Editing " + event.detail.row.name;
 });
-table.addEventListener("editComplete", (event) => {
+table.addEventListener("aOnEditComplete", (event) => {
   const { newRow, changes } = event.detail;
   const list = Object.entries(changes).map(([field, value]) => field + " → " + value);
   state.textContent = "Saved " + newRow.name + ": " + (list.join(", ") || "no changes");
 });
-table.addEventListener("editCancel", (event) => {
+table.addEventListener("aOnEditCancel", (event) => {
   state.textContent = "Cancelled " + event.detail.row.name;
 });`,
   };
@@ -71,8 +71,8 @@ table.addEventListener("editCancel", (event) => {
               <code>rowEditor: true</code> shows an Edit button, and Save and Cancel while the row
               is edited; Enter in an editor saves and Escape cancels. All values are validated
               before the row is saved, and focus returns to the row's Edit button. Starting another
-              row saves the open one first. <code>editInit</code>, <code>editComplete</code> and{" "}
-              <code>editCancel</code> report each step.
+              row saves the open one first. <code>aOnEditInit</code>, <code>aOnEditComplete</code> and{" "}
+              <code>aOnEditCancel</code> report each step.
             </p>
           </app-docsectiontext>
           <div class="full-card">

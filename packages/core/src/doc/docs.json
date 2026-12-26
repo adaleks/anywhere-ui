@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T23:36:33",
+  "timestamp": "2026-12-26T14:18:04",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -4020,12 +4020,17 @@
       "events": [
         {
           "event": "aOnBlur",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -4034,12 +4039,17 @@
         },
         {
           "event": "aOnClick",
-          "detail": "any",
+          "detail": "MouseEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "MouseEvent",
+            "resolved": "MouseEvent",
+            "references": {
+              "MouseEvent": {
+                "location": "global",
+                "id": "global::MouseEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -4048,12 +4058,17 @@
         },
         {
           "event": "aOnFocus",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -4840,11 +4855,11 @@
       "events": [
         {
           "event": "aOnBlur",
-          "detail": "any",
+          "detail": "void",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
+            "original": "void",
+            "resolved": "void",
             "references": {}
           },
           "cancelable": true,
@@ -4854,11 +4869,11 @@
         },
         {
           "event": "aOnFocus",
-          "detail": "any",
+          "detail": "void",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
+            "original": "void",
+            "resolved": "void",
             "references": {}
           },
           "cancelable": true,
@@ -4868,16 +4883,22 @@
         },
         {
           "event": "valueChange",
-          "detail": "any",
+          "detail": "CheckboxChangeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CheckboxChangeEvent",
+            "resolved": "CheckboxChangeEvent",
+            "references": {
+              "CheckboxChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/checkbox/checkbox.tsx",
+                "id": "src/components/checkbox/checkbox.tsx::CheckboxChangeEvent"
+              }
+            }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Callback to invoke when value of dropdown changes.",
+          "composed": true,
+          "docs": "Emitted when the box is checked or unchecked: `checked` and, for a `binary` box, the new state as `value`.",
           "docsTags": []
         }
       ],
@@ -5975,8 +5996,42 @@
             "references": {}
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
+          "docs": "Deprecated name of `aOnAccept`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnAccept`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnAccept`; this name is removed in 1.0.0."
+        },
+        {
+          "event": "aOnAccept",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
           "docs": "Emitted when the user clicks the accept button.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnReject",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the user clicks the reject button.",
           "docsTags": []
         },
         {
@@ -5989,9 +6044,15 @@
             "references": {}
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when the user clicks the reject button.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnReject`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnReject`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnReject`; this name is removed in 1.0.0."
         },
         {
           "event": "visibleChange",
@@ -6003,7 +6064,7 @@
             "references": {}
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.",
           "docsTags": []
         }
@@ -8991,6 +9052,246 @@
       ],
       "events": [
         {
+          "event": "aOnColumnReorder",
+          "detail": "DataTableColumnReorderEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableColumnReorderEvent",
+            "resolved": "DataTableColumnReorderEvent",
+            "references": {
+              "DataTableColumnReorderEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableColumnReorderEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after a column was moved by dragging its header or with the keyboard.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnColumnResize",
+          "detail": "DataTableColumnResizeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableColumnResizeEvent",
+            "resolved": "DataTableColumnResizeEvent",
+            "references": {
+              "DataTableColumnResizeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableColumnResizeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a column resize ends (pointer released, or each key press).",
+          "docsTags": []
+        },
+        {
+          "event": "aOnEditCancel",
+          "detail": "DataTableEditEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableEditEvent",
+            "resolved": "DataTableEditEvent",
+            "references": {
+              "DataTableEditEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableEditEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).",
+          "docsTags": []
+        },
+        {
+          "event": "aOnEditComplete",
+          "detail": "DataTableEditCompleteEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableEditCompleteEvent",
+            "resolved": "DataTableEditCompleteEvent",
+            "references": {
+              "DataTableEditCompleteEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableEditCompleteEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "A valid edit is saved: `newRow` replaces the row in `value`. Call\n`preventDefault()` to reject it; the editor then stays open.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnEditInit",
+          "detail": "DataTableEditEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableEditEvent",
+            "resolved": "DataTableEditEvent",
+            "references": {
+              "DataTableEditEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableEditEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "A cell or row editor opened (`editMode`).",
+          "docsTags": []
+        },
+        {
+          "event": "aOnLazyLoad",
+          "detail": "DataTableLazyLoadEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableLazyLoadEvent",
+            "resolved": "DataTableLazyLoadEvent",
+            "references": {
+              "DataTableLazyLoadEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableLazyLoadEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "`lazy` mode: emitted after load and whenever the page, rows, sorting or\nfilters change. Load the requested page into `value` and set `totalRecords`.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnRowClick",
+          "detail": "DataTableRowEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableRowEvent",
+            "resolved": "DataTableRowEvent",
+            "references": {
+              "DataTableRowEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableRowEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a body row is clicked (not on a button, link or input inside it).",
+          "docsTags": []
+        },
+        {
+          "event": "aOnRowContextMenu",
+          "detail": "DataTableRowContextMenuEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableRowContextMenuEvent",
+            "resolved": "DataTableRowContextMenuEvent",
+            "references": {
+              "DataTableRowContextMenuEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableRowContextMenuEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted on a right-click or the context menu key on a row. Call\n`originalEvent.preventDefault()` and open a menu at `x`/`y`.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnRowDblClick",
+          "detail": "DataTableRowEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableRowEvent",
+            "resolved": "DataTableRowEvent",
+            "references": {
+              "DataTableRowEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableRowEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a body row is double-clicked.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnRowGroupToggle",
+          "detail": "DataTableRowGroupToggleEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableRowGroupToggleEvent",
+            "resolved": "DataTableRowGroupToggleEvent",
+            "references": {
+              "DataTableRowGroupToggleEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableRowGroupToggleEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a row group is expanded or collapsed.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnRowReorder",
+          "detail": "DataTableRowReorderEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableRowReorderEvent",
+            "resolved": "DataTableRowReorderEvent",
+            "references": {
+              "DataTableRowReorderEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableRowReorderEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after a row was moved with its drag handle or the keyboard.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnRowToggle",
+          "detail": "DataTableRowToggleEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableRowToggleEvent",
+            "resolved": "DataTableRowToggleEvent",
+            "references": {
+              "DataTableRowToggleEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableRowToggleEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a row is expanded or collapsed.",
+          "docsTags": []
+        },
+        {
           "event": "aOnSelectionClear",
           "detail": "DataTableSelectionClearEvent",
           "bubbles": true,
@@ -9006,8 +9307,28 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when the selection is cleared through `clearSelection()`.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnStateRestore",
+          "detail": "DataTableState",
+          "bubbles": true,
+          "complexType": {
+            "original": "DataTableState",
+            "resolved": "DataTableState",
+            "references": {
+              "DataTableState": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
+                "id": "src/components/data-table/data-table.tsx::DataTableState"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted after load when `stateKey` restored a saved state, so the page can\nsync its own controls (for example a global search input).",
           "docsTags": []
         },
         {
@@ -9026,7 +9347,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when the cell selection changes (`selectionMode=\"cell\"`).",
           "docsTags": []
         },
@@ -9046,9 +9367,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted after a column was moved by dragging its header or with the keyboard.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnColumnReorder`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnColumnReorder`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnColumnReorder`; this name is removed in 1.0.0."
         },
         {
           "event": "columnResize",
@@ -9066,9 +9393,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when a column resize ends (pointer released, or each key press).",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnColumnResize`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnColumnResize`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnColumnResize`; this name is removed in 1.0.0."
         },
         {
           "event": "columnVisibilityChange",
@@ -9086,7 +9419,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when the column chooser or `setColumnVisible()` shows or hides a column.",
           "docsTags": []
         },
@@ -9106,9 +9439,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnEditCancel`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnEditCancel`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnEditCancel`; this name is removed in 1.0.0."
         },
         {
           "event": "editComplete",
@@ -9126,9 +9465,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "A valid edit is saved: `newRow` replaces the row in `value`. Call\n`preventDefault()` to reject it; the editor then stays open.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnEditComplete`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnEditComplete`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnEditComplete`; this name is removed in 1.0.0."
         },
         {
           "event": "editInit",
@@ -9146,9 +9491,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "A cell or row editor opened (`editMode`).",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnEditInit`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnEditInit`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnEditInit`; this name is removed in 1.0.0."
         },
         {
           "event": "filterChange",
@@ -9167,7 +9518,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when a column filter changes from the filter row, a filter menu,\n`setFilter()` or `clearFilters()`.",
           "docsTags": []
         },
@@ -9187,9 +9538,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "`lazy` mode: emitted after load and whenever the page, rows, sorting or\nfilters change. Load the requested page into `value` and set `totalRecords`.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnLazyLoad`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnLazyLoad`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnLazyLoad`; this name is removed in 1.0.0."
         },
         {
           "event": "pageChange",
@@ -9201,7 +9558,7 @@
             "references": {}
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when the page changes.",
           "docsTags": []
         },
@@ -9221,9 +9578,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when a body row is clicked (not on a button, link or input inside it).",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnRowClick`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnRowClick`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnRowClick`; this name is removed in 1.0.0."
         },
         {
           "event": "rowContextMenu",
@@ -9241,9 +9604,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted on a right-click or the context menu key on a row. Call\n`originalEvent.preventDefault()` and open a menu at `x`/`y`.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnRowContextMenu`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnRowContextMenu`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnRowContextMenu`; this name is removed in 1.0.0."
         },
         {
           "event": "rowDblClick",
@@ -9261,9 +9630,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when a body row is double-clicked.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnRowDblClick`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnRowDblClick`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnRowDblClick`; this name is removed in 1.0.0."
         },
         {
           "event": "rowGroupToggle",
@@ -9281,9 +9656,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when a row group is expanded or collapsed.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnRowGroupToggle`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnRowGroupToggle`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnRowGroupToggle`; this name is removed in 1.0.0."
         },
         {
           "event": "rowReorder",
@@ -9301,9 +9682,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted after a row was moved with its drag handle or the keyboard.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnRowReorder`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnRowReorder`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnRowReorder`; this name is removed in 1.0.0."
         },
         {
           "event": "rowSelectionChange",
@@ -9321,7 +9708,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when row selection changes: a row toggle, the select-all checkbox,\n`selectAll()` or `clearSelection()`. `type` tells them apart.",
           "docsTags": []
         },
@@ -9341,9 +9728,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when a row is expanded or collapsed.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnRowToggle`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnRowToggle`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnRowToggle`; this name is removed in 1.0.0."
         },
         {
           "event": "sortChange",
@@ -9361,7 +9754,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when sorting changes.",
           "docsTags": []
         },
@@ -9381,9 +9774,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted after load when `stateKey` restored a saved state, so the page can\nsync its own controls (for example a global search input).",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnStateRestore`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnStateRestore`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnStateRestore`; this name is removed in 1.0.0."
         },
         {
           "event": "virtualRangeChange",
@@ -9401,7 +9800,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Virtual scrolling rendered another range of rows (`virtualScroll`).",
           "docsTags": []
         }
@@ -10815,7 +11214,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when the selected date or range changes.",
           "docsTags": []
         },
@@ -10829,7 +11228,7 @@
             "references": {}
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when the calendar opens or closes.",
           "docsTags": []
         }
@@ -13694,12 +14093,17 @@
       "events": [
         {
           "event": "aOnBlur",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -13708,12 +14112,17 @@
         },
         {
           "event": "aOnClick",
-          "detail": "any",
+          "detail": "MouseEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "MouseEvent",
+            "resolved": "MouseEvent",
+            "references": {
+              "MouseEvent": {
+                "location": "global",
+                "id": "global::MouseEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -13722,12 +14131,17 @@
         },
         {
           "event": "aOnFocus",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -13736,12 +14150,23 @@
         },
         {
           "event": "aOnPanelHide",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -13750,12 +14175,23 @@
         },
         {
           "event": "aOnPanelHideStart",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -13764,12 +14200,23 @@
         },
         {
           "event": "aOnPanelShow",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -13778,12 +14225,23 @@
         },
         {
           "event": "aOnPanelShowStart",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -13792,12 +14250,18 @@
         },
         {
           "event": "valueChange",
-          "detail": "any",
+          "detail": "DropdownChangeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "DropdownChangeEvent",
+            "resolved": "DropdownChangeEvent",
+            "references": {
+              "DropdownChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/dropdown/dropdown.tsx",
+                "id": "src/components/dropdown/dropdown.tsx::DropdownChangeEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -15204,12 +15668,17 @@
       "events": [
         {
           "event": "aOnBlur",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -15218,12 +15687,17 @@
         },
         {
           "event": "aOnFocus",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -15232,12 +15706,18 @@
         },
         {
           "event": "aOnInput",
-          "detail": "any",
+          "detail": "InputNumberInputEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "InputNumberInputEvent",
+            "resolved": "InputNumberInputEvent",
+            "references": {
+              "InputNumberInputEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/input-number/input-number.tsx",
+                "id": "src/components/input-number/input-number.tsx::InputNumberInputEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -15246,12 +15726,17 @@
         },
         {
           "event": "aOnKeyDown",
-          "detail": "any",
+          "detail": "KeyboardEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "KeyboardEvent",
+            "resolved": "KeyboardEvent",
+            "references": {
+              "KeyboardEvent": {
+                "location": "global",
+                "id": "global::KeyboardEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -15260,12 +15745,18 @@
         },
         {
           "event": "valueChange",
-          "detail": "any",
+          "detail": "InputNumberChangeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "InputNumberChangeEvent",
+            "resolved": "InputNumberChangeEvent",
+            "references": {
+              "InputNumberChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/input-number/input-number.tsx",
+                "id": "src/components/input-number/input-number.tsx::InputNumberChangeEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -15965,11 +16456,11 @@
       "events": [
         {
           "event": "aOnBlur",
-          "detail": "any",
+          "detail": "void",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
+            "original": "void",
+            "resolved": "void",
             "references": {}
           },
           "cancelable": true,
@@ -15979,11 +16470,11 @@
         },
         {
           "event": "aOnFocus",
-          "detail": "any",
+          "detail": "void",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
+            "original": "void",
+            "resolved": "void",
             "references": {}
           },
           "cancelable": true,
@@ -15993,12 +16484,18 @@
         },
         {
           "event": "valueChange",
-          "detail": "any",
+          "detail": "InputSwitchChangeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "InputSwitchChangeEvent",
+            "resolved": "InputSwitchChangeEvent",
+            "references": {
+              "InputSwitchChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/input-switch/input-switch.tsx",
+                "id": "src/components/input-switch/input-switch.tsx::InputSwitchChangeEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -16911,11 +17408,11 @@
       "events": [
         {
           "event": "valueChange",
-          "detail": "any",
+          "detail": "string",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
+            "original": "string",
+            "resolved": "string",
             "references": {}
           },
           "cancelable": true,
@@ -17811,12 +18308,18 @@
         },
         {
           "event": "aOnResize",
-          "detail": "any",
+          "detail": "TextareaResizeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "TextareaResizeEvent",
+            "resolved": "TextareaResizeEvent",
+            "references": {
+              "TextareaResizeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/input-textarea/input-textarea.tsx",
+                "id": "src/components/input-textarea/input-textarea.tsx::TextareaResizeEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -19693,7 +20196,7 @@
         {
           "event": "aOnItemSelect",
           "detail": "MenuItemCommandEvent",
-          "bubbles": false,
+          "bubbles": true,
           "complexType": {
             "original": "MenuItemCommandEvent",
             "resolved": "MenuItemCommandEvent",
@@ -21318,12 +21821,17 @@
       "events": [
         {
           "event": "aOnBlur",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -21332,12 +21840,17 @@
         },
         {
           "event": "aOnClick",
-          "detail": "any",
+          "detail": "MouseEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "MouseEvent",
+            "resolved": "MouseEvent",
+            "references": {
+              "MouseEvent": {
+                "location": "global",
+                "id": "global::MouseEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -21346,12 +21859,17 @@
         },
         {
           "event": "aOnFocus",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -21360,12 +21878,23 @@
         },
         {
           "event": "aOnPanelHide",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -21374,12 +21903,23 @@
         },
         {
           "event": "aOnPanelHideStart",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -21388,12 +21928,23 @@
         },
         {
           "event": "aOnPanelShow",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -21402,12 +21953,23 @@
         },
         {
           "event": "aOnPanelShowStart",
-          "detail": "any",
+          "detail": "CustomEvent<OverlayAnimationDetail>",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "CustomEvent<OverlayAnimationDetail>",
+            "resolved": "CustomEvent<OverlayAnimationDetail>",
+            "references": {
+              "CustomEvent": {
+                "location": "global",
+                "id": "global::CustomEvent"
+              },
+              "OverlayAnimationDetail": {
+                "location": "import",
+                "path": "../overlay/overlay",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail",
+                "referenceLocation": "OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -21416,12 +21978,18 @@
         },
         {
           "event": "valueChange",
-          "detail": "any",
+          "detail": "MultiSelectChangeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "MultiSelectChangeEvent",
+            "resolved": "MultiSelectChangeEvent",
+            "references": {
+              "MultiSelectChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/multiselect/multiselect.tsx",
+                "id": "src/components/multiselect/multiselect.tsx::MultiSelectChangeEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -22076,12 +22644,18 @@
         },
         {
           "event": "aOnHide",
-          "detail": "any",
+          "detail": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "OverlayAnimationDetail",
+            "resolved": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
+            "references": {
+              "OverlayAnimationDetail": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/overlay/overlay.tsx",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -22090,12 +22664,18 @@
         },
         {
           "event": "aOnHideStart",
-          "detail": "any",
+          "detail": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "OverlayAnimationDetail",
+            "resolved": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
+            "references": {
+              "OverlayAnimationDetail": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/overlay/overlay.tsx",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -22104,12 +22684,18 @@
         },
         {
           "event": "aOnShow",
-          "detail": "any",
+          "detail": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "OverlayAnimationDetail",
+            "resolved": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
+            "references": {
+              "OverlayAnimationDetail": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/overlay/overlay.tsx",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -22118,12 +22704,18 @@
         },
         {
           "event": "aOnShowStart",
-          "detail": "any",
+          "detail": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "OverlayAnimationDetail",
+            "resolved": "AnimationEvent | { presentation: OverlayMobilePresentation; }",
+            "references": {
+              "OverlayAnimationDetail": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/overlay/overlay.tsx",
+                "id": "src/components/overlay/overlay.tsx::OverlayAnimationDetail"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -22865,7 +23457,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted when the page or rows-per-page value changes.",
           "docsTags": []
         }
@@ -24676,12 +25268,17 @@
       "events": [
         {
           "event": "aOnBlur",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -24690,12 +25287,17 @@
         },
         {
           "event": "aOnFocus",
-          "detail": "any",
+          "detail": "FocusEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -24704,12 +25306,17 @@
         },
         {
           "event": "aOnSelect",
-          "detail": "any",
+          "detail": "MouseEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "MouseEvent",
+            "resolved": "MouseEvent",
+            "references": {
+              "MouseEvent": {
+                "location": "global",
+                "id": "global::MouseEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -27383,7 +27990,7 @@
           "docsTags": []
         },
         {
-          "event": "slideEnd",
+          "event": "aOnSlideEnd",
           "detail": "SliderChangeEvent",
           "bubbles": true,
           "complexType": {
@@ -27401,6 +28008,32 @@
           "composed": true,
           "docs": "Emitted once when a drag or a key press ends.",
           "docsTags": []
+        },
+        {
+          "event": "slideEnd",
+          "detail": "SliderChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "SliderChangeEvent",
+            "resolved": "SliderChangeEvent",
+            "references": {
+              "SliderChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/slider/slider.tsx",
+                "id": "src/components/slider/slider.tsx::SliderChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnSlideEnd`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnSlideEnd`; this name is removed in 1.0.0."
         },
         {
           "event": "valueChange",
@@ -30844,6 +31477,46 @@
       "methods": [],
       "events": [
         {
+          "event": "aOnNodeSelect",
+          "detail": "{ node: TreeNode; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ node: TreeNode }",
+            "resolved": "{ node: TreeNode; }",
+            "references": {
+              "TreeNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
+                "id": "src/components/tree/tree.tsx::TreeNode"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a node is selected or unselected.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnNodeToggle",
+          "detail": "{ node: TreeNode; expanded: boolean; }",
+          "bubbles": true,
+          "complexType": {
+            "original": "{ node: TreeNode; expanded: boolean }",
+            "resolved": "{ node: TreeNode; expanded: boolean; }",
+            "references": {
+              "TreeNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
+                "id": "src/components/tree/tree.tsx::TreeNode"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a node expands or collapses.",
+          "docsTags": []
+        },
+        {
           "event": "nodeExpand",
           "detail": "{ node: TreeNode; expanded: boolean; }",
           "bubbles": true,
@@ -30859,9 +31532,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when a node expands or collapses.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnNodeToggle`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnNodeToggle`; this name is removed in 1.0.0."
         },
         {
           "event": "nodeSelect",
@@ -30879,9 +31558,15 @@
             }
           },
           "cancelable": true,
-          "composed": false,
-          "docs": "Emitted when a node is selected or unselected.",
-          "docsTags": []
+          "composed": true,
+          "docs": "Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnNodeSelect`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnNodeSelect`; this name is removed in 1.0.0."
         },
         {
           "event": "treeSelectionChange",
@@ -30899,7 +31584,7 @@
             }
           },
           "cancelable": true,
-          "composed": false,
+          "composed": true,
           "docs": "Emitted with the selected keys after the selection changes.",
           "docsTags": []
         }
@@ -31480,13 +32165,59 @@
       "methods": [],
       "events": [
         {
-          "event": "aOnItemClick",
-          "detail": "any",
+          "event": "aOnClusterChange",
+          "detail": "VirtualScrollerRangeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "VirtualScrollerRangeEvent",
+            "resolved": "VirtualScrollerRangeEvent",
+            "references": {
+              "VirtualScrollerRangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerRangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Will be called right after replacing previous cluster with new one",
+          "docsTags": []
+        },
+        {
+          "event": "aOnClusterWillChange",
+          "detail": "VirtualScrollerClusterWillChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "VirtualScrollerClusterWillChangeEvent",
+            "resolved": "VirtualScrollerClusterWillChangeEvent",
+            "references": {
+              "VirtualScrollerClusterWillChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerClusterWillChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Will be called right before replacing previous cluster with new one",
+          "docsTags": []
+        },
+        {
+          "event": "aOnItemClick",
+          "detail": "VirtualScrollerItemClickEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "VirtualScrollerItemClickEvent",
+            "resolved": "VirtualScrollerItemClickEvent",
+            "references": {
+              "VirtualScrollerItemClickEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerItemClickEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -31495,12 +32226,18 @@
         },
         {
           "event": "aOnLazyLoad",
-          "detail": "any",
+          "detail": "VirtualScrollerRangeEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "VirtualScrollerRangeEvent",
+            "resolved": "VirtualScrollerRangeEvent",
+            "references": {
+              "VirtualScrollerRangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerRangeEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
@@ -31508,46 +32245,102 @@
           "docsTags": []
         },
         {
-          "event": "clusterChanged",
-          "detail": "any",
+          "event": "aOnScrollProgress",
+          "detail": "VirtualScrollerScrollProgressEvent",
           "bubbles": true,
           "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Will be called right after replacing previous cluster with new one",
-          "docsTags": []
-        },
-        {
-          "event": "clusterWillChange",
-          "detail": "any",
-          "bubbles": true,
-          "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Will be called right before replacing previous cluster with new one",
-          "docsTags": []
-        },
-        {
-          "event": "scrollingProgress",
-          "detail": "any",
-          "bubbles": true,
-          "complexType": {
-            "original": "any",
-            "resolved": "any",
-            "references": {}
+            "original": "VirtualScrollerScrollProgressEvent",
+            "resolved": "VirtualScrollerScrollProgressEvent",
+            "references": {
+              "VirtualScrollerScrollProgressEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerScrollProgressEvent"
+              }
+            }
           },
           "cancelable": true,
           "composed": true,
           "docs": "Will be called on scrolling. Returns progress position",
           "docsTags": []
+        },
+        {
+          "event": "clusterChanged",
+          "detail": "VirtualScrollerRangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "VirtualScrollerRangeEvent",
+            "resolved": "VirtualScrollerRangeEvent",
+            "references": {
+              "VirtualScrollerRangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerRangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnClusterChange`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnClusterChange`; this name is removed in 1.0.0."
+        },
+        {
+          "event": "clusterWillChange",
+          "detail": "VirtualScrollerClusterWillChangeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "VirtualScrollerClusterWillChangeEvent",
+            "resolved": "VirtualScrollerClusterWillChangeEvent",
+            "references": {
+              "VirtualScrollerClusterWillChangeEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerClusterWillChangeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnClusterWillChange`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnClusterWillChange`; this name is removed in 1.0.0."
+        },
+        {
+          "event": "scrollingProgress",
+          "detail": "VirtualScrollerScrollProgressEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "VirtualScrollerScrollProgressEvent",
+            "resolved": "VirtualScrollerScrollProgressEvent",
+            "references": {
+              "VirtualScrollerScrollProgressEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
+                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerScrollProgressEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `aOnScrollProgress`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `aOnScrollProgress`; this name is removed in 1.0.0."
         }
       ],
       "listeners": [
@@ -45231,20 +46024,30 @@
     }
   ],
   "typeLibrary": {
-    "src/utils/device-mode.ts::DeviceMode": {
-      "declaration": "export type DeviceMode = \"auto\" | \"mobile\" | \"desktop\";",
-      "docstring": "",
-      "path": "src/utils/device-mode.ts"
-    },
-    "src/components/chip/chip-pt.ts::AnyChipPassThroughOptions": {
-      "declaration": "export interface AnyChipPassThroughOptions extends PTOptions {\n  /** The chip element. */\n  root?: PTSection;\n  /** The image. */\n  image?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The label or the slotted content. */\n  label?: PTSection;\n  /** The remove button. */\n  removeIcon?: PTSection;\n}",
-      "docstring": "Pass Through options for the chip.",
-      "path": "src/components/chip/chip-pt.ts"
+    "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
+      "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
+      "docstring": "Pass Through options for the checkbox.",
+      "path": "src/components/checkbox/checkbox-pt.ts"
     },
     "src/utils/styles.ts::AnywhereStyle": {
       "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
       "docstring": "",
       "path": "src/utils/styles.ts"
+    },
+    "src/utils/device-mode.ts::DeviceMode": {
+      "declaration": "export type DeviceMode = \"auto\" | \"mobile\" | \"desktop\";",
+      "docstring": "",
+      "path": "src/utils/device-mode.ts"
+    },
+    "src/components/checkbox/checkbox.tsx::CheckboxChangeEvent": {
+      "declaration": "export interface CheckboxChangeEvent {\n  /** Whether the box is checked now. */\n  checked: boolean;\n  /** `binary`: the new checked state; otherwise the checkbox's `value`. */\n  value: any;\n}",
+      "docstring": "Detail of the Checkbox `valueChange` event.",
+      "path": "src/components/checkbox/checkbox.tsx"
+    },
+    "src/components/chip/chip-pt.ts::AnyChipPassThroughOptions": {
+      "declaration": "export interface AnyChipPassThroughOptions extends PTOptions {\n  /** The chip element. */\n  root?: PTSection;\n  /** The image. */\n  image?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The label or the slotted content. */\n  label?: PTSection;\n  /** The remove button. */\n  removeIcon?: PTSection;\n}",
+      "docstring": "Pass Through options for the chip.",
+      "path": "src/components/chip/chip-pt.ts"
     },
     "src/components/chip/chip.tsx::ChipRemoveEvent": {
       "declaration": "export interface ChipRemoveEvent {\n  /** The label of the removed chip. */\n  label: string;\n  /** The click or key event that removed the chip. */\n  originalEvent: Event;\n}",
@@ -45381,10 +46184,75 @@
       "docstring": "Pass Through options of `any-overlay`. The sections belong to the mobile\npresentation (bottom sheet or full screen); the desktop panel is styled by\nthe owning component.",
       "path": "src/components/overlay/overlay-pt.ts"
     },
+    "src/components/overlay/overlay.tsx::OverlayAnimationDetail": {
+      "declaration": "export type OverlayAnimationDetail = AnimationEvent | { presentation: OverlayMobilePresentation };",
+      "docstring": "",
+      "path": "src/components/overlay/overlay.tsx"
+    },
     "src/components/overlay/overlay.tsx::OverlayDismissReason": {
       "declaration": "export type OverlayDismissReason = \"backdrop\" | \"swipe\" | \"escape\" | \"close\";",
       "docstring": "",
       "path": "src/components/overlay/overlay.tsx"
+    },
+    "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
+      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n}",
+      "docstring": "Pass Through options for the dropdown.",
+      "path": "src/components/dropdown/dropdown-pt.ts"
+    },
+    "src/components/dropdown/dropdown.tsx::DropdownChangeEvent": {
+      "declaration": "export interface DropdownChangeEvent {\r\n  /** The event that changed the value (`null` for a change without one, such as `clear()`). */\r\n  originalEvent: Event | null;\r\n  /** The new value. */\r\n  value: any;\r\n}",
+      "docstring": "Detail of the Dropdown `valueChange` event.",
+      "path": "src/components/dropdown/dropdown.tsx"
+    },
+    "src/components/input-number/input-number-pt.ts::AnyInputNumberPassThroughOptions": {
+      "declaration": "export interface AnyInputNumberPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The stacked button group. */\n  buttonGroup?: PTSection;\n  /** The increment button wrapper. */\n  upButton?: PTSection;\n  /** The decrement button wrapper. */\n  downButton?: PTSection;\n}",
+      "docstring": "Pass Through options for the input number.",
+      "path": "src/components/input-number/input-number-pt.ts"
+    },
+    "src/components/input-number/input-number.tsx::InputNumberInputEvent": {
+      "declaration": "export interface InputNumberInputEvent {\r\n  /** The keyboard, input or button event that changed the text. */\r\n  originalEvent: Event;\r\n  /** The number the text now parses to (`null` while it is empty). */\r\n  value: number | null;\r\n}",
+      "docstring": "Detail of the InputNumber `aOnInput` event.",
+      "path": "src/components/input-number/input-number.tsx"
+    },
+    "src/components/input-number/input-number.tsx::InputNumberChangeEvent": {
+      "declaration": "export interface InputNumberChangeEvent {\r\n  /** The event that changed the value (`null` when Enter or blur committed it). */\r\n  originalEvent: Event | null;\r\n  /** The new value (`null` when the field was emptied). */\r\n  value: number | null;\r\n}",
+      "docstring": "Detail of the InputNumber `valueChange` event.",
+      "path": "src/components/input-number/input-number.tsx"
+    },
+    "src/components/input-switch/input-switch-pt.ts::AnyInputSwitchPassThroughOptions": {
+      "declaration": "export interface AnyInputSwitchPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual slider. */\n  slider?: PTSection;\n}",
+      "docstring": "Pass Through options for the input switch.",
+      "path": "src/components/input-switch/input-switch-pt.ts"
+    },
+    "src/components/input-switch/input-switch.tsx::InputSwitchChangeEvent": {
+      "declaration": "export interface InputSwitchChangeEvent {\r\n  /** The click or key press that toggled the switch. */\r\n  originalEvent: Event;\r\n  /** Whether the switch is on now. */\r\n  checked: boolean;\r\n}",
+      "docstring": "Detail of the InputSwitch `valueChange` event.",
+      "path": "src/components/input-switch/input-switch.tsx"
+    },
+    "src/components/input-textarea/input-textarea-pt.ts::AnyInputTextareaPassThroughOptions": {
+      "declaration": "export interface AnyInputTextareaPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The wrapper around the label and textarea. */\n  wrapper?: PTSection;\n  /** The label. */\n  label?: PTSection;\n  /** The native textarea. */\n  textarea?: PTSection;\n}",
+      "docstring": "Pass Through options for the input textarea.",
+      "path": "src/components/input-textarea/input-textarea-pt.ts"
+    },
+    "src/components/input-textarea/input-textarea.tsx::TextareaResizeEvent": {
+      "declaration": "export interface TextareaResizeEvent {\r\n  /** The textarea's new height in pixels. */\r\n  inputHeight: number;\r\n  /** The textarea's new width in pixels. */\r\n  inputWidth: number;\r\n}",
+      "docstring": "Detail of the InputTextarea `aOnResize` event.",
+      "path": "src/components/input-textarea/input-textarea.tsx"
+    },
+    "src/components/input-textarea/input-textarea-interface.ts::TextareaChangeEventDetail": {
+      "declaration": "export interface TextareaChangeEventDetail {\r\n  value?: string | null;\r\n}",
+      "docstring": "",
+      "path": "src/components/input-textarea/input-textarea-interface.ts"
+    },
+    "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
+      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
+      "docstring": "Pass Through options for the multiselect.",
+      "path": "src/components/multiselect/multiselect-pt.ts"
+    },
+    "src/components/multiselect/multiselect.tsx::MultiSelectChangeEvent": {
+      "declaration": "export interface MultiSelectChangeEvent {\r\n  /** The event that changed the value (`null` for a change without one). */\r\n  originalEvent: Event | null;\r\n  /** The selected values. */\r\n  value: any[];\r\n}",
+      "docstring": "Detail of the MultiSelect `valueChange` event.",
+      "path": "src/components/multiselect/multiselect.tsx"
     },
     "src/components/paginator/paginator-pt.ts::AnyPaginatorPassThroughOptions": {
       "declaration": "export interface AnyPaginatorPassThroughOptions extends PTOptions {\n  /** The paginator host. */\n  root?: PTSection;\n  /** The paginator content container. */\n  container?: PTSection;\n  /** The first-page button. */\n  first?: PTSection;\n  /** The previous-page button. */\n  previous?: PTSection;\n  /** The page-number list. */\n  pages?: PTSection;\n  /** A page-number button. */\n  page?: PTSection;\n  /** The active page-number button. */\n  current?: PTSection;\n  /** The next-page button. */\n  next?: PTSection;\n  /** The last-page button. */\n  last?: PTSection;\n  /** The rows-per-page container. */\n  rowsPerPage?: PTSection;\n  /** The rows-per-page select; in mobile mode the button that opens its sheet. */\n  rowsPerPageDropdown?: PTSection;\n  /** The current-page report. */\n  report?: PTSection;\n  /** Mobile: the \"Page X of Y\" status between the previous and next buttons. */\n  pageStatus?: PTSection;\n  /** Mobile: dimmed layer behind the rows-per-page sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet with the rows-per-page choices. */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: header with the sheet title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content area with the choices. */\n  sheetContent?: PTSection;\n}",
@@ -45446,6 +46314,31 @@
       "docstring": "",
       "path": "src/components/tree/tree-pt.ts"
     },
+    "src/components/virtual-scroller/virtual-scroller-pt.ts::AnyVirtualScrollerPassThroughOptions": {
+      "declaration": "export interface AnyVirtualScrollerPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The scroll container. */\n  scroller?: PTSection;\n  /** The content container. */\n  content?: PTSection;\n  /** The optional header. */\n  header?: PTSection;\n  /** The footer. */\n  footer?: PTSection;\n}",
+      "docstring": "Pass Through options for the virtual scroller.",
+      "path": "src/components/virtual-scroller/virtual-scroller-pt.ts"
+    },
+    "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerScrollProgressEvent": {
+      "declaration": "export interface VirtualScrollerScrollProgressEvent {\r\n  /** How far the list is scrolled, from 0 to 100. */\r\n  progress: number;\r\n}",
+      "docstring": "Detail of the VirtualScroller `aOnScrollProgress` event.",
+      "path": "src/components/virtual-scroller/virtual-scroller.tsx"
+    },
+    "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerRangeEvent": {
+      "declaration": "export interface VirtualScrollerRangeEvent {\r\n  /** Index of the first rendered item. */\r\n  first: number;\r\n  /** Number of items in a cluster. */\r\n  rows: number;\r\n}",
+      "docstring": "Detail of the VirtualScroller `aOnLazyLoad` and `aOnClusterChange` events.",
+      "path": "src/components/virtual-scroller/virtual-scroller.tsx"
+    },
+    "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerClusterWillChangeEvent": {
+      "declaration": "export interface VirtualScrollerClusterWillChangeEvent {\r\n  /** Index of the item the next cluster starts at. */\r\n  next: number;\r\n  /** Number of items in a cluster. */\r\n  rows: number;\r\n}",
+      "docstring": "Detail of the VirtualScroller `aOnClusterWillChange` event.",
+      "path": "src/components/virtual-scroller/virtual-scroller.tsx"
+    },
+    "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerItemClickEvent": {
+      "declaration": "export interface VirtualScrollerItemClickEvent {\r\n  /** The click on the item. */\r\n  originalEvent: MouseEvent;\r\n  /** Index of the clicked item in `items`. */\r\n  index: number;\r\n}",
+      "docstring": "Detail of the VirtualScroller `aOnItemClick` event.",
+      "path": "src/components/virtual-scroller/virtual-scroller.tsx"
+    },
     "src/components/accordion/accordion-pt.ts::AnyAccordionPassThroughOptions": {
       "declaration": "export interface AnyAccordionPassThroughOptions extends PTOptions {\n  /** Host element (the accordion or a panel). */\n  root?: PTSection;\n  /** Panel wrapper. */\n  panel?: PTSection;\n  /** Header button. */\n  header?: PTSection;\n  /** Header title. */\n  title?: PTSection;\n  /** Expand indicator. */\n  toggleIcon?: PTSection;\n  /** Panel content. */\n  content?: PTSection;\n}",
       "docstring": "Pass Through options for the accordion and its panels. The panel sections\nset on the accordion apply to every panel without its own `pt`.",
@@ -45481,11 +46374,6 @@
       "docstring": "Pass Through options for the button.",
       "path": "src/components/button/button-pt.ts"
     },
-    "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
-      "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
-      "docstring": "Pass Through options for the checkbox.",
-      "path": "src/components/checkbox/checkbox-pt.ts"
-    },
     "src/components/contextmenu/contextmenu-pt.ts::AnyContextMenuPassThroughOptions": {
       "declaration": "export interface AnyContextMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the action sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom action sheet. */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the action sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: header with the sheet title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content area with the menu. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Pass Through options for the context menu.",
@@ -45516,35 +46404,10 @@
       "docstring": "Pass Through options for the drawer.",
       "path": "src/components/drawer/drawer-pt.ts"
     },
-    "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
-      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n}",
-      "docstring": "Pass Through options for the dropdown.",
-      "path": "src/components/dropdown/dropdown-pt.ts"
-    },
-    "src/components/input-number/input-number-pt.ts::AnyInputNumberPassThroughOptions": {
-      "declaration": "export interface AnyInputNumberPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The stacked button group. */\n  buttonGroup?: PTSection;\n  /** The increment button wrapper. */\n  upButton?: PTSection;\n  /** The decrement button wrapper. */\n  downButton?: PTSection;\n}",
-      "docstring": "Pass Through options for the input number.",
-      "path": "src/components/input-number/input-number-pt.ts"
-    },
-    "src/components/input-switch/input-switch-pt.ts::AnyInputSwitchPassThroughOptions": {
-      "declaration": "export interface AnyInputSwitchPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual slider. */\n  slider?: PTSection;\n}",
-      "docstring": "Pass Through options for the input switch.",
-      "path": "src/components/input-switch/input-switch-pt.ts"
-    },
     "src/components/input-text/input-text-pt.ts::AnyInputTextPassThroughOptions": {
       "declaration": "export interface AnyInputTextPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The wrapper around the input and label. */\n  wrapper?: PTSection;\n  /** The label. */\n  label?: PTSection;\n  /** The native input. */\n  input?: PTSection;\n  /** The left icon wrapper. */\n  iconLeft?: PTSection;\n  /** The right icon wrapper. */\n  iconRight?: PTSection;\n}",
       "docstring": "Pass Through options for the input text.",
       "path": "src/components/input-text/input-text-pt.ts"
-    },
-    "src/components/input-textarea/input-textarea-pt.ts::AnyInputTextareaPassThroughOptions": {
-      "declaration": "export interface AnyInputTextareaPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The wrapper around the label and textarea. */\n  wrapper?: PTSection;\n  /** The label. */\n  label?: PTSection;\n  /** The native textarea. */\n  textarea?: PTSection;\n}",
-      "docstring": "Pass Through options for the input textarea.",
-      "path": "src/components/input-textarea/input-textarea-pt.ts"
-    },
-    "src/components/input-textarea/input-textarea-interface.ts::TextareaChangeEventDetail": {
-      "declaration": "export interface TextareaChangeEventDetail {\r\n  value?: string | null;\r\n}",
-      "docstring": "",
-      "path": "src/components/input-textarea/input-textarea-interface.ts"
     },
     "src/components/listbox/listbox-pt.ts::AnyListboxPassThroughOptions": {
       "declaration": "export interface AnyListboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The optional header with filter/toggle-all. */\n  header?: PTSection;\n  /** The list element. */\n  list?: PTSection;\n  /**\n   * A list item (`role=\"option\"`). Its context state has `selected`, `disabled`\n   * and `focused` (the keyboard-active option).\n   */\n  item?: PTSection;\n  /** A group heading. */\n  group?: PTSection;\n  /** The empty message. */\n  empty?: PTSection;\n}",
@@ -45565,11 +46428,6 @@
       "declaration": "export interface AnyMenubarPassThroughOptions\n  extends AnyMenuPassThroughOptions {\n  /** Mobile: the button that opens the menu sheet. */\n  menuButton?: PTSection;\n  /** Mobile: the dimmed layer behind the sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet surface. */\n  sheet?: PTSection;\n  /** Mobile: the sheet's drag handle. */\n  sheetHandle?: PTSection;\n  /** Mobile: the sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable sheet content with the menu. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Menubar uses the menu sections; the root list is horizontal. In mobile mode\nthe menu button and the sheet sections apply.",
       "path": "src/components/menubar/menubar-pt.ts"
-    },
-    "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
-      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
-      "docstring": "Pass Through options for the multiselect.",
-      "path": "src/components/multiselect/multiselect-pt.ts"
     },
     "src/utils/overlay.ts::OverlayPlacement": {
       "declaration": "export type OverlayPlacement =\n  | \"top\"\n  | \"top-start\"\n  | \"top-end\"\n  | \"bottom\"\n  | \"bottom-start\"\n  | \"bottom-end\"\n  | \"left\"\n  | \"left-start\"\n  | \"left-end\"\n  | \"right\"\n  | \"right-start\"\n  | \"right-end\";",
@@ -45630,11 +46488,6 @@
       "declaration": "export interface AnyTooltipPassThroughOptions extends PTOptions {\n  /** Host/trigger element. */\n  root?: PTSection;\n  /** Tooltip panel. */\n  panel?: PTSection;\n  /** Tooltip text content. */\n  content?: PTSection;\n}",
       "docstring": "Pass Through options for the tooltip.",
       "path": "src/components/tooltip/tooltip-pt.ts"
-    },
-    "src/components/virtual-scroller/virtual-scroller-pt.ts::AnyVirtualScrollerPassThroughOptions": {
-      "declaration": "export interface AnyVirtualScrollerPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The scroll container. */\n  scroller?: PTSection;\n  /** The content container. */\n  content?: PTSection;\n  /** The optional header. */\n  header?: PTSection;\n  /** The footer. */\n  footer?: PTSection;\n}",
-      "docstring": "Pass Through options for the virtual scroller.",
-      "path": "src/components/virtual-scroller/virtual-scroller-pt.ts"
     }
   }
 }

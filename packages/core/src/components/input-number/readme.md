@@ -63,13 +63,13 @@ InputNumber is a component for numeric input, allowing users to input numeric va
 
 ## Events
 
-| Event         | Description                                       | Type               |
-| ------------- | ------------------------------------------------- | ------------------ |
-| `aOnBlur`     | Callback to invoke when input loses focus.        | `CustomEvent<any>` |
-| `aOnFocus`    | Callback to invoke when input receives focus.     | `CustomEvent<any>` |
-| `aOnInput`    | Callback to invoke when the value is entered.     | `CustomEvent<any>` |
-| `aOnKeyDown`  | Callback to invoke when keyboard key is down.     | `CustomEvent<any>` |
-| `valueChange` | Callback to invoke when value of componnt changes | `CustomEvent<any>` |
+| Event         | Description                                       | Type                                  |
+| ------------- | ------------------------------------------------- | ------------------------------------- |
+| `aOnBlur`     | Callback to invoke when input loses focus.        | `CustomEvent<FocusEvent>`             |
+| `aOnFocus`    | Callback to invoke when input receives focus.     | `CustomEvent<FocusEvent>`             |
+| `aOnInput`    | Callback to invoke when the value is entered.     | `CustomEvent<InputNumberInputEvent>`  |
+| `aOnKeyDown`  | Callback to invoke when keyboard key is down.     | `CustomEvent<KeyboardEvent>`          |
+| `valueChange` | Callback to invoke when value of componnt changes | `CustomEvent<InputNumberChangeEvent>` |
 
 
 ## Slots

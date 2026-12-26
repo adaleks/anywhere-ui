@@ -14,6 +14,7 @@ import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+import { CheckboxChangeEvent } from "./components/checkbox/checkbox";
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 import { ChipRemoveEvent } from "./components/chip/chip";
 import { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
@@ -23,20 +24,25 @@ import { AnyDataTablePassThroughOptions } from "./components/data-table/data-tab
 import { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
 import { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
-import { OverlayMobilePresentation } from "./components/overlay/overlay";
+import { OverlayAnimationDetail, OverlayMobilePresentation } from "./components/overlay/overlay";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
+import { DropdownChangeEvent } from "./components/dropdown/dropdown";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
+import { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
 import { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
+import { InputSwitchChangeEvent } from "./components/input-switch/input-switch";
 import { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
 import { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/input-textarea-pt";
+import { TextareaResizeEvent } from "./components/input-textarea/input-textarea";
 import { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 import { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-import { OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
+import { MultiSelectChangeEvent } from "./components/multiselect/multiselect";
+import { OverlayAnimationDetail as OverlayAnimationDetail1, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
 import { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
@@ -63,6 +69,7 @@ import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { TreeNode } from "./components/tree/tree";
 import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
+import { VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, VirtualScrollerRangeEvent, VirtualScrollerScrollProgressEvent } from "./components/virtual-scroller/virtual-scroller";
 export { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
 export { AnywhereStyle } from "./utils/styles";
 export { DeviceMode } from "./utils/device-mode";
@@ -72,6 +79,7 @@ export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
+export { CheckboxChangeEvent } from "./components/checkbox/checkbox";
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
 export { ChipRemoveEvent } from "./components/chip/chip";
 export { AnyContextMenuPassThroughOptions } from "./components/contextmenu/contextmenu-pt";
@@ -81,20 +89,25 @@ export { AnyDataTablePassThroughOptions } from "./components/data-table/data-tab
 export { DatePickerDateTemplate, DatePickerPreset } from "./components/date-picker/date-picker-types";
 export { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
-export { OverlayMobilePresentation } from "./components/overlay/overlay";
+export { OverlayAnimationDetail, OverlayMobilePresentation } from "./components/overlay/overlay";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
+export { DropdownChangeEvent } from "./components/dropdown/dropdown";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
+export { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
 export { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
+export { InputSwitchChangeEvent } from "./components/input-switch/input-switch";
 export { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
 export { AnyInputTextareaPassThroughOptions } from "./components/input-textarea/input-textarea-pt";
+export { TextareaResizeEvent } from "./components/input-textarea/input-textarea";
 export { TextareaChangeEventDetail } from "./components/input-textarea/input-textarea-interface";
 export { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
-export { OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
+export { MultiSelectChangeEvent } from "./components/multiselect/multiselect";
+export { OverlayAnimationDetail as OverlayAnimationDetail1, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
 export { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
@@ -121,6 +134,7 @@ export { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 export { TreeNode } from "./components/tree/tree";
 export { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
 export { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
+export { VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, VirtualScrollerRangeEvent, VirtualScrollerScrollProgressEvent } from "./components/virtual-scroller/virtual-scroller";
 export namespace Components {
     interface AccordionBasic {
         "textId": string;
@@ -5690,9 +5704,9 @@ declare global {
         new (): HTMLAnyBreadcrumbElement;
     };
     interface HTMLAnyButtonElementEventMap {
-        "aOnClick": any;
-        "aOnFocus": any;
-        "aOnBlur": any;
+        "aOnClick": MouseEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
     }
     /**
      * Button is an extension to the standard button element with icons and theming.
@@ -5712,9 +5726,9 @@ declare global {
         new (): HTMLAnyButtonElement;
     };
     interface HTMLAnyCheckboxElementEventMap {
-        "valueChange": any;
-        "aOnFocus": any;
-        "aOnBlur": any;
+        "valueChange": CheckboxChangeEvent;
+        "aOnFocus": void;
+        "aOnBlur": void;
     }
     /**
      * Checkbox is an extension to the standard checkbox element with theming.
@@ -5757,7 +5771,9 @@ declare global {
         new (): HTMLAnyChipElement;
     };
     interface HTMLAnyConfirmDialogElementEventMap {
+        "aOnAccept": void;
         "accept": void;
+        "aOnReject": void;
         "reject": void;
         "visibleChange": boolean;
     }
@@ -5812,19 +5828,32 @@ declare global {
   };
         "filterChange": DataTableFilterEvent;
         "columnVisibilityChange": DataTableColumnVisibilityEvent;
+        "aOnLazyLoad": DataTableLazyLoadEvent;
         "lazyLoad": DataTableLazyLoadEvent;
+        "aOnStateRestore": DataTableState;
         "stateRestore": DataTableState;
+        "aOnRowClick": DataTableRowEvent;
         "rowClick": DataTableRowEvent;
+        "aOnRowDblClick": DataTableRowEvent;
         "rowDblClick": DataTableRowEvent;
+        "aOnRowContextMenu": DataTableRowContextMenuEvent;
         "rowContextMenu": DataTableRowContextMenuEvent;
         "cellSelectionChange": DataTableCellSelectionEvent;
+        "aOnRowToggle": DataTableRowToggleEvent;
         "rowToggle": DataTableRowToggleEvent;
+        "aOnRowGroupToggle": DataTableRowGroupToggleEvent;
         "rowGroupToggle": DataTableRowGroupToggleEvent;
+        "aOnRowReorder": DataTableRowReorderEvent;
         "rowReorder": DataTableRowReorderEvent;
+        "aOnColumnResize": DataTableColumnResizeEvent;
         "columnResize": DataTableColumnResizeEvent;
+        "aOnColumnReorder": DataTableColumnReorderEvent;
         "columnReorder": DataTableColumnReorderEvent;
+        "aOnEditInit": DataTableEditEvent;
         "editInit": DataTableEditEvent;
+        "aOnEditComplete": DataTableEditCompleteEvent;
         "editComplete": DataTableEditCompleteEvent;
+        "aOnEditCancel": DataTableEditEvent;
         "editCancel": DataTableEditEvent;
         "virtualRangeChange": DataTableVirtualRangeEvent;
     }
@@ -5916,14 +5945,14 @@ declare global {
         new (): HTMLAnyDrawerElement;
     };
     interface HTMLAnyDropdownElementEventMap {
-        "valueChange": any;
-        "aOnPanelShow": any;
-        "aOnPanelShowStart": any;
-        "aOnPanelHide": any;
-        "aOnPanelHideStart": any;
-        "aOnFocus": any;
-        "aOnBlur": any;
-        "aOnClick": any;
+        "valueChange": DropdownChangeEvent;
+        "aOnPanelShow": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelShowStart": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelHide": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelHideStart": CustomEvent<OverlayAnimationDetail>;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+        "aOnClick": MouseEvent;
     }
     /**
      * Dropdown, also known as Select, is used to choose an item from a collection of options.
@@ -5944,11 +5973,11 @@ declare global {
         new (): HTMLAnyDropdownElement;
     };
     interface HTMLAnyInputNumberElementEventMap {
-        "aOnInput": any;
-        "aOnFocus": any;
-        "aOnBlur": any;
-        "aOnKeyDown": any;
-        "valueChange": any;
+        "aOnInput": InputNumberInputEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+        "aOnKeyDown": KeyboardEvent;
+        "valueChange": InputNumberChangeEvent;
     }
     /**
      * InputNumber is a component for numeric input, allowing users to input numeric values.
@@ -5971,9 +6000,9 @@ declare global {
         new (): HTMLAnyInputNumberElement;
     };
     interface HTMLAnyInputSwitchElementEventMap {
-        "valueChange": any;
-        "aOnFocus": any;
-        "aOnBlur": any;
+        "valueChange": InputSwitchChangeEvent;
+        "aOnFocus": void;
+        "aOnBlur": void;
     }
     /**
      * InputSwitch is used to select a boolean value.
@@ -5993,7 +6022,7 @@ declare global {
         new (): HTMLAnyInputSwitchElement;
     };
     interface HTMLAnyInputTextElementEventMap {
-        "valueChange": any;
+        "valueChange": string;
     }
     /**
      * The InputText component is a wrapper to the HTML input element with custom styling and additional
@@ -6016,7 +6045,7 @@ declare global {
     interface HTMLAnyInputTextareaElementEventMap {
         "aOnBlur": FocusEvent;
         "aOnFocus": FocusEvent;
-        "aOnResize": any;
+        "aOnResize": TextareaResizeEvent;
         "aOnInput": InputEvent;
         "valueChange": TextareaChangeEventDetail;
     }
@@ -6109,14 +6138,14 @@ declare global {
         new (): HTMLAnyMenubarElement;
     };
     interface HTMLAnyMultiselectElementEventMap {
-        "valueChange": any;
-        "aOnPanelShow": any;
-        "aOnPanelShowStart": any;
-        "aOnPanelHide": any;
-        "aOnPanelHideStart": any;
-        "aOnFocus": any;
-        "aOnBlur": any;
-        "aOnClick": any;
+        "valueChange": MultiSelectChangeEvent;
+        "aOnPanelShow": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelShowStart": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelHide": CustomEvent<OverlayAnimationDetail>;
+        "aOnPanelHideStart": CustomEvent<OverlayAnimationDetail>;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+        "aOnClick": MouseEvent;
     }
     /**
      * MultiSelect is used to select multiple items from a collection.
@@ -6139,10 +6168,10 @@ declare global {
         new (): HTMLAnyMultiselectElement;
     };
     interface HTMLAnyOverlayElementEventMap {
-        "aOnShow": any;
-        "aOnShowStart": any;
-        "aOnHide": any;
-        "aOnHideStart": any;
+        "aOnShow": OverlayAnimationDetail1;
+        "aOnShowStart": OverlayAnimationDetail1;
+        "aOnHide": OverlayAnimationDetail1;
+        "aOnHideStart": OverlayAnimationDetail1;
         "aOnDismiss": { reason: OverlayDismissReason };
     }
     /**
@@ -6230,9 +6259,9 @@ declare global {
         new (): HTMLAnyProgressBarElement;
     };
     interface HTMLAnyRadioButtonElementEventMap {
-        "aOnSelect": any;
-        "aOnFocus": any;
-        "aOnBlur": any;
+        "aOnSelect": MouseEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
     }
     interface HTMLAnyRadioButtonElement extends Components.AnyRadioButton, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyRadioButtonElementEventMap>(type: K, listener: (this: HTMLAnyRadioButtonElement, ev: AnyRadioButtonCustomEvent<HTMLAnyRadioButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6323,6 +6352,7 @@ declare global {
     };
     interface HTMLAnySliderElementEventMap {
         "valueChange": SliderChangeEvent;
+        "aOnSlideEnd": SliderChangeEvent;
         "slideEnd": SliderChangeEvent;
         "aOnFocus": FocusEvent;
         "aOnBlur": FocusEvent;
@@ -6453,7 +6483,9 @@ declare global {
         new (): HTMLAnyTooltipElement;
     };
     interface HTMLAnyTreeElementEventMap {
+        "aOnNodeSelect": { node: TreeNode };
         "nodeSelect": { node: TreeNode };
+        "aOnNodeToggle": { node: TreeNode; expanded: boolean };
         "nodeExpand": { node: TreeNode; expanded: boolean };
         "treeSelectionChange": { keys: any[]; node?: TreeNode };
     }
@@ -6479,11 +6511,14 @@ declare global {
         new (): HTMLAnyTreeElement;
     };
     interface HTMLAnyVirtualScrollerElementEventMap {
-        "scrollingProgress": any;
-        "clusterChanged": any;
-        "clusterWillChange": any;
-        "aOnLazyLoad": any;
-        "aOnItemClick": any;
+        "aOnScrollProgress": VirtualScrollerScrollProgressEvent;
+        "scrollingProgress": VirtualScrollerScrollProgressEvent;
+        "aOnClusterChange": VirtualScrollerRangeEvent;
+        "clusterChanged": VirtualScrollerRangeEvent;
+        "aOnClusterWillChange": VirtualScrollerClusterWillChangeEvent;
+        "clusterWillChange": VirtualScrollerClusterWillChangeEvent;
+        "aOnLazyLoad": VirtualScrollerRangeEvent;
+        "aOnItemClick": VirtualScrollerItemClickEvent;
     }
     /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
@@ -8663,15 +8698,15 @@ declare namespace LocalJSX {
         /**
           * Callback to execute when button loses focus.
          */
-        "onAOnBlur"?: (event: AnyButtonCustomEvent<any>) => void;
+        "onAOnBlur"?: (event: AnyButtonCustomEvent<FocusEvent>) => void;
         /**
           * Callback to execute when button is clicked.
          */
-        "onAOnClick"?: (event: AnyButtonCustomEvent<any>) => void;
+        "onAOnClick"?: (event: AnyButtonCustomEvent<MouseEvent>) => void;
         /**
           * Callback to execute when button is focused.
          */
-        "onAOnFocus"?: (event: AnyButtonCustomEvent<any>) => void;
+        "onAOnFocus"?: (event: AnyButtonCustomEvent<FocusEvent>) => void;
         /**
           * Pass Through options for the button sections.
           * @default null
@@ -8782,15 +8817,15 @@ declare namespace LocalJSX {
         /**
           * Emitted when the toggle loses focus.
          */
-        "onAOnBlur"?: (event: AnyCheckboxCustomEvent<any>) => void;
+        "onAOnBlur"?: (event: AnyCheckboxCustomEvent<void>) => void;
         /**
           * Emitted when the toggle has focus.
          */
-        "onAOnFocus"?: (event: AnyCheckboxCustomEvent<any>) => void;
+        "onAOnFocus"?: (event: AnyCheckboxCustomEvent<void>) => void;
         /**
-          * Callback to invoke when value of dropdown changes.
+          * Emitted when the box is checked or unchecked: `checked` and, for a `binary` box, the new state as `value`.
          */
-        "onValueChange"?: (event: AnyCheckboxCustomEvent<any>) => void;
+        "onValueChange"?: (event: AnyCheckboxCustomEvent<CheckboxChangeEvent>) => void;
         /**
           * Pass Through options for the checkbox sections.
           * @default null
@@ -8941,9 +8976,19 @@ declare namespace LocalJSX {
         /**
           * Emitted when the user clicks the accept button.
          */
-        "onAccept"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
+        "onAOnAccept"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
         /**
           * Emitted when the user clicks the reject button.
+         */
+        "onAOnReject"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
+        /**
+          * Deprecated name of `aOnAccept`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnAccept`; this name is removed in 1.0.0.
+         */
+        "onAccept"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
+        /**
+          * Deprecated name of `aOnReject`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnReject`; this name is removed in 1.0.0.
          */
         "onReject"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
         /**
@@ -9221,19 +9266,73 @@ declare namespace LocalJSX {
          */
         "multiSortMeta"?: DataTableSortMeta[];
         /**
+          * Emitted after a column was moved by dragging its header or with the keyboard.
+         */
+        "onAOnColumnReorder"?: (event: AnyDataTableCustomEvent<DataTableColumnReorderEvent>) => void;
+        /**
+          * Emitted when a column resize ends (pointer released, or each key press).
+         */
+        "onAOnColumnResize"?: (event: AnyDataTableCustomEvent<DataTableColumnResizeEvent>) => void;
+        /**
+          * An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).
+         */
+        "onAOnEditCancel"?: (event: AnyDataTableCustomEvent<DataTableEditEvent>) => void;
+        /**
+          * A valid edit is saved: `newRow` replaces the row in `value`. Call `preventDefault()` to reject it; the editor then stays open.
+         */
+        "onAOnEditComplete"?: (event: AnyDataTableCustomEvent<DataTableEditCompleteEvent>) => void;
+        /**
+          * A cell or row editor opened (`editMode`).
+         */
+        "onAOnEditInit"?: (event: AnyDataTableCustomEvent<DataTableEditEvent>) => void;
+        /**
+          * `lazy` mode: emitted after load and whenever the page, rows, sorting or filters change. Load the requested page into `value` and set `totalRecords`.
+         */
+        "onAOnLazyLoad"?: (event: AnyDataTableCustomEvent<DataTableLazyLoadEvent>) => void;
+        /**
+          * Emitted when a body row is clicked (not on a button, link or input inside it).
+         */
+        "onAOnRowClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
+        /**
+          * Emitted on a right-click or the context menu key on a row. Call `originalEvent.preventDefault()` and open a menu at `x`/`y`.
+         */
+        "onAOnRowContextMenu"?: (event: AnyDataTableCustomEvent<DataTableRowContextMenuEvent>) => void;
+        /**
+          * Emitted when a body row is double-clicked.
+         */
+        "onAOnRowDblClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
+        /**
+          * Emitted when a row group is expanded or collapsed.
+         */
+        "onAOnRowGroupToggle"?: (event: AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>) => void;
+        /**
+          * Emitted after a row was moved with its drag handle or the keyboard.
+         */
+        "onAOnRowReorder"?: (event: AnyDataTableCustomEvent<DataTableRowReorderEvent>) => void;
+        /**
+          * Emitted when a row is expanded or collapsed.
+         */
+        "onAOnRowToggle"?: (event: AnyDataTableCustomEvent<DataTableRowToggleEvent>) => void;
+        /**
           * Emitted when the selection is cleared through `clearSelection()`.
          */
         "onAOnSelectionClear"?: (event: AnyDataTableCustomEvent<DataTableSelectionClearEvent>) => void;
+        /**
+          * Emitted after load when `stateKey` restored a saved state, so the page can sync its own controls (for example a global search input).
+         */
+        "onAOnStateRestore"?: (event: AnyDataTableCustomEvent<DataTableState>) => void;
         /**
           * Emitted when the cell selection changes (`selectionMode="cell"`).
          */
         "onCellSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableCellSelectionEvent>) => void;
         /**
-          * Emitted after a column was moved by dragging its header or with the keyboard.
+          * Deprecated name of `aOnColumnReorder`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnColumnReorder`; this name is removed in 1.0.0.
          */
         "onColumnReorder"?: (event: AnyDataTableCustomEvent<DataTableColumnReorderEvent>) => void;
         /**
-          * Emitted when a column resize ends (pointer released, or each key press).
+          * Deprecated name of `aOnColumnResize`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnColumnResize`; this name is removed in 1.0.0.
          */
         "onColumnResize"?: (event: AnyDataTableCustomEvent<DataTableColumnResizeEvent>) => void;
         /**
@@ -9241,15 +9340,18 @@ declare namespace LocalJSX {
          */
         "onColumnVisibilityChange"?: (event: AnyDataTableCustomEvent<DataTableColumnVisibilityEvent>) => void;
         /**
-          * An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).
+          * Deprecated name of `aOnEditCancel`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnEditCancel`; this name is removed in 1.0.0.
          */
         "onEditCancel"?: (event: AnyDataTableCustomEvent<DataTableEditEvent>) => void;
         /**
-          * A valid edit is saved: `newRow` replaces the row in `value`. Call `preventDefault()` to reject it; the editor then stays open.
+          * Deprecated name of `aOnEditComplete`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnEditComplete`; this name is removed in 1.0.0.
          */
         "onEditComplete"?: (event: AnyDataTableCustomEvent<DataTableEditCompleteEvent>) => void;
         /**
-          * A cell or row editor opened (`editMode`).
+          * Deprecated name of `aOnEditInit`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnEditInit`; this name is removed in 1.0.0.
          */
         "onEditInit"?: (event: AnyDataTableCustomEvent<DataTableEditEvent>) => void;
         /**
@@ -9257,7 +9359,8 @@ declare namespace LocalJSX {
          */
         "onFilterChange"?: (event: AnyDataTableCustomEvent<DataTableFilterEvent>) => void;
         /**
-          * `lazy` mode: emitted after load and whenever the page, rows, sorting or filters change. Load the requested page into `value` and set `totalRecords`.
+          * Deprecated name of `aOnLazyLoad`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnLazyLoad`; this name is removed in 1.0.0.
          */
         "onLazyLoad"?: (event: AnyDataTableCustomEvent<DataTableLazyLoadEvent>) => void;
         /**
@@ -9270,23 +9373,28 @@ declare namespace LocalJSX {
     pageCount: number;
   }>) => void;
         /**
-          * Emitted when a body row is clicked (not on a button, link or input inside it).
+          * Deprecated name of `aOnRowClick`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnRowClick`; this name is removed in 1.0.0.
          */
         "onRowClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
         /**
-          * Emitted on a right-click or the context menu key on a row. Call `originalEvent.preventDefault()` and open a menu at `x`/`y`.
+          * Deprecated name of `aOnRowContextMenu`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnRowContextMenu`; this name is removed in 1.0.0.
          */
         "onRowContextMenu"?: (event: AnyDataTableCustomEvent<DataTableRowContextMenuEvent>) => void;
         /**
-          * Emitted when a body row is double-clicked.
+          * Deprecated name of `aOnRowDblClick`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnRowDblClick`; this name is removed in 1.0.0.
          */
         "onRowDblClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
         /**
-          * Emitted when a row group is expanded or collapsed.
+          * Deprecated name of `aOnRowGroupToggle`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnRowGroupToggle`; this name is removed in 1.0.0.
          */
         "onRowGroupToggle"?: (event: AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>) => void;
         /**
-          * Emitted after a row was moved with its drag handle or the keyboard.
+          * Deprecated name of `aOnRowReorder`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnRowReorder`; this name is removed in 1.0.0.
          */
         "onRowReorder"?: (event: AnyDataTableCustomEvent<DataTableRowReorderEvent>) => void;
         /**
@@ -9294,7 +9402,8 @@ declare namespace LocalJSX {
          */
         "onRowSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableSelectionEvent>) => void;
         /**
-          * Emitted when a row is expanded or collapsed.
+          * Deprecated name of `aOnRowToggle`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnRowToggle`; this name is removed in 1.0.0.
          */
         "onRowToggle"?: (event: AnyDataTableCustomEvent<DataTableRowToggleEvent>) => void;
         /**
@@ -9302,7 +9411,8 @@ declare namespace LocalJSX {
          */
         "onSortChange"?: (event: AnyDataTableCustomEvent<DataTableSortEvent>) => void;
         /**
-          * Emitted after load when `stateKey` restored a saved state, so the page can sync its own controls (for example a global search input).
+          * Deprecated name of `aOnStateRestore`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnStateRestore`; this name is removed in 1.0.0.
          */
         "onStateRestore"?: (event: AnyDataTableCustomEvent<DataTableState>) => void;
         /**
@@ -10024,35 +10134,35 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when dropdown loses focus.
          */
-        "onAOnBlur"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onAOnBlur"?: (event: AnyDropdownCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke when component is clicked.
          */
-        "onAOnClick"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onAOnClick"?: (event: AnyDropdownCustomEvent<MouseEvent>) => void;
         /**
           * Callback to invoke when dropdown gets focus.
          */
-        "onAOnFocus"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onAOnFocus"?: (event: AnyDropdownCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay gets hidden.
          */
-        "onAOnPanelHide"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onAOnPanelHide"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets hidden.
          */
-        "onAOnPanelHideStart"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onAOnPanelHideStart"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when dropdown overlay gets visible.
          */
-        "onAOnPanelShow"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onAOnPanelShow"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets visible.
          */
-        "onAOnPanelShowStart"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onAOnPanelShowStart"?: (event: AnyDropdownCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when value of dropdown changes.
          */
-        "onValueChange"?: (event: AnyDropdownCustomEvent<any>) => void;
+        "onValueChange"?: (event: AnyDropdownCustomEvent<DropdownChangeEvent>) => void;
         /**
           * Name of the label field of an option
           * @default "label"
@@ -10282,23 +10392,23 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when input loses focus.
          */
-        "onAOnBlur"?: (event: AnyInputNumberCustomEvent<any>) => void;
+        "onAOnBlur"?: (event: AnyInputNumberCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke when input receives focus.
          */
-        "onAOnFocus"?: (event: AnyInputNumberCustomEvent<any>) => void;
+        "onAOnFocus"?: (event: AnyInputNumberCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke when the value is entered.
          */
-        "onAOnInput"?: (event: AnyInputNumberCustomEvent<any>) => void;
+        "onAOnInput"?: (event: AnyInputNumberCustomEvent<InputNumberInputEvent>) => void;
         /**
           * Callback to invoke when keyboard key is down.
          */
-        "onAOnKeyDown"?: (event: AnyInputNumberCustomEvent<any>) => void;
+        "onAOnKeyDown"?: (event: AnyInputNumberCustomEvent<KeyboardEvent>) => void;
         /**
           * Callback to invoke when value of componnt changes
          */
-        "onValueChange"?: (event: AnyInputNumberCustomEvent<any>) => void;
+        "onValueChange"?: (event: AnyInputNumberCustomEvent<InputNumberChangeEvent>) => void;
         /**
           * Advisory information to display on input.
          */
@@ -10420,15 +10530,15 @@ declare namespace LocalJSX {
         /**
           * Emitted when the toggle loses focus.
          */
-        "onAOnBlur"?: (event: AnyInputSwitchCustomEvent<any>) => void;
+        "onAOnBlur"?: (event: AnyInputSwitchCustomEvent<void>) => void;
         /**
           * Emitted when the toggle has focus.
          */
-        "onAOnFocus"?: (event: AnyInputSwitchCustomEvent<any>) => void;
+        "onAOnFocus"?: (event: AnyInputSwitchCustomEvent<void>) => void;
         /**
           * Callback to invoke when value of dropdown changes.
          */
-        "onValueChange"?: (event: AnyInputSwitchCustomEvent<any>) => void;
+        "onValueChange"?: (event: AnyInputSwitchCustomEvent<InputSwitchChangeEvent>) => void;
         /**
           * Pass Through options for the input switch sections.
           * @default null
@@ -10551,7 +10661,7 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when value of input text changes
          */
-        "onValueChange"?: (event: AnyInputTextCustomEvent<any>) => void;
+        "onValueChange"?: (event: AnyInputTextCustomEvent<string>) => void;
         /**
           * Default text to display when no value in input text
           * @default null
@@ -10667,7 +10777,7 @@ declare namespace LocalJSX {
         /**
           * Emitted when the input has resized.
          */
-        "onAOnResize"?: (event: AnyInputTextareaCustomEvent<any>) => void;
+        "onAOnResize"?: (event: AnyInputTextareaCustomEvent<TextareaResizeEvent>) => void;
         /**
           * Emitted when the input value has changed.
          */
@@ -11143,35 +11253,35 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when dropdown loses focus
          */
-        "onAOnBlur"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onAOnBlur"?: (event: AnyMultiselectCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke when component is clicked
          */
-        "onAOnClick"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onAOnClick"?: (event: AnyMultiselectCustomEvent<MouseEvent>) => void;
         /**
           * Callback to invoke when dropdown gets focus
          */
-        "onAOnFocus"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onAOnFocus"?: (event: AnyMultiselectCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke when dropdown overlay gets hidden
          */
-        "onAOnPanelHide"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onAOnPanelHide"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets hidden
          */
-        "onAOnPanelHideStart"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onAOnPanelHideStart"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when dropdown overlay gets visible
          */
-        "onAOnPanelShow"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onAOnPanelShow"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when dropdown overlay before gets visible
          */
-        "onAOnPanelShowStart"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onAOnPanelShowStart"?: (event: AnyMultiselectCustomEvent<CustomEvent<OverlayAnimationDetail>>) => void;
         /**
           * Callback to invoke when value of dropdown changes
          */
-        "onValueChange"?: (event: AnyMultiselectCustomEvent<any>) => void;
+        "onValueChange"?: (event: AnyMultiselectCustomEvent<MultiSelectChangeEvent>) => void;
         /**
           * Name of the options field of an option group.
           * @default "items"
@@ -11310,19 +11420,19 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when the dropdown overlay becomes hidden.
          */
-        "onAOnHide"?: (event: AnyOverlayCustomEvent<any>) => void;
+        "onAOnHide"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
         /**
           * Callback to invoke when the dropdown overlay is about to become hidden.
          */
-        "onAOnHideStart"?: (event: AnyOverlayCustomEvent<any>) => void;
+        "onAOnHideStart"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
         /**
           * Callback to invoke when the dropdown overlay becomes visible.
          */
-        "onAOnShow"?: (event: AnyOverlayCustomEvent<any>) => void;
+        "onAOnShow"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
         /**
           * Callback to invoke when the dropdown overlay is about to become visible.
          */
-        "onAOnShowStart"?: (event: AnyOverlayCustomEvent<any>) => void;
+        "onAOnShowStart"?: (event: AnyOverlayCustomEvent<OverlayAnimationDetail1>) => void;
         /**
           * Pass Through options for the mobile sections: `backdrop`, `sheet`, `sheetHandle`, `sheetHeader`, `sheetContent` and `sheetFooter`.
          */
@@ -11679,15 +11789,15 @@ declare namespace LocalJSX {
         /**
           * Callback to invoke when the radio button loses focus.
          */
-        "onAOnBlur"?: (event: AnyRadioButtonCustomEvent<any>) => void;
+        "onAOnBlur"?: (event: AnyRadioButtonCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke when the radio button receives focus.
          */
-        "onAOnFocus"?: (event: AnyRadioButtonCustomEvent<any>) => void;
+        "onAOnFocus"?: (event: AnyRadioButtonCustomEvent<FocusEvent>) => void;
         /**
           * Callback to invoke on radio button select.
          */
-        "onAOnSelect"?: (event: AnyRadioButtonCustomEvent<any>) => void;
+        "onAOnSelect"?: (event: AnyRadioButtonCustomEvent<MouseEvent>) => void;
         /**
           * Pass Through options for the radio button sections.
           * @default null
@@ -12085,6 +12195,11 @@ declare namespace LocalJSX {
         "onAOnFocus"?: (event: AnySliderCustomEvent<FocusEvent>) => void;
         /**
           * Emitted once when a drag or a key press ends.
+         */
+        "onAOnSlideEnd"?: (event: AnySliderCustomEvent<SliderChangeEvent>) => void;
+        /**
+          * Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnSlideEnd`; this name is removed in 1.0.0.
          */
         "onSlideEnd"?: (event: AnySliderCustomEvent<SliderChangeEvent>) => void;
         /**
@@ -12629,11 +12744,21 @@ declare namespace LocalJSX {
          */
         "nodes"?: TreeNode[];
         /**
+          * Emitted when a node is selected or unselected.
+         */
+        "onAOnNodeSelect"?: (event: AnyTreeCustomEvent<{ node: TreeNode }>) => void;
+        /**
           * Emitted when a node expands or collapses.
+         */
+        "onAOnNodeToggle"?: (event: AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>) => void;
+        /**
+          * Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnNodeToggle`; this name is removed in 1.0.0.
          */
         "onNodeExpand"?: (event: AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>) => void;
         /**
-          * Emitted when a node is selected or unselected.
+          * Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnNodeSelect`; this name is removed in 1.0.0.
          */
         "onNodeSelect"?: (event: AnyTreeCustomEvent<{ node: TreeNode }>) => void;
         /**
@@ -12729,25 +12854,40 @@ declare namespace LocalJSX {
          */
         "noDataText"?: string;
         /**
-          * Callback when item is clicked
-         */
-        "onAOnItemClick"?: (event: AnyVirtualScrollerCustomEvent<any>) => void;
-        /**
-          * Callback to invoke in lazy mode to load new data
-         */
-        "onAOnLazyLoad"?: (event: AnyVirtualScrollerCustomEvent<any>) => void;
-        /**
           * Will be called right after replacing previous cluster with new one
          */
-        "onClusterChanged"?: (event: AnyVirtualScrollerCustomEvent<any>) => void;
+        "onAOnClusterChange"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>) => void;
         /**
           * Will be called right before replacing previous cluster with new one
          */
-        "onClusterWillChange"?: (event: AnyVirtualScrollerCustomEvent<any>) => void;
+        "onAOnClusterWillChange"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerClusterWillChangeEvent>) => void;
+        /**
+          * Callback when item is clicked
+         */
+        "onAOnItemClick"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerItemClickEvent>) => void;
+        /**
+          * Callback to invoke in lazy mode to load new data
+         */
+        "onAOnLazyLoad"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>) => void;
         /**
           * Will be called on scrolling. Returns progress position
          */
-        "onScrollingProgress"?: (event: AnyVirtualScrollerCustomEvent<any>) => void;
+        "onAOnScrollProgress"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerScrollProgressEvent>) => void;
+        /**
+          * Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnClusterChange`; this name is removed in 1.0.0.
+         */
+        "onClusterChanged"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>) => void;
+        /**
+          * Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnClusterWillChange`; this name is removed in 1.0.0.
+         */
+        "onClusterWillChange"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerClusterWillChangeEvent>) => void;
+        /**
+          * Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0.
+          * @deprecated Use `aOnScrollProgress`; this name is removed in 1.0.0.
+         */
+        "onScrollingProgress"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerScrollProgressEvent>) => void;
         /**
           * Pass Through options for the virtual scroller sections.
           * @default null

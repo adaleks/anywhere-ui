@@ -32,8 +32,8 @@ const result = document.getElementById("confirm-result");
 document.getElementById("delete-file").addEventListener("click", () => {
   confirmDialog.visible = true;
 });
-confirmDialog.addEventListener("accept", () => (result.textContent = "deleted"));
-confirmDialog.addEventListener("reject", () => (result.textContent = "kept"));
+confirmDialog.addEventListener("aOnAccept", () => (result.textContent = "deleted"));
+confirmDialog.addEventListener("aOnReject", () => (result.textContent = "kept"));
 confirmDialog.addEventListener("visibleChange", (event) => {
   if (!event.detail && result.textContent === "none") result.textContent = "dismissed";
 });`,

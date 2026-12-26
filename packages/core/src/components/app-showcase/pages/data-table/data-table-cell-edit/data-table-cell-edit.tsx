@@ -57,13 +57,13 @@ table.value = [
 
 // Enter or Tab saves (Tab moves to the next cell), Escape cancels.
 const state = document.querySelector("#edit-state");
-table.addEventListener("editComplete", (event) => {
+table.addEventListener("aOnEditComplete", (event) => {
   const { newRow, changes } = event.detail;
   const list = Object.entries(changes).map(([field, value]) => field + " → " + value);
   state.textContent = newRow.name + ": " + (list.join(", ") || "no changes");
   // The edited copy is already in table.value; save it to the server here.
 });
-table.addEventListener("editCancel", (event) => {
+table.addEventListener("aOnEditCancel", (event) => {
   state.textContent = "Cancelled " + event.detail.field + " of " + event.detail.row.name;
 });`,
   };
@@ -82,7 +82,7 @@ table.addEventListener("editCancel", (event) => {
               click outside saves; picking an option, a day or toggling the checkbox saves at once.{" "}
               <code>required</code> and <code>validator</code> block an invalid value and show the
               message under the editor. The saved copy replaces the row in <code>value</code> and{" "}
-              <code>editComplete</code> reports the changes.
+              <code>aOnEditComplete</code> reports the changes.
             </p>
           </app-docsectiontext>
           <div class="full-card">

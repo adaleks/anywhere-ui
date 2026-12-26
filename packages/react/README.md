@@ -101,6 +101,10 @@ Custom events are exposed as `on<EventName>` props, for example:
 
 The event payload is available on `event.detail`.
 
+Since 0.13.0 every event name is `<prop>Change` or `aOn<Action>` (`onAOnRowClick`, `onAOnSlideEnd`); the
+old names (`onRowClick`, `onSlideEnd`, …) still work until 1.0.0. The renames are listed in the
+[core README](../core/README.md#events).
+
 ## React 19 without the wrappers
 
 React 19 passes objects, arrays and functions to custom elements as properties and listens to their

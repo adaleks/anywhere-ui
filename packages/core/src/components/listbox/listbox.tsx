@@ -38,6 +38,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { containComponentEvents } from "../../utils/events";
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -407,6 +408,8 @@ export class AnyListbox {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     this.didInit = true;
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,

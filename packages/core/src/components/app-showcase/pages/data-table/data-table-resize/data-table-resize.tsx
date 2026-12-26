@@ -56,7 +56,7 @@ mode.addEventListener("valueChange", (event) => {
 
 // Drag a resizer, or focus it and press Arrow Left/Right (Shift for bigger steps).
 const state = document.querySelector("#width-state");
-table.addEventListener("columnResize", (event) => {
+table.addEventListener("aOnColumnResize", (event) => {
   state.textContent = Object.entries(event.detail.columnWidths)
     .map(([key, width]) => key + " " + width + "px")
     .join(" · ");
@@ -76,7 +76,7 @@ table.addEventListener("columnResize", (event) => {
               gives or takes the space; <code>expand</code> changes only that column and the table
               scrolls when it gets wider. <code>minWidth</code> and <code>maxWidth</code> limit a
               column, the widths are kept in <code>columnWidths</code> and{" "}
-              <code>columnResize</code> reports each change.
+              <code>aOnColumnResize</code> reports each change.
             </p>
           </app-docsectiontext>
           <div class="full-card">

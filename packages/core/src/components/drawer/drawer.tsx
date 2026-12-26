@@ -28,6 +28,7 @@ import {
 } from "../../utils/device-mode";
 import type { OverlayDismissReason } from "../overlay/overlay";
 import type { AnyDrawerPassThroughOptions } from "./drawer-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /** Sections of the mobile bottom sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = [
@@ -244,6 +245,8 @@ export class AnyDrawer {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

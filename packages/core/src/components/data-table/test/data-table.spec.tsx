@@ -703,10 +703,10 @@ describe("any-data-table", () => {
     describe("lazy mode", () => {
       const wait = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
 
-      it("emits one lazyLoad per change and leaves paging, sorting and filtering to the server", async () => {
+      it("emits one aOnLazyLoad per change and leaves paging, sorting and filtering to the server", async () => {
         const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
         const requests: any[] = [];
-        root.addEventListener("lazyLoad", (event: any) => requests.push(event.detail));
+        root.addEventListener("aOnLazyLoad", (event: any) => requests.push(event.detail));
         await setProps({
           columns,
           value: [{ name: "Zed", role: "Server" }, { name: "Amy", role: "Server" }],
@@ -852,7 +852,7 @@ describe("any-data-table", () => {
         else delete (window as any).localStorage;
       });
 
-      it("restores a saved state when stateKey is set and emits stateRestore", async () => {
+      it("restores a saved state when stateKey is set and emits aOnStateRestore", async () => {
         const items = new Map<string, string>([
           [
             "spec-restore",
@@ -876,7 +876,7 @@ describe("any-data-table", () => {
 
         const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
         const restored: any[] = [];
-        root.addEventListener("stateRestore", (event: any) => restored.push(event.detail));
+        root.addEventListener("aOnStateRestore", (event: any) => restored.push(event.detail));
         await setProps({ columns, value, paginator: true, stateStorage: "session" });
         await setProps({ stateKey: "spec-restore" });
         await waitForChanges();
@@ -917,9 +917,9 @@ describe("any-data-table", () => {
       });
       await waitForChanges();
       const log: string[] = [];
-      root.addEventListener("rowClick", (event: any) => log.push("click " + event.detail.row.name));
-      root.addEventListener("rowDblClick", (event: any) => log.push("dbl " + event.detail.rowIndex));
-      root.addEventListener("rowContextMenu", (event: any) => {
+      root.addEventListener("aOnRowClick", (event: any) => log.push("click " + event.detail.row.name));
+      root.addEventListener("aOnRowDblClick", (event: any) => log.push("dbl " + event.detail.rowIndex));
+      root.addEventListener("aOnRowContextMenu", (event: any) => {
         log.push("ctx " + event.detail.row.name);
         event.detail.originalEvent.preventDefault();
       });
@@ -1010,7 +1010,7 @@ describe("any-data-table", () => {
       });
       await waitForChanges();
       const toggles: any[] = [];
-      root.addEventListener("rowToggle", (event: any) => toggles.push(event.detail));
+      root.addEventListener("aOnRowToggle", (event: any) => toggles.push(event.detail));
       const expansions = () =>
         Array.from(root.shadowRoot.querySelectorAll(".any-data-table-row-expansion")).map((row) =>
           row.textContent.trim()
@@ -1048,7 +1048,7 @@ describe("any-data-table", () => {
       });
       await waitForChanges();
       const toggles: any[] = [];
-      root.addEventListener("rowGroupToggle", (event: any) => toggles.push(event.detail));
+      root.addEventListener("aOnRowGroupToggle", (event: any) => toggles.push(event.detail));
       const headers = () =>
         Array.from(root.shadowRoot.querySelectorAll(".any-data-table-row-group-label")).map(
           (label) => label.textContent
@@ -1083,7 +1083,7 @@ describe("any-data-table", () => {
       await setProps({ columns: [{ rowReorder: true }, ...peopleColumns], value: people.slice() });
       await waitForChanges();
       const moves: any[] = [];
-      root.addEventListener("rowReorder", (event: any) => moves.push(event.detail));
+      root.addEventListener("aOnRowReorder", (event: any) => moves.push(event.detail));
       const order = () => (root as any).value.map((row: any) => row.name);
       const handle = (index: number) =>
         rowsOf(root)[index].querySelector<HTMLElement>(".any-data-table-row-handle");
@@ -1165,7 +1165,7 @@ describe("any-data-table", () => {
       });
       await waitForChanges();
       const events: any[] = [];
-      root.addEventListener("columnResize", (event: any) => events.push(event.detail));
+      root.addEventListener("aOnColumnResize", (event: any) => events.push(event.detail));
       const resizers = () =>
         Array.from(root.shadowRoot.querySelectorAll<HTMLElement>(".any-data-table-column-resizer"));
 
@@ -1217,7 +1217,7 @@ describe("any-data-table", () => {
       });
       await waitForChanges();
       const events: any[] = [];
-      root.addEventListener("columnReorder", (event: any) => events.push(event.detail));
+      root.addEventListener("aOnColumnReorder", (event: any) => events.push(event.detail));
       const header = (field: string) =>
         root.shadowRoot.querySelector<HTMLElement>(`th[data-column-key="${field}"]`);
 
@@ -1317,7 +1317,7 @@ describe("any-data-table", () => {
       await result.waitForChanges();
       const log: string[] = [];
       const details: any[] = [];
-      ["editInit", "editComplete", "editCancel"].forEach((name) =>
+      ["aOnEditInit", "aOnEditComplete", "aOnEditCancel"].forEach((name) =>
         result.root.addEventListener(name, (event: any) => {
           log.push(`${name} ${event.detail.field ?? ""}`.trim());
           details.push(event.detail);
@@ -1336,7 +1336,7 @@ describe("any-data-table", () => {
       expect(cell(root, 0, 1).classList.contains("any-data-table-cell-editable")).toBe(true);
       cell(root, 0, 1).click();
       await waitForChanges();
-      expect(log).toEqual(["editInit name"]);
+      expect(log).toEqual(["aOnEditInit name"]);
       expect(editor(root).value).toBe("Ada");
       // The click that opened the editor did not toggle the row.
       expect((root as any).selection).toEqual([original]);
@@ -1346,7 +1346,7 @@ describe("any-data-table", () => {
       editor(root).dispatchEvent(key("Enter"));
       await waitForChanges();
 
-      expect(log).toEqual(["editInit name", "editComplete name"]);
+      expect(log).toEqual(["aOnEditInit name", "aOnEditComplete name"]);
       expect(details[1].changes).toEqual({ name: "Ada Lovelace" });
       const saved = (root as any).value[0];
       expect(saved).not.toBe(original);
@@ -1367,7 +1367,7 @@ describe("any-data-table", () => {
       editor(root).dispatchEvent(key("Enter"));
       await waitForChanges();
 
-      expect(log).toEqual(["editInit name"]);
+      expect(log).toEqual(["aOnEditInit name"]);
       expect(editor(root).invalid).toBe(true);
       expect(editor(root).helperText).toBe("Name is required");
       expect(root.shadowRoot.querySelector(".any-data-table-announcement").textContent).toBe(
@@ -1381,7 +1381,7 @@ describe("any-data-table", () => {
 
       editor(root).dispatchEvent(key("Escape"));
       await waitForChanges();
-      expect(log).toEqual(["editInit name", "editCancel name"]);
+      expect(log).toEqual(["aOnEditInit name", "aOnEditCancel name"]);
       expect((root as any).value[0].name).toBe("Ada");
       expect(root.shadowRoot.querySelector(".any-data-table-cell-editing")).toBeNull();
     });
@@ -1415,21 +1415,21 @@ describe("any-data-table", () => {
       editor(root).dispatchEvent(key("Enter"));
       await waitForChanges();
       expect(log).toEqual([
-        "editInit name",
-        "editComplete name",
-        "editInit age",
-        "editComplete age",
-        "editInit info.city",
-        "editComplete info.city",
+        "aOnEditInit name",
+        "aOnEditComplete name",
+        "aOnEditInit age",
+        "aOnEditComplete age",
+        "aOnEditInit info.city",
+        "aOnEditComplete info.city",
       ]);
       expect(details[3].changes).toEqual({ age: 40 });
       expect((root as any).value[0]).toMatchObject({ age: 40, info: { city: "Paris" } });
       expect(people()[0].info.city).toBe("London");
     });
 
-    it("keeps the editor open when editComplete is prevented", async () => {
+    it("keeps the editor open when aOnEditComplete is prevented", async () => {
       const { root, waitForChanges } = await mount();
-      root.addEventListener("editComplete", (event) => event.preventDefault());
+      root.addEventListener("aOnEditComplete", (event) => event.preventDefault());
       cell(root, 1, 0).click();
       await waitForChanges();
       type(editor(root), "Grace H.");
@@ -1470,7 +1470,7 @@ describe("any-data-table", () => {
       await waitForChanges();
       button("Save Ada").click();
       await waitForChanges();
-      expect(log).toEqual(["editInit", "editComplete"]);
+      expect(log).toEqual(["aOnEditInit", "aOnEditComplete"]);
       expect(details[1].changes).toEqual({ name: "Ada L.", age: 37 });
       expect((root as any).value[0]).toMatchObject({ name: "Ada L.", age: 37 });
 
@@ -1480,7 +1480,7 @@ describe("any-data-table", () => {
       await waitForChanges();
       button("Cancel editing Grace").click();
       await waitForChanges();
-      expect(log).toEqual(["editInit", "editComplete", "editInit", "editCancel"]);
+      expect(log).toEqual(["aOnEditInit", "aOnEditComplete", "aOnEditInit", "aOnEditCancel"]);
       expect((root as any).value[1].name).toBe("Grace");
     });
 
@@ -1585,7 +1585,7 @@ describe("any-data-table", () => {
     it("loads lazy rows in blocks as they come into view", async () => {
       const { root, setProps, waitForChanges } = await render("<any-data-table></any-data-table>");
       const requests: any[] = [];
-      root.addEventListener("lazyLoad", (event: CustomEvent) => requests.push(event.detail));
+      root.addEventListener("aOnLazyLoad", (event: CustomEvent) => requests.push(event.detail));
       await setProps({
         columns: [{ field: "id", header: "ID", sortable: true }, { field: "name", header: "Name" }],
         lazy: true,

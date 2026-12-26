@@ -12,15 +12,19 @@
     externalStyles,
     pt,
     deviceMode,
+    onAOnAccept,
     onAccept,
+    onAOnReject,
     onReject,
     onVisibleChange,
     ...rest
   }: any = $props();
 
   const events = $derived({
-    accept: onAccept,
-    reject: onReject,
+    aOnAccept: onAOnAccept,
+    accept: onAccept, // deprecated name, removed in 1.0.0
+    aOnReject: onAOnReject,
+    reject: onReject, // deprecated name, removed in 1.0.0
   });
 </script>
 

@@ -173,6 +173,43 @@ InputText, InputNumber and InputTextarea render a native input and submit it dir
 </script>
 ```
 
+## Events
+
+Every event is a `CustomEvent` that bubbles and is `composed`, so it reaches the page from inside
+any shadow root, and its `detail` has an exported type (`DataTableRowEvent`, `SliderChangeEvent`, …).
+The names follow one convention:
+
+- `<prop>Change` when a two-way state changed: `valueChange`, `visibleChange`, `pageChange`,
+  `sortChange`, `filterChange`, `rowSelectionChange`, …;
+- `aOn<Action>` for everything else: `aOnFocus`, `aOnRowClick`, `aOnNodeToggle`, `aOnLazyLoad`, ….
+
+```js
+const table = document.querySelector("any-data-table");
+table.addEventListener("aOnRowClick", (event) => console.log(event.detail.row));
+```
+
+A component reports only its own events: the Paginator inside a DataTable or the Dropdown inside a
+Paginator keep theirs inside the component, so a listener on the page hears one `pageChange`, from
+the DataTable.
+
+0.13.0 renamed the events that did not follow the convention. The old names are still emitted, with
+the same detail, after the new ones and are marked `@deprecated`; 1.0.0 removes them.
+
+| Component | Old name (deprecated) | New name |
+| --------- | --------------------- | -------- |
+| ConfirmDialog | `accept`, `reject` | `aOnAccept`, `aOnReject` |
+| DataTable | `lazyLoad`, `stateRestore` | `aOnLazyLoad`, `aOnStateRestore` |
+| DataTable | `rowClick`, `rowDblClick`, `rowContextMenu` | `aOnRowClick`, `aOnRowDblClick`, `aOnRowContextMenu` |
+| DataTable | `rowToggle`, `rowGroupToggle`, `rowReorder` | `aOnRowToggle`, `aOnRowGroupToggle`, `aOnRowReorder` |
+| DataTable | `columnResize`, `columnReorder` | `aOnColumnResize`, `aOnColumnReorder` |
+| DataTable | `editInit`, `editComplete`, `editCancel` | `aOnEditInit`, `aOnEditComplete`, `aOnEditCancel` |
+| Slider | `slideEnd` | `aOnSlideEnd` |
+| Tree | `nodeExpand`, `nodeSelect` | `aOnNodeToggle`, `aOnNodeSelect` |
+| VirtualScroller | `clusterChanged`, `clusterWillChange`, `scrollingProgress` | `aOnClusterChange`, `aOnClusterWillChange`, `aOnScrollProgress` |
+
+In the framework bindings the new names follow the usual pattern (`onAOnRowClick` in React and
+Svelte, `@a-on-row-click` in Vue templates, `(aOnRowClick)` in Angular).
+
 ## Global configuration
 
 Use `setupConfig` before rendering to configure ripple effects, global unstyled mode and global

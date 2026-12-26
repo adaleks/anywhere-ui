@@ -34,6 +34,16 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { containComponentEvents } from "../../utils/events";
+import type { OverlayAnimationDetail } from "../overlay/overlay";
+
+/** Detail of the MultiSelect `valueChange` event. */
+export interface MultiSelectChangeEvent {
+  /** The event that changed the value (`null` for a change without one). */
+  originalEvent: Event | null;
+  /** The selected values. */
+  value: any[];
+}
 
 /** Pass Through sections forwarded to the mobile sheet of `any-overlay`. */
 const SHEET_SECTIONS = [
@@ -285,7 +295,7 @@ export class AnyMultiselect {
   /**
    * Callback to invoke when value of dropdown changes
    */
-  @Event() valueChange?: EventEmitter;
+  @Event() valueChange?: EventEmitter<MultiSelectChangeEvent>;
 
   /**
    * When enabled, a clear icon is displayed to clear the value
@@ -302,37 +312,37 @@ export class AnyMultiselect {
   /**
    * Callback to invoke when dropdown overlay gets visible
    */
-  @Event() aOnPanelShow?: EventEmitter;
+  @Event() aOnPanelShow?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
 
   /**
    * Callback to invoke when dropdown overlay before gets visible
    */
-  @Event() aOnPanelShowStart?: EventEmitter;
+  @Event() aOnPanelShowStart?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
 
   /**
    * Callback to invoke when dropdown overlay gets hidden
    */
-  @Event() aOnPanelHide?: EventEmitter;
+  @Event() aOnPanelHide?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
 
   /**
    * Callback to invoke when dropdown overlay before gets hidden
    */
-  @Event() aOnPanelHideStart?: EventEmitter;
+  @Event() aOnPanelHideStart?: EventEmitter<CustomEvent<OverlayAnimationDetail>>;
 
   /**
    * Callback to invoke when dropdown gets focus
    */
-  @Event() aOnFocus?: EventEmitter;
+  @Event() aOnFocus?: EventEmitter<FocusEvent>;
 
   /**
    * Callback to invoke when dropdown loses focus
    */
-  @Event() aOnBlur?: EventEmitter;
+  @Event() aOnBlur?: EventEmitter<FocusEvent>;
 
   /**
    * Callback to invoke when component is clicked
    */
-  @Event() aOnClick?: EventEmitter;
+  @Event() aOnClick?: EventEmitter<MouseEvent>;
 
   @Watch("value")
   valueChanged() {
@@ -442,6 +452,8 @@ export class AnyMultiselect {
     this.isOpened = false;
   }
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     if (this.isOpened) this.openedAt = Date.now();
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,

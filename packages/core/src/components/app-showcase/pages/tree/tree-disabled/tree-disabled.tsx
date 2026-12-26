@@ -26,7 +26,7 @@ const tree = document.querySelector("any-tree");
 tree.nodes = nodes;
 tree.selectionMode = "single";
 
-tree.addEventListener("nodeSelect", (event) => {
+tree.addEventListener("aOnNodeSelect", (event) => {
   console.log("selected", event.detail.node.key);
 });`,
   };

@@ -19,6 +19,7 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import type { AnyTreePassThroughOptions } from "./tree-pt";
+import { containComponentEvents, emitRenamed } from "../../utils/events";
 
 export interface TreeNode {
   key?: string | number;
@@ -91,13 +92,25 @@ export class Tree {
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /** Emitted when a node is selected or unselected. */
-  @Event({ composed: false }) nodeSelect: EventEmitter<{ node: TreeNode }>;
+  @Event() aOnNodeSelect: EventEmitter<{ node: TreeNode }>;
+
+  /**
+   * Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0.
+   * @deprecated Use `aOnNodeSelect`; this name is removed in 1.0.0.
+   */
+  @Event() nodeSelect: EventEmitter<{ node: TreeNode }>;
 
   /** Emitted when a node expands or collapses. */
-  @Event({ composed: false }) nodeExpand: EventEmitter<{ node: TreeNode; expanded: boolean }>;
+  @Event() aOnNodeToggle: EventEmitter<{ node: TreeNode; expanded: boolean }>;
+
+  /**
+   * Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0.
+   * @deprecated Use `aOnNodeToggle`; this name is removed in 1.0.0.
+   */
+  @Event() nodeExpand: EventEmitter<{ node: TreeNode; expanded: boolean }>;
 
   /** Emitted with the selected keys after the selection changes. */
-  @Event({ composed: false }) treeSelectionChange: EventEmitter<{ keys: any[]; node?: TreeNode }>;
+  @Event() treeSelectionChange: EventEmitter<{ keys: any[]; node?: TreeNode }>;
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
@@ -127,6 +140,8 @@ export class Tree {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
@@ -161,7 +176,7 @@ export class Tree {
     this.expandedKeys = expanded
       ? [...this.expandedKeys, key]
       : this.expandedKeys.filter((item) => item !== key);
-    this.nodeExpand.emit({ node, expanded });
+    emitRenamed(this.aOnNodeToggle, this.nodeExpand, { node, expanded });
   }
 
   private select(node: TreeNode) {
@@ -176,7 +191,7 @@ export class Tree {
       keys = this.isSelected(node) ? [] : [key];
     }
     this.selectedKeys = keys;
-    this.nodeSelect.emit({ node });
+    emitRenamed(this.aOnNodeSelect, this.nodeSelect, { node });
     this.treeSelectionChange.emit({ keys, node });
   }
 

@@ -59,13 +59,13 @@ async function showState() {
 // Page, rows, sorting, filters, hidden columns, column widths and column order
 // are saved on every change and restored when the page loads again.
 [
-  "stateRestore",
+  "aOnStateRestore",
   "sortChange",
   "filterChange",
   "pageChange",
   "columnVisibilityChange",
-  "columnResize",
-  "columnReorder",
+  "aOnColumnResize",
+  "aOnColumnReorder",
 ].forEach(
   (name) => table.addEventListener(name, showState)
 );
@@ -107,7 +107,7 @@ document.querySelector("#forget").addEventListener("aOnClick", async () => {
               filter, hidden columns, column widths and column order in{" "}
               <code>localStorage</code> (or{" "}
               <code>sessionStorage</code> with <code>stateStorage="session"</code>) and restores
-              them on load, emitting <code>stateRestore</code>. Sort or filter the table, reload
+              them on load, emitting <code>aOnStateRestore</code>. Sort or filter the table, reload
               the page and it comes back the same way; resize or drag a column header too.{" "}
               <code>getState()</code> reads the state
               and <code>clearState()</code> forgets it.

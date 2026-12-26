@@ -38,11 +38,11 @@ Checkbox is an extension to the standard checkbox element with theming.
 
 ## Events
 
-| Event         | Description                                        | Type               |
-| ------------- | -------------------------------------------------- | ------------------ |
-| `aOnBlur`     | Emitted when the toggle loses focus.               | `CustomEvent<any>` |
-| `aOnFocus`    | Emitted when the toggle has focus.                 | `CustomEvent<any>` |
-| `valueChange` | Callback to invoke when value of dropdown changes. | `CustomEvent<any>` |
+| Event         | Description                                                                                                | Type                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `aOnBlur`     | Emitted when the toggle loses focus.                                                                       | `CustomEvent<void>`                |
+| `aOnFocus`    | Emitted when the toggle has focus.                                                                         | `CustomEvent<void>`                |
+| `valueChange` | Emitted when the box is checked or unchecked: `checked` and, for a `binary` box, the new state as `value`. | `CustomEvent<CheckboxChangeEvent>` |
 
 
 ## Methods

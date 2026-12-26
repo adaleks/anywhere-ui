@@ -27,6 +27,7 @@
     externalStyles,
     deviceMode,
     onValueChange,
+    onAOnSlideEnd,
     onSlideEnd,
     onAOnFocus,
     onAOnBlur,
@@ -34,7 +35,8 @@
   }: any = $props();
 
   const events = $derived({
-    slideEnd: onSlideEnd,
+    aOnSlideEnd: onAOnSlideEnd,
+    slideEnd: onSlideEnd, // deprecated name, removed in 1.0.0
     aOnFocus: onAOnFocus,
     aOnBlur: onAOnBlur,
   });

@@ -42,12 +42,13 @@ the track or using the keyboard.
 
 ## Events
 
-| Event         | Description                                                             | Type                             |
-| ------------- | ----------------------------------------------------------------------- | -------------------------------- |
-| `aOnBlur`     | Emitted when a handle loses focus.                                      | `CustomEvent<FocusEvent>`        |
-| `aOnFocus`    | Emitted when a handle receives focus.                                   | `CustomEvent<FocusEvent>`        |
-| `slideEnd`    | Emitted once when a drag or a key press ends.                           | `CustomEvent<SliderChangeEvent>` |
-| `valueChange` | Emitted on every change while dragging, clicking or using the keyboard. | `CustomEvent<SliderChangeEvent>` |
+| Event         | Description                                                                                                                                                               | Type                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `aOnBlur`     | Emitted when a handle loses focus.                                                                                                                                        | `CustomEvent<FocusEvent>`        |
+| `aOnFocus`    | Emitted when a handle receives focus.                                                                                                                                     | `CustomEvent<FocusEvent>`        |
+| `aOnSlideEnd` | Emitted once when a drag or a key press ends.                                                                                                                             | `CustomEvent<SliderChangeEvent>` |
+| `slideEnd`    | <span style="color:red">**[DEPRECATED]**</span> Use `aOnSlideEnd`; this name is removed in 1.0.0.<br/><br/>Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0. | `CustomEvent<SliderChangeEvent>` |
+| `valueChange` | Emitted on every change while dragging, clicking or using the keyboard.                                                                                                   | `CustomEvent<SliderChangeEvent>` |
 
 
 ## Methods

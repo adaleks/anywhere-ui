@@ -40,7 +40,7 @@ table.expandedRowGroups = ["Engineering", "Research"];
 table.groupFooter = (team, rows) =>
   "Total salary " + rows.reduce((total, row) => total + row.salary, 0).toLocaleString();
 
-table.addEventListener("rowGroupToggle", (event) => {
+table.addEventListener("aOnRowGroupToggle", (event) => {
   state.textContent = "Expanded: " + (event.detail.expandedRowGroups.join(", ") || "none");
 });`,
   };
@@ -56,7 +56,7 @@ table.addEventListener("rowGroupToggle", (event) => {
               content and <code>groupFooter</code> adds a row after each group, for example a
               subtotal. With <code>expandableRowGroups</code> the headers collapse and expand their
               rows; <code>expandedRowGroups</code> holds the open groups and{" "}
-              <code>rowGroupToggle</code> reports changes.
+              <code>aOnRowGroupToggle</code> reports changes.
             </p>
           </app-docsectiontext>
           <div class="full-card">

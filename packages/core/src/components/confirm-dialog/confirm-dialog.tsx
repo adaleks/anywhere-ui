@@ -4,6 +4,7 @@ import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../util
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
+import { containComponentEvents, emitRenamed } from "../../utils/events";
 
 /** Sections of the mobile sheet, forwarded to the dialog. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"];
@@ -47,18 +48,34 @@ export class ConfirmDialog {
     () => this.element
   );
   /** Emitted when the user clicks the accept button. */
-  @Event({ composed: false }) accept: EventEmitter<void>;
+  @Event() aOnAccept: EventEmitter<void>;
+
+  /**
+   * Deprecated name of `aOnAccept`, emitted with it until 1.0.0.
+   * @deprecated Use `aOnAccept`; this name is removed in 1.0.0.
+   */
+  @Event() accept: EventEmitter<void>;
   /** Emitted when the user clicks the reject button. */
-  @Event({ composed: false }) reject: EventEmitter<void>;
+  @Event() aOnReject: EventEmitter<void>;
+
+  /**
+   * Deprecated name of `aOnReject`, emitted with it until 1.0.0.
+   * @deprecated Use `aOnReject`; this name is removed in 1.0.0.
+   */
+  @Event() reject: EventEmitter<void>;
   /** Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe. */
-  @Event({ composed: false }) visibleChange: EventEmitter<boolean>;
+  @Event() visibleChange: EventEmitter<boolean>;
   private isUnstyled = false;
   connectedCallback() { this.deviceModeController.connect(); }
   disconnectedCallback() { this.deviceModeController.disconnect(); }
   @Watch("deviceMode")
   deviceModeChanged() { this.deviceModeController.overrideChanged(); }
   componentWillLoad() { this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false); }
-  componentDidLoad() { applyShadowStyles(this.element, { unstyled: this.isUnstyled, styles: this.externalStyles }); }
+  componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
+    applyShadowStyles(this.element, { unstyled: this.isUnstyled, styles: this.externalStyles });
+  }
   @Watch("unstyled")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -128,7 +145,7 @@ export class ConfirmDialog {
               styleClass="any-button-text"
               ripple={false}
               pt={rejectPT.class || rejectPT.style ? { root: rejectPT } : null}
-              onClick={() => { this.reject.emit(); this.close(); }}
+              onClick={() => { emitRenamed(this.aOnReject, this.reject); this.close(); }}
             ></any-button>
             <any-button
               {...acceptPT.attrs}
@@ -137,7 +154,7 @@ export class ConfirmDialog {
               styleClass={this.severity === "danger" ? "any-confirm-danger" : undefined}
               ripple={false}
               pt={acceptPT.class || acceptPT.style ? { root: acceptPT } : null}
-              onClick={() => { this.accept.emit(); this.close(); }}
+              onClick={() => { emitRenamed(this.aOnAccept, this.accept); this.close(); }}
             ></any-button>
           </div>
         </any-dialog>

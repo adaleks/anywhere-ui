@@ -44,9 +44,9 @@ functionality.
 
 ## Events
 
-| Event         | Description                                         | Type               |
-| ------------- | --------------------------------------------------- | ------------------ |
-| `valueChange` | Callback to invoke when value of input text changes | `CustomEvent<any>` |
+| Event         | Description                                         | Type                  |
+| ------------- | --------------------------------------------------- | --------------------- |
+| `valueChange` | Callback to invoke when value of input text changes | `CustomEvent<string>` |
 
 
 ## Methods

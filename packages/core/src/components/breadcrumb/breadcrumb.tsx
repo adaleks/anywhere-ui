@@ -26,6 +26,7 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import type { AnyBreadcrumbPassThroughOptions } from "./breadcrumb-pt";
+import { containComponentEvents } from "../../utils/events";
 
 /** Sections of the mobile sheet with the hidden items, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -160,6 +161,8 @@ export class AnyBreadcrumb {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

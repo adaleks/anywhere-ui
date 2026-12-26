@@ -24,6 +24,7 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import type { ToggleButtonChangeEvent } from "../toggle-button/toggle-button";
+import { containComponentEvents } from "../../utils/events";
 
 const selectButtonIds = { current: 0 };
 
@@ -191,6 +192,8 @@ export class AnySelectButton {
   }
 
   componentDidLoad() {
+    // keep the events of the any-* components rendered here inside this component
+    containComponentEvents(this.element.shadowRoot);
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,

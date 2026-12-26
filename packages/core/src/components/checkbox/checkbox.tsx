@@ -26,6 +26,14 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 
+/** Detail of the Checkbox `valueChange` event. */
+export interface CheckboxChangeEvent {
+  /** Whether the box is checked now. */
+  checked: boolean;
+  /** `binary`: the new checked state; otherwise the checkbox's `value`. */
+  value: any;
+}
+
 /**
  * Checkbox is an extension to the standard checkbox element with theming.
  *
@@ -178,19 +186,19 @@ export class AnyCheckbox {
   @Prop({ mutable: true }) value: any = "on";
 
   /**
-   * Callback to invoke when value of dropdown changes.
+   * Emitted when the box is checked or unchecked: `checked` and, for a `binary` box, the new state as `value`.
    */
-  @Event({ composed: false }) valueChange?: EventEmitter;
+  @Event() valueChange?: EventEmitter<CheckboxChangeEvent>;
 
   /**
    * Emitted when the toggle has focus.
    */
-  @Event() aOnFocus?: EventEmitter;
+  @Event() aOnFocus?: EventEmitter<void>;
 
   /**
    * Emitted when the toggle loses focus.
    */
-  @Event() aOnBlur?: EventEmitter;
+  @Event() aOnBlur?: EventEmitter<void>;
 
   @Watch("checked")
   checkedChanged(isChecked: boolean) {
