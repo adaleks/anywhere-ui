@@ -48,10 +48,18 @@ export class Skeleton {
 
   /** Border radius override. */
   @Prop() borderRadius: string = null;
+  /** Inline style of the skeleton. */
   @Prop() anyStyle: any = null;
+  /** Style class of the skeleton. */
   @Prop() styleClass: string = null;
+  /** Pass Through options for the skeleton sections. */
   @Prop() pt?: AnySkeletonPassThroughOptions = null;
+  /** Removes the default styles. Falls back to the global `unstyled` config. */
   @Prop() unstyled?: boolean = undefined;
+  /**
+   * External styles adopted into this component's shadow root. The global
+   * `externalStyles` config is applied as well.
+   */
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**

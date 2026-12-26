@@ -120,6 +120,9 @@ jobs:
       - name: Audit Svelte wrapper parity
         run: npm run audit:svelte
 
+      - name: Audit public API conventions
+        run: npm run audit:api
+
       - name: Audit mobile tokens
         run: npm run audit:mobile
 

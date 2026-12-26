@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T19:36:24",
+  "timestamp": "2026-12-25T23:36:33",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -3991,7 +3991,7 @@
           },
           "signature": "getButtonRef() => Promise<HTMLButtonElement>",
           "parameters": [],
-          "docs": "",
+          "docs": "Returns the native `<button>` element inside the shadow root.",
           "docsTags": []
         },
         {
@@ -20173,6 +20173,10 @@
         {
           "name": "slot",
           "text": "selectedItem - Custom content for the chip of a selected option."
+        },
+        {
+          "name": "part",
+          "text": "chip - The root of each selected value's chip (`any-chip`) in the chip display."
         }
       ],
       "usage": {},
@@ -21522,7 +21526,7 @@
         },
         {
           "name": "chip",
-          "docs": ""
+          "docs": "The root of each selected value's chip (`any-chip`) in the chip display."
         }
       ],
       "states": [],
@@ -23681,7 +23685,7 @@
           "mutable": false,
           "attr": "any-style",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Inline style of the progress bar.",
           "docsTags": [
             {
               "name": "default",
@@ -23755,7 +23759,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
           "docsTags": [
             {
               "name": "default",
@@ -23882,7 +23886,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Pass Through options for the progress bar sections.",
           "docsTags": [
             {
               "name": "default",
@@ -23998,7 +24002,7 @@
           "mutable": false,
           "attr": "style-class",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Style class of the progress bar.",
           "docsTags": [
             {
               "name": "default",
@@ -24056,7 +24060,7 @@
           "mutable": false,
           "attr": "unstyled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
           "docsTags": [
             {
               "name": "default",
@@ -26182,7 +26186,7 @@
           "mutable": false,
           "attr": "any-style",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Inline style of the skeleton.",
           "docsTags": [
             {
               "name": "default",
@@ -26285,7 +26289,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
           "docsTags": [
             {
               "name": "default",
@@ -26349,7 +26353,7 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Pass Through options for the skeleton sections.",
           "docsTags": [
             {
               "name": "default",
@@ -26445,7 +26449,7 @@
           "mutable": false,
           "attr": "style-class",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Style class of the skeleton.",
           "docsTags": [
             {
               "name": "default",
@@ -26474,7 +26478,7 @@
           "mutable": false,
           "attr": "unstyled",
           "reflectToAttr": false,
-          "docs": "",
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
           "docsTags": [
             {
               "name": "default",

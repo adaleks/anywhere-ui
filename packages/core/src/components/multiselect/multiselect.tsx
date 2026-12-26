@@ -66,6 +66,7 @@ const parseValue = (value: any) => {
  *
  * @slot item - Custom content for an option row in the list.
  * @slot selectedItem - Custom content for the chip of a selected option.
+ * @part chip - The root of each selected value's chip (`any-chip`) in the chip display.
  */
 @Component({
   tag: "any-multiselect",
