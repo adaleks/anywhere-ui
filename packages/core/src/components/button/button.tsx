@@ -198,6 +198,7 @@ export class AnyButton {
     });
   }
 
+  /** Returns the native `<button>` element inside the shadow root. */
   @Method()
   async getButtonRef() {
     return this.element.shadowRoot.querySelector("button");

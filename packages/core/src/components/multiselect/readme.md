@@ -102,10 +102,10 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part        | Description |
-| ----------- | ----------- |
-| `"any-ink"` |             |
-| `"chip"`    |             |
+| Part        | Description                                                              |
+| ----------- | ------------------------------------------------------------------------ |
+| `"any-ink"` |                                                                          |
+| `"chip"`    | The root of each selected value's chip (`any-chip`) in the chip display. |
 
 
 ## CSS Custom Properties

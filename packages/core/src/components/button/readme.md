@@ -47,7 +47,7 @@ Button is an extension to the standard button element with icons and theming.
 
 ### `getButtonRef() => Promise<HTMLButtonElement>`
 
-
+Returns the native `<button>` element inside the shadow root.
 
 #### Returns
 

@@ -83,6 +83,10 @@ for (const name of readdirSync(COMPONENTS)) {
     ...partExpressions(source),
     ...[...source.matchAll(/part="([^"]*)"/g)].map((match) => `"${match[1]}"`),
     ...[...source.matchAll(/const \w*Part\w*\s*=([^;]*);/g)].map((match) => match[1]),
+    // a part re-exported from a nested component: exportparts="root: chip"
+    ...[...source.matchAll(/exportparts="([^"]*)"/g)].flatMap((match) =>
+      match[1].split(",").map((entry) => `"${entry.split(":").pop().trim()}"`)
+    ),
   ].join("\n");
   const rendered = new Set([...rendering.matchAll(/"([\w-]+)"/g)].map((match) => match[1]));
   for (const part of documented) {

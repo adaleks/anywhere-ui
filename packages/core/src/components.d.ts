@@ -597,6 +597,9 @@ export namespace Components {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Returns the native `<button>` element inside the shadow root.
+         */
         "getButtonRef": () => Promise<HTMLButtonElement>;
         /**
           * Name of the icon.
@@ -3342,6 +3345,7 @@ export namespace Components {
          */
         "animated": boolean;
         /**
+          * Inline style of the progress bar.
           * @default null
          */
         "anyStyle": any;
@@ -3350,6 +3354,7 @@ export namespace Components {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
@@ -3369,6 +3374,7 @@ export namespace Components {
          */
         "mode": "determinate" | "indeterminate";
         /**
+          * Pass Through options for the progress bar sections.
           * @default null
          */
         "pt"?: AnyProgressBarPassThroughOptions;
@@ -3388,6 +3394,7 @@ export namespace Components {
          */
         "striped": boolean;
         /**
+          * Style class of the progress bar.
           * @default null
          */
         "styleClass": string;
@@ -3397,6 +3404,7 @@ export namespace Components {
          */
         "unit": string;
         /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
@@ -3706,6 +3714,7 @@ export namespace Components {
          */
         "animation": "pulse" | "wave" | "shimmer" | "none";
         /**
+          * Inline style of the skeleton.
           * @default null
          */
         "anyStyle": any;
@@ -3719,6 +3728,7 @@ export namespace Components {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
@@ -3728,6 +3738,7 @@ export namespace Components {
          */
         "height": string;
         /**
+          * Pass Through options for the skeleton sections.
           * @default null
          */
         "pt"?: AnySkeletonPassThroughOptions;
@@ -3742,10 +3753,12 @@ export namespace Components {
          */
         "shape": "rectangle" | "circle" | "text";
         /**
+          * Style class of the skeleton.
           * @default null
          */
         "styleClass": string;
         /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
@@ -11540,6 +11553,7 @@ declare namespace LocalJSX {
          */
         "animated"?: boolean;
         /**
+          * Inline style of the progress bar.
           * @default null
          */
         "anyStyle"?: any;
@@ -11548,6 +11562,7 @@ declare namespace LocalJSX {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
@@ -11567,6 +11582,7 @@ declare namespace LocalJSX {
          */
         "mode"?: "determinate" | "indeterminate";
         /**
+          * Pass Through options for the progress bar sections.
           * @default null
          */
         "pt"?: AnyProgressBarPassThroughOptions;
@@ -11586,6 +11602,7 @@ declare namespace LocalJSX {
          */
         "striped"?: boolean;
         /**
+          * Style class of the progress bar.
           * @default null
          */
         "styleClass"?: string;
@@ -11595,6 +11612,7 @@ declare namespace LocalJSX {
          */
         "unit"?: string;
         /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;
@@ -11936,6 +11954,7 @@ declare namespace LocalJSX {
          */
         "animation"?: "pulse" | "wave" | "shimmer" | "none";
         /**
+          * Inline style of the skeleton.
           * @default null
          */
         "anyStyle"?: any;
@@ -11949,6 +11968,7 @@ declare namespace LocalJSX {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
@@ -11958,6 +11978,7 @@ declare namespace LocalJSX {
          */
         "height"?: string;
         /**
+          * Pass Through options for the skeleton sections.
           * @default null
          */
         "pt"?: AnySkeletonPassThroughOptions;
@@ -11972,10 +11993,12 @@ declare namespace LocalJSX {
          */
         "shape"?: "rectangle" | "circle" | "text";
         /**
+          * Style class of the skeleton.
           * @default null
          */
         "styleClass"?: string;
         /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
         "unstyled"?: boolean;

@@ -43,10 +43,18 @@ export class ProgressBar {
   @Prop() striped: boolean = false;
   /** Animates the stripes. */
   @Prop() animated: boolean = false;
+  /** Inline style of the progress bar. */
   @Prop() anyStyle: any = null;
+  /** Style class of the progress bar. */
   @Prop() styleClass: string = null;
+  /** Pass Through options for the progress bar sections. */
   @Prop() pt?: AnyProgressBarPassThroughOptions = null;
+  /** Removes the default styles. Falls back to the global `unstyled` config. */
   @Prop() unstyled?: boolean = undefined;
+  /**
+   * External styles adopted into this component's shadow root. The global
+   * `externalStyles` config is applied as well.
+   */
   @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
