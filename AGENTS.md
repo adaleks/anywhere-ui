@@ -222,7 +222,11 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   are declared, so seeds are overridden on `:root` after the AnywhereUI stylesheet. Component styles
   read colors and radii through tokens (`color-mix(in srgb, var(--token) N%, transparent)` instead of
   the deprecated `--*RGBValue` triplets); `npm run audit:tokens` checks that, that every seed is listed
-  in `src/app/data/seed-tokens.js` (the Theming page) and that themes do not set an alias.
+  in `src/app/data/seed-tokens.js` (the Theming page), that themes do not set an alias and that a
+  `var(--name, fallback)` in a component reads a property something declares (otherwise the fallback
+  always wins: validation errors read an undeclared `--error-color` until #395; deliberate hooks are
+  listed in `HOOKS`). Invalid borders and error text use `var(--any-error, #e4677e)` (the default
+  theme's value as the fallback, for a page without the theme stylesheet).
 - **Mobile tokens** live in `themes/anywhere.mobile.scss` (`$any-mobile-tokens`): size tokens switch to
   touch values in a mobile scope and back to the theme's desktop values in a desktop scope. Read
   sizes through tokens, use `--anyTouchTarget` and the `any-mobile` / `any-touch-target` /
@@ -265,7 +269,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   and `setFormValue(this.internals, name, value, disabled)` from `utils/helpers` in `render()`; the
   entry is submitted under the `name` prop and left out while disabled. Specs read it with
   `recordFormValues()`/`formValue()` from `utils/test/form.ts` (jsdom has no `setFormValue`);
-  `utils/test/form-associated.e2e.ts` checks real `FormData`.
+  `utils/test/form-associated.e2e.ts` checks real `FormData`. RadioGroup is the form control of its
+  radio buttons (its `disabled`, `readonly`, `required`, `invalid` and `helperText` apply to all of
+  them); DatePicker submits the native date input formats (`YYYY-MM-DD`, a range as `start,end`).
 - Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
   interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
   `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A

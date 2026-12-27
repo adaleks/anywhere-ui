@@ -1,5 +1,6 @@
-import { directChild } from "../../utils/helpers";
+import { directChild, setFormValue } from "../../utils/helpers";
 import {
+  AttachInternals,
   Component,
   Element,
   Event,
@@ -125,10 +126,14 @@ const resolvePresetDate = (value: DatePickerPresetDate | undefined): Date | null
 @Component({
   tag: "any-date-picker",
   styleUrl: "date-picker.scss",
+  // submits its value with a surrounding <form> through ElementInternals
+  formAssociated: true,
   shadow: true,
 })
 export class DatePicker {
   @Element() private element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   /** Selected date, or an array of two dates in range mode. */
   @Prop({ mutable: true }) value: Date | Date[] | string | null = null;
@@ -141,6 +146,14 @@ export class DatePicker {
 
   /** Disables the date picker. */
   @Prop() disabled: boolean = false;
+
+  /**
+   * The name of the control, which is submitted with the form data. The value is sent as
+   * `YYYY-MM-DD`, with `showTime` as `YYYY-MM-DDTHH:mm`, with `timeOnly` as `HH:mm`, in the
+   * `month` view as `YYYY-MM` and in the `year` view as `YYYY` (the formats of the native date
+   * inputs); a range sends its start and end joined with a comma. A disabled date picker is left out.
+   */
+  @Prop() name: string;
 
   /** Makes the input read-only and prevents opening. */
   @Prop() readonly: boolean = false;
@@ -838,6 +851,20 @@ export class DatePicker {
     if (this.hourFormat === "12") options.hour12 = true;
     if (this.hourFormat === "24") options.hour12 = false;
     return new Intl.DateTimeFormat(this.locale, options).format(date);
+  }
+
+  /** The value in the form data (see `name`). */
+  private formValue(): string {
+    const pad = (value: number, length = 2) => String(value).padStart(length, "0");
+    const format = (date: Date) => {
+      const day = `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+      const time = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      if (this.timeOnly) return time;
+      if (this.view === "year") return pad(date.getFullYear(), 4);
+      if (this.view === "month") return day.slice(0, 7);
+      return this.showTime ? `${day}T${time}` : day;
+    };
+    return this.rawRangeValue().map(format).join(",");
   }
 
   private formatValue(): string {
@@ -1612,6 +1639,7 @@ export class DatePicker {
   }
 
   render() {
+    setFormValue(this.internals, this.name, this.formValue(), this.disabled);
     const rootPT = this.section("root");
     const inputPT = this.section("input");
     const inlinePT = this.section("inline");

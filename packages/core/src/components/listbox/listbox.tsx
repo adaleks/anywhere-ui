@@ -74,6 +74,7 @@ const hasSomeParentTheClass = (element, classname) => {
  * @part item - An option.
  * @part empty - The empty or "no results" message.
  * @part group - The sticky header of an option group when "group" is enabled.
+ * @part helper - Helper or error message below the list.
  * @part box - The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`).
  * @part boxChecked - The checkbox box of a selected option (together with `box`).
  * @part ink - The ripple ink of an option (from `any-ripple-effect`).
@@ -215,6 +216,15 @@ export class AnyListbox {
    * When present, it specifies that the element should be disabled.
    */
   @Prop() disabled: boolean = false;
+
+  /** When present, a value must be selected (`aria-required` on the list). */
+  @Prop() required: boolean = false;
+
+  /** Marks the listbox as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the listbox. */
+  @Prop() helperText: string;
 
   /**
    * When present, it specifies that the element value cannot be changed.
@@ -1244,6 +1254,10 @@ export class AnyListbox {
     const emptyPT = splitPT(
       getPT("listbox", "empty", this.pt, ptContext, globalPT)
     );
+    const helperPT = splitPT(
+      getPT("listbox", "helper", this.pt, ptContext, globalPT)
+    );
+    const helperId = `${this.inputId}-helper`;
 
     return (
       <Host
@@ -1260,6 +1274,7 @@ export class AnyListbox {
             class={classNames(
               "any-component any-listbox any-corner-all",
               disabled && "any-disabled",
+              this.invalid && "any-invalid",
               (this.checkmark ||
                 (this.isMobile && !this.isUnstyled && !(multiple && checkbox))) &&
                 "any-listbox-checkmark",
@@ -1307,6 +1322,9 @@ export class AnyListbox {
               aria-multiselectable={multiple ? "true" : undefined}
               aria-disabled={disabled ? "true" : undefined}
               aria-readonly={this.readonly ? "true" : undefined}
+              aria-required={this.required ? "true" : undefined}
+              aria-invalid={this.invalid ? "true" : undefined}
+              aria-describedby={this.helperText ? helperId : undefined}
               aria-activedescendant={
                 this.focusedIndex >= 0 ? this.optionId(this.focusedIndex) : undefined
               }
@@ -1438,6 +1456,17 @@ export class AnyListbox {
             </div>
           </div>
         </div>
+        {this.helperText && (
+          <small
+            {...helperPT.attrs}
+            part={classNames("helper", helperPT.part)}
+            id={helperId}
+            class={classNames("any-listbox-helper", this.invalid && "any-invalid-helper", helperPT.class)}
+            style={helperPT.style}
+          >
+            {this.helperText}
+          </small>
+        )}
       </Host>
     );
   }

@@ -1,0 +1,19 @@
+@import "../../../../app-showcase/doc/app-doc/app-doc.scss";
+
+:host {
+  display: block;
+}
+
+.radio-button-group-state-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.radio-button-group-state-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+}

@@ -91,7 +91,7 @@
 }
 
 .any-radiobutton.any-invalid .any-radiobutton-box {
-  border-color: var(--error-color, #dc3545);
+  border-color: var(--any-error, #e4677e);
 }
 .any-radiobutton-helper {
   display: block;
@@ -101,7 +101,7 @@
   line-height: 1.3;
 }
 .any-radiobutton-helper.any-invalid-helper {
-  color: var(--error-color, #dc3545);
+  color: var(--any-error, #e4677e);
 }
 // Mobile presentation (deviceMode). The mobile scope switches the radio button
 // size tokens to the touch values; the box gets a 44px hit area

@@ -97,7 +97,7 @@
 }
 
 .any-inputswitch.any-invalid .any-inputswitch-slider {
-  box-shadow: 0 0 0 2px var(--error-color, #dc3545);
+  box-shadow: 0 0 0 2px var(--any-error, #e4677e);
 }
 .any-inputswitch-helper {
   display: block;
@@ -107,7 +107,7 @@
   line-height: 1.3;
 }
 .any-inputswitch-helper.any-invalid-helper {
-  color: var(--error-color, #dc3545);
+  color: var(--any-error, #e4677e);
 }
 // Mobile presentation (deviceMode). The mobile scope switches the switch size
 // tokens to the touch values; the track gets a 44px hit area (an invisible ring

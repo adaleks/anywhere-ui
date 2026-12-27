@@ -29,7 +29,8 @@ export class FormValidationDemo {
       "input-number": "any-input-number",
       "input-switch": "any-input-switch",
       "date-picker": "any-date-picker",
-      "radio-button": "any-radio-button",
+      // the group is the form control: required, invalid and helperText apply to all radios
+      "radio-button": "any-radio-group",
       "input-textarea": "any-input-textarea",
       dropdown: "any-dropdown",
       multiselect: "any-multiselect",
@@ -40,7 +41,7 @@ export class FormValidationDemo {
   }
 
   private get helper(): string {
-    return ["any-checkbox", "any-radio-button", "any-select-button", "any-toggle-button"].includes(this.tag)
+    return ["any-checkbox", "any-radio-group", "any-listbox", "any-select-button", "any-toggle-button"].includes(this.tag)
       ? "This field is required"
       : "This value is not valid";
   }
@@ -75,8 +76,10 @@ export class FormValidationDemo {
         return { value: new Date(2024, 5, 10), placeholder: "Select a date" };
       case "any-checkbox":
         return { label: "Accept the terms" };
-      case "any-radio-button":
-        return { label: "Email notifications", value: "email" };
+      case "any-radio-group":
+        return { name: "delivery", required: true };
+      case "any-listbox":
+        return { options: FORM_OPTIONS, ariaLabel: "Framework", required: true };
       case "any-input-switch":
         return { checked: true };
       case "any-select-button":
@@ -111,8 +114,19 @@ field.value = "react";`;
         return "field.value = new Date(2024, 5, 10);";
       case "any-checkbox":
         return 'field.label = "Accept the terms";';
-      case "any-radio-button":
-        return 'field.label = "Email notifications";\nfield.value = "email";';
+      case "any-radio-group":
+        return `field.addEventListener("valueChange", (event) => {
+  field.invalid = event.detail.value === undefined;
+  field.helperText = field.invalid ? "${this.helper}" : "Delivery: " + event.detail.value;
+});`;
+      case "any-listbox":
+        return `field.options = ${JSON.stringify(FORM_OPTIONS)};
+field.ariaLabel = "Framework";
+field.required = true;
+field.addEventListener("valueChange", (event) => {
+  field.invalid = event.detail.value == null;
+  field.helperText = field.invalid ? "${this.helper}" : "Selected: " + event.detail.value;
+});`;
       case "any-input-switch":
         return "field.checked = true;";
       case "any-select-button":
@@ -145,12 +159,27 @@ field.addEventListener("valueChange", (event) => {
     }
   }
 
+  /** Children of the control: the radio group holds its radio buttons. */
+  private get children(): { value: string; label: string }[] {
+    return this.tag === "any-radio-group"
+      ? [
+          { value: "standard", label: "Standard delivery" },
+          { value: "express", label: "Express delivery" },
+          { value: "pickup", label: "Store pickup" },
+        ]
+      : [];
+  }
+
   private get demoCode(): any {
     const tag = this.tag;
+    const attrs = this.tag === "any-radio-group" ? ' name="delivery" required' : "";
+    const children = this.children
+      .map((child) => `\n    <div class="any-field-radiobutton">\n      <any-radio-button value="${child.value}" label="${child.label}"></any-radio-button>\n    </div>`)
+      .join("");
     return {
       basic: `<${tag} invalid helper-text="${this.helper}"></${tag}>`,
       html: `<div class="full-card">
-  <${tag} invalid helper-text="${this.helper}"></${tag}>
+  <${tag}${attrs} invalid helper-text="${this.helper}">${children}${children ? "\n  " : ""}</${tag}>
 </div>`,
       javascript: `const field = document.querySelector("${tag}");
 field.invalid = true;
@@ -164,19 +193,35 @@ ${this.codeSetup}`,
       <Host>
         <section class="py-4">
           <app-docsectiontext textTitle={this.textTitle} textId={this.textId}>
-            <p>
-              Use <code>invalid</code> together with <code>helperText</code> to
-              show a validation message below the control. The message is wired
-              through <code>aria-describedby</code> and the control receives
-              <code>aria-invalid="true"</code>.
-            </p>
+            {this.tag === "any-radio-group" ? (
+              <p>
+                The group is the form control: <code>required</code>, <code>invalid</code> and{" "}
+                <code>helperText</code> apply to all its radio buttons. The group receives{" "}
+                <code>aria-invalid="true"</code> and the message as <code>aria-description</code>.
+              </p>
+            ) : (
+              <p>
+                Use <code>invalid</code> together with <code>helperText</code> to
+                show a validation message below the control. The message is wired
+                through <code>aria-describedby</code> and the control receives{" "}
+                <code>aria-invalid="true"</code>.
+              </p>
+            )}
           </app-docsectiontext>
           <div class="full-card">
-            {h(this.tag, {
-              ...this.controlProps,
-              invalid: true,
-              helperText: this.helper,
-            })}
+            {h(
+              this.tag,
+              {
+                ...this.controlProps,
+                invalid: true,
+                helperText: this.helper,
+              },
+              this.children.map((child) => (
+                <div class="any-field-radiobutton">
+                  <any-radio-button value={child.value} label={child.label}></any-radio-button>
+                </div>
+              ))
+            )}
           </div>
           <app-code code={this.demoCode} selector={this.tag}></app-code>
         </section>

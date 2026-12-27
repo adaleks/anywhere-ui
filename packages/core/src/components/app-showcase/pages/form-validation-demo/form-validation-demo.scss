@@ -22,6 +22,11 @@
   align-items: center;
 }
 
+// the group is centered as a block; its radio buttons line up on the left
+.full-card > any-radio-group {
+  width: auto;
+}
+
 .full-card > any-checkbox::part(label),
 .full-card > any-radio-button::part(label) {
   margin-left: 0.5rem;

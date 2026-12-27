@@ -77,7 +77,6 @@ const PREVIEWS = {
           name: config.name,
           value: label.toLowerCase(),
           label,
-          disabled: !!config.disabled,
         })
       )
     ),

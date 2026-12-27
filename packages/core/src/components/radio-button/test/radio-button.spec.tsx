@@ -47,4 +47,22 @@ describe("any-radio-button", () => {
 
     expect(root.classList.contains("any-unstyled")).toBe(true);
   });
+
+  it("is not selected while readonly (#395)", async () => {
+    const { root, setProps, waitForChanges } = await render("<any-radio-button></any-radio-button>");
+    await setProps({ value: "a", label: "A", readonly: true });
+    const selects: Event[] = [];
+    root.addEventListener("aOnSelect", (event) => selects.push(event));
+
+    root.shadowRoot.querySelector<HTMLElement>(".any-radiobutton-box").click();
+    root.shadowRoot.querySelector<HTMLElement>(".any-radiobutton-label").click();
+    await waitForChanges();
+    expect(selects).toHaveLength(0);
+    expect(root.shadowRoot.querySelector(".any-radiobutton").classList).not.toContain("any-radiobutton-checked");
+
+    await setProps({ readonly: false });
+    root.shadowRoot.querySelector<HTMLElement>(".any-radiobutton-box").click();
+    await waitForChanges();
+    expect(selects).toHaveLength(1);
+  });
 });

@@ -677,7 +677,7 @@ sync its own controls (for example a global search input).
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyDatePicker,
-  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
+  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'name', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   methods: ['open', 'close', 'toggle', 'show', 'hide', 'clear']
 })
 @Component({
@@ -685,7 +685,7 @@ sync its own controls (for example a global search input).
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
+  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'name', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   outputs: ['valueChange', 'visibleChange'],
 })
 export class AnyDatePicker {
@@ -1061,7 +1061,7 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyListbox,
-  inputs: ['anyStyle', 'ariaLabel', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'ariaLabel', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'helperText', 'inputId', 'invalid', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll'],
   methods: ['setFilterInputFocus', 'setListFocus', 'setFocus']
 })
 @Component({
@@ -1069,7 +1069,7 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'ariaLabel', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'inputId', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll'],
+  inputs: ['anyStyle', 'ariaLabel', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'helperText', 'inputId', 'invalid', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll'],
   outputs: ['valueChange'],
 })
 export class AnyListbox {
@@ -1392,7 +1392,7 @@ export declare interface AnyProgressBar extends Components.AnyProgressBar {}
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyRadioButton,
-  inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'required', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   methods: ['setFocus']
 })
 @Component({
@@ -1400,7 +1400,7 @@ export declare interface AnyProgressBar extends Components.AnyProgressBar {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'required', 'styleClass', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'anyTabIndex', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   outputs: ['aOnSelect', 'aOnFocus', 'aOnBlur'],
 })
 export class AnyRadioButton {
@@ -1435,14 +1435,14 @@ export declare interface AnyRadioButton extends Components.AnyRadioButton {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyRadioGroup,
-  inputs: ['allowEmptySelection', 'anyStyle', 'deviceMode', 'externalStyles', 'name', 'pt', 'styleClass', 'unstyled', 'value']
+  inputs: ['allowEmptySelection', 'anyStyle', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-radio-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['allowEmptySelection', 'anyStyle', 'deviceMode', 'externalStyles', 'name', 'pt', 'styleClass', 'unstyled', 'value'],
+  inputs: ['allowEmptySelection', 'anyStyle', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange'],
 })
 export class AnyRadioGroup {

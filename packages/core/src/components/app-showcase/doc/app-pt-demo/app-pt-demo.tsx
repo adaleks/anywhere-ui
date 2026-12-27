@@ -823,6 +823,7 @@ export class AppPtDemo {
             <span class="pt-mock-radio__box pt-mock-radio__box--empty"></span>
             <span class="pt-mock-radio__label">Two</span>
           </span>
+          <span class="pt-mock-helper" data-pt-section="helper">Pick one option</span>
         </div>`;
     }
     if (tag === "any-badge") {
@@ -1166,6 +1167,7 @@ export class AppPtDemo {
             <div class="pt-mock-listbox__item">Angular</div>
           </div>
           <div class="pt-mock-listbox__empty" data-pt-section="empty">No results found</div>
+          <span class="pt-mock-helper pt-mock-listbox__helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }
     if (tag === "any-accordion") {

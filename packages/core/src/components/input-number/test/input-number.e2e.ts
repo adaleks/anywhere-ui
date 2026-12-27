@@ -50,7 +50,8 @@ test.describe("any-input-number", () => {
     await expect(picker).toHaveClass(/hydrated/);
     await expect(picker.locator(".any-inputtext")).toHaveCSS(
       "border-color",
-      "rgb(220, 53, 69)"
+      // --any-error of the default theme (#e4677e)
+      "rgb(228, 103, 126)"
     );
     await expect(picker).toContainText("This value is not valid");
   });

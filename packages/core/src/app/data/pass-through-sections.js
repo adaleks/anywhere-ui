@@ -71,7 +71,10 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "label", description: "Label element" },
     { name: "helper", description: "Helper or error message" },
   ],
-  "any-radio-group": [{ name: "root", description: "Radio group host" }],
+  "any-radio-group": [
+    { name: "root", description: "Radio group host" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-dropdown": [
     { name: "root", description: "Component root" },
     { name: "label", description: "Selected value label" },
@@ -87,6 +90,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "item", description: "List item" },
     { name: "group", description: "Group heading" },
     { name: "empty", description: "Empty message" },
+    { name: "helper", description: "Helper or error message" },
   ],
   "any-multiselect": [
     { name: "root", description: "Component root" },

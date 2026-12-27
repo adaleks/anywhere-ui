@@ -52,6 +52,11 @@ export default class extends AbstractView {
         component: "listbox-disabled",
       },
       {
+        id: "validation",
+        label: "Validation",
+        component: "form-validation-demo",
+      },
+      {
         id: "keyboard",
         label: "Keyboard",
         component: "listbox-keyboard",

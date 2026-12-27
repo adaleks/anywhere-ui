@@ -78,12 +78,10 @@ const KNOWN = {
     "tab-panel.unstyled": accepted, "tab-panel.externalStyles": accepted, "tab-panel.deviceMode": accepted,
   },
   "form-control": {
-    "date-picker.name": "#395", "date-picker.formAssociated": "#395",
     "input-text.formAssociated": "#340", "input-number.formAssociated": "#340", "input-textarea.formAssociated": "#340",
-    "listbox.required": "#395", "listbox.invalid": "#395", "listbox.helperText": "#395",
-    "radio-button.readonly": "#395", "radio-button.formAssociated": "#395",
-    "radio-group.disabled": "#395", "radio-group.readonly": "#395", "radio-group.required": "#395",
-    "radio-group.invalid": "#395", "radio-group.helperText": "#395",
+    // the surrounding any-radio-group submits the value under its name: a form-associated
+    // radio button would add a second entry for the same name
+    "radio-button.formAssociated": accepted,
   },
   "host-members": {
     // they deliberately pass the native attribute of the same name on to the textarea

@@ -176,4 +176,27 @@ describe("any-listbox ARIA listbox pattern", () => {
     expect(group.textContent).toBe("Croatia");
     expect(group.getAttribute("role")).toBe("presentation");
   });
+
+  it("wires required, invalid and the helper text to the list (#395)", async () => {
+    const { root, setProps } = await render("<any-listbox></any-listbox>");
+    await setProps({ options: [{ label: "One", value: "one" }] });
+    const list = () => root.shadowRoot.querySelector('[role="listbox"]');
+    expect(list().hasAttribute("aria-invalid")).toBe(false);
+    expect(list().hasAttribute("aria-describedby")).toBe(false);
+    expect(root.shadowRoot.querySelector(".any-listbox-helper")).toBeNull();
+
+    await setProps({ required: true, invalid: true, helperText: "Pick one", pt: { helper: { class: "pt-helper" } } });
+    expect(list().getAttribute("aria-required")).toBe("true");
+    expect(list().getAttribute("aria-invalid")).toBe("true");
+    expect(root.shadowRoot.querySelector(".any-listbox").classList).toContain("any-invalid");
+    const helper = root.shadowRoot.getElementById(list().getAttribute("aria-describedby"));
+    expect(helper.textContent).toBe("Pick one");
+    expect(helper.classList).toContain("any-invalid-helper");
+    expect(helper.classList).toContain("pt-helper");
+    expect(helper.getAttribute("part")).toContain("helper");
+
+    await setProps({ invalid: false });
+    expect(list().hasAttribute("aria-invalid")).toBe(false);
+    expect(helper.classList).not.toContain("any-invalid-helper");
+  });
 });

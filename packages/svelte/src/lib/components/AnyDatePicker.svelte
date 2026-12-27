@@ -5,6 +5,7 @@
     value = $bindable(),
     visible = $bindable(false),
     selectionMode = "single",
+    name,
     placeholder,
     required = false,
     invalid = false,
@@ -51,6 +52,7 @@
   detail="raw"
   props={{
     selectionMode,
+    name,
     placeholder,
     required,
     invalid,

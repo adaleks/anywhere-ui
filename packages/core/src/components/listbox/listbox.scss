@@ -212,6 +212,21 @@
   }
 }
 
+.any-listbox.any-invalid {
+  border-color: var(--any-error, #e4677e);
+}
+.any-listbox-helper {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.any-listbox-helper.any-invalid-helper {
+  color: var(--any-error, #e4677e);
+}
+
 // Mobile mode (deviceMode): the mobile tokens make rows and header touch-sized.
 // Rows drop the hover colour (a tap would leave it stuck) and show it while
 // pressed; a row is the touch target of its checkbox, so the checkbox keeps no

@@ -19,4 +19,6 @@ export interface AnyListboxPassThroughOptions extends PTOptions {
   group?: PTSection;
   /** The empty message. */
   empty?: PTSection;
+  /** Helper or error message below the list. */
+  helper?: PTSection;
 }

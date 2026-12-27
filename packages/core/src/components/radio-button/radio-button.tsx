@@ -128,9 +128,16 @@ export class RadioButton {
   }
 
   /**
-   * When present, it specifies that the element should be disabled.
+   * When present, it specifies that the element should be disabled. A disabled `any-radio-group`
+   * disables every radio button in it.
    */
   @Prop() disabled: boolean = false;
+
+  /**
+   * Keeps the radio button from being selected by the user. A read-only `any-radio-group` makes
+   * every radio button in it read-only.
+   */
+  @Prop() readonly: boolean = false;
 
   /**
    * The name of the control, which is submitted with the form data.
@@ -229,10 +236,20 @@ export class RadioButton {
     });
   }
 
+  /** Disabled by itself or by its group. */
+  private get isDisabled() {
+    return this.disabled || !!this.radioGroup?.disabled;
+  }
+
+  /** Read-only by itself or by its group. */
+  private get isReadonly() {
+    return this.readonly || !!this.radioGroup?.readonly;
+  }
+
   onClick(event, focus: boolean) {
     event.preventDefault();
 
-    if (this.disabled) {
+    if (this.isDisabled || this.isReadonly) {
       return;
     }
 
@@ -256,7 +273,8 @@ export class RadioButton {
   }
 
   render() {
-    const { checked, focused, disabled } = this;
+    const { checked, focused } = this;
+    const disabled = this.isDisabled;
 
     const ptContext = {
       props: this,
