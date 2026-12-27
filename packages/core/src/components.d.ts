@@ -1515,6 +1515,10 @@ export namespace Components {
          */
         "minDate": Date | string | null;
         /**
+          * The name of the control, which is submitted with the form data. The value is sent as `YYYY-MM-DD`, with `showTime` as `YYYY-MM-DDTHH:mm`, with `timeOnly` as `HH:mm`, in the `month` view as `YYYY-MM` and in the `year` view as `YYYY` (the formats of the native date inputs); a range sends its start and end joined with a comma. A disabled date picker is left out.
+         */
+        "name": string;
+        /**
           * Number of months shown side by side (1–12).
           * @default 1
          */
@@ -2732,10 +2736,19 @@ export namespace Components {
          */
         "group": boolean;
         /**
+          * Helper or error message shown below the listbox.
+         */
+        "helperText": string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-lb-${listboxIds++}`
          */
         "inputId": string;
+        /**
+          * Marks the listbox as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * Inline style of the list element.
           * @default null
@@ -2790,6 +2803,11 @@ export namespace Components {
           * @default false
          */
         "readonly": boolean;
+        /**
+          * When present, a value must be selected (`aria-required` on the list).
+          * @default false
+         */
+        "required": boolean;
         /**
           * Max height of the content area in inline mode.
           * @default "200px"
@@ -3556,7 +3574,7 @@ export namespace Components {
          */
         "deviceMode"?: DeviceMode;
         /**
-          * When present, it specifies that the element should be disabled.
+          * When present, it specifies that the element should be disabled. A disabled `any-radio-group` disables every radio button in it.
           * @default false
          */
         "disabled": boolean;
@@ -3600,6 +3618,11 @@ export namespace Components {
          */
         "pt"?: AnyRadioButtonPassThroughOptions;
         /**
+          * Keeps the radio button from being selected by the user. A read-only `any-radio-group` makes every radio button in it read-only.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
           * When present, the radio button is required.
           * @default false
          */
@@ -3623,6 +3646,11 @@ export namespace Components {
          */
         "value"?: any | null;
     }
+    /**
+     * RadioGroup holds a set of `any-radio-button` children and keeps the selected value; it is the form
+     * control (it submits the value under `name`) and its `disabled`, `readonly`, `required`, `invalid`
+     * and `helperText` apply to the whole group.
+     */
     interface AnyRadioGroup {
         /**
           * If `true`, the radios can be deselected.
@@ -3639,10 +3667,24 @@ export namespace Components {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * Disables every radio button of the group and leaves the group out of the form data.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
           * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the radio buttons.
+         */
+        "helperText": string;
+        /**
+          * Marks the group as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
         /**
           * The name of the control, which is submitted with the form data.
           * @default this.inputId
@@ -3653,6 +3695,16 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyRadioGroupPassThroughOptions;
+        /**
+          * Keeps the selection: the radio buttons cannot change the value.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * When present, a radio button must be selected (`aria-required`).
+          * @default false
+         */
+        "required": boolean;
         /**
           * Style class of the component.
           * @default null
@@ -5409,6 +5461,10 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface RadioButtonGroupState {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RadioButtonMobile {
         "textId": string;
         "textTitle": string;
@@ -6439,6 +6495,11 @@ declare global {
     interface HTMLAnyRadioGroupElementEventMap {
         "valueChange": RadioGroupChangeEventDetail;
     }
+    /**
+     * RadioGroup holds a set of `any-radio-button` children and keeps the selected value; it is the form
+     * control (it submits the value under `name`) and its `disabled`, `readonly`, `required`, `invalid`
+     * and `helperText` apply to the whole group.
+     */
     interface HTMLAnyRadioGroupElement extends Components.AnyRadioGroup, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyRadioGroupElementEventMap>(type: K, listener: (this: HTMLAnyRadioGroupElement, ev: AnyRadioGroupCustomEvent<HTMLAnyRadioGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
@@ -7823,6 +7884,12 @@ declare global {
         prototype: HTMLRadioButtonDynamicElement;
         new (): HTMLRadioButtonDynamicElement;
     };
+    interface HTMLRadioButtonGroupStateElement extends Components.RadioButtonGroupState, HTMLStencilElement {
+    }
+    var HTMLRadioButtonGroupStateElement: {
+        prototype: HTMLRadioButtonGroupStateElement;
+        new (): HTMLRadioButtonGroupStateElement;
+    };
     interface HTMLRadioButtonMobileElement extends Components.RadioButtonMobile, HTMLStencilElement {
     }
     var HTMLRadioButtonMobileElement: {
@@ -8265,6 +8332,7 @@ declare global {
         "progress-bar-mobile": HTMLProgressBarMobileElement;
         "radio-button-basic": HTMLRadioButtonBasicElement;
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
+        "radio-button-group-state": HTMLRadioButtonGroupStateElement;
         "radio-button-mobile": HTMLRadioButtonMobileElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
         "ripple-effect-color": HTMLRippleEffectColorElement;
@@ -9800,6 +9868,10 @@ declare namespace LocalJSX {
          */
         "firstDayOfWeek"?: number;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Title of the mobile bottom sheet, also its accessible name. Falls back to "Choose a date" ("Choose a date range", "Choose a time").
          */
         "header"?: string;
@@ -9842,6 +9914,10 @@ declare namespace LocalJSX {
           * @default null
          */
         "minDate"?: Date | string | null;
+        /**
+          * The name of the control, which is submitted with the form data. The value is sent as `YYYY-MM-DD`, with `showTime` as `YYYY-MM-DDTHH:mm`, with `timeOnly` as `HH:mm`, in the `month` view as `YYYY-MM` and in the `year` view as `YYYY` (the formats of the native date inputs); a range sends its start and end joined with a comma. A disabled date picker is left out.
+         */
+        "name"?: string;
         /**
           * Number of months shown side by side (1–12).
           * @default 1
@@ -11125,10 +11201,19 @@ declare namespace LocalJSX {
          */
         "group"?: boolean;
         /**
+          * Helper or error message shown below the listbox.
+         */
+        "helperText"?: string;
+        /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-lb-${listboxIds++}`
          */
         "inputId"?: string;
+        /**
+          * Marks the listbox as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * Inline style of the list element.
           * @default null
@@ -11187,6 +11272,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "readonly"?: boolean;
+        /**
+          * When present, a value must be selected (`aria-required` on the list).
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Max height of the content area in inline mode.
           * @default "200px"
@@ -11985,7 +12075,7 @@ declare namespace LocalJSX {
          */
         "deviceMode"?: DeviceMode;
         /**
-          * When present, it specifies that the element should be disabled.
+          * When present, it specifies that the element should be disabled. A disabled `any-radio-group` disables every radio button in it.
           * @default false
          */
         "disabled"?: boolean;
@@ -12041,6 +12131,11 @@ declare namespace LocalJSX {
          */
         "pt"?: AnyRadioButtonPassThroughOptions;
         /**
+          * Keeps the radio button from being selected by the user. A read-only `any-radio-group` makes every radio button in it read-only.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
           * When present, the radio button is required.
           * @default false
          */
@@ -12060,6 +12155,11 @@ declare namespace LocalJSX {
          */
         "value"?: any | null;
     }
+    /**
+     * RadioGroup holds a set of `any-radio-button` children and keeps the selected value; it is the form
+     * control (it submits the value under `name`) and its `disabled`, `readonly`, `required`, `invalid`
+     * and `helperText` apply to the whole group.
+     */
     interface AnyRadioGroup {
         /**
           * If `true`, the radios can be deselected.
@@ -12076,7 +12176,8 @@ declare namespace LocalJSX {
          */
         "deviceMode"?: DeviceMode;
         /**
-          * If `true`, the user cannot interact with the element.
+          * Disables every radio button of the group and leaves the group out of the form data.
+          * @default false
          */
         "disabled"?: boolean;
         /**
@@ -12088,6 +12189,15 @@ declare namespace LocalJSX {
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
+        /**
+          * Helper or error message shown below the radio buttons.
+         */
+        "helperText"?: string;
+        /**
+          * Marks the group as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
         /**
           * The name of the control, which is submitted with the form data.
           * @default this.inputId
@@ -12102,6 +12212,16 @@ declare namespace LocalJSX {
           * @default null
          */
         "pt"?: AnyRadioGroupPassThroughOptions;
+        /**
+          * Keeps the selection: the radio buttons cannot change the value.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * When present, a radio button must be selected (`aria-required`).
+          * @default false
+         */
+        "required"?: boolean;
         /**
           * Style class of the component.
           * @default null
@@ -13953,6 +14073,10 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface RadioButtonGroupState {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface RadioButtonMobile {
         "textId"?: string;
         "textTitle"?: string;
@@ -14325,6 +14449,7 @@ declare namespace LocalJSX {
         "selectionMode": "single" | "range";
         "placeholder": string;
         "disabled": boolean;
+        "name": string;
         "readonly": boolean;
         "required": boolean;
         "invalid": boolean;
@@ -14563,6 +14688,9 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "listStyle": string;
         "disabled": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "readonly": boolean;
         "scrollerHeight": string;
         "virtualScroll": boolean;
@@ -14712,6 +14840,7 @@ declare namespace LocalJSX {
         "unstyled": boolean;
         "deviceMode": DeviceMode;
         "disabled": boolean;
+        "readonly": boolean;
         "name": string;
         "required": boolean;
         "invalid": boolean;
@@ -14721,6 +14850,11 @@ declare namespace LocalJSX {
     interface AnyRadioGroupAttributes {
         "allowEmptySelection": boolean;
         "name": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
         "value": string;
         "unstyled": boolean;
         "anyStyle": string;
@@ -15534,6 +15668,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface RadioButtonGroupStateAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RadioButtonMobileAttributes {
         "textId": string;
         "textTitle": string;
@@ -15885,6 +16023,7 @@ declare namespace LocalJSX {
         "progress-bar-mobile": Omit<ProgressBarMobile, keyof ProgressBarMobileAttributes> & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes]?: ProgressBarMobile[K] } & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes as `attr:${K}`]?: ProgressBarMobileAttributes[K] } & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes as `prop:${K}`]?: ProgressBarMobile[K] };
         "radio-button-basic": Omit<RadioButtonBasic, keyof RadioButtonBasicAttributes> & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes]?: RadioButtonBasic[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `attr:${K}`]?: RadioButtonBasicAttributes[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `prop:${K}`]?: RadioButtonBasic[K] };
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
+        "radio-button-group-state": Omit<RadioButtonGroupState, keyof RadioButtonGroupStateAttributes> & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes]?: RadioButtonGroupState[K] } & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes as `attr:${K}`]?: RadioButtonGroupStateAttributes[K] } & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes as `prop:${K}`]?: RadioButtonGroupState[K] };
         "radio-button-mobile": Omit<RadioButtonMobile, keyof RadioButtonMobileAttributes> & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes]?: RadioButtonMobile[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `attr:${K}`]?: RadioButtonMobileAttributes[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `prop:${K}`]?: RadioButtonMobile[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
         "ripple-effect-color": Omit<RippleEffectColor, keyof RippleEffectColorAttributes> & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes]?: RippleEffectColor[K] } & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes as `attr:${K}`]?: RippleEffectColorAttributes[K] } & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes as `prop:${K}`]?: RippleEffectColor[K] };
@@ -16113,6 +16252,11 @@ declare module "@stencil/core" {
              */
             "any-progress-bar": LocalJSX.IntrinsicElements["any-progress-bar"] & JSXBase.HTMLAttributes<HTMLAnyProgressBarElement>;
             "any-radio-button": LocalJSX.IntrinsicElements["any-radio-button"] & JSXBase.HTMLAttributes<HTMLAnyRadioButtonElement>;
+            /**
+             * RadioGroup holds a set of `any-radio-button` children and keeps the selected value; it is the form
+             * control (it submits the value under `name`) and its `disabled`, `readonly`, `required`, `invalid`
+             * and `helperText` apply to the whole group.
+             */
             "any-radio-group": LocalJSX.IntrinsicElements["any-radio-group"] & JSXBase.HTMLAttributes<HTMLAnyRadioGroupElement>;
             /**
              * RippleEffect adds an ink ripple to its parent element.
@@ -16390,6 +16534,7 @@ declare module "@stencil/core" {
             "progress-bar-mobile": LocalJSX.IntrinsicElements["progress-bar-mobile"] & JSXBase.HTMLAttributes<HTMLProgressBarMobileElement>;
             "radio-button-basic": LocalJSX.IntrinsicElements["radio-button-basic"] & JSXBase.HTMLAttributes<HTMLRadioButtonBasicElement>;
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
+            "radio-button-group-state": LocalJSX.IntrinsicElements["radio-button-group-state"] & JSXBase.HTMLAttributes<HTMLRadioButtonGroupStateElement>;
             "radio-button-mobile": LocalJSX.IntrinsicElements["radio-button-mobile"] & JSXBase.HTMLAttributes<HTMLRadioButtonMobileElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
             "ripple-effect-color": LocalJSX.IntrinsicElements["ripple-effect-color"] & JSXBase.HTMLAttributes<HTMLRippleEffectColorElement>;

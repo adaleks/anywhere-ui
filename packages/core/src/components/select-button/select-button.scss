@@ -42,11 +42,11 @@
 }
 
 .any-selectbutton.any-invalid .any-selectbutton-button::part(root) {
-  border-color: var(--error-color, #dc3545);
+  border-color: var(--any-error, #e4677e);
 }
 
 .any-selectbutton.any-invalid .any-selectbutton-selected::part(root) {
-  box-shadow: inset 0 0 0 1px var(--error-color, #dc3545);
+  box-shadow: inset 0 0 0 1px var(--any-error, #e4677e);
 }
 
 .any-selectbutton-item {
@@ -64,7 +64,7 @@
 }
 
 .any-selectbutton-helper.any-invalid-helper {
-  color: var(--error-color, #dc3545);
+  color: var(--any-error, #e4677e);
 }
 
 :host(.any-unstyled) {

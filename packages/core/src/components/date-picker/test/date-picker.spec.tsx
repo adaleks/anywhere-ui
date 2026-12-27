@@ -1,5 +1,8 @@
 import { describe, it, expect, render } from "@stencil/vitest";
 import "../date-picker";
+import { formValue, recordFormValues } from "../../../utils/test/form";
+
+recordFormValues();
 
 const dayButton = (root: any, day: number) =>
   Array.from(root.shadowRoot.querySelectorAll(".any-date-picker-day")).find(
@@ -326,5 +329,43 @@ describe("any-date-picker", () => {
     await (root as any).close();
     await waitForChanges();
     expect((root as any).visible).toBe(false);
+  });
+
+  it("submits its value in the formats of the native date inputs (#395)", async () => {
+    const { root, setProps } = await render("<any-date-picker></any-date-picker>");
+    await setProps({ name: "when", value: new Date(2024, 5, 3, 9, 5) });
+    expect(formValue(root, "when")).toBe("2024-06-03");
+
+    await setProps({ showTime: true });
+    expect(formValue(root, "when")).toBe("2024-06-03T09:05");
+    await setProps({ showTime: false, timeOnly: true });
+    expect(formValue(root, "when")).toBe("09:05");
+    await setProps({ timeOnly: false, view: "month" });
+    expect(formValue(root, "when")).toBe("2024-06");
+    await setProps({ view: "year" });
+    expect(formValue(root, "when")).toBe("2024");
+
+    await setProps({ view: "date", selectionMode: "range", value: [new Date(2024, 5, 1), new Date(2024, 5, 7)] });
+    expect(formValue(root, "when")).toBe("2024-06-01,2024-06-07");
+    // a range with only its start
+    await setProps({ value: [new Date(2024, 5, 1)] });
+    expect(formValue(root, "when")).toBe("2024-06-01");
+
+    await setProps({ value: null });
+    expect(formValue(root, "when")).toBe("");
+
+    // a string value is parsed like the calendar does
+    await setProps({ selectionMode: "single", value: "2024-12-31T00:00:00" });
+    expect(formValue(root, "when")).toBe("2024-12-31");
+  });
+
+  it("leaves the form data while disabled (#395)", async () => {
+    const { root, setProps } = await render("<any-date-picker></any-date-picker>");
+    await setProps({ name: "when", value: new Date(2024, 5, 3) });
+    expect(formValue(root, "when")).toBe("2024-06-03");
+    await setProps({ disabled: true });
+    expect(formValue(root, "when")).toBeNull();
+    await setProps({ disabled: false });
+    expect(formValue(root, "when")).toBe("2024-06-03");
   });
 });

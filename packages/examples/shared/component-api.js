@@ -2566,6 +2566,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "name",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "numberOfMonths",
         "type": "number",
         "default": "1",
@@ -4949,12 +4959,32 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "inputId",
         "type": "string",
         "default": "`any-lb-${listboxIds++}`",
         "optional": false,
         "values": [
           "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ],
         "mutable": false
       },
@@ -5060,6 +5090,16 @@ export const COMPONENT_API = {
       },
       {
         "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "required",
         "type": "boolean",
         "default": "false",
         "optional": false,
@@ -6589,6 +6629,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
         "name": "required",
         "type": "boolean",
         "default": "false",
@@ -6670,12 +6720,42 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
         "name": "externalStyles",
         "type": "AnywhereStyle[]",
         "default": "null",
         "optional": true,
         "values": [
           "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ],
         "mutable": false
       },
@@ -6696,6 +6776,26 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "AnyRadioGroupPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
         ],
         "mutable": false
       },

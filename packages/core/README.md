@@ -156,11 +156,20 @@ and the `focused` state in the item's Pass Through context, so `unstyled` themes
 ## Forms
 
 The form controls (Checkbox, InputSwitch, ToggleButton, RadioGroup, Slider, SelectButton,
-Dropdown, MultiSelect, Listbox, AutoComplete) are form-associated custom elements: inside a
+Dropdown, MultiSelect, Listbox, AutoComplete, DatePicker) are form-associated custom elements: inside a
 `<form>` they submit their value under their `name`, like native inputs, and appear in
 `new FormData(form)`. A disabled control, or one in a disabled `<fieldset>`, is left out. The value
 reaches the form through `ElementInternals`, so the components add nothing to their light DOM.
 InputText, InputNumber and InputTextarea render a native input and submit it directly.
+
+- DatePicker submits the formats of the native date inputs: `YYYY-MM-DD`, `YYYY-MM-DDTHH:mm` with
+  `showTime`, `HH:mm` with `timeOnly`, `YYYY-MM` in the `month` view and `YYYY` in the `year` view;
+  a range sends its start and end joined with a comma (`2024-06-01,2024-06-07`).
+- RadioGroup is the form control of its radio buttons: its `name` is submitted, and its `disabled`,
+  `readonly`, `required`, `invalid` and `helperText` apply to the whole group.
+- Every form control has `required`, `invalid` and `helperText`: `invalid` sets `aria-invalid`, the
+  helper text is linked with `aria-describedby` (RadioGroup, whose `role="radiogroup"` is its host,
+  gives it as `aria-description`) and turns the `--any-error` color while `invalid`.
 
 ```html
 <form id="profile">

@@ -13,7 +13,12 @@
 //                only allowed as a `var()` fallback, as neutral black/white (shadows,
 //                scrims, mixing), or `transparent` / `currentColor`;
 //   radius       a corner radius is the theme's (`var(--borderRadius)` and friends) or
-//                one of the shapes listed in SHAPES (pills, circles, sheets).
+//                one of the shapes listed in SHAPES (pills, circles, sheets);
+//   declared     a `var(--name, fallback)` in a component style reads a property that
+//                a theme, the tokens or a component declares: otherwise the fallback
+//                always wins and the theme cannot reach it (validation errors read an
+//                undeclared `--error-color` until #395). Public hooks a page may set
+//                are listed in HOOKS.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -37,6 +42,13 @@ const SHAPES = {
   "progress-bar: 999px": "the bar is a pill",
   "skeleton: 0.25rem": "the text placeholder line",
   "tag: 10rem": "a rounded tag is a pill",
+};
+
+/** Properties a component reads with a fallback that nothing declares on purpose. */
+const HOOKS = {
+  "--anySheetMaxWidth": "a page may cap the width of the mobile sheet",
+  "--inputBorderWidth": "a theme may set the border width the SelectButton overlaps",
+  "--red-500": "the Toast/ConfirmDialog error color, to move to a seed token",
 };
 
 const failures = [];
@@ -132,6 +144,37 @@ for (const file of files) {
   }
 }
 for (const key of Object.keys(SHAPES)) if (!usedShapes.has(key)) fail("radius", `SHAPES lists "${key}" but no style uses it (stale)`);
+
+// ------------------------------------------------------------------ declared
+const sources = [];
+const collect = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) collect(path);
+    else if (/\.(scss|tsx?)$/.test(name)) sources.push(path);
+  }
+};
+for (const dir of ["components", "themes", "global", "utils"]) collect(`${CORE}/${dir}`);
+const declaredProperties = new Set();
+for (const file of sources) {
+  const text = readFileSync(file, "utf8");
+  // `--name:` in styles, `"--name"` in style objects and setProperty() calls
+  for (const match of text.matchAll(/(--[\w-]+)\s*:|["'](--[\w-]+)["']/g)) declaredProperties.add(match[1] || match[2]);
+}
+const usedHooks = new Set();
+for (const file of files) {
+  const text = stripComments(readFileSync(file, "utf8"));
+  for (const match of text.matchAll(/var\((--[\w-]+)\s*,/g)) {
+    const name = match[1];
+    if (declaredProperties.has(name)) continue;
+    if (HOOKS[name]) usedHooks.add(name);
+    else {
+      const where = `${relative(CORE, file).replace(/\\/g, "/")}:${text.slice(0, match.index).split("\n").length}`;
+      fail("declared", `${where} reads ${name}, which nothing declares (its fallback always wins); use a token`);
+    }
+  }
+}
+for (const name of Object.keys(HOOKS)) if (!usedHooks.has(name)) fail("declared", `HOOKS lists ${name} but no style reads it (stale)`);
 
 if (failures.length) {
   console.error(`[tokens] ${failures.length} problem(s):\n  ${failures.join("\n  ")}`);

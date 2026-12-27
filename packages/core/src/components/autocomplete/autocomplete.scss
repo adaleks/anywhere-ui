@@ -32,7 +32,7 @@
 }
 
 .any-autocomplete-input.any-invalid {
-  border-color: var(--error-color, #dc3545);
+  border-color: var(--any-error, #e4677e);
 }
 
 .any-autocomplete-clear {
@@ -124,7 +124,7 @@
   }
 
   &.any-invalid {
-    border-color: var(--error-color, #dc3545);
+    border-color: var(--any-error, #e4677e);
   }
 }
 
@@ -211,7 +211,7 @@
 }
 
 .any-autocomplete-helper.any-invalid-helper {
-  color: var(--error-color, #dc3545);
+  color: var(--any-error, #e4677e);
 }
 
 :host(.any-unstyled) .any-autocomplete-panel {

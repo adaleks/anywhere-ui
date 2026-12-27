@@ -187,11 +187,11 @@
 }
 
 .any-slider.any-invalid .any-slider-handle {
-  border-color: var(--error-color, #dc3545);
+  border-color: var(--any-error, #e4677e);
 }
 
 .any-slider.any-invalid .any-slider-track {
-  box-shadow: 0 0 0 1px var(--error-color, #dc3545);
+  box-shadow: 0 0 0 1px var(--any-error, #e4677e);
 }
 
 .any-slider-helper {
@@ -203,7 +203,7 @@
 }
 
 .any-slider-helper.any-invalid-helper {
-  color: var(--error-color, #dc3545);
+  color: var(--any-error, #e4677e);
 }
 
 :host(.any-unstyled) {

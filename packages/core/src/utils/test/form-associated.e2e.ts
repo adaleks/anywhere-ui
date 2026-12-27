@@ -17,6 +17,8 @@ const FORM = `
     <any-multiselect name="cities"></any-multiselect>
     <any-listbox name="color"></any-listbox>
     <any-autocomplete name="query"></any-autocomplete>
+    <any-date-picker name="when"></any-date-picker>
+    <any-date-picker name="stay" selection-mode="range"></any-date-picker>
     <any-radio-group name="size" value="m">
       <any-radio-button value="s" label="Small"></any-radio-button>
       <any-radio-button value="m" label="Medium"></any-radio-button>
@@ -43,6 +45,8 @@ test.describe("form-associated controls", () => {
       set("any-multiselect", { options: cities, value: ["bg", "ni"] });
       set("any-listbox", { options: cities, value: "bg" });
       set("any-autocomplete", { value: "Ada" });
+      set("any-date-picker[name='when']", { value: new Date(2024, 5, 3) });
+      set("any-date-picker[name='stay']", { value: [new Date(2024, 5, 1), new Date(2024, 5, 7)] });
     }, CITIES);
     for (const host of await page.locator("form > *").all()) {
       await expect(host).toHaveClass(/hydrated/);
@@ -62,6 +66,8 @@ test.describe("form-associated controls", () => {
       color: "bg",
       query: "Ada",
       size: "m",
+      when: "2024-06-03",
+      stay: "2024-06-01,2024-06-07",
     });
     // the disabled checkbox is left out; no hidden <input> in any host
     // (light DOM only: Playwright locators would also count the shadow inputs)
@@ -71,7 +77,10 @@ test.describe("form-associated controls", () => {
   test("update the form data when the user changes them", async ({ page }) => {
     await page.locator("any-checkbox[name='later'] .any-checkbox-box").click();
     await page.locator("any-radio-button[value='s']").click();
-    await expect.poll(() => formData(page)).toMatchObject({ later: "yes", size: "s" });
+    const when = page.locator("any-date-picker[name='when']");
+    await when.locator(".any-date-picker-input").click();
+    await when.locator(".any-date-picker-day").filter({ hasText: /^15$/ }).first().click();
+    await expect.poll(() => formData(page)).toMatchObject({ later: "yes", size: "s", when: "2024-06-15" });
 
     // disabling a control takes it out of the form data
     await page.evaluate(() => Object.assign(document.querySelector("any-slider"), { disabled: true }));

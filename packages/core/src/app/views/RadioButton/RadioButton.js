@@ -21,6 +21,11 @@ export default class extends AbstractView {
         component: "radio-button-dynamic",
       },
       {
+        id: "group-state",
+        label: "Group state",
+        component: "radio-button-group-state",
+      },
+      {
         id: "validation",
         label: "Validation",
         component: "form-validation-demo",

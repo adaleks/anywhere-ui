@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T23:45:53",
+  "timestamp": "2026-12-27T09:41:40",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -10984,6 +10984,29 @@
           "setter": false
         },
         {
+          "name": "name",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "The name of the control, which is submitted with the form data. The value is sent as\n`YYYY-MM-DD`, with `showTime` as `YYYY-MM-DDTHH:mm`, with `timeOnly` as `HH:mm`, in the\n`month` view as `YYYY-MM` and in the `year` view as `YYYY` (the formats of the native date\ninputs); a range sends its start and end joined with a comma. A disabled date picker is left out.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "numberOfMonths",
           "type": "number",
           "complexType": {
@@ -19399,6 +19422,10 @@
         },
         {
           "name": "part",
+          "text": "helper - Helper or error message below the list."
+        },
+        {
+          "name": "part",
           "text": "box - The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`)."
         },
         {
@@ -19893,6 +19920,29 @@
           "setter": false
         },
         {
+          "name": "helperText",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "helper-text",
+          "reflectToAttr": false,
+          "docs": "Helper or error message shown below the listbox.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "inputId",
           "type": "string",
           "complexType": {
@@ -19914,6 +19964,35 @@
           "values": [
             {
               "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "invalid",
+          "reflectToAttr": false,
+          "docs": "Marks the listbox as invalid and styles the helper text as an error.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
             }
           ],
           "optional": false,
@@ -20222,6 +20301,35 @@
           "attr": "readonly",
           "reflectToAttr": false,
           "docs": "When present, it specifies that the element value cannot be changed.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "When present, a value must be selected (`aria-required` on the list).",
           "docsTags": [
             {
               "name": "default",
@@ -20714,6 +20822,10 @@
         {
           "name": "header",
           "docs": "The header with the filter input, when `filter` is enabled."
+        },
+        {
+          "name": "helper",
+          "docs": "Helper or error message below the list."
         },
         {
           "name": "ink",
@@ -26079,7 +26191,7 @@
           "mutable": false,
           "attr": "disabled",
           "reflectToAttr": false,
-          "docs": "When present, it specifies that the element should be disabled.",
+          "docs": "When present, it specifies that the element should be disabled. A disabled `any-radio-group`\r\ndisables every radio button in it.",
           "docsTags": [
             {
               "name": "default",
@@ -26336,6 +26448,35 @@
           "setter": false
         },
         {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Keeps the radio button from being selected by the user. A read-only `any-radio-group` makes\r\nevery radio button in it read-only.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "required",
           "type": "boolean",
           "complexType": {
@@ -26576,11 +26717,15 @@
       "encapsulation": "shadow",
       "tag": "any-radio-group",
       "readme": "# any-radio-group\r\n\r\n\r\n\r",
-      "docs": "",
+      "docs": "RadioGroup holds a set of `any-radio-button` children and keeps the selected value; it is the form\ncontrol (it submits the value under `name`) and its `disabled`, `readonly`, `required`, `invalid`\nand `helperText` apply to the whole group.",
       "docsTags": [
         {
           "name": "part",
           "text": "root - The radio group host."
+        },
+        {
+          "name": "part",
+          "text": "helper - Helper or error message below the radio buttons."
         }
       ],
       "usage": {},
@@ -26683,6 +26828,35 @@
           "setter": false
         },
         {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables every radio button of the group and leaves the group out of the form data.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "externalStyles",
           "type": "AnywhereStyle[]",
           "complexType": {
@@ -26713,6 +26887,58 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "helper-text",
+          "reflectToAttr": false,
+          "docs": "Helper or error message shown below the radio buttons.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "invalid",
+          "reflectToAttr": false,
+          "docs": "Marks the group as invalid and styles the helper text as an error.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -26777,6 +27003,64 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "Keeps the selection: the radio buttons cannot change the value.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "When present, a radio button must be selected (`aria-required`).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -26896,6 +27180,10 @@
         }
       ],
       "parts": [
+        {
+          "name": "helper",
+          "docs": "Helper or error message below the radio buttons."
+        },
         {
           "name": "root",
           "docs": "The radio group host."
@@ -45282,6 +45570,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/radio-button/radio-button-group-state/radio-button-group-state.tsx",
+      "encapsulation": "scoped",
+      "tag": "radio-button-group-state",
+      "readme": "# radio-button-group-state\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/radio-button/radio-button-mobile/radio-button-mobile.tsx",
       "encapsulation": "scoped",
       "tag": "radio-button-mobile",
@@ -47926,7 +48281,7 @@
       "path": "src/components/input-text/input-text-pt.ts"
     },
     "src/components/listbox/listbox-pt.ts::AnyListboxPassThroughOptions": {
-      "declaration": "export interface AnyListboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The optional header with filter/toggle-all. */\n  header?: PTSection;\n  /** The list element. */\n  list?: PTSection;\n  /**\n   * A list item (`role=\"option\"`). Its context state has `selected`, `disabled`\n   * and `focused` (the keyboard-active option).\n   */\n  item?: PTSection;\n  /** A group heading. */\n  group?: PTSection;\n  /** The empty message. */\n  empty?: PTSection;\n}",
+      "declaration": "export interface AnyListboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The optional header with filter/toggle-all. */\n  header?: PTSection;\n  /** The list element. */\n  list?: PTSection;\n  /**\n   * A list item (`role=\"option\"`). Its context state has `selected`, `disabled`\n   * and `focused` (the keyboard-active option).\n   */\n  item?: PTSection;\n  /** A group heading. */\n  group?: PTSection;\n  /** The empty message. */\n  empty?: PTSection;\n  /** Helper or error message below the list. */\n  helper?: PTSection;\n}",
       "docstring": "Pass Through options for the listbox.",
       "path": "src/components/listbox/listbox-pt.ts"
     },
@@ -47966,7 +48321,7 @@
       "path": "src/components/radio-button/radio-button-pt.ts"
     },
     "src/components/radio-group/radio-group-pt.ts::AnyRadioGroupPassThroughOptions": {
-      "declaration": "export interface AnyRadioGroupPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n}",
+      "declaration": "export interface AnyRadioGroupPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** Helper or error message below the radio buttons. */\n  helper?: PTSection;\n}",
       "docstring": "Pass Through options for the radio group.",
       "path": "src/components/radio-group/radio-group-pt.ts"
     },

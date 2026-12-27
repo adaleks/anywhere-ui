@@ -131,7 +131,7 @@
 
 .any-dropdown.any-invalid,
 .any-dropdown.any-invalid.any-state-focus {
-  border-color: var(--error-color, #dc3545);
+  border-color: var(--any-error, #e4677e);
 }
 .any-dropdown-helper {
   display: block;
@@ -141,7 +141,7 @@
   line-height: 1.3;
 }
 .any-dropdown-helper.any-invalid-helper {
-  color: var(--error-color, #dc3545);
+  color: var(--any-error, #e4677e);
 }
 
 // Mobile presentation (deviceMode). The label reaches the touch target through

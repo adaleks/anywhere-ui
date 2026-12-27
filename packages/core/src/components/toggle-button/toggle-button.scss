@@ -82,7 +82,7 @@
 }
 
 .any-togglebutton.any-invalid {
-  border-color: var(--error-color, #dc3545);
+  border-color: var(--any-error, #e4677e);
 }
 
 .any-togglebutton-sm {
@@ -116,7 +116,7 @@
 }
 
 .any-togglebutton-helper.any-invalid-helper {
-  color: var(--error-color, #dc3545);
+  color: var(--any-error, #e4677e);
 }
 
 :host(.any-unstyled) {

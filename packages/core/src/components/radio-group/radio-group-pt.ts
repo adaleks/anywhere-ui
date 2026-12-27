@@ -6,4 +6,6 @@ import type { PTOptions, PTSection } from "../../utils/pt";
 export interface AnyRadioGroupPassThroughOptions extends PTOptions {
   /** The component host. */
   root?: PTSection;
+  /** Helper or error message below the radio buttons. */
+  helper?: PTSection;
 }

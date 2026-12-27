@@ -10,6 +10,7 @@ import {
   Prop,
   State,
   Watch,
+  forceUpdate,
   h,
 } from "@stencil/core";
 
@@ -27,7 +28,12 @@ import {
 import { setFormValue } from "../../utils/helpers";
 
 /**
+ * RadioGroup holds a set of `any-radio-button` children and keeps the selected value; it is the form
+ * control (it submits the value under `name`) and its `disabled`, `readonly`, `required`, `invalid`
+ * and `helperText` apply to the whole group.
+ *
  * @part root - The radio group host.
+ * @part helper - Helper or error message below the radio buttons.
  */
 @Component({
   tag: "any-radio-group",
@@ -57,6 +63,21 @@ export class RadioGroup implements ComponentInterface {
    * The name of the control, which is submitted with the form data.
    */
   @Prop() name: string = this.inputId;
+
+  /** Disables every radio button of the group and leaves the group out of the form data. */
+  @Prop() disabled: boolean = false;
+
+  /** Keeps the selection: the radio buttons cannot change the value. */
+  @Prop() readonly: boolean = false;
+
+  /** When present, a radio button must be selected (`aria-required`). */
+  @Prop() required: boolean = false;
+
+  /** Marks the group as invalid and styles the helper text as an error. */
+  @Prop() invalid: boolean = false;
+
+  /** Helper or error message shown below the radio buttons. */
+  @Prop() helperText: string;
 
   /**
    * the value of the radio group.
@@ -121,6 +142,13 @@ export class RadioGroup implements ComponentInterface {
     });
   }
 
+  /** The radio buttons read the group's disabled and readonly state while they render. */
+  @Watch("disabled")
+  @Watch("readonly")
+  lockedChanged() {
+    for (const radio of this.getRadios()) forceUpdate(radio);
+  }
+
   @Watch("value")
   valueChanged(value: any | undefined) {
     this.setRadioTabindex(value);
@@ -149,6 +177,8 @@ export class RadioGroup implements ComponentInterface {
       styles: this.externalStyles,
     });
     this.setRadioTabindex(this.value);
+    // radio buttons that rendered before the group loaded have not seen its initial state
+    if (this.disabled || this.readonly) this.lockedChanged();
   }
 
   private setRadioTabindex = (value: any | undefined) => {
@@ -180,11 +210,12 @@ export class RadioGroup implements ComponentInterface {
 
   private onClick = (ev: Event) => {
     ev.preventDefault();
+    if (this.disabled || this.readonly) return;
 
     const selectedRadio =
       ev.target && (ev.target as HTMLElement).closest("any-radio-button");
 
-    if (selectedRadio) {
+    if (selectedRadio && !selectedRadio.readonly) {
       const currentValue = this.value;
       const newValue = selectedRadio.value;
       if (newValue !== currentValue && !selectedRadio.disabled) {
@@ -202,12 +233,25 @@ export class RadioGroup implements ComponentInterface {
       this.internals,
       name,
       this.value === null || this.value === undefined ? "" : String(this.value),
-      false
+      this.disabled
     );
     const rootPT = splitPT(
       getPT(
         "radio-group",
         "root",
+        this.pt,
+        {
+          props: this,
+          state: { value: this.value, deviceMode: this.resolvedDeviceMode },
+          instance: this,
+        },
+        config.get("pt", {})
+      )
+    );
+    const helperPT = splitPT(
+      getPT(
+        "radio-group",
+        "helper",
         this.pt,
         {
           props: this,
@@ -232,10 +276,27 @@ export class RadioGroup implements ComponentInterface {
         style={mergeStyles(this.anyStyle, rootPT.style)}
         role="radiogroup"
         aria-labelledby={label ? labelId : null}
+        aria-disabled={this.disabled ? "true" : undefined}
+        aria-readonly={this.readonly ? "true" : undefined}
+        aria-required={this.required ? "true" : undefined}
+        aria-invalid={this.invalid ? "true" : undefined}
+        // the helper text sits in the shadow root, which aria-describedby on the host cannot reach
+        aria-description={this.helperText || undefined}
         onClick={this.onClick}
         name={name}
       >
         <slot />
+        {this.helperText && (
+          <small
+            {...helperPT.attrs}
+            part={classNames("helper", helperPT.part)}
+            class={classNames("any-radio-group-helper", this.invalid && "any-invalid-helper", helperPT.class)}
+            style={helperPT.style}
+            aria-hidden="true"
+          >
+            {this.helperText}
+          </small>
+        )}
       </Host>
     );
   }
