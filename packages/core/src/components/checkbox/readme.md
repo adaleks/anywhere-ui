@@ -49,7 +49,17 @@ Checkbox is an extension to the standard checkbox element with theming.
 
 ### `inputFocus() => Promise<void>`
 
-Focuses on the checkbox element.
+<span style="color:red">**[DEPRECATED]**</span> Use `setFocus()`; this name is removed in 1.0.0.<br/><br/>Moves the focus to the checkbox.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Moves the focus to the checkbox.
 
 #### Returns
 

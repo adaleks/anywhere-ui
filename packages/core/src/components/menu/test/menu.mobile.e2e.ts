@@ -125,7 +125,7 @@ test.describe("any-menu mobile", () => {
 
   test("keyboard: ArrowRight opens, ArrowLeft and Escape return and focus the opener", async ({ page }) => {
     await setup(page);
-    await page.evaluate(() => (document.querySelector("#menu") as any).focusFirst());
+    await page.evaluate(() => (document.querySelector("#menu") as any).setFocus());
     await expect.poll(() => focusedText(page)).toBe("Open recent");
     await page.keyboard.press("ArrowDown");
     await expect.poll(() => focusedText(page)).toBe("Share");

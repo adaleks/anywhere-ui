@@ -150,6 +150,11 @@ export class AnyToast {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
+
+  /**
    * External styles adopted into this component's shadow root.
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
@@ -384,6 +389,7 @@ export class AnyToast {
           "any-toast-host",
           `any-toast-${this.position}`,
           this.isUnstyled && "any-unstyled",
+          this.styleClass,
           sections.root.class
         )}
         style={mergeStyles(

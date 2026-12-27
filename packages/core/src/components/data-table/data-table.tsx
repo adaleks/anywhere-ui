@@ -1393,7 +1393,7 @@ export class DataTable {
     const first = panel?.querySelector<any>("any-checkbox:not([disabled])") ?? panel?.querySelector<any>("any-checkbox");
     await first?.componentOnReady?.().catch(() => undefined);
     if (!overlay?.isOpen || overlay !== this.chooserOverlay) return;
-    if (first?.inputFocus) await first.inputFocus();
+    if (first?.setFocus) await first.setFocus();
     else panel?.focus();
   }
 
@@ -2310,13 +2310,13 @@ export class DataTable {
     await Promise.all(components.map(ready));
     if (!this.mobileSheet || !content.isConnected) return;
     const listbox = content.querySelector<any>("any-listbox");
-    if (listbox?.setListFocus) {
-      await listbox.setListFocus();
+    if (listbox?.setFocus) {
+      await listbox.setFocus();
       return;
     }
     const checkbox = content.querySelector<any>("any-checkbox:not([disabled])");
-    if (checkbox?.inputFocus) {
-      await checkbox.inputFocus();
+    if (checkbox?.setFocus) {
+      await checkbox.setFocus();
       return;
     }
     const day = content

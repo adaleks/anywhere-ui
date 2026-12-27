@@ -72,7 +72,7 @@ test.describe("any-chip", () => {
     // Removing a chip does not open the panel.
     await multiselect.getByRole("button", { name: "Remove Vue" }).click();
     await expect(multiselect.locator("any-chip")).toHaveCount(2);
-    expect(await page.evaluate(() => (document.querySelector("any-multiselect") as any).isOpened)).toBe(false);
+    expect(await page.evaluate(() => (document.querySelector("any-multiselect") as any).visible)).toBe(false);
 
     // Backspace in the focused field removes the last chip.
     await page.evaluate(() =>

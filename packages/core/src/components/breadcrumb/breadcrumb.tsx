@@ -218,7 +218,7 @@ export class AnyBreadcrumb {
 
   private readonly onSheetShow = (event: Event) => {
     event.stopPropagation();
-    this.sheetMenu?.focusFirst();
+    this.sheetMenu?.setFocus();
   };
 
   private renderSheet(hidden: MenuItem[], ptContext: any, globalPT: any) {

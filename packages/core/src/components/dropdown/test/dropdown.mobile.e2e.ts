@@ -52,7 +52,7 @@ const open = async (page: Page) => {
 
 const expectClosed = async (page: Page) => {
   await expect(sheetRoot(page)).toHaveCount(0);
-  await expect.poll(() => page.evaluate(() => (document.querySelector("#city") as any).isOpened)).toBe(false);
+  await expect.poll(() => page.evaluate(() => (document.querySelector("#city") as any).visible)).toBe(false);
 };
 
 /** A touch swipe over the sheet handle through the DevTools protocol. */

@@ -20,7 +20,7 @@ export class PopoverBasic {
 </any-popover>`,
     javascript: `const popover = document.querySelector("any-popover");
 
-popover.show();
+popover.open();
 popover.addEventListener("visibleChange", (event) => {
   console.log("popover visible:", event.detail);
 });`,

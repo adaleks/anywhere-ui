@@ -145,6 +145,16 @@ export class InputTextarea {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Inline style of the component.
+   */
+  @Prop() anyStyle: any = null;
+
+  /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
+
+  /**
    * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch
    * target and 16px text, which keeps iOS from zooming into the textarea),
    * `desktop` the theme sizes and `auto` follows the viewport and touch input.
@@ -273,12 +283,19 @@ export class InputTextarea {
     }
   }
 
+  /** Returns the native `<textarea>` element used under the hood. */
+  @Method()
+  getNativeElement(): Promise<HTMLTextAreaElement> {
+    return Promise.resolve(this.nativeInput!);
+  }
+
   /**
    * Returns the native `<textarea>` element used under the hood.
+   * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
    */
   @Method()
   getInputElement(): Promise<HTMLTextAreaElement> {
-    return Promise.resolve(this.nativeInput!);
+    return this.getNativeElement();
   }
 
   private getValue(): string {
@@ -353,8 +370,8 @@ export class InputTextarea {
         <div
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}
-          class={classNames("any-element", rootPT.class)}
-          style={rootPT.style}
+          class={classNames("any-element", this.styleClass, rootPT.class)}
+          style={mergeStyles(this.anyStyle, rootPT.style)}
         >
           <div
             {...wrapperPT.attrs}

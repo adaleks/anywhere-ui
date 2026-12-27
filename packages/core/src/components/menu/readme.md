@@ -49,6 +49,16 @@ Type: `Promise<void>`
 
 ### `focusFirst() => Promise<void>`
 
+<span style="color:red">**[DEPRECATED]**</span> Use `setFocus()`; this name is removed in 1.0.0.<br/><br/>Focuses the first enabled root item.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setFocus() => Promise<void>`
+
 Focuses the first enabled root item.
 
 #### Returns

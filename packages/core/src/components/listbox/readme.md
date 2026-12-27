@@ -50,6 +50,7 @@ list marks the selected option with a checkmark.
 | `scrollerHeight`      | `scroller-height`       | Max height of the content area in inline mode.                                                                                                                                                                                                                                                                                                       | `string`                          | `"200px"`                      |
 | `searchIcon`          | `search-icon`           | Icon class of the filter search input icon.                                                                                                                                                                                                                                                                                                          | `string`                          | `"fa-solid:search"`            |
 | `showToggleAll`       | `show-toggle-all`       | Whether header checkbox is shown in multiple mode.                                                                                                                                                                                                                                                                                                   | `boolean`                         | `true`                         |
+| `styleClass`          | `style-class`           | Style class of the component.                                                                                                                                                                                                                                                                                                                        | `any`                             | `null`                         |
 | `unstyled`            | `unstyled`              | Removes the default styles. Falls back to the global `unstyled` config.                                                                                                                                                                                                                                                                              | `boolean`                         | `undefined`                    |
 | `value`               | `value`                 | Value of the listbox.                                                                                                                                                                                                                                                                                                                                | `any`                             | `null`                         |
 | `virtualScroll`       | `virtual-scroll`        | When present, list virtual scroller is enabled.                                                                                                                                                                                                                                                                                                      | `boolean`                         | `false`                        |
@@ -74,9 +75,20 @@ Type: `Promise<void>`
 
 
 
-### `setListFocus() => Promise<void>`
+### `setFocus() => Promise<void>`
 
 Moves the focus to the list; the selected (or first enabled) option becomes
+the active one.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `setListFocus() => Promise<void>`
+
+<span style="color:red">**[DEPRECATED]**</span> Use `setFocus()`; this name is removed in 1.0.0.<br/><br/>Moves the focus to the list; the selected (or first enabled) option becomes
 the active one.
 
 #### Returns

@@ -613,8 +613,13 @@ export namespace Components {
         "externalStyles"?: AnywhereStyle[];
         /**
           * Returns the native `<button>` element inside the shadow root.
+          * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
          */
-        "getButtonRef": () => Promise<HTMLButtonElement>;
+        "getButtonRef": () => Promise<HTMLButtonElement | null>;
+        /**
+          * Returns the native `<button>` element inside the shadow root.
+         */
+        "getNativeElement": () => Promise<HTMLButtonElement | null>;
         /**
           * Name of the icon.
           * @default null
@@ -738,7 +743,8 @@ export namespace Components {
          */
         "indeterminate": boolean;
         /**
-          * Focuses on the checkbox element.
+          * Moves the focus to the checkbox.
+          * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
          */
         "inputFocus": () => Promise<void>;
         /**
@@ -781,6 +787,10 @@ export namespace Components {
           * @default false
          */
         "required": boolean;
+        /**
+          * Moves the focus to the checkbox.
+         */
+        "setFocus": () => Promise<void>;
         /**
           * Style class of the component.
           * @default null
@@ -1414,6 +1424,10 @@ export namespace Components {
          */
         "clear": () => Promise<void>;
         /**
+          * Closes the calendar.
+         */
+        "close": () => Promise<void>;
+        /**
           * Accessible label of the close button in the mobile sheet header.
           * @default "Close"
          */
@@ -1462,6 +1476,7 @@ export namespace Components {
         "helperText": string;
         /**
           * Closes the calendar.
+          * @deprecated Use `close()`; this name is removed in 1.0.0.
          */
         "hide": () => Promise<void>;
         /**
@@ -1505,6 +1520,10 @@ export namespace Components {
          */
         "numberOfMonths": number;
         /**
+          * Opens the calendar.
+         */
+        "open": () => Promise<void>;
+        /**
           * Input placeholder.
           * @default "Select a date"
          */
@@ -1536,6 +1555,7 @@ export namespace Components {
         "selectionMode": "single" | "range";
         /**
           * Opens the calendar.
+          * @deprecated Use `open()`; this name is removed in 1.0.0.
          */
         "show": () => Promise<void>;
         /**
@@ -1943,7 +1963,8 @@ export namespace Components {
          */
         "invalid": boolean;
         /**
-          * Controls overlay visibility.
+          * Whether the panel is open.
+          * @deprecated Use `visible`; this name is removed in 1.0.0.
           * @default false
          */
         "isOpened": boolean;
@@ -2007,6 +2028,11 @@ export namespace Components {
          */
         "showClear"?: boolean;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -2021,6 +2047,11 @@ export namespace Components {
           * @default false
          */
         "virtualScroll": boolean;
+        /**
+          * Whether the panel is open; `visibleChange` reports every change.
+          * @default false
+         */
+        "visible": boolean;
     }
     /**
      * InputNumber is a component for numeric input, allowing users to input numeric values.
@@ -2047,7 +2078,8 @@ export namespace Components {
          */
         "allowEmpty": boolean;
         /**
-          * Used to indicate that user input is required on an element before a form can be submitted.
+          * Sets `aria-required` on the input.
+          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
          */
         "anyAriaRequired": boolean;
         /**
@@ -2250,9 +2282,15 @@ export namespace Components {
         "anyTabIndex"?: number;
         /**
           * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+          * @deprecated Use `ariaLabelledBy`; this name is removed in 1.0.0.
           * @default null
          */
         "ariaLabeledBy"?: string;
+        /**
+          * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+          * @default null
+         */
+        "ariaLabelledBy"?: string;
         /**
           * If `true`, the input-switch is selected.
           * @default false
@@ -2337,9 +2375,15 @@ export namespace Components {
          */
         "aTitle": string;
         /**
-          * Used to indicate that user input is required on an element before a form can be submitted.
+          * Sets `aria-required` on the input.
+          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
          */
         "anyAriaRequired": boolean;
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
         /**
           * Specifies tab order of the element.
          */
@@ -2363,11 +2407,14 @@ export namespace Components {
          */
         "floatLabel": boolean;
         /**
-          * Retrieves a reference to the input element within the component.
-          * @returns The input element, or null if not found.
-          * @example const inputElement = await myComponent.getInputRef(); if (inputElement) {   // Do something with the input element   inputElement.focus(); }
+          * Returns the native `<input>` element.
+          * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
          */
         "getInputRef": () => Promise<HTMLInputElement | null>;
+        /**
+          * Returns the native `<input>` element (InputText has no shadow root, so it is a child).
+         */
+        "getNativeElement": () => Promise<HTMLInputElement | null>;
         /**
           * Helper or error message shown below the input.
          */
@@ -2450,6 +2497,11 @@ export namespace Components {
          */
         "size": number;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -2464,6 +2516,11 @@ export namespace Components {
      * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
      */
     interface AnyInputTextarea {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
         /**
           * When present, textarea size changes as being typed.
           * @default false
@@ -2494,8 +2551,13 @@ export namespace Components {
         "floatLabel": boolean;
         /**
           * Returns the native `<textarea>` element used under the hood.
+          * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
          */
         "getInputElement": () => Promise<HTMLTextAreaElement>;
+        /**
+          * Returns the native `<textarea>` element used under the hood.
+         */
+        "getNativeElement": () => Promise<HTMLTextAreaElement>;
         /**
           * Helper or error message shown below the textarea.
          */
@@ -2562,6 +2624,11 @@ export namespace Components {
           * @default false
          */
         "spellcheck": boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -2740,7 +2807,11 @@ export namespace Components {
         "setFilterInputFocus": () => Promise<void>;
         /**
           * Moves the focus to the list; the selected (or first enabled) option becomes the active one.
-          * @return
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Moves the focus to the list; the selected (or first enabled) option becomes the active one.
+          * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
          */
         "setListFocus": () => Promise<void>;
         /**
@@ -2748,6 +2819,11 @@ export namespace Components {
           * @default true
          */
         "showToggleAll": boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -2801,6 +2877,7 @@ export namespace Components {
         "externalStyles"?: AnywhereStyle[];
         /**
           * Focuses the first enabled root item.
+          * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
          */
         "focusFirst": () => Promise<void>;
         /**
@@ -2818,6 +2895,10 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyMenuPassThroughOptions;
+        /**
+          * Focuses the first enabled root item.
+         */
+        "setFocus": () => Promise<void>;
         /**
           * Style class of the menu.
           * @default null
@@ -2994,7 +3075,8 @@ export namespace Components {
          */
         "invalid": boolean;
         /**
-          * Controls overlay visibility.
+          * Whether the panel is open.
+          * @deprecated Use `visible`; this name is removed in 1.0.0.
           * @default false
          */
         "isOpened": boolean;
@@ -3068,6 +3150,11 @@ export namespace Components {
          */
         "showToggleAll": boolean;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -3082,6 +3169,11 @@ export namespace Components {
           * @default false
          */
         "virtualScroll": boolean;
+        /**
+          * Whether the panel is open; `visibleChange` reports every change.
+          * @default false
+         */
+        "visible": boolean;
     }
     /**
      * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
@@ -3095,6 +3187,11 @@ export namespace Components {
      * slotted element has the `autofocus` attribute (a search field, for example).
      */
     interface AnyOverlay {
+        /**
+          * Inline style of the panel (the sheet in mobile mode).
+          * @default null
+         */
+        "anyStyle": any;
         /**
           * Where the desktop panel is shown: `self` positions it next to the target inside the page, `body` lifts it into the browser's top layer (fixed to the viewport), so a scroll container such as a table cell or a dialog body does not clip it. The mobile sheet is always fixed.
           * @default "self"
@@ -3151,6 +3248,11 @@ export namespace Components {
           * Shows the close button in the mobile sheet header. By default only the full-screen presentation shows it; `false` hides it there too.
          */
         "showClose"?: boolean;
+        /**
+          * Style class of the panel (the sheet in mobile mode).
+          * @default null
+         */
+        "styleClass": any;
         /**
           * The target element to attach the dropdown to.
          */
@@ -3314,6 +3416,10 @@ export namespace Components {
          */
         "header": string;
         /**
+          * Opens the popover.
+         */
+        "open": () => Promise<void>;
+        /**
           * Preferred placement relative to the trigger.
           * @default "bottom-start"
          */
@@ -3325,6 +3431,7 @@ export namespace Components {
         "pt"?: AnyPopoverPassThroughOptions;
         /**
           * Opens the popover.
+          * @deprecated Use `open()`; this name is removed in 1.0.0.
          */
         "show": () => Promise<void>;
         /**
@@ -3523,9 +3630,19 @@ export namespace Components {
          */
         "allowEmptySelection": boolean;
         /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
           * Desktop or mobile presentation of the radio buttons in the group, which inherit it: `mobile` uses the touch sizes, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
          */
         "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
         /**
           * The name of the control, which is submitted with the form data.
           * @default this.inputId
@@ -3536,6 +3653,11 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyRadioGroupPassThroughOptions;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -3581,6 +3703,11 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyRippleEffectPassThroughOptions;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
         /**
           * Sets the type of ripple-effect: `bounded` starts at the pointer, `unbounded` from the parent's corner.
           * @default "bounded"
@@ -4116,6 +4243,11 @@ export namespace Components {
          */
         "show": (message: ToastMessage) => Promise<string>;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -4264,6 +4396,10 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
+          * Hides the tooltip (after `hideDelay`).
+         */
+        "close": () => Promise<void>;
+        /**
           * Plain text tooltip content.
           * @default null
          */
@@ -4288,7 +4424,8 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * Hides the tooltip.
+          * Hides the tooltip (after `hideDelay`).
+          * @deprecated Use `close()`; this name is removed in 1.0.0.
          */
         "hide": () => Promise<void>;
         /**
@@ -4296,6 +4433,10 @@ export namespace Components {
           * @default 0
          */
         "hideDelay": number;
+        /**
+          * Shows the tooltip (after `showDelay`).
+         */
+        "open": () => Promise<void>;
         /**
           * Preferred tooltip side.
           * @default "top"
@@ -4307,7 +4448,8 @@ export namespace Components {
          */
         "pt"?: AnyTooltipPassThroughOptions;
         /**
-          * Shows the tooltip.
+          * Shows the tooltip (after `showDelay`).
+          * @deprecated Use `open()`; this name is removed in 1.0.0.
          */
         "show": () => Promise<void>;
         /**
@@ -4442,6 +4584,11 @@ export namespace Components {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * Text of the placeholder shown when there are no items.
+          * @default "No Data"
+         */
+        "emptyMessage": string;
+        /**
           * Class name of the item element
           * @default null
          */
@@ -4467,8 +4614,8 @@ export namespace Components {
          */
         "lazy": boolean;
         /**
-          * Text for placeholder element if there is no data provided
-          * @default "No Data"
+          * Text of the placeholder shown when there are no items.
+          * @deprecated Use `emptyMessage`; this name is removed in 1.0.0.
          */
         "noDataText": string;
         /**
@@ -5956,6 +6103,7 @@ declare global {
     };
     interface HTMLAnyDropdownElementEventMap {
         "valueChange": DropdownChangeEvent;
+        "visibleChange": boolean;
         "aOnPanelShow": DropdownPanelEvent;
         "aOnPanelShowStart": DropdownPanelEvent;
         "aOnPanelHide": DropdownPanelEvent;
@@ -6149,6 +6297,7 @@ declare global {
     };
     interface HTMLAnyMultiselectElementEventMap {
         "valueChange": MultiSelectChangeEvent;
+        "visibleChange": boolean;
         "aOnPanelShow": MultiSelectPanelEvent;
         "aOnPanelShowStart": MultiSelectPanelEvent;
         "aOnPanelHide": MultiSelectPanelEvent;
@@ -10137,7 +10286,8 @@ declare namespace LocalJSX {
          */
         "invalid"?: boolean;
         /**
-          * Controls overlay visibility.
+          * Whether the panel is open.
+          * @deprecated Use `visible`; this name is removed in 1.0.0.
           * @default false
          */
         "isOpened"?: boolean;
@@ -10178,6 +10328,10 @@ declare namespace LocalJSX {
           * Callback to invoke when value of dropdown changes.
          */
         "onValueChange"?: (event: AnyDropdownCustomEvent<DropdownChangeEvent>) => void;
+        /**
+          * Emitted when the panel opens (`true`) or closes (`false`).
+         */
+        "onVisibleChange"?: (event: AnyDropdownCustomEvent<boolean>) => void;
         /**
           * Name of the label field of an option
           * @default "label"
@@ -10229,6 +10383,11 @@ declare namespace LocalJSX {
          */
         "showClear"?: boolean;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -10243,6 +10402,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "virtualScroll"?: boolean;
+        /**
+          * Whether the panel is open; `visibleChange` reports every change.
+          * @default false
+         */
+        "visible"?: boolean;
     }
     /**
      * InputNumber is a component for numeric input, allowing users to input numeric values.
@@ -10269,7 +10433,8 @@ declare namespace LocalJSX {
          */
         "allowEmpty"?: boolean;
         /**
-          * Used to indicate that user input is required on an element before a form can be submitted.
+          * Sets `aria-required` on the input.
+          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
          */
         "anyAriaRequired"?: boolean;
         /**
@@ -10492,9 +10657,15 @@ declare namespace LocalJSX {
         "anyTabIndex"?: number;
         /**
           * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+          * @deprecated Use `ariaLabelledBy`; this name is removed in 1.0.0.
           * @default null
          */
         "ariaLabeledBy"?: string;
+        /**
+          * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
+          * @default null
+         */
+        "ariaLabelledBy"?: string;
         /**
           * If `true`, the input-switch is selected.
           * @default false
@@ -10595,9 +10766,15 @@ declare namespace LocalJSX {
          */
         "aTitle"?: string;
         /**
-          * Used to indicate that user input is required on an element before a form can be submitted.
+          * Sets `aria-required` on the input.
+          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
          */
         "anyAriaRequired"?: boolean;
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
         /**
           * Specifies tab order of the element.
          */
@@ -10706,6 +10883,11 @@ declare namespace LocalJSX {
          */
         "size"?: number;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -10720,6 +10902,11 @@ declare namespace LocalJSX {
      * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
      */
     interface AnyInputTextarea {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
         /**
           * When present, textarea size changes as being typed.
           * @default false
@@ -10826,6 +11013,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "spellcheck"?: boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -11010,6 +11202,11 @@ declare namespace LocalJSX {
           * @default true
          */
         "showToggleAll"?: boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -11256,7 +11453,8 @@ declare namespace LocalJSX {
          */
         "invalid"?: boolean;
         /**
-          * Controls overlay visibility.
+          * Whether the panel is open.
+          * @deprecated Use `visible`; this name is removed in 1.0.0.
           * @default false
          */
         "isOpened"?: boolean;
@@ -11297,6 +11495,10 @@ declare namespace LocalJSX {
           * Callback to invoke when value of dropdown changes
          */
         "onValueChange"?: (event: AnyMultiselectCustomEvent<MultiSelectChangeEvent>) => void;
+        /**
+          * Emitted when the panel opens (`true`) or closes (`false`).
+         */
+        "onVisibleChange"?: (event: AnyMultiselectCustomEvent<boolean>) => void;
         /**
           * Name of the options field of an option group.
           * @default "items"
@@ -11358,6 +11560,11 @@ declare namespace LocalJSX {
          */
         "showToggleAll"?: boolean;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -11372,6 +11579,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "virtualScroll"?: boolean;
+        /**
+          * Whether the panel is open; `visibleChange` reports every change.
+          * @default false
+         */
+        "visible"?: boolean;
     }
     /**
      * Overlay panel used by Dropdown, MultiSelect, AutoComplete, DatePicker and the
@@ -11385,6 +11597,11 @@ declare namespace LocalJSX {
      * slotted element has the `autofocus` attribute (a search field, for example).
      */
     interface AnyOverlay {
+        /**
+          * Inline style of the panel (the sheet in mobile mode).
+          * @default null
+         */
+        "anyStyle"?: any;
         /**
           * Where the desktop panel is shown: `self` positions it next to the target inside the page, `body` lifts it into the browser's top layer (fixed to the viewport), so a scroll container such as a table cell or a dialog body does not clip it. The mobile sheet is always fixed.
           * @default "self"
@@ -11461,6 +11678,11 @@ declare namespace LocalJSX {
           * Shows the close button in the mobile sheet header. By default only the full-screen presentation shows it; `false` hides it there too.
          */
         "showClose"?: boolean;
+        /**
+          * Style class of the panel (the sheet in mobile mode).
+          * @default null
+         */
+        "styleClass"?: any;
         /**
           * The target element to attach the dropdown to.
          */
@@ -11845,6 +12067,11 @@ declare namespace LocalJSX {
          */
         "allowEmptySelection"?: boolean;
         /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
           * Desktop or mobile presentation of the radio buttons in the group, which inherit it: `mobile` uses the touch sizes, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
          */
         "deviceMode"?: DeviceMode;
@@ -11852,6 +12079,11 @@ declare namespace LocalJSX {
           * If `true`, the user cannot interact with the element.
          */
         "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -11870,6 +12102,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "pt"?: AnyRadioGroupPassThroughOptions;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -11915,6 +12152,11 @@ declare namespace LocalJSX {
           * @default null
          */
         "pt"?: AnyRippleEffectPassThroughOptions;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
         /**
           * Sets the type of ripple-effect: `bounded` starts at the pointer, `unbounded` from the parent's corner.
           * @default "bounded"
@@ -12479,6 +12721,11 @@ declare namespace LocalJSX {
          */
         "pt"?: AnyToastPassThroughOptions;
         /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: any;
+        /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
          */
@@ -12839,6 +13086,11 @@ declare namespace LocalJSX {
          */
         "deviceMode"?: DeviceMode;
         /**
+          * Text of the placeholder shown when there are no items.
+          * @default "No Data"
+         */
+        "emptyMessage"?: string;
+        /**
           * Class name of the item element
           * @default null
          */
@@ -12864,8 +13116,8 @@ declare namespace LocalJSX {
          */
         "lazy"?: boolean;
         /**
-          * Text for placeholder element if there is no data provided
-          * @default "No Data"
+          * Text of the placeholder shown when there are no items.
+          * @deprecated Use `emptyMessage`; this name is removed in 1.0.0.
          */
         "noDataText"?: string;
         /**
@@ -14147,6 +14399,7 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
     }
     interface AnyDropdownAttributes {
+        "visible": boolean;
         "isOpened": boolean;
         "optionLabel": string;
         "inputId": string;
@@ -14162,6 +14415,7 @@ declare namespace LocalJSX {
         "anyTabIndex": number;
         "anyStyle": string;
         "unstyled": boolean;
+        "styleClass": string;
         "deviceMode": DeviceMode;
         "header": string;
         "closeLabel": string;
@@ -14238,6 +14492,7 @@ declare namespace LocalJSX {
         "trueValue": string;
         "falseValue": string;
         "anyTabIndex": number;
+        "ariaLabelledBy": string;
         "ariaLabeledBy": string;
         "unstyled": boolean;
         "deviceMode": DeviceMode;
@@ -14258,6 +14513,8 @@ declare namespace LocalJSX {
         "inputStyle": string;
         "inputClass": string;
         "unstyled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
         "size": number;
         "maxlength": number;
         "anyTabIndex": string;
@@ -14288,6 +14545,8 @@ declare namespace LocalJSX {
         "autocapitalize": string;
         "inputWrapperClass": string;
         "unstyled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
         "deviceMode": DeviceMode;
         "value": string | null;
     }
@@ -14299,6 +14558,7 @@ declare namespace LocalJSX {
         "value": string;
         "anyStyle": string;
         "unstyled": boolean;
+        "styleClass": string;
         "deviceMode": DeviceMode;
         "ariaLabel": string;
         "listStyle": string;
@@ -14343,9 +14603,11 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
     }
     interface AnyMultiselectAttributes {
+        "visible": boolean;
         "isOpened": boolean;
         "anyStyle": string;
         "unstyled": boolean;
+        "styleClass": string;
         "deviceMode": DeviceMode;
         "header": string;
         "closeLabel": string;
@@ -14391,6 +14653,8 @@ declare namespace LocalJSX {
         "closeLabel": string;
         "showClose": boolean;
         "unstyled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
         "appendTo": "self" | "body";
     }
     interface AnyPaginatorAttributes {
@@ -14459,6 +14723,8 @@ declare namespace LocalJSX {
         "name": string;
         "value": string;
         "unstyled": boolean;
+        "anyStyle": string;
+        "styleClass": string;
         "deviceMode": DeviceMode;
     }
     interface AnyRippleEffectAttributes {
@@ -14466,6 +14732,7 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
         "anyStyle": string;
         "unstyled": boolean;
+        "styleClass": string;
     }
     interface AnySelectButtonAttributes {
         "optionLabel": string;
@@ -14569,6 +14836,7 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
         "anyStyle": string;
         "unstyled": boolean;
+        "styleClass": string;
     }
     interface AnyToggleButtonAttributes {
         "checked": boolean;
@@ -14628,6 +14896,7 @@ declare namespace LocalJSX {
         "styleClass": string;
         "itemTag": string;
         "contentElemTag": string;
+        "emptyMessage": string;
         "noDataText": string;
         "delay": number;
         "contentElemClass": string;

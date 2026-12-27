@@ -15,7 +15,8 @@ functionality.
 | Property            | Attribute             | Description                                                                                                                                                                                                                                                                                                   | Type                              | Default                              |
 | ------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------ |
 | `aTitle`            | `a-title`             | Title text of the input text.                                                                                                                                                                                                                                                                                 | `string`                          | `undefined`                          |
-| `anyAriaRequired`   | `any-aria-required`   | Used to indicate that user input is required on an element before a form can be submitted.                                                                                                                                                                                                                    | `boolean`                         | `undefined`                          |
+| `anyAriaRequired`   | `any-aria-required`   | <span style="color:red">**[DEPRECATED]**</span> Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.<br/><br/>Sets `aria-required` on the input.                                                                                       | `boolean`                         | `undefined`                          |
+| `anyStyle`          | `any-style`           | Inline style of the component.                                                                                                                                                                                                                                                                                | `any`                             | `null`                               |
 | `anyTabIndex`       | `any-tab-index`       | Specifies tab order of the element.                                                                                                                                                                                                                                                                           | `string`                          | `undefined`                          |
 | `autocomplete`      | `autocomplete`        | Used to define a string that autocomplete attribute the current element.                                                                                                                                                                                                                                      | `string`                          | `undefined`                          |
 | `deviceMode`        | `device-mode`         | Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text, which keeps iOS from zooming into the input), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config. | `"auto" \| "desktop" \| "mobile"` | `undefined`                          |
@@ -38,6 +39,7 @@ functionality.
 | `required`          | `required`            | When present, it specifies that an input field is required.                                                                                                                                                                                                                                                   | `boolean`                         | `undefined`                          |
 | `rightIconClass`    | `right-icon-class`    | The class of right icon wrapper element                                                                                                                                                                                                                                                                       | `string`                          | `null`                               |
 | `size`              | `size`                | Size of the input field.                                                                                                                                                                                                                                                                                      | `number`                          | `undefined`                          |
+| `styleClass`        | `style-class`         | Style class of the component.                                                                                                                                                                                                                                                                                 | `any`                             | `null`                               |
 | `unstyled`          | `unstyled`            | Removes the default styles. Falls back to the global `unstyled` config.                                                                                                                                                                                                                                       | `boolean`                         | `undefined`                          |
 | `value`             | `value`               | Value of the input text                                                                                                                                                                                                                                                                                       | `string`                          | `null`                               |
 
@@ -53,13 +55,23 @@ functionality.
 
 ### `getInputRef() => Promise<HTMLInputElement | null>`
 
-Retrieves a reference to the input element within the component.
+<span style="color:red">**[DEPRECATED]**</span> Use `getNativeElement()`; this name is removed in 1.0.0.<br/><br/>Returns the native `<input>` element.
 
 #### Returns
 
 Type: `Promise<HTMLInputElement>`
 
-The input element, or null if not found.
+
+
+### `getNativeElement() => Promise<HTMLInputElement | null>`
+
+Returns the native `<input>` element (InputText has no shadow root, so it is a child).
+
+#### Returns
+
+Type: `Promise<HTMLInputElement>`
+
+
 
 
 ## Slots

@@ -102,6 +102,11 @@ export class RippleEffect {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
+
+  /**
    * External styles adopted into this component's shadow root.
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
@@ -312,6 +317,7 @@ export class RippleEffect {
         class={classNames(
           "any-ripple any-element",
           this.isUnstyled && "any-unstyled",
+          this.styleClass,
           rootPT.class
         )}
         style={mergeStyles(this.anyStyle, rootPT.style)}

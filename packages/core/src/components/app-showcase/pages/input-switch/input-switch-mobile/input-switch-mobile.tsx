@@ -23,7 +23,7 @@ export class InputSwitchMobile {
   <any-input-switch
     id="wifi"
     input-id="wifi-input"
-    aria-labeled-by="wifi-label"
+    aria-labelled-by="wifi-label"
     checked="true"
   ></any-input-switch>
 </div>
@@ -66,7 +66,7 @@ wifi.addEventListener("valueChange", (event) => {
                   </label>
                   <any-input-switch
                     inputId={`wifi-input-${mode}`}
-                    ariaLabeledBy={`wifi-label-${mode}`}
+                    ariaLabelledBy={`wifi-label-${mode}`}
                     checked={this.wifi}
                     onValueChange={(event) => (this.wifi = !!event.detail?.checked)}
                   ></any-input-switch>
@@ -80,7 +80,7 @@ wifi.addEventListener("valueChange", (event) => {
                   </label>
                   <any-input-switch
                     inputId={`roaming-input-${mode}`}
-                    ariaLabeledBy={`roaming-label-${mode}`}
+                    ariaLabelledBy={`roaming-label-${mode}`}
                     disabled={true}
                   ></any-input-switch>
                 </div>

@@ -30,7 +30,7 @@ npm install @anywhere-ui/core
 - Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
 - Form-associated controls that submit with `FormData`
 - Shared overlay engine with automatic positioning, flip and open/close animations
-- Controlled overlays with `isOpened`/`visible` state plus `open()` and `close()` methods
+- Controlled overlays with `visible` state (`visibleChange`) plus `open()` and `close()` methods
 - Inputs themed through `--inputBgColor`, `--inputBorder`, `--inputPadding`, `--inputFocusBorderColor` and `--inputIconColor`
 - Accessible overlays with focus handling, Escape dismissal and scroll locking
 - Theming through CSS variables
@@ -105,7 +105,7 @@ overlays use the common overlay foundation.
 
 ### Controlled overlays
 
-Dropdown and MultiSelect expose a controlled `isOpened` property and `open()` / `close()` methods:
+Dropdown and MultiSelect expose a controlled `visible` property (with `visibleChange`) and `open()` / `close()` methods:
 
 ```html
 <any-dropdown id="framework" placeholder="Select a framework"></any-dropdown>
@@ -209,6 +209,35 @@ the same detail, after the new ones and are marked `@deprecated`; 1.0.0 removes 
 
 In the framework bindings the new names follow the usual pattern (`onAOnRowClick` in React and
 Svelte, `@a-on-row-click` in Vue templates, `(aOnRowClick)` in Angular).
+
+## Props and methods
+
+The members follow the same names in every component:
+
+- a surface opens and closes with `open()` and `close()` (Dialog, Drawer, Popover, DatePicker,
+  Dropdown, MultiSelect, Tooltip; the first four also `toggle()`), and its state is `visible` with
+  `visibleChange` (all of them but Tooltip, which follows the hover and the focus);
+- `setFocus()` moves the focus into the component;
+- `getNativeElement()` returns the native element inside it (`<button>`, `<input>`, `<textarea>`);
+- `anyStyle`, `styleClass`, `pt`, `unstyled`, `externalStyles` and `deviceMode` exist on every
+  component. InputText, InputTextarea, InputNumber and VirtualScroller render without a shadow root
+  for now, so the page's CSS reaches them and they have no `externalStyles` yet.
+
+0.13.0 renamed the members that did not. The old names still work (they forward to the new ones)
+and are marked `@deprecated`; 1.0.0 removes them.
+
+| Component | Old name (deprecated) | New name |
+| --------- | --------------------- | -------- |
+| DatePicker, Tooltip | `show()`, `hide()` | `open()`, `close()` |
+| Popover | `show()` | `open()` |
+| Dropdown, MultiSelect | `isOpened` | `visible` (new `visibleChange` event) |
+| Checkbox, Listbox, Menu | `inputFocus()`, `setListFocus()`, `focusFirst()` | `setFocus()` |
+| Button, InputText, InputTextarea | `getButtonRef()`, `getInputRef()`, `getInputElement()` | `getNativeElement()` |
+| InputSwitch | `ariaLabeledBy` | `ariaLabelledBy` |
+| InputText, InputNumber | `anyAriaRequired` | `required` (it sets `aria-required` too) |
+| VirtualScroller | `noDataText` | `emptyMessage` |
+
+`toast.show()` keeps its name: it adds a message, it does not open a surface.
 
 ## Global configuration
 

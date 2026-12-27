@@ -33,7 +33,7 @@ The **Binding** select in the toolbar switches between the ways a chapter can se
 (React: wrappers or `?native` tags; Angular: standalone or `?ngmodule`); each choice reloads the same
 section with its query.
 
-Props a component changes itself (`mutable` in the API: `value`, `visible`, `isOpened`,
+Props a component changes itself (`mutable` in the API: `value`, `visible`, `checked`,
 `activeIndex`, …) are read back from the element before every render, like an application that
 listens to the component's events, so a framework that re-applies props on each render (React)
 never resets them. An inspector edit is the only thing that pushes a new value.

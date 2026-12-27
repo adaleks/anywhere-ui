@@ -40,7 +40,7 @@ export const generateExampleApi = async () => {
         default: prop.default ?? null,
         optional: !!prop.optional,
         values: (prop.values || []).map((value) => value.type),
-        // Mutable props are state the component changes itself (isOpened,
+        // Mutable props are state the component changes itself (value,
         // visible, activeIndex, …); the playground mirrors them from the element.
         mutable: !!prop.mutable,
       })),

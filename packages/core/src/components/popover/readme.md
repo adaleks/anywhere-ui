@@ -54,9 +54,19 @@ Type: `Promise<void>`
 
 
 
-### `show() => Promise<void>`
+### `open() => Promise<void>`
 
 Opens the popover.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `show() => Promise<void>`
+
+<span style="color:red">**[DEPRECATED]**</span> Use `open()`; this name is removed in 1.0.0.<br/><br/>Opens the popover.
 
 #### Returns
 

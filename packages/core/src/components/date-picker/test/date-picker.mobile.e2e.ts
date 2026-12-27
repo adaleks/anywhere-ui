@@ -207,7 +207,7 @@ test.describe("any-date-picker mobile", () => {
   test("disabled and readonly block opening from every entry point", async ({ page }) => {
     await setup(page, "disabled");
     await input(page).tap({ force: true });
-    await page.evaluate(() => (document.querySelector("#date") as any).show());
+    await page.evaluate(() => (document.querySelector("#date") as any).open());
     await page.waitForTimeout(300);
     await expect(sheetRoot(page)).toHaveCount(0);
 

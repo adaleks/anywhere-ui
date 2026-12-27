@@ -313,12 +313,19 @@ export class AnyCheckbox {
     }
   }
 
+  /** Moves the focus to the checkbox. */
+  @Method()
+  async setFocus() {
+    this.checkbox.focus();
+  }
+
   /**
-   * Focuses on the checkbox element.
+   * Moves the focus to the checkbox.
+   * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
    */
   @Method()
   async inputFocus() {
-    this.checkbox.focus();
+    return this.setFocus();
   }
 
   render() {

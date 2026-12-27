@@ -276,7 +276,7 @@ export class DatePicker {
     () => this.deviceMode,
     (mode) => {
       // A presentation change closes an open calendar.
-      if (mode !== this.resolvedDeviceMode) this.close();
+      if (mode !== this.resolvedDeviceMode) this.closePanel();
       this.resolvedDeviceMode = mode;
     },
     () => this.element
@@ -376,7 +376,7 @@ export class DatePicker {
   private onDocumentPointerDown = (event: PointerEvent) => {
     if (!this.visible) return;
     if (!event.composedPath().includes(this.element)) {
-      this.close();
+      this.closePanel();
     }
   };
 
@@ -400,7 +400,7 @@ export class DatePicker {
   @Watch("disabled")
   @Watch("readonly")
   protected disabledChanged() {
-    if (this.disabled || this.readonly) this.close();
+    if (this.disabled || this.readonly) this.closePanel();
   }
 
   @Watch("value")
@@ -416,7 +416,7 @@ export class DatePicker {
 
   /** Opens the calendar. */
   @Method()
-  async show() {
+  async open() {
     if (this.disabled || this.readonly || this.inline || this.visible) return;
     this.visible = true;
     this.viewMode = this.initialViewMode();
@@ -430,16 +430,34 @@ export class DatePicker {
 
   /** Closes the calendar. */
   @Method()
-  async hide() {
-    this.close();
+  async close() {
+    this.closePanel();
   }
 
   /** Toggles the calendar. */
   @Method()
   async toggle() {
     if (this.disabled || this.readonly || this.inline) return;
-    if (this.visible) this.close();
-    else await this.show();
+    if (this.visible) this.closePanel();
+    else await this.open();
+  }
+
+  /**
+   * Opens the calendar.
+   * @deprecated Use `open()`; this name is removed in 1.0.0.
+   */
+  @Method()
+  async show() {
+    return this.open();
+  }
+
+  /**
+   * Closes the calendar.
+   * @deprecated Use `close()`; this name is removed in 1.0.0.
+   */
+  @Method()
+  async hide() {
+    return this.close();
   }
 
   /** Clears the selected value. */
@@ -453,7 +471,7 @@ export class DatePicker {
     this.valueChange.emit(this.value);
   }
 
-  private close() {
+  private closePanel() {
     if (this.inline || !this.visible) return;
     this.visible = false;
     this.removeDocumentListener();
@@ -525,7 +543,7 @@ export class DatePicker {
       this.value = selected;
       this.ensureVisible(day);
       this.valueChange.emit(this.value);
-      this.close();
+      this.closePanel();
       return;
     }
 
@@ -546,7 +564,7 @@ export class DatePicker {
     this.value = range;
     this.ensureVisible(day);
     this.valueChange.emit(this.value);
-    this.close();
+    this.closePanel();
   }
 
   private selectGranularity(date: Date) {
@@ -558,7 +576,7 @@ export class DatePicker {
     this.viewDate = day;
     this.focusedDate = day;
     this.valueChange.emit(this.value);
-    this.close();
+    this.closePanel();
   }
 
   private applyTime(hour: number, minute: number) {
@@ -625,7 +643,7 @@ export class DatePicker {
     this.viewDate = start;
     this.focusedDate = start;
     this.valueChange.emit(this.value);
-    this.close();
+    this.closePanel();
   }
 
   private selectToday() {
@@ -976,7 +994,7 @@ export class DatePicker {
   }
 
   private closeFromPanel() {
-    this.close();
+    this.closePanel();
     (this.element.shadowRoot?.querySelector(".any-date-picker-input") as HTMLElement)?.focus();
   }
 
@@ -1636,11 +1654,11 @@ export class DatePicker {
               if (event.key === "Escape" && this.visible) {
                 // Handled: an editor around the picker must not cancel too.
                 event.preventDefault();
-                this.close();
+                this.closePanel();
               }
               if (event.key === "Enter" || event.key === "ArrowDown") {
                 event.preventDefault();
-                this.show();
+                this.open();
               }
             }}
           />
@@ -1691,7 +1709,7 @@ export class DatePicker {
             closeLabel={this.closeLabel}
             pt={this.isMobile ? this.sheetPT() : undefined}
             unstyled={this.isMobile ? this.isUnstyled : undefined}
-            onAOnDismiss={() => this.close()}
+            onAOnDismiss={() => this.closePanel()}
             onAOnShowStart={this.onOverlayShow}
             onAOnShow={this.onOverlayShow}
           >

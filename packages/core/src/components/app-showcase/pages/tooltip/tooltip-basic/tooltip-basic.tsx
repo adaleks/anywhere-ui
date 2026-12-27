@@ -22,8 +22,8 @@ export class TooltipBasic {
 </any-tooltip>`,
     javascript: `const tooltip = document.querySelector("any-tooltip");
 
-tooltip.show();
-tooltip.hide();`,
+tooltip.open();
+tooltip.close();`,
   };
 
   render() {

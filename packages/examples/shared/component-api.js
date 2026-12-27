@@ -3510,6 +3510,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
         "name": "unstyled",
         "type": "boolean",
         "default": "undefined",
@@ -3538,6 +3548,16 @@ export const COMPONENT_API = {
           "boolean"
         ],
         "mutable": false
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": true
       }
     ],
     "events": [
@@ -3548,7 +3568,8 @@ export const COMPONENT_API = {
       "aOnPanelHideStart",
       "aOnPanelShow",
       "aOnPanelShowStart",
-      "valueChange"
+      "valueChange",
+      "visibleChange"
     ]
   },
   "any-input-number": {
@@ -4061,6 +4082,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "ariaLabelledBy",
+        "type": "string",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "checked",
         "type": "boolean",
         "default": "false",
@@ -4238,6 +4269,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
         ],
         "mutable": false
       },
@@ -4464,6 +4505,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
         "name": "unstyled",
         "type": "boolean",
         "default": "undefined",
@@ -4490,6 +4541,16 @@ export const COMPONENT_API = {
   },
   "any-input-textarea": {
     "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
       {
         "name": "autoResize",
         "type": "boolean",
@@ -4669,6 +4730,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
         ],
         "mutable": false
       },
@@ -5024,6 +5095,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
         ],
         "mutable": false
       },
@@ -5627,6 +5708,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
         "name": "unstyled",
         "type": "boolean",
         "default": "undefined",
@@ -5655,6 +5746,16 @@ export const COMPONENT_API = {
           "boolean"
         ],
         "mutable": false
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": true
       }
     ],
     "events": [
@@ -5665,11 +5766,22 @@ export const COMPONENT_API = {
       "aOnPanelHideStart",
       "aOnPanelShow",
       "aOnPanelShowStart",
-      "valueChange"
+      "valueChange",
+      "visibleChange"
     ]
   },
   "any-overlay": {
     "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
       {
         "name": "appendTo",
         "type": "\"body\" | \"self\"",
@@ -5791,6 +5903,16 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
         ],
         "mutable": false
       },
@@ -6526,6 +6648,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
         "name": "deviceMode",
         "type": "\"auto\" | \"desktop\" | \"mobile\"",
         "default": null,
@@ -6534,6 +6666,16 @@ export const COMPONENT_API = {
           "string",
           "string",
           "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
         ],
         "mutable": false
       },
@@ -6554,6 +6696,16 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "AnyRadioGroupPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
         ],
         "mutable": false
       },
@@ -6623,6 +6775,16 @@ export const COMPONENT_API = {
         "optional": true,
         "values": [
           "AnyRippleEffectPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
         ],
         "mutable": false
       },
@@ -7639,6 +7801,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "styleClass",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
         "name": "unstyled",
         "type": "boolean",
         "default": "undefined",
@@ -8257,6 +8429,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "emptyMessage",
+        "type": "string",
+        "default": "\"No Data\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "itemElemClass",
         "type": "string",
         "default": "null",
@@ -8309,7 +8491,7 @@ export const COMPONENT_API = {
       {
         "name": "noDataText",
         "type": "string",
-        "default": "\"No Data\"",
+        "default": null,
         "optional": false,
         "values": [
           "string"

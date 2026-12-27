@@ -552,6 +552,7 @@ export const AnyDrawer: StencilVueComponent<JSX.AnyDrawer> = /*@__PURE__*/ defin
 
 
 export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDropdown, JSX.AnyDropdown["value"]>('any-dropdown', defineAnyDropdown, [
+  'visible',
   'isOpened',
   'options',
   'optionLabel',
@@ -569,6 +570,7 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'anyStyle',
   'pt',
   'unstyled',
+  'styleClass',
   'externalStyles',
   'deviceMode',
   'header',
@@ -585,6 +587,7 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'virtualScroll',
   'appendTo',
   'valueChange',
+  'visibleChange',
   'aOnPanelShow',
   'aOnPanelShowStart',
   'aOnPanelHide',
@@ -594,6 +597,7 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'aOnClick'
 ], [
   'valueChange',
+  'visibleChange',
   'aOnPanelShow',
   'aOnPanelShowStart',
   'aOnPanelHide',
@@ -681,6 +685,7 @@ export const AnyInputSwitch: StencilVueComponent<JSX.AnyInputSwitch, JSX.AnyInpu
   'trueValue',
   'falseValue',
   'anyTabIndex',
+  'ariaLabelledBy',
   'ariaLabeledBy',
   'pt',
   'unstyled',
@@ -714,6 +719,8 @@ export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputTex
   'inputClass',
   'pt',
   'unstyled',
+  'anyStyle',
+  'styleClass',
   'size',
   'maxlength',
   'anyTabIndex',
@@ -751,6 +758,8 @@ export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.Any
   'inputWrapperClass',
   'pt',
   'unstyled',
+  'anyStyle',
+  'styleClass',
   'deviceMode',
   'value',
   'aOnBlur',
@@ -778,6 +787,7 @@ export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["val
   'anyStyle',
   'pt',
   'unstyled',
+  'styleClass',
   'externalStyles',
   'deviceMode',
   'ariaLabel',
@@ -845,10 +855,12 @@ export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ def
 
 
 export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]>('any-multiselect', defineAnyMultiselect, [
+  'visible',
   'isOpened',
   'anyStyle',
   'pt',
   'unstyled',
+  'styleClass',
   'externalStyles',
   'deviceMode',
   'header',
@@ -883,6 +895,7 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
   'showClear',
   'display',
   'valueChange',
+  'visibleChange',
   'aOnPanelShow',
   'aOnPanelShowStart',
   'aOnPanelHide',
@@ -892,6 +905,7 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
   'aOnClick'
 ], [
   'valueChange',
+  'visibleChange',
   'aOnPanelShow',
   'aOnPanelShowStart',
   'aOnPanelHide',
@@ -1006,6 +1020,9 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
   'value',
   'pt',
   'unstyled',
+  'anyStyle',
+  'styleClass',
+  'externalStyles',
   'deviceMode',
   'valueChange'
 ], [
@@ -1020,6 +1037,7 @@ export const AnyRippleEffect: StencilVueComponent<JSX.AnyRippleEffect> = /*@__PU
   'anyStyle',
   'pt',
   'unstyled',
+  'styleClass',
   'externalStyles'
 ]);
 
@@ -1163,6 +1181,7 @@ export const AnyToast: StencilVueComponent<JSX.AnyToast> = /*@__PURE__*/ defineC
   'anyStyle',
   'pt',
   'unstyled',
+  'styleClass',
   'externalStyles'
 ]);
 
@@ -1267,6 +1286,7 @@ export const AnyVirtualScroller: StencilVueComponent<JSX.AnyVirtualScroller> = /
   'styleClass',
   'itemTag',
   'contentElemTag',
+  'emptyMessage',
   'noDataText',
   'delay',
   'contentElemClass',

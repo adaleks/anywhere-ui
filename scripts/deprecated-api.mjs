@@ -39,3 +39,22 @@ export const DEPRECATED_PARTS = {
   "ripple-effect": { "any-ink": "ink" },
   "tab-view": { "any-ink": "ink" },
 };
+
+// The props and methods #394 renamed (the value is the new name): the old member still
+// works (it forwards to the new one) and is marked @deprecated until 1.0.0 removes it (#386).
+export const DEPRECATED_MEMBERS = {
+  button: { getButtonRef: "getNativeElement" },
+  checkbox: { inputFocus: "setFocus" },
+  "date-picker": { show: "open", hide: "close" },
+  dropdown: { isOpened: "visible" },
+  "input-number": { anyAriaRequired: "required" },
+  "input-switch": { ariaLabeledBy: "ariaLabelledBy" },
+  "input-text": { getInputRef: "getNativeElement", anyAriaRequired: "required" },
+  "input-textarea": { getInputElement: "getNativeElement" },
+  listbox: { setListFocus: "setFocus" },
+  menu: { focusFirst: "setFocus" },
+  multiselect: { isOpened: "visible" },
+  popover: { show: "open" },
+  tooltip: { show: "open", hide: "close" },
+  "virtual-scroller": { noDataText: "emptyMessage" },
+};

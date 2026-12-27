@@ -203,8 +203,17 @@ export class AnyButton {
 
   /** Returns the native `<button>` element inside the shadow root. */
   @Method()
-  async getButtonRef() {
+  async getNativeElement(): Promise<HTMLButtonElement | null> {
     return this.element.shadowRoot.querySelector("button");
+  }
+
+  /**
+   * Returns the native `<button>` element inside the shadow root.
+   * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
+   */
+  @Method()
+  async getButtonRef(): Promise<HTMLButtonElement | null> {
+    return this.getNativeElement();
   }
 
   /**

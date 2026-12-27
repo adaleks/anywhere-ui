@@ -374,6 +374,7 @@ export const AnyDrawer: StencilReactComponent<AnyDrawerElement, AnyDrawerEvents,
 
 export type AnyDropdownEvents = {
   onValueChange: EventName<AnyDropdownCustomEvent<DropdownChangeEvent>>,
+  onVisibleChange: EventName<AnyDropdownCustomEvent<boolean>>,
   onAOnPanelShow: EventName<AnyDropdownCustomEvent<DropdownPanelEvent>>,
   onAOnPanelShowStart: EventName<AnyDropdownCustomEvent<DropdownPanelEvent>>,
   onAOnPanelHide: EventName<AnyDropdownCustomEvent<DropdownPanelEvent>>,
@@ -390,6 +391,7 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
     react: React,
     events: {
       onValueChange: 'valueChange',
+      onVisibleChange: 'visibleChange',
       onAOnPanelShow: 'aOnPanelShow',
       onAOnPanelShowStart: 'aOnPanelShowStart',
       onAOnPanelHide: 'aOnPanelHide',
@@ -528,6 +530,7 @@ export const AnyMenubar: StencilReactComponent<AnyMenubarElement, AnyMenubarEven
 
 export type AnyMultiselectEvents = {
   onValueChange: EventName<AnyMultiselectCustomEvent<MultiSelectChangeEvent>>,
+  onVisibleChange: EventName<AnyMultiselectCustomEvent<boolean>>,
   onAOnPanelShow: EventName<AnyMultiselectCustomEvent<MultiSelectPanelEvent>>,
   onAOnPanelShowStart: EventName<AnyMultiselectCustomEvent<MultiSelectPanelEvent>>,
   onAOnPanelHide: EventName<AnyMultiselectCustomEvent<MultiSelectPanelEvent>>,
@@ -544,6 +547,7 @@ export const AnyMultiselect: StencilReactComponent<AnyMultiselectElement, AnyMul
     react: React,
     events: {
       onValueChange: 'valueChange',
+      onVisibleChange: 'visibleChange',
       onAOnPanelShow: 'aOnPanelShow',
       onAOnPanelShowStart: 'aOnPanelShowStart',
       onAOnPanelHide: 'aOnPanelHide',

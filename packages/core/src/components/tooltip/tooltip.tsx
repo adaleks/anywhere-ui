@@ -303,9 +303,9 @@ export class AnyTooltip {
     });
   }
 
-  /** Shows the tooltip. */
+  /** Shows the tooltip (after `showDelay`). */
   @Method()
-  async show(): Promise<void> {
+  async open(): Promise<void> {
     if (this.disabled) return;
     this.clearTimers();
     if (this.showDelay > 0) {
@@ -315,9 +315,27 @@ export class AnyTooltip {
     }
   }
 
-  /** Hides the tooltip. */
+  /**
+   * Shows the tooltip (after `showDelay`).
+   * @deprecated Use `open()`; this name is removed in 1.0.0.
+   */
+  @Method()
+  async show(): Promise<void> {
+    return this.open();
+  }
+
+  /**
+   * Hides the tooltip (after `hideDelay`).
+   * @deprecated Use `close()`; this name is removed in 1.0.0.
+   */
   @Method()
   async hide(): Promise<void> {
+    return this.close();
+  }
+
+  /** Hides the tooltip (after `hideDelay`). */
+  @Method()
+  async close(): Promise<void> {
     this.clearTimers();
     if (this.hideDelay > 0) {
       this.hideTimer = window.setTimeout(() => this.overlay?.close(), this.hideDelay);
@@ -366,12 +384,12 @@ export class AnyTooltip {
   private readonly onPointerEnter = (event: PointerEvent) => {
     // On a touch screen hover does not exist: taps and long presses decide.
     if (this.isMobile && isTouchPointer(event)) return;
-    this.show();
+    this.open();
   };
 
   private readonly onPointerLeave = (event: PointerEvent) => {
     if (this.isMobile && isTouchPointer(event)) return;
-    this.hide();
+    this.close();
   };
 
   /** Mobile: a tap anywhere else hides the tooltip. */
@@ -392,13 +410,13 @@ export class AnyTooltip {
   private readonly onFocusIn = () => {
     // A tap focuses an interactive trigger: that tap is not a request for help.
     if (this.isMobile && Date.now() - this.lastTouchTime < TOUCH_FOCUS_MS) return;
-    this.show();
+    this.open();
   };
 
   private readonly onFocusOut = () => {
     // a tooltip shown by a touch hides on its own timer or on a tap elsewhere
     if (this.outsideListening) return;
-    this.hide();
+    this.close();
   };
 
   private readonly onKeyDown = (event: KeyboardEvent) => {

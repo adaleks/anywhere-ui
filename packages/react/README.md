@@ -72,14 +72,18 @@ export function Form() {
 
 ## Overlays
 
-Dropdown and MultiSelect expose a controlled `isOpened` prop. DatePicker uses `visible` and
+Dropdown, MultiSelect and DatePicker expose a controlled `visible` prop and
 `onVisibleChange`:
 
 ```tsx
 const [open, setOpen] = React.useState(false);
 const [dateOpen, setDateOpen] = React.useState(false);
 
-<AnyDropdown isOpened={open} placeholder="Select a framework" />
+<AnyDropdown
+  visible={open}
+  onVisibleChange={(event) => setOpen(event.detail)}
+  placeholder="Select a framework"
+/>
 <AnyDatePicker
   visible={dateOpen}
   onVisibleChange={(event) => setDateOpen(event.detail)}

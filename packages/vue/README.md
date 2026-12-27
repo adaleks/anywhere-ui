@@ -66,8 +66,8 @@ const accepted = ref(false);
 
 ## Overlays
 
-Dropdown and MultiSelect expose a controlled `isOpened` prop and `open()` / `close()` methods.
-DatePicker uses `visible` with `visibleChange`:
+Dropdown, MultiSelect and DatePicker expose a controlled `visible` prop with `visibleChange`;
+they also have `open()` / `close()` methods:
 
 ```vue
 <script setup lang="ts">
@@ -78,7 +78,7 @@ const dateOpen = ref(false);
 </script>
 
 <template>
-  <AnyDropdown :is-opened="open" placeholder="Select a framework" />
+  <AnyDropdown :visible="open" @visible-change="open = $event.detail" placeholder="Select a framework" />
   <AnyDatePicker :visible="dateOpen" @visible-change="dateOpen = $event.detail" />
 </template>
 ```
