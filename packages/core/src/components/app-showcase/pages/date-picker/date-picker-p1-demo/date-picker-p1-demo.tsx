@@ -104,7 +104,7 @@ const done = picker.querySelector("any-button");
 picker.value = new Date(2024, 5, 10);
 
 // The footer slot is your own markup: close the calendar through the public API.
-done.addEventListener("click", () => picker.hide());
+done.addEventListener("click", () => picker.close());
 
 picker.addEventListener("valueChange", (event) => {
   document.querySelector("p").textContent = "Selected: " + event.detail.toDateString();
@@ -139,7 +139,7 @@ picker.addEventListener("valueChange", (event) => {
       return "dateTemplate renders the content of every day. It receives the date and its state (today, selected, inRange, disabled, otherMonth) and returns text, a new DOM node, or null for the default number. Here the days with an event get a dot.";
     }
     if (this.textId === "footer-template") {
-      return "Content in the footer slot is shown at the bottom of the calendar, below Today and Clear. It is your own markup, so it can close the calendar through hide().";
+      return "Content in the footer slot is shown at the bottom of the calendar, below Today and Clear. It is your own markup, so it can close the calendar through close().";
     }
     return "number-of-months shows several months side by side. Arrow keys and PageUp/PageDown move across them, and selecting a day in the second month keeps the view in place. On narrow screens the months stack.";
   }
@@ -181,7 +181,7 @@ picker.addEventListener("valueChange", (event) => {
         >
           <div slot="footer" class="date-picker-p1-footer">
             <span>Deliveries arrive before noon.</span>
-            <any-button label="Done" onClick={() => this.footerPicker?.hide()}></any-button>
+            <any-button label="Done" onClick={() => this.footerPicker?.close()}></any-button>
           </div>
         </any-date-picker>
       );

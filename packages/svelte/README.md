@@ -80,8 +80,8 @@ Every wrapper supports:
 
 `AnyDatePicker` supports `bind:value` and `bind:visible`, and its children can fill the
 `footer` slot (`<div slot="footer">…</div>`); `AnyConfirmDialog` supports
-`bind:visible`. Dropdown and MultiSelect expose the controlled `isOpened` prop and `open()` /
-`close()` methods. Overlay animation names are shared (`showAnimation` / `hideAnimation`, default
+`bind:visible`. `AnyDropdown` and `AnyMultiSelect` support `bind:value` and `bind:visible` too,
+and have `open()` / `close()` methods. Overlay animation names are shared (`showAnimation` / `hideAnimation`, default
 `fadeScaleIn` / `fadeScaleOut`).
 
 ## Server-side rendering (SvelteKit)

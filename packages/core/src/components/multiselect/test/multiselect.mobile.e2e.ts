@@ -45,8 +45,8 @@ const option = (page: Page, label: string) =>
   page.locator(`#langs .any-listbox-item[aria-label="${label}"]`);
 const done = (page: Page) => page.locator("#langs .any-multiselect-done button");
 const values = (page: Page) => page.evaluate(() => (window as any).values);
-const isOpened = (page: Page) =>
-  page.evaluate(() => (document.querySelector("#langs") as any).isOpened);
+const isVisible = (page: Page) =>
+  page.evaluate(() => (document.querySelector("#langs") as any).visible);
 
 const open = async (page: Page) => {
   await field(page).tap();
@@ -57,7 +57,7 @@ const open = async (page: Page) => {
 
 const expectClosed = async (page: Page) => {
   await expect(sheetRoot(page)).toHaveCount(0);
-  await expect.poll(() => isOpened(page)).toBe(false);
+  await expect.poll(() => isVisible(page)).toBe(false);
 };
 
 test.describe("any-multiselect mobile", () => {
@@ -102,7 +102,7 @@ test.describe("any-multiselect mobile", () => {
     for (const language of ["JavaScript", "TypeScript", "Python", "Kotlin", "Swift"]) {
       await option(page, language).tap();
     }
-    await expect.poll(() => isOpened(page)).toBe(true);
+    await expect.poll(() => isVisible(page)).toBe(true);
     expect((await values(page)).at(-1)).toEqual(["JavaScript", "TypeScript", "Python", "Kotlin", "Swift"]);
 
     await done(page).tap();
@@ -174,7 +174,7 @@ test.describe("any-multiselect mobile", () => {
     await expect(option(page, "Scala")).toHaveAttribute("aria-selected", "true");
     await expect(option(page, "Scala")).toBeInViewport();
     // Selecting does not close the sheet; Escape does.
-    expect(await isOpened(page)).toBe(true);
+    expect(await isVisible(page)).toBe(true);
     await page.keyboard.press("Escape");
     await expectClosed(page);
   });

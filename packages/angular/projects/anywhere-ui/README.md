@@ -193,11 +193,15 @@ toast.show({ severity: "success", summary: "Saved" });
 
 ## Overlays
 
-Dropdown and MultiSelect expose a controlled `isOpened` input and `open()` / `close()` methods.
-DatePicker uses `visible` and emits `visibleChange`:
+Dropdown, MultiSelect and DatePicker expose a controlled `visible` input and emit `visibleChange`;
+they also have `open()` / `close()` methods:
 
 ```html
-<any-dropdown [isOpened]="frameworkOpen" placeholder="Select a framework"></any-dropdown>
+<any-dropdown
+  [visible]="frameworkOpen"
+  (visibleChange)="frameworkOpen = $event.detail"
+  placeholder="Select a framework"
+></any-dropdown>
 <any-date-picker
   [visible]="dateOpen"
   (visibleChange)="dateOpen = $event.detail"

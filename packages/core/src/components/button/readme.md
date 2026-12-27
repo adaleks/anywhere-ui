@@ -45,7 +45,17 @@ Button is an extension to the standard button element with icons and theming.
 
 ## Methods
 
-### `getButtonRef() => Promise<HTMLButtonElement>`
+### `getButtonRef() => Promise<HTMLButtonElement | null>`
+
+<span style="color:red">**[DEPRECATED]**</span> Use `getNativeElement()`; this name is removed in 1.0.0.<br/><br/>Returns the native `<button>` element inside the shadow root.
+
+#### Returns
+
+Type: `Promise<HTMLButtonElement>`
+
+
+
+### `getNativeElement() => Promise<HTMLButtonElement | null>`
 
 Returns the native `<button>` element inside the shadow root.
 

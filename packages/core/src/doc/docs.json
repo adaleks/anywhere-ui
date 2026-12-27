@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T21:05:51",
+  "timestamp": "2026-12-26T23:45:53",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -3991,7 +3991,7 @@
             "docs": ""
           },
           "complexType": {
-            "signature": "() => Promise<HTMLButtonElement>",
+            "signature": "() => Promise<HTMLButtonElement | null>",
             "parameters": [],
             "references": {
               "Promise": {
@@ -4005,7 +4005,39 @@
             },
             "return": "Promise<HTMLButtonElement>"
           },
-          "signature": "getButtonRef() => Promise<HTMLButtonElement>",
+          "signature": "getButtonRef() => Promise<HTMLButtonElement | null>",
+          "parameters": [],
+          "docs": "Returns the native `<button>` element inside the shadow root.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `getNativeElement()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `getNativeElement()`; this name is removed in 1.0.0."
+        },
+        {
+          "name": "getNativeElement",
+          "returns": {
+            "type": "Promise<HTMLButtonElement>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<HTMLButtonElement | null>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLButtonElement": {
+                "location": "global",
+                "id": "global::HTMLButtonElement"
+              }
+            },
+            "return": "Promise<HTMLButtonElement>"
+          },
+          "signature": "getNativeElement() => Promise<HTMLButtonElement | null>",
           "parameters": [],
           "docs": "Returns the native `<button>` element inside the shadow root.",
           "docsTags": []
@@ -4872,7 +4904,35 @@
           },
           "signature": "inputFocus() => Promise<void>",
           "parameters": [],
-          "docs": "Focuses on the checkbox element.",
+          "docs": "Moves the focus to the checkbox.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `setFocus()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `setFocus()`; this name is removed in 1.0.0."
+        },
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves the focus to the checkbox.",
           "docsTags": []
         }
       ],
@@ -11478,6 +11538,28 @@
           "docsTags": []
         },
         {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Closes the calendar.",
+          "docsTags": []
+        },
+        {
           "name": "hide",
           "returns": {
             "type": "Promise<void>",
@@ -11497,6 +11579,34 @@
           "signature": "hide() => Promise<void>",
           "parameters": [],
           "docs": "Closes the calendar.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `close()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `close()`; this name is removed in 1.0.0."
+        },
+        {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "open() => Promise<void>",
+          "parameters": [],
+          "docs": "Opens the calendar.",
           "docsTags": []
         },
         {
@@ -11519,7 +11629,13 @@
           "signature": "show() => Promise<void>",
           "parameters": [],
           "docs": "Opens the calendar.",
-          "docsTags": []
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `open()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `open()`; this name is removed in 1.0.0."
         },
         {
           "name": "toggle",
@@ -14093,14 +14209,19 @@
           "mutable": true,
           "attr": "is-opened",
           "reflectToAttr": false,
-          "docs": "Controls overlay visibility.",
+          "docs": "Whether the panel is open.",
           "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `visible`; this name is removed in 1.0.0."
+            },
             {
               "name": "default",
               "text": "false"
             }
           ],
           "default": "false",
+          "deprecation": "Use `visible`; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "boolean"
@@ -14436,6 +14557,35 @@
           "setter": false
         },
         {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -14505,6 +14655,35 @@
           "attr": "virtual-scroll",
           "reflectToAttr": false,
           "docs": "When present, list virtual scroller is enabled.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "visible",
+          "reflectToAttr": false,
+          "docs": "Whether the panel is open; `visibleChange` reports every change.",
           "docsTags": [
             {
               "name": "default",
@@ -14725,6 +14904,20 @@
           "cancelable": true,
           "composed": true,
           "docs": "Callback to invoke when value of dropdown changes.",
+          "docsTags": []
+        },
+        {
+          "event": "visibleChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the panel opens (`true`) or closes (`false`).",
           "docsTags": []
         }
       ],
@@ -15048,8 +15241,14 @@
           "mutable": false,
           "attr": "any-aria-required",
           "reflectToAttr": false,
-          "docs": "Used to indicate that user input is required on an element before a form can be submitted.",
-          "docsTags": [],
+          "docs": "Sets `aria-required` on the input.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "boolean"
@@ -16484,6 +16683,40 @@
           "docs": "Establishes relationships between the component and label(s) where its value should be one or more element IDs.",
           "docsTags": [
             {
+              "name": "deprecated",
+              "text": "Use `ariaLabelledBy`; this name is removed in 1.0.0."
+            },
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "deprecation": "Use `ariaLabelledBy`; this name is removed in 1.0.0.",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabelledBy",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-labelled-by",
+          "reflectToAttr": false,
+          "docs": "Establishes relationships between the component and label(s) where its value should be one or more element IDs.",
+          "docsTags": [
+            {
               "name": "default",
               "text": "null"
             }
@@ -17182,11 +17415,46 @@
           "mutable": false,
           "attr": "any-aria-required",
           "reflectToAttr": false,
-          "docs": "Used to indicate that user input is required on an element before a form can be submitted.",
-          "docsTags": [],
+          "docs": "Sets `aria-required` on the input.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
             }
           ],
           "optional": false,
@@ -17813,6 +18081,35 @@
           "setter": false
         },
         {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -17876,7 +18173,7 @@
           "name": "getInputRef",
           "returns": {
             "type": "Promise<HTMLInputElement>",
-            "docs": "The input element, or null if not found."
+            "docs": ""
           },
           "complexType": {
             "signature": "() => Promise<HTMLInputElement | null>",
@@ -17895,17 +18192,40 @@
           },
           "signature": "getInputRef() => Promise<HTMLInputElement | null>",
           "parameters": [],
-          "docs": "Retrieves a reference to the input element within the component.",
+          "docs": "Returns the native `<input>` element.",
           "docsTags": [
             {
-              "name": "returns",
-              "text": "The input element, or null if not found."
-            },
-            {
-              "name": "example",
-              "text": "const inputElement = await myComponent.getInputRef();\r\nif (inputElement) {\r\n  // Do something with the input element\r\n  inputElement.focus();\r\n}"
+              "name": "deprecated",
+              "text": "Use `getNativeElement()`; this name is removed in 1.0.0."
             }
-          ]
+          ],
+          "deprecation": "Use `getNativeElement()`; this name is removed in 1.0.0."
+        },
+        {
+          "name": "getNativeElement",
+          "returns": {
+            "type": "Promise<HTMLInputElement>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<HTMLInputElement | null>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLInputElement": {
+                "location": "global",
+                "id": "global::HTMLInputElement"
+              }
+            },
+            "return": "Promise<HTMLInputElement>"
+          },
+          "signature": "getNativeElement() => Promise<HTMLInputElement | null>",
+          "parameters": [],
+          "docs": "Returns the native `<input>` element (InputText has no shadow root, so it is a child).",
+          "docsTags": []
         }
       ],
       "events": [
@@ -18094,6 +18414,35 @@
       ],
       "usage": {},
       "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
         {
           "name": "autoResize",
           "type": "boolean",
@@ -18615,6 +18964,35 @@
           "setter": false
         },
         {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -18728,6 +19106,38 @@
             "return": "Promise<HTMLTextAreaElement>"
           },
           "signature": "getInputElement() => Promise<HTMLTextAreaElement>",
+          "parameters": [],
+          "docs": "Returns the native `<textarea>` element used under the hood.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `getNativeElement()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `getNativeElement()`; this name is removed in 1.0.0."
+        },
+        {
+          "name": "getNativeElement",
+          "returns": {
+            "type": "Promise<HTMLTextAreaElement>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<HTMLTextAreaElement>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLTextAreaElement": {
+                "location": "global",
+                "id": "global::HTMLTextAreaElement"
+              }
+            },
+            "return": "Promise<HTMLTextAreaElement>"
+          },
+          "signature": "getNativeElement() => Promise<HTMLTextAreaElement>",
           "parameters": [],
           "docs": "Returns the native `<textarea>` element used under the hood.",
           "docsTags": []
@@ -19917,6 +20327,35 @@
           "setter": false
         },
         {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -20036,7 +20475,7 @@
           ]
         },
         {
-          "name": "setListFocus",
+          "name": "setFocus",
           "returns": {
             "type": "Promise<void>",
             "docs": ""
@@ -20056,14 +20495,38 @@
             },
             "return": "Promise<void>"
           },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves the focus to the list; the selected (or first enabled) option becomes\nthe active one.",
+          "docsTags": []
+        },
+        {
+          "name": "setListFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
           "signature": "setListFocus() => Promise<void>",
           "parameters": [],
           "docs": "Moves the focus to the list; the selected (or first enabled) option becomes\nthe active one.",
           "docsTags": [
             {
-              "name": "return"
+              "name": "deprecated",
+              "text": "Use `setFocus()`; this name is removed in 1.0.0."
             }
-          ]
+          ],
+          "deprecation": "Use `setFocus()`; this name is removed in 1.0.0."
         }
       ],
       "events": [
@@ -20717,6 +21180,34 @@
               "Promise": {
                 "location": "global",
                 "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "focusFirst() => Promise<void>",
+          "parameters": [],
+          "docs": "Focuses the first enabled root item.",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `setFocus()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `setFocus()`; this name is removed in 1.0.0."
+        },
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
               },
               "HTMLElement": {
                 "location": "global",
@@ -20725,7 +21216,7 @@
             },
             "return": "Promise<void>"
           },
-          "signature": "focusFirst() => Promise<void>",
+          "signature": "setFocus() => Promise<void>",
           "parameters": [],
           "docs": "Focuses the first enabled root item.",
           "docsTags": []
@@ -21847,14 +22338,19 @@
           "mutable": true,
           "attr": "is-opened",
           "reflectToAttr": false,
-          "docs": "Controls overlay visibility.",
+          "docs": "Whether the panel is open.",
           "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `visible`; this name is removed in 1.0.0."
+            },
             {
               "name": "default",
               "text": "false"
             }
           ],
           "default": "false",
+          "deprecation": "Use `visible`; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "boolean"
@@ -22248,6 +22744,35 @@
           "setter": false
         },
         {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -22317,6 +22842,35 @@
           "attr": "virtual-scroll",
           "reflectToAttr": false,
           "docs": "When present, list virtual scroller is enabled",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "visible",
+          "reflectToAttr": false,
+          "docs": "Whether the panel is open; `visibleChange` reports every change.",
           "docsTags": [
             {
               "name": "default",
@@ -22538,6 +23092,20 @@
           "composed": true,
           "docs": "Callback to invoke when value of dropdown changes",
           "docsTags": []
+        },
+        {
+          "event": "visibleChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the panel opens (`true`) or closes (`false`).",
+          "docsTags": []
         }
       ],
       "listeners": [
@@ -22733,6 +23301,35 @@
       ],
       "usage": {},
       "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the panel (the sheet in mobile mode).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
         {
           "name": "appendTo",
           "type": "\"body\" | \"self\"",
@@ -23097,6 +23694,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the panel (the sheet in mobile mode).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -24649,6 +25275,28 @@
           "docsTags": []
         },
         {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "open() => Promise<void>",
+          "parameters": [],
+          "docs": "Opens the popover.",
+          "docsTags": []
+        },
+        {
           "name": "show",
           "returns": {
             "type": "Promise<void>",
@@ -24668,7 +25316,13 @@
           "signature": "show() => Promise<void>",
           "parameters": [],
           "docs": "Opens the popover.",
-          "docsTags": []
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `open()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `open()`; this name is removed in 1.0.0."
         },
         {
           "name": "toggle",
@@ -25961,6 +26615,35 @@
           "setter": false
         },
         {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "deviceMode",
           "type": "\"auto\" | \"desktop\" | \"mobile\"",
           "complexType": {
@@ -25992,6 +26675,41 @@
             {
               "value": "mobile",
               "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
             }
           ],
           "optional": true,
@@ -26059,6 +26777,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -26315,6 +27062,35 @@
             }
           ],
           "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
           "required": false,
           "getter": false,
           "setter": false
@@ -29982,6 +30758,35 @@
           "setter": false
         },
         {
+          "name": "styleClass",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "unstyled",
           "type": "boolean",
           "complexType": {
@@ -31510,6 +32315,28 @@
       ],
       "methods": [
         {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Hides the tooltip (after `hideDelay`).",
+          "docsTags": []
+        },
+        {
           "name": "hide",
           "returns": {
             "type": "Promise<void>",
@@ -31528,7 +32355,35 @@
           },
           "signature": "hide() => Promise<void>",
           "parameters": [],
-          "docs": "Hides the tooltip.",
+          "docs": "Hides the tooltip (after `hideDelay`).",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `close()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `close()`; this name is removed in 1.0.0."
+        },
+        {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "open() => Promise<void>",
+          "parameters": [],
+          "docs": "Shows the tooltip (after `showDelay`).",
           "docsTags": []
         },
         {
@@ -31550,8 +32405,14 @@
           },
           "signature": "show() => Promise<void>",
           "parameters": [],
-          "docs": "Shows the tooltip.",
-          "docsTags": []
+          "docs": "Shows the tooltip (after `showDelay`).",
+          "docsTags": [
+            {
+              "name": "deprecated",
+              "text": "Use `open()`; this name is removed in 1.0.0."
+            }
+          ],
+          "deprecation": "Use `open()`; this name is removed in 1.0.0."
         }
       ],
       "events": [
@@ -32404,6 +33265,35 @@
           "setter": false
         },
         {
+          "name": "emptyMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "empty-message",
+          "reflectToAttr": false,
+          "docs": "Text of the placeholder shown when there are no items.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No Data\""
+            }
+          ],
+          "default": "\"No Data\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "itemElemClass",
           "type": "string",
           "complexType": {
@@ -32558,14 +33448,14 @@
           "mutable": false,
           "attr": "no-data-text",
           "reflectToAttr": false,
-          "docs": "Text for placeholder element if there is no data provided",
+          "docs": "Text of the placeholder shown when there are no items.",
           "docsTags": [
             {
-              "name": "default",
-              "text": "\"No Data\""
+              "name": "deprecated",
+              "text": "Use `emptyMessage`; this name is removed in 1.0.0."
             }
           ],
-          "default": "\"No Data\"",
+          "deprecation": "Use `emptyMessage`; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "string"

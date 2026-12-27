@@ -324,7 +324,7 @@ test.describe("any-date-picker", () => {
         mark.textContent = "12";
         return mark;
       };
-      document.getElementById("done").addEventListener("click", () => picker.hide());
+      document.getElementById("done").addEventListener("click", () => picker.close());
     });
     const picker = page.locator("any-date-picker");
     await expect(picker).toHaveClass(/hydrated/);

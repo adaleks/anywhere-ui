@@ -131,6 +131,16 @@ export class AnyInputText {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Inline style of the component.
+   */
+  @Prop() anyStyle: any = null;
+
+  /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
+
+  /**
    * Size of the input field.
    */
   @Prop() size: number;
@@ -151,7 +161,9 @@ export class AnyInputText {
   @Prop() aTitle: string;
 
   /**
-   * Used to indicate that user input is required on an element before a form can be submitted.
+   * Sets `aria-required` on the input.
+   * @deprecated Use `required`, which marks the input as required for the form and for assistive
+   * technology; this name is removed in 1.0.0.
    */
   @Prop() anyAriaRequired: boolean;
   /**
@@ -205,20 +217,19 @@ export class AnyInputText {
     }
   }
 
+  /** Returns the native `<input>` element (InputText has no shadow root, so it is a child). */
+  @Method()
+  async getNativeElement(): Promise<HTMLInputElement | null> {
+    return this.element.querySelector("input");
+  }
+
   /**
-   * Retrieves a reference to the input element within the component.
-   *
-   * @returns {HTMLInputElement | null} The input element, or null if not found.
-   * @example
-   * const inputElement = await myComponent.getInputRef();
-   * if (inputElement) {
-   *   // Do something with the input element
-   *   inputElement.focus();
-   * }
+   * Returns the native `<input>` element.
+   * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
    */
   @Method()
   async getInputRef(): Promise<HTMLInputElement | null> {
-    return this.element.querySelector("input");
+    return this.getNativeElement();
   }
 
   inputChanged(ev: any) {
@@ -288,8 +299,8 @@ export class AnyInputText {
         <div
           {...rootPT.attrs}
           part={classNames("root", rootPT.part)}
-          class={classNames("any-element", rootPT.class)}
-          style={rootPT.style}
+          class={classNames("any-element", this.styleClass, rootPT.class)}
+          style={mergeStyles(this.anyStyle, rootPT.style)}
         >
           <div
             {...wrapperPT.attrs}
@@ -346,7 +357,7 @@ export class AnyInputText {
                 maxlength={this.maxlength}
                 tabindex={this.anyTabIndex}
                 title={this.aTitle}
-                aria-required={this.anyAriaRequired}
+                aria-required={this.required || this.anyAriaRequired ? "true" : undefined}
                 aria-invalid={this.invalid ? "true" : undefined}
                 aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
                 required={this.required}

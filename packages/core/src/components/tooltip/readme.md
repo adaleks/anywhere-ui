@@ -46,9 +46,29 @@ content; otherwise use the `content` prop.
 
 ## Methods
 
+### `close() => Promise<void>`
+
+Hides the tooltip (after `hideDelay`).
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
 ### `hide() => Promise<void>`
 
-Hides the tooltip.
+<span style="color:red">**[DEPRECATED]**</span> Use `close()`; this name is removed in 1.0.0.<br/><br/>Hides the tooltip (after `hideDelay`).
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `open() => Promise<void>`
+
+Shows the tooltip (after `showDelay`).
 
 #### Returns
 
@@ -58,7 +78,7 @@ Type: `Promise<void>`
 
 ### `show() => Promise<void>`
 
-Shows the tooltip.
+<span style="color:red">**[DEPRECATED]**</span> Use `open()`; this name is removed in 1.0.0.<br/><br/>Shows the tooltip (after `showDelay`).
 
 #### Returns
 

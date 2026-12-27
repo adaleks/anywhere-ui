@@ -13,7 +13,7 @@ export class PopoverPositions {
 <any-popover position="right"><any-button slot="trigger" label="Right"></any-button><p>Right content</p></any-popover>
 <any-popover position="bottom"><any-button slot="trigger" label="Bottom"></any-button><p>Bottom content</p></any-popover>
 <any-popover position="left"><any-button slot="trigger" label="Left"></any-button><p>Left content</p></any-popover>`,
-    javascript: `const popover = document.querySelector("any-popover");\npopover.show();`,
+    javascript: `const popover = document.querySelector("any-popover");\npopover.open();`,
   };
 
   render() {

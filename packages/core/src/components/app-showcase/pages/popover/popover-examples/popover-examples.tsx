@@ -19,7 +19,7 @@ export class PopoverExamples {
     <any-input-text value="Ada Lovelace"></any-input-text>
   </div>
 </any-popover>`,
-    javascript: `const popover = document.querySelector("any-popover");\npopover.show();`,
+    javascript: `const popover = document.querySelector("any-popover");\npopover.open();`,
   };
 
   render() {

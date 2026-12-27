@@ -320,10 +320,10 @@ describe("any-date-picker", () => {
     expect(footer.hidden).toBe(false);
     expect(footer.querySelector('slot[name="footer"]')).not.toBeNull();
 
-    await (root as any).show();
+    await (root as any).open();
     await waitForChanges();
     expect((root as any).visible).toBe(true);
-    await (root as any).hide();
+    await (root as any).close();
     await waitForChanges();
     expect((root as any).visible).toBe(false);
   });

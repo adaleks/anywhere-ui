@@ -58,7 +58,7 @@ export const PT_DEMOS = {
     props: { value: 42, showButtons: true },
   },
   "any-dropdown": {
-    html: `<any-dropdown is-opened></any-dropdown>`,
+    html: `<any-dropdown visible></any-dropdown>`,
   },
   "any-listbox": {
     props: {
@@ -75,7 +75,7 @@ export const PT_DEMOS = {
     },
   },
   "any-multiselect": {
-    html: `<any-multiselect is-opened></any-multiselect>`,
+    html: `<any-multiselect visible></any-multiselect>`,
   },
   "any-tab-view": {
     html: `

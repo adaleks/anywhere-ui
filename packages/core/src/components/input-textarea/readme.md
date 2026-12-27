@@ -13,6 +13,7 @@ The InputTextarea component is a wrapper to the HTML textarea element with custo
 
 | Property            | Attribute             | Description                                                                                                                                                                                                                                                                                                      | Type                                 | Default                                     |
 | ------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------- |
+| `anyStyle`          | `any-style`           | Inline style of the component.                                                                                                                                                                                                                                                                                   | `any`                                | `null`                                      |
 | `autoResize`        | `auto-resize`         | When present, textarea size changes as being typed.                                                                                                                                                                                                                                                              | `boolean`                            | `false`                                     |
 | `autocapitalize`    | `autocapitalize`      | Indicates whether and how the text value should be automatically capitalized as it is entered/edited by the user. Available options: `"off"`, `"none"`, `"on"`, `"sentences"`, `"words"`, `"characters"`.                                                                                                        | `string`                             | `"none"`                                    |
 | `cols`              | `cols`                | The visible width of the text control, in average character widths. If it is specified, it must be a positive integer.                                                                                                                                                                                           | `number`                             | `undefined`                                 |
@@ -31,6 +32,7 @@ The InputTextarea component is a wrapper to the HTML textarea element with custo
 | `required`          | `required`            | When present, it specifies that the textarea is required.                                                                                                                                                                                                                                                        | `boolean`                            | `false`                                     |
 | `rows`              | `rows`                | The number of visible text lines for the control.                                                                                                                                                                                                                                                                | `number`                             | `undefined`                                 |
 | `spellcheck`        | `spellcheck`          | If `true`, the element will have its spelling and grammar checked.                                                                                                                                                                                                                                               | `boolean`                            | `false`                                     |
+| `styleClass`        | `style-class`         | Style class of the component.                                                                                                                                                                                                                                                                                    | `any`                                | `null`                                      |
 | `unstyled`          | `unstyled`            | Removes the default styles. Falls back to the global `unstyled` config.                                                                                                                                                                                                                                          | `boolean`                            | `undefined`                                 |
 | `value`             | `value`               | The value of the textarea.                                                                                                                                                                                                                                                                                       | `string`                             | `""`                                        |
 | `wrap`              | `wrap`                | Indicates how the control wraps text.                                                                                                                                                                                                                                                                            | `"hard" \| "off" \| "soft"`          | `undefined`                                 |
@@ -50,6 +52,16 @@ The InputTextarea component is a wrapper to the HTML textarea element with custo
 ## Methods
 
 ### `getInputElement() => Promise<HTMLTextAreaElement>`
+
+<span style="color:red">**[DEPRECATED]**</span> Use `getNativeElement()`; this name is removed in 1.0.0.<br/><br/>Returns the native `<textarea>` element used under the hood.
+
+#### Returns
+
+Type: `Promise<HTMLTextAreaElement>`
+
+
+
+### `getNativeElement() => Promise<HTMLTextAreaElement>`
 
 Returns the native `<textarea>` element used under the hood.
 

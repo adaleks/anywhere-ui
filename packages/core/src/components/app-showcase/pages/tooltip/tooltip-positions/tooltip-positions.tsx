@@ -13,7 +13,7 @@ export class TooltipPositions {
 <any-tooltip content="Bottom" position="bottom"><any-button label="Bottom"></any-button></any-tooltip>
 <any-tooltip content="Left" position="left"><any-button label="Left"></any-button></any-tooltip>
 <any-tooltip content="Right" position="right"><any-button label="Right"></any-button></any-tooltip>`,
-    javascript: `const tooltip = document.querySelector("any-tooltip");\ntooltip.show();\ntooltip.hide();`,
+    javascript: `const tooltip = document.querySelector("any-tooltip");\ntooltip.open();\ntooltip.close();`,
   };
 
   render() {

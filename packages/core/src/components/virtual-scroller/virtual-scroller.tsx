@@ -173,10 +173,14 @@ export class AnyVirtualScroller {
    */
   @Prop() contentElemTag: string = "div";
 
+  /** Text of the placeholder shown when there are no items. */
+  @Prop() emptyMessage: string = "No Data";
+
   /**
-   * Text for placeholder element if there is no data provided
+   * Text of the placeholder shown when there are no items.
+   * @deprecated Use `emptyMessage`; this name is removed in 1.0.0.
    */
-  @Prop() noDataText: string = "No Data";
+  @Prop() noDataText: string;
 
   /**
    * Threshold in milliseconds to delay lazy loading during scrolling
@@ -491,7 +495,7 @@ export class AnyVirtualScroller {
       rows_in_block: this.rowsInBlock,
       blocks_in_cluster: this.blocksInCluster,
       tag: this.itemTag,
-      no_data_text: this.noDataText,
+      no_data_text: this.noDataText ?? this.emptyMessage,
       // show_no_data_row: false,
       // no_data_class: "any-no-data",
       callbacks: {

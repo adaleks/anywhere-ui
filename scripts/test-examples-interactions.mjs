@@ -90,29 +90,29 @@ const scenarios = {
     const steps = [];
     await preview("any-dropdown .any-dropdown").click();
     await settle();
-    steps.push(await prop("any-dropdown", "isOpened"));
+    steps.push(await prop("any-dropdown", "visible"));
     await preview("any-dropdown .any-listbox-item:nth-child(2)").click();
     await settle();
-    steps.push(await prop("any-dropdown", "value"), await prop("any-dropdown", "isOpened"));
+    steps.push(await prop("any-dropdown", "value"), await prop("any-dropdown", "visible"));
     await preview("any-dropdown .any-dropdown").click();
     await settle();
-    steps.push(await prop("any-dropdown", "isOpened"));
+    steps.push(await prop("any-dropdown", "visible"));
     await outside();
     await settle();
-    steps.push(await prop("any-dropdown", "isOpened"), await stateLine());
+    steps.push(await prop("any-dropdown", "visible"), await stateLine());
     return steps;
   },
   async multiselect() {
     const steps = [];
     await preview("any-multiselect .any-multiselect").click();
     await settle();
-    steps.push(await prop("any-multiselect", "isOpened"));
+    steps.push(await prop("any-multiselect", "visible"));
     await preview("any-multiselect .any-listbox-item:nth-child(2)").click();
     await settle();
-    steps.push(await prop("any-multiselect", "value"), await prop("any-multiselect", "isOpened"));
+    steps.push(await prop("any-multiselect", "value"), await prop("any-multiselect", "visible"));
     await outside();
     await settle();
-    steps.push(await prop("any-multiselect", "isOpened"), await stateLine());
+    steps.push(await prop("any-multiselect", "visible"), await stateLine());
     return steps;
   },
   async listbox() {

@@ -2,6 +2,7 @@
   import AnyElement from "../internal/AnyElement.svelte";
 
   let {
+    visible = $bindable(false),
     value = $bindable([]),
     options = [],
     placeholder,
@@ -17,13 +18,14 @@
     deviceMode,
     header,
     onValueChange,
+    onVisibleChange,
     ...rest
   }: any = $props();
 </script>
 
 <AnyElement
   tag="any-multiselect"
-  model="value"
+  model="value-visible"
   detail="value"
   props={{
     deviceMode,
@@ -41,6 +43,8 @@
     optionValue,
   }}
   bind:value
+  bind:visible
   onValueChange={onValueChange}
+  onVisibleChange={onVisibleChange}
   {...rest}
 />

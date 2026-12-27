@@ -115,7 +115,13 @@ export class AnyMultiselect {
 
   private isUnstyled = false;
 
-  /** Controls overlay visibility. */
+  /** Whether the panel is open; `visibleChange` reports every change. */
+  @Prop({ mutable: true }) visible: boolean = false;
+
+  /**
+   * Whether the panel is open.
+   * @deprecated Use `visible`; this name is removed in 1.0.0.
+   */
   @Prop({ mutable: true }) isOpened: boolean = false;
   private openedAt = 0;
   /** The panel was opened from the keyboard: focus the list once it shows. */
@@ -136,6 +142,11 @@ export class AnyMultiselect {
    * Removes the default styles. Falls back to the global `unstyled` config.
    */
   @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
 
   /**
    * External styles adopted into this component's shadow root.
@@ -309,6 +320,9 @@ export class AnyMultiselect {
    */
   @Event() valueChange?: EventEmitter<MultiSelectChangeEvent>;
 
+  /** Emitted when the panel opens (`true`) or closes (`false`). */
+  @Event() visibleChange: EventEmitter<boolean>;
+
   /**
    * When enabled, a clear icon is displayed to clear the value
    */
@@ -369,15 +383,23 @@ export class AnyMultiselect {
     }
   }
 
+  @Watch("visible")
+  visibleChanged(opened: boolean) {
+    if (opened) this.openedAt = Date.now();
+    this.isOpened = opened;
+    this.visibleChange.emit(opened);
+  }
+
+  /** The deprecated `isOpened` opens and closes the panel like `visible`. */
   @Watch("isOpened")
   isOpenedChanged(opened: boolean) {
-    if (opened) this.openedAt = Date.now();
+    this.visible = opened;
   }
 
   @Watch("disabled")
   @Watch("readonly")
   lockedChanged() {
-    if (this.disabled || this.readonly) this.isOpened = false;
+    if (this.disabled || this.readonly) this.visible = false;
   }
 
   connectedCallback() {
@@ -455,18 +477,18 @@ export class AnyMultiselect {
   @Method()
   async open(): Promise<void> {
     if (this.disabled || this.readonly) return;
-    this.isOpened = true;
+    this.visible = true;
   }
 
   /** Closes the overlay. */
   @Method()
   async close(): Promise<void> {
-    this.isOpened = false;
+    this.visible = false;
   }
   componentDidLoad() {
     // keep the events of the any-* components rendered here inside this component
     containComponentEvents(this.element.shadowRoot);
-    if (this.isOpened) this.openedAt = Date.now();
+    if (this.visible) this.openedAt = Date.now();
     applyShadowStyles(this.element, {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
@@ -487,6 +509,9 @@ export class AnyMultiselect {
   }
 
   componentWillLoad() {
+    // the deprecated isOpened set before the first render opens the panel too
+    if (this.isOpened && !this.visible) this.visible = true;
+    this.isOpened = this.visible;
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
@@ -530,11 +555,11 @@ export class AnyMultiselect {
         "any-overlay"
       ) as HTMLElement;
       if (!e.composedPath().includes(overlayElement)) {
-        this.isOpened = !this.isOpened;
+        this.visible = !this.visible;
       }
-      if (!this.isOpened) this.textInput.focus();
+      if (!this.visible) this.textInput.focus();
     } else {
-      this.isOpened = false;
+      this.visible = false;
     }
   }
 
@@ -559,7 +584,7 @@ export class AnyMultiselect {
       !this.element.contains(clickedElement) &&
       !clickedElement.classList.contains(".any-element")
     ) {
-      this.isOpened = false;
+      this.visible = false;
     }
     if (!this.element.contains(clickedElement) && this.textInput) {
       this.textInput.blur();
@@ -568,12 +593,12 @@ export class AnyMultiselect {
 
   /** The sheet asks to close (backdrop, swipe, Escape or the close button). */
   private onOverlayDismiss() {
-    this.isOpened = false;
+    this.visible = false;
   }
 
   /** The Done button of the mobile sheet. */
   private onDoneClick() {
-    this.isOpened = false;
+    this.visible = false;
     this.textInput?.focus();
   }
 
@@ -701,7 +726,7 @@ export class AnyMultiselect {
       listbox.setFilterInputFocus();
     } else if (this.focusListOnShow) {
       // Opened from the keyboard: the list takes the focus.
-      listbox.setListFocus();
+      listbox.setFocus();
     }
     this.focusListOnShow = false;
 
@@ -751,7 +776,7 @@ export class AnyMultiselect {
    */
   private onRootKeyDown = (event: KeyboardEvent) => {
     if (this.disabled || this.readonly) return;
-    const open = this.isOpened;
+    const open = this.visible;
     if (!open) {
       if (event.target !== this.textInput) return;
       const opens =
@@ -759,19 +784,19 @@ export class AnyMultiselect {
       if (!opens) return;
       event.preventDefault();
       this.focusListOnShow = true;
-      this.isOpened = true;
+      this.visible = true;
       return;
     }
     if (event.key === "Escape" || (event.altKey && event.key === "ArrowUp")) {
       event.preventDefault();
       event.stopPropagation();
-      this.isOpened = false;
+      this.visible = false;
       this.textInput?.focus();
     } else if (event.key === "Tab") {
       // Tab moves between the field, the filter and the list; the panel
       // closes once the focus leaves the multiselect.
       setTimeout(() => {
-        if (!this.element.matches(":focus-within")) this.isOpened = false;
+        if (!this.element.matches(":focus-within")) this.visible = false;
       });
     }
   };
@@ -780,7 +805,7 @@ export class AnyMultiselect {
     if (
       event.key === "Backspace" &&
       this.display === "chip" &&
-      !this.isOpened &&
+      !this.visible &&
       Array.isArray(this.value) &&
       this.value.length
     ) {
@@ -866,7 +891,7 @@ export class AnyMultiselect {
       state: {
         disabled,
         focus: this.focus,
-        opened: this.isOpened,
+        opened: this.visible,
         deviceMode: this.resolvedDeviceMode,
       },
       instance: this,
@@ -908,6 +933,7 @@ export class AnyMultiselect {
             this.invalid && "any-invalid",
             disabled && "any-disabled",
             focus && "any-focus",
+            this.styleClass,
             rootPT.class
           )}
           style={mergeStyles(anyStyle, rootPT.style)}
@@ -924,7 +950,7 @@ export class AnyMultiselect {
               required={this.required}
               role="combobox"
               aria-haspopup="listbox"
-              aria-expanded={this.isOpened ? "true" : "false"}
+              aria-expanded={this.visible ? "true" : "false"}
               aria-label={this.placeholder ?? this.defaultLabel ?? undefined}
               aria-invalid={this.invalid ? "true" : undefined}
               aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
@@ -971,7 +997,7 @@ export class AnyMultiselect {
               triggerPT.class
             )}
             style={triggerPT.style}
-            aria-expanded={this.isOpened}
+            aria-expanded={this.visible}
           >
             <span class="any-dropdown-trigger-icon iconify"></span>
           </div>
@@ -989,7 +1015,7 @@ export class AnyMultiselect {
               panelPT.style
             )}
             target={this.element}
-            visible={this.isOpened}
+            visible={this.visible}
             deviceMode={this.resolvedDeviceMode}
             header={
               mobile

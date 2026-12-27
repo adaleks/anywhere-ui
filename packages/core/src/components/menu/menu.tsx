@@ -189,9 +189,18 @@ export class AnyMenu {
     });
   }
 
-  /** Focuses the first enabled root item. */
+  /**
+   * Focuses the first enabled root item.
+   * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
+   */
   @Method()
   async focusFirst(): Promise<void> {
+    return this.setFocus();
+  }
+
+  /** Focuses the first enabled root item. */
+  @Method()
+  async setFocus(): Promise<void> {
     this.openPath = [];
     window.requestAnimationFrame(() => {
       const first = this.element.shadowRoot?.querySelector<HTMLElement>(

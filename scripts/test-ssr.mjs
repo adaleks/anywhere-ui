@@ -80,8 +80,8 @@ const STATES = {
   "any-dialog": ["visible"],
   "any-drawer": ["visible"],
   "any-confirm-dialog": ["visible"],
-  "any-dropdown": ["is-opened"],
-  "any-multiselect": ["is-opened"],
+  "any-dropdown": ["visible"],
+  "any-multiselect": ["visible"],
   "any-date-picker": ["inline", "visible"],
   "any-overlay": ["visible"],
 };

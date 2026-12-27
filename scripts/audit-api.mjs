@@ -12,7 +12,7 @@
 // renames or removes a member, delete its KNOWN entries in the same PR.
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { DEPRECATED_EVENTS, DEPRECATED_PARTS } from "./deprecated-api.mjs";
+import { DEPRECATED_EVENTS, DEPRECATED_MEMBERS, DEPRECATED_PARTS } from "./deprecated-api.mjs";
 
 const docs = JSON.parse(readFileSync("packages/core/src/doc/docs.json", "utf8"));
 const components = docs.components.filter((component) => component.tag.startsWith("any-"));
@@ -69,16 +69,13 @@ const KNOWN = {
   "shared-props": {
     "badge-overlay.anyStyle": accepted, "badge-overlay.externalStyles": accepted, "badge-overlay.pt": accepted,
     "badge-overlay.unstyled": accepted, "badge-overlay.deviceMode": accepted,
-    "input-text.anyStyle": "#394", "input-text.styleClass": "#394", "input-text.externalStyles": "#394",
-    "input-textarea.anyStyle": "#394", "input-textarea.styleClass": "#394", "input-textarea.externalStyles": "#394",
-    "input-number.externalStyles": "#394",
-    "overlay.anyStyle": "#394", "overlay.styleClass": "#394",
-    "radio-group.anyStyle": "#394", "radio-group.styleClass": "#394", "radio-group.externalStyles": "#394",
+    // no shadow root yet: #340 makes them shadow components, and then they adopt externalStyles
+    "input-text.externalStyles": "#340", "input-textarea.externalStyles": "#340",
+    "input-number.externalStyles": "#340",
+    // client-only around a template child, it stays without a shadow root: the page's CSS reaches it
+    "virtual-scroller.externalStyles": accepted,
     "tab-panel.anyStyle": accepted, "tab-panel.styleClass": accepted, "tab-panel.pt": accepted,
     "tab-panel.unstyled": accepted, "tab-panel.externalStyles": accepted, "tab-panel.deviceMode": accepted,
-    "dropdown.styleClass": "#394", "listbox.styleClass": "#394", "multiselect.styleClass": "#394",
-    "ripple-effect.styleClass": "#394", "toast.styleClass": "#394",
-    "virtual-scroller.externalStyles": "#394",
   },
   "form-control": {
     "date-picker.name": "#395", "date-picker.formAssociated": "#395",
@@ -92,22 +89,13 @@ const KNOWN = {
     // they deliberately pass the native attribute of the same name on to the textarea
     "input-textarea.autocapitalize": accepted, "input-textarea.spellcheck": accepted,
   },
-  synonyms: {
-    "dropdown.isOpened": "#394", "multiselect.isOpened": "#394", "input-switch.ariaLabeledBy": "#394",
-    "input-text.anyAriaRequired": "#394", "input-number.anyAriaRequired": "#394",
-    "virtual-scroller.noDataText": "#394",
-  },
-  "surface-verbs": {
-    "date-picker.show": "#394", "date-picker.hide": "#394", "popover.show": "#394",
-    "tooltip.show": "#394", "tooltip.hide": "#394",
-  },
+  synonyms: {},
+  "surface-verbs": {},
   "focus-method": {
-    "checkbox.inputFocus": "#394", "listbox.setListFocus": "#394", "listbox.setFilterInputFocus": "#394",
-    "menu.focusFirst": "#394",
+    // it focuses the filter input, not the component
+    "listbox.setFilterInputFocus": accepted,
   },
-  "element-getter": {
-    "button.getButtonRef": "#394", "input-text.getInputRef": "#394", "input-textarea.getInputElement": "#394",
-  },
+  "element-getter": {},
   "event-names": {},
   "event-composed": {},
   "event-detail": {},
@@ -163,11 +151,24 @@ for (const component of components) {
     if (/^on[A-Z]/.test(member)) report("host-members", `${name}.${member}`, "starts with on (read as an event listener by the React wrappers)");
   }
 
+  // a deprecated alias of a renamed member (#394) keeps its old name until 1.0.0
+  const renamed = DEPRECATED_MEMBERS[name] ?? {};
+  for (const member of [...component.props, ...component.methods]) {
+    const replacement = renamed[member.name];
+    if (!replacement) continue;
+    if (member.deprecation === undefined) report("member-alias", `${name}.${member.name}`, `deprecated alias without a @deprecated JSDoc tag ("Use \`${replacement}\`")`);
+    if (!hasProp(component, replacement) && !component.methods.some((method) => method.name === replacement)) {
+      report("member-alias", `${name}.${member.name}`, `deprecated alias of ${replacement}, which the component does not have`);
+    }
+  }
+
   for (const prop of component.props) {
+    if (renamed[prop.name]) continue;
     if (SYNONYMS[prop.name]) report("synonyms", `${name}.${prop.name}`, `use ${SYNONYMS[prop.name]}, as the other components do`);
   }
 
   for (const method of component.methods) {
+    if (renamed[method.name]) continue;
     if (SURFACE_VERBS.includes(method.name) && name !== "toast") {
       report("surface-verbs", `${name}.${method.name}`, "open / close / toggle a surface (toast.show() adds a message)");
     }
@@ -210,6 +211,14 @@ for (const component of components) {
   }
 }
 
+for (const [name, members] of Object.entries(DEPRECATED_MEMBERS)) {
+  const component = components.find((candidate) => short(candidate) === name);
+  for (const member of Object.keys(members)) {
+    if (!component || (!hasProp(component, member) && !component.methods.some((method) => method.name === member))) {
+      report("member-alias", `${name}.${member}`, "listed in DEPRECATED_MEMBERS but the component has no such member: remove it");
+    }
+  }
+}
 for (const [name, aliases] of Object.entries(DEPRECATED_PARTS)) {
   const component = components.find((candidate) => short(candidate) === name);
   for (const alias of Object.keys(aliases)) {

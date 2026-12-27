@@ -10,11 +10,11 @@ const packages = [
 ];
 const problems = [];
 const required = {
-  core: ["showAnimation", "hideAnimation", "setupConfig", "isOpened", "fadeScaleIn"],
-  react: ["unstyled", "isOpened", "showAnimation"],
-  vue: ["unstyled", "isOpened", "showAnimation"],
-  angular: ["unstyled", "isOpened", "Angular 22"],
-  svelte: ["showAnimation", "isOpened"],
+  core: ["showAnimation", "hideAnimation", "setupConfig", "visibleChange", "fadeScaleIn"],
+  react: ["unstyled", "onVisibleChange", "showAnimation"],
+  vue: ["unstyled", "visibleChange", "showAnimation"],
+  angular: ["unstyled", "visibleChange", "Angular 22"],
+  svelte: ["showAnimation", "bind:visible"],
 };
 
 for (const [name, dir] of packages) {

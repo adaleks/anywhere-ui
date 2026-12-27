@@ -17,7 +17,7 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import { OverlayController, prefersReducedMotion } from "../../utils/overlay";
-import { classNames, getPT, splitPT } from "../../utils/pt";
+import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { getNodeIndex } from "../../utils/utils";
@@ -155,6 +155,16 @@ export class AnyOverlay {
    * bar) and keeps its behaviour. Falls back to the global `unstyled` config.
    */
   @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * Inline style of the panel (the sheet in mobile mode).
+   */
+  @Prop() anyStyle: any = null;
+
+  /**
+   * Style class of the panel (the sheet in mobile mode).
+   */
+  @Prop() styleClass: any = null;
 
   /** Extra stylesheets adopted by the shadow root. */
   @Prop() externalStyles?: AnywhereStyle[] = null;
@@ -809,9 +819,10 @@ export class AnyOverlay {
           class={classNames(
             "any-overlay-sheet",
             fullscreen && "any-overlay-sheet-fullscreen",
+            this.styleClass,
             sheetPT.class
           )}
-          style={sheetPT.style}
+          style={mergeStyles(this.anyStyle, sheetPT.style)}
           role="dialog"
           aria-modal="true"
           aria-labelledby={this.header ? titleId : undefined}
@@ -898,7 +909,8 @@ export class AnyOverlay {
       >
         {this.showPanel && (
           <div
-            class={"any-element any-component any-overlay"}
+            class={classNames("any-element any-component any-overlay", this.styleClass)}
+            style={this.anyStyle}
             onAnimationEnd={(e) => this.onAnimationEndCallback(e)}
             onAnimationStart={(e) => this.onAnimationStartCallback(e)}
           >

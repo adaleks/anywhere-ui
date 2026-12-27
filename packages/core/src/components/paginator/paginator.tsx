@@ -335,7 +335,7 @@ export class Paginator {
 
   private readonly onSheetShow = (event: Event) => {
     event.stopPropagation();
-    this.sheetListbox?.setListFocus();
+    this.sheetListbox?.setFocus();
   };
 
   private renderMobileControls(

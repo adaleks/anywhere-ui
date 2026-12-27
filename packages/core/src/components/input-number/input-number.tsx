@@ -140,7 +140,9 @@ export class InputNumber {
   // @Prop() ariaLabel: string;
 
   /**
-   * Used to indicate that user input is required on an element before a form can be submitted.
+   * Sets `aria-required` on the input.
+   * @deprecated Use `required`, which marks the input as required for the form and for assistive
+   * technology; this name is removed in 1.0.0.
    */
   @Prop() anyAriaRequired: boolean;
 
@@ -423,8 +425,8 @@ export class InputNumber {
     if (!input) return;
     this.whenReady(input).then(async () => {
       const inputRef =
-        typeof input.getInputRef === "function"
-          ? await input.getInputRef()
+        typeof input.getNativeElement === "function"
+          ? await input.getNativeElement()
           : null;
       if (!inputRef) return;
       this.input = inputRef;
@@ -441,8 +443,8 @@ export class InputNumber {
     if (upButton) {
       this.whenReady(upButton).then(async () => {
         const buttonRef =
-          typeof upButton.getButtonRef === "function"
-            ? await upButton.getButtonRef()
+          typeof upButton.getNativeElement === "function"
+            ? await upButton.getNativeElement()
             : null;
         if (!buttonRef) return;
         this.upButton = buttonRef;
@@ -453,8 +455,8 @@ export class InputNumber {
     if (downButton) {
       this.whenReady(downButton).then(async () => {
         const buttonRef =
-          typeof downButton.getButtonRef === "function"
-            ? await downButton.getButtonRef()
+          typeof downButton.getNativeElement === "function"
+            ? await downButton.getNativeElement()
             : null;
         if (!buttonRef) return;
         this.downButton = buttonRef;

@@ -15,7 +15,9 @@ import {
 
 import { RadioGroupChangeEventDetail } from "./radio-group-inteface";
 import { config } from "../../global/config";
-import { classNames, getPT, splitPT } from "../../utils/pt";
+import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
+import { applyShadowStyles } from "../../utils/styles";
+import type { AnywhereStyle } from "../../utils/styles";
 import type { AnyRadioGroupPassThroughOptions } from "./radio-group-pt";
 import {
   DeviceMode,
@@ -72,6 +74,22 @@ export class RadioGroup implements ComponentInterface {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Inline style of the component.
+   */
+  @Prop() anyStyle: any = null;
+
+  /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
+
+  /**
+   * External styles adopted into this component's shadow root. The global
+   * `externalStyles` config is applied as well.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
    * Desktop or mobile presentation of the radio buttons in the group, which
    * inherit it: `mobile` uses the touch sizes, `desktop` the theme sizes and
    * `auto` follows the viewport and touch input. Inherits the closest
@@ -97,6 +115,10 @@ export class RadioGroup implements ComponentInterface {
   @Watch("unstyled")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
   }
 
   @Watch("value")
@@ -122,6 +144,10 @@ export class RadioGroup implements ComponentInterface {
   componentDidLoad() {
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
     this.setRadioTabindex(this.value);
   }
 
@@ -200,9 +226,10 @@ export class RadioGroup implements ComponentInterface {
         class={classNames(
           "any-radio-group",
           this.isUnstyled && "any-unstyled",
+          this.styleClass,
           rootPT.class
         )}
-        style={rootPT.style}
+        style={mergeStyles(this.anyStyle, rootPT.style)}
         role="radiogroup"
         aria-labelledby={label ? labelId : null}
         onClick={this.onClick}

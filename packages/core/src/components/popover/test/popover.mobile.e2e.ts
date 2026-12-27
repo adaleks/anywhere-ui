@@ -136,7 +136,7 @@ test.describe("any-popover mobile", () => {
 
   test("show(), close() and toggle() drive the sheet", async ({ page }) => {
     await setup(page);
-    await page.evaluate(() => (document.querySelector("#popover") as any).show());
+    await page.evaluate(() => (document.querySelector("#popover") as any).open());
     await expect(sheet(page)).toBeVisible();
     await page.evaluate(() => (document.querySelector("#popover") as any).close());
     await expect(sheetRoot(page)).toHaveCount(0);

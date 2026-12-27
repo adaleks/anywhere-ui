@@ -16,7 +16,7 @@ export class TooltipExamples {
     html: `<any-tooltip content="Delayed help" showDelay="500" hideDelay="200">
   <any-button label="Delayed"></any-button>
 </any-tooltip>`,
-    javascript: `const tooltip = document.querySelector("any-tooltip");\ntooltip.show();\ntooltip.hide();`,
+    javascript: `const tooltip = document.querySelector("any-tooltip");\ntooltip.open();\ntooltip.close();`,
   };
 
   private tooltip(): any {
@@ -31,7 +31,7 @@ export class TooltipExamples {
           {variant === "api" ? (
             <app-docsectiontext textId={variant} textTitle="API">
               <p>
-                Call <code>show()</code> and <code>hide()</code> to control the
+                Call <code>open()</code> and <code>close()</code> to control the
                 tooltip programmatically, for example from a keyboard shortcut.
               </p>
             </app-docsectiontext>
@@ -70,8 +70,8 @@ export class TooltipExamples {
                 <any-tooltip content="Controlled tooltip">
                   <span class="api-target">Programmatic trigger</span>
                 </any-tooltip>
-                <any-button label="Show" onClick={() => this.tooltip()?.show()}></any-button>
-                <any-button label="Hide" onClick={() => this.tooltip()?.hide()}></any-button>
+                <any-button label="Show" onClick={() => this.tooltip()?.open()}></any-button>
+                <any-button label="Hide" onClick={() => this.tooltip()?.close()}></any-button>
               </div>
             ) : variant === "target" ? (
               <div class="api-row">

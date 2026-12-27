@@ -161,7 +161,7 @@ export class AnyMenubar {
 
   private readonly onSheetShow = (event: Event) => {
     event.stopPropagation();
-    this.menuElement?.focusFirst();
+    this.menuElement?.setFocus();
   };
 
   private readonly onSheetHide = (event: Event) => {

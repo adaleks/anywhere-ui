@@ -166,6 +166,11 @@ export class AnyListbox {
   @Prop() unstyled?: boolean = undefined;
 
   /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
+
+  /**
    * External styles adopted into this component's shadow root.
    */
   @Prop() externalStyles?: AnywhereStyle[] = null;
@@ -1088,11 +1093,19 @@ export class AnyListbox {
   /**
    * Moves the focus to the list; the selected (or first enabled) option becomes
    * the active one.
-   *
-   * @return {void}
+   * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
    */
   @Method()
   async setListFocus() {
+    return this.setFocus();
+  }
+
+  /**
+   * Moves the focus to the list; the selected (or first enabled) option becomes
+   * the active one.
+   */
+  @Method()
+  async setFocus() {
     // A panel that is still opening may not accept the focus yet: retry for a
     // few frames.
     const attempt = (frames: number) => {
@@ -1250,6 +1263,7 @@ export class AnyListbox {
               (this.checkmark ||
                 (this.isMobile && !this.isUnstyled && !(multiple && checkbox))) &&
                 "any-listbox-checkmark",
+              this.styleClass,
               rootPT.class
             )}
             style={mergeStyles(this.anyStyle, rootPT.style)}
@@ -1386,12 +1400,12 @@ export class AnyListbox {
                   itemElemClass="any-listbox-item"
                   contentElemTag="ul"
                   itemTag="li"
-                  noDataText={
+                  emptyMessage={
                     this.hasFilter() && this.isEmpty()
                       ? this.emptyFilterMessageLabel
                       : this.emptyMessageLabel
                   }
-                  onClusterChanged={() => this.onClusterChanged()}
+                  onAOnClusterChange={() => this.onClusterChanged()}
                   onAOnItemClick={(e) => {
                     const option = this.optionsToRender[e.detail.index];
                     if (option !== undefined && !this.isOptionDisabled(option)) {

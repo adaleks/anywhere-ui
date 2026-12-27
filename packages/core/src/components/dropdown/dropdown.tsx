@@ -109,7 +109,13 @@ export class AnyDropdown {
 
   private isUnstyled = false;
 
-  /** Controls overlay visibility. */
+  /** Whether the panel is open; `visibleChange` reports every change. */
+  @Prop({ mutable: true }) visible: boolean = false;
+
+  /**
+   * Whether the panel is open.
+   * @deprecated Use `visible`; this name is removed in 1.0.0.
+   */
   @Prop({ mutable: true }) isOpened: boolean = false;
   private openedAt = 0;
 
@@ -192,6 +198,11 @@ export class AnyDropdown {
    * Removes the default styles. Falls back to the global `unstyled` config.
    */
   @Prop() unstyled?: boolean = undefined;
+
+  /**
+   * Style class of the component.
+   */
+  @Prop() styleClass: any = null;
 
   /**
    * External styles adopted into this component's shadow root.
@@ -282,6 +293,9 @@ export class AnyDropdown {
    */
   @Event() valueChange?: EventEmitter<DropdownChangeEvent>;
 
+  /** Emitted when the panel opens (`true`) or closes (`false`). */
+  @Event() visibleChange: EventEmitter<boolean>;
+
   /**
    * Callback to invoke when dropdown overlay gets visible.
    */
@@ -365,9 +379,17 @@ export class AnyDropdown {
     this.handleClickOutside(e);
   }
 
+  @Watch("visible")
+  visibleChanged(opened: boolean) {
+    if (opened) this.openedAt = Date.now();
+    this.isOpened = opened;
+    this.visibleChange.emit(opened);
+  }
+
+  /** The deprecated `isOpened` opens and closes the panel like `visible`. */
   @Watch("isOpened")
   isOpenedChanged(opened: boolean) {
-    if (opened) this.openedAt = Date.now();
+    this.visible = opened;
   }
 
   @Watch("deviceMode")
@@ -378,7 +400,7 @@ export class AnyDropdown {
   @Watch("disabled")
   @Watch("readonly")
   lockedChanged() {
-    if (this.disabled || this.readonly) this.isOpened = false;
+    if (this.disabled || this.readonly) this.visible = false;
   }
 
   connectedCallback() {
@@ -405,18 +427,18 @@ export class AnyDropdown {
   @Method()
   async open(): Promise<void> {
     if (this.disabled || this.readonly) return;
-    this.isOpened = true;
+    this.visible = true;
   }
 
   /** Closes the overlay. */
   @Method()
   async close(): Promise<void> {
-    this.isOpened = false;
+    this.visible = false;
   }
   componentDidLoad() {
     // keep the events of the any-* components rendered here inside this component
     containComponentEvents(this.element.shadowRoot);
-    if (this.isOpened) this.openedAt = Date.now();
+    if (this.visible) this.openedAt = Date.now();
     this.dropdownWrapper = this.element.shadowRoot.querySelector(
       ".any-dropdown"
     ) as HTMLElement;
@@ -457,6 +479,9 @@ export class AnyDropdown {
   }
 
   componentWillLoad() {
+    // the deprecated isOpened set before the first render opens the panel too
+    if (this.isOpened && !this.visible) this.visible = true;
+    this.isOpened = this.visible;
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
@@ -495,7 +520,7 @@ export class AnyDropdown {
       // In the sheet only a chosen option closes it; the backdrop, swipe,
       // Escape and the close button arrive as aOnDismiss.
       if (path.some((node) => node.classList?.contains("any-listbox-item"))) {
-        this.isOpened = false;
+        this.visible = false;
         this.textInput?.focus();
       }
       return;
@@ -509,14 +534,14 @@ export class AnyDropdown {
         .querySelector("any-listbox")
         .shadowRoot.querySelector(".any-listbox-header") as HTMLElement;
       if (!e.composedPath().includes(overlayElement)) {
-        this.isOpened = !this.isOpened;
+        this.visible = !this.visible;
       }
-      if (!this.isOpened) this.textInput.focus();
+      if (!this.visible) this.textInput.focus();
     } else {
-      this.isOpened = false;
+      this.visible = false;
     }
 
-    if (!this.isOpened) {
+    if (!this.visible) {
       const rippleElements = this.element.shadowRoot
         .querySelector("any-listbox")
         ?.shadowRoot.querySelectorAll("any-ripple-effect");
@@ -541,7 +566,7 @@ export class AnyDropdown {
       !this.element.contains(clickedElement) &&
       !clickedElement.classList.contains(".any-element")
     ) {
-      this.isOpened = false;
+      this.visible = false;
     }
     if (!this.element.contains(clickedElement) && this.textInput) {
       this.textInput.blur();
@@ -621,29 +646,29 @@ export class AnyDropdown {
       return;
     }
     if (this.isMobile) return;
-    const open = this.isOpened;
+    const open = this.visible;
     switch (event.key) {
       case "ArrowDown":
       case "ArrowUp":
         event.preventDefault();
         if (event.altKey) {
-          this.isOpened = event.key === "ArrowDown";
+          this.visible = event.key === "ArrowDown";
           return;
         }
         this.selectByOffset(event.key === "ArrowDown" ? 1 : -1, event);
         return;
       case " ":
         event.preventDefault();
-        this.isOpened = !open;
+        this.visible = !open;
         return;
       case "Enter":
       case "Escape":
         if (!open) return;
         event.preventDefault();
-        this.isOpened = false;
+        this.visible = false;
         return;
       case "Tab":
-        if (open) this.isOpened = false;
+        if (open) this.visible = false;
         return;
     }
   };
@@ -655,7 +680,7 @@ export class AnyDropdown {
    */
   private onPanelKeyDown(event: KeyboardEvent) {
     const close = () => {
-      this.isOpened = false;
+      this.visible = false;
       this.textInput?.focus();
     };
     switch (event.key) {
@@ -677,7 +702,7 @@ export class AnyDropdown {
         }
         return;
       case "Tab":
-        this.isOpened = false;
+        this.visible = false;
         return;
     }
   }
@@ -702,7 +727,7 @@ export class AnyDropdown {
     this.selectedOptionLabel = this.optionLabelOf(option) ?? null;
     this.value = this.optionValueOf(option);
     this.valueChange.emit({ originalEvent, value: this.value });
-    if (this.isOpened) {
+    if (this.visible) {
       requestAnimationFrame(() => {
         const listbox = this.element.shadowRoot?.querySelector("any-listbox");
         listbox?.shadowRoot
@@ -714,7 +739,7 @@ export class AnyDropdown {
 
   /** The sheet asks to close (backdrop, swipe, Escape or the close button). */
   private onOverlayDismiss() {
-    this.isOpened = false;
+    this.visible = false;
   }
 
   /** Scrolls the sheet so the selected option is in view. */
@@ -789,7 +814,7 @@ export class AnyDropdown {
       props: this,
       state: {
         disabled,
-        opened: this.isOpened,
+        opened: this.visible,
         deviceMode: this.resolvedDeviceMode,
       },
       instance: this,
@@ -836,12 +861,13 @@ export class AnyDropdown {
             "any-component any-dropdown any-corner-all",
             this.invalid && "any-invalid",
             disabled && "any-disabled",
+            this.styleClass,
             rootPT.class
           )}
           tabindex={this.anyTabIndex}
           role="combobox"
           aria-haspopup="listbox"
-          aria-expanded={String(!!this.isOpened)}
+          aria-expanded={String(!!this.visible)}
           aria-disabled={disabled ? "true" : undefined}
           aria-invalid={this.invalid ? "true" : undefined}
           onFocus={(e) => {
@@ -917,7 +943,7 @@ export class AnyDropdown {
               triggerPT.class
             )}
             style={triggerPT.style}
-            aria-expanded={this.isOpened}
+            aria-expanded={this.visible}
           >
             <span class="any-dropdown-trigger-icon iconify"></span>
           </div>
@@ -935,7 +961,7 @@ export class AnyDropdown {
               panelPT.style
             )}
             target={this.element}
-            visible={this.isOpened}
+            visible={this.visible}
             appendTo={this.appendTo}
             deviceMode={this.resolvedDeviceMode}
             header={mobile ? this.header ?? this.placeholder ?? undefined : undefined}

@@ -7,7 +7,7 @@
  * between chapters comes from the binding or the component.
  *
  * State handling follows what a correct application does: props the component
- * changes itself (`mutable` in the API: value, checked, visible, isOpened,
+ * changes itself (`mutable` in the API: value, checked, visible,
  * activeIndex, selection, …) are mirrored from the element before every render,
  * so a framework that re-applies props on each render (React) passes the
  * element's own value back instead of resetting it. An edit in the inspector

@@ -334,7 +334,7 @@ export class AnyContextMenu {
 
   private readonly onSheetShow = (event: Event) => {
     event.stopPropagation();
-    this.sheetMenu?.focusFirst();
+    this.sheetMenu?.setFocus();
     this.aOnShow.emit();
   };
 
@@ -378,7 +378,7 @@ export class AnyContextMenu {
     );
     this.panelElement.style.left = `${left}px`;
     this.panelElement.style.top = `${top}px`;
-    this.panelMenu?.focusFirst?.();
+    this.panelMenu?.setFocus?.();
   }
 
   private renderMenu(mobile: boolean) {

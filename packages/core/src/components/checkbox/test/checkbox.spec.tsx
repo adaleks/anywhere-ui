@@ -49,13 +49,13 @@ describe("any-checkbox", () => {
     });
   });
 
-  it("focuses the checkbox input when inputFocus is called", async () => {
+  it("focuses the checkbox input when setFocus is called", async () => {
     const { root } = await render("<any-checkbox></any-checkbox>");
 
     const input = getInput(root);
     const focusSpy = vi.spyOn(input, "focus");
 
-    await (root as any).inputFocus();
+    await (root as any).setFocus();
 
     expect(focusSpy).toHaveBeenCalled();
   });

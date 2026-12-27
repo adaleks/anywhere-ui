@@ -550,6 +550,7 @@ export const AnyDrawer: StencilReactComponent<AnyDrawerElement, AnyDrawerEvents,
 
 export type AnyDropdownEvents = {
   onValueChange: EventName<AnyDropdownCustomEvent<DropdownChangeEvent>>,
+  onVisibleChange: EventName<AnyDropdownCustomEvent<boolean>>,
   onAOnPanelShow: EventName<AnyDropdownCustomEvent<DropdownPanelEvent>>,
   onAOnPanelShowStart: EventName<AnyDropdownCustomEvent<DropdownPanelEvent>>,
   onAOnPanelHide: EventName<AnyDropdownCustomEvent<DropdownPanelEvent>>,
@@ -562,6 +563,7 @@ export type AnyDropdownEvents = {
 export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownEvents, Components.AnyDropdown> = /*@__PURE__*/ createComponent<AnyDropdownElement, AnyDropdownEvents, Components.AnyDropdown>({
     tagName: 'any-dropdown',
     properties: {
+      visible: 'visible',
       isOpened: 'is-opened',
       optionLabel: 'option-label',
       inputId: 'input-id',
@@ -577,6 +579,7 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
       anyTabIndex: 'any-tab-index',
       anyStyle: 'any-style',
       unstyled: 'unstyled',
+      styleClass: 'style-class',
       deviceMode: 'device-mode',
       header: 'header',
       closeLabel: 'close-label',
@@ -681,6 +684,7 @@ export const AnyInputSwitch: StencilReactComponent<AnyInputSwitchElement, AnyInp
       trueValue: 'true-value',
       falseValue: 'false-value',
       anyTabIndex: 'any-tab-index',
+      ariaLabelledBy: 'aria-labelled-by',
       ariaLabeledBy: 'aria-labeled-by',
       unstyled: 'unstyled',
       deviceMode: 'device-mode'
@@ -712,6 +716,8 @@ export const AnyInputText: StencilReactComponent<AnyInputTextElement, AnyInputTe
       inputStyle: 'input-style',
       inputClass: 'input-class',
       unstyled: 'unstyled',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
       size: 'size',
       maxlength: 'maxlength',
       anyTabIndex: 'any-tab-index',
@@ -757,6 +763,8 @@ export const AnyInputTextarea: StencilReactComponent<AnyInputTextareaElement, An
       autocapitalize: 'autocapitalize',
       inputWrapperClass: 'input-wrapper-class',
       unstyled: 'unstyled',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
       deviceMode: 'device-mode',
       value: 'value'
     },
@@ -779,6 +787,7 @@ export const AnyListbox: StencilReactComponent<AnyListboxElement, AnyListboxEven
       value: 'value',
       anyStyle: 'any-style',
       unstyled: 'unstyled',
+      styleClass: 'style-class',
       deviceMode: 'device-mode',
       ariaLabel: 'aria-label',
       listStyle: 'list-style',
@@ -851,6 +860,7 @@ export const AnyMenubar: StencilReactComponent<AnyMenubarElement, AnyMenubarEven
 
 export type AnyMultiselectEvents = {
   onValueChange: EventName<AnyMultiselectCustomEvent<MultiSelectChangeEvent>>,
+  onVisibleChange: EventName<AnyMultiselectCustomEvent<boolean>>,
   onAOnPanelShow: EventName<AnyMultiselectCustomEvent<MultiSelectPanelEvent>>,
   onAOnPanelShowStart: EventName<AnyMultiselectCustomEvent<MultiSelectPanelEvent>>,
   onAOnPanelHide: EventName<AnyMultiselectCustomEvent<MultiSelectPanelEvent>>,
@@ -863,9 +873,11 @@ export type AnyMultiselectEvents = {
 export const AnyMultiselect: StencilReactComponent<AnyMultiselectElement, AnyMultiselectEvents, Components.AnyMultiselect> = /*@__PURE__*/ createComponent<AnyMultiselectElement, AnyMultiselectEvents, Components.AnyMultiselect>({
     tagName: 'any-multiselect',
     properties: {
+      visible: 'visible',
       isOpened: 'is-opened',
       anyStyle: 'any-style',
       unstyled: 'unstyled',
+      styleClass: 'style-class',
       deviceMode: 'device-mode',
       header: 'header',
       closeLabel: 'close-label',
@@ -926,6 +938,8 @@ export const AnyOverlay: StencilReactComponent<AnyOverlayElement, AnyOverlayEven
       closeLabel: 'close-label',
       showClose: 'show-close',
       unstyled: 'unstyled',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
       appendTo: 'append-to'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
@@ -1051,6 +1065,8 @@ export const AnyRadioGroup: StencilReactComponent<AnyRadioGroupElement, AnyRadio
       name: 'name',
       value: 'value',
       unstyled: 'unstyled',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
       deviceMode: 'device-mode'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
@@ -1066,7 +1082,8 @@ export const AnyRippleEffect: StencilReactComponent<AnyRippleEffectElement, AnyR
       type: 'type',
       deviceMode: 'device-mode',
       anyStyle: 'any-style',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      styleClass: 'style-class'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyRippleEffect as StencilReactComponent<AnyRippleEffectElement, AnyRippleEffectEvents, Components.AnyRippleEffect>,
@@ -1233,7 +1250,8 @@ export const AnyToast: StencilReactComponent<AnyToastElement, AnyToastEvents, Co
       mobileStackLimit: 'mobile-stack-limit',
       deviceMode: 'device-mode',
       anyStyle: 'any-style',
-      unstyled: 'unstyled'
+      unstyled: 'unstyled',
+      styleClass: 'style-class'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyToast as StencilReactComponent<AnyToastElement, AnyToastEvents, Components.AnyToast>,

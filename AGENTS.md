@@ -187,6 +187,12 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   between them takes the comment, and the readme, `docs.json` and API tables lose the
   overview and the parts).
 - Props are documented with JSDoc comments — these become the generated readmes and `docs.json`.
+- Member names (#394): a surface has `open()` / `close()` (and `toggle()`), never `show()` /
+  `hide()`, and a `visible` state with `visibleChange`; a focus method is `setFocus()`, the inner native element is
+  `getNativeElement()`, and every component has `anyStyle`, `styleClass`, `pt`, `unstyled`,
+  `externalStyles` and `deviceMode` (`npm run audit:api` checks them). A rename keeps the old member
+  until the next major: it forwards to the new one, carries `@deprecated` and is listed in
+  `DEPRECATED_MEMBERS` of `scripts/deprecated-api.mjs`.
 - Never name a component method or prop after an `HTMLElement`/`Object` member (`remove`, `focus`,
   `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced
   `Element.remove()` and the vdom could no longer unmount the element. This covers private fields
