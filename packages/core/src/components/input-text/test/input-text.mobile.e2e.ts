@@ -10,8 +10,9 @@ const TOUCH_TARGET = 44;
 /** Size and text metrics of the native input inside `selector`. */
 const metrics = (page: Page, selector: string) =>
   page.evaluate((target) => {
-    const input = document.querySelector(`${target} input`) as HTMLInputElement;
-    const helper = document.querySelector(`${target} .any-input-text-helper`);
+    const root = document.querySelector(target)!.shadowRoot!;
+    const input = root.querySelector("input") as HTMLInputElement;
+    const helper = root.querySelector(".any-input-text-helper");
     const style = getComputedStyle(input);
     return {
       height: input.getBoundingClientRect().height,

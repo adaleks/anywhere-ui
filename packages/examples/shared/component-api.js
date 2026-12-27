@@ -3739,6 +3739,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
         "name": "floatLabel",
         "type": "boolean",
         "default": "false",
@@ -4335,6 +4345,16 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
         "name": "floatLabel",
         "type": "boolean",
         "default": "false",
@@ -4610,6 +4630,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
         ],
         "mutable": false
       },

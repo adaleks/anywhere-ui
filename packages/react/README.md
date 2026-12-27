@@ -193,7 +193,9 @@ events as usual (`onAOnClick`, `onValueChange`).
   component hydrates.
 - Overlays and modals render closed on the server and open in the browser.
 - VirtualScroller renders in the browser after hydration (it builds its rows around the children
-  you pass).
+  you pass). Every other component hydrates with the children you pass, such as an icon in
+  `AnyInputText`'s `slot="start"`: the inputs keep their field in the shadow root, so React's
+  children stay React's.
 - The Next.js smoke app in this repository (`packages/ssr/next`) is built, served and checked in CI
   by `npm run test:ssr:apps`.
 

@@ -2058,10 +2058,9 @@ export namespace Components {
         "visible": boolean;
     }
     /**
-     * InputNumber is a component for numeric input, allowing users to input numeric values.
-     * @tag any-input-number - The custom tag for this component.
-     * @styleUrl input-number.scss - The stylesheet associated with this component.
-     * @scoped true - Indicates that the styles are scoped to this component only.
+     * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
+     * form-associated custom element: inside a `<form>` it submits the number (not the formatted
+     * text) under `name`, and a `<label for>` outside it points to the host's `id`.
      */
     interface AnyInputNumber {
         /**
@@ -2130,6 +2129,11 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When enabled, the label will have floating effect on input text focus
           * @default false
          */
@@ -2139,6 +2143,10 @@ export namespace Components {
           * @default true
          */
         "format": boolean;
+        /**
+          * Returns the native `<input>` element (inside the inner `any-input-text`).
+         */
+        "getNativeElement": () => Promise<HTMLInputElement | null>;
         /**
           * Helper or error message shown below the input.
          */
@@ -2153,7 +2161,7 @@ export namespace Components {
          */
         "incrementButtonIcon": string;
         /**
-          * Identifier of the focus input to match a label defined for the component.
+          * Id of the native input inside the shadow root, which the label of the `label` prop points to. A `<label for>` outside the component points to the host's `id` instead.
           * @default `any-input-number-${inputIds++}`
          */
         "inputId": string;
@@ -2215,7 +2223,7 @@ export namespace Components {
          */
         "mode": "decimal" | "currency";
         /**
-          * Name of the component
+          * Name of the component: the form field the number is submitted under.
          */
         "name": string;
         /**
@@ -2236,6 +2244,10 @@ export namespace Components {
           * When present, it specifies that an input field is required.
          */
         "required": boolean;
+        /**
+          * Moves the focus to the native input.
+         */
+        "setFocus": () => Promise<void>;
         /**
           * Displays spinner buttons.
           * @default false
@@ -2371,7 +2383,9 @@ export namespace Components {
     }
     /**
      * The InputText component is a wrapper to the HTML input element with custom styling and additional
-     * functionality.
+     * functionality. The native input lives in the shadow root: the component is a form-associated
+     * custom element that submits its value under `name`, and a `<label for>` outside it points to the
+     * host's `id` (the host forwards the focus to the input and gives it the label's text).
      */
     interface AnyInputText {
         /**
@@ -2406,6 +2420,11 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When enabled, the label will have floating effect on input text focus
           * @default false
          */
@@ -2416,7 +2435,7 @@ export namespace Components {
          */
         "getInputRef": () => Promise<HTMLInputElement | null>;
         /**
-          * Returns the native `<input>` element (InputText has no shadow root, so it is a child).
+          * Returns the native `<input>` element inside the shadow root.
          */
         "getNativeElement": () => Promise<HTMLInputElement | null>;
         /**
@@ -2434,7 +2453,7 @@ export namespace Components {
          */
         "inputHolderClass": string;
         /**
-          * Identifier of the focus input to match a label defined for the component.
+          * Id of the native input inside the shadow root, which the label of the `label` prop points to. A `<label for>` outside the component points to the host's `id` instead.
           * @default `any-input-text-${inputIds++}`
          */
         "inputId": string;
@@ -2468,7 +2487,7 @@ export namespace Components {
          */
         "maxlength": number;
         /**
-          * Name of the input text.
+          * Name of the input text: the form field the value is submitted under.
           * @default this.inputId
          */
         "name": string;
@@ -2497,6 +2516,10 @@ export namespace Components {
          */
         "rightIconClass": string;
         /**
+          * Moves the focus to the native input.
+         */
+        "setFocus": () => Promise<void>;
+        /**
           * Size of the input field.
          */
         "size": number;
@@ -2518,6 +2541,8 @@ export namespace Components {
     }
     /**
      * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
+     * The native textarea lives in the shadow root: the component is a form-associated custom element
+     * that submits its value under `name`, and a `<label for>` outside it points to the host's `id`.
      */
     interface AnyInputTextarea {
         /**
@@ -2549,6 +2574,11 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When enabled, the label will have floating effect on input text focus
           * @default false
          */
@@ -2567,7 +2597,7 @@ export namespace Components {
          */
         "helperText": string;
         /**
-          * Identifier of the focus input to match a label defined for the component.
+          * Id of the native textarea inside the shadow root, which the label of the `label` prop points to. A `<label for>` outside the component points to the host's `id` instead.
           * @default `any-input-textarea-${textareaIds++}`
          */
         "inputId": string;
@@ -2587,7 +2617,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Name of the input text.
+          * Name of the textarea: the form field the value is submitted under.
           * @default this.inputId
          */
         "name": string;
@@ -6194,10 +6224,9 @@ declare global {
         "valueChange": InputNumberChangeEvent;
     }
     /**
-     * InputNumber is a component for numeric input, allowing users to input numeric values.
-     * @tag any-input-number - The custom tag for this component.
-     * @styleUrl input-number.scss - The stylesheet associated with this component.
-     * @scoped true - Indicates that the styles are scoped to this component only.
+     * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
+     * form-associated custom element: inside a `<form>` it submits the number (not the formatted
+     * text) under `name`, and a `<label for>` outside it points to the host's `id`.
      */
     interface HTMLAnyInputNumberElement extends Components.AnyInputNumber, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyInputNumberElementEventMap>(type: K, listener: (this: HTMLAnyInputNumberElement, ev: AnyInputNumberCustomEvent<HTMLAnyInputNumberElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6240,7 +6269,9 @@ declare global {
     }
     /**
      * The InputText component is a wrapper to the HTML input element with custom styling and additional
-     * functionality.
+     * functionality. The native input lives in the shadow root: the component is a form-associated
+     * custom element that submits its value under `name`, and a `<label for>` outside it points to the
+     * host's `id` (the host forwards the focus to the input and gives it the label's text).
      */
     interface HTMLAnyInputTextElement extends Components.AnyInputText, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyInputTextElementEventMap>(type: K, listener: (this: HTMLAnyInputTextElement, ev: AnyInputTextCustomEvent<HTMLAnyInputTextElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -6265,6 +6296,8 @@ declare global {
     }
     /**
      * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
+     * The native textarea lives in the shadow root: the component is a form-associated custom element
+     * that submits its value under `name`, and a `<label for>` outside it points to the host's `id`.
      */
     interface HTMLAnyInputTextareaElement extends Components.AnyInputTextarea, HTMLStencilElement {
         addEventListener<K extends keyof HTMLAnyInputTextareaElementEventMap>(type: K, listener: (this: HTMLAnyInputTextareaElement, ev: AnyInputTextareaCustomEvent<HTMLAnyInputTextareaElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -10485,10 +10518,9 @@ declare namespace LocalJSX {
         "visible"?: boolean;
     }
     /**
-     * InputNumber is a component for numeric input, allowing users to input numeric values.
-     * @tag any-input-number - The custom tag for this component.
-     * @styleUrl input-number.scss - The stylesheet associated with this component.
-     * @scoped true - Indicates that the styles are scoped to this component only.
+     * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
+     * form-associated custom element: inside a `<form>` it submits the number (not the formatted
+     * text) under `name`, and a `<label for>` outside it points to the host's `id`.
      */
     interface AnyInputNumber {
         /**
@@ -10557,10 +10589,19 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When enabled, the label will have floating effect on input text focus
           * @default false
          */
         "floatLabel"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Whether to format the value.
           * @default true
@@ -10580,7 +10621,7 @@ declare namespace LocalJSX {
          */
         "incrementButtonIcon"?: string;
         /**
-          * Identifier of the focus input to match a label defined for the component.
+          * Id of the native input inside the shadow root, which the label of the `label` prop points to. A `<label for>` outside the component points to the host's `id` instead.
           * @default `any-input-number-${inputIds++}`
          */
         "inputId"?: string;
@@ -10642,7 +10683,7 @@ declare namespace LocalJSX {
          */
         "mode"?: "decimal" | "currency";
         /**
-          * Name of the component
+          * Name of the component: the form field the number is submitted under.
          */
         "name"?: string;
         /**
@@ -10834,7 +10875,9 @@ declare namespace LocalJSX {
     }
     /**
      * The InputText component is a wrapper to the HTML input element with custom styling and additional
-     * functionality.
+     * functionality. The native input lives in the shadow root: the component is a form-associated
+     * custom element that submits its value under `name`, and a `<label for>` outside it points to the
+     * host's `id` (the host forwards the focus to the input and gives it the label's text).
      */
     interface AnyInputText {
         /**
@@ -10869,10 +10912,19 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When enabled, the label will have floating effect on input text focus
           * @default false
          */
         "floatLabel"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
         /**
           * Helper or error message shown below the input.
          */
@@ -10888,7 +10940,7 @@ declare namespace LocalJSX {
          */
         "inputHolderClass"?: string;
         /**
-          * Identifier of the focus input to match a label defined for the component.
+          * Id of the native input inside the shadow root, which the label of the `label` prop points to. A `<label for>` outside the component points to the host's `id` instead.
           * @default `any-input-text-${inputIds++}`
          */
         "inputId"?: string;
@@ -10922,7 +10974,7 @@ declare namespace LocalJSX {
          */
         "maxlength"?: number;
         /**
-          * Name of the input text.
+          * Name of the input text: the form field the value is submitted under.
           * @default this.inputId
          */
         "name"?: string;
@@ -10976,6 +11028,8 @@ declare namespace LocalJSX {
     }
     /**
      * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
+     * The native textarea lives in the shadow root: the component is a form-associated custom element
+     * that submits its value under `name`, and a `<label for>` outside it points to the host's `id`.
      */
     interface AnyInputTextarea {
         /**
@@ -11007,16 +11061,25 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
           * When enabled, the label will have floating effect on input text focus
           * @default false
          */
         "floatLabel"?: boolean;
         /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
           * Helper or error message shown below the textarea.
          */
         "helperText"?: string;
         /**
-          * Identifier of the focus input to match a label defined for the component.
+          * Id of the native textarea inside the shadow root, which the label of the `label` prop points to. A `<label for>` outside the component points to the host's `id` instead.
           * @default `any-input-textarea-${textareaIds++}`
          */
         "inputId"?: string;
@@ -11036,7 +11099,7 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Name of the input text.
+          * Name of the textarea: the form field the value is submitted under.
           * @default this.inputId
          */
         "name"?: string;
@@ -16170,10 +16233,9 @@ declare module "@stencil/core" {
              */
             "any-dropdown": LocalJSX.IntrinsicElements["any-dropdown"] & JSXBase.HTMLAttributes<HTMLAnyDropdownElement>;
             /**
-             * InputNumber is a component for numeric input, allowing users to input numeric values.
-             * @tag any-input-number - The custom tag for this component.
-             * @styleUrl input-number.scss - The stylesheet associated with this component.
-             * @scoped true - Indicates that the styles are scoped to this component only.
+             * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
+             * form-associated custom element: inside a `<form>` it submits the number (not the formatted
+             * text) under `name`, and a `<label for>` outside it points to the host's `id`.
              */
             "any-input-number": LocalJSX.IntrinsicElements["any-input-number"] & JSXBase.HTMLAttributes<HTMLAnyInputNumberElement>;
             /**
@@ -16182,11 +16244,15 @@ declare module "@stencil/core" {
             "any-input-switch": LocalJSX.IntrinsicElements["any-input-switch"] & JSXBase.HTMLAttributes<HTMLAnyInputSwitchElement>;
             /**
              * The InputText component is a wrapper to the HTML input element with custom styling and additional
-             * functionality.
+             * functionality. The native input lives in the shadow root: the component is a form-associated
+             * custom element that submits its value under `name`, and a `<label for>` outside it points to the
+             * host's `id` (the host forwards the focus to the input and gives it the label's text).
              */
             "any-input-text": LocalJSX.IntrinsicElements["any-input-text"] & JSXBase.HTMLAttributes<HTMLAnyInputTextElement>;
             /**
              * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
+             * The native textarea lives in the shadow root: the component is a form-associated custom element
+             * that submits its value under `name`, and a `<label for>` outside it points to the host's `id`.
              */
             "any-input-textarea": LocalJSX.IntrinsicElements["any-input-textarea"] & JSXBase.HTMLAttributes<HTMLAnyInputTextareaElement>;
             /**

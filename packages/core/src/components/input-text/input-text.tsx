@@ -9,6 +9,7 @@ import {
   Element,
   Method,
   State,
+  AttachInternals,
 } from "@stencil/core";
 import { config } from "../../global/config";
 import {
@@ -18,6 +19,8 @@ import {
   splitPT,
 } from "../../utils/pt";
 import type { AnyInputTextPassThroughOptions } from "./input-text-pt";
+import { externalLabelText, setFormValidity, setFormValue } from "../../utils/helpers";
+import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 import {
   DeviceMode,
   DeviceModeController,
@@ -26,7 +29,9 @@ import {
 
 /**
  * The InputText component is a wrapper to the HTML input element with custom styling and additional
- * functionality.
+ * functionality. The native input lives in the shadow root: the component is a form-associated
+ * custom element that submits its value under `name`, and a `<label for>` outside it points to the
+ * host's `id` (the host forwards the focus to the input and gives it the label's text).
  *
  * @part root - The component root.
  * @part wrapper - The input wrapper.
@@ -45,10 +50,18 @@ import {
 @Component({
   tag: "any-input-text",
   styleUrl: "input-text.scss",
-  scoped: true,
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
 })
 export class AnyInputText {
   @Element() element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
+
+  private nativeInput?: HTMLInputElement;
+
+  /** The text of the `<label>` elements outside the component that point to the host. */
+  @State() externalLabel?: string;
 
   /**
    * Value of the input text
@@ -56,12 +69,13 @@ export class AnyInputText {
   @Prop({ mutable: true }) value: string = null;
 
   /**
-   * Identifier of the focus input to match a label defined for the component.
+   * Id of the native input inside the shadow root, which the label of the `label` prop points to.
+   * A `<label for>` outside the component points to the host's `id` instead.
    */
   @Prop() inputId: string = `any-input-text-${inputIds++}`;
 
   /**
-   * Name of the input text.
+   * Name of the input text: the form field the value is submitted under.
    */
   @Prop() name: string = this.inputId;
 
@@ -141,6 +155,11 @@ export class AnyInputText {
   @Prop() styleClass: any = null;
 
   /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
    * Size of the input field.
    */
   @Prop() size: number;
@@ -210,17 +229,23 @@ export class AnyInputText {
 
   @Watch("value")
   valueChanged() {
-    const inputEl = this.element.querySelector("input");
+    const inputEl = this.nativeInput;
     // only update if model and view differ
-    if (inputEl.value !== this.value) {
-      inputEl.value = this.value;
+    if (inputEl && inputEl.value !== (this.value ?? "")) {
+      inputEl.value = this.value ?? "";
     }
   }
 
-  /** Returns the native `<input>` element (InputText has no shadow root, so it is a child). */
+  /** Returns the native `<input>` element inside the shadow root. */
   @Method()
   async getNativeElement(): Promise<HTMLInputElement | null> {
-    return this.element.querySelector("input");
+    return this.nativeInput ?? null;
+  }
+
+  /** Moves the focus to the native input. */
+  @Method()
+  async setFocus(): Promise<void> {
+    this.nativeInput?.focus();
   }
 
   /**
@@ -243,8 +268,17 @@ export class AnyInputText {
   private isUnstyled = false;
 
   @Watch("unstyled")
+  @Watch("externalStyles")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    this.applyStyles();
+  }
+
+  private applyStyles() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
   }
 
   connectedCallback() {
@@ -258,6 +292,15 @@ export class AnyInputText {
   componentWillLoad() {
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
+  }
+
+  componentDidLoad() {
+    this.applyStyles();
+    this.externalLabel = externalLabelText(this.internals);
+  }
+
+  componentDidRender() {
+    setFormValidity(this.internals, this.nativeInput);
   }
 
   render() {
@@ -290,6 +333,7 @@ export class AnyInputText {
     const iconRightPT = splitPT(
       getPT("input-text", "iconRight", this.pt, ptContext, globalPT)
     );
+    setFormValue(this.internals, this.name, this.value, this.disabled);
 
     return (
       <Host
@@ -360,6 +404,7 @@ export class AnyInputText {
                 aria-required={this.required || this.anyAriaRequired ? "true" : undefined}
                 aria-invalid={this.invalid ? "true" : undefined}
                 aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+                aria-label={inputPT.attrs?.["aria-label"] ?? (this.label ? undefined : this.externalLabel)}
                 required={this.required}
                 autocomplete={this.autocomplete}
                 class={classNames(
@@ -370,6 +415,7 @@ export class AnyInputText {
                   inputPT.class
                 )}
                 value={this.value}
+                ref={(el) => (this.nativeInput = el)}
                 onInput={this.inputChanged.bind(this)}
               />
               <slot name="end" />

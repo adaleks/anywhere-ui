@@ -15,9 +15,8 @@ const hasChildren = (element: Element) =>
  * - the wrappers set inputs as properties, which the server DOM does not serialize, so every
  *   string, number and boolean input becomes the component's attribute (`[helperText]` →
  *   `helper-text="…"`) and reaches the server render (`renderAnywhereUI()`);
- * - a component without shadow DOM (InputText, InputNumber, InputTextarea, VirtualScroller)
- *   renders its markup around the children Angular projected into it, which Angular cannot
- *   hydrate: such a component with children has to render in the browser only (`@defer`), so
+ * - a component without shadow DOM (VirtualScroller) renders its markup around the children
+ *   Angular projected into it, which Angular cannot hydrate: such a component with children has to render in the browser only (`@defer`), so
  *   warn once per tag.
  */
 const prepareComponents = (document: Document) => {

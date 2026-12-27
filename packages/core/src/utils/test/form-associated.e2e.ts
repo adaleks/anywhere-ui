@@ -23,6 +23,9 @@ const FORM = `
       <any-radio-button value="s" label="Small"></any-radio-button>
       <any-radio-button value="m" label="Medium"></any-radio-button>
     </any-radio-group>
+    <any-input-text name="email" value="ada@example.com"></any-input-text>
+    <any-input-number name="guests" value="1200"></any-input-number>
+    <any-input-textarea name="bio" value="Engines"></any-input-textarea>
   </form>
 `;
 
@@ -68,6 +71,10 @@ test.describe("form-associated controls", () => {
       size: "m",
       when: "2024-06-03",
       stay: "2024-06-01,2024-06-07",
+      email: "ada@example.com",
+      // the number, not the formatted "1,200"
+      guests: "1200",
+      bio: "Engines",
     });
     // the disabled checkbox is left out; no hidden <input> in any host
     // (light DOM only: Playwright locators would also count the shadow inputs)
@@ -82,6 +89,17 @@ test.describe("form-associated controls", () => {
     await when.locator(".any-date-picker-day").filter({ hasText: /^15$/ }).first().click();
     await expect.poll(() => formData(page)).toMatchObject({ later: "yes", size: "s", when: "2024-06-15" });
 
+    // the inputs keep their native field in the shadow root
+    await page.locator("any-input-text[name='email'] input").fill("grace@example.com");
+    await page.locator("any-input-textarea[name='bio'] textarea").fill("Compilers");
+    const guests = page.locator("any-input-number[name='guests'] input");
+    await guests.fill("");
+    await guests.pressSequentially("42");
+    await guests.blur();
+    await expect
+      .poll(() => formData(page))
+      .toMatchObject({ email: "grace@example.com", bio: "Compilers", guests: "42" });
+
     // disabling a control takes it out of the form data
     await page.evaluate(() => Object.assign(document.querySelector("any-slider"), { disabled: true }));
     await expect.poll(async () => "volume" in (await formData(page))).toBe(false);
@@ -94,5 +112,60 @@ test.describe("form-associated controls", () => {
       document.querySelector("form").append(fieldset);
     });
     await expect.poll(async () => "city" in (await formData(page))).toBe(false);
+  });
+});
+
+test.describe("form-associated inputs", () => {
+  test("a required empty input keeps the form from submitting, as a native one does", async ({ page }) => {
+    await page.setContent(`
+      <form>
+        <any-input-text name="name" required></any-input-text>
+        <any-input-number name="age" required></any-input-number>
+        <any-input-textarea name="note" required></any-input-textarea>
+      </form>
+    `);
+    for (const host of await page.locator("form > *").all()) {
+      await expect(host).toHaveClass(/hydrated/);
+    }
+    // a form-associated host matches :invalid while its ElementInternals report it invalid
+    const invalid = () =>
+      page.evaluate(() => Array.from(document.querySelectorAll("form > :invalid")).map((host) => host.localName));
+    await expect.poll(invalid).toEqual(["any-input-text", "any-input-number", "any-input-textarea"]);
+    expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(false);
+
+    await page.locator("form > any-input-text input").fill("Ada");
+    await page.locator("any-input-number input").pressSequentially("36");
+    await page.locator("any-input-textarea textarea").fill("Hi");
+    await expect.poll(invalid).toEqual([]);
+    expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(true);
+  });
+
+  test("a label outside points to the host: it names the native field and focuses it", async ({ page }) => {
+    await page.setContent(`
+      <label for="email">Email</label>
+      <any-input-text id="email"></any-input-text>
+      <label for="guests">Guests</label>
+      <any-input-number id="guests"></any-input-number>
+      <label>Bio <any-input-textarea id="bio"></any-input-textarea></label>
+    `);
+    for (const host of await page.locator("any-input-text, any-input-number, any-input-textarea").all()) {
+      await expect(host).toHaveClass(/hydrated/);
+    }
+    await expect(page.getByRole("textbox", { name: "Email" })).toHaveCount(1);
+    await expect(page.getByRole("textbox", { name: "Guests" })).toHaveCount(1);
+    await expect(page.getByRole("textbox", { name: "Bio" })).toHaveCount(1);
+
+    const focused = () =>
+      page.evaluate(() => {
+        let element = document.activeElement;
+        while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
+        return element?.localName;
+      });
+    await page.locator("label[for='email']").click();
+    expect(await focused()).toBe("input");
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe("email");
+    await page.locator("label[for='guests']").click();
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe("guests");
+    expect(await focused()).toBe("input");
   });
 });

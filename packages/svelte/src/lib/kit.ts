@@ -14,8 +14,8 @@ interface ServerDocument {
 const warned = new Set<string>();
 
 /**
- * A component without shadow DOM (InputText, InputNumber, InputTextarea, VirtualScroller)
- * renders its markup around the children Svelte gave it, which Svelte cannot hydrate: such a
+ * A component without shadow DOM (VirtualScroller) renders its markup around the children
+ * Svelte gave it, which Svelte cannot hydrate: such a
  * component with children has to render in the browser only. Warn once per tag.
  */
 const warnLightDomChildren = (document: ServerDocument) => {

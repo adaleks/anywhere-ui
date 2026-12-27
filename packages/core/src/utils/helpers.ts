@@ -35,6 +35,44 @@ export const setFormValue = (
 };
 
 /**
+ * Hands the constraint validation of a native control inside the shadow root to
+ * the form-associated host (`required`, `maxlength`): a `<form>` then refuses to
+ * submit an invalid control and points the browser's message at the inner
+ * control, as it did when the control was in the light DOM.
+ *
+ * @param internals The component's `ElementInternals`
+ * @param control The native `<input>` or `<textarea>` in the shadow root
+ */
+export const setFormValidity = (
+  internals: ElementInternals | undefined,
+  control: HTMLInputElement | HTMLTextAreaElement | null | undefined
+) => {
+  if (!Build.isBrowser || typeof internals?.setValidity !== "function" || !control) return;
+  if (control.validity.valid) {
+    internals.setValidity({});
+    return;
+  }
+  internals.setValidity(control.validity, control.validationMessage, control);
+};
+
+/**
+ * The text of the `<label>` elements that point to a form-associated host
+ * (`<label for="host-id">` or a wrapping label). A label outside the shadow root
+ * cannot point to the native control inside it, so the component gives the
+ * control this text as its accessible name.
+ *
+ * @param internals The component's `ElementInternals`
+ */
+export const externalLabelText = (internals: ElementInternals | undefined): string | undefined => {
+  if (!Build.isBrowser || !internals?.labels) return undefined;
+  const text = Array.from(internals.labels)
+    .map((label) => label.textContent?.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .join(" ");
+  return text || undefined;
+};
+
+/**
  * The first direct child of `host` that matches `selector`. Use it instead of
  * `host.querySelector(":scope > …")`: the server renderer (`hydrate`) does not
  * support `:scope`, and these lookups run while a component loads.

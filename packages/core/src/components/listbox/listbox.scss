@@ -68,18 +68,19 @@
         color: var(--text-color-secondary);
       }
 
-      // The filter spans the header: its icon wrapper is inline-block by default.
+      // The filter spans the header: its icon wrapper is inline-block by default
+      // (the field is in the any-input-text shadow root, reached through its parts).
       .any-listbox-filter-container {
         flex: 1 1 auto;
         min-width: 0;
 
-        .any-input-icon-right {
+        any-input-text::part(wrapper) {
           display: block;
         }
-      }
 
-      .any-listbox-filter {
-        width: 100%;
+        any-input-text::part(input) {
+          width: 100%;
+        }
       }
 
       any-checkbox {

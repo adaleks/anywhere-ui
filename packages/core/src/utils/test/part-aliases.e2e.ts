@@ -45,14 +45,29 @@ test.describe("CSS part aliases (#382)", () => {
     });
   }
 
-  // InputText is scoped (no shadow root): its parts reach a page through the shadow host it sits in
   test("InputText renders input next to the deprecated any-inputtext, and InputNumber forwards both", async ({ page }) => {
     await page.setContent(`<any-input-text></any-input-text><any-input-number value="1"></any-input-number>`);
     await expect(page.locator("any-input-number")).toHaveClass(/hydrated/);
     const input = page.locator("body > any-input-text input");
     await expect(input).toHaveAttribute("part", /(^| )input( |$)/);
     await expect(input).toHaveAttribute("part", /(^| )any-inputtext( |$)/);
-    await expect(page.locator("any-input-number any-input-text")).toHaveAttribute("exportparts", "input, any-inputtext");
+    await expect(page.locator("any-input-number any-input-text")).toHaveAttribute(
+      "exportparts",
+      "wrapper, label, inputHolder, input, any-inputtext"
+    );
+    // both reach the page through the shadow roots
+    const styled = await page.evaluate(() => {
+      const style = document.createElement("style");
+      style.textContent = "any-input-text::part(any-inputtext), any-input-number::part(any-inputtext) { outline: 3px solid rgb(1, 2, 3); }";
+      document.head.append(style);
+      const input = (host: string) => {
+        const element = document.querySelector(host)!.shadowRoot!;
+        const field = element.querySelector("any-input-text")?.shadowRoot ?? element;
+        return getComputedStyle(field.querySelector("input")!).outlineColor;
+      };
+      return [input("body > any-input-text"), input("any-input-number")];
+    });
+    expect(styled).toEqual(["rgb(1, 2, 3)", "rgb(1, 2, 3)"]);
   });
 
   test("Dropdown adds rootFocused (and the deprecated any-dropdown-focused) while focused", async ({ page }) => {

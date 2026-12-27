@@ -1,5 +1,8 @@
 import { describe, it, expect, render } from "@stencil/vitest";
 import "../input-text";
+import { formValue, recordFormValues } from "../../../utils/test/form";
+
+recordFormValues();
 
 describe("any-input-text", () => {
   it("renders", async () => {
@@ -23,16 +26,16 @@ describe("any-input-text", () => {
     });
 
     expect(
-      root.querySelector('[part~="root"]').classList.contains("pt-root")
+      root.shadowRoot.querySelector('[part~="root"]').classList.contains("pt-root")
     ).toBe(true);
     expect(
-      root.querySelector('[part~="wrapper"]').classList.contains("pt-wrapper")
+      root.shadowRoot.querySelector('[part~="wrapper"]').classList.contains("pt-wrapper")
     ).toBe(true);
     expect(
-      root.querySelector('[part~="label"]').classList.contains("pt-label")
+      root.shadowRoot.querySelector('[part~="label"]').classList.contains("pt-label")
     ).toBe(true);
     expect(
-      root.querySelector('[part~="input"]').classList.contains("pt-input")
+      root.shadowRoot.querySelector('[part~="input"]').classList.contains("pt-input")
     ).toBe(true);
   });
 
@@ -50,13 +53,34 @@ describe("any-input-text", () => {
       helperText: "Email is required",
     });
 
-    const input = root.querySelector("input") as HTMLInputElement;
-    const helper = root.querySelector(`#${input.id}-helper`);
+    const input = root.shadowRoot.querySelector("input") as HTMLInputElement;
+    const helper = root.shadowRoot.querySelector(`#${input.id}-helper`);
 
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(input.getAttribute("aria-describedby")).toBe(helper.id);
     expect(input.classList.contains("any-invalid")).toBe(true);
     expect(helper.textContent).toBe("Email is required");
     expect(helper.classList.contains("any-invalid-helper")).toBe(true);
+  });
+
+  it("is a shadow component that submits its value under name", async () => {
+    const { root, setProps } = await render("<any-input-text></any-input-text>");
+    await setProps({ name: "email", value: "ada@example.com" });
+
+    expect(root.shadowRoot.querySelector("input")).not.toBeNull();
+    expect(root.querySelector("input")).toBeNull();
+    expect(formValue(root, "email")).toBe("ada@example.com");
+
+    await setProps({ disabled: true });
+    expect(formValue(root, "email")).toBeNull();
+  });
+
+  it("hands out its native input and focuses it", async () => {
+    const { root } = await render("<any-input-text></any-input-text>");
+    const input = await (root as any).getNativeElement();
+
+    expect(input).toBe(root.shadowRoot.querySelector("input"));
+    await (root as any).setFocus();
+    expect(root.shadowRoot.activeElement).toBe(input);
   });
 });

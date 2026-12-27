@@ -14,7 +14,7 @@ test.describe("mobile project", () => {
       touch: matchMedia("(hover: none) and (pointer: coarse)").matches,
       width: innerWidth,
       button: document.querySelector("any-button")!.shadowRoot!.querySelector("button")!.getBoundingClientRect().height,
-      input: document.querySelector("any-input-text")!.querySelector("input")!.getBoundingClientRect().height,
+      input: document.querySelector("any-input-text")!.shadowRoot!.querySelector("input")!.getBoundingClientRect().height,
     }));
     expect(sizes.touch).toBe(true);
     expect(sizes.width).toBeLessThanOrEqual(768);
@@ -34,7 +34,7 @@ test.describe("mobile project", () => {
     await setMobileContent(page, `<any-input-text unstyled placeholder="Name"></any-input-text>`);
     await expect(page.locator("any-input-text")).toHaveClass(/hydrated/);
     const padding = await page.evaluate(
-      () => getComputedStyle(document.querySelector("any-input-text")!.querySelector("input")!).paddingTop
+      () => getComputedStyle(document.querySelector("any-input-text")!.shadowRoot!.querySelector("input")!).paddingTop
     );
     expect(padding).not.toBe("12px");
   });

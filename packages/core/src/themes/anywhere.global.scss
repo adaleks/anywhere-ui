@@ -36,15 +36,25 @@
 }
 
 .any-input-filled {
-  .any-inputtext {
+  // InputText, InputNumber and InputTextarea keep their field in the shadow root
+  .any-inputtext,
+  any-input-text::part(input),
+  any-input-number::part(input),
+  any-input-textarea::part(textarea) {
     background-color: var(--inputFilledBg) !important;
   }
 
-  .any-inputtext:enabled:hover {
+  .any-inputtext:enabled:hover,
+  any-input-text::part(input):enabled:hover,
+  any-input-number::part(input):enabled:hover,
+  any-input-textarea::part(textarea):enabled:hover {
     background-color: var(--inputFilledHoverBg) !important;
   }
 
-  .any-inputtext:enabled:focus {
+  .any-inputtext:enabled:focus,
+  any-input-text::part(input):enabled:focus,
+  any-input-number::part(input):enabled:focus,
+  any-input-textarea::part(textarea):enabled:focus {
     background-color: var(--inputFilledFocusBg) !important;
   }
 
