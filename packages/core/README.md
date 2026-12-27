@@ -155,12 +155,21 @@ and the `focused` state in the item's Pass Through context, so `unstyled` themes
 
 ## Forms
 
-The form controls (Checkbox, InputSwitch, ToggleButton, RadioGroup, Slider, SelectButton,
-Dropdown, MultiSelect, Listbox, AutoComplete, DatePicker) are form-associated custom elements: inside a
-`<form>` they submit their value under their `name`, like native inputs, and appear in
-`new FormData(form)`. A disabled control, or one in a disabled `<fieldset>`, is left out. The value
-reaches the form through `ElementInternals`, so the components add nothing to their light DOM.
-InputText, InputNumber and InputTextarea render a native input and submit it directly.
+The form controls (InputText, InputNumber, InputTextarea, Checkbox, InputSwitch, ToggleButton,
+RadioGroup, Slider, SelectButton, Dropdown, MultiSelect, Listbox, AutoComplete, DatePicker) are
+form-associated custom elements: inside a `<form>` they submit their value under their `name`, like
+native inputs, and appear in `new FormData(form)`. A disabled control, or one in a disabled
+`<fieldset>`, is left out. The value reaches the form through `ElementInternals`, so the components
+add nothing to their light DOM.
+
+- InputText, InputNumber and InputTextarea keep their native field in their shadow root. A
+  `required` empty field still keeps the form from submitting (`form.checkValidity()`, `:invalid` on
+  the host), and the browser points its message at the field. InputNumber submits the number
+  (`1234.5`), not the formatted text (`€1,234.50`).
+- A `<label>` outside the component points to the host's `id` (`<label for="email">` with
+  `<any-input-text id="email">`), or wraps the host: clicking it focuses the field, which takes the
+  label's text as its accessible name. `inputId` is the id of the field inside the shadow root, which
+  only the component's own `label` points to.
 
 - DatePicker submits the formats of the native date inputs: `YYYY-MM-DD`, `YYYY-MM-DDTHH:mm` with
   `showTime`, `HH:mm` with `timeOnly`, `YYYY-MM` in the `month` view and `YYYY` in the `year` view;
@@ -229,8 +238,8 @@ The members follow the same names in every component:
 - `setFocus()` moves the focus into the component;
 - `getNativeElement()` returns the native element inside it (`<button>`, `<input>`, `<textarea>`);
 - `anyStyle`, `styleClass`, `pt`, `unstyled`, `externalStyles` and `deviceMode` exist on every
-  component. InputText, InputTextarea, InputNumber and VirtualScroller render without a shadow root
-  for now, so the page's CSS reaches them and they have no `externalStyles` yet.
+  component. VirtualScroller renders without a shadow root (it builds its rows around the item
+  template you pass), so the page's CSS reaches it and it has no `externalStyles`.
 
 0.13.0 renamed the members that did not. The old names still work (they forward to the new ones)
 and are marked `@deprecated`; 1.0.0 removes them.
@@ -358,7 +367,13 @@ any-button::part(root) { border-radius: 2rem; }
 any-checkbox::part(boxChecked) { background: var(--any-primary-700); } /* with box */
 any-dropdown::part(rootFocused) { box-shadow: none; } /* with root */
 any-listbox::part(ink) { background: rgb(0 0 0 / 0.1); } /* from its options' ripple */
+any-input-number::part(input) { text-align: right; } /* from its inner InputText */
 ```
+
+Up to 0.12 InputText, InputNumber and InputTextarea rendered into their light DOM, so page CSS such
+as `any-input-text input { … }` reached the native field. Since 0.13.0 they are shadow components:
+style the field through `::part(input)` (`::part(textarea)`), `pt` or `externalStyles`. A width set
+on the InputNumber host reaches its input.
 
 0.13.0 renamed the older `any-*` parts. They are still rendered next to the new names and 1.0.0
 removes them:

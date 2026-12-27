@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T09:41:40",
+  "timestamp": "2026-12-27T15:34:41",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -15103,23 +15103,11 @@
     },
     {
       "filePath": "src/components/input-number/input-number.tsx",
-      "encapsulation": "scoped",
+      "encapsulation": "shadow",
       "tag": "any-input-number",
       "readme": "# any-input-number\r\n\r\n\r\n\r",
-      "docs": "InputNumber is a component for numeric input, allowing users to input numeric values.",
+      "docs": "InputNumber is a component for numeric input, allowing users to input numeric values. It is a\r\nform-associated custom element: inside a `<form>` it submits the number (not the formatted\r\ntext) under `name`, and a `<label for>` outside it points to the host's `id`.",
       "docsTags": [
-        {
-          "name": "tag",
-          "text": "any-input-number - The custom tag for this component."
-        },
-        {
-          "name": "styleUrl",
-          "text": "input-number.scss - The stylesheet associated with this component."
-        },
-        {
-          "name": "scoped",
-          "text": "true - Indicates that the styles are scoped to this component only."
-        },
         {
           "name": "part",
           "text": "root - The component root."
@@ -15138,7 +15126,19 @@
         },
         {
           "name": "part",
-          "text": "input - The input element of the inner `any-input-text`. InputNumber has no shadow root:\r\nstyle it with `any-input-number any-input-text::part(input)`; inside another component's\r\nshadow root that component's host exposes it."
+          "text": "wrapper - The wrapper of the label and the field (of the inner `any-input-text`, forwarded)."
+        },
+        {
+          "name": "part",
+          "text": "label - The label (of the inner `any-input-text`, forwarded)."
+        },
+        {
+          "name": "part",
+          "text": "inputHolder - The wrapper of the input and the spinner buttons (forwarded)."
+        },
+        {
+          "name": "part",
+          "text": "input - The input element of the inner `any-input-text` (forwarded)."
         },
         {
           "name": "part",
@@ -15556,6 +15556,41 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "floatLabel",
           "type": "boolean",
           "complexType": {
@@ -15699,7 +15734,7 @@
           "mutable": false,
           "attr": "input-id",
           "reflectToAttr": false,
-          "docs": "Identifier of the focus input to match a label defined for the component.",
+          "docs": "Id of the native input inside the shadow root, which the label of the `label` prop points to.\r\nA `<label for>` outside the component points to the host's `id` instead.",
           "docsTags": [
             {
               "name": "default",
@@ -16067,7 +16102,7 @@
           "mutable": false,
           "attr": "name",
           "reflectToAttr": false,
-          "docs": "Name of the component",
+          "docs": "Name of the component: the form field the number is submitted under.",
           "docsTags": [],
           "values": [
             {
@@ -16381,7 +16416,56 @@
           "setter": false
         }
       ],
-      "methods": [],
+      "methods": [
+        {
+          "name": "getNativeElement",
+          "returns": {
+            "type": "Promise<HTMLInputElement>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<HTMLInputElement | null>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLInputElement": {
+                "location": "global",
+                "id": "global::HTMLInputElement"
+              }
+            },
+            "return": "Promise<HTMLInputElement>"
+          },
+          "signature": "getNativeElement() => Promise<HTMLInputElement | null>",
+          "parameters": [],
+          "docs": "Returns the native `<input>` element (inside the inner `any-input-text`).",
+          "docsTags": []
+        },
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves the focus to the native input.",
+          "docsTags": []
+        }
+      ],
       "events": [
         {
           "event": "aOnBlur",
@@ -16579,7 +16663,15 @@
         },
         {
           "name": "input",
-          "docs": "The input element of the inner `any-input-text`. InputNumber has no shadow root:\r\nstyle it with `any-input-number any-input-text::part(input)`; inside another component's\r\nshadow root that component's host exposes it."
+          "docs": "The input element of the inner `any-input-text` (forwarded)."
+        },
+        {
+          "name": "inputHolder",
+          "docs": "The wrapper of the input and the spinner buttons (forwarded)."
+        },
+        {
+          "name": "label",
+          "docs": "The label (of the inner `any-input-text`, forwarded)."
         },
         {
           "name": "root",
@@ -16588,6 +16680,10 @@
         {
           "name": "upButton",
           "docs": "The increment button wrapper."
+        },
+        {
+          "name": "wrapper",
+          "docs": "The wrapper of the label and the field (of the inner `any-input-text`, forwarded)."
         }
       ],
       "states": [],
@@ -17348,10 +17444,10 @@
     },
     {
       "filePath": "src/components/input-text/input-text.tsx",
-      "encapsulation": "scoped",
+      "encapsulation": "shadow",
       "tag": "any-input-text",
       "readme": "# any-input-text\r\n\r\n\r\n\r",
-      "docs": "The InputText component is a wrapper to the HTML input element with custom styling and additional\r\nfunctionality.",
+      "docs": "The InputText component is a wrapper to the HTML input element with custom styling and additional\r\nfunctionality. The native input lives in the shadow root: the component is a form-associated\r\ncustom element that submits its value under `name`, and a `<label for>` outside it points to the\r\nhost's `id` (the host forwards the focus to the input and gives it the label's text).",
       "docsTags": [
         {
           "name": "part",
@@ -17600,6 +17696,41 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "floatLabel",
           "type": "boolean",
           "complexType": {
@@ -17720,7 +17851,7 @@
           "mutable": false,
           "attr": "input-id",
           "reflectToAttr": false,
-          "docs": "Identifier of the focus input to match a label defined for the component.",
+          "docs": "Id of the native input inside the shadow root, which the label of the `label` prop points to.\r\nA `<label for>` outside the component points to the host's `id` instead.",
           "docsTags": [
             {
               "name": "default",
@@ -17917,7 +18048,7 @@
           "mutable": false,
           "attr": "name",
           "reflectToAttr": false,
-          "docs": "Name of the input text.",
+          "docs": "Name of the input text: the form field the value is submitted under.",
           "docsTags": [
             {
               "name": "default",
@@ -18247,7 +18378,29 @@
           },
           "signature": "getNativeElement() => Promise<HTMLInputElement | null>",
           "parameters": [],
-          "docs": "Returns the native `<input>` element (InputText has no shadow root, so it is a child).",
+          "docs": "Returns the native `<input>` element inside the shadow root.",
+          "docsTags": []
+        },
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves the focus to the native input.",
           "docsTags": []
         }
       ],
@@ -18413,10 +18566,10 @@
     },
     {
       "filePath": "src/components/input-textarea/input-textarea.tsx",
-      "encapsulation": "scoped",
+      "encapsulation": "shadow",
       "tag": "any-input-textarea",
       "readme": "# any-input-textarea\r\n\r\n\r\n\r",
-      "docs": "The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.",
+      "docs": "The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.\r\nThe native textarea lives in the shadow root: the component is a form-associated custom element\r\nthat submits its value under `name`, and a `<label for>` outside it points to the host's `id`.",
       "docsTags": [
         {
           "name": "part",
@@ -18616,6 +18769,41 @@
           "setter": false
         },
         {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "floatLabel",
           "type": "boolean",
           "complexType": {
@@ -18678,7 +18866,7 @@
           "mutable": false,
           "attr": "input-id",
           "reflectToAttr": false,
-          "docs": "Identifier of the focus input to match a label defined for the component.",
+          "docs": "Id of the native textarea inside the shadow root, which the label of the `label` prop points\r\nto. A `<label for>` outside the component points to the host's `id` instead.",
           "docsTags": [
             {
               "name": "default",
@@ -18794,7 +18982,7 @@
           "mutable": false,
           "attr": "name",
           "reflectToAttr": false,
-          "docs": "Name of the input text.",
+          "docs": "Name of the textarea: the form field the value is submitted under.",
           "docsTags": [
             {
               "name": "default",

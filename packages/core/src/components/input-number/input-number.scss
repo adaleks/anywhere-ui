@@ -140,17 +140,46 @@
     flex: 1 1 auto;
   }
 
-  .any-fluid any-inputnumber,
-  .any-fluid .any-inputnumber {
-    width: 100%;
+  // The field follows the host's width: a width set on any-input-number reaches
+  // the input through the wrappers of both shadow roots. Without one the host
+  // keeps the label and the input's intrinsic width, as before.
+  .any-inputnumber-container {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
-  .any-fluid .any-inputnumber .any-inputnumber-input {
-    width: 1%;
+  .any-inputnumber {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
-  .any-fluid .any-inputnumber-buttons-vertical .any-inputnumber-input {
+  .any-inputnumber > any-input-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  // (in the any-input-text shadow root, which imports these styles)
+  .any-inputnumber-wrapper {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .any-inputnumber-wrapper > [part~="inputHolder"] {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  // InputNumber fills no icon slot: the empty icon wrappers would set the baseline
+  .any-inputnumber-wrapper > [part~="iconLeft"],
+  .any-inputnumber-wrapper > [part~="iconRight"] {
+    display: none;
+  }
+
+  .any-inputnumber-wrapper .any-inputnumber-input {
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 }
 

@@ -2,7 +2,7 @@
 //
 // Each app is built and started in production mode. The check then:
 // 1. reads the raw HTML the server sends and expects the components in it as
-//    Declarative Shadow DOM (or the light DOM markup of a scoped component);
+//    Declarative Shadow DOM, with the children the page slots into them;
 // 2. opens the page in Chromium with JavaScript disabled: the server markup
 //    alone must already draw the components;
 // 3. opens it with JavaScript: every component hydrates without console errors
@@ -37,8 +37,10 @@ const SERVER_COMPONENTS = {
     "any-accordion-panel",
     "any-tab-view",
     "any-date-picker",
+    "any-input-text",
+    "any-input-number",
+    "any-input-textarea",
   ],
-  light: ["any-input-text"],
 };
 
 const APPS = {
@@ -145,12 +147,9 @@ try {
           fail(`server HTML has no Declarative Shadow DOM for <${tag}>`);
         }
       }
-      for (const tag of SERVER_COMPONENTS.light) {
-        // the host is followed by the markup the component rendered into it (after the
-        // hydration comments of Stencil and of the framework)
-        if (!new RegExp(`<${tag}[\\s>][^>]*>(?:<!--[^>]*-->|\\s)*<div[^>]*class="[^"]*\\bany-`).test(html)) {
-          fail(`server HTML has no rendered markup for <${tag}>`);
-        }
+      // an InputText with a slotted child: the child follows the shadow root template
+      if (!/<any-input-text[^>]*>\s*<template shadowrootmode="open"[\s\S]*?<\/template>(?:<!--[^>]*-->|\s)*<span[^>]*slot="start"[^>]*data-slotted/.test(html)) {
+        fail("server HTML has no <any-input-text> with its slotted child after the shadow root");
       }
       if (!html.includes("Clicked 0")) fail("server HTML misses the client component's initial state");
       // a camelCase prop (`helperText`) reaches the server render
@@ -215,6 +214,19 @@ try {
       for (const tag of duplicated) fail(`<${tag}> rendered its content twice after hydration`);
       const removed = await page.evaluate(() => [...new Set(window.__removedComponents)]);
       if (removed.length) fail(`hydration replaced the server-rendered ${removed.map((tag) => `<${tag}>`).join(", ")}`);
+      // the slotted child is still the framework's light DOM child, shown in its slot
+      const slotted = await page.evaluate(() => {
+        const child = document.querySelectorAll("[data-slotted]");
+        return {
+          count: child.length,
+          parent: child[0]?.parentElement?.localName,
+          slot: child[0]?.assignedSlot?.name,
+          shown: (child[0]?.getBoundingClientRect().width ?? 0) > 0,
+        };
+      });
+      if (slotted.count !== 1 || slotted.parent !== "any-input-text" || slotted.slot !== "start" || !slotted.shown) {
+        fail(`the slotted InputText child after hydration: ${JSON.stringify(slotted)}`);
+      }
 
       const state = page.locator("#state");
       await page.locator("#increment").click();

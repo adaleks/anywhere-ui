@@ -1414,8 +1414,23 @@ export class DataTable {
     const day = panel
       .querySelector("any-date-picker")
       ?.shadowRoot?.querySelector<HTMLElement>("[data-date][tabindex='0']");
-    const input = panel.querySelector<HTMLElement>(".any-data-table-filter-menu-value input");
+    const input = day ? null : await this.menuValueInput(panel);
+    if (!overlay?.isOpen || overlay !== this.menuOverlay) return;
     (day ?? input ?? panel).focus();
+  }
+
+  /**
+   * The native input of a filter menu's value editor: InputText and InputNumber
+   * keep it in their shadow root and hand it out through `getNativeElement()`.
+   */
+  private async menuValueInput(container: ParentNode): Promise<HTMLElement | null> {
+    const editor = container.querySelector<any>(
+      ".any-data-table-filter-menu-value any-input-text, .any-data-table-filter-menu-value any-input-number"
+    );
+    if (typeof editor?.getNativeElement === "function") {
+      return (await editor.getNativeElement().catch(() => null)) ?? null;
+    }
+    return container.querySelector<HTMLElement>(".any-data-table-filter-menu-value input");
   }
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
@@ -2322,7 +2337,8 @@ export class DataTable {
     const day = content
       .querySelector("any-date-picker")
       ?.shadowRoot?.querySelector<HTMLElement>("[data-date][tabindex='0']");
-    const input = content.querySelector<HTMLElement>(".any-data-table-filter-menu-value input");
+    const input = day ? null : await this.menuValueInput(content);
+    if (!this.mobileSheet || !content.isConnected) return;
     (day ?? input)?.focus();
   }
 
@@ -3406,7 +3422,13 @@ export class DataTable {
     if (!editor.isConnected) return;
     const selector =
       "input:not([type='hidden']):not([tabindex='-1']):not([disabled]), textarea, select, button:not([tabindex='-1']), [tabindex='0']";
+    // InputText, InputNumber and InputTextarea hand out their native field
+    const native: HTMLElement | null = /^any-input-(text|number|textarea)$/.test(editor.localName)
+      ? await (editor as any).getNativeElement?.().catch(() => null)
+      : null;
+    if (!editor.isConnected) return;
     const inner =
+      native ??
       editor.shadowRoot?.querySelector<HTMLElement>(selector) ??
       editor.querySelector<HTMLElement>(selector) ??
       (editor.matches(selector) ? editor : null);

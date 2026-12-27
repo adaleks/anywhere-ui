@@ -876,14 +876,15 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputNumber,
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value']
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
+  methods: ['getNativeElement', 'setFocus']
 })
 @Component({
   selector: 'any-input-number',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
   outputs: ['aOnInput', 'aOnFocus', 'aOnBlur', 'aOnKeyDown', 'valueChange'],
 })
 export class AnyInputNumber {
@@ -973,15 +974,15 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputText,
-  inputs: ['aTitle', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
-  methods: ['getNativeElement', 'getInputRef']
+  inputs: ['aTitle', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
+  methods: ['getNativeElement', 'setFocus', 'getInputRef']
 })
 @Component({
   selector: 'any-input-text',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aTitle', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange'],
 })
 export class AnyInputText {
@@ -1006,7 +1007,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputTextarea,
-  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
+  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
   methods: ['setFocus', 'getNativeElement', 'getInputElement']
 })
 @Component({
@@ -1014,7 +1015,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
+  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
   outputs: ['aOnBlur', 'aOnFocus', 'aOnResize', 'aOnInput', 'valueChange'],
 })
 export class AnyInputTextarea {

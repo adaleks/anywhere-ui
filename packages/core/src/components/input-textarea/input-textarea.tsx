@@ -9,8 +9,17 @@ import {
   Event,
   EventEmitter,
   State,
+  AttachInternals,
 } from "@stencil/core";
-import { Attributes, inheritAttributes, raf } from "../../utils/helpers";
+import {
+  Attributes,
+  externalLabelText,
+  inheritAttributes,
+  raf,
+  setFormValidity,
+  setFormValue,
+} from "../../utils/helpers";
+import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 import { TextareaChangeEventDetail } from "./input-textarea-interface";
 import { config } from "../../global/config";
 import {
@@ -36,6 +45,8 @@ export interface TextareaResizeEvent {
 
 /**
  * The InputTextarea component is a wrapper to the HTML textarea element with custom styling and additional functionality.
+ * The native textarea lives in the shadow root: the component is a form-associated custom element
+ * that submits its value under `name`, and a `<label for>` outside it points to the host's `id`.
  *
  * @part root - The component root.
  * @part wrapper - The textarea wrapper.
@@ -45,7 +56,8 @@ export interface TextareaResizeEvent {
 @Component({
   tag: "any-input-textarea",
   styleUrl: "input-textarea.scss",
-  scoped: true,
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
 })
 export class InputTextarea {
   private nativeInput?: HTMLTextAreaElement;
@@ -55,13 +67,19 @@ export class InputTextarea {
 
   @Element() element: HTMLElement;
 
+  @AttachInternals() internals: ElementInternals;
+
+  /** The text of the `<label>` elements outside the component that point to the host. */
+  @State() externalLabel?: string;
+
   /**
-   * Identifier of the focus input to match a label defined for the component.
+   * Id of the native textarea inside the shadow root, which the label of the `label` prop points
+   * to. A `<label for>` outside the component points to the host's `id` instead.
    */
   @Prop() inputId: string = `any-input-textarea-${textareaIds++}`;
 
   /**
-   * Name of the input text.
+   * Name of the textarea: the form field the value is submitted under.
    */
   @Prop() name: string = this.inputId;
 
@@ -155,6 +173,11 @@ export class InputTextarea {
   @Prop() styleClass: any = null;
 
   /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
+
+  /**
    * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch
    * target and 16px text, which keeps iOS from zooming into the textarea),
    * `desktop` the theme sizes and `auto` follows the viewport and touch input.
@@ -227,12 +250,27 @@ export class InputTextarea {
   }
 
   @Watch("unstyled")
+  @Watch("externalStyles")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    this.applyStyles();
+  }
+
+  private applyStyles() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  componentDidRender() {
+    setFormValidity(this.internals, this.nativeInput);
   }
 
   componentDidLoad() {
-    const nativeTextarea = this.element.querySelector("textarea");
+    this.applyStyles();
+    this.externalLabel = externalLabelText(this.internals);
+    const nativeTextarea = this.nativeInput;
     // ResizeObserver is not available in every environment (older browsers, spec tests)
     if (typeof ResizeObserver !== "undefined" && nativeTextarea) {
       this.resizeOb = new ResizeObserver((entries) => {
@@ -361,6 +399,7 @@ export class InputTextarea {
     const textareaPT = splitPT(
       getPT("input-textarea", "textarea", this.pt, ptContext, globalPT)
     );
+    setFormValue(this.internals, this.name, this.value, this.disabled);
 
     return (
       <Host
@@ -408,6 +447,7 @@ export class InputTextarea {
               aria-labelledby={this.label ? labelId : null}
               aria-invalid={this.invalid ? "true" : undefined}
               aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+              aria-label={textareaPT.attrs?.["aria-label"] ?? (this.label ? undefined : this.externalLabel)}
               required={this.required}
               ref={(el) => (this.nativeInput = el)}
               autoCapitalize={this.autocapitalize}

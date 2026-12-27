@@ -2,7 +2,11 @@
   display: block;
 }
 
-// Room for the floating labels under the pane caption.
+// Room for the floating labels under the pane caption and between the fields.
 .device-compare__field {
   margin-top: 0.75rem;
+}
+
+.device-compare__field + .device-compare__field {
+  margin-top: 1.125rem;
 }

@@ -8,7 +8,9 @@ import {
   AnyButton,
   AnyCheckbox,
   AnyDatePicker,
+  AnyInputNumber,
   AnyInputText,
+  AnyInputTextarea,
   AnyProgressBar,
   AnyRadioButton,
   AnyRadioGroup,
@@ -29,6 +31,12 @@ export default function Page() {
         <AnyBadge value="3" />
         <AnyCheckbox label="Accept the terms" checked />
         <AnyInputText label="Name" value="Ada" helperText="Rendered on the server" />
+        {/* a slotted child stays the page's: the field is in the shadow root */}
+        <AnyInputText label="Handle" value="ada">
+          <span slot="start" data-slotted="">@</span>
+        </AnyInputText>
+        <AnyInputNumber label="Guests" value={2} />
+        <AnyInputTextarea label="Note" value="A note" />
         <AnyProgressBar value={60} />
         <AnySkeleton width="10rem" height="1rem" />
         <AnyRadioGroup name="size" value="m">

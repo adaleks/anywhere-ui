@@ -1078,26 +1078,13 @@ pre[class*=language-] code {
   display: block !important;
 }
 
-.any-fluid any-input-number .any-element,
-.any-fluid .any-input-number .any-element,
-.any-fluid .any-inputnumber .any-element {
+.any-fluid any-input-number {
   width: 100%;
 }
-.any-fluid any-input-number,
-.any-fluid .any-input-number,
-.any-fluid .any-inputnumber {
-  width: 100%;
-}
-.any-fluid any-input-number any-input-text,
-.any-fluid any-input-number .any-input-text,
-.any-fluid any-input-number .any-inputnumber-buttons,
-.any-fluid .any-input-number any-input-text,
-.any-fluid .any-input-number .any-input-text,
-.any-fluid .any-input-number .any-inputnumber-buttons,
-.any-fluid .any-inputnumber any-input-text,
-.any-fluid .any-inputnumber .any-input-text,
-.any-fluid .any-inputnumber .any-inputnumber-buttons {
-  width: 100%;
+
+.any-fluid any-input-number::part(wrapper) {
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .any-data-table-demo-filter {
@@ -1400,24 +1387,14 @@ input-number-vertical .full-card > any-input-number {
   width: 4rem;
 }
 
-.full-card > any-input-text .any-inputtext,
-.full-card > any-input-textarea .any-inputtextarea,
-.full-card > any-input-number .any-inputtext {
+.full-card > any-input-text::part(input),
+.full-card > any-input-textarea::part(textarea) {
   width: 100%;
   box-sizing: border-box;
 }
 
 .full-card > any-dropdown::part(root),
 .full-card > any-multiselect::part(root) {
-  width: 100%;
-}
-
-.full-card > any-input-number any-input-text,
-.full-card > any-input-number .any-inputnumber {
-  width: 100%;
-}
-
-.full-card > any-input-number .any-element {
   width: 100%;
 }
 

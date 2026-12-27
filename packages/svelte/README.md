@@ -125,8 +125,9 @@ Another server can pass a rendered page through `renderAnywhereUI(html)` from th
   they hydrate in the browser; overlays and modals render closed on the server.
 - `AnyVirtualScroller` has no shadow DOM and renders its rows into its light DOM, around the item
   template it gets as a child, which Svelte cannot hydrate: it would render the whole page again.
-  Render it in the browser only (the same goes for a raw `<any-input-text>`, `<any-input-number>` or
-  `<any-input-textarea>` tag with children); the hook logs an `[anywhere-ui]` warning otherwise:
+  Render it in the browser only; the hook logs an `[anywhere-ui]` warning otherwise. Every other
+  component hydrates with its children, such as a raw `<any-input-text>` with a `slot="start"`
+  child (Svelte takes a `slot` attribute under a wrapper component as its own slot):
 
   ```svelte
   <script lang="ts">

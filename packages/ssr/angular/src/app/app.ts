@@ -7,7 +7,9 @@ import {
   AnyButton,
   AnyCheckbox,
   AnyDatePicker,
+  AnyInputNumber,
   AnyInputText,
+  AnyInputTextarea,
   AnyProgressBar,
   AnyRadioButton,
   AnyRadioGroup,
@@ -36,7 +38,9 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyButton,
     AnyCheckbox,
     AnyDatePicker,
+    AnyInputNumber,
     AnyInputText,
+    AnyInputTextarea,
     AnyProgressBar,
     AnyRadioButton,
     AnyRadioGroup,
@@ -55,6 +59,12 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
         <any-badge value="3"></any-badge>
         <any-checkbox label="Accept the terms" [checked]="true"></any-checkbox>
         <any-input-text label="Name" value="Ada" [helperText]="helper"></any-input-text>
+        <!-- a slotted child stays the page's: the field is in the shadow root -->
+        <any-input-text label="Handle" value="ada">
+          <span slot="start" data-slotted="">&#64;</span>
+        </any-input-text>
+        <any-input-number label="Guests" [value]="2"></any-input-number>
+        <any-input-textarea label="Note" value="A note"></any-input-textarea>
         <any-progress-bar [value]="60"></any-progress-bar>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">

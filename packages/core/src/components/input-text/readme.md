@@ -8,7 +8,9 @@
 ## Overview
 
 The InputText component is a wrapper to the HTML input element with custom styling and additional
-functionality.
+functionality. The native input lives in the shadow root: the component is a form-associated
+custom element that submits its value under `name`, and a `<label for>` outside it points to the
+host's `id` (the host forwards the focus to the input and gives it the label's text).
 
 ## Properties
 
@@ -21,18 +23,19 @@ functionality.
 | `autocomplete`      | `autocomplete`        | Used to define a string that autocomplete attribute the current element.                                                                                                                                                                                                                                      | `string`                          | `undefined`                          |
 | `deviceMode`        | `device-mode`         | Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px touch target and 16px text, which keeps iOS from zooming into the input), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config. | `"auto" \| "desktop" \| "mobile"` | `undefined`                          |
 | `disabled`          | `disabled`            | When present, it specifies that the element should be disabled                                                                                                                                                                                                                                                | `boolean`                         | `false`                              |
+| `externalStyles`    | --                    | External styles adopted into this component's shadow root.                                                                                                                                                                                                                                                    | `AnywhereStyle[]`                 | `null`                               |
 | `floatLabel`        | `float-label`         | When enabled, the label will have floating effect on input text focus                                                                                                                                                                                                                                         | `boolean`                         | `false`                              |
 | `helperText`        | `helper-text`         | Helper or error message shown below the input.                                                                                                                                                                                                                                                                | `string`                          | `undefined`                          |
 | `inputClass`        | `input-class`         | Inline style of the element                                                                                                                                                                                                                                                                                   | `string`                          | `null`                               |
 | `inputHolderClass`  | `input-holder-class`  | The class of input holder element                                                                                                                                                                                                                                                                             | `string`                          | `null`                               |
-| `inputId`           | `input-id`            | Identifier of the focus input to match a label defined for the component.                                                                                                                                                                                                                                     | `string`                          | `` `any-input-text-${inputIds++}` `` |
+| `inputId`           | `input-id`            | Id of the native input inside the shadow root, which the label of the `label` prop points to. A `<label for>` outside the component points to the host's `id` instead.                                                                                                                                        | `string`                          | `` `any-input-text-${inputIds++}` `` |
 | `inputStyle`        | `input-style`         | Inline style of the element                                                                                                                                                                                                                                                                                   | `any`                             | `null`                               |
 | `inputWrapperClass` | `input-wrapper-class` | The class of input wrapper element                                                                                                                                                                                                                                                                            | `string`                          | `null`                               |
 | `invalid`           | `invalid`             | Marks the input as invalid and styles the helper text as an error.                                                                                                                                                                                                                                            | `boolean`                         | `false`                              |
 | `label`             | `label`               | Label of the input text                                                                                                                                                                                                                                                                                       | `string`                          | `null`                               |
 | `leftIconClass`     | `left-icon-class`     | The class of left icon wrapper element                                                                                                                                                                                                                                                                        | `string`                          | `null`                               |
 | `maxlength`         | `maxlength`           | Maximum number of character allows in the input field.                                                                                                                                                                                                                                                        | `number`                          | `undefined`                          |
-| `name`              | `name`                | Name of the input text.                                                                                                                                                                                                                                                                                       | `string`                          | `this.inputId`                       |
+| `name`              | `name`                | Name of the input text: the form field the value is submitted under.                                                                                                                                                                                                                                          | `string`                          | `this.inputId`                       |
 | `placeholder`       | `placeholder`         | Default text to display when no value in input text                                                                                                                                                                                                                                                           | `string`                          | `null`                               |
 | `pt`                | --                    | Pass Through options for the input text sections.                                                                                                                                                                                                                                                             | `AnyInputTextPassThroughOptions`  | `null`                               |
 | `readonly`          | `readonly`            | When present, it specifies that the element value cannot be changed                                                                                                                                                                                                                                           | `boolean`                         | `false`                              |
@@ -65,11 +68,21 @@ Type: `Promise<HTMLInputElement>`
 
 ### `getNativeElement() => Promise<HTMLInputElement | null>`
 
-Returns the native `<input>` element (InputText has no shadow root, so it is a child).
+Returns the native `<input>` element inside the shadow root.
 
 #### Returns
 
 Type: `Promise<HTMLInputElement>`
+
+
+
+### `setFocus() => Promise<void>`
+
+Moves the focus to the native input.
+
+#### Returns
+
+Type: `Promise<void>`
 
 
 

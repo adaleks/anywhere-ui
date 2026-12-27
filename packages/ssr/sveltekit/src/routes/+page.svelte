@@ -10,7 +10,9 @@
     AnyButton,
     AnyCheckbox,
     AnyDatePicker,
+    AnyInputNumber,
     AnyInputText,
+    AnyInputTextarea,
     AnyProgressBar,
     AnyRadioButton,
     AnyRadioGroup,
@@ -39,6 +41,13 @@
     <AnyBadge value="3" />
     <AnyCheckbox label="Accept the terms" checked={true} />
     <AnyInputText label="Name" value="Ada" helperText="Rendered on the server" />
+    <!-- a slotted child stays the page's: the field is in the shadow root (a native slot
+         attribute needs the raw tag: Svelte takes slot="…" under a component as its own) -->
+    <any-input-text label="Handle" value="ada">
+      <span slot="start" data-slotted="">@</span>
+    </any-input-text>
+    <AnyInputNumber label="Guests" value={2} />
+    <AnyInputTextarea label="Note" value="A note" />
     <AnyProgressBar value={60} />
     <AnySkeleton width="10rem" height="1rem" />
     <AnyRadioGroup name="size" value="m">

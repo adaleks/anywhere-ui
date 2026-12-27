@@ -10,9 +10,8 @@ const TOUCH_TARGET = 44;
 /** Rects of the native input and of the spinner buttons inside `selector`. */
 const layout = (page: Page, selector: string) =>
   page.evaluate((target) => {
-    const host = document.querySelector(target)!;
-    // any-input-text is a scoped (light DOM) component; any-button has a shadow root.
-    const input = host.querySelector("any-input-text input") as HTMLInputElement;
+    const host = document.querySelector(target)!.shadowRoot!;
+    const input = host.querySelector("any-input-text")!.shadowRoot!.querySelector("input") as HTMLInputElement;
     const rect = (element: Element | null) => {
       if (!element) return null;
       const { x, y, width, height } = element.getBoundingClientRect();
@@ -147,7 +146,8 @@ test.describe("any-input-number mobile", () => {
     await expect.poll(() => deviceModeOf(page, "#plain")).toBe("mobile");
     const direction = await page.evaluate(
       () =>
-        getComputedStyle(document.querySelector("#plain .any-inputnumber-button-group")!).flexDirection
+        getComputedStyle(document.querySelector("#plain")!.shadowRoot!.querySelector(".any-inputnumber-button-group")!)
+          .flexDirection
     );
     expect(direction).not.toBe("row-reverse");
   });
@@ -162,18 +162,25 @@ test.describe("any-input-number mobile", () => {
        <any-input-number value="3" show-buttons style="max-width: 100%"></any-input-number>`
     );
     expect(await hasHorizontalScroll(page)).toBe(false);
-    const fits = await page.evaluate(() =>
-      [...document.querySelectorAll("any-input-number .any-inputnumber-buttons")].every(
-        (holder) => holder.getBoundingClientRect().right <= window.innerWidth
-      )
+    // the holder is in the shadow root of each InputNumber's inner any-input-text
+    const holders = await page.evaluate(() =>
+      [...document.querySelectorAll("any-input-number")].map((host) => {
+        const holder = host
+          .shadowRoot!.querySelector("any-input-text")!
+          .shadowRoot!.querySelector(".any-inputnumber-buttons")!;
+        return holder.getBoundingClientRect().right <= window.innerWidth;
+      })
     );
-    expect(fits).toBe(true);
+    expect(holders).toEqual([true, true]);
     // The spinner buttons keep their touch size while the field shrinks.
     const buttons = await page.evaluate(() =>
-      [...document.querySelectorAll("any-input-number any-button")].map(
-        (button) => button.shadowRoot!.querySelector("button")!.getBoundingClientRect().width
+      [...document.querySelectorAll("any-input-number")].flatMap((host) =>
+        [...host.shadowRoot!.querySelectorAll("any-button")].map(
+          (button) => button.shadowRoot!.querySelector("button")!.getBoundingClientRect().width
+        )
       )
     );
+    expect(buttons).toHaveLength(4);
     for (const width of buttons) expect(width).toBeGreaterThanOrEqual(TOUCH_TARGET);
   });
 });

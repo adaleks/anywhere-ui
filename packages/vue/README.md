@@ -141,11 +141,10 @@ hydrate module.
 - The server only sees attributes: object and array props (`options`, `items`) are applied when the
   component hydrates.
 - Overlays and modals render closed on the server and open in the browser.
-- InputText, InputNumber, InputTextarea and VirtualScroller have no shadow DOM: they render their
-  markup around their children in the light DOM, which Vue cannot hydrate. Without children they
-  server-render like the others; with children (VirtualScroller's item template, an InputText
-  `slot="start"` element) put them in `<ClientOnly>`. The server logs an `[anywhere-ui]` warning
-  when one is not.
+- VirtualScroller has no shadow DOM: it renders its rows around its item template in the light DOM,
+  which Vue cannot hydrate, so put it in `<ClientOnly>`. The server logs an `[anywhere-ui]` warning
+  when it is not. Every other component, InputText with a `slot="start"` element included,
+  server-renders and hydrates with its children.
 - The Nuxt smoke app in this repository (`packages/ssr/nuxt`) is built, served and checked in CI
   by `npm run test:ssr:apps`.
 

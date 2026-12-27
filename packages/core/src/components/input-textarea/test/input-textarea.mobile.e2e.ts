@@ -10,7 +10,7 @@ const TOUCH_TARGET = 44;
 /** Size and text metrics of the native textarea inside `selector`. */
 const metrics = (page: Page, selector: string) =>
   page.evaluate((target) => {
-    const textarea = document.querySelector(`${target} textarea`) as HTMLTextAreaElement;
+    const textarea = document.querySelector(target)!.shadowRoot!.querySelector("textarea") as HTMLTextAreaElement;
     const style = getComputedStyle(textarea);
     return {
       height: textarea.getBoundingClientRect().height,

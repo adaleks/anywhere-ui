@@ -6,11 +6,11 @@ const markup = (inner: string) => `
   ${inner}
 `;
 
-// Measures the parts that read the mobile tokens (any-input-text is scoped, not shadow).
+// Measures the parts that read the mobile tokens.
 const measure = (page: any, scope = "body") =>
   page.evaluate((selector: string) => {
     const root = document.querySelector(selector)!;
-    const input = root.querySelector("any-input-text")!.querySelector("input")!;
+    const input = root.querySelector("any-input-text")!.shadowRoot!.querySelector("input")!;
     const button = root.querySelector("any-button")!.shadowRoot!.querySelector("button")!;
     const box = root.querySelector("any-checkbox")!.shadowRoot!.querySelector(".any-checkbox-box")!;
     const inputStyle = getComputedStyle(input);
@@ -95,7 +95,7 @@ test.describe("mobile tokens", () => {
     await expect(page.locator("any-input-text")).toHaveClass(/hydrated/);
     const padding = () =>
       page.evaluate(
-        () => getComputedStyle(document.querySelector("any-input-text")!.querySelector("input")!).padding
+        () => getComputedStyle(document.querySelector("any-input-text")!.shadowRoot!.querySelector("input")!).padding
       );
     const desktop = await padding();
     await page.evaluate(() => (window as any).AnywhereUI.setDeviceMode("mobile"));

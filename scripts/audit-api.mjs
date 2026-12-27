@@ -62,23 +62,19 @@ HOST_MEMBERS.delete("constructor");
 
 // Decisions of the API audit (#380): #394 renames (old names deprecated until 1.0.0)
 // and adds the shared props, #395 completes the form controls, #340 makes the inputs
-// form-associated, #381 / #382 settle events and parts.
+// shadow and form-associated components, #381 / #382 settle events and parts.
 const accepted = "accepted";
 const KNOWN = {
   // TabPanel and BadgeOverlay are styled through their parent
   "shared-props": {
     "badge-overlay.anyStyle": accepted, "badge-overlay.externalStyles": accepted, "badge-overlay.pt": accepted,
     "badge-overlay.unstyled": accepted, "badge-overlay.deviceMode": accepted,
-    // no shadow root yet: #340 makes them shadow components, and then they adopt externalStyles
-    "input-text.externalStyles": "#340", "input-textarea.externalStyles": "#340",
-    "input-number.externalStyles": "#340",
     // client-only around a template child, it stays without a shadow root: the page's CSS reaches it
     "virtual-scroller.externalStyles": accepted,
     "tab-panel.anyStyle": accepted, "tab-panel.styleClass": accepted, "tab-panel.pt": accepted,
     "tab-panel.unstyled": accepted, "tab-panel.externalStyles": accepted, "tab-panel.deviceMode": accepted,
   },
   "form-control": {
-    "input-text.formAssociated": "#340", "input-number.formAssociated": "#340", "input-textarea.formAssociated": "#340",
     // the surrounding any-radio-group submits the value under its name: a form-associated
     // radio button would add a second entry for the same name
     "radio-button.formAssociated": accepted,

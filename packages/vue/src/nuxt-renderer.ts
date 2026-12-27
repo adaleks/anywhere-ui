@@ -29,9 +29,8 @@ const warned = new Set<string>();
  *   reads `helperText="…"` as `helpertext`: rename those to the component's attribute
  *   (`helper-text`), and drop `modelvalue`, which only the wrapper reads (`v-model` also
  *   sets the component's own prop).
- * - A component without shadow DOM (InputText, InputNumber, InputTextarea, VirtualScroller)
- *   renders its markup around the children Vue gave it, so the page no longer matches what
- *   Vue hydrates. Such a component with children has to render in the browser only
+ * - A component without shadow DOM (VirtualScroller) renders its markup around the children
+ *   Vue gave it, so the page no longer matches what Vue hydrates. Such a component with children has to render in the browser only
  *   (`<ClientOnly>`); warn once per tag.
  */
 const prepareComponents = (document: ServerDocument) => {

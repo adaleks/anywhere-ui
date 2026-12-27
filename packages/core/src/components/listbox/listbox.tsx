@@ -1092,11 +1092,12 @@ export class AnyListbox {
    */
   @Method()
   async setFilterInputFocus() {
-    const filterInput = this.element.shadowRoot.querySelector(
-      ".any-inputtext"
-    ) as HTMLElement;
-    if (filterInput) {
-      filterInput.focus();
+    // The field is in the filter's own shadow root.
+    const filter = this.element.shadowRoot.querySelector(
+      ".any-listbox-filter-container any-input-text"
+    ) as HTMLAnyInputTextElement;
+    if (filter) {
+      await filter.setFocus();
     }
   }
 

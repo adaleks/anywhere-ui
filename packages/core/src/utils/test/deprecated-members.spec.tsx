@@ -90,7 +90,7 @@ describe("deprecated members (#394)", () => {
 
   it("InputText required sets aria-required, as the deprecated anyAriaRequired does", async () => {
     const { root, setProps } = await render(`<any-input-text></any-input-text>`);
-    const input = () => root.querySelector("input");
+    const input = () => root.shadowRoot.querySelector("input");
     expect(input().hasAttribute("aria-required")).toBe(false);
     await setProps({ required: true });
     expect(input().getAttribute("aria-required")).toBe("true");

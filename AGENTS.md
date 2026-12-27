@@ -272,6 +272,14 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `utils/test/form-associated.e2e.ts` checks real `FormData`. RadioGroup is the form control of its
   radio buttons (its `disabled`, `readonly`, `required`, `invalid` and `helperText` apply to all of
   them); DatePicker submits the native date input formats (`YYYY-MM-DD`, a range as `start,end`).
+  InputText, InputNumber and InputTextarea (#340) are shadow components (`delegatesFocus`) with their
+  native field in the shadow root: they also hand its constraint validation to the host
+  (`setFormValidity()`, so a `required` empty field still blocks the submit), give it the text of a
+  `<label for>` that points to the host (`externalLabelText()`; a label outside cannot point into
+  the shadow root, so `inputId` only serves the `label` prop) and have `setFocus()` /
+  `getNativeElement()`. InputNumber submits the number, not the formatted text, and forwards the
+  inner InputText's `wrapper`, `label`, `inputHolder` and `input` parts; a width set on its host
+  reaches the input. Page CSS cannot reach inside any more: style them through their parts.
 - Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
   interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
   `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A
@@ -304,9 +312,9 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `@anywhere-ui/react/next` (`next.ts`) re-exports it plus VirtualScroller
   (`excludeServerSideRenderingFor`). The custom elements are defined when the wrappers load, before
   React hydrates, so a component that renders into its light DOM would make React report a
-  mismatch: `next-client.ts` wraps the `scoped` components (InputText, InputNumber, InputTextarea
-  keep the server markup through `dangerouslySetInnerHTML`; VirtualScroller renders after
-  hydration). A new `scoped` component needs an entry there (`audit:packages` checks it); prefer
+  mismatch: `next-client.ts` wraps the `scoped` components (VirtualScroller renders after
+  hydration; the inputs became shadow components in #340, so their slotted children hydrate like
+  any other). A new `scoped` component needs an entry there (`audit:packages` checks it); prefer
   `shadow: true`.
 - `@stencil/vue-output-target@0.15` → `vueOutputTarget({ componentCorePackage, proxiesFile, componentModels,
   includeImportCustomElements: true, customElementsDir: "dist/components" })`: every wrapper imports and
@@ -322,9 +330,10 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   server renderer writes camelCase props as lowercase attributes (`helpertext`), so the plugin renames
   them from `src/ssr-metadata.ts` (git-ignored, generated from `docs.json` by
   `packages/vue/scripts/ssr-metadata.mjs` on every Vue build). Vue compares every child while
-  hydrating, so the components without shadow DOM (InputText, InputNumber, InputTextarea,
-  VirtualScroller) only server-render without children; with children they go in `<ClientOnly>`
-  and the plugin logs an `[anywhere-ui]` warning otherwise (`test:ssr:apps` fails on it).
+  hydrating, so a component without shadow DOM (only VirtualScroller since #340) only
+  server-renders without children; with children it goes in `<ClientOnly>` and the plugin logs an
+  `[anywhere-ui]` warning otherwise (`test:ssr:apps` fails on it). The smoke apps render an
+  InputText with a `slot="start"` child on the server to keep it that way.
 - `@stencil/angular-output-target@1.6` → `angularOutputTarget({ componentCorePackage, directivesProxyFile,
   directivesArrayFile, valueAccessorConfigs, outputType: "standalone", customElementsDir:
   "dist/components" })`. The wrappers and value accessors are standalone and import
@@ -353,8 +362,7 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   SvelteKit rendered through the hydrate module, and `renderAnywhereUI(html)`. Svelte has the same
   limit as Vue and Angular, but worse: in production a failed hydration silently renders the whole
   page again, so a component without shadow DOM that has children renders in the browser only and
-  the hook warns otherwise. Through the wrappers that is always VirtualScroller (it gets its item
-  template as a child; the InputText/InputNumber/InputTextarea wrappers render no children);
+  the hook warns otherwise. That is only VirtualScroller (it gets its item template as a child);
   `test:ssr:apps` fails when hydration removes a server-rendered component.
 - **Page-wide runtime state**: the lazy `dist` build and `dist/components` each bundle their own copy
   of the core modules, and apps can load both (`setDeviceMode` from `@anywhere-ui/core` with the

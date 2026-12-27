@@ -8,6 +8,8 @@ import {
   EventEmitter,
   State,
   Watch,
+  Method,
+  AttachInternals,
 } from "@stencil/core";
 import { config } from "../../global/config";
 import {
@@ -23,6 +25,8 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import { containComponentEvents } from "../../utils/events";
+import { externalLabelText, setFormValidity, setFormValue } from "../../utils/helpers";
+import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 
 /** Detail of the InputNumber `aOnInput` event. */
 export interface InputNumberInputEvent {
@@ -41,18 +45,18 @@ export interface InputNumberChangeEvent {
 }
 
 /**
- * InputNumber is a component for numeric input, allowing users to input numeric values.
+ * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
+ * form-associated custom element: inside a `<form>` it submits the number (not the formatted
+ * text) under `name`, and a `<label for>` outside it points to the host's `id`.
  *
- * @tag any-input-number - The custom tag for this component.
- * @styleUrl input-number.scss - The stylesheet associated with this component.
- * @scoped true - Indicates that the styles are scoped to this component only.
  * @part root - The component root.
  * @part buttonGroup - The stacked button group.
  * @part upButton - The increment button wrapper.
  * @part downButton - The decrement button wrapper.
- * @part input - The input element of the inner `any-input-text`. InputNumber has no shadow root:
- *   style it with `any-input-number any-input-text::part(input)`; inside another component's
- *   shadow root that component's host exposes it.
+ * @part wrapper - The wrapper of the label and the field (of the inner `any-input-text`, forwarded).
+ * @part label - The label (of the inner `any-input-text`, forwarded).
+ * @part inputHolder - The wrapper of the input and the spinner buttons (forwarded).
+ * @part input - The input element of the inner `any-input-text` (forwarded).
  * @part any-inputtext - Deprecated: use `input`; removed in 1.0.0.
  * @slot start - Represents the content or elements to be placed before the numeric input.
  *   Use this slot to add any content or components before the input field.
@@ -62,10 +66,13 @@ export interface InputNumberChangeEvent {
 @Component({
   tag: "any-input-number",
   styleUrl: "input-number.scss",
-  scoped: true,
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
 })
 export class InputNumber {
   @Element() element: HTMLElement;
+
+  @AttachInternals() internals: ElementInternals;
 
   /**
    * Value of the component.
@@ -88,7 +95,8 @@ export class InputNumber {
   @Prop() buttonLayout: string = "stacked";
 
   /**
-   * Identifier of the focus input to match a label defined for the component.
+   * Id of the native input inside the shadow root, which the label of the `label` prop points to.
+   * A `<label for>` outside the component points to the host's `id` instead.
    */
   @Prop() inputId: string = `any-input-number-${inputIds++}`;
 
@@ -106,6 +114,11 @@ export class InputNumber {
    * Inline style of the component.
    */
   @Prop() anyStyle: any;
+
+  /**
+   * External styles adopted into this component's shadow root.
+   */
+  @Prop() externalStyles?: AnywhereStyle[] = null;
 
   /**
    * Advisory information to display on input.
@@ -147,7 +160,7 @@ export class InputNumber {
   @Prop() anyAriaRequired: boolean;
 
   /**
-   * Name of the component
+   * Name of the component: the form field the number is submitted under.
    */
   @Prop() name: string;
 
@@ -402,9 +415,40 @@ export class InputNumber {
   }
 
   @Watch("unstyled")
+  @Watch("externalStyles")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
+    this.applyStyles();
   }
+
+  private applyStyles() {
+    applyShadowStyles(this.element, {
+      unstyled: this.isUnstyled,
+      styles: this.externalStyles,
+    });
+  }
+
+  /** Returns the native `<input>` element (inside the inner `any-input-text`). */
+  @Method()
+  async getNativeElement(): Promise<HTMLInputElement | null> {
+    await this.inputReady;
+    return this.input ?? null;
+  }
+
+  /** Moves the focus to the native input. */
+  @Method()
+  async setFocus(): Promise<void> {
+    await this.inputReady;
+    this.input?.focus();
+  }
+
+  componentDidRender() {
+    setFormValidity(this.internals, this.input);
+  }
+
+  private resolveInput: () => void;
+  /** Settles once the inner input is known (or the inner field turned out to have none). */
+  private inputReady = new Promise<void>((resolve) => (this.resolveInput = resolve));
 
   /**
    * Waits for a nested Stencil component to be ready. `componentOnReady` only exists
@@ -419,24 +463,39 @@ export class InputNumber {
 
   componentDidLoad() {
     this.initialized = true;
-    const input = this.element.querySelector(
+    this.applyStyles();
+    const root = this.element.shadowRoot;
+    const input = root?.querySelector(
       "any-input-text"
     ) as HTMLAnyInputTextElement;
-    if (!input) return;
+    if (!input) {
+      this.resolveInput();
+      return;
+    }
     this.whenReady(input).then(async () => {
       const inputRef =
         typeof input.getNativeElement === "function"
           ? await input.getNativeElement()
           : null;
-      if (!inputRef) return;
+      if (!inputRef) {
+        this.resolveInput();
+        return;
+      }
       this.input = inputRef;
+      // A <label for> outside points to this host: the inner input gets its text.
+      const label = externalLabelText(this.internals);
+      if (label && !this.label && !inputRef.hasAttribute("aria-label")) {
+        inputRef.setAttribute("aria-label", label);
+      }
       this.applyInputMode();
       this.defineInputEvents();
+      setFormValidity(this.internals, this.input);
+      this.resolveInput();
     });
-    const upButton = this.element.querySelector(
+    const upButton = root?.querySelector(
       ".any-inputnumber-button-up any-button"
     ) as HTMLAnyButtonElement;
-    const downButton = this.element.querySelector(
+    const downButton = root?.querySelector(
       ".any-inputnumber-button-down any-button"
     ) as HTMLAnyButtonElement;
 
@@ -1615,14 +1674,20 @@ export class InputNumber {
       this.buttonLayout === "vertical" ? upButtonPT : downButtonPT;
     const endButtonPT =
       this.buttonLayout === "vertical" ? downButtonPT : upButtonPT;
+    setFormValue(
+      this.internals,
+      this.name,
+      this.value === null || this.value === undefined ? "" : String(this.value),
+      this.disabled
+    );
 
     return (
       <Host
         class={this.isUnstyled ? "any-unstyled" : undefined}
         {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
       >
-        {/* no shadow DOM: the wrapper keeps the events of the inner any-* components inside */}
-        <div class="any-element" ref={(wrapper) => containComponentEvents(wrapper)}>
+        {/* the wrapper keeps the events of the inner any-* components inside */}
+        <div class="any-element any-inputnumber-container" ref={(wrapper) => containComponentEvents(wrapper)}>
           <span
             {...rootPT.attrs}
             part={classNames("root", rootPT.part)}
@@ -1643,10 +1708,11 @@ export class InputNumber {
             )}
           >
             <any-input-text
-              exportparts="input, any-inputtext"
+              exportparts="wrapper, label, inputHolder, input, any-inputtext"
               // The inner field's valueChange carries the raw text; only the
               // number's own valueChange may reach listeners of this element.
               onValueChange={(event: Event) => event.stopPropagation()}
+              unstyled={this.unstyled}
               floatLabel={this.floatLabel}
               inputStyle={this.inputStyle}
               label={this.label}
@@ -1669,7 +1735,8 @@ export class InputNumber {
                 this.showButtons ? "any-inputnumber-buttons" : ""
               }
               inputWrapperClass={
-                (this.inputWrapperClass ? this.inputWrapperClass : "") +
+                "any-inputnumber-wrapper" +
+                (this.inputWrapperClass ? " " + this.inputWrapperClass : "") +
                 (this.showButtons && this.buttonLayout === "stacked"
                   ? " any-inputnumber-buttons-stacked"
                   : "") +

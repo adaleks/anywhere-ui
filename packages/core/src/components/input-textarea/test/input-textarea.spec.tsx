@@ -1,5 +1,8 @@
 import { describe, it, expect, render } from "@stencil/vitest";
 import "../input-textarea";
+import { formValue, recordFormValues } from "../../../utils/test/form";
+
+recordFormValues();
 
 describe("any-input-textarea", () => {
   it("renders", async () => {
@@ -23,16 +26,16 @@ describe("any-input-textarea", () => {
     });
 
     expect(
-      root.querySelector('[part~="root"]').classList.contains("pt-root")
+      root.shadowRoot.querySelector('[part~="root"]').classList.contains("pt-root")
     ).toBe(true);
     expect(
-      root.querySelector('[part~="wrapper"]').classList.contains("pt-wrapper")
+      root.shadowRoot.querySelector('[part~="wrapper"]').classList.contains("pt-wrapper")
     ).toBe(true);
     expect(
-      root.querySelector('[part~="label"]').classList.contains("pt-label")
+      root.shadowRoot.querySelector('[part~="label"]').classList.contains("pt-label")
     ).toBe(true);
     expect(
-      root.querySelector('[part~="textarea"]').classList.contains("pt-textarea")
+      root.shadowRoot.querySelector('[part~="textarea"]').classList.contains("pt-textarea")
     ).toBe(true);
   });
 
@@ -43,5 +46,17 @@ describe("any-input-textarea", () => {
     await setProps({ unstyled: true });
 
     expect(root.classList.contains("any-unstyled")).toBe(true);
+  });
+
+  it("is a shadow component that submits its value under name", async () => {
+    const { root, setProps } = await render("<any-input-textarea></any-input-textarea>");
+    await setProps({ name: "bio", value: "Analytical engines" });
+
+    expect(root.shadowRoot.querySelector("textarea")).not.toBeNull();
+    expect(root.querySelector("textarea")).toBeNull();
+    expect(formValue(root, "bio")).toBe("Analytical engines");
+
+    await setProps({ disabled: true });
+    expect(formValue(root, "bio")).toBeNull();
   });
 });
