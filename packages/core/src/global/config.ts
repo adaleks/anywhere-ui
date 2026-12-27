@@ -45,6 +45,11 @@ export const DEFAULT_TRANSLATIONS = {
   emptyMessage: "No results found",
   emptyFilterMessage: "No results found",
   choose: "Choose",
+  passwordPrompt: "Enter a password",
+  weak: "Weak",
+  medium: "Medium",
+  strong: "Strong",
+  showPassword: "Show password",
 };
 
 /**

@@ -103,7 +103,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-overlay"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-overlay"].includes(this.tag)) {
       this.previewHost.innerHTML =
         this.hasMobileSections && this.device === "mobile"
           ? this.mobileMockMarkup(this.tag)
@@ -924,6 +924,22 @@ export class AppPtDemo {
           <div class="pt-mock-textarea__wrapper" data-pt-section="wrapper">
             <span class="pt-mock-textarea__label" data-pt-section="label">Description</span>
             <textarea class="pt-mock-textarea__field" data-pt-section="textarea" rows="4" readonly>A short project description.</textarea>
+          </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
+        </div>`;
+    }
+    if (tag === "any-password") {
+      return `
+        <div class="pt-mock pt-mock-input pt-mock-password" data-pt-section="root">
+          <div class="pt-mock-input__control">
+            <input class="pt-mock-input__field" data-pt-section="input" type="password" value="Abc123" readonly />
+            <span class="pt-mock-password__toggle" data-pt-section="toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          </div>
+          <div class="pt-mock-password__panel" data-pt-section="panel">
+            <div class="pt-mock-password__meter" data-pt-section="meter">
+              <div class="pt-mock-password__meter-label" data-pt-section="meterLabel"></div>
+            </div>
+            <div class="pt-mock-password__info" data-pt-section="info">Medium</div>
           </div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;

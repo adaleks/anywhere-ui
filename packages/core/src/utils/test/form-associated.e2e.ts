@@ -26,6 +26,7 @@ const FORM = `
     <any-input-text name="email" value="ada@example.com"></any-input-text>
     <any-input-number name="guests" value="1200"></any-input-number>
     <any-input-textarea name="bio" value="Engines"></any-input-textarea>
+    <any-password name="secret" value="s3cret"></any-password>
   </form>
 `;
 
@@ -75,6 +76,7 @@ test.describe("form-associated controls", () => {
       // the number, not the formatted "1,200"
       guests: "1200",
       bio: "Engines",
+      secret: "s3cret",
     });
     // the disabled checkbox is left out; no hidden <input> in any host
     // (light DOM only: Playwright locators would also count the shadow inputs)
@@ -92,13 +94,14 @@ test.describe("form-associated controls", () => {
     // the inputs keep their native field in the shadow root
     await page.locator("any-input-text[name='email'] input").fill("grace@example.com");
     await page.locator("any-input-textarea[name='bio'] textarea").fill("Compilers");
+    await page.locator("any-password[name='secret'] input").fill("Abc12345");
     const guests = page.locator("any-input-number[name='guests'] input");
     await guests.fill("");
     await guests.pressSequentially("42");
     await guests.blur();
     await expect
       .poll(() => formData(page))
-      .toMatchObject({ email: "grace@example.com", bio: "Compilers", guests: "42" });
+      .toMatchObject({ email: "grace@example.com", bio: "Compilers", guests: "42", secret: "Abc12345" });
 
     // disabling a control takes it out of the form data
     await page.evaluate(() => Object.assign(document.querySelector("any-slider"), { disabled: true }));
@@ -122,6 +125,7 @@ test.describe("form-associated inputs", () => {
         <any-input-text name="name" required></any-input-text>
         <any-input-number name="age" required></any-input-number>
         <any-input-textarea name="note" required></any-input-textarea>
+        <any-password name="secret" required></any-password>
       </form>
     `);
     for (const host of await page.locator("form > *").all()) {
@@ -130,12 +134,13 @@ test.describe("form-associated inputs", () => {
     // a form-associated host matches :invalid while its ElementInternals report it invalid
     const invalid = () =>
       page.evaluate(() => Array.from(document.querySelectorAll("form > :invalid")).map((host) => host.localName));
-    await expect.poll(invalid).toEqual(["any-input-text", "any-input-number", "any-input-textarea"]);
+    await expect.poll(invalid).toEqual(["any-input-text", "any-input-number", "any-input-textarea", "any-password"]);
     expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(false);
 
     await page.locator("form > any-input-text input").fill("Ada");
     await page.locator("any-input-number input").pressSequentially("36");
     await page.locator("any-input-textarea textarea").fill("Hi");
+    await page.locator("any-password input").fill("s3cret");
     await expect.poll(invalid).toEqual([]);
     expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(true);
   });
@@ -147,8 +152,10 @@ test.describe("form-associated inputs", () => {
       <label for="guests">Guests</label>
       <any-input-number id="guests"></any-input-number>
       <label>Bio <any-input-textarea id="bio"></any-input-textarea></label>
+      <label for="secret">Password</label>
+      <any-password id="secret" toggle-mask></any-password>
     `);
-    for (const host of await page.locator("any-input-text, any-input-number, any-input-textarea").all()) {
+    for (const host of await page.locator("any-input-text, any-input-number, any-input-textarea, any-password").all()) {
       await expect(host).toHaveClass(/hydrated/);
     }
     await expect(page.getByRole("textbox", { name: "Email" })).toHaveCount(1);
@@ -166,6 +173,11 @@ test.describe("form-associated inputs", () => {
     expect(await page.evaluate(() => document.activeElement?.id)).toBe("email");
     await page.locator("label[for='guests']").click();
     expect(await page.evaluate(() => document.activeElement?.id)).toBe("guests");
+    expect(await focused()).toBe("input");
+    // a password field has no textbox role: its input carries the label's text
+    await expect(page.locator("any-password input")).toHaveAttribute("aria-label", "Password");
+    await page.locator("label[for='secret']").click();
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe("secret");
     expect(await focused()).toBe("input");
   });
 });

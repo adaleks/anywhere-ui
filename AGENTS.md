@@ -280,6 +280,10 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `getNativeElement()`. InputNumber submits the number, not the formatted text, and forwards the
   inner InputText's `wrapper`, `label`, `inputHolder` and `input` parts; a width set on its host
   reaches the input. Page CSS cannot reach inside any more: style them through their parts.
+  Password (#391) renders its own native `<input type="password">` with the shared skin (like
+  AutoComplete and DatePicker: InputText is always `type="text"`, and `aria-describedby` cannot
+  cross into another shadow root to name the strength text) and follows the same rules; its texts
+  default to the `translations` config (`passwordPrompt`, `weak`, `medium`, `strong`, `showPassword`).
 - Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
   interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
   `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A

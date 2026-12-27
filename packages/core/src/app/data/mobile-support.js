@@ -143,4 +143,7 @@ export const MOBILE_SUPPORT = [
   { tag: "any-skeleton", status: "supported", milestone: "0.12.0", issue: 329, sections: [] },
   { tag: "any-progress-bar", status: "supported", milestone: "0.12.0", issue: 329, sections: [] },
   { tag: "any-ripple-effect", status: "supported", milestone: "0.12.0", issue: 329, sections: [] },
+
+  // 0.13.0: new components
+  { tag: "any-password", status: "supported", milestone: "0.13.0", issue: 391, sections: [] },
 ];

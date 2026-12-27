@@ -155,6 +155,13 @@ const scenarios = {
     await settle();
     return [await prop("any-input-textarea", "value"), await stateLine()];
   },
+  async password() {
+    await field("any-password").fill("Abc12345");
+    await settle(400);
+    // the strength panel opened while the field has the focus
+    const strength = await page.locator(".pg-preview any-password [part~='info']").first().textContent();
+    return [await prop("any-password", "value"), strength, await stateLine()];
+  },
   async "input-number"() {
     await field("any-input-number").fill("42");
     await field("any-input-number").blur();

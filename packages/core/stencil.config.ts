@@ -54,6 +54,7 @@ const angularValueAccessorBindings: ValueAccessorConfig[] = [
     elementSelectors: [
       "any-input-text:not([type=number])",
       "any-input-textarea",
+      "any-password",
     ],
     event: "valueChange",
     targetAttr: "value",
@@ -94,6 +95,7 @@ const vueComponentModels: ComponentModelConfig[] = [
       "any-slider",
       "any-autocomplete",
       "any-date-picker",
+      "any-password",
     ],
     event: "valueChange",
     targetAttr: "value",

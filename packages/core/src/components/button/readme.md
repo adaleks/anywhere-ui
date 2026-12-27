@@ -109,6 +109,7 @@ Type: `Promise<void>`
  - [any-date-picker](../date-picker)
  - [any-input-number](../input-number)
  - [any-multiselect](../multiselect)
+ - [any-password](../password)
 
 ### Depends on
 
@@ -126,6 +127,7 @@ graph TD;
   any-date-picker --> any-button
   any-input-number --> any-button
   any-multiselect --> any-button
+  any-password --> any-button
   style any-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

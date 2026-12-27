@@ -32,6 +32,7 @@ import { defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/
 import { defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
 import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
+import { defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
 import { defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
 import { defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
@@ -1322,6 +1323,49 @@ export declare interface AnyPaginator extends Components.AnyPaginator {
    * Emitted when the page or rows-per-page value changes.
    */
   pageChange: EventEmitter<AnyPaginatorCustomEvent<IAnyPaginatorPaginatorPageChangeEvent>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyPassword,
+  inputs: ['anyStyle', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'feedback', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'maxlength', 'mediumLabel', 'mediumRegex', 'name', 'placeholder', 'promptLabel', 'pt', 'readonly', 'required', 'showAnimation', 'strongLabel', 'strongRegex', 'styleClass', 'toggleLabel', 'toggleMask', 'unstyled', 'value', 'weakLabel'],
+  methods: ['getNativeElement', 'setFocus']
+})
+@Component({
+  selector: 'any-password',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'feedback', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'maxlength', 'mediumLabel', 'mediumRegex', 'name', 'placeholder', 'promptLabel', 'pt', 'readonly', 'required', 'showAnimation', 'strongLabel', 'strongRegex', 'styleClass', 'toggleLabel', 'toggleMask', 'unstyled', 'value', 'weakLabel'],
+  outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
+})
+export class AnyPassword {
+  protected el: HTMLAnyPasswordElement;
+  @Output() valueChange = new EventEmitter<AnyPasswordCustomEvent<string>>();
+  @Output() aOnFocus = new EventEmitter<AnyPasswordCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyPasswordCustomEvent<FocusEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyPasswordCustomEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyPassword extends Components.AnyPassword {
+  /**
+   * Emitted when the password changes.
+   */
+  valueChange: EventEmitter<AnyPasswordCustomEvent<string>>;
+  /**
+   * Emitted when the input receives the focus.
+   */
+  aOnFocus: EventEmitter<AnyPasswordCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when the input loses the focus.
+   */
+  aOnBlur: EventEmitter<AnyPasswordCustomEvent<FocusEvent>>;
 }
 
 

@@ -1,3 +1,4 @@
+@charset "UTF-8";
 :root {
   --linkColor: #2196f3;
   --focusBorderColor: var(--primaryColor);
@@ -1315,9 +1316,34 @@ autocomplete-demo .full-card {
   justify-content: center;
 }
 
-autocomplete-demo any-autocomplete {
+autocomplete-demo any-autocomplete,
+password-demo any-password {
   width: 18rem;
   max-width: 100%;
+}
+
+.password-requirements {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.password-requirements li::before {
+  content: "○";
+  display: inline-block;
+  width: 1.25rem;
+}
+
+.password-requirements li.met {
+  color: var(--text-color);
+}
+
+.password-requirements li.met::before {
+  content: "✓";
+  color: var(--green-500, #22c55e);
 }
 
 date-picker-p0-demo .full-card {
@@ -1378,7 +1404,8 @@ any-date-picker.date-picker-p1-inline {
 .full-card > any-dropdown,
 .full-card > any-multiselect,
 .full-card > any-date-picker,
-.full-card > any-autocomplete {
+.full-card > any-autocomplete,
+.full-card > any-password {
   width: 18rem;
   max-width: 100%;
 }

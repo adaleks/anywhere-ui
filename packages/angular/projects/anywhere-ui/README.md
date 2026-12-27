@@ -108,7 +108,7 @@ forms (`formControl`, `formControlName`) and Signal Forms (`[formField]` from
 
 | Value accessor         | Components                                                                                                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `TextValueAccessor`    | `any-input-text`, `any-input-textarea`                                                                                                                             |
+| `TextValueAccessor`    | `any-input-text`, `any-input-textarea`, `any-password`                                                                                                             |
 | `NumericValueAccessor` | `any-input-number`                                                                                                                                                 |
 | `BooleanValueAccessor` | `any-checkbox`, `any-input-switch`, `any-toggle-button`                                                                                                            |
 | `SelectValueAccessor`  | `any-dropdown`, `any-multiselect`, `any-listbox`, `any-autocomplete`, `any-date-picker`, `any-select-button`, `any-slider`, `any-radio-group`, `any-virtual-scroller` |

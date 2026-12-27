@@ -35,6 +35,13 @@ export const COMPONENTS = [
     description: "Multi line text input with auto resize and float labels.",
   },
   {
+    name: "Password",
+    path: "/password",
+    category: "Form",
+    icon: "fa-solid:key",
+    description: "Masked field with a show/hide button and a password strength meter.",
+  },
+  {
     name: "AutoComplete",
     path: "/autocomplete",
     category: "Form",

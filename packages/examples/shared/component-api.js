@@ -6214,6 +6214,297 @@ export const COMPONENT_API = {
       "pageChange"
     ]
   },
+  "any-password": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "feedback",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "hideAnimation",
+        "type": "string",
+        "default": "\"fadeScaleOut\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "default": "`any-password-${passwordIds++}`",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "maxlength",
+        "type": "number",
+        "default": null,
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "mediumLabel",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "mediumRegex",
+        "type": "string",
+        "default": "\"^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "this.inputId",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "promptLabel",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyPasswordPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyPasswordPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "showAnimation",
+        "type": "string",
+        "default": "\"fadeScaleIn\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "strongLabel",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "strongRegex",
+        "type": "string",
+        "default": "\"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "toggleLabel",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "toggleMask",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "weakLabel",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": [
+      "aOnBlur",
+      "aOnFocus",
+      "valueChange"
+    ]
+  },
   "any-popover": {
     "props": [
       {
@@ -8751,6 +9042,16 @@ export const COMPONENT_META = {
     "mobile": {
       "status": "supported",
       "milestone": "0.10.0"
+    }
+  },
+  "password": {
+    "name": "Password",
+    "category": "Form",
+    "icon": "fa-solid:key",
+    "description": "Masked field with a show/hide button and a password strength meter.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "0.13.0"
     }
   },
   "autocomplete": {

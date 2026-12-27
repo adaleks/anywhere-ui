@@ -42,6 +42,16 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "iconRight", description: "Right icon wrapper" },
     { name: "helper", description: "Helper or error message" },
   ],
+  "any-password": [
+    { name: "root", description: "Component root" },
+    { name: "input", description: "Native password input" },
+    { name: "toggle", description: "Show/hide button in the field (toggleMask)" },
+    { name: "panel", description: "Strength feedback: a floating panel, inline under the field in mobile mode (feedback)" },
+    { name: "meter", description: "Track of the strength meter" },
+    { name: "meterLabel", description: "Filled part of the meter, sized and colored by the strength" },
+    { name: "info", description: "Strength text (the prompt before anything is typed)" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-input-textarea": [
     { name: "root", description: "Component root" },
     { name: "wrapper", description: "Textarea and label wrapper" },

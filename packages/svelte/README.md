@@ -71,12 +71,25 @@ Every wrapper supports:
 
 ## Components
 
-`AnyAutocomplete`, `AnySelectButton`, `AnyToggleButton`, `AnySlider`, `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyInputSwitch`, `AnyCheckbox`,
+`AnyAutocomplete`, `AnySelectButton`, `AnyToggleButton`, `AnySlider`, `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyPassword`, `AnyInputSwitch`, `AnyCheckbox`,
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
 `AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
 `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyTree`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnySkeleton` and `AnyConfirmDialog`.
+
+`AnyPassword` supports `bind:value`; its `footer` snippet fills the strength panel's `footer` slot
+(a requirements list, for example):
+
+```svelte
+<AnyPassword bind:value={password} feedback toggleMask>
+  {#snippet footer()}
+    <ul>
+      <li>At least 8 characters</li>
+    </ul>
+  {/snippet}
+</AnyPassword>
+```
 
 `AnyDatePicker` supports `bind:value` and `bind:visible`, and its children can fill the
 `footer` slot (`<div slot="footer">…</div>`); `AnyConfirmDialog` supports

@@ -25,6 +25,7 @@ import ProgressBar from "./views/ProgressBar/ProgressBar.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";
+import Password from "./views/Password/Password.js";
 import InputSwitch from "./views/InputSwitch/InputSwitch.js";
 import Checkbox from "./views/Checkbox/Checkbox.js";
 import TabView from "./views/TabView/TabView.js";
@@ -266,6 +267,10 @@ const router = async () => {
     {
       path: "/autocomplete",
       view: AutoComplete,
+    },
+    {
+      path: "/password",
+      view: Password,
     },
     {
       path: "/select-button",

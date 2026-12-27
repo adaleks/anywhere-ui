@@ -178,6 +178,12 @@ export class AnyButton {
    */
   @Event() aOnBlur?: EventEmitter<FocusEvent>;
 
+  // a new icon (a show/hide toggle) is loaded and rendered like the first one
+  @Watch("icon")
+  iconChanged() {
+    this.loadIcons();
+  }
+
   @Watch("loading")
   valueChanged() {
     waitForElm(this.element.shadowRoot, ".any-button-icon").then(

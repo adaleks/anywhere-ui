@@ -10,6 +10,7 @@ import {
   AnyInputNumber,
   AnyInputText,
   AnyInputTextarea,
+  AnyPassword,
   AnyProgressBar,
   AnyRadioButton,
   AnyRadioGroup,
@@ -41,6 +42,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyInputNumber,
     AnyInputText,
     AnyInputTextarea,
+    AnyPassword,
     AnyProgressBar,
     AnyRadioButton,
     AnyRadioGroup,
@@ -65,6 +67,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
         </any-input-text>
         <any-input-number label="Guests" [value]="2"></any-input-number>
         <any-input-textarea label="Note" value="A note"></any-input-textarea>
+        <any-password [toggleMask]="true" [feedback]="true" placeholder="Password"></any-password>
         <any-progress-bar [value]="60"></any-progress-bar>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">
