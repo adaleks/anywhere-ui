@@ -1,0 +1,230 @@
+<div class="doc-component tailwind-guide">
+  <div class="doc-intro">
+    <h1>Tailwind CSS</h1>
+    <p>
+      AnywhereUI works with Tailwind CSS v4 and v3. The components render in shadow roots, which
+      the page's classes do not reach, so the integration has three layers: a theme bridge, utilities
+      for the AnywhereUI tokens, and Tailwind classes in Pass Through options.
+    </p>
+  </div>
+
+  <h2 id="overview">Overview</h2>
+  <ul>
+    <li>
+      <strong>Theme bridge</strong>: the components take their primary color, surfaces, radius, font
+      and dark mode from the Tailwind theme, so they match the rest of the app.
+    </li>
+    <li>
+      <strong>Utilities</strong>: <code>bg-any-primary</code>, <code>text-any-muted</code>,
+      <code>rounded-any</code>, ... use the AnywhereUI tokens in your own markup, and
+      <code>part-&lt;name&gt;:</code> styles a part of a component from the page.
+    </li>
+    <li>
+      <strong>Unstyled with Pass Through</strong>: <code>adoptStyles()</code> brings your Tailwind
+      stylesheet into the components, so the classes of the <code>pt</code> options apply inside
+      them.
+    </li>
+  </ul>
+
+  <h2 id="live-sample">Live sample</h2>
+  <p>
+    A page styled with Tailwind CSS v4 and the bridge, as an app would be. It follows the showcase
+    theme: the dark mode and, with the <code>showcase</code> palette, its primary colors as the
+    app's <code>--color-primary-*</code>. Pick a Tailwind palette or switch the dark mode, and every
+    component follows. The dialog is <code>unstyled</code> and styled only with Tailwind classes.
+  </p>
+  <iframe
+    id="tailwind-sample"
+    class="tailwind-sample"
+    title="AnywhereUI with Tailwind CSS"
+    loading="lazy"
+  ></iframe>
+
+  <h2 id="setup-v4">Setup with Tailwind CSS v4</h2>
+  <p>
+    Import the AnywhereUI stylesheet and <code>@anywhere-ui/core/css/tailwind.css</code> in your
+    Tailwind entry, then define your <code>primary</code> palette (indigo by default) and,
+    optionally, <code>surface</code> (white and slate by default).
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>/* app.css */
+@layer theme, base, anywhere-ui, components, utilities;
+@import "tailwindcss";
+@import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+@import "@anywhere-ui/core/css/tailwind.css";
+
+@custom-variant dark (&amp;:where(.dark, .dark *)); /* if dark mode is a class */
+
+@theme {
+  --color-primary-50: var(--color-teal-50);
+  /* ... every step ... */
+  --color-primary-950: var(--color-teal-950);
+  --color-surface-0: var(--color-white);
+  --color-surface-50: var(--color-zinc-50);
+  /* ... */
+  --color-surface-950: var(--color-zinc-950);
+}</code></pre>
+  </div>
+  <p>
+    The bridge sets the seed tokens from <code>--color-primary-*</code>,
+    <code>--color-surface-*</code>, <code>--radius-md</code> and <code>--font-sans</code>, and
+    adds <code>bg-primary-*</code> and <code>bg-surface-*</code> to your utilities. It wins over
+    the AnywhereUI named themes; to keep one of them and only use the utilities, import
+    <code>@anywhere-ui/core/css/tailwind-utilities.css</code> instead.
+  </p>
+
+  <h2 id="setup-v3">Setup with Tailwind CSS v3</h2>
+  <p>
+    Add the plugin. It reads the <code>primary</code> and <code>surface</code> colors of your
+    theme (indigo and slate without them), <code>borderRadius.md</code>,
+    <code>fontFamily.sans</code> and the <code>darkMode</code> setting.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>// tailwind.config.js
+const colors = require("tailwindcss/colors");
+
+module.exports = {
+  content: ["./src/**/*.{html,js,ts,jsx,tsx,vue,svelte}"],
+  darkMode: "class",
+  theme: { extend: { colors: { primary: colors.teal } } },
+  plugins: [
+    require("@anywhere-ui/core/tailwind"),
+    // or, keeping the AnywhereUI theme: require("@anywhere-ui/core/tailwind")({ bridge: false })
+  ],
+};</code></pre>
+  </div>
+  <p>
+    Load <code>anywhere-ui.css</code> before your Tailwind stylesheet. A <code>darkMode</code>
+    of <code>["variant", ...]</code> cannot be read by the plugin: pass the selector with
+    <code>{ dark: ":root[data-mode=dark]" }</code>.
+  </p>
+
+  <h2 id="utilities">Utilities</h2>
+  <p>
+    Both versions add utilities for the AnywhereUI tokens; they follow the active theme and dark
+    mode, with or without the bridge, and take opacity modifiers (<code>bg-any-primary/20</code>).
+  </p>
+  <div class="tailwind-utilities">
+    <table>
+      <thead>
+        <tr><th>Utility</th><th>Token</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>*-any-primary</code>, <code>*-any-primary-50</code> ... <code>950</code></td><td><code>--any-primary-500</code>, <code>--any-primary-&lt;step&gt;</code></td></tr>
+        <tr><td><code>*-any-primary-contrast</code></td><td><code>--any-primary-contrast</code></td></tr>
+        <tr><td><code>*-any-surface-0</code> ... <code>950</code></td><td><code>--any-surface-&lt;step&gt;</code></td></tr>
+        <tr><td><code>text-any-text</code>, <code>text-any-emphasis</code>, <code>text-any-muted</code></td><td><code>--any-text</code>, <code>--any-text-emphasis</code>, <code>--any-text-muted</code></td></tr>
+        <tr><td><code>border-any-border</code>, <code>border-any-surface</code></td><td><code>--any-border</code></td></tr>
+        <tr><td><code>bg-any-content</code></td><td><code>--any-content-bg</code></td></tr>
+        <tr><td><code>bg-any-field</code>, <code>border-any-field-border</code></td><td><code>--any-field-bg</code>, <code>--any-field-border</code></td></tr>
+        <tr><td><code>bg-any-highlight</code>, <code>text-any-highlight-text</code></td><td><code>--any-highlight-bg</code>, <code>--any-highlight-text</code></td></tr>
+        <tr><td><code>ring-any-focus</code>, <code>text-any-error</code></td><td><code>--any-focus-color</code>, <code>--any-error</code></td></tr>
+        <tr><td><code>rounded-any</code>, <code>font-any</code></td><td><code>--any-radius</code>, <code>--any-font-family</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <code>part-&lt;name&gt;:</code> applies a utility to a CSS part of the component it is set on;
+    every part of every component is known, and <code>part-[name]:</code> takes any name.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>&lt;any-button class="part-root:rounded-full part-root:px-6" label="Save"&gt;&lt;/any-button&gt;
+&lt;any-dropdown class="w-full part-root:bg-any-surface-50"&gt;&lt;/any-dropdown&gt;</code></pre>
+  </div>
+
+  <h2 id="dark-mode">Dark mode</h2>
+  <p>
+    The bridge follows your <code>dark</code> variant: the system preference by default, or the
+    <code>@custom-variant dark</code> you define (v4), or <code>darkMode</code> (v3). In dark mode
+    the primary and surface scales turn around, so <code>500</code> stays the brand color and the
+    hover and active steps get lighter. Text, borders, fields and highlights take dark values from
+    the surface scale.
+  </p>
+  <p>
+    Inside a component (Pass Through classes), a <code>dark:</code> variant that looks for a class on
+    an ancestor cannot see <code>&lt;html class="dark"&gt;</code> from the shadow root: use the
+    <code>any-*</code> utilities there, which follow the dark mode through the tokens.
+  </p>
+
+  <h2 id="layers">Override and layers</h2>
+  <p>
+    The AnywhereUI stylesheet is in the <code>anywhere-ui</code> cascade layer, so your CSS and
+    Tailwind's utilities override it; declare the order once at the top of your stylesheet:
+    <code>@layer theme, base, anywhere-ui, components, utilities;</code>. A seed token you set on
+    <code>:root</code> after the bridge changes that one value.
+  </p>
+  <p>
+    Inside a component the same layer holds its own styles, and the <code>unstyled</code> reset is in
+    <code>anywhere-ui-unstyled</code> after it. Every stylesheet you adopt comes later still, so a
+    Pass Through class always wins over the component's look, whatever its specificity.
+  </p>
+
+  <h2 id="unstyled">Unstyled with Pass Through</h2>
+  <p>
+    <code>adoptStyles()</code> adds stylesheets to the global <code>externalStyles</code>: every
+    component, also those already on the page, adopts them into its shadow root. It takes CSS text,
+    a <code>CSSStyleSheet</code>, or a <code>&lt;style&gt;</code> / <code>&lt;link&gt;</code> of the
+    page, leaves out the <code>base</code> layer (Tailwind's preflight would reset the components'
+    own styles) and registers the <code>@property</code> rules on the document, because browsers
+    ignore them in a shadow root and Tailwind's shadows, rings and transforms need them.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>import { adoptStyles } from "@anywhere-ui/core";
+
+// Vite: the compiled stylesheet as text
+import tailwind from "./app.css?inline";
+adoptStyles(tailwind);
+
+// Angular, Next.js and any other setup: the stylesheets the page loads
+adoptStyles(...document.querySelectorAll('link[rel="stylesheet"]'));
+
+// a page that loads the components with a &lt;script&gt; tag
+window.AnywhereUI.adoptStyles(document.querySelector("#app-css"));</code></pre>
+  </div>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>&lt;any-dialog id="invite" unstyled header="Invite a teammate"&gt;...&lt;/any-dialog&gt;
+
+&lt;script&gt;
+  document.querySelector("#invite").pt = {
+    mask: { class: "bg-black/50 backdrop-blur-sm" },
+    panel: { class: "w-full max-w-sm rounded-2xl bg-any-content shadow-xl" },
+    title: { class: "text-lg font-semibold text-any-emphasis" },
+    content: { class: "px-6 py-4 text-sm" },
+  };
+&lt;/script&gt;</code></pre>
+  </div>
+  <p>
+    A <code>&lt;link&gt;</code> has to be same-origin. The styles apply in the browser: with
+    server-side rendering, adopt them before the components become visible (an unstyled component
+    shows its reset until then).
+  </p>
+
+  <h2 id="unocss-daisyui">UnoCSS and DaisyUI</h2>
+  <p>
+    <strong>UnoCSS</strong> (Tailwind preset): map the tokens in your theme, for example
+    <code>colors: { "any-primary": "var(--any-primary-500)" }</code>, set the seed tokens from your
+    palette on <code>:root</code>, and adopt UnoCSS's generated stylesheet with
+    <code>adoptStyles()</code> for Pass Through classes.
+  </p>
+  <p>
+    <strong>DaisyUI</strong> themes are CSS variables too: import
+    <code>tailwind-utilities.css</code> (not the bridge) and map them to the seed tokens, and the
+    components follow every DaisyUI theme.
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>:root,
+[data-theme] {
+  --any-primary-500: var(--color-primary);
+  --any-primary-600: color-mix(in oklab, var(--color-primary) 88%, black);
+  --any-primary-700: color-mix(in oklab, var(--color-primary) 76%, black);
+  --any-primary-contrast: var(--color-primary-content);
+  --any-content-bg: var(--color-base-100);
+  --any-field-bg: var(--color-base-100);
+  --any-border: var(--color-base-300);
+  --any-field-border: var(--color-base-300);
+  --any-text: var(--color-base-content);
+  --any-text-emphasis: var(--color-base-content);
+  --any-radius: var(--radius-field);
+}</code></pre>
+  </div>
+</div>

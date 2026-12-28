@@ -10,8 +10,8 @@ import {
 } from "@stencil/vue-output-target";
 import { reactOutputTarget } from "@stencil/react-output-target";
 import { typesOutputTarget } from "@stencil/types-output-target";
-import { readdirSync, readFileSync } from "fs";
-import { join } from "path";
+import { existsSync, readdirSync, readFileSync } from "fs";
+import { basename, dirname, join } from "path";
 
 // Dev builds only need the showcase (`www`); they leave the production `dist`
 // output alone so the framework examples can run at the same time.
@@ -32,6 +32,47 @@ const collectTags = (dir: string): string[] =>
     return tag ? [tag[1]] : [];
   });
 export const showcaseTags = collectTags(showcaseDir).sort();
+
+/**
+ * The cascade layers of AnywhereUI's CSS (#389). A component's own styles and the
+ * global stylesheet (themes, keyframes, the shared `.any-*` classes; Stencil also
+ * adopts it into every shadow root) go into `anywhere-ui`, and the `unstyled`
+ * reset (`utils/styles.ts`) into `anywhere-ui-unstyled`, both declared first.
+ *
+ * - In a shadow root everything adopted later through `externalStyles` /
+ *   `adoptStyles()` comes after them, so a Pass Through class from Tailwind (in
+ *   `@layer utilities`) or plain CSS always overrides the component's look and
+ *   the reset, whatever its specificity. Global and component styles keep their
+ *   order inside the layer.
+ * - In the page any CSS of the app (unlayered, or a layer declared later such as
+ *   Tailwind's) overrides the stylesheet: a seed token set on `:root`, or a
+ *   Tailwind `hidden` / `gap-*` utility over the stylesheet's own classes. Page
+ *   CSS reaches into a shadow root only through `::part()` and inherited
+ *   properties, which win there whatever the layers.
+ */
+export const COMPONENT_LAYERS = "@layer anywhere-ui, anywhere-ui-unstyled;";
+
+const componentsDir = join(__dirname, "src/components");
+const globalStyle = join(__dirname, "src/themes/anywhere.global.css");
+/** A component stylesheet of a shadow component (the showcase pages and the scoped VirtualScroller keep their CSS as it is). */
+const isShadowComponentStyle = (id: string) => {
+  const file = id.replace(/\\/g, "/");
+  if (!file.startsWith(componentsDir.replace(/\\/g, "/") + "/") || file.includes("/app-showcase/")) return false;
+  const source = join(dirname(id), `${basename(id).replace(/\.(s?css)$/, "")}.tsx`);
+  return existsSync(source) && /\bshadow:\s*(true|\{)/.test(readFileSync(source, "utf8"));
+};
+const layerComponentStyles = () => ({
+  name: "anywhere-ui-component-layers",
+  // a style plugin: without a pluginType Stencil hands the plugin to Rollup
+  pluginType: "css",
+  transform(code: string, id: string) {
+    const isGlobalStyle = id.replace(/\\/g, "/") === globalStyle.replace(/\\/g, "/");
+    if (!/\.css$/.test(id) || !(isGlobalStyle || isShadowComponentStyle(id))) return null;
+    // an @charset has to stay first, so it cannot go into the layer (the file is UTF-8 anyway)
+    const css = code.replace(/@charset\s+[^;]+;\s*/gi, "");
+    return { id, code: `${COMPONENT_LAYERS}\n@layer anywhere-ui {\n${css}\n}\n` };
+  },
+});
 
 const angularValueAccessorBindings: ValueAccessorConfig[] = [
   {
@@ -166,6 +207,8 @@ export const config: Config = {
       // build output in deprecation warnings (migrate to `@use` separately)
       silenceDeprecations: ["import"],
     }),
+    // after sass: wraps the global and each shadow component's CSS in the `anywhere-ui` layer
+    layerComponentStyles(),
   ],
   excludeComponents: showcaseTags,
   outputTargets: [

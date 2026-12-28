@@ -46,6 +46,15 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
   and of `./loader` to `loader/index.mjs`. Without it Node parses every module twice and prints
   `MODULE_TYPELESS_PACKAGE_JSON`, which `npm run test:ssr` and `test:ssr:apps` fail on.
 - `packages/core/www/` — build output of the showcase (git-ignored).
+- `packages/core/css/` and `packages/core/tailwind/` — the Tailwind CSS integration (#389), published
+  and listed in `exports`: `css/tailwind.css` (v4 theme bridge: the seeds from `--color-primary-*`,
+  `--color-surface-*`, `--radius-md`, `--font-sans` and the app's `dark` variant),
+  `css/tailwind-utilities.css` (the `any-*` utilities alone) and `tailwind/index.js` (the v3 plugin,
+  CommonJS, `index.d.ts` next to it). `css/tailwind-parts.css` and `tailwind/parts.js` (the
+  `part-<name>:` variants) are generated from `docs.json` by `scripts/tailwind-parts.mjs` in the
+  `build` script; `audit:packages` fails when they are stale. `utils/test/tailwind.spec.ts` (Vitest)
+  and `tailwind.e2e.ts` compile real stylesheets with the `tailwindcss` (v4), `@tailwindcss/node` and
+  `tailwindcss-v3` devDependencies.
 
 ## Toolchain
 
@@ -161,6 +170,11 @@ This also applies to small or generated changes (changelog refreshes, version bu
   hand-written `next.ts` and `next-client.ts` next to them are the `/next` and `/next-client` entries)
 - `packages/vue/src/proxies.ts`
 
+Outside `stencil build`: `packages/core/css/tailwind-parts.css` and `tailwind/parts.js`
+(`scripts/tailwind-parts.mjs`) and the showcase's `src/app/tailwind/sample.css`
+(`scripts/build-tailwind-sample.mjs`, tracked because the dev server Playwright starts runs no npm
+script; `audit:showcase` fails when it is stale).
+
 Change the component sources or `stencil.config.ts` and rebuild instead. `src/components.d.ts` lists
 every component (the showcase build runs last in `build.core` and the dev server writes the same
 file); the bindings list only `any-*` components, which `npm run audit:packages` checks in CI.
@@ -227,6 +241,16 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   always wins: validation errors read an undeclared `--error-color` until #395; deliberate hooks are
   listed in `HOOKS`). Invalid borders and error text use `var(--any-error, #e4677e)` (the default
   theme's value as the fallback, for a page without the theme stylesheet).
+- **Cascade layers** (#389): the `anywhere-ui-component-layers` style plugin in `stencil.config.ts`
+  wraps the global stylesheet and every shadow component's CSS in `@layer anywhere-ui` (after the
+  order statement `@layer anywhere-ui, anywhere-ui-unstyled;`), and `UNSTYLED_RESET` in
+  `utils/styles.ts` is in `anywhere-ui-unstyled`. Everything adopted later (`externalStyles`,
+  `adoptStyles()`) is unlayered and wins over both, so a Pass Through class beats the component's
+  look whatever its specificity. A state that hides something must therefore use `!important`
+  (layered `!important` beats every later layer): the global stylesheet hides `:host [hidden]`, and
+  Dialog/Drawer hide their closed mask and wrapper and an empty footer that way; do the same for a
+  new hidden state a `pt` class could reach. `adoptStyles()` drops a `base` layer (Tailwind's
+  preflight) and registers `@property` rules on the document (Chromium ignores them in shadow roots).
 - **Mobile tokens** live in `themes/anywhere.mobile.scss` (`$any-mobile-tokens`): size tokens switch to
   touch values in a mobile scope and back to the theme's desktop values in a desktop scope. Read
   sizes through tokens, use `--anyTouchTarget` and the `any-mobile` / `any-touch-target` /
@@ -243,6 +267,13 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `utils/long-press.ts` (Tooltip shows its text, ContextMenu opens its action sheet) instead of its own
   pointer timers: it cancels a press that moves (a scroll), swallows the click and the tap's focus
   after a long press, and keeps the browser's own context menu and text selection out of the way.
+- **Tailwind CSS page** (`/tailwind`, `src/app/views/Tailwind/`): a guide plus a live sample in an
+  iframe, `src/app/tailwind/sample.html` (Tailwind v4 with the bridge and a headless Dialog styled
+  through PT classes), whose CSS is compiled from `sample.input.css`. With `?showcase=1` it follows
+  the showcase theme over `postMessage` (`Tailwind.js` sends the dark mode and the computed
+  `--any-primary-*` on every `data-theme`/`style` change of `<html>`; the `showcase` palette uses
+  them as `--color-primary-*`), and `?dark=1` sets the dark class before the first paint; run
+  `node packages/core/scripts/build-tailwind-sample.mjs` after changing either file.
 - **Showcase routing**: routes are history paths (`/components`, not `/#/components`). `scripts/docs.js` writes the deployed project base into `<meta name="any-ui-base">` and emits `www/404.html` for GitHub Pages deep links. Route changes scroll to the top unless the URL has a real anchor hash; never use `location.hash` for routes. Old `#/` links convert on startup.
 - **Device preview**: `app-device-preview` renders a showcase route in an iframe inside a phone/tablet
   frame (`?embed=1` hides the showcase chrome, `section=` scrolls to a demo, `safe-*` sets

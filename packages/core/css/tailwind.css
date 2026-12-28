@@ -1,0 +1,130 @@
+/*
+ * AnywhereUI for Tailwind CSS v4 (#389): the theme bridge plus the utilities of
+ * `tailwind-utilities.css`.
+ *
+ *   @import "tailwindcss";
+ *   @import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css" layer(anywhere-ui);
+ *   @import "@anywhere-ui/core/css/tailwind.css";
+ *
+ * The bridge sets the AnywhereUI seed tokens from the Tailwind theme, so every
+ * component follows the app's palette, radius, font and dark variant:
+ *
+ * - primary: --color-primary-50 ... 950 (indigo unless the app sets them);
+ * - surfaces, text and borders: --color-surface-0 ... 950 (white and slate
+ *   unless the app sets them);
+ * - --radius-md and --font-sans;
+ * - dark: the app's `dark` variant (prefers-color-scheme unless the app
+ *   redefines it, for example `@custom-variant dark (&:where(.dark, .dark *));`).
+ *
+ * It wins over the AnywhereUI named themes (`data-theme`); set a seed after it
+ * to change one value.
+ */
+@import "./tailwind-utilities.css";
+
+/* defaults the app's own @theme overrides */
+@theme default {
+  --color-primary-50: var(--color-indigo-50);
+  --color-primary-100: var(--color-indigo-100);
+  --color-primary-200: var(--color-indigo-200);
+  --color-primary-300: var(--color-indigo-300);
+  --color-primary-400: var(--color-indigo-400);
+  --color-primary-500: var(--color-indigo-500);
+  --color-primary-600: var(--color-indigo-600);
+  --color-primary-700: var(--color-indigo-700);
+  --color-primary-800: var(--color-indigo-800);
+  --color-primary-900: var(--color-indigo-900);
+  --color-primary-950: var(--color-indigo-950);
+  --color-surface-0: var(--color-white);
+  --color-surface-50: var(--color-slate-50);
+  --color-surface-100: var(--color-slate-100);
+  --color-surface-200: var(--color-slate-200);
+  --color-surface-300: var(--color-slate-300);
+  --color-surface-400: var(--color-slate-400);
+  --color-surface-500: var(--color-slate-500);
+  --color-surface-600: var(--color-slate-600);
+  --color-surface-700: var(--color-slate-700);
+  --color-surface-800: var(--color-slate-800);
+  --color-surface-900: var(--color-slate-900);
+  --color-surface-950: var(--color-slate-950);
+}
+
+:root,
+:root[data-theme],
+:root[theme] {
+  --any-primary-50: var(--color-primary-50);
+  --any-primary-100: var(--color-primary-100);
+  --any-primary-200: var(--color-primary-200);
+  --any-primary-300: var(--color-primary-300);
+  --any-primary-400: var(--color-primary-400);
+  --any-primary-500: var(--color-primary-500);
+  --any-primary-600: var(--color-primary-600);
+  --any-primary-700: var(--color-primary-700);
+  --any-primary-800: var(--color-primary-800);
+  --any-primary-900: var(--color-primary-900);
+  --any-primary-950: var(--color-primary-950);
+  --any-primary-contrast: var(--color-white);
+  --any-surface-0: var(--color-surface-0);
+  --any-surface-50: var(--color-surface-50);
+  --any-surface-100: var(--color-surface-100);
+  --any-surface-200: var(--color-surface-200);
+  --any-surface-300: var(--color-surface-300);
+  --any-surface-400: var(--color-surface-400);
+  --any-surface-500: var(--color-surface-500);
+  --any-surface-600: var(--color-surface-600);
+  --any-surface-700: var(--color-surface-700);
+  --any-surface-800: var(--color-surface-800);
+  --any-surface-900: var(--color-surface-900);
+  --any-surface-950: var(--color-surface-950);
+  --any-text: var(--color-surface-700);
+  --any-text-emphasis: var(--color-surface-900);
+  --any-text-muted: var(--color-surface-500);
+  --any-border: var(--color-surface-200);
+  --any-content-bg: var(--color-surface-0);
+  --any-field-bg: var(--color-surface-0);
+  --any-field-border: var(--color-surface-300);
+  --any-highlight-bg: var(--color-primary-50);
+  --any-highlight-text: var(--color-primary-700);
+  --any-focus-color: var(--color-primary-200);
+  --any-radius: var(--radius-md);
+  --any-font-family: var(--font-sans);
+  color-scheme: light;
+
+  /* dark: the scales turn around, so 500 stays the brand color and hover (600)
+     and active (700) get lighter, as they get darker in light */
+  @variant dark {
+    --any-primary-50: var(--color-primary-950);
+    --any-primary-100: var(--color-primary-900);
+    --any-primary-200: var(--color-primary-800);
+    --any-primary-300: var(--color-primary-700);
+    --any-primary-400: var(--color-primary-600);
+    --any-primary-500: var(--color-primary-500);
+    --any-primary-600: var(--color-primary-400);
+    --any-primary-700: var(--color-primary-300);
+    --any-primary-800: var(--color-primary-200);
+    --any-primary-900: var(--color-primary-100);
+    --any-primary-950: var(--color-primary-50);
+    --any-surface-0: var(--color-surface-950);
+    --any-surface-50: var(--color-surface-950);
+    --any-surface-100: var(--color-surface-900);
+    --any-surface-200: var(--color-surface-800);
+    --any-surface-300: var(--color-surface-700);
+    --any-surface-400: var(--color-surface-600);
+    --any-surface-500: var(--color-surface-500);
+    --any-surface-600: var(--color-surface-400);
+    --any-surface-700: var(--color-surface-300);
+    --any-surface-800: var(--color-surface-200);
+    --any-surface-900: var(--color-surface-100);
+    --any-surface-950: var(--color-surface-50);
+    --any-text: var(--color-surface-200);
+    --any-text-emphasis: var(--color-surface-0);
+    --any-text-muted: var(--color-surface-400);
+    --any-border: var(--color-surface-700);
+    --any-content-bg: var(--color-surface-900);
+    --any-field-bg: var(--color-surface-950);
+    --any-field-border: var(--color-surface-600);
+    --any-highlight-bg: color-mix(in srgb, var(--color-primary-400) 16%, transparent);
+    --any-highlight-text: var(--color-primary-200);
+    --any-focus-color: var(--color-primary-400);
+    color-scheme: dark;
+  }
+}

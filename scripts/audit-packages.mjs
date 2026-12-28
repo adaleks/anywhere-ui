@@ -136,6 +136,21 @@ if (existsSync(manifestPath)) {
   }
   if (!(core.files ?? []).includes("hydrate/")) problems.push('core: package.json "files" must include "hydrate/"');
 
+  // The Tailwind CSS integration (#389): the v4 stylesheets and the v3 plugin are
+  // published and reachable through `exports`, and their part variants follow
+  // the components' CSS parts (scripts/tailwind-parts.mjs, run by the build).
+  for (const folder of ["css/", "tailwind/"]) {
+    if (!(core.files ?? []).includes(folder)) problems.push(`core: package.json "files" must include "${folder}"`);
+  }
+  for (const entry of ["./css/tailwind.css", "./css/tailwind-utilities.css", "./tailwind"]) {
+    if (!core.exports?.[entry]) problems.push(`core: package.json "exports" has no "${entry}" (Tailwind CSS integration)`);
+  }
+  try {
+    execFileSync(process.execPath, ["scripts/tailwind-parts.mjs", "--check"], { cwd: "packages/core", stdio: ["ignore", "pipe", "pipe"] });
+  } catch (error) {
+    problems.push(`core: ${String(error.stderr || error.message).trim()}`);
+  }
+
   // Size budget of the published core package (`npm pack --dry-run`). Measured after
   // #286/#287/#294 at 1.20 MB tarball, 7.58 MB unpacked and 589 files, plus ~15% headroom.
   // #309 adds the server-side rendering module (`hydrate/`, CJS + ESM with the

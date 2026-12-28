@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnywhereUI with Tailwind CSS</title>
+    <!--
+      The showcase's Tailwind sample (#389), loaded in an iframe on /tailwind: a
+      page styled with Tailwind CSS v4, as an app would be. sample.css is
+      compiled from sample.input.css (scripts/build-tailwind-sample.mjs).
+    -->
+    <script>
+      // before the first paint: the dark mode the page asks for (a module script
+      // runs after it, and the page would flash light first)
+      document.documentElement.classList.toggle("dark", new URLSearchParams(location.search).get("dark") === "1");
+    </script>
+    <link rel="stylesheet" href="../../build/anywhere-ui.css" />
+    <link rel="stylesheet" href="sample.css" id="tailwind" />
+    <script type="module" src="../../build/anywhere-ui.esm.js"></script>
+  </head>
+  <body class="bg-white text-surface-700 antialiased dark:bg-surface-950 dark:text-surface-200">
+    <main class="mx-auto flex max-w-3xl flex-col gap-6 p-4 sm:p-6">
+      <section id="palette" class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-base font-semibold text-surface-900 dark:text-white">Your Tailwind theme, in every component</h2>
+          <div class="flex flex-wrap items-center gap-3">
+            <any-select-button id="primary-picker" aria-label="Primary palette"></any-select-button>
+            <any-input-switch id="dark-switch" aria-label="Dark mode"></any-input-switch>
+            <span class="text-sm text-surface-500 dark:text-surface-400">Dark</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-11 gap-1" aria-label="--any-primary scale">
+          <span class="h-8 rounded-any bg-any-primary-50" title="any-primary-50"></span>
+          <span class="h-8 rounded-any bg-any-primary-100" title="any-primary-100"></span>
+          <span class="h-8 rounded-any bg-any-primary-200" title="any-primary-200"></span>
+          <span class="h-8 rounded-any bg-any-primary-300" title="any-primary-300"></span>
+          <span class="h-8 rounded-any bg-any-primary-400" title="any-primary-400"></span>
+          <span class="h-8 rounded-any bg-any-primary-500 ring-2 ring-any-primary ring-offset-2 ring-offset-white dark:ring-offset-surface-950" title="any-primary-500"></span>
+          <span class="h-8 rounded-any bg-any-primary-600" title="any-primary-600"></span>
+          <span class="h-8 rounded-any bg-any-primary-700" title="any-primary-700"></span>
+          <span class="h-8 rounded-any bg-any-primary-800" title="any-primary-800"></span>
+          <span class="h-8 rounded-any bg-any-primary-900" title="any-primary-900"></span>
+          <span class="h-8 rounded-any bg-any-primary-950" title="any-primary-950"></span>
+        </div>
+        <p class="text-sm text-any-muted">
+          <code>bg-any-primary-*</code>: the components' primary scale, which the bridge takes from
+          <code>--color-primary-*</code>. In dark mode the scale turns around.
+        </p>
+      </section>
+
+      <section id="form" class="rounded-xl border border-any-surface bg-any-content p-4 shadow-sm sm:p-6">
+        <h2 class="mb-4 text-base font-semibold text-any-emphasis">Create an account</h2>
+        <form id="signup" class="grid gap-4 sm:grid-cols-2" novalidate>
+          <any-input-text name="name" placeholder="Name" aria-label="Name" class="w-full part-input:w-full"></any-input-text>
+          <any-dropdown id="city" name="city" placeholder="City" class="w-full part-root:w-full"></any-dropdown>
+          <any-password name="password" placeholder="Password" toggle-mask feedback class="w-full sm:col-span-2"></any-password>
+          <any-checkbox name="terms" label="I accept the terms" class="sm:col-span-2"></any-checkbox>
+          <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
+            <any-button id="submit" type="submit" label="Create account" icon="fa-solid:user-plus"></any-button>
+            <any-button class="part-root:rounded-full" label="Rounded with part-root:" style-class="any-button-outlined"></any-button>
+          </div>
+        </form>
+        <p id="form-state" class="mt-4 text-sm text-any-muted" aria-live="polite">Nothing submitted yet.</p>
+      </section>
+
+      <section id="headless" class="flex flex-col items-start gap-3">
+        <h2 class="text-base font-semibold text-surface-900 dark:text-white">A headless dialog</h2>
+        <p class="text-sm text-any-muted">
+          An <code>unstyled</code> Dialog whose sections get Tailwind classes through Pass Through, after
+          <code>adoptStyles()</code> brought the page's stylesheet into the components.
+        </p>
+        <any-button id="open-dialog" label="Open the dialog" icon="fa-solid:window-restore"></any-button>
+        <any-dialog id="dialog" unstyled header="Invite a teammate" dismissable-mask>
+          <p>They get an email with a link to join the workspace.</p>
+          <div slot="footer" class="flex justify-end gap-2">
+            <any-button id="cancel-dialog" label="Cancel" style-class="any-button-text"></any-button>
+            <any-button id="confirm-dialog" label="Send invite"></any-button>
+          </div>
+        </any-dialog>
+      </section>
+    </main>
+
+    <script type="module">
+      const root = document.documentElement;
+      // in the showcase (?showcase=1) the sample follows its theme: the dark mode
+      // and, with the "showcase" palette, its primary colors
+      const following = new URLSearchParams(location.search).get("showcase") === "1" && parent !== window;
+      const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+      let showcasePrimary = null;
+      let palette = following ? "showcase" : "teal";
+      // a palette of sample.input.css, or the showcase's --any-primary-* as the
+      // app's --color-primary-* (what the bridge reads)
+      const applyPalette = (value) => {
+        palette = value;
+        root.dataset.primary = value;
+        for (const step of STEPS) {
+          const color = value === "showcase" ? showcasePrimary?.[step] : "";
+          if (color) root.style.setProperty(`--color-primary-${step}`, color);
+          else root.style.removeProperty(`--color-primary-${step}`);
+        }
+      };
+
+      await customElements.whenDefined("any-button");
+      // the classes of the Pass Through options below live in the page's
+      // stylesheet: bring it into the components' shadow roots
+      await window.AnywhereUI.adoptStyles(document.querySelector("#tailwind"));
+
+      const picker = document.querySelector("#primary-picker");
+      picker.options = [...(following ? ["showcase"] : []), "teal", "indigo", "rose", "amber"].map((value) => ({ label: value, value }));
+      picker.value = palette;
+      applyPalette(palette);
+      picker.addEventListener("valueChange", (event) => {
+        if (event.detail.value) applyPalette(event.detail.value);
+      });
+
+      const darkSwitch = document.querySelector("#dark-switch");
+      darkSwitch.checked = root.classList.contains("dark");
+      darkSwitch.addEventListener("valueChange", (event) => root.classList.toggle("dark", event.detail.checked));
+
+      document.querySelector("#city").options = ["Belgrade", "Novi Sad", "Nis", "Kragujevac"].map((label) => ({ label, value: label }));
+      const form = document.querySelector("#signup");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        document.querySelector("#form-state").textContent = `Submitted: ${JSON.stringify({ ...data, password: data.password ? "••••" : "" })}`;
+      });
+
+      const dialog = document.querySelector("#dialog");
+      dialog.pt = {
+        mask: { class: "bg-surface-950/50 backdrop-blur-sm" },
+        panel: { class: "w-full max-w-sm rounded-2xl bg-any-content text-any-text shadow-xl ring-1 ring-any-border" },
+        header: { class: "flex items-center justify-between gap-4 px-6 pt-5" },
+        title: { class: "text-lg font-semibold text-any-emphasis" },
+        closeButton: { class: "grid size-8 place-items-center rounded-full text-any-muted hover:bg-any-highlight" },
+        content: { class: "px-6 py-4 text-sm" },
+        footer: { class: "px-6 pb-5" },
+      };
+      document.querySelector("#open-dialog").addEventListener("click", () => dialog.open());
+      document.querySelector("#cancel-dialog").addEventListener("click", () => dialog.close());
+      document.querySelector("#confirm-dialog").addEventListener("click", () => dialog.close());
+
+      // the showcase sizes the iframe to the content
+      new ResizeObserver(() =>
+        parent.postMessage({ type: "any-tailwind-sample-height", height: document.documentElement.scrollHeight }, "*")
+      ).observe(document.body);
+      document.body.dataset.ready = "true";
+
+      if (following) {
+        window.addEventListener("message", (event) => {
+          if (event.source !== parent || event.origin !== location.origin) return;
+          if (event.data?.type !== "any-tailwind-sample-theme") return;
+          root.classList.toggle("dark", event.data.dark);
+          darkSwitch.checked = event.data.dark;
+          showcasePrimary = event.data.primary;
+          if (palette === "showcase") applyPalette("showcase");
+          parent.postMessage({ type: "any-tailwind-sample-themed" }, location.origin);
+        });
+        parent.postMessage({ type: "any-tailwind-sample-ready" }, location.origin);
+      }
+    </script>
+  </body>
+</html>

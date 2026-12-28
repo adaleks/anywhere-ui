@@ -16,6 +16,7 @@ export * from './lib/directives/number-value-accessor';
 // exported by `@anywhere-ui/core`.
 export {
   setupConfig,
+  adoptStyles,
   setDeviceMode,
   setMobileBreakpoint,
   resolveDeviceMode,
@@ -27,6 +28,7 @@ export {
 } from '@anywhere-ui/core/dist/components';
 export type {
   AnywhereUIConfig,
+  AdoptableStyle,
   DeviceMode,
   ResolvedDeviceMode,
   ToastMessage,

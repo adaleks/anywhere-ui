@@ -161,6 +161,30 @@ typed wrapper components. The wrappers and the plain tags can be mixed in one ap
 [React examples](https://adaleks.github.io/anywhere-ui-examples-production/react/?native) run every
 component both ways (`?native` switches to the plain tags).
 
+## Tailwind CSS
+
+With Tailwind CSS v4, import `@anywhere-ui/core/css/tailwind.css` after `tailwindcss` in your
+stylesheet and the components take your theme's primary color, surfaces, radius and dark mode (v3:
+the `@anywhere-ui/core/tailwind` plugin); `bg-any-primary`, `rounded-any`, `part-root:` and the other
+utilities work in your markup. For Tailwind classes in Pass Through options, bring the stylesheet into
+the components once, with `adoptStyles()` (from `@anywhere-ui/core/dist/components`, the build the
+wrappers use, so the lazy loader stays out of the bundle):
+
+```ts
+// Vite
+import { adoptStyles } from "@anywhere-ui/core/dist/components";
+import tailwind from "./index.css?inline";
+adoptStyles(tailwind);
+
+// Next.js: in a client component, the stylesheets the page links
+useEffect(() => {
+  adoptStyles(...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'));
+}, []);
+```
+
+See the [core README](https://github.com/adaleks/anywhere-ui/tree/main/packages/core#tailwind-css)
+and the [Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-production/tailwind).
+
 ## Server-side rendering (Next.js)
 
 `@anywhere-ui/react/next` has the same components for React server components (the Next.js App

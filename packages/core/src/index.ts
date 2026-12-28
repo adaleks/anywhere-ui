@@ -7,7 +7,8 @@ export type {
   PTSection,
   PTValue,
 } from "./utils/pt";
-export type { AnywhereStyle } from "./utils/styles";
+export type { AnywhereStyle, AdoptableStyle } from "./utils/styles";
+export { adoptStyles } from "./utils/styles";
 export {
   setDeviceMode,
   setMobileBreakpoint,

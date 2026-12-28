@@ -1475,6 +1475,42 @@ input-number-vertical .full-card > any-input-number {
   text-align: center;
 }
 
+.tailwind-guide .tailwind-sample {
+  display: block;
+  width: 100%;
+  min-height: 34rem;
+  margin: 0 0 2rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: var(--any-content-bg);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+.tailwind-guide .tailwind-sample.tailwind-sample-ready {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tailwind-guide .tailwind-sample {
+    transition: none;
+  }
+}
+.tailwind-guide .tailwind-utilities {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.tailwind-guide .tailwind-utilities table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.tailwind-guide .tailwind-utilities th,
+.tailwind-guide .tailwind-utilities td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--surface-border);
+  text-align: left;
+  vertical-align: top;
+}
+
 @media screen and (max-width: 960px) {
   app-docsection-nav {
     display: none !important;

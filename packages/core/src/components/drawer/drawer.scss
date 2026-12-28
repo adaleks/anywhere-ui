@@ -6,10 +6,12 @@
   display: block;
   pointer-events: none;
   z-index: 1200;
+}
 
-  .any-drawer-mask {
-    display: none;
-  }
+// closed: !important, so a Pass Through class that sets a display (it wins over
+// the component's styles) cannot show the mask
+:host(:not(.any-drawer-open)) .any-drawer-mask {
+  display: none !important;
 }
 
 :host(.any-drawer-open) {
@@ -178,7 +180,7 @@
 
   &:empty,
   &.any-drawer-footer-empty {
-    display: none;
+    display: none !important;
   }
 }
 
