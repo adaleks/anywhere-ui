@@ -72,6 +72,8 @@ export class FormValidationDemo {
           value: "react",
           placeholder: "Search a framework",
         };
+      case "any-password":
+        return { value: "abc", placeholder: "Password", toggleMask: true };
       case "any-date-picker":
         return { value: new Date(2024, 5, 10), placeholder: "Select a date" };
       case "any-checkbox":
@@ -110,6 +112,13 @@ field.value = ["react"];`;
       case "any-autocomplete":
         return `field.options = ${JSON.stringify(FORM_OPTIONS)};
 field.value = "react";`;
+      case "any-password":
+        return `field.value = "abc";
+field.toggleMask = true;
+field.addEventListener("valueChange", (event) => {
+  field.invalid = event.detail.length < 8;
+  field.helperText = field.invalid ? "${this.helper}" : "";
+});`;
       case "any-date-picker":
         return "field.value = new Date(2024, 5, 10);";
       case "any-checkbox":

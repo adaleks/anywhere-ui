@@ -68,6 +68,7 @@ const ATTRS = {
   "any-dropdown": 'placeholder="Pick a city"',
   "any-multiselect": 'placeholder="Pick cities"',
   "any-autocomplete": 'placeholder="Search"',
+  "any-password": 'toggle-mask feedback placeholder="Password"',
   "any-date-picker": 'placeholder="Date"',
   "any-paginator": 'total-records="120" rows="10"',
   "any-skeleton": 'width="10rem" height="1rem"',

@@ -2,4 +2,9 @@ export class TranslationKeys {
   public static readonly EMPTY_MESSAGE = "emptyMessage";
   public static readonly EMPTY_FILTER_MESSAGE = "emptyFilterMessage";
   public static readonly CHOOSE = "choose";
+  public static readonly PASSWORD_PROMPT = "passwordPrompt";
+  public static readonly WEAK = "weak";
+  public static readonly MEDIUM = "medium";
+  public static readonly STRONG = "strong";
+  public static readonly SHOW_PASSWORD = "showPassword";
 }

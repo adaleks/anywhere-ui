@@ -28,6 +28,7 @@ export const DIRECTIVES = [
   d.AnyMultiselect,
   d.AnyOverlay,
   d.AnyPaginator,
+  d.AnyPassword,
   d.AnyPopover,
   d.AnyProgressBar,
   d.AnyRadioButton,

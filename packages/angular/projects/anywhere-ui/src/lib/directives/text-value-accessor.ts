@@ -5,7 +5,7 @@ import { ValueAccessor } from './value-accessor';
 
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'any-input-text:not([type=number]), any-input-textarea',
+  selector: 'any-input-text:not([type=number]), any-input-textarea, any-password',
   host: {
     '(valueChange)': 'handleChangeEvent($event.target?.["value"])'
   },

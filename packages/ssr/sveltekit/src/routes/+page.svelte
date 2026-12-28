@@ -13,6 +13,7 @@
     AnyInputNumber,
     AnyInputText,
     AnyInputTextarea,
+    AnyPassword,
     AnyProgressBar,
     AnyRadioButton,
     AnyRadioGroup,
@@ -48,6 +49,7 @@
     </any-input-text>
     <AnyInputNumber label="Guests" value={2} />
     <AnyInputTextarea label="Note" value="A note" />
+    <AnyPassword toggleMask feedback placeholder="Password" />
     <AnyProgressBar value={60} />
     <AnySkeleton width="10rem" height="1rem" />
     <AnyRadioGroup name="size" value="m">

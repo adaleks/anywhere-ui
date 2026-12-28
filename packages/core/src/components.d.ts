@@ -46,6 +46,7 @@ import { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation
 import { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
+import { AnyPasswordPassThroughOptions } from "./components/password/password-pt";
 import { OverlayPlacement } from "./utils/overlay";
 import { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 import { AnyProgressBarPassThroughOptions } from "./components/progress-bar/progress-bar-pt";
@@ -111,6 +112,7 @@ export { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation
 export { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
+export { AnyPasswordPassThroughOptions } from "./components/password/password-pt";
 export { OverlayPlacement } from "./utils/overlay";
 export { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 export { AnyProgressBarPassThroughOptions } from "./components/progress-bar/progress-bar-pt";
@@ -3414,6 +3416,154 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
+     * Password is a password field with an optional show/hide button (`toggleMask`) and a strength
+     * meter (`feedback`). The meter shows in a panel under the field while it has the focus, with a
+     * `footer` slot for a list of requirements; in mobile mode it shows inline under the field. It is a
+     * form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+     * `<label for>` outside it points to the host's `id`.
+     */
+    interface AnyPassword {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * The `autocomplete` attribute of the input, which tells password managers what the field is: `current-password` for a sign-in form, `new-password` for a new one. Defaults to `new-password` with `feedback` and `current-password` without it.
+         */
+        "autocomplete": string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px field and show/hide button) and shows the strength inline under the field instead of a floating panel, `desktop` the theme sizes and the panel, and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the field, the show/hide button and the strength panel.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Shows the strength of the typed password: a meter and a text in a panel under the field while it has the focus (inline under the field in mobile mode).
+          * @default false
+         */
+        "feedback": boolean;
+        /**
+          * Returns the native `<input>` element inside the shadow root.
+         */
+        "getNativeElement": () => Promise<HTMLInputElement | null>;
+        /**
+          * Helper or error message shown below the field.
+         */
+        "helperText": string;
+        /**
+          * Hide animation of the strength panel.
+          * @default "fadeScaleOut"
+         */
+        "hideAnimation": string;
+        /**
+          * Id of the native input inside the shadow root. A `<label for>` outside the component points to the host's `id` instead.
+          * @default `any-password-${passwordIds++}`
+         */
+        "inputId": string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Maximum number of characters.
+         */
+        "maxlength": number;
+        /**
+          * Text of a medium password. Defaults to the `medium` translation.
+         */
+        "mediumLabel": string;
+        /**
+          * Pattern a medium password matches. The default asks for two of lower case, upper case and digits, and at least 6 characters.
+          * @default "^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})"
+         */
+        "mediumRegex": string;
+        /**
+          * Name of the form field the password is submitted under.
+          * @default this.inputId
+         */
+        "name": string;
+        /**
+          * Text shown in the empty field.
+          * @default null
+         */
+        "placeholder": string;
+        /**
+          * Text shown before anything is typed. Defaults to the `passwordPrompt` translation.
+         */
+        "promptLabel": string;
+        /**
+          * Pass Through options for the password sections.
+          * @default null
+         */
+        "pt"?: AnyPasswordPassThroughOptions;
+        /**
+          * The password cannot be changed; the show/hide button still works.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * The field must be filled before the form is submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Moves the focus to the native input.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Show animation of the strength panel.
+          * @default "fadeScaleIn"
+         */
+        "showAnimation": string;
+        /**
+          * Text of a strong password. Defaults to the `strong` translation.
+         */
+        "strongLabel": string;
+        /**
+          * Pattern a strong password matches. The default asks for lower case, upper case and a digit, and at least 8 characters.
+          * @default "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})"
+         */
+        "strongRegex": string;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Accessible label of the show/hide button (`aria-pressed` tells whether the password is shown). Defaults to the `showPassword` translation.
+         */
+        "toggleLabel": string;
+        /**
+          * Shows a button in the field that shows or hides the password.
+          * @default false
+         */
+        "toggleMask": boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The password.
+          * @default null
+         */
+        "value": string;
+        /**
+          * Text of a weak password. Defaults to the `weak` translation.
+         */
+        "weakLabel": string;
+    }
+    /**
      * Popover displays interactive content anchored to a trigger. In mobile mode
      * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
      * button and a backdrop; a swipe down, the backdrop and Escape close it.
@@ -5445,6 +5595,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface PasswordDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PasswordMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface PopoverBasic {
     }
     interface PopoverExamples {
@@ -5731,6 +5889,10 @@ export interface AnyOverlayCustomEvent<T> extends CustomEvent<T> {
 export interface AnyPaginatorCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyPaginatorElement;
+}
+export interface AnyPasswordCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyPasswordElement;
 }
 export interface AnyPopoverCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -6469,6 +6631,32 @@ declare global {
     var HTMLAnyPaginatorElement: {
         prototype: HTMLAnyPaginatorElement;
         new (): HTMLAnyPaginatorElement;
+    };
+    interface HTMLAnyPasswordElementEventMap {
+        "valueChange": string;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+    }
+    /**
+     * Password is a password field with an optional show/hide button (`toggleMask`) and a strength
+     * meter (`feedback`). The meter shows in a panel under the field while it has the focus, with a
+     * `footer` slot for a list of requirements; in mobile mode it shows inline under the field. It is a
+     * form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+     * `<label for>` outside it points to the host's `id`.
+     */
+    interface HTMLAnyPasswordElement extends Components.AnyPassword, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyPasswordElementEventMap>(type: K, listener: (this: HTMLAnyPasswordElement, ev: AnyPasswordCustomEvent<HTMLAnyPasswordElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyPasswordElementEventMap>(type: K, listener: (this: HTMLAnyPasswordElement, ev: AnyPasswordCustomEvent<HTMLAnyPasswordElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyPasswordElement: {
+        prototype: HTMLAnyPasswordElement;
+        new (): HTMLAnyPasswordElement;
     };
     interface HTMLAnyPopoverElementEventMap {
         "visibleChange": boolean;
@@ -7845,6 +8033,18 @@ declare global {
         prototype: HTMLPaginatorRowsElement;
         new (): HTMLPaginatorRowsElement;
     };
+    interface HTMLPasswordDemoElement extends Components.PasswordDemo, HTMLStencilElement {
+    }
+    var HTMLPasswordDemoElement: {
+        prototype: HTMLPasswordDemoElement;
+        new (): HTMLPasswordDemoElement;
+    };
+    interface HTMLPasswordMobileElement extends Components.PasswordMobile, HTMLStencilElement {
+    }
+    var HTMLPasswordMobileElement: {
+        prototype: HTMLPasswordMobileElement;
+        new (): HTMLPasswordMobileElement;
+    };
     interface HTMLPopoverBasicElement extends Components.PopoverBasic, HTMLStencilElement {
     }
     var HTMLPopoverBasicElement: {
@@ -8177,6 +8377,7 @@ declare global {
         "any-multiselect": HTMLAnyMultiselectElement;
         "any-overlay": HTMLAnyOverlayElement;
         "any-paginator": HTMLAnyPaginatorElement;
+        "any-password": HTMLAnyPasswordElement;
         "any-popover": HTMLAnyPopoverElement;
         "any-progress-bar": HTMLAnyProgressBarElement;
         "any-radio-button": HTMLAnyRadioButtonElement;
@@ -8353,6 +8554,8 @@ declare global {
         "paginator-mobile": HTMLPaginatorMobileElement;
         "paginator-report": HTMLPaginatorReportElement;
         "paginator-rows": HTMLPaginatorRowsElement;
+        "password-demo": HTMLPasswordDemoElement;
+        "password-mobile": HTMLPasswordMobileElement;
         "popover-basic": HTMLPopoverBasicElement;
         "popover-examples": HTMLPopoverExamplesElement;
         "popover-mobile": HTMLPopoverMobileElement;
@@ -11953,6 +12156,162 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
+     * Password is a password field with an optional show/hide button (`toggleMask`) and a strength
+     * meter (`feedback`). The meter shows in a panel under the field while it has the focus, with a
+     * `footer` slot for a list of requirements; in mobile mode it shows inline under the field. It is a
+     * form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+     * `<label for>` outside it points to the host's `id`.
+     */
+    interface AnyPassword {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * The `autocomplete` attribute of the input, which tells password managers what the field is: `current-password` for a sign-in form, `new-password` for a new one. Defaults to `new-password` with `feedback` and `current-password` without it.
+         */
+        "autocomplete"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px field and show/hide button) and shows the strength inline under the field instead of a floating panel, `desktop` the theme sizes and the panel, and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the field, the show/hide button and the strength panel.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Shows the strength of the typed password: a meter and a text in a panel under the field while it has the focus (inline under the field in mobile mode).
+          * @default false
+         */
+        "feedback"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper or error message shown below the field.
+         */
+        "helperText"?: string;
+        /**
+          * Hide animation of the strength panel.
+          * @default "fadeScaleOut"
+         */
+        "hideAnimation"?: string;
+        /**
+          * Id of the native input inside the shadow root. A `<label for>` outside the component points to the host's `id` instead.
+          * @default `any-password-${passwordIds++}`
+         */
+        "inputId"?: string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Maximum number of characters.
+         */
+        "maxlength"?: number;
+        /**
+          * Text of a medium password. Defaults to the `medium` translation.
+         */
+        "mediumLabel"?: string;
+        /**
+          * Pattern a medium password matches. The default asks for two of lower case, upper case and digits, and at least 6 characters.
+          * @default "^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})"
+         */
+        "mediumRegex"?: string;
+        /**
+          * Name of the form field the password is submitted under.
+          * @default this.inputId
+         */
+        "name"?: string;
+        /**
+          * Emitted when the input loses the focus.
+         */
+        "onAOnBlur"?: (event: AnyPasswordCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the input receives the focus.
+         */
+        "onAOnFocus"?: (event: AnyPasswordCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the password changes.
+         */
+        "onValueChange"?: (event: AnyPasswordCustomEvent<string>) => void;
+        /**
+          * Text shown in the empty field.
+          * @default null
+         */
+        "placeholder"?: string;
+        /**
+          * Text shown before anything is typed. Defaults to the `passwordPrompt` translation.
+         */
+        "promptLabel"?: string;
+        /**
+          * Pass Through options for the password sections.
+          * @default null
+         */
+        "pt"?: AnyPasswordPassThroughOptions;
+        /**
+          * The password cannot be changed; the show/hide button still works.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * The field must be filled before the form is submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Show animation of the strength panel.
+          * @default "fadeScaleIn"
+         */
+        "showAnimation"?: string;
+        /**
+          * Text of a strong password. Defaults to the `strong` translation.
+         */
+        "strongLabel"?: string;
+        /**
+          * Pattern a strong password matches. The default asks for lower case, upper case and a digit, and at least 8 characters.
+          * @default "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})"
+         */
+        "strongRegex"?: string;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Accessible label of the show/hide button (`aria-pressed` tells whether the password is shown). Defaults to the `showPassword` translation.
+         */
+        "toggleLabel"?: string;
+        /**
+          * Shows a button in the field that shows or hides the password.
+          * @default false
+         */
+        "toggleMask"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The password.
+          * @default null
+         */
+        "value"?: string;
+        /**
+          * Text of a weak password. Defaults to the `weak` translation.
+         */
+        "weakLabel"?: string;
+    }
+    /**
      * Popover displays interactive content anchored to a trigger. In mobile mode
      * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
      * button and a backdrop; a swipe down, the backdrop and Escape close it.
@@ -14090,6 +14449,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface PasswordDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface PasswordMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface PopoverBasic {
     }
     interface PopoverExamples {
@@ -14864,6 +15231,34 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+    }
+    interface AnyPasswordAttributes {
+        "value": string;
+        "inputId": string;
+        "name": string;
+        "placeholder": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "maxlength": number;
+        "autocomplete": string;
+        "toggleMask": boolean;
+        "toggleLabel": string;
+        "feedback": boolean;
+        "promptLabel": string;
+        "weakLabel": string;
+        "mediumLabel": string;
+        "strongLabel": string;
+        "mediumRegex": string;
+        "strongRegex": string;
+        "showAnimation": string;
+        "hideAnimation": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyPopoverAttributes {
         "visible": boolean;
@@ -15692,6 +16087,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface PasswordDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PasswordMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface PopoverExamplesAttributes {
         "textId": string;
     }
@@ -15898,6 +16301,7 @@ declare namespace LocalJSX {
         "any-multiselect": Omit<AnyMultiselect, keyof AnyMultiselectAttributes> & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes]?: AnyMultiselect[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `attr:${K}`]?: AnyMultiselectAttributes[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `prop:${K}`]?: AnyMultiselect[K] };
         "any-overlay": Omit<AnyOverlay, keyof AnyOverlayAttributes> & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes]?: AnyOverlay[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `attr:${K}`]?: AnyOverlayAttributes[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `prop:${K}`]?: AnyOverlay[K] };
         "any-paginator": Omit<AnyPaginator, keyof AnyPaginatorAttributes> & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes]?: AnyPaginator[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `attr:${K}`]?: AnyPaginatorAttributes[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `prop:${K}`]?: AnyPaginator[K] };
+        "any-password": Omit<AnyPassword, keyof AnyPasswordAttributes> & { [K in keyof AnyPassword & keyof AnyPasswordAttributes]?: AnyPassword[K] } & { [K in keyof AnyPassword & keyof AnyPasswordAttributes as `attr:${K}`]?: AnyPasswordAttributes[K] } & { [K in keyof AnyPassword & keyof AnyPasswordAttributes as `prop:${K}`]?: AnyPassword[K] };
         "any-popover": Omit<AnyPopover, keyof AnyPopoverAttributes> & { [K in keyof AnyPopover & keyof AnyPopoverAttributes]?: AnyPopover[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `attr:${K}`]?: AnyPopoverAttributes[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `prop:${K}`]?: AnyPopover[K] };
         "any-progress-bar": Omit<AnyProgressBar, keyof AnyProgressBarAttributes> & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes]?: AnyProgressBar[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `attr:${K}`]?: AnyProgressBarAttributes[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `prop:${K}`]?: AnyProgressBar[K] };
         "any-radio-button": Omit<AnyRadioButton, keyof AnyRadioButtonAttributes> & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes]?: AnyRadioButton[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `attr:${K}`]?: AnyRadioButtonAttributes[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `prop:${K}`]?: AnyRadioButton[K] };
@@ -16074,6 +16478,8 @@ declare namespace LocalJSX {
         "paginator-mobile": Omit<PaginatorMobile, keyof PaginatorMobileAttributes> & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes]?: PaginatorMobile[K] } & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes as `attr:${K}`]?: PaginatorMobileAttributes[K] } & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes as `prop:${K}`]?: PaginatorMobile[K] };
         "paginator-report": Omit<PaginatorReport, keyof PaginatorReportAttributes> & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes]?: PaginatorReport[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `attr:${K}`]?: PaginatorReportAttributes[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `prop:${K}`]?: PaginatorReport[K] };
         "paginator-rows": Omit<PaginatorRows, keyof PaginatorRowsAttributes> & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes]?: PaginatorRows[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `attr:${K}`]?: PaginatorRowsAttributes[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `prop:${K}`]?: PaginatorRows[K] };
+        "password-demo": Omit<PasswordDemo, keyof PasswordDemoAttributes> & { [K in keyof PasswordDemo & keyof PasswordDemoAttributes]?: PasswordDemo[K] } & { [K in keyof PasswordDemo & keyof PasswordDemoAttributes as `attr:${K}`]?: PasswordDemoAttributes[K] } & { [K in keyof PasswordDemo & keyof PasswordDemoAttributes as `prop:${K}`]?: PasswordDemo[K] };
+        "password-mobile": Omit<PasswordMobile, keyof PasswordMobileAttributes> & { [K in keyof PasswordMobile & keyof PasswordMobileAttributes]?: PasswordMobile[K] } & { [K in keyof PasswordMobile & keyof PasswordMobileAttributes as `attr:${K}`]?: PasswordMobileAttributes[K] } & { [K in keyof PasswordMobile & keyof PasswordMobileAttributes as `prop:${K}`]?: PasswordMobile[K] };
         "popover-basic": PopoverBasic;
         "popover-examples": Omit<PopoverExamples, keyof PopoverExamplesAttributes> & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes]?: PopoverExamples[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `attr:${K}`]?: PopoverExamplesAttributes[K] } & { [K in keyof PopoverExamples & keyof PopoverExamplesAttributes as `prop:${K}`]?: PopoverExamples[K] };
         "popover-mobile": Omit<PopoverMobile, keyof PopoverMobileAttributes> & { [K in keyof PopoverMobile & keyof PopoverMobileAttributes]?: PopoverMobile[K] } & { [K in keyof PopoverMobile & keyof PopoverMobileAttributes as `attr:${K}`]?: PopoverMobileAttributes[K] } & { [K in keyof PopoverMobile & keyof PopoverMobileAttributes as `prop:${K}`]?: PopoverMobile[K] };
@@ -16304,6 +16710,14 @@ declare module "@stencil/core" {
              * rows-per-page choice in a bottom sheet.
              */
             "any-paginator": LocalJSX.IntrinsicElements["any-paginator"] & JSXBase.HTMLAttributes<HTMLAnyPaginatorElement>;
+            /**
+             * Password is a password field with an optional show/hide button (`toggleMask`) and a strength
+             * meter (`feedback`). The meter shows in a panel under the field while it has the focus, with a
+             * `footer` slot for a list of requirements; in mobile mode it shows inline under the field. It is a
+             * form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+             * `<label for>` outside it points to the host's `id`.
+             */
+            "any-password": LocalJSX.IntrinsicElements["any-password"] & JSXBase.HTMLAttributes<HTMLAnyPasswordElement>;
             /**
              * Popover displays interactive content anchored to a trigger. In mobile mode
              * (`deviceMode`) it opens in a bottom sheet instead, with a header, a close
@@ -16588,6 +17002,8 @@ declare module "@stencil/core" {
             "paginator-mobile": LocalJSX.IntrinsicElements["paginator-mobile"] & JSXBase.HTMLAttributes<HTMLPaginatorMobileElement>;
             "paginator-report": LocalJSX.IntrinsicElements["paginator-report"] & JSXBase.HTMLAttributes<HTMLPaginatorReportElement>;
             "paginator-rows": LocalJSX.IntrinsicElements["paginator-rows"] & JSXBase.HTMLAttributes<HTMLPaginatorRowsElement>;
+            "password-demo": LocalJSX.IntrinsicElements["password-demo"] & JSXBase.HTMLAttributes<HTMLPasswordDemoElement>;
+            "password-mobile": LocalJSX.IntrinsicElements["password-mobile"] & JSXBase.HTMLAttributes<HTMLPasswordMobileElement>;
             "popover-basic": LocalJSX.IntrinsicElements["popover-basic"] & JSXBase.HTMLAttributes<HTMLPopoverBasicElement>;
             "popover-examples": LocalJSX.IntrinsicElements["popover-examples"] & JSXBase.HTMLAttributes<HTMLPopoverExamplesElement>;
             "popover-mobile": LocalJSX.IntrinsicElements["popover-mobile"] & JSXBase.HTMLAttributes<HTMLPopoverMobileElement>;

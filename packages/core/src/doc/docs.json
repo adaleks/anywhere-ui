@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T15:34:41",
+  "timestamp": "2026-12-27T17:52:30",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -4181,7 +4181,8 @@
         "any-data-table",
         "any-date-picker",
         "any-input-number",
-        "any-multiselect"
+        "any-multiselect",
+        "any-password"
       ],
       "dependencies": [
         "any-badge",
@@ -4208,6 +4209,9 @@
           "any-button"
         ],
         "any-multiselect": [
+          "any-button"
+        ],
+        "any-password": [
           "any-button"
         ]
       }
@@ -20754,9 +20758,9 @@
                 "location": "global",
                 "id": "global::Promise"
               },
-              "HTMLElement": {
+              "HTMLAnyInputTextElement": {
                 "location": "global",
-                "id": "global::HTMLElement"
+                "id": "global::HTMLAnyInputTextElement"
               }
             },
             "return": "Promise<void>"
@@ -24280,6 +24284,7 @@
         "any-menubar",
         "any-multiselect",
         "any-paginator",
+        "any-password",
         "any-popover"
       ],
       "dependencies": [],
@@ -24315,6 +24320,9 @@
           "any-overlay"
         ],
         "any-paginator": [
+          "any-overlay"
+        ],
+        "any-password": [
           "any-overlay"
         ],
         "any-popover": [
@@ -25029,6 +25037,1088 @@
         ],
         "any-data-table": [
           "any-paginator"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/password/password.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-password",
+      "readme": "# any-password\n\n\n",
+      "docs": "Password is a password field with an optional show/hide button (`toggleMask`) and a strength\nmeter (`feedback`). The meter shows in a panel under the field while it has the focus, with a\n`footer` slot for a list of requirements; in mobile mode it shows inline under the field. It is a\nform-associated custom element: inside a `<form>` it submits its value under `name`, and a\n`<label for>` outside it points to the host's `id`.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The component root."
+        },
+        {
+          "name": "part",
+          "text": "input - The password input."
+        },
+        {
+          "name": "part",
+          "text": "toggle - The show/hide button in the field (`toggleMask`)."
+        },
+        {
+          "name": "part",
+          "text": "panel - The strength feedback: a floating panel, inline under the field in mobile mode (`feedback`)."
+        },
+        {
+          "name": "part",
+          "text": "meter - The track of the strength meter."
+        },
+        {
+          "name": "part",
+          "text": "meterLabel - The filled part of the meter, sized and colored by the strength."
+        },
+        {
+          "name": "part",
+          "text": "info - The strength text (the prompt before anything is typed)."
+        },
+        {
+          "name": "part",
+          "text": "helper - Helper or error text."
+        },
+        {
+          "name": "slot",
+          "text": "footer - Content under the strength meter, such as a list of requirements."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "autocomplete",
+          "reflectToAttr": false,
+          "docs": "The `autocomplete` attribute of the input, which tells password managers what the field is:\n`current-password` for a sign-in form, `new-password` for a new one. Defaults to\n`new-password` with `feedback` and `current-password` without it.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px field and show/hide\nbutton) and shows the strength inline under the field instead of a floating panel, `desktop`\nthe theme sizes and the panel, and `auto` follows the viewport and touch input. Inherits the\nclosest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the field, the show/hide button and the strength panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "feedback",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "feedback",
+          "reflectToAttr": false,
+          "docs": "Shows the strength of the typed password: a meter and a text in a panel under the field while\nit has the focus (inline under the field in mobile mode).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "helper-text",
+          "reflectToAttr": false,
+          "docs": "Helper or error message shown below the field.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "hideAnimation",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "hide-animation",
+          "reflectToAttr": false,
+          "docs": "Hide animation of the strength panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"fadeScaleOut\""
+            }
+          ],
+          "default": "\"fadeScaleOut\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "input-id",
+          "reflectToAttr": false,
+          "docs": "Id of the native input inside the shadow root. A `<label for>` outside the component points to\nthe host's `id` instead.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "`any-password-${passwordIds++}`"
+            }
+          ],
+          "default": "`any-password-${passwordIds++}`",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "invalid",
+          "reflectToAttr": false,
+          "docs": "Marks the field as invalid and styles the helper text as an error.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "maxlength",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "maxlength",
+          "reflectToAttr": false,
+          "docs": "Maximum number of characters.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "mediumLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "medium-label",
+          "reflectToAttr": false,
+          "docs": "Text of a medium password. Defaults to the `medium` translation.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "mediumRegex",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "medium-regex",
+          "reflectToAttr": false,
+          "docs": "Pattern a medium password matches. The default asks for two of lower case, upper case and\ndigits, and at least 6 characters.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})\""
+            }
+          ],
+          "default": "\"^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "name",
+          "reflectToAttr": false,
+          "docs": "Name of the form field the password is submitted under.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "this.inputId"
+            }
+          ],
+          "default": "this.inputId",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "placeholder",
+          "reflectToAttr": false,
+          "docs": "Text shown in the empty field.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "promptLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "prompt-label",
+          "reflectToAttr": false,
+          "docs": "Text shown before anything is typed. Defaults to the `passwordPrompt` translation.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyPasswordPassThroughOptions",
+          "complexType": {
+            "original": "AnyPasswordPassThroughOptions",
+            "resolved": "AnyPasswordPassThroughOptions",
+            "references": {
+              "AnyPasswordPassThroughOptions": {
+                "location": "import",
+                "path": "./password-pt",
+                "id": "src/components/password/password-pt.ts::AnyPasswordPassThroughOptions",
+                "referenceLocation": "AnyPasswordPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the password sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyPasswordPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "readonly",
+          "reflectToAttr": false,
+          "docs": "The password cannot be changed; the show/hide button still works.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "required",
+          "reflectToAttr": false,
+          "docs": "The field must be filled before the form is submitted.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showAnimation",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-animation",
+          "reflectToAttr": false,
+          "docs": "Show animation of the strength panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"fadeScaleIn\""
+            }
+          ],
+          "default": "\"fadeScaleIn\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "strongLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "strong-label",
+          "reflectToAttr": false,
+          "docs": "Text of a strong password. Defaults to the `strong` translation.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "strongRegex",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "strong-regex",
+          "reflectToAttr": false,
+          "docs": "Pattern a strong password matches. The default asks for lower case, upper case and a digit, and\nat least 8 characters.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})\""
+            }
+          ],
+          "default": "\"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the component.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "toggleLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "toggle-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the show/hide button (`aria-pressed` tells whether the password is shown).\nDefaults to the `showPassword` translation.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "toggleMask",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "toggle-mask",
+          "reflectToAttr": false,
+          "docs": "Shows a button in the field that shows or hides the password.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "The password.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "weakLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "weak-label",
+          "reflectToAttr": false,
+          "docs": "Text of a weak password. Defaults to the `weak` translation.",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "getNativeElement",
+          "returns": {
+            "type": "Promise<HTMLInputElement>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<HTMLInputElement | null>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "HTMLInputElement": {
+                "location": "global",
+                "id": "global::HTMLInputElement"
+              }
+            },
+            "return": "Promise<HTMLInputElement>"
+          },
+          "signature": "getNativeElement() => Promise<HTMLInputElement | null>",
+          "parameters": [],
+          "docs": "Returns the native `<input>` element inside the shadow root.",
+          "docsTags": []
+        },
+        {
+          "name": "setFocus",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "setFocus() => Promise<void>",
+          "parameters": [],
+          "docs": "Moves the focus to the native input.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnBlur",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the input loses the focus.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnFocus",
+          "detail": "FocusEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "FocusEvent",
+            "resolved": "FocusEvent",
+            "references": {
+              "FocusEvent": {
+                "location": "global",
+                "id": "global::FocusEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the input receives the focus.",
+          "docsTags": []
+        },
+        {
+          "event": "valueChange",
+          "detail": "string",
+          "bubbles": true,
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the password changes.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--anyPasswordMedium",
+          "annotation": "prop",
+          "docs": "Color of the meter for a medium password."
+        },
+        {
+          "name": "--anyPasswordStrong",
+          "annotation": "prop",
+          "docs": "Color of the meter for a strong password."
+        },
+        {
+          "name": "--anyPasswordWeak",
+          "annotation": "prop",
+          "docs": "Color of the meter for a weak password."
+        },
+        {
+          "name": "--inputBgColor",
+          "annotation": "prop",
+          "docs": "The background color of the input field."
+        },
+        {
+          "name": "--inputBorder",
+          "annotation": "prop",
+          "docs": "The border of the input field."
+        },
+        {
+          "name": "--inputErrorBorder",
+          "annotation": "prop",
+          "docs": "The border of the input field in case of an error."
+        },
+        {
+          "name": "--inputErrorBorderColor",
+          "annotation": "prop",
+          "docs": "The border color of the input field in case of an error, using the --errorColor variable."
+        },
+        {
+          "name": "--inputFilledBg",
+          "annotation": "prop",
+          "docs": "The background color of the input field when filled."
+        },
+        {
+          "name": "--inputFilledFocusBg",
+          "annotation": "prop",
+          "docs": "The background color of the input field when filled and focused."
+        },
+        {
+          "name": "--inputFilledHoverBg",
+          "annotation": "prop",
+          "docs": "The background color of the input field when filled and hovered."
+        },
+        {
+          "name": "--inputFocusBorderColor",
+          "annotation": "prop",
+          "docs": "The border color of the input field on focus, using the --primaryColor variable."
+        },
+        {
+          "name": "--inputHoverBorderColor",
+          "annotation": "prop",
+          "docs": "The border color of the input field on hover, using the --primaryColor variable."
+        },
+        {
+          "name": "--inputIconColor",
+          "annotation": "prop",
+          "docs": "The color of icons within the input field, using the --textColor variable."
+        },
+        {
+          "name": "--inputPadding",
+          "annotation": "prop",
+          "docs": "The padding of the input field."
+        },
+        {
+          "name": "--inputPlaceholderTextColor",
+          "annotation": "prop",
+          "docs": "The text color of the input field placeholder."
+        },
+        {
+          "name": "--inputTextColor",
+          "annotation": "prop",
+          "docs": "The text color of the input field, using the --textColor variable."
+        },
+        {
+          "name": "--inputTransition",
+          "annotation": "prop",
+          "docs": "The transition effect for the input field, involving border color and box shadow, using the --transitionDuration variable."
+        }
+      ],
+      "slots": [
+        {
+          "name": "footer",
+          "docs": "Content under the strength meter, such as a list of requirements."
+        }
+      ],
+      "parts": [
+        {
+          "name": "helper",
+          "docs": "Helper or error text."
+        },
+        {
+          "name": "info",
+          "docs": "The strength text (the prompt before anything is typed)."
+        },
+        {
+          "name": "input",
+          "docs": "The password input."
+        },
+        {
+          "name": "meter",
+          "docs": "The track of the strength meter."
+        },
+        {
+          "name": "meterLabel",
+          "docs": "The filled part of the meter, sized and colored by the strength."
+        },
+        {
+          "name": "panel",
+          "docs": "The strength feedback: a floating panel, inline under the field in mobile mode (`feedback`)."
+        },
+        {
+          "name": "root",
+          "docs": "The component root."
+        },
+        {
+          "name": "toggle",
+          "docs": "The show/hide button in the field (`toggleMask`)."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-button",
+        "any-overlay"
+      ],
+      "dependencyGraph": {
+        "any-password": [
+          "any-button",
+          "any-overlay"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
         ]
       }
     },
@@ -45070,6 +46160,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/password/password-demo/password-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "password-demo",
+      "readme": "# password-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/password/password-mobile/password-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "password-mobile",
+      "readme": "# password-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/popover/popover-basic/popover-basic.tsx",
       "encapsulation": "scoped",
       "tag": "popover-basic",
@@ -48487,6 +49711,11 @@
       "declaration": "export interface AnyMenubarPassThroughOptions\n  extends AnyMenuPassThroughOptions {\n  /** Mobile: the button that opens the menu sheet. */\n  menuButton?: PTSection;\n  /** Mobile: the dimmed layer behind the sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet surface. */\n  sheet?: PTSection;\n  /** Mobile: the sheet's drag handle. */\n  sheetHandle?: PTSection;\n  /** Mobile: the sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable sheet content with the menu. */\n  sheetContent?: PTSection;\n}",
       "docstring": "Menubar uses the menu sections; the root list is horizontal. In mobile mode\nthe menu button and the sheet sections apply.",
       "path": "src/components/menubar/menubar-pt.ts"
+    },
+    "src/components/password/password-pt.ts::AnyPasswordPassThroughOptions": {
+      "declaration": "export interface AnyPasswordPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The password input. */\n  input?: PTSection;\n  /** The show/hide button in the field (`toggleMask`). */\n  toggle?: PTSection;\n  /** The strength feedback: a floating panel, inline under the field in mobile mode (`feedback`). */\n  panel?: PTSection;\n  /** The track of the strength meter. */\n  meter?: PTSection;\n  /** The filled part of the meter, sized and colored by the strength. */\n  meterLabel?: PTSection;\n  /** The strength text (the prompt before anything is typed), announced politely. */\n  info?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "docstring": "Pass Through options for the password.",
+      "path": "src/components/password/password-pt.ts"
     },
     "src/utils/overlay.ts::OverlayPlacement": {
       "declaration": "export type OverlayPlacement =\n  | \"top\"\n  | \"top-start\"\n  | \"top-end\"\n  | \"bottom\"\n  | \"bottom-start\"\n  | \"bottom-end\"\n  | \"left\"\n  | \"left-start\"\n  | \"left-end\"\n  | \"right\"\n  | \"right-start\"\n  | \"right-end\";",

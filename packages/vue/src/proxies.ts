@@ -30,6 +30,7 @@ import { defineCustomElement as defineAnyMenu } from '@anywhere-ui/core/dist/com
 import { defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/components/any-menubar.js';
 import { defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
+import { defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
 import { defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
 import { defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
@@ -947,6 +948,46 @@ export const AnyPaginator: StencilVueComponent<JSX.AnyPaginator> = /*@__PURE__*/
 ], [
   'pageChange'
 ]);
+
+
+export const AnyPassword: StencilVueComponent<JSX.AnyPassword, JSX.AnyPassword["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyPassword, JSX.AnyPassword["value"]>('any-password', defineAnyPassword, [
+  'value',
+  'inputId',
+  'name',
+  'placeholder',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'helperText',
+  'maxlength',
+  'autocomplete',
+  'toggleMask',
+  'toggleLabel',
+  'feedback',
+  'promptLabel',
+  'weakLabel',
+  'mediumLabel',
+  'strongLabel',
+  'mediumRegex',
+  'strongRegex',
+  'showAnimation',
+  'hideAnimation',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
+], [
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
+],
+'value', 'valueChange', undefined);
 
 
 export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ defineContainer<JSX.AnyPopover>('any-popover', defineAnyPopover, [

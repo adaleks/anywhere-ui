@@ -1,4 +1,13 @@
 export interface Translation {
   emptyMessage?: string;
   emptyFilterMessage?: string;
+  choose?: string;
+  /** Password: the strength text before anything is typed. */
+  passwordPrompt?: string;
+  /** Password: the strength texts. */
+  weak?: string;
+  medium?: string;
+  strong?: string;
+  /** Password: the accessible label of the show/hide button. */
+  showPassword?: string;
 }

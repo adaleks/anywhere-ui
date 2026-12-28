@@ -145,6 +145,15 @@ application-shell components added in 0.7.0.
 | Mobile | the field (`aria-haspopup="dialog"`) opens a full-screen search (`dialog`, named by `header`) whose input takes the focus; with `multiple` the chips stay above the suggestions, a pick does not close the search, Done (`doneLabel`) does, and the focus returns to the field |
 | Disabled | `disabled` and `readonly` block opening, choosing, the clear button, the dropdown button and removing chips |
 
+## Password
+
+| Aspect | Contract |
+| --- | --- |
+| Field | a native `<input type="password">` (`type="text"` while shown) in the shadow root; a `<label for>` outside points to the host's `id` and gives the input its name; `aria-invalid` and `aria-describedby` (the helper text, and the strength text while it shows); `autocomplete` tells password managers `current-password` or `new-password` |
+| Show/hide button | an `any-button` toggle with `aria-pressed`, `aria-controls` naming the input and the `showPassword` translation as its name (`toggleLabel`); a click keeps the focus in the field, Tab reaches it and Space or Enter toggles it |
+| Strength | the text (prompt, weak, medium, strong) is a polite live region; the panel opens while the field or its button has the focus, Escape closes it and typing opens it again; in mobile mode it shows inline under the field |
+| Disabled | `disabled` blocks typing, the button, the strength panel and `setFocus()`; `readonly` keeps the button and shows no strength |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

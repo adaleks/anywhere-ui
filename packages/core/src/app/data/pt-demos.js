@@ -25,6 +25,9 @@ export const PT_DEMOS = {
   "any-input-text": {
     props: { label: "Project name", value: "AnywhereUI" },
   },
+  "any-password": {
+    props: { value: "Abc123", toggleMask: true, feedback: true },
+  },
   "any-input-textarea": {
     props: { label: "Description", value: "A short project description." },
   },

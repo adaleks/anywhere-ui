@@ -24,7 +24,7 @@ npm install @anywhere-ui/core
 ## Features
 
 - Small, lazily loaded Web Components with no framework runtime
-- 37 production components: forms, AutoComplete, SelectButton, ToggleButton, Slider, Tag, Chip, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation and messages
+- 38 production components: forms, AutoComplete, Password, SelectButton, ToggleButton, Slider, Tag, Chip, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation and messages
 - Mobile mode for every component: bottom and action sheets, stacked DataTable cards, full-screen search,
   touch targets and safe areas
 - Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
@@ -155,7 +155,7 @@ and the `focused` state in the item's Pass Through context, so `unstyled` themes
 
 ## Forms
 
-The form controls (InputText, InputNumber, InputTextarea, Checkbox, InputSwitch, ToggleButton,
+The form controls (InputText, InputNumber, InputTextarea, Password, Checkbox, InputSwitch, ToggleButton,
 RadioGroup, Slider, SelectButton, Dropdown, MultiSelect, Listbox, AutoComplete, DatePicker) are
 form-associated custom elements: inside a `<form>` they submit their value under their `name`, like
 native inputs, and appear in `new FormData(form)`. A disabled control, or one in a disabled
@@ -269,6 +269,23 @@ setupConfig({
   rippleEffect: true,
   unstyled: false,
   // pt: global Pass Through options keyed by component and section,
+});
+```
+
+`translations` replaces the built-in English texts; a component prop of the same text still wins:
+
+```ts
+setupConfig({
+  translations: {
+    emptyMessage: "Nema rezultata", // Listbox, Dropdown, MultiSelect
+    choose: "Izaberite", // MultiSelect placeholder
+    // Password: the strength texts and the show/hide button's accessible label
+    passwordPrompt: "Unesite lozinku",
+    weak: "Slaba",
+    medium: "Srednja",
+    strong: "Jaka",
+    showPassword: "Prikaži lozinku",
+  },
 });
 ```
 

@@ -12,6 +12,7 @@ import {
   AnyInputNumber,
   AnyInputText,
   AnyInputTextarea,
+  AnyPassword,
   AnyProgressBar,
   AnyRadioButton,
   AnyRadioGroup,
@@ -43,6 +44,7 @@ const name = ref("Ada");
       </AnyInputText>
       <AnyInputNumber label="Guests" :value="2" />
       <AnyInputTextarea label="Note" value="A note" />
+      <AnyPassword :toggle-mask="true" :feedback="true" placeholder="Password" />
       <AnyProgressBar :value="60" />
       <AnySkeleton width="10rem" height="1rem" />
       <AnyRadioGroup name="size" value="m">

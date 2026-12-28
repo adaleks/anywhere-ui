@@ -421,6 +421,51 @@
   color: var(--inputIconColor, var(--text-color-secondary));
 }
 
+.pt-mock-password {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pt-mock-password__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  color: var(--inputIconColor, var(--text-color-secondary));
+  font-size: 0.9rem;
+}
+
+.pt-mock-password__panel {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.pt-mock-password__meter {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--borderRadius);
+  background: var(--surface-border);
+}
+
+.pt-mock-password__meter-label {
+  width: 66.66%;
+  height: 100%;
+  border-radius: var(--borderRadius);
+  background: var(--orange-500, #f97316);
+}
+
+.pt-mock-password__info {
+  margin-top: 0.5rem;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
 .pt-mock-progress {
   display: flex;
   width: 100%;
