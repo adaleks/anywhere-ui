@@ -2,7 +2,7 @@
 
 A codemod that moves an app to the current [AnywhereUI](https://github.com/adaleks/anywhere-ui)
 names. 0.13.0 renamed the events, CSS parts, props and methods that did not follow the
-conventions; the old names keep working until 1.0.0 removes them. This command rewrites them in
+conventions and kept the old names working; 1.0.0 removes them. This command rewrites them in
 your own files, for every framework, and lists what needs a hand.
 
 ```sh
@@ -15,7 +15,7 @@ reads the current folder (or the paths you pass) and skips `node_modules` and bu
 (`dist`, `build`, `www`, `.angular`, `.next`, `.nuxt`, `.svelte-kit`, …).
 
 Angular apps can run it through `ng update` instead, which `@anywhere-ui/angular` 0.13.0 and
-later list as their migration:
+later list as their migration (for 0.13.0 and again for 1.0.0, so an app on 0.13 gets it too):
 
 ```sh
 ng update @anywhere-ui/angular
@@ -46,7 +46,7 @@ only in a file that uses a component that had it. `toast.show()` keeps its name.
 - Selectors that reached into InputText, InputNumber and InputTextarea (`any-input-text input`):
   their field is in the shadow DOM since 0.13.0, style it through `::part(input)` /
   `::part(textarea)`.
-- The deprecated theme channels `--*RGBValue` and `--primary-color-h/s/l`.
+- The theme channels `--*RGBValue` and `--primary-color-h/s/l`, deprecated in 0.13.0 and removed in 1.0.0.
 - The `deviceMode` default: 1.0.0 makes it `"auto"`; without a `deviceMode` setting in your files
   it reminds you of `setupConfig({ deviceMode: "desktop" })`.
 

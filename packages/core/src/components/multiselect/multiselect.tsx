@@ -84,7 +84,6 @@ const parseValue = (value: any) => {
  * @slot selectedItem - Custom content for the chip of a selected option.
  * @part chip - The root of each selected value's chip (`any-chip`) in the chip display.
  * @part ink - The ripple ink of an option (from the inner `any-listbox`).
- * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  * @part root - Component root.
  * @part label - Selected values label.
  * @part trigger - Trigger container.
@@ -118,11 +117,6 @@ export class AnyMultiselect {
   /** Whether the panel is open; `visibleChange` reports every change. */
   @Prop({ mutable: true }) visible: boolean = false;
 
-  /**
-   * Whether the panel is open.
-   * @deprecated Use `visible`; this name is removed in 1.0.0.
-   */
-  @Prop({ mutable: true }) isOpened: boolean = false;
   private openedAt = 0;
   /** The panel was opened from the keyboard: focus the list once it shows. */
   private focusListOnShow = false;
@@ -386,14 +380,7 @@ export class AnyMultiselect {
   @Watch("visible")
   visibleChanged(opened: boolean) {
     if (opened) this.openedAt = Date.now();
-    this.isOpened = opened;
     this.visibleChange.emit(opened);
-  }
-
-  /** The deprecated `isOpened` opens and closes the panel like `visible`. */
-  @Watch("isOpened")
-  isOpenedChanged(opened: boolean) {
-    this.visible = opened;
   }
 
   @Watch("disabled")
@@ -509,9 +496,6 @@ export class AnyMultiselect {
   }
 
   componentWillLoad() {
-    // the deprecated isOpened set before the first render opens the panel too
-    if (this.isOpened && !this.visible) this.visible = true;
-    this.isOpened = this.visible;
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
@@ -1035,7 +1019,7 @@ export class AnyMultiselect {
             onAOnShow={(e) => this.onOverlayShow(e)}
           >
             <any-listbox
-              exportparts="ink, any-ink"
+              exportparts="ink"
               name={name}
               disabled={disabled}
               readonly={readonly}

@@ -54,16 +54,6 @@ that submits its value under `name`, and a `<label for>` outside it points to th
 
 ## Methods
 
-### `getInputElement() => Promise<HTMLTextAreaElement>`
-
-<span style="color:red">**[DEPRECATED]**</span> Use `getNativeElement()`; this name is removed in 1.0.0.<br/><br/>Returns the native `<textarea>` element used under the hood.
-
-#### Returns
-
-Type: `Promise<HTMLTextAreaElement>`
-
-
-
 ### `getNativeElement() => Promise<HTMLTextAreaElement>`
 
 Returns the native `<textarea>` element used under the hood.

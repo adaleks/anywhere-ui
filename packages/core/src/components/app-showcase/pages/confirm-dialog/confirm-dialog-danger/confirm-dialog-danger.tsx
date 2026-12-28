@@ -47,8 +47,8 @@ dialog.addEventListener("aOnReject", () => {
               severity="danger"
               acceptLabel="Delete workspace"
               onVisibleChange={(event) => (this.visible = event.detail)}
-              onAccept={() => (this.visible = false)}
-              onReject={() => (this.visible = false)}
+              onAOnAccept={() => (this.visible = false)}
+              onAOnReject={() => (this.visible = false)}
             ></any-confirm-dialog>
           </div>
           <app-code code={this.code} selector="confirm-dialog-danger"></app-code>

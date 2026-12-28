@@ -327,15 +327,6 @@ export class InputTextarea {
     return Promise.resolve(this.nativeInput!);
   }
 
-  /**
-   * Returns the native `<textarea>` element used under the hood.
-   * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  getInputElement(): Promise<HTMLTextAreaElement> {
-    return this.getNativeElement();
-  }
-
   private getValue(): string {
     return this.value || "";
   }

@@ -245,8 +245,8 @@ before JavaScript runs and hydrates without a mismatch. Each binding ships the i
 
 ## Migrating to 1.0
 
-0.13.0 is the 1.0 release candidate: renamed events, CSS parts, props and methods keep their old names
-next to the new ones until 1.0.0, which removes them and makes `deviceMode: "auto"` the default. The
+0.13.0, the 1.0 release candidate, renamed events, CSS parts, props and methods and kept their old
+names next to the new ones; 1.0.0 removes the old names and makes `deviceMode: "auto"` the default. The
 [Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration) lists
 every rename and the other changes from 0.12; the
 [core README](packages/core/README.md#migrating-to-10) has the steps. A codemod rewrites the renames

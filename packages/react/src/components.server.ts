@@ -292,9 +292,7 @@ export const AnyChip: StencilReactComponent<AnyChipElement, AnyChipEvents, Compo
 
 export type AnyConfirmDialogEvents = {
   onAOnAccept: EventName<AnyConfirmDialogCustomEvent<void>>,
-  onAccept: EventName<AnyConfirmDialogCustomEvent<void>>,
   onAOnReject: EventName<AnyConfirmDialogCustomEvent<void>>,
-  onReject: EventName<AnyConfirmDialogCustomEvent<void>>,
   onVisibleChange: EventName<AnyConfirmDialogCustomEvent<boolean>>
 };
 
@@ -348,32 +346,19 @@ export type AnyDataTableEvents = {
   onFilterChange: EventName<AnyDataTableCustomEvent<DataTableFilterEvent>>,
   onColumnVisibilityChange: EventName<AnyDataTableCustomEvent<DataTableColumnVisibilityEvent>>,
   onAOnLazyLoad: EventName<AnyDataTableCustomEvent<DataTableLazyLoadEvent>>,
-  onLazyLoad: EventName<AnyDataTableCustomEvent<DataTableLazyLoadEvent>>,
   onAOnStateRestore: EventName<AnyDataTableCustomEvent<DataTableState>>,
-  onStateRestore: EventName<AnyDataTableCustomEvent<DataTableState>>,
   onAOnRowClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
-  onRowClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
   onAOnRowDblClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
-  onRowDblClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
   onAOnRowContextMenu: EventName<AnyDataTableCustomEvent<DataTableRowContextMenuEvent>>,
-  onRowContextMenu: EventName<AnyDataTableCustomEvent<DataTableRowContextMenuEvent>>,
   onCellSelectionChange: EventName<AnyDataTableCustomEvent<DataTableCellSelectionEvent>>,
   onAOnRowToggle: EventName<AnyDataTableCustomEvent<DataTableRowToggleEvent>>,
-  onRowToggle: EventName<AnyDataTableCustomEvent<DataTableRowToggleEvent>>,
   onAOnRowGroupToggle: EventName<AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>>,
-  onRowGroupToggle: EventName<AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>>,
   onAOnRowReorder: EventName<AnyDataTableCustomEvent<DataTableRowReorderEvent>>,
-  onRowReorder: EventName<AnyDataTableCustomEvent<DataTableRowReorderEvent>>,
   onAOnColumnResize: EventName<AnyDataTableCustomEvent<DataTableColumnResizeEvent>>,
-  onColumnResize: EventName<AnyDataTableCustomEvent<DataTableColumnResizeEvent>>,
   onAOnColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
-  onColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
   onAOnEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
-  onEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onAOnEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
-  onEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
   onAOnEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
-  onEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onVirtualRangeChange: EventName<AnyDataTableCustomEvent<DataTableVirtualRangeEvent>>
 };
 
@@ -566,7 +551,6 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
     tagName: 'any-dropdown',
     properties: {
       visible: 'visible',
-      isOpened: 'is-opened',
       optionLabel: 'option-label',
       inputId: 'input-id',
       name: 'name',
@@ -627,7 +611,6 @@ export const AnyInputNumber: StencilReactComponent<AnyInputNumberElement, AnyInp
       anyTabIndex: 'any-tab-index',
       aTitle: 'a-title',
       label: 'label',
-      anyAriaRequired: 'any-aria-required',
       name: 'name',
       required: 'required',
       invalid: 'invalid',
@@ -687,7 +670,6 @@ export const AnyInputSwitch: StencilReactComponent<AnyInputSwitchElement, AnyInp
       falseValue: 'false-value',
       anyTabIndex: 'any-tab-index',
       ariaLabelledBy: 'aria-labelled-by',
-      ariaLabeledBy: 'aria-labeled-by',
       unstyled: 'unstyled',
       deviceMode: 'device-mode'
     },
@@ -724,7 +706,6 @@ export const AnyInputText: StencilReactComponent<AnyInputTextElement, AnyInputTe
       maxlength: 'maxlength',
       anyTabIndex: 'any-tab-index',
       aTitle: 'a-title',
-      anyAriaRequired: 'any-aria-required',
       required: 'required',
       invalid: 'invalid',
       helperText: 'helper-text',
@@ -879,7 +860,6 @@ export const AnyMultiselect: StencilReactComponent<AnyMultiselectElement, AnyMul
     tagName: 'any-multiselect',
     properties: {
       visible: 'visible',
-      isOpened: 'is-opened',
       anyStyle: 'any-style',
       unstyled: 'unstyled',
       styleClass: 'style-class',
@@ -1202,7 +1182,6 @@ export const AnySkeleton: StencilReactComponent<AnySkeletonElement, AnySkeletonE
 export type AnySliderEvents = {
   onValueChange: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
   onAOnSlideEnd: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
-  onSlideEnd: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
   onAOnFocus: EventName<AnySliderCustomEvent<FocusEvent>>,
   onAOnBlur: EventName<AnySliderCustomEvent<FocusEvent>>
 };
@@ -1374,9 +1353,7 @@ export const AnyTooltip: StencilReactComponent<AnyTooltipElement, AnyTooltipEven
 
 export type AnyTreeEvents = {
   onAOnNodeSelect: EventName<AnyTreeCustomEvent<{ node: TreeNode }>>,
-  onNodeSelect: EventName<AnyTreeCustomEvent<{ node: TreeNode }>>,
   onAOnNodeToggle: EventName<AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>>,
-  onNodeExpand: EventName<AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>>,
   onTreeSelectionChange: EventName<AnyTreeCustomEvent<{ keys: any[]; node?: TreeNode }>>
 };
 

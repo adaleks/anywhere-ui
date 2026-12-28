@@ -150,16 +150,9 @@
 :root[data-theme="anywhere-default-dark-purple"] {
   //main color scheme
   --any-primary-500: #966fd6;
-  --primaryColorRGBValue: 150, 111, 214;
   --any-primary-600: #835ccc;
-  --primaryDarkColorRGBValue: 131, 92, 204;
   --any-primary-700: #6840bc;
-  --primaryDarkerColorRGBValue: 104, 64, 188;
   --any-primary-contrast: #ffffff;
-  //hsl colors
-  --primary-color-h: 263;
-  --primary-color-s: 44%;
-  --primary-color-l: 64%;
 
   --any-text: rgba(255, 255, 255, 0.87);
   --any-text-muted: rgba(255, 255, 255, 0.6);

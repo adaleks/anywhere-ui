@@ -2,11 +2,11 @@
   <div class="doc-intro">
     <h1>Migrating to 1.0</h1>
     <p>
-      AnywhereUI 0.13.0 is the release candidate for 1.0.0. It renames the events, CSS parts, props
-      and methods that did not follow the conventions and keeps every old name working next to the
-      new one, so an app can move at its own pace. 1.0.0 removes the old names and makes
-      <code>deviceMode: "auto"</code> the default. This guide lists every change from 0.12; it is a
-      draft until 1.0.0 finalises it.
+      AnywhereUI 1.0.0 freezes the API. 0.13.0, the release candidate, renamed the events, CSS parts,
+      props and methods that did not follow the conventions and kept every old name working next to
+      the new one; 1.0.0 removes the old names and makes <code>deviceMode: "auto"</code> the default.
+      This guide lists every change from 0.12, and the <a href="#codemod">codemod</a> applies the
+      renames for you.
     </p>
     <div data-page-changes></div>
   </div>
@@ -14,8 +14,9 @@
   <h2 id="overview">Overview</h2>
   <ol class="migration-steps">
     <li>
-      <strong>Update to 0.13.0.</strong> Nothing breaks: the old names still work. Every one is marked
-      <code>@deprecated</code> in the types, so TypeScript editors strike it through.
+      <strong>Update to 0.13.0 first</strong> if you can: nothing breaks there, the old names still
+      work and every one is marked <code>@deprecated</code> in the types, so TypeScript editors strike
+      it through.
     </li>
     <li>
       <strong>Replace the renamed names</strong>: the <a href="#codemod">codemod</a> rewrites the
@@ -27,13 +28,17 @@
       render their field in the shadow DOM now (<a href="#shadow-inputs">details</a>).
     </li>
     <li>
-      <strong>Choose the device mode</strong> before 1.0.0 changes the default to <code>auto</code>
+      <strong>Choose the device mode</strong>: 1.0.0 changes the default to <code>auto</code>
       (<a href="#device-mode">details</a>).
     </li>
     <li>
       <strong>Move theme overrides to the seed tokens</strong> (<a href="#theming">details</a>).
     </li>
-    <li><strong>Update to 1.0.0</strong> once the editor shows no deprecated name and the checks above are done.</li>
+    <li>
+      <strong>Update to 1.0.0</strong> once the editor shows no deprecated name and the checks above
+      are done. A name left over fails quietly: a listener of an old event never runs, an old
+      <code>::part()</code> matches nothing, an old prop is ignored and an old method is not a function.
+    </li>
   </ol>
 
   <h2 id="codemod">Automatic migration</h2>
@@ -47,13 +52,13 @@
   <pre class="language-markup"><code class="language-markup">npx @anywhere-ui/migrate --dry-run   # show the changes
 npx @anywhere-ui/migrate             # write them
 
-# Angular: ng update runs it as the 0.13.0 migration
+# Angular: ng update runs it as a migration of the update
 ng update @anywhere-ui/angular</code></pre>
   <p>
     It lists, with a link to the section here, what it cannot rewrite safely: a name that may be your
     own in script code (<code>show()</code>, <code>hide()</code>, <code>isOpened</code>, the
     <code>accept</code> / <code>reject</code> events; on an AnywhereUI element it renames them), the
-    selectors into the inputs, the deprecated theme channels and the <code>deviceMode</code> default.
+    selectors into the inputs, the removed theme channels and the <code>deviceMode</code> default.
     <code>node_modules</code> and build output are skipped, and a second run changes nothing.
   </p>
 
@@ -61,9 +66,8 @@ ng update @anywhere-ui/angular</code></pre>
   <p>
     Every event follows one convention (<a href="https://github.com/adaleks/anywhere-ui/issues/381" target="_blank" rel="noopener">#381</a>):
     <code>&lt;prop&gt;Change</code> for two-way state (<code>valueChange</code>, <code>visibleChange</code>,
-    <code>pageChange</code>) and <code>aOn&lt;Action&gt;</code> for everything else. The old name is
-    emitted after the new one, with the same detail, until 1.0.0. Listen to one of them: a handler
-    on both runs twice.
+    <code>pageChange</code>) and <code>aOn&lt;Action&gt;</code> for everything else. 0.13.0 emitted the
+    old name after the new one, with the same detail; 1.0.0 emits only the new one.
   </p>
   <div class="migration-syntax">
     <span id="migration-syntax-label">Show the names as written in</span>
@@ -74,14 +78,14 @@ ng update @anywhere-ui/angular</code></pre>
   <h2 id="parts">CSS parts</h2>
   <p>
     The parts are named after the Pass Through sections (<a href="https://github.com/adaleks/anywhere-ui/issues/382" target="_blank" rel="noopener">#382</a>).
-    The old <code>any-*</code> parts are rendered next to the new ones until 1.0.0, so a selector
-    with either name matches the same element. The Tailwind CSS <code>part-&lt;name&gt;:</code>
+    0.13.0 rendered the old <code>any-*</code> parts next to the new ones; 1.0.0 renders only the new
+    names, so a selector with an old name matches nothing. The Tailwind CSS <code>part-&lt;name&gt;:</code>
     variants use the new names.
   </p>
   <pre class="language-css"><code class="language-css">/* 0.12 */
 any-button::part(any-button) { border-radius: 2rem; }
 
-/* 0.13 and 1.0 */
+/* 1.0 */
 any-button::part(root) { border-radius: 2rem; }</code></pre>
   <div data-migration-table="parts"></div>
 
@@ -90,9 +94,9 @@ any-button::part(root) { border-radius: 2rem; }</code></pre>
     The members have one set of names (<a href="https://github.com/adaleks/anywhere-ui/issues/394" target="_blank" rel="noopener">#394</a>):
     a surface opens and closes with <code>open()</code> and <code>close()</code> and its state is
     <code>visible</code> with <code>visibleChange</code>, <code>setFocus()</code> moves the focus
-    into a component and <code>getNativeElement()</code> returns the native element inside it. The
-    old members forward to the new ones until 1.0.0. <code>toast.show()</code> keeps its name: it adds
-    a message, it does not open a surface.
+    into a component and <code>getNativeElement()</code> returns the native element inside it. In
+    0.13.0 the old members forwarded to the new ones; 1.0.0 removes them. <code>toast.show()</code>
+    keeps its name: it adds a message, it does not open a surface.
   </p>
   <div data-migration-table="members"></div>
 
@@ -126,7 +130,7 @@ any-input-number::part(input) { text-align: right; } /* forwarded from its Input
 
   <h2 id="device-mode">Device mode</h2>
   <p>
-    Until 1.0.0 every component renders its desktop presentation unless you choose otherwise. 1.0.0
+    Up to 0.13 every component renders its desktop presentation unless you choose otherwise. 1.0.0
     makes <code>auto</code> the default (<a href="https://github.com/adaleks/anywhere-ui/issues/385" target="_blank" rel="noopener">#385</a>):
     up to <code>mobileBreakpoint</code> (768px) and on touch-only devices the components switch to
     their touch presentation, with bottom sheets for anchored panels, action sheets for menus,
@@ -135,10 +139,10 @@ any-input-number::part(input) { text-align: right; } /* forwarded from its Input
   </p>
   <pre class="language-javascript"><code class="language-javascript">import { setupConfig } from "@anywhere-ui/core";
 
-// try the 1.0 default now
+// 0.13: try the 1.0 default
 setupConfig({ deviceMode: "auto" });
 
-// or keep the desktop presentation after 1.0.0
+// 1.0: keep the desktop presentation
 setupConfig({ deviceMode: "desktop" });</code></pre>
   <p>
     A component's own <code>device-mode</code> attribute wins over the global value, and the
@@ -153,14 +157,15 @@ setupConfig({ deviceMode: "desktop" });</code></pre>
     (<a href="https://github.com/adaleks/anywhere-ui/issues/388" target="_blank" rel="noopener">#388</a>).
     The older names (<code>--primaryColor</code>, <code>--surface-border</code>, <code>--text-color</code>, …)
     keep working and read the seeds, but only the tokens derived from a seed follow it: set the seed.
-    The <code>--*RGBValue</code> triplets and the <code>--primary-color-h/s/l</code> channels are
-    deprecated; mix the seed with <code>color-mix()</code> instead. See <a href="theming" data-link>Theming</a>.
+    The <code>--*RGBValue</code> triplets and the <code>--primary-color-h/s/l</code> channels,
+    deprecated in 0.13.0, are gone in 1.0.0; mix the seed with <code>color-mix()</code> instead. See
+    <a href="theming" data-link>Theming</a>.
   </p>
   <pre class="language-css"><code class="language-css">/* 0.12 */
 :root { --primaryColor: #0f766e; }
 .badge { background: rgba(var(--primaryColorRGBValue), 0.12); }
 
-/* 0.13 and 1.0 */
+/* 1.0 */
 :root, :root[data-theme] { --any-primary-500: #0f766e; }
 .badge { background: color-mix(in srgb, var(--any-primary-500) 12%, transparent); }</code></pre>
   <p>
@@ -173,8 +178,8 @@ setupConfig({ deviceMode: "desktop" });</code></pre>
 
   <h2 id="frameworks">Frameworks</h2>
   <p>
-    The bindings list the old and the new names until 1.0.0. The new event names follow each
-    framework's usual pattern, shown here for DataTable's <code>rowClick</code>:
+    The bindings of 0.13 list the old and the new names, those of 1.0 only the new ones. The new event
+    names follow each framework's usual pattern, shown here for DataTable's <code>rowClick</code>:
   </p>
   <div data-migration-frameworks></div>
   <ul>

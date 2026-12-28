@@ -62,7 +62,7 @@ const itemHtml = (change) => `
             ? ` <a href="${ISSUES}/${change.issue}" target="_blank" rel="noopener">#${change.issue}</a>`
             : ""
         }</p>${renamesHtml(change)}${
-          change.type === "deprecated" && change.anchor
+          (change.type === "deprecated" || change.type === "breaking") && change.anchor
             ? `<a class="page-changes__guide" href="${appUrl("migration")}#${change.anchor}" data-link>How to migrate</a>`
             : ""
         }
@@ -118,17 +118,26 @@ export const releaseApiChangesHtml = (version, latestReleased) => {
   if (!changes.length) return "";
   const pages = [...new Set(changes.map((change) => change.path))];
   const pageName = (path) => COMPONENTS.find((component) => component.path === path)?.name ?? path.slice(1);
-  // a deprecation: its kind and renames; a breaking change: the badge and its text
+  // a deprecation: its kind and renames; a breaking change: the badge and its text, or the
+  // badge, the kind and the renames its removal applies
+  const breakingBadge = (change) =>
+    change.type === "breaking"
+      ? `${badgeHtml({ type: change.type, label: CHANGE_TYPES[change.type].label, version: change.version, upcoming: false })} `
+      : "";
   const describe = (change) =>
     change.names?.length
-      ? `<span class="rn-api__kind">${escapeHtml(change.kind ?? "Renamed")}:</span> ${change.names
+      ? `${breakingBadge(change)}<span class="rn-api__kind">${escapeHtml(change.kind ?? "Renamed")}:</span> ${change.names
           .map((name) => `<code>${escapeHtml(name.from)}</code> → <code>${escapeHtml(name.to)}</code>`)
           .join(", ")}`
       : `${badgeHtml({ type: change.type, label: CHANGE_TYPES[change.type].label, version: change.version, upcoming: false })} ${inline(change.text)}`;
   return `
     <details class="rn-changes rn-api">
       <summary>Deprecations and breaking changes <span class="rn-changes__count">${pages.length}</span></summary>
-      <p class="rn-api__intro">Deprecated names keep working, next to their replacement, until the next major release.
+      <p class="rn-api__intro">${
+        changes.some((change) => change.type === "deprecated")
+          ? "Deprecated names keep working, next to their replacement, until the next major release."
+          : "These names are gone: <code>npx @anywhere-ui/migrate</code> renames them in an app."
+      }
         <a href="${appUrl("migration")}" data-link>Migrating to 1.0</a> lists every one.</p>
       <ul class="rn-api__list">${pages
         .sort((a, b) => pageName(a).localeCompare(pageName(b)))

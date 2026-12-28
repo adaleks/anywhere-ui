@@ -292,15 +292,6 @@ export class AnyPopover {
     });
   }
 
-  /**
-   * Opens the popover.
-   * @deprecated Use `open()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  async show(): Promise<void> {
-    return this.open();
-  }
-
   /** Opens the popover. */
   @Method()
   async open(): Promise<void> {

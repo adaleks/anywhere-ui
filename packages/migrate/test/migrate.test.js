@@ -82,6 +82,18 @@ describe("migrateSource", () => {
     );
   });
 
+  it("reads selectors, not comments, in a stylesheet", () => {
+    const css = [
+      "/* any-input-text input used to work */",
+      "// a width on any-input-number reaches",
+      "// the input through the wrappers",
+      "a[href^='http://x'] { color: red }",
+      "any-input-text input { color: red }",
+    ].join("\n");
+    const { reports } = migrateSource(css, "app.scss");
+    assert.deepEqual(reports.map((report) => report.line), [5]);
+  });
+
   it("uses the host to pick the new part name and keeps line endings", () => {
     const source = "any-button::part(any-ink) {}\r\n.x::part(any-badge) {}\r\n";
     assert.equal(migrateSource(source, "a.css").code, "any-button::part(ink) {}\r\n.x::part(badge) {}\r\n");

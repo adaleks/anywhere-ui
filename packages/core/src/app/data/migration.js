@@ -1,5 +1,5 @@
 // The "Migrating to 1.0" guide (/migration, #384). Its rename tables come from
-// deprecated-api.js, the names the components still accept until 1.0.0 removes them (#386),
+// deprecated-api.js, the names 0.13.0 deprecated and 1.0.0 removed (#386),
 // so the guide lists every rename the audits know of and cannot miss one. This file only adds
 // what a table cannot derive: a note on a rename whose replacement behaves a little
 // differently. `npm run audit:showcase` checks that every note belongs to a listed rename and
@@ -11,10 +11,11 @@ import {
   DEPRECATED_PARTS,
   DEPRECATED_SINCE,
   DEPRECATION_ISSUES,
+  REMOVED_IN,
 } from "./deprecated-api.js";
 
 /** The release that removes the deprecated names and makes `deviceMode: "auto"` the default. */
-export const MIGRATION_TARGET = "1.0.0";
+export const MIGRATION_TARGET = REMOVED_IN;
 export const MIGRATION_SINCE = DEPRECATED_SINCE;
 
 /** The kinds of rename, in the order of the guide; `id` is the section's anchor. */

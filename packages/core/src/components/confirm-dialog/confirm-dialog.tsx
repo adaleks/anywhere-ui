@@ -4,7 +4,7 @@ import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../util
 import { classNames, getPT, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
-import { containComponentEvents, emitRenamed } from "../../utils/events";
+import { containComponentEvents } from "../../utils/events";
 
 /** Sections of the mobile sheet, forwarded to the dialog. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent", "sheetFooter"];
@@ -57,20 +57,8 @@ export class ConfirmDialog {
   );
   /** Emitted when the user clicks the accept button. */
   @Event() aOnAccept: EventEmitter<void>;
-
-  /**
-   * Deprecated name of `aOnAccept`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnAccept`; this name is removed in 1.0.0.
-   */
-  @Event() accept: EventEmitter<void>;
   /** Emitted when the user clicks the reject button. */
   @Event() aOnReject: EventEmitter<void>;
-
-  /**
-   * Deprecated name of `aOnReject`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnReject`; this name is removed in 1.0.0.
-   */
-  @Event() reject: EventEmitter<void>;
   /** Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe. */
   @Event() visibleChange: EventEmitter<boolean>;
   private isUnstyled = false;
@@ -153,7 +141,7 @@ export class ConfirmDialog {
               styleClass="any-button-text"
               ripple={false}
               pt={rejectPT.class || rejectPT.style ? { root: rejectPT } : null}
-              onClick={() => { emitRenamed(this.aOnReject, this.reject); this.close(); }}
+              onClick={() => { this.aOnReject.emit(); this.close(); }}
             ></any-button>
             <any-button
               {...acceptPT.attrs}
@@ -162,7 +150,7 @@ export class ConfirmDialog {
               styleClass={this.severity === "danger" ? "any-confirm-danger" : undefined}
               ripple={false}
               pt={acceptPT.class || acceptPT.style ? { root: acceptPT } : null}
-              onClick={() => { emitRenamed(this.aOnAccept, this.accept); this.close(); }}
+              onClick={() => { this.aOnAccept.emit(); this.close(); }}
             ></any-button>
           </div>
         </any-dialog>

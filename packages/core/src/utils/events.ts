@@ -1,8 +1,8 @@
-import { Build, EventEmitter } from "@stencil/core";
+import { Build } from "@stencil/core";
 
 /**
  * Every event name an `any-*` component emits (`npm run audit:api` keeps the list
- * equal to the events in `docs.json`), the deprecated names included.
+ * equal to the events in `docs.json`).
  */
 export const COMPONENT_EVENTS: readonly string[] = [
   "aOnAccept",
@@ -60,28 +60,6 @@ export const COMPONENT_EVENTS: readonly string[] = [
   "valueChange",
   "virtualRangeChange",
   "visibleChange",
-  // deprecated in 0.13.0, removed in 1.0.0 (#381, #386)
-  "accept",
-  "clusterChanged",
-  "clusterWillChange",
-  "columnReorder",
-  "columnResize",
-  "editCancel",
-  "editComplete",
-  "editInit",
-  "lazyLoad",
-  "nodeExpand",
-  "nodeSelect",
-  "reject",
-  "rowClick",
-  "rowContextMenu",
-  "rowDblClick",
-  "rowGroupToggle",
-  "rowReorder",
-  "rowToggle",
-  "scrollingProgress",
-  "slideEnd",
-  "stateRestore",
 ];
 
 const contained = new WeakSet<Node>();
@@ -106,19 +84,4 @@ export function containComponentEvents(boundary: ShadowRoot | Element | null | u
     if (target && target !== boundary && boundary.contains(target)) event.stopPropagation();
   };
   for (const name of COMPONENT_EVENTS) boundary.addEventListener(name, stop);
-}
-
-/**
- * Emits an event and the deprecated name it replaces, with the same detail. The
- * returned event counts as prevented when a listener of either name prevented it.
- */
-export function emitRenamed<T>(
-  event: EventEmitter<T>,
-  deprecated: EventEmitter<T> | undefined,
-  detail?: T
-): CustomEvent<T> {
-  const emitted = event.emit(detail);
-  const legacy = deprecated?.emit(detail);
-  if (legacy?.defaultPrevented && emitted && !emitted.defaultPrevented) emitted.preventDefault();
-  return emitted;
 }

@@ -267,15 +267,11 @@ export const AnyConfirmDialog: StencilVueComponent<JSX.AnyConfirmDialog> = /*@__
   'pt',
   'deviceMode',
   'aOnAccept',
-  'accept',
   'aOnReject',
-  'reject',
   'visibleChange'
 ], [
   'aOnAccept',
-  'accept',
   'aOnReject',
-  'reject',
   'visibleChange'
 ]);
 
@@ -374,32 +370,19 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'filterChange',
   'columnVisibilityChange',
   'aOnLazyLoad',
-  'lazyLoad',
   'aOnStateRestore',
-  'stateRestore',
   'aOnRowClick',
-  'rowClick',
   'aOnRowDblClick',
-  'rowDblClick',
   'aOnRowContextMenu',
-  'rowContextMenu',
   'cellSelectionChange',
   'aOnRowToggle',
-  'rowToggle',
   'aOnRowGroupToggle',
-  'rowGroupToggle',
   'aOnRowReorder',
-  'rowReorder',
   'aOnColumnResize',
-  'columnResize',
   'aOnColumnReorder',
-  'columnReorder',
   'aOnEditInit',
-  'editInit',
   'aOnEditComplete',
-  'editComplete',
   'aOnEditCancel',
-  'editCancel',
   'virtualRangeChange'
 ], [
   'sortChange',
@@ -409,32 +392,19 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'filterChange',
   'columnVisibilityChange',
   'aOnLazyLoad',
-  'lazyLoad',
   'aOnStateRestore',
-  'stateRestore',
   'aOnRowClick',
-  'rowClick',
   'aOnRowDblClick',
-  'rowDblClick',
   'aOnRowContextMenu',
-  'rowContextMenu',
   'cellSelectionChange',
   'aOnRowToggle',
-  'rowToggle',
   'aOnRowGroupToggle',
-  'rowGroupToggle',
   'aOnRowReorder',
-  'rowReorder',
   'aOnColumnResize',
-  'columnResize',
   'aOnColumnReorder',
-  'columnReorder',
   'aOnEditInit',
-  'editInit',
   'aOnEditComplete',
-  'editComplete',
   'aOnEditCancel',
-  'editCancel',
   'virtualRangeChange'
 ]);
 
@@ -555,7 +525,6 @@ export const AnyDrawer: StencilVueComponent<JSX.AnyDrawer> = /*@__PURE__*/ defin
 
 export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDropdown, JSX.AnyDropdown["value"]>('any-dropdown', defineAnyDropdown, [
   'visible',
-  'isOpened',
   'options',
   'optionLabel',
   'inputId',
@@ -627,7 +596,6 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
   'anyTabIndex',
   'aTitle',
   'label',
-  'anyAriaRequired',
   'name',
   'required',
   'invalid',
@@ -689,7 +657,6 @@ export const AnyInputSwitch: StencilVueComponent<JSX.AnyInputSwitch, JSX.AnyInpu
   'falseValue',
   'anyTabIndex',
   'ariaLabelledBy',
-  'ariaLabeledBy',
   'pt',
   'unstyled',
   'externalStyles',
@@ -729,7 +696,6 @@ export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputTex
   'maxlength',
   'anyTabIndex',
   'aTitle',
-  'anyAriaRequired',
   'required',
   'invalid',
   'helperText',
@@ -864,7 +830,6 @@ export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ def
 
 export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]>('any-multiselect', defineAnyMultiselect, [
   'visible',
-  'isOpened',
   'anyStyle',
   'pt',
   'unstyled',
@@ -1175,13 +1140,11 @@ export const AnySlider: StencilVueComponent<JSX.AnySlider, JSX.AnySlider["value"
   'deviceMode',
   'valueChange',
   'aOnSlideEnd',
-  'slideEnd',
   'aOnFocus',
   'aOnBlur'
 ], [
   'valueChange',
   'aOnSlideEnd',
-  'slideEnd',
   'aOnFocus',
   'aOnBlur'
 ],
@@ -1314,15 +1277,11 @@ export const AnyTree: StencilVueComponent<JSX.AnyTree> = /*@__PURE__*/ defineCon
   'unstyled',
   'externalStyles',
   'aOnNodeSelect',
-  'nodeSelect',
   'aOnNodeToggle',
-  'nodeExpand',
   'treeSelectionChange'
 ], [
   'aOnNodeSelect',
-  'nodeSelect',
   'aOnNodeToggle',
-  'nodeExpand',
   'treeSelectionChange'
 ]);
 
@@ -1341,26 +1300,19 @@ export const AnyVirtualScroller: StencilVueComponent<JSX.AnyVirtualScroller> = /
   'itemTag',
   'contentElemTag',
   'emptyMessage',
-  'noDataText',
   'delay',
   'contentElemClass',
   'scrollElemClass',
   'itemElemClass',
   'aOnScrollProgress',
-  'scrollingProgress',
   'aOnClusterChange',
-  'clusterChanged',
   'aOnClusterWillChange',
-  'clusterWillChange',
   'aOnLazyLoad',
   'aOnItemClick'
 ], [
   'aOnScrollProgress',
-  'scrollingProgress',
   'aOnClusterChange',
-  'clusterChanged',
   'aOnClusterWillChange',
-  'clusterWillChange',
   'aOnLazyLoad',
   'aOnItemClick'
 ]);

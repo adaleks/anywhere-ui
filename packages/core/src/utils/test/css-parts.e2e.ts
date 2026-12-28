@@ -2,9 +2,10 @@ import { expect } from "@playwright/test";
 import { test } from "./playwright";
 
 /**
- * #382: the PT part names and the deprecated any-* aliases (removed in 1.0.0) style the
- * same element. `path` walks from the page into the shadow roots: every selector but the
- * last is a shadow host, the last one is the element with the part.
+ * #382 named the CSS parts after the Pass Through sections; 1.0.0 removed the old any-*
+ * aliases (#386): the part name styles the element and the old alias reaches nothing.
+ * `path` walks from the page into the shadow roots: every selector but the last is a
+ * shadow host, the last one is the element with the part.
  */
 const CASES: { html: string; rule: string; part: string; alias: string; path: string[] }[] = [
   { html: `<any-button label="Save"></any-button>`, rule: "any-button", part: "root", alias: "any-button", path: ["any-button", '[part~="root"]'] },
@@ -31,34 +32,35 @@ const outlineAt = (page: any, path: string[]) =>
     }
   }, path);
 
-test.describe("CSS part aliases (#382)", () => {
+test.describe("CSS parts (#382, #386)", () => {
   for (const { html, rule, part, alias, path } of CASES) {
-    test(`${rule}::part(${part}) and the deprecated ::part(${alias}) style the same element`, async ({ page }) => {
+    test(`${rule}::part(${part}) styles the element, the removed ::part(${alias}) does not`, async ({ page }) => {
       await page.setContent(html);
       await expect(page.locator(path[0]).first()).toHaveClass(/hydrated/);
-      for (const name of [part, alias]) {
-        const style = await page.addStyleTag({ content: `${rule}::part(${name}) { outline: 3px solid rgb(1, 2, 3); }` });
-        await expect.poll(() => outlineAt(page, path), { message: `::part(${name})` }).toBe("rgb(1, 2, 3)");
-        await style.evaluate((element: HTMLElement) => element.remove());
-        await expect.poll(() => outlineAt(page, path)).not.toBe("rgb(1, 2, 3)");
-      }
+      // the removed alias first: it must not style the element once the page has settled
+      const old = await page.addStyleTag({ content: `${rule}::part(${alias}) { outline: 3px solid rgb(4, 5, 6); }` });
+      const style = await page.addStyleTag({ content: `${rule}::part(${part}) { outline: 3px solid rgb(1, 2, 3); }` });
+      await expect.poll(() => outlineAt(page, path), { message: `::part(${part})` }).toBe("rgb(1, 2, 3)");
+      await style.evaluate((element: HTMLElement) => element.remove());
+      await expect.poll(() => outlineAt(page, path), { message: `::part(${alias})` }).not.toMatch(/rgb\((1, 2, 3|4, 5, 6)\)|^missing|^no shadow/);
+      await old.evaluate((element: HTMLElement) => element.remove());
     });
   }
 
-  test("InputText renders input next to the deprecated any-inputtext, and InputNumber forwards both", async ({ page }) => {
+  test("InputText renders the input part without the removed any-inputtext, and InputNumber forwards it", async ({ page }) => {
     await page.setContent(`<any-input-text></any-input-text><any-input-number value="1"></any-input-number>`);
     await expect(page.locator("any-input-number")).toHaveClass(/hydrated/);
     const input = page.locator("body > any-input-text input");
     await expect(input).toHaveAttribute("part", /(^| )input( |$)/);
-    await expect(input).toHaveAttribute("part", /(^| )any-inputtext( |$)/);
+    await expect(input).not.toHaveAttribute("part", /any-inputtext/);
     await expect(page.locator("any-input-number any-input-text")).toHaveAttribute(
       "exportparts",
-      "wrapper, label, inputHolder, input, any-inputtext"
+      "wrapper, label, inputHolder, input"
     );
-    // both reach the page through the shadow roots
+    // it reaches the page through both shadow roots
     const styled = await page.evaluate(() => {
       const style = document.createElement("style");
-      style.textContent = "any-input-text::part(any-inputtext), any-input-number::part(any-inputtext) { outline: 3px solid rgb(1, 2, 3); }";
+      style.textContent = "any-input-text::part(input), any-input-number::part(input) { outline: 3px solid rgb(1, 2, 3); }";
       document.head.append(style);
       const input = (host: string) => {
         const element = document.querySelector(host)!.shadowRoot!;
@@ -70,7 +72,7 @@ test.describe("CSS part aliases (#382)", () => {
     expect(styled).toEqual(["rgb(1, 2, 3)", "rgb(1, 2, 3)"]);
   });
 
-  test("Dropdown adds rootFocused (and the deprecated any-dropdown-focused) while focused", async ({ page }) => {
+  test("Dropdown adds rootFocused while focused, without the removed any-dropdown-focused", async ({ page }) => {
     await page.setContent(`<any-dropdown></any-dropdown>`);
     const dropdown = page.locator("any-dropdown");
     await expect(dropdown).toHaveClass(/hydrated/);
@@ -78,7 +80,7 @@ test.describe("CSS part aliases (#382)", () => {
     await expect(root).not.toHaveAttribute("part", /rootFocused/);
     await root.focus();
     await expect(root).toHaveAttribute("part", /(^| )rootFocused( |$)/);
-    await expect(root).toHaveAttribute("part", /any-dropdown-focused/);
+    await expect(root).not.toHaveAttribute("part", /any-dropdown/);
     await root.blur();
     await expect(root).not.toHaveAttribute("part", /rootFocused|any-dropdown-focused/);
     await expect(root).toHaveAttribute("part", /(^| )root( |$)/);
@@ -99,9 +101,7 @@ test.describe("CSS part aliases (#382)", () => {
     for (const [name, path] of [
       ["box", first],
       ["boxChecked", first],
-      ["any-checkbox-box-highlight", first],
       ["ink", ink],
-      ["any-ink", ink],
     ] as [string, string[]][]) {
       const style = await page.addStyleTag({ content: `any-listbox::part(${name}) { outline: 3px solid rgb(1, 2, 3); }` });
       await expect.poll(() => outlineAt(page, path), { message: `any-listbox::part(${name})` }).toBe("rgb(1, 2, 3)");

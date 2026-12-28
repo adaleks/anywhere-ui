@@ -58,7 +58,7 @@ table.addEventListener("aOnColumnReorder", (event) => {
               value={DEMO_ROWS}
               reorderableColumns
               columnOrder={this.order}
-              onColumnReorder={(event) => {
+              onAOnColumnReorder={(event) => {
                 const { column, dropIndex, columnOrder } = event.detail;
                 this.order = columnOrder;
                 this.lastMove = `Moved ${column} to position ${dropIndex + 1}`;

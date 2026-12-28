@@ -17,8 +17,8 @@ test.describe("any-dropdown", () => {
     await expect(picker.locator('.any-dropdown[part~="root"]')).toContainText(/./);
     await expect(picker.locator('.any-dropdown[part~="root"]')).toHaveAttribute("part", /root/);
     await expect(picker.locator('.any-dropdown[part~="root"]')).toHaveAttribute("part", /\brootFocused\b/);
-    // the deprecated alias until 1.0.0
-    await expect(picker.locator('.any-dropdown[part~="root"]')).toHaveAttribute("part", /any-dropdown-focused/);
+    // the any-dropdown-focused alias was removed in 1.0.0 (#386)
+    await expect(picker.locator('.any-dropdown[part~="root"]')).not.toHaveAttribute("part", /any-dropdown/);
   });
   test("shows invalid border", async ({ page }) => {
     await page.setContent(

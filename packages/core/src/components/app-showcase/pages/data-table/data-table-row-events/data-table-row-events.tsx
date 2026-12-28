@@ -109,9 +109,9 @@ menu.addEventListener("aOnHide", () => {
               externalStyles={this.rowStyles}
               rowClass={(row) => (row.status === "Paused" ? "project-paused" : "")}
               rowStyle={(row) => (row.budget > 150000 ? { fontWeight: "600" } : {})}
-              onRowClick={(event) => (this.lastEvent = `Clicked ${event.detail.row.name}`)}
-              onRowDblClick={(event) => (this.lastEvent = `Double-clicked ${event.detail.row.name}`)}
-              onRowContextMenu={(event) => {
+              onAOnRowClick={(event) => (this.lastEvent = `Clicked ${event.detail.row.name}`)}
+              onAOnRowDblClick={(event) => (this.lastEvent = `Double-clicked ${event.detail.row.name}`)}
+              onAOnRowContextMenu={(event) => {
                 event.detail.originalEvent.preventDefault();
                 this.menuRow = event.detail.row;
                 this.menu?.openAt(event.detail.x, event.detail.y);

@@ -1,4 +1,4 @@
 22:1 #shadow-inputs "any-input-number input" no longer reaches the field, which is in the shadow DOM since 0.13.0: style it through ::part(input) / ::part(textarea), pt or externalStyles
 23:1 #shadow-inputs "any-input-textarea > textarea" no longer reaches the field, which is in the shadow DOM since 0.13.0: style it through ::part(input) / ::part(textarea), pt or externalStyles
-24:31 #theming --primaryColorRGBValue is deprecated: mix the seed token with color-mix() (color-mix(in srgb, var(--any-primary-500) 12%, transparent))
-25:32 #theming --primary-color-h is deprecated: mix the seed token with color-mix() (color-mix(in srgb, var(--any-primary-500) 12%, transparent))
+24:31 #theming --primaryColorRGBValue was removed in 1.0.0 (deprecated in 0.13.0): mix the seed token with color-mix() (color-mix(in srgb, var(--any-primary-500) 12%, transparent))
+25:32 #theming --primary-color-h was removed in 1.0.0 (deprecated in 0.13.0): mix the seed token with color-mix() (color-mix(in srgb, var(--any-primary-500) 12%, transparent))

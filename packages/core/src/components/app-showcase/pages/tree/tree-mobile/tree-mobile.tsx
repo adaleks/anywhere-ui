@@ -141,7 +141,7 @@ tree.addEventListener("treeSelectionChange", (event) => {
               deviceMode="mobile"
               expandedKeys={this.expandedKeys}
               selectedKeys={this.selectedKeys}
-              onNodeExpand={(event) =>
+              onAOnNodeToggle={(event) =>
                 (this.expandedKeys = event.detail.expanded
                   ? [...this.expandedKeys, event.detail.node.key as string]
                   : this.expandedKeys.filter((key) => key !== event.detail.node.key))

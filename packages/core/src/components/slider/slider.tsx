@@ -22,7 +22,6 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
-import { emitRenamed } from "../../utils/events";
 
 const sliderIds = { current: 0 };
 
@@ -154,12 +153,6 @@ export class AnySlider {
 
   /** Emitted once when a drag or a key press ends. */
   @Event() aOnSlideEnd: EventEmitter<SliderChangeEvent>;
-
-  /**
-   * Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnSlideEnd`; this name is removed in 1.0.0.
-   */
-  @Event() slideEnd: EventEmitter<SliderChangeEvent>;
 
   /** Emitted when a handle receives focus. */
   @Event() aOnFocus: EventEmitter<FocusEvent>;
@@ -339,7 +332,7 @@ export class AnySlider {
     }
     const changed = this.dragStartValue?.join() !== this.values.join();
     this.dragStartValue = null;
-    if (changed) emitRenamed(this.aOnSlideEnd, this.slideEnd, { value: this.value as any, originalEvent: event });
+    if (changed) this.aOnSlideEnd.emit({ value: this.value as any, originalEvent: event });
   };
 
   private onKeyDown(event: KeyboardEvent, index: number) {
@@ -376,7 +369,7 @@ export class AnySlider {
     event.preventDefault();
     if (this.readonly) return;
     if (this.update(index, next, event)) {
-      emitRenamed(this.aOnSlideEnd, this.slideEnd, { value: this.value as any, originalEvent: event });
+      this.aOnSlideEnd.emit({ value: this.value as any, originalEvent: event });
     }
   }
 

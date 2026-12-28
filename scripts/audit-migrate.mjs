@@ -20,6 +20,7 @@ const rules = spawnSync(process.execPath, ["scripts/build-migrate-rules.mjs", "-
 if (rules.status !== 0) problems.push((rules.stderr || rules.stdout).trim());
 
 const { RENAMES, migrateSource } = await import("../packages/migrate/src/index.js");
+const { REMOVED_IN } = await import("./deprecated-api.mjs");
 const fixtures = "packages/migrate/test/fixtures";
 const befores = readdirSync(join(root, fixtures)).filter((name) => name.includes(".before."));
 const seen = new Set();
@@ -76,14 +77,15 @@ if (!migrations || !existsSync(join(root, library, migrations))) {
   for (const [id, schematic] of Object.entries(json(join(library, migrations)).schematics)) {
     const [file, name] = schematic.factory.split("#");
     if (typeof require(file)[name] !== "function") problems.push(`${migrations} ${id}: ${schematic.factory} exports no factory`);
-    if (!RENAMES.some((rename) => rename.version === schematic.version)) {
+    if (!RENAMES.some((rename) => rename.version === schematic.version) && schematic.version !== REMOVED_IN) {
       problems.push(`${migrations} ${id}: no codemod rules for version ${schematic.version}`);
     }
   }
-  // a release with rules needs a migration, so `ng update` crosses it
+  // a release with rules needs a migration, so `ng update` crosses it, and so does the release
+  // that removed the names (an app on the release that deprecated them updates past it)
   const versions = new Set(Object.values(json(join(library, migrations)).schematics).map((schematic) => schematic.version));
-  for (const version of new Set(RENAMES.map((rename) => rename.version))) {
-    if (!versions.has(version)) problems.push(`${migrations}: add a migration for ${version}, which has codemod rules`);
+  for (const version of new Set([...RENAMES.map((rename) => rename.version), REMOVED_IN])) {
+    if (!versions.has(version)) problems.push(`${migrations}: add a migration for ${version}, which has codemod rules or removes renamed names`);
   }
 }
 const build = json("packages/angular/angular.json").projects["anywhere-ui"].architect.build.options;

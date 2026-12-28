@@ -96,12 +96,16 @@ for (const name of readdirSync(COMPONENTS)) {
       problems.push(`${name}.tsx: documents @part ${part}, but no part attribute renders it`);
     }
   }
-  // Parts are named after the PT sections (#382): an any-* part is one of the deprecated
-  // aliases (src/app/data/deprecated-api.js), never a new one.
-  for (const part of rendered) {
-    if (part.startsWith("any-") && !DEPRECATED_PARTS[name]?.[part]) {
-      problems.push(`${name}.tsx: renders the part ${part}: name parts after the Pass Through sections, any-* names are deprecated aliases`);
-    }
+  // Parts are named after the PT sections (#382); 1.0.0 removed the old any-* aliases
+  // (#386, src/app/data/deprecated-api.js), so no part is an any-* name any more.
+  for (const part of new Set([...rendered, ...documented])) {
+    if (!part.startsWith("any-")) continue;
+    const replacement = DEPRECATED_PARTS[name]?.[part];
+    problems.push(
+      replacement
+        ? `${name}.tsx: renders or documents the part ${part}, removed in 1.0.0 (#386): use ${replacement}`
+        : `${name}.tsx: renders or documents the part ${part}: name parts after the Pass Through sections`
+    );
   }
 }
 

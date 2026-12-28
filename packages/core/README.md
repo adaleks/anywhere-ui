@@ -211,11 +211,11 @@ A component reports only its own events: the Paginator inside a DataTable or the
 Paginator keep theirs inside the component, so a listener on the page hears one `pageChange`, from
 the DataTable.
 
-0.13.0 renamed the events that did not follow the convention. The old names are still emitted, with
-the same detail, after the new ones and are marked `@deprecated`; 1.0.0 removes them.
+0.13.0 renamed the events that did not follow the convention and emitted the old names too, after
+the new ones; 1.0.0 removed the old names, so a listener of one never runs.
 
-| Component | Old name (deprecated) | New name |
-| --------- | --------------------- | -------- |
+| Component | Old name (removed in 1.0) | New name |
+| --------- | ------------------------- | -------- |
 | ConfirmDialog | `accept`, `reject` | `aOnAccept`, `aOnReject` |
 | DataTable | `lazyLoad`, `stateRestore` | `aOnLazyLoad`, `aOnStateRestore` |
 | DataTable | `rowClick`, `rowDblClick`, `rowContextMenu` | `aOnRowClick`, `aOnRowDblClick`, `aOnRowContextMenu` |
@@ -242,11 +242,10 @@ The members follow the same names in every component:
   component. VirtualScroller renders without a shadow root (it builds its rows around the item
   template you pass), so the page's CSS reaches it and it has no `externalStyles`.
 
-0.13.0 renamed the members that did not. The old names still work (they forward to the new ones)
-and are marked `@deprecated`; 1.0.0 removes them.
+0.13.0 renamed the members that did not and kept the old names as aliases; 1.0.0 removed them.
 
-| Component | Old name (deprecated) | New name |
-| --------- | --------------------- | -------- |
+| Component | Old name (removed in 1.0) | New name |
+| --------- | ------------------------- | -------- |
 | DatePicker, Tooltip | `show()`, `hide()` | `open()`, `close()` |
 | Popover | `show()` | `open()` |
 | Dropdown, MultiSelect | `isOpened` | `visible` (new `visibleChange` event) |
@@ -355,7 +354,8 @@ Set the seeds on `:root`: the derived tokens are computed there. The AnywhereUI 
 the `anywhere-ui` [cascade layer](#cascade-layers), so these declarations win wherever they are
 loaded. The older names (`--primaryColor`,
 `--surface-border`, `--text-color`, …) keep working and read the seeds; the `--*RGBValue` and
-`--primary-color-h/s/l` channels are deprecated (use `color-mix()` on the seed). See the
+`--primary-color-h/s/l` channels, deprecated in 0.13.0, were removed in 1.0.0 (use `color-mix()` on
+the seed). See the
 [Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the values of
 every theme.
 
@@ -426,11 +426,11 @@ as `any-input-text input { … }` reached the native field. Since 0.13.0 they ar
 style the field through `::part(input)` (`::part(textarea)`), `pt` or `externalStyles`. A width set
 on the InputNumber host reaches its input.
 
-0.13.0 renamed the older `any-*` parts. They are still rendered next to the new names and 1.0.0
-removes them:
+0.13.0 renamed the older `any-*` parts and rendered them next to the new names; 1.0.0 removed them,
+so a selector with an old name matches nothing:
 
-| Component | Old part (deprecated) | New part |
-| --------- | --------------------- | -------- |
+| Component | Old part (removed in 1.0) | New part |
+| --------- | ------------------------- | -------- |
 | Badge | `any-badge` | `badge` |
 | Button | `any-button`, `any-button-label`, `any-ink` | `root`, `label`, `ink` |
 | Checkbox | `any-checkbox-box`, `any-checkbox-box-highlight` | `box`, `boxChecked` |
@@ -568,11 +568,12 @@ server markup instead of rendering again.
 
 ## Migrating to 1.0
 
-0.13.0 is the release candidate for 1.0.0: it renames the names that did not follow the conventions
-and keeps every old name working next to the new one. 1.0.0 removes the old names and makes
+0.13.0, the release candidate for 1.0.0, renamed the names that did not follow the conventions and
+kept every old name working next to the new one. 1.0.0 removes the old names and makes
 `deviceMode: "auto"` the default. To move an app from 0.12:
 
-1. Update to 0.13.0. Nothing breaks, and every old name is marked `@deprecated` in the types.
+1. Update to 0.13.0 first if you can. Nothing breaks there, and every old name is marked
+   `@deprecated` in the types.
 2. Replace the renamed [events](#events), [CSS parts](#css-parts) and [props and methods](#props-and-methods)
    (the tables above list every one): `npx @anywhere-ui/migrate` rewrites them in your files, in every
    framework's syntax, and lists what needs a hand (`--dry-run` shows the changes first; Angular apps
@@ -582,8 +583,10 @@ and keeps every old name working next to the new one. 1.0.0 removes the old name
    since 0.13.0, so selectors such as `any-input-text input` no longer reach it.
 4. Choose the device mode: `setupConfig({ deviceMode: "desktop" })` keeps the desktop presentation after
    1.0.0 (see [Mobile mode](#mobile-mode)).
-5. Set the [seed tokens](#theming) instead of the older theme variables and the deprecated `--*RGBValue`
+5. Set the [seed tokens](#theming) instead of the older theme variables and the removed `--*RGBValue`
    channels.
+6. Update to 1.0.0. A name left over fails quietly (a listener of an old event never runs, an old
+   `::part()` matches nothing), so run `npx @anywhere-ui/migrate --check` in CI until it passes.
 
 The [Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration) has
 the complete tables with notes, the names as each framework writes them and examples for every step.

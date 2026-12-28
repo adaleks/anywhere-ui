@@ -57,7 +57,6 @@ export interface InputNumberChangeEvent {
  * @part label - The label (of the inner `any-input-text`, forwarded).
  * @part inputHolder - The wrapper of the input and the spinner buttons (forwarded).
  * @part input - The input element of the inner `any-input-text` (forwarded).
- * @part any-inputtext - Deprecated: use `input`; removed in 1.0.0.
  * @slot start - Represents the content or elements to be placed before the numeric input.
  *   Use this slot to add any content or components before the input field.
  * @slot end - Represents the content or elements to be placed after the numeric input.
@@ -151,13 +150,6 @@ export class InputNumber {
   @Prop() label: string = null;
 
   // @Prop() ariaLabel: string;
-
-  /**
-   * Sets `aria-required` on the input.
-   * @deprecated Use `required`, which marks the input as required for the form and for assistive
-   * technology; this name is removed in 1.0.0.
-   */
-  @Prop() anyAriaRequired: boolean;
 
   /**
    * Name of the component: the form field the number is submitted under.
@@ -1708,7 +1700,7 @@ export class InputNumber {
             )}
           >
             <any-input-text
-              exportparts="wrapper, label, inputHolder, input, any-inputtext"
+              exportparts="wrapper, label, inputHolder, input"
               // The inner field's valueChange carries the raw text; only the
               // number's own valueChange may reach listeners of this element.
               onValueChange={(event: Event) => event.stopPropagation()}
@@ -1727,7 +1719,6 @@ export class InputNumber {
               maxlength={this.maxlength}
               anyTabIndex={this.anyTabIndex}
               aTitle={this.aTitle}
-              anyAriaRequired={this.anyAriaRequired}
               required={this.required}
               autocomplete={this.autocomplete}
               inputClass="any-inputnumber-input"

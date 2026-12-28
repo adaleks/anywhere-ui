@@ -104,7 +104,7 @@ table.addEventListener("aOnLazyLoad", async (event) => {
               dataKey="id"
               columns={VIRTUAL_COLUMNS}
               value={this.block}
-              onLazyLoad={(event) => this.load(event.detail)}
+              onAOnLazyLoad={(event) => this.load(event.detail)}
               onVirtualRangeChange={(event) => (this.range = event.detail)}
             ></any-data-table>
             <p class="any-data-table-demo-state">

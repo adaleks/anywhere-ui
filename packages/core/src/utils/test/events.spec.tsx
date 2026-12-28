@@ -5,7 +5,7 @@ import "../../components/paginator/paginator";
 import "../../components/dropdown/dropdown";
 import "../../components/checkbox/checkbox";
 import "../../components/input-text/input-text";
-import { containComponentEvents, emitRenamed } from "../events";
+import { containComponentEvents } from "../events";
 
 /** An EventEmitter as Stencil builds it: a composed, bubbling, cancelable CustomEvent. */
 const emitter = (target: EventTarget, name: string) => ({
@@ -14,30 +14,6 @@ const emitter = (target: EventTarget, name: string) => ({
     target.dispatchEvent(event);
     return event;
   },
-});
-
-describe("emitRenamed", () => {
-  it("emits the new and the deprecated name with the same detail", () => {
-    const host = document.createElement("div");
-    const log: string[] = [];
-    host.addEventListener("aOnRowClick", (event: CustomEvent) => log.push("new " + event.detail.row));
-    host.addEventListener("rowClick", (event: CustomEvent) => log.push("old " + event.detail.row));
-
-    emitRenamed(emitter(host, "aOnRowClick"), emitter(host, "rowClick"), { row: 1 });
-
-    expect(log).toEqual(["new 1", "old 1"]);
-  });
-
-  it("reports a preventDefault() from a listener of either name", () => {
-    const host = document.createElement("div");
-    host.addEventListener("editComplete", (event) => event.preventDefault());
-
-    const prevented = emitRenamed(emitter(host, "aOnEditComplete"), emitter(host, "editComplete"), {});
-    expect(prevented.defaultPrevented).toBe(true);
-
-    const other = document.createElement("div");
-    expect(emitRenamed(emitter(other, "aOnEditComplete"), emitter(other, "editComplete"), {}).defaultPrevented).toBe(false);
-  });
 });
 
 describe("containComponentEvents", () => {
@@ -68,7 +44,7 @@ describe("containComponentEvents", () => {
 });
 
 describe("component events", () => {
-  it("Tree emits the new and the deprecated names, composed", async () => {
+  it("Tree emits aOnNodeToggle and aOnNodeSelect, composed, and no longer the removed names", async () => {
     const { root, setProps, waitForChanges } = await render("<any-tree></any-tree>");
     await setProps({
       nodes: [{ key: "src", label: "src", children: [{ key: "app", label: "app" }] }],
@@ -87,7 +63,8 @@ describe("component events", () => {
     root.shadowRoot.querySelector<HTMLButtonElement>(".any-tree-label").click();
     await waitForChanges();
 
-    expect(log).toEqual(["aOnNodeToggle src", "nodeExpand src", "aOnNodeSelect src", "nodeSelect src"]);
+    // nodeExpand and nodeSelect were removed in 1.0.0 (#386)
+    expect(log).toEqual(["aOnNodeToggle src", "aOnNodeSelect src"]);
   });
 
   it("DataTable reports one pageChange of its own, not the ones of its Paginator", async () => {

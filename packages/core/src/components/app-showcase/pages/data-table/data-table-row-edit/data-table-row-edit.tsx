@@ -81,13 +81,13 @@ table.addEventListener("aOnEditCancel", (event) => {
               value={this.rows}
               editMode="row"
               dataKey="id"
-              onEditInit={(event) => (this.status = `Editing ${event.detail.row.name}`)}
-              onEditComplete={(event) => {
+              onAOnEditInit={(event) => (this.status = `Editing ${event.detail.row.name}`)}
+              onAOnEditComplete={(event) => {
                 const { newRow, changes, value } = event.detail;
                 this.rows = value;
                 this.status = `Saved ${newRow.name}: ${describeChanges(changes)}`;
               }}
-              onEditCancel={(event) => (this.status = `Cancelled ${event.detail.row.name}`)}
+              onAOnEditCancel={(event) => (this.status = `Cancelled ${event.detail.row.name}`)}
             ></any-data-table>
             <p class="any-data-table-demo-state">{this.status}</p>
           </div>

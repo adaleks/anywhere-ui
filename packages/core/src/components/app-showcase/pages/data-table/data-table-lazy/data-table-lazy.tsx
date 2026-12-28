@@ -132,7 +132,7 @@ table.addEventListener("aOnLazyLoad", async (event) => {
               totalRecords={this.total}
               loading={this.loading}
               loadingRows={5}
-              onLazyLoad={(event) => this.load(event.detail)}
+              onAOnLazyLoad={(event) => this.load(event.detail)}
             ></any-data-table>
             <p class="any-data-table-demo-state">
               Request: {this.request} — {this.loading ? "loading…" : `${this.total} matching rows`}

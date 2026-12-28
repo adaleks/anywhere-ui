@@ -178,7 +178,7 @@ table.addEventListener("aOnEditComplete", (event) => {
               dataKey="id"
               readonly={this.lock === "readonly"}
               disabled={this.lock === "disabled"}
-              onEditComplete={(event) => {
+              onAOnEditComplete={(event) => {
                 this.rows = event.detail.value;
                 this.status = `Saved ${event.detail.newRow.task}`;
               }}

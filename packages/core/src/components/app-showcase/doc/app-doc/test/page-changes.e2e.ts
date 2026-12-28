@@ -27,10 +27,13 @@ test.describe("page changes", () => {
     await expect(password).toHaveAccessibleName("Password (new in 0.13.0, upcoming)");
     await expect(password.locator(".change-badge")).toHaveAttribute("title", "New in 0.13.0, upcoming");
     await expect(sidebarLink(page, "tailwind").locator(".change-badge--new")).toBeVisible();
-    // updated and deprecated: the update is badged
-    await expect(sidebarLink(page, "input-text").locator(".change-badge--updated")).toBeVisible();
-    // deprecated names alone get no badge, and an unchanged page none
-    await expect(sidebarLink(page, "data-table").locator(".change-badge")).toHaveCount(0);
+    // updated in 0.13.0, renames deprecated then and removed in 1.0.0 (#386): the removal is badged
+    await expect(sidebarLink(page, "input-text").locator(".change-badge--breaking")).toBeVisible();
+    await expect(sidebarLink(page, "data-table").locator(".change-badge--breaking")).toHaveAttribute(
+      "title",
+      "Breaking in 1.0.0, upcoming"
+    );
+    // an unchanged page gets none
     await expect(sidebarLink(page, "tag").locator(".change-badge")).toHaveCount(0);
     // the badge stays on one line next to the name
     const box = await password.boundingBox();
@@ -61,7 +64,8 @@ test.describe("page changes", () => {
     await page.goto("/components");
     const password = page.locator('.overview-card[href$="/password"]');
     await expect(password.locator(".change-badge--new")).toBeVisible();
-    await expect(page.locator('.overview-card[href$="/data-table"] .change-badge')).toHaveCount(0);
+    await expect(page.locator('.overview-card[href$="/data-table"] .change-badge--breaking')).toBeVisible();
+    await expect(page.locator('.overview-card[href$="/tag"] .change-badge')).toHaveCount(0);
 
     await page.locator("#components-filter").fill("new");
     await expect(password).toBeVisible();
@@ -74,20 +78,26 @@ test.describe("page changes", () => {
     await pinReleasedVersion(page, "0.12.0");
     await page.goto("/input-text");
     const changes = page.locator(".doc-intro .page-changes");
-    await expect(changes.locator(".page-changes__title")).toHaveText(/Coming in 0\.13\.0\s*Upcoming/);
-    const items = changes.locator(".page-changes__item");
+    // newest version first: the removals of 1.0.0 (#386), then what 0.13.0 changed
+    await expect(changes.locator(".page-changes__title")).toHaveText([
+      /Coming in 1\.0\.0\s*Upcoming/,
+      /Coming in 0\.13\.0\s*Upcoming/,
+    ]);
+    const removals = changes.locator(".page-changes__version").first().locator(".page-changes__item");
+    await expect(removals.first().locator(".change-badge--breaking")).toBeVisible();
+    await expect(removals.first().locator('a[href$="/issues/386"]')).toBeVisible();
+    await expect(removals.first().locator(".page-changes__guide")).toHaveAttribute("href", /\/migration#/);
+    const items = changes.locator(".page-changes__version").nth(1).locator(".page-changes__item");
     // the update first, then the deprecations with their renames
     await expect(items.first().locator(".change-badge--updated")).toBeVisible();
     await expect(items.first()).toContainText("shadow DOM");
     await expect(items.first().locator('a[href$="/issues/340"]')).toBeVisible();
-    await expect(changes.locator(".page-changes__item", { hasText: "getInputRef" })).toContainText(
-      "getInputRef → getNativeElement"
-    );
+    await expect(items.filter({ hasText: "getInputRef" })).toContainText("getInputRef → getNativeElement");
 
     // many renames sit behind a toggle
     await page.goto("/data-table");
     const table = page.locator(".doc-intro .page-changes");
-    const renames = table.locator("details.page-changes__names");
+    const renames = table.locator("details.page-changes__names").first();
     await expect(renames.locator("summary")).toHaveText(/The \d+ renames/);
     await expect(renames.getByText("aOnRowClick")).toBeHidden();
     await renames.locator("summary").click();

@@ -39,11 +39,10 @@ the `rippleEffect: false` config.
 
 ## Shadow Parts
 
-| Part        | Description                              |
-| ----------- | ---------------------------------------- |
-| `"any-ink"` | Deprecated: use `ink`; removed in 1.0.0. |
-| `"ink"`     | The ripple ink element.                  |
-| `"root"`    | The ripple host.                         |
+| Part     | Description             |
+| -------- | ----------------------- |
+| `"ink"`  | The ripple ink element. |
+| `"root"` | The ripple host.        |
 
 
 ## Dependencies

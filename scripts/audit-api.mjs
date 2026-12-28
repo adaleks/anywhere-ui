@@ -60,8 +60,8 @@ HOST_MEMBERS.delete("constructor");
 
 // ------------------------------------------------------------------ accepted exceptions
 
-// Decisions of the API audit (#380): #394 renames (old names deprecated until 1.0.0)
-// and adds the shared props, #395 completes the form controls, #340 makes the inputs
+// Decisions of the API audit (#380): #394 renames (the old names deprecated in 0.13.0,
+// removed in 1.0.0 by #386) and adds the shared props, #395 completes the form controls, #340 makes the inputs
 // shadow and form-associated components, #381 / #382 settle events and parts.
 const accepted = "accepted";
 const KNOWN = {
@@ -145,24 +145,22 @@ for (const component of components) {
     if (/^on[A-Z]/.test(member)) report("host-members", `${name}.${member}`, "starts with on (read as an event listener by the React wrappers)");
   }
 
-  // a deprecated alias of a renamed member (#394) keeps its old name until 1.0.0
+  // 1.0.0 removed the names 0.13.0 deprecated (#386) and freezes the API: nothing is
+  // deprecated, and a renamed member, event or part does not come back
+  for (const member of [...component.props, ...component.methods, ...component.events]) {
+    const label = member.event ?? member.name;
+    if (member.deprecation !== undefined) report("deprecated", `${name}.${label}`, "@deprecated: the 1.0 API has no deprecated names; remove it or keep it undeprecated");
+  }
   const renamed = DEPRECATED_MEMBERS[name] ?? {};
   for (const member of [...component.props, ...component.methods]) {
-    const replacement = renamed[member.name];
-    if (!replacement) continue;
-    if (member.deprecation === undefined) report("member-alias", `${name}.${member.name}`, `deprecated alias without a @deprecated JSDoc tag ("Use \`${replacement}\`")`);
-    if (!hasProp(component, replacement) && !component.methods.some((method) => method.name === replacement)) {
-      report("member-alias", `${name}.${member.name}`, `deprecated alias of ${replacement}, which the component does not have`);
-    }
+    if (renamed[member.name]) report("removed", `${name}.${member.name}`, `removed in 1.0.0 (#386): use ${renamed[member.name]}`);
   }
 
   for (const prop of component.props) {
-    if (renamed[prop.name]) continue;
     if (SYNONYMS[prop.name]) report("synonyms", `${name}.${prop.name}`, `use ${SYNONYMS[prop.name]}, as the other components do`);
   }
 
   for (const method of component.methods) {
-    if (renamed[method.name]) continue;
     if (SURFACE_VERBS.includes(method.name) && name !== "toast") {
       report("surface-verbs", `${name}.${method.name}`, "open / close / toggle a surface (toast.show() adds a message)");
     }
@@ -176,13 +174,8 @@ for (const component of components) {
 
   for (const event of component.events) {
     const replacement = DEPRECATED_EVENTS[name]?.[event.event];
-    if (!replacement && !EVENT_NAME.test(event.event)) report("event-names", `${name}.${event.event}`, "event outside the convention (#381)");
-    if (replacement) {
-      const target = component.events.find((other) => other.event === replacement);
-      if (event.deprecation === undefined) report("event-alias", `${name}.${event.event}`, "deprecated alias without a @deprecated JSDoc tag");
-      if (!target) report("event-alias", `${name}.${event.event}`, `deprecated alias of ${replacement}, which the component does not emit`);
-      else if (target.detail !== event.detail) report("event-alias", `${name}.${event.event}`, `detail differs from ${replacement}`);
-    }
+    if (replacement) report("removed", `${name}.${event.event}`, `removed in 1.0.0 (#386): emit ${replacement}`);
+    else if (!EVENT_NAME.test(event.event)) report("event-names", `${name}.${event.event}`, "event outside the convention (#381)");
     // a typed detail; `any` only where it mirrors a `value` prop that is `any` itself
     const mirrorsValue = event.event === "valueChange" && component.props.some((prop) => prop.name === "value" && prop.type === "any");
     if (/^any$/.test(event.detail.trim()) && !mirrorsValue) report("event-detail", `${name}.${event.event}`, "detail typed as any: export an interface for it");
@@ -193,36 +186,25 @@ for (const component of components) {
 
   for (const part of component.parts) {
     const replacement = DEPRECATED_PARTS[name]?.[part.name];
-    if (!replacement && !PART_NAME.test(part.name)) report("part-names", `${name}::${part.name}`, "part outside the Pass Through naming (#382)");
-    if (replacement) {
-      if (!component.parts.some((other) => other.name === replacement)) {
-        report("part-alias", `${name}::${part.name}`, `deprecated alias of ${replacement}, which the component does not document`);
-      }
-      if (!part.docs.startsWith(`Deprecated: use \`${replacement}\``)) {
-        report("part-alias", `${name}::${part.name}`, `document it as "Deprecated: use \`${replacement}\`; removed in 1.0.0."`);
-      }
-    }
+    if (replacement) report("removed", `${name}::${part.name}`, `removed in 1.0.0 (#386): use ${replacement}`);
+    else if (!PART_NAME.test(part.name)) report("part-names", `${name}::${part.name}`, "part outside the Pass Through naming (#382)");
   }
 }
 
-for (const [name, members] of Object.entries(DEPRECATED_MEMBERS)) {
-  const component = components.find((candidate) => short(candidate) === name);
-  for (const member of Object.keys(members)) {
-    if (!component || (!hasProp(component, member) && !component.methods.some((method) => method.name === member))) {
-      report("member-alias", `${name}.${member}`, "listed in DEPRECATED_MEMBERS but the component has no such member: remove it");
+// the renames stay listed (the migration guide and the codemod read them): each names a
+// component that has the new name
+const hasMember = (component, member) => hasProp(component, member) || component.methods.some((method) => method.name === member);
+const listed = [
+  ["DEPRECATED_MEMBERS", DEPRECATED_MEMBERS, (component, member) => hasMember(component, member), "member"],
+  ["DEPRECATED_EVENTS", DEPRECATED_EVENTS, (component, event) => component.events.some((other) => other.event === event), "event"],
+  ["DEPRECATED_PARTS", DEPRECATED_PARTS, (component, part) => component.parts.some((other) => other.name === part), "part"],
+];
+for (const [list, renames, has, kind] of listed) {
+  for (const [name, entries] of Object.entries(renames)) {
+    const component = components.find((candidate) => short(candidate) === name);
+    for (const [old, now] of Object.entries(entries)) {
+      if (!component || !has(component, now)) report("rename-target", `${name}.${old}`, `${list} renames it to the ${kind} ${now}, which the component does not have`);
     }
-  }
-}
-for (const [name, aliases] of Object.entries(DEPRECATED_PARTS)) {
-  const component = components.find((candidate) => short(candidate) === name);
-  for (const alias of Object.keys(aliases)) {
-    if (!component?.parts.some((part) => part.name === alias)) report("part-alias", `${name}::${alias}`, "listed in DEPRECATED_PARTS but not documented: remove it");
-  }
-}
-for (const [name, renames] of Object.entries(DEPRECATED_EVENTS)) {
-  const component = components.find((candidate) => short(candidate) === name);
-  for (const old of Object.keys(renames)) {
-    if (!component?.events.some((event) => event.event === old)) report("event-alias", `${name}.${old}`, "listed in DEPRECATED_EVENTS but not emitted: remove it");
   }
 }
 

@@ -315,24 +315,6 @@ export class AnyTooltip {
     }
   }
 
-  /**
-   * Shows the tooltip (after `showDelay`).
-   * @deprecated Use `open()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  async show(): Promise<void> {
-    return this.open();
-  }
-
-  /**
-   * Hides the tooltip (after `hideDelay`).
-   * @deprecated Use `close()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  async hide(): Promise<void> {
-    return this.close();
-  }
-
   /** Hides the tooltip (after `hideDelay`). */
   @Method()
   async close(): Promise<void> {

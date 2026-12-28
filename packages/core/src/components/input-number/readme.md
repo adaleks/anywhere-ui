@@ -19,7 +19,6 @@ text) under `name`, and a `<label for>` outside it points to the host's `id`.
 | `aSuffix`              | `a-suffix`               | Text to display after the value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `string`                           | `undefined`                            |
 | `aTitle`               | `a-title`                | Title text of the input text.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `string`                           | `undefined`                            |
 | `allowEmpty`           | `allow-empty`            | Determines whether the input field is empty.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `boolean`                          | `true`                                 |
-| `anyAriaRequired`      | `any-aria-required`      | <span style="color:red">**[DEPRECATED]**</span> Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.<br/><br/>Sets `aria-required` on the input.                                                                                                                                                                                                                                                                                           | `boolean`                          | `undefined`                            |
 | `anyStyle`             | `any-style`              | Inline style of the component.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | `any`                              | `undefined`                            |
 | `anyTabIndex`          | `any-tab-index`          | Specifies tab order of the element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `string`                           | `undefined`                            |
 | `autocomplete`         | `autocomplete`           | Used to define a string that autocomplete attribute the current element.                                                                                                                                                                                                                                                                                                                                                                                                                                          | `string`                           | `undefined`                            |
@@ -108,17 +107,16 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part              | Description                                                                        |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| `"any-inputtext"` | Deprecated: use `input`; removed in 1.0.0.                                         |
-| `"buttonGroup"`   | The stacked button group.                                                          |
-| `"downButton"`    | The decrement button wrapper.                                                      |
-| `"input"`         | The input element of the inner `any-input-text` (forwarded).                       |
-| `"inputHolder"`   | The wrapper of the input and the spinner buttons (forwarded).                      |
-| `"label"`         | The label (of the inner `any-input-text`, forwarded).                              |
-| `"root"`          | The component root.                                                                |
-| `"upButton"`      | The increment button wrapper.                                                      |
-| `"wrapper"`       | The wrapper of the label and the field (of the inner `any-input-text`, forwarded). |
+| Part            | Description                                                                        |
+| --------------- | ---------------------------------------------------------------------------------- |
+| `"buttonGroup"` | The stacked button group.                                                          |
+| `"downButton"`  | The decrement button wrapper.                                                      |
+| `"input"`       | The input element of the inner `any-input-text` (forwarded).                       |
+| `"inputHolder"` | The wrapper of the input and the spinner buttons (forwarded).                      |
+| `"label"`       | The label (of the inner `any-input-text`, forwarded).                              |
+| `"root"`        | The component root.                                                                |
+| `"upButton"`    | The increment button wrapper.                                                      |
+| `"wrapper"`     | The wrapper of the label and the field (of the inner `any-input-text`, forwarded). |
 
 
 ## CSS Custom Properties

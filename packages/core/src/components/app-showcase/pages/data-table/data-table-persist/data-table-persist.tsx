@@ -124,7 +124,7 @@ document.querySelector("#forget").addEventListener("aOnClick", async () => {
               reorderableColumns
               columns={FILTER_COLUMNS}
               value={FILTER_ROWS}
-              onStateRestore={async () => {
+              onAOnStateRestore={async () => {
                 await this.showState();
                 this.restored = true;
               }}
@@ -132,8 +132,8 @@ document.querySelector("#forget").addEventListener("aOnClick", async () => {
               onFilterChange={update}
               onPageChange={update}
               onColumnVisibilityChange={update}
-              onColumnResize={update}
-              onColumnReorder={update}
+              onAOnColumnResize={update}
+              onAOnColumnReorder={update}
             >
               <any-button
                 slot="toolbar"

@@ -57,7 +57,7 @@ export const migrationTableHtml = (kind, syntax = "html") => {
           components.length === 1 ? "component" : "components"
         } (<a href="${ISSUES}/${issue}" target="_blank" rel="noopener">#${issue}</a>)</caption>
         <thead>
-          <tr><th scope="col">Component</th><th scope="col">Deprecated</th><th scope="col">Use instead</th><th scope="col">Notes</th></tr>
+          <tr><th scope="col">Component</th><th scope="col">Old name (0.12)</th><th scope="col">Use instead</th><th scope="col">Notes</th></tr>
         </thead>
         <tbody>${body}
         </tbody>
