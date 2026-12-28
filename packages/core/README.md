@@ -350,7 +350,9 @@ stylesheet restyles every component:
 }
 ```
 
-Set the seeds on `:root`: the derived tokens are computed there. The older names (`--primaryColor`,
+Set the seeds on `:root`: the derived tokens are computed there. The AnywhereUI stylesheet is in
+the `anywhere-ui` [cascade layer](#cascade-layers), so these declarations win wherever they are
+loaded. The older names (`--primaryColor`,
 `--surface-border`, `--text-color`, …) keep working and read the seeds; the `--*RGBValue` and
 `--primary-color-h/s/l` channels are deprecated (use `color-mix()` on the seed). See the
 [Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the values of
@@ -372,6 +374,37 @@ be set globally through `setupConfig({ unstyled: true, pt: { ... } })`, or per e
 
 See the [Pass Through documentation](https://adaleks.github.io/anywhere-ui-showcase-production/pass-through)
 for the section list of each component.
+
+The classes of `pt` are looked up in the component's shadow root, so their CSS has to be there:
+pass it per element with `externalStyles`, or once for every component with `adoptStyles()`, which
+also reaches the components already on the page:
+
+```ts
+import { adoptStyles } from "@anywhere-ui/core";
+
+adoptStyles(".my-button { padding: 0.5rem 1rem; border-radius: 999px; }");
+// or the stylesheets the page already loads (same-origin <link> or <style>)
+adoptStyles(document.querySelector("#app-css"));
+```
+
+It takes CSS text, a `CSSStyleSheet` or a `<style>`/`<link>` element, leaves out a `base` cascade
+layer (a CSS reset such as Tailwind's preflight would undo the components' own styles), and registers
+the stylesheet's `@property` rules on the document, because browsers ignore them inside a shadow root.
+A page that loads the components with a `<script>` tag calls `window.AnywhereUI.adoptStyles()`.
+
+### Cascade layers
+
+Since 0.13.0 every component's styles are in the `anywhere-ui` cascade layer, and the `unstyled`
+reset in `anywhere-ui-unstyled` after it. A stylesheet you add (`externalStyles`, `adoptStyles()`)
+is not layered, so a Pass Through class wins over the component's look whatever its specificity, and
+`unstyled` always clears it. The hidden states of a component (a closed Dialog's mask, an element
+with the `hidden` attribute) still win over a class that sets a `display`. In the page, the
+AnywhereUI stylesheet (`anywhere-ui.css`) is in the same layer, so your own CSS overrides it; with
+other layers, declare the order once:
+
+```css
+@layer theme, base, anywhere-ui, components, utilities;
+```
 
 ### CSS parts
 
@@ -407,6 +440,61 @@ removes them:
 
 `any-checkbox-box` matched only an unchecked box; `box` matches every box, so pair it with
 `boxChecked` for the checked state.
+
+## Tailwind CSS
+
+`@anywhere-ui/core` ships a Tailwind CSS integration for v4 and v3: a **theme bridge** (the
+components take their primary color, surfaces, radius, font and dark mode from your Tailwind theme),
+**utilities** for the AnywhereUI tokens, and a `part-<name>:` variant for the CSS parts.
+
+Tailwind CSS v4, in your stylesheet:
+
+```css
+@layer theme, base, anywhere-ui, components, utilities;
+@import "tailwindcss";
+@import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+@import "@anywhere-ui/core/css/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *)); /* when dark mode is a class */
+
+@theme {
+  --color-primary-500: var(--color-teal-500); /* ... every step from 50 to 950 */
+}
+```
+
+The bridge reads `--color-primary-*` (indigo by default), `--color-surface-*` (white and slate by
+default), `--radius-md` and `--font-sans`, and follows your `dark` variant (the system preference by
+default). It replaces the AnywhereUI theme; to keep a named theme and only add the utilities,
+import `@anywhere-ui/core/css/tailwind-utilities.css` instead.
+
+Tailwind CSS v3, in `tailwind.config.js`:
+
+```js
+module.exports = {
+  darkMode: "class",
+  theme: { extend: { colors: { primary: require("tailwindcss/colors").teal } } },
+  plugins: [require("@anywhere-ui/core/tailwind")],
+  // or require("@anywhere-ui/core/tailwind")({ bridge: false }) to keep the AnywhereUI theme,
+  // and { dark: ":root[data-mode=dark]" } for a darkMode the plugin cannot read
+};
+```
+
+Both add `bg-any-primary` (and `-50` … `-950`, `-contrast`), `*-any-surface-0` … `950`,
+`text-any-text`, `text-any-emphasis`, `text-any-muted`, `border-any-border`, `border-any-surface`,
+`bg-any-content`, `bg-any-field`, `bg-any-highlight`, `ring-any-focus`, `text-any-error`,
+`rounded-any` and `font-any`, which follow the active theme and dark mode, and `part-<name>:` for
+every part (`part-[name]:` for any other):
+
+```html
+<any-button class="part-root:rounded-full part-root:px-6" label="Save"></any-button>
+```
+
+Tailwind classes in Pass Through options need the stylesheet inside the components: call
+`adoptStyles()` with it (Vite: `import css from "./app.css?inline"`; elsewhere the page's `<link>`).
+A `dark:` variant based on a class cannot see `<html class="dark">` from inside a shadow root, so
+use the `any-*` utilities there. See the
+[Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-production/tailwind) for the
+setup per bundler, UnoCSS and DaisyUI.
 
 ## Server-side rendering
 

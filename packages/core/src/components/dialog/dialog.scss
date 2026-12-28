@@ -6,10 +6,14 @@
   display: block;
   pointer-events: none;
   z-index: 1200;
+}
 
+// closed: !important, so a Pass Through class that sets a display (it wins over
+// the component's styles) cannot show the mask or the wrapper
+:host(:not(.any-dialog-open)) {
   .any-dialog-mask,
   .any-dialog-wrapper {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -147,7 +151,7 @@
 
   &:empty,
   &.any-dialog-footer-empty {
-    display: none;
+    display: none !important;
   }
 }
 

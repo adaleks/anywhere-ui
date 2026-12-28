@@ -1,0 +1,67 @@
+/*
+ * AnywhereUI utilities for Tailwind CSS v4 (#389), without the theme bridge:
+ * keeps the AnywhereUI theme and lets the page use its tokens.
+ *
+ *   @import "tailwindcss";
+ *   @import "@anywhere-ui/core/css/tailwind-utilities.css";
+ *
+ * `@anywhere-ui/core/css/tailwind.css` adds the bridge (the components follow the
+ * app's Tailwind theme and dark variant).
+ *
+ * - colors: bg-any-primary, bg-any-primary-50 ... 950, text-any-primary-contrast,
+ *   bg-any-surface-0 ... 950, text-any-text, text-any-emphasis, text-any-muted,
+ *   border-any-border (or border-any-surface), bg-any-content, bg-any-field,
+ *   border-any-field-border, bg-any-highlight, text-any-highlight-text,
+ *   ring-any-focus, text-any-error; with every color utility and opacity
+ *   modifier (bg-any-primary/20);
+ * - rounded-any, font-any;
+ * - part-<name>: a CSS part of a component, from the page
+ *   (<any-button class="part-root:rounded-full">).
+ */
+@import "./tailwind-parts.css";
+
+@theme inline {
+  --color-any-primary: var(--any-primary-500);
+  --color-any-primary-50: var(--any-primary-50);
+  --color-any-primary-100: var(--any-primary-100);
+  --color-any-primary-200: var(--any-primary-200);
+  --color-any-primary-300: var(--any-primary-300);
+  --color-any-primary-400: var(--any-primary-400);
+  --color-any-primary-500: var(--any-primary-500);
+  --color-any-primary-600: var(--any-primary-600);
+  --color-any-primary-700: var(--any-primary-700);
+  --color-any-primary-800: var(--any-primary-800);
+  --color-any-primary-900: var(--any-primary-900);
+  --color-any-primary-950: var(--any-primary-950);
+  --color-any-primary-contrast: var(--any-primary-contrast);
+  --color-any-surface-0: var(--any-surface-0);
+  --color-any-surface-50: var(--any-surface-50);
+  --color-any-surface-100: var(--any-surface-100);
+  --color-any-surface-200: var(--any-surface-200);
+  --color-any-surface-300: var(--any-surface-300);
+  --color-any-surface-400: var(--any-surface-400);
+  --color-any-surface-500: var(--any-surface-500);
+  --color-any-surface-600: var(--any-surface-600);
+  --color-any-surface-700: var(--any-surface-700);
+  --color-any-surface-800: var(--any-surface-800);
+  --color-any-surface-900: var(--any-surface-900);
+  --color-any-surface-950: var(--any-surface-950);
+  --color-any-text: var(--any-text);
+  --color-any-emphasis: var(--any-text-emphasis);
+  --color-any-muted: var(--any-text-muted);
+  --color-any-border: var(--any-border);
+  --color-any-content: var(--any-content-bg);
+  --color-any-field: var(--any-field-bg);
+  --color-any-field-border: var(--any-field-border);
+  --color-any-highlight: var(--any-highlight-bg);
+  --color-any-highlight-text: var(--any-highlight-text);
+  --color-any-focus: var(--any-focus-color);
+  --color-any-error: var(--any-error);
+  --radius-any: var(--any-radius);
+  --font-any: var(--any-font-family);
+}
+
+/* the border color of the components (cards, panels, overlays) */
+@utility border-any-surface {
+  border-color: var(--any-border);
+}

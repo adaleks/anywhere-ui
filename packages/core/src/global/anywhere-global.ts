@@ -18,6 +18,7 @@ import {
   setMobileBreakpoint,
   DEFAULT_DEVICE_MODE,
 } from "../utils/device-mode";
+import { adoptStyles } from "../utils/styles";
 
 // declare const Context: any;
 
@@ -68,6 +69,7 @@ export const initialize = (userConfig: AnywhereUIConfig = {}) => {
   // Runtime switches for pages that load the components with a <script> tag.
   AnywhereUI.setDeviceMode = setDeviceMode;
   AnywhereUI.setMobileBreakpoint = setMobileBreakpoint;
+  AnywhereUI.adoptStyles = adoptStyles;
   initDeviceMode();
   // components that are already on the page follow a changed deviceMode
   refreshDeviceMode();

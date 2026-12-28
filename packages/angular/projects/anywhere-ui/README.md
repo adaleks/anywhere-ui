@@ -179,7 +179,7 @@ provideAnywhereUI({ rippleEffect: false, deviceMode: "auto" });
 | `pt`           | object  | —         | Global Pass Through options keyed by component section. |
 | `deviceMode`   | string  | `desktop` | `auto`, `mobile` or `desktop` presentation.             |
 
-`setupConfig`, `setDeviceMode`, `setMobileBreakpoint` and `toast` are exported by
+`setupConfig`, `setDeviceMode`, `setMobileBreakpoint`, `adoptStyles` and `toast` are exported by
 `@anywhere-ui/angular` as well. Import them from here so the app carries one copy of the components
 runtime; the same functions from `@anywhere-ui/core` act on the same page-wide state, but add the
 core's lazy-loading runtime to the bundle.
@@ -190,6 +190,24 @@ import { setDeviceMode, toast } from "@anywhere-ui/angular";
 setDeviceMode("mobile");
 toast.show({ severity: "success", summary: "Saved" });
 ```
+
+## Tailwind CSS
+
+With Tailwind CSS v4, import `@anywhere-ui/core/css/tailwind.css` after `tailwindcss` in your
+stylesheet and the components take your theme's primary color, surfaces, radius and dark mode (v3:
+the `@anywhere-ui/core/tailwind` plugin); `bg-any-primary`, `rounded-any`, `part-root:` and the other
+utilities work in your markup. For Tailwind classes in Pass Through options, bring the stylesheet into
+the components once, in the browser:
+
+```ts
+import { adoptStyles } from "@anywhere-ui/angular";
+
+// main.ts, after bootstrapApplication(): the global stylesheet (styles.css) the build links
+adoptStyles(...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'));
+```
+
+See the [core README](https://github.com/adaleks/anywhere-ui/tree/main/packages/core#tailwind-css)
+and the [Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-production/tailwind).
 
 ## Overlays
 

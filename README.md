@@ -37,6 +37,8 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 - Shared `any-overlay` engine with automatic positioning, flip and selectable open/close animations
 - Inputs themed through shared `--input*` tokens in light and dark mode
 - Theming through CSS variables and shadow parts: 8 color themes, light and dark modes
+- [Tailwind CSS](#tailwind-css) v4 and v3: a theme bridge, `any-*` utilities, a `part-<name>:` variant
+  and Tailwind classes in Pass Through options
 - Pass Through (`pt`) and fully unstyled modes
 - Accessible, keyboard friendly and written in TypeScript
 - Small bindings for Angular, React, Vue and Svelte on top of the same core; React 19 apps can also use the
@@ -156,14 +158,15 @@ setupAnywhereUISvelte();
 ```
 ## Theming
 
-Components consume the theme through CSS variables, so you can override just what you need:
+Components consume the theme through a few seed tokens, so you can override just what you need:
 
 ```css
-:root {
-  --primaryColor: #16a34a;
-  --primaryDarkColor: #12823b;
-  --primaryDarkerColor: #0f6b31;
-  --primaryColorRGBValue: 22, 163, 74;
+:root,
+:root[data-theme] {
+  --any-primary-500: #16a34a;
+  --any-primary-600: #12823b; /* hover */
+  --any-primary-700: #0f6b31; /* active */
+  --any-radius: 6px;
 }
 ```
 
@@ -171,6 +174,24 @@ The showcase ships with 8 color themes (violet, purple and Bootstrap palettes, l
 surface presets, design themes (Material / Sharp / Soft) and typography styles. See the
 [Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the full token list,
 or the theme sources in [`packages/core/src/themes`](packages/core/src/themes).
+
+## Tailwind CSS
+
+The components can take their colors, radius, font and dark mode from your Tailwind theme:
+
+```css
+/* Tailwind CSS v4 */
+@layer theme, base, anywhere-ui, components, utilities;
+@import "tailwindcss";
+@import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+@import "@anywhere-ui/core/css/tailwind.css";
+```
+
+Tailwind CSS v3 uses the plugin `require("@anywhere-ui/core/tailwind")`. Both add utilities for the
+AnywhereUI tokens (`bg-any-primary`, `text-any-muted`, `rounded-any`, …) and a `part-<name>:`
+variant, and `adoptStyles()` brings your stylesheet into the components for Tailwind classes in Pass
+Through options. See the [core README](packages/core/README.md#tailwind-css) and the
+[Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-production/tailwind).
 
 ## Mobile mode
 

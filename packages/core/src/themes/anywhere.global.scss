@@ -13,6 +13,15 @@
 // Mobile token layer: after the themes, so it can capture their desktop values.
 @import "./anywhere.mobile.scss";
 
+// Inside every component (Stencil adopts this stylesheet into each shadow root;
+// `:host` never matches in the page): the `hidden` attribute always hides. A Pass
+// Through class wins over the component's own styles (#389, the `anywhere-ui`
+// cascade layer), so a `flex` or `grid` class would otherwise show a hidden part;
+// an !important declaration in the lowest layer beats every later one.
+:host [hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
 .any-ripple-disabled {
   any-button::part(ink) {
     display: none !important;

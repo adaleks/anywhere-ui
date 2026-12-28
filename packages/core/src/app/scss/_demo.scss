@@ -550,3 +550,46 @@ input-number-vertical .full-card > any-input-number {
   margin: 0;
   text-align: center;
 }
+
+// Tailwind CSS guide (/tailwind): the sample page in an iframe and the utilities table
+.tailwind-guide {
+  .tailwind-sample {
+    display: block;
+    width: 100%;
+    min-height: 34rem;
+    margin: 0 0 2rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    background: var(--any-content-bg);
+    // hidden until the sample has the showcase theme (no flash of other colors)
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+
+    &.tailwind-sample-ready {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .tailwind-utilities {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th,
+    td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--surface-border);
+      text-align: left;
+      vertical-align: top;
+    }
+  }
+}

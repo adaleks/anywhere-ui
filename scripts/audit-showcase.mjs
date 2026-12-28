@@ -1,6 +1,7 @@
 // Static guardrail for the showcase: every 0.7.0 component must have a route,
 // sidebar link, docs page, demo, Pass Through registry, examples section and
 // unstyled styles. Run after the core build.
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -185,6 +186,19 @@ for (const release of RELEASE_HIGHLIGHTS) {
       if (!highlight.media.alt) problems.push(`release notes ${release.version}: "${highlight.title}" image needs alt text`);
     }
   }
+}
+
+// The Tailwind CSS guide (/tailwind): its sample page loads the compiled, tracked
+// sample.css, which has to follow sample.html and sample.input.css.
+if (!app.includes('path: "/tailwind"') || !sidebar.includes('href="/tailwind"')) {
+  problems.push("Tailwind CSS guide: missing the /tailwind route or sidebar link");
+}
+const tailwindSample = spawnSync(process.execPath, ["scripts/build-tailwind-sample.mjs", "--check"], {
+  cwd: join(root, "packages/core"),
+  encoding: "utf8",
+});
+if (tailwindSample.status !== 0) {
+  problems.push((tailwindSample.stderr || tailwindSample.stdout || "Tailwind sample check failed").trim());
 }
 
 if (problems.length) {

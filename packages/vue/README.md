@@ -107,6 +107,25 @@ defineCustomElements();
 vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("any-") } } });
 ```
 
+## Tailwind CSS
+
+With Tailwind CSS v4, import `@anywhere-ui/core/css/tailwind.css` after `tailwindcss` in your
+stylesheet and the components take your theme's primary color, surfaces, radius and dark mode (v3:
+the `@anywhere-ui/core/tailwind` plugin); `bg-any-primary`, `rounded-any`, `part-root:` and the other
+utilities work in your markup. For Tailwind classes in Pass Through options, bring the stylesheet into
+the components once, with `adoptStyles()` (from `@anywhere-ui/core/dist/components`, the build the
+wrappers use, so the lazy loader stays out of the bundle):
+
+```ts
+// main.ts (Vite)
+import { adoptStyles } from "@anywhere-ui/core/dist/components";
+import tailwind from "./style.css?inline";
+adoptStyles(tailwind);
+```
+
+See the [core README](https://github.com/adaleks/anywhere-ui/tree/main/packages/core#tailwind-css)
+and the [Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-production/tailwind).
+
 ## Server-side rendering (Nuxt)
 
 Add the `@anywhere-ui/vue/nuxt` module and keep using the wrappers from `@anywhere-ui/vue`:
