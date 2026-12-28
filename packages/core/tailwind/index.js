@@ -72,6 +72,7 @@ const bridge = (theme, darkMode, options) => {
   const p = (step) => colorValue(primary[step]);
   const s = (step) => colorValue(surface[step]);
   const fontFamily = theme("fontFamily.sans");
+  const red = theme("colors.red") || {};
   const light = {
     ...Object.fromEntries(STEPS.map((step) => [`--any-primary-${step}`, p(step)])),
     "--any-primary-contrast": colorValue(theme("colors.white")) || "#ffffff",
@@ -86,6 +87,7 @@ const bridge = (theme, darkMode, options) => {
     "--any-highlight-bg": p(50),
     "--any-highlight-text": p(700),
     "--any-focus-color": p(200),
+    "--any-error": colorValue(red[600]) || "#dc2626",
     "--any-radius": theme("borderRadius.md") || "0.375rem",
     "--any-font-family": Array.isArray(fontFamily) ? fontFamily.join(", ") : fontFamily,
     "color-scheme": "light",
@@ -104,6 +106,7 @@ const bridge = (theme, darkMode, options) => {
     "--any-highlight-bg": `color-mix(in srgb, ${p(400)} 16%, transparent)`,
     "--any-highlight-text": p(200),
     "--any-focus-color": p(400),
+    "--any-error": colorValue(red[400]) || "#f87171",
     "color-scheme": "dark",
   };
   // `:root[data-theme]` and `:root[theme]` win over the AnywhereUI named themes

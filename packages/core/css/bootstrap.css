@@ -1,0 +1,77 @@
+/*
+ * AnywhereUI for Bootstrap 5.3 (#390): a theme bridge, no JavaScript.
+ *
+ *   <link rel="stylesheet" href=".../bootstrap.min.css">
+ *   <link rel="stylesheet" href=".../@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css">
+ *   <link rel="stylesheet" href=".../@anywhere-ui/core/css/bootstrap.css">
+ *
+ * It sets the AnywhereUI seed tokens from Bootstrap's CSS variables, so every
+ * component follows the app's Bootstrap theme:
+ *
+ * - primary: --bs-primary (600 and 700 are Bootstrap's hover and active shades
+ *   of .btn-primary, the light steps mix it with --bs-body-bg);
+ * - surfaces: --bs-body-bg, --bs-tertiary-bg, --bs-secondary-bg,
+ *   --bs-border-color and --bs-body-color mixed between them;
+ * - text: --bs-body-color, --bs-emphasis-color, --bs-secondary-color;
+ * - fields and borders: --bs-body-bg, --bs-border-color;
+ * - selection: --bs-primary-bg-subtle, --bs-primary-text-emphasis;
+ * - focus ring: --bs-primary at 25% (Bootstrap's .form-control:focus);
+ * - errors: --bs-form-invalid-color; radius: --bs-border-radius;
+ *   font: --bs-body-font-family.
+ *
+ * Dark mode follows `data-bs-theme="dark"` on <html>: Bootstrap switches its
+ * variables there, and the seeds read them. A `data-bs-theme` on an inner
+ * element is not followed (the seeds are resolved on <html>).
+ *
+ * The AnywhereUI stylesheet is in the `anywhere-ui` cascade layer, so this
+ * unlayered file wins over its named themes wherever it is loaded; set a seed
+ * after it to change one value.
+ */
+:root,
+:root[data-theme],
+:root[theme] {
+  --any-primary-50: color-mix(in srgb, var(--bs-primary) 8%, var(--bs-body-bg));
+  --any-primary-100: color-mix(in srgb, var(--bs-primary) 16%, var(--bs-body-bg));
+  --any-primary-200: color-mix(in srgb, var(--bs-primary) 30%, var(--bs-body-bg));
+  --any-primary-300: color-mix(in srgb, var(--bs-primary) 50%, var(--bs-body-bg));
+  --any-primary-400: color-mix(in srgb, var(--bs-primary) 75%, var(--bs-body-bg));
+  --any-primary-500: var(--bs-primary);
+  /* .btn-primary:hover and :active: Bootstrap's 15% and 20% shades */
+  --any-primary-600: color-mix(in srgb, var(--bs-primary) 85%, #000000);
+  --any-primary-700: color-mix(in srgb, var(--bs-primary) 80%, #000000);
+  --any-primary-800: color-mix(in srgb, var(--bs-primary) 60%, var(--bs-emphasis-color));
+  --any-primary-900: color-mix(in srgb, var(--bs-primary) 40%, var(--bs-emphasis-color));
+  --any-primary-950: color-mix(in srgb, var(--bs-primary) 25%, var(--bs-emphasis-color));
+  /* .btn-primary's text */
+  --any-primary-contrast: #ffffff;
+
+  /* from the page background (0) to the strongest foreground (950), in light
+     and in dark: Bootstrap's own variables switch with data-bs-theme */
+  --any-surface-0: var(--bs-body-bg);
+  --any-surface-50: var(--bs-tertiary-bg);
+  --any-surface-100: var(--bs-secondary-bg);
+  --any-surface-200: var(--bs-border-color);
+  --any-surface-300: color-mix(in srgb, var(--bs-body-color) 30%, var(--bs-body-bg));
+  --any-surface-400: color-mix(in srgb, var(--bs-body-color) 45%, var(--bs-body-bg));
+  --any-surface-500: color-mix(in srgb, var(--bs-body-color) 60%, var(--bs-body-bg));
+  --any-surface-600: color-mix(in srgb, var(--bs-body-color) 72%, var(--bs-body-bg));
+  --any-surface-700: color-mix(in srgb, var(--bs-body-color) 84%, var(--bs-body-bg));
+  --any-surface-800: color-mix(in srgb, var(--bs-body-color) 93%, var(--bs-body-bg));
+  --any-surface-900: var(--bs-body-color);
+  --any-surface-950: var(--bs-emphasis-color);
+
+  --any-text: var(--bs-body-color);
+  --any-text-emphasis: var(--bs-emphasis-color);
+  --any-text-muted: var(--bs-secondary-color);
+  --any-border: var(--bs-border-color);
+  --any-content-bg: var(--bs-body-bg);
+  /* .form-control and .form-select */
+  --any-field-bg: var(--bs-body-bg);
+  --any-field-border: var(--bs-border-color);
+  --any-highlight-bg: var(--bs-primary-bg-subtle);
+  --any-highlight-text: var(--bs-primary-text-emphasis);
+  --any-focus-color: color-mix(in srgb, var(--bs-primary) 25%, transparent);
+  --any-error: var(--bs-form-invalid-color, var(--bs-danger));
+  --any-radius: var(--bs-border-radius);
+  --any-font-family: var(--bs-body-font-family);
+}

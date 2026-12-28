@@ -12,6 +12,7 @@
  * - primary: --color-primary-50 ... 950 (indigo unless the app sets them);
  * - surfaces, text and borders: --color-surface-0 ... 950 (white and slate
  *   unless the app sets them);
+ * - errors: --color-red-600 (400 in dark);
  * - --radius-md and --font-sans;
  * - dark: the app's `dark` variant (prefers-color-scheme unless the app
  *   redefines it, for example `@custom-variant dark (&:where(.dark, .dark *));`).
@@ -85,6 +86,7 @@
   --any-highlight-bg: var(--color-primary-50);
   --any-highlight-text: var(--color-primary-700);
   --any-focus-color: var(--color-primary-200);
+  --any-error: var(--color-red-600);
   --any-radius: var(--radius-md);
   --any-font-family: var(--font-sans);
   color-scheme: light;
@@ -125,6 +127,7 @@
     --any-highlight-bg: color-mix(in srgb, var(--color-primary-400) 16%, transparent);
     --any-highlight-text: var(--color-primary-200);
     --any-focus-color: var(--color-primary-400);
+    --any-error: var(--color-red-400);
     color-scheme: dark;
   }
 }

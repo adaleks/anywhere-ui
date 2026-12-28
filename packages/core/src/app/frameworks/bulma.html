@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnywhereUI with Bulma 1.x</title>
+    <!--
+      The showcase's Bulma sample (#390), loaded in an iframe on /css-frameworks:
+      Bulma's own markup next to AnywhereUI components, with the bridge
+      @anywhere-ui/core/css/bulma.css.
+    -->
+    <script>
+      // before the first paint: the dark mode the showcase asks for (Bulma's
+      // data-theme; without it Bulma follows the system preference)
+      document.documentElement.setAttribute(
+        "data-theme",
+        new URLSearchParams(location.search).get("dark") === "1" ? "dark" : "light"
+      );
+    </script>
+    <link rel="stylesheet" href="bulma.min.css" />
+    <link rel="stylesheet" href="../../build/anywhere-ui.css" />
+    <link rel="stylesheet" href="../../css/bulma.css" />
+    <style>
+      /* the components fill their column, like .input and .select.is-fullwidth */
+      any-input-text,
+      any-dropdown {
+        display: block;
+      }
+      any-input-text::part(input),
+      any-dropdown::part(root) {
+        width: 100%;
+      }
+    </style>
+    <script type="module" src="../../build/anywhere-ui.esm.js"></script>
+  </head>
+  <body class="p-4">
+    <div class="is-flex is-flex-wrap-wrap is-align-items-center is-justify-content-space-between mb-5" style="gap: 0.75rem">
+      <h2 class="title is-6 m-0">Bulma 1.x and AnywhereUI</h2>
+      <label class="checkbox">
+        <input type="checkbox" id="dark-switch" />
+        data-theme="dark"
+      </label>
+    </div>
+    <div class="columns">
+      <section class="column" aria-labelledby="native-title">
+        <h3 id="native-title" class="subtitle is-6 has-text-grey mb-4">Bulma markup</h3>
+        <div class="field">
+          <div class="control"><input class="input" placeholder="Name" aria-label="Name" /></div>
+        </div>
+        <div class="field">
+          <div class="control">
+            <div class="select is-fullwidth">
+              <select aria-label="City">
+                <option selected>City</option>
+                <option>Belgrade</option>
+                <option>Novi Sad</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="checkbox"><input type="checkbox" checked /> I accept the terms</label>
+        </div>
+        <div class="buttons">
+          <button type="button" class="button is-primary">Create account</button>
+          <button type="button" class="button is-primary is-outlined">Cancel</button>
+        </div>
+      </section>
+      <section class="column" aria-labelledby="any-title">
+        <h3 id="any-title" class="subtitle is-6 has-text-grey mb-4">AnywhereUI components</h3>
+        <div class="field"><any-input-text placeholder="Name" aria-label="Name"></any-input-text></div>
+        <div class="field"><any-dropdown id="city" placeholder="City" aria-label="City"></any-dropdown></div>
+        <div class="field"><any-checkbox label="I accept the terms" checked></any-checkbox></div>
+        <div class="buttons">
+          <any-button id="save" label="Create account"></any-button>
+          <any-button label="Cancel" style-class="any-button-outlined"></any-button>
+        </div>
+      </section>
+    </div>
+    <p id="state" class="is-size-7 has-text-grey" aria-live="polite">Pick a city or press Create account.</p>
+
+    <script type="module">
+      import { runSample } from "./sample.js";
+
+      const root = document.documentElement;
+      await runSample({
+        setDark: (dark) => root.setAttribute("data-theme", dark ? "dark" : "light"),
+        isDark: () => root.getAttribute("data-theme") === "dark",
+      });
+    </script>
+  </body>
+</html>

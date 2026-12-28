@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnywhereUI with Bootstrap 5.3</title>
+    <!--
+      The showcase's Bootstrap sample (#390), loaded in an iframe on
+      /css-frameworks: Bootstrap's own markup next to AnywhereUI components, with
+      the bridge @anywhere-ui/core/css/bootstrap.css.
+    -->
+    <script>
+      // before the first paint: the dark mode the showcase asks for
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        new URLSearchParams(location.search).get("dark") === "1" ? "dark" : "light"
+      );
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <link rel="stylesheet" href="../../build/anywhere-ui.css" />
+    <link rel="stylesheet" href="../../css/bootstrap.css" />
+    <style>
+      /* the components fill their column, like .form-control and .form-select */
+      any-input-text,
+      any-dropdown {
+        display: block;
+      }
+      any-input-text::part(input),
+      any-dropdown::part(root) {
+        width: 100%;
+      }
+    </style>
+    <script type="module" src="../../build/anywhere-ui.esm.js"></script>
+  </head>
+  <body class="p-3 p-sm-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <h2 class="h6 m-0">Bootstrap 5.3 and AnywhereUI</h2>
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" role="switch" id="dark-switch" />
+        <label class="form-check-label" for="dark-switch">data-bs-theme="dark"</label>
+      </div>
+    </div>
+    <div class="row g-4">
+      <section class="col-sm-6" aria-labelledby="native-title">
+        <h3 id="native-title" class="h6 text-body-secondary mb-3">Bootstrap markup</h3>
+        <div class="vstack gap-3">
+          <input class="form-control" placeholder="Name" aria-label="Name" />
+          <select class="form-select" aria-label="City">
+            <option selected>City</option>
+            <option>Belgrade</option>
+            <option>Novi Sad</option>
+          </select>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="native-terms" checked />
+            <label class="form-check-label" for="native-terms">I accept the terms</label>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary">Create account</button>
+            <button type="button" class="btn btn-outline-primary">Cancel</button>
+          </div>
+        </div>
+      </section>
+      <section class="col-sm-6" aria-labelledby="any-title">
+        <h3 id="any-title" class="h6 text-body-secondary mb-3">AnywhereUI components</h3>
+        <div class="vstack gap-3">
+          <any-input-text placeholder="Name" aria-label="Name"></any-input-text>
+          <any-dropdown id="city" placeholder="City" aria-label="City"></any-dropdown>
+          <any-checkbox label="I accept the terms" checked></any-checkbox>
+          <div class="d-flex flex-wrap gap-2">
+            <any-button id="save" label="Create account"></any-button>
+            <any-button label="Cancel" style-class="any-button-outlined"></any-button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p id="state" class="small text-body-secondary mt-4 mb-0" aria-live="polite">Pick a city or press Create account.</p>
+
+    <script type="module">
+      import { runSample } from "./sample.js";
+
+      const root = document.documentElement;
+      await runSample({
+        setDark: (dark) => root.setAttribute("data-bs-theme", dark ? "dark" : "light"),
+        isDark: () => root.getAttribute("data-bs-theme") === "dark",
+      });
+    </script>
+  </body>
+</html>

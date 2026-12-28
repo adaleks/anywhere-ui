@@ -1,0 +1,105 @@
+/*
+ * AnywhereUI for Bulma 1.x (#390): a theme bridge, no JavaScript.
+ *
+ *   <link rel="stylesheet" href=".../bulma.min.css">
+ *   <link rel="stylesheet" href=".../@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css">
+ *   <link rel="stylesheet" href=".../@anywhere-ui/core/css/bulma.css">
+ *
+ * It sets the AnywhereUI seed tokens from Bulma's CSS variables, so every
+ * component follows the app's Bulma theme:
+ *
+ * - primary: --bulma-primary and --bulma-primary-invert (600 and 700 are the
+ *   hover and active lightness of .button.is-primary, from --bulma-primary-h,
+ *   -s, -l and the hover/active deltas);
+ * - surfaces: --bulma-scheme-main, -bis, -ter, --bulma-border-weak,
+ *   --bulma-border, --bulma-text-weak, --bulma-text, --bulma-text-strong and
+ *   --bulma-scheme-invert;
+ * - text: --bulma-text, --bulma-text-strong, --bulma-text-weak;
+ * - fields and borders: --bulma-scheme-main, --bulma-border;
+ * - selection: --bulma-primary over --bulma-scheme-main, with
+ *   --bulma-primary-on-scheme as its text;
+ * - errors: --bulma-danger; radius: --bulma-radius; font: --bulma-family-primary.
+ *
+ * Dark mode follows Bulma: the system preference, or `data-theme="dark"` /
+ * `class="theme-dark"` on <html> (`data-theme="light"` / `theme-light` force
+ * light). Bulma switches its variables there, and the seeds read them; a theme
+ * set on an inner element is not followed (the seeds are resolved on <html>).
+ *
+ * Bulma's `data-theme` is the attribute the AnywhereUI named themes use too.
+ * With this bridge no named theme is needed; to combine one with Bulma, set it
+ * with the `theme` attribute (<html theme="bootstrap4-light-blue">), which the
+ * AnywhereUI themes accept as well.
+ *
+ * The AnywhereUI stylesheet is in the `anywhere-ui` cascade layer, so this
+ * unlayered file wins over its named themes wherever it is loaded; set a seed
+ * after it to change one value.
+ */
+:root,
+:root[data-theme],
+:root[theme] {
+  --any-primary-50: color-mix(in srgb, var(--bulma-primary) 8%, var(--bulma-scheme-main));
+  --any-primary-100: color-mix(in srgb, var(--bulma-primary) 16%, var(--bulma-scheme-main));
+  --any-primary-200: color-mix(in srgb, var(--bulma-primary) 30%, var(--bulma-scheme-main));
+  --any-primary-300: color-mix(in srgb, var(--bulma-primary) 50%, var(--bulma-scheme-main));
+  --any-primary-400: color-mix(in srgb, var(--bulma-primary) 75%, var(--bulma-scheme-main));
+  --any-primary-500: var(--bulma-primary);
+  /* .button.is-primary:hover and :active */
+  --any-primary-600: hsl(
+    var(--bulma-primary-h),
+    var(--bulma-primary-s),
+    calc(var(--bulma-primary-l) + var(--bulma-hover-background-l-delta))
+  );
+  --any-primary-700: hsl(
+    var(--bulma-primary-h),
+    var(--bulma-primary-s),
+    calc(var(--bulma-primary-l) + var(--bulma-active-background-l-delta))
+  );
+  --any-primary-800: color-mix(in srgb, var(--bulma-primary) 60%, var(--bulma-scheme-invert));
+  --any-primary-900: color-mix(in srgb, var(--bulma-primary) 40%, var(--bulma-scheme-invert));
+  --any-primary-950: color-mix(in srgb, var(--bulma-primary) 25%, var(--bulma-scheme-invert));
+  /* .button.is-primary's text */
+  --any-primary-contrast: var(--bulma-primary-invert);
+
+  /* from the page background (0) to the strongest foreground (950), in light
+     and in dark: Bulma's own variables switch with its theme */
+  --any-surface-0: var(--bulma-scheme-main);
+  --any-surface-50: var(--bulma-scheme-main-bis);
+  --any-surface-100: var(--bulma-scheme-main-ter);
+  --any-surface-200: var(--bulma-border-weak);
+  --any-surface-300: var(--bulma-border);
+  --any-surface-400: color-mix(in srgb, var(--bulma-border) 50%, var(--bulma-text-weak));
+  --any-surface-500: var(--bulma-text-weak);
+  --any-surface-600: color-mix(in srgb, var(--bulma-text-weak) 50%, var(--bulma-text));
+  --any-surface-700: var(--bulma-text);
+  --any-surface-800: var(--bulma-text-strong);
+  --any-surface-900: color-mix(in srgb, var(--bulma-text-strong) 50%, var(--bulma-scheme-invert));
+  --any-surface-950: var(--bulma-scheme-invert);
+
+  --any-text: var(--bulma-text);
+  --any-text-emphasis: var(--bulma-text-strong);
+  --any-text-muted: var(--bulma-text-weak);
+  --any-border: var(--bulma-border);
+  --any-content-bg: var(--bulma-scheme-main);
+  /* .input and .select */
+  --any-field-bg: var(--bulma-scheme-main);
+  --any-field-border: var(--bulma-border);
+  --any-highlight-bg: color-mix(in srgb, var(--bulma-primary) 14%, var(--bulma-scheme-main));
+  --any-highlight-text: var(--bulma-primary-on-scheme);
+  --any-focus-color: color-mix(in srgb, var(--bulma-primary) 25%, transparent);
+  --any-error: var(--bulma-danger);
+  --any-radius: var(--bulma-radius);
+  --any-font-family: var(--bulma-family-primary);
+  /* Bulma does not set it: the native parts (scrollbars, the caret) follow */
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.theme-light) {
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"],
+:root.theme-dark {
+  color-scheme: dark;
+}

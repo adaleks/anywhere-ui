@@ -1475,7 +1475,7 @@ input-number-vertical .full-card > any-input-number {
   text-align: center;
 }
 
-.tailwind-guide .tailwind-sample {
+.framework-guide .framework-sample {
   display: block;
   width: 100%;
   min-height: 34rem;
@@ -1486,25 +1486,28 @@ input-number-vertical .full-card > any-input-number {
   opacity: 0;
   transition: opacity 0.15s ease-out;
 }
-.tailwind-guide .tailwind-sample.tailwind-sample-ready {
+.framework-guide .framework-sample.framework-sample-ready {
   opacity: 1;
 }
+.framework-guide .framework-sample[data-sample] {
+  min-height: 20rem;
+}
 @media (prefers-reduced-motion: reduce) {
-  .tailwind-guide .tailwind-sample {
+  .framework-guide .framework-sample {
     transition: none;
   }
 }
-.tailwind-guide .tailwind-utilities {
+.framework-guide .framework-table {
   overflow-x: auto;
   margin-bottom: 1rem;
 }
-.tailwind-guide .tailwind-utilities table {
+.framework-guide .framework-table table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
 }
-.tailwind-guide .tailwind-utilities th,
-.tailwind-guide .tailwind-utilities td {
+.framework-guide .framework-table th,
+.framework-guide .framework-table td {
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--surface-border);
   text-align: left;

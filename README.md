@@ -39,6 +39,8 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 - Theming through CSS variables and shadow parts: 8 color themes, light and dark modes
 - [Tailwind CSS](#tailwind-css) v4 and v3: a theme bridge, `any-*` utilities, a `part-<name>:` variant
   and Tailwind classes in Pass Through options
+- [Bootstrap and Bulma](#bootstrap-and-bulma) theme bridges: the components follow the framework's colors,
+  radius, font and dark mode
 - Pass Through (`pt`) and fully unstyled modes
 - Accessible, keyboard friendly and written in TypeScript
 - Small bindings for Angular, React, Vue and Svelte on top of the same core; React 19 apps can also use the
@@ -192,6 +194,19 @@ AnywhereUI tokens (`bg-any-primary`, `text-any-muted`, `rounded-any`, …) and a
 variant, and `adoptStyles()` brings your stylesheet into the components for Tailwind classes in Pass
 Through options. See the [core README](packages/core/README.md#tailwind-css) and the
 [Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-production/tailwind).
+
+## Bootstrap and Bulma
+
+Apps built with Bootstrap 5.3 or Bulma 1.x load one more stylesheet after the framework and AnywhereUI,
+and the components follow the framework's theme and dark mode:
+
+```css
+@import "@anywhere-ui/core/css/bootstrap.css"; /* or */
+@import "@anywhere-ui/core/css/bulma.css";
+```
+
+See the [core README](packages/core/README.md#bootstrap-and-bulma) and the
+[CSS frameworks page](https://adaleks.github.io/anywhere-ui-showcase-production/css-frameworks).
 
 ## Mobile mode
 

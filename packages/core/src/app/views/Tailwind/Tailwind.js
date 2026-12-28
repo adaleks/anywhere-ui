@@ -36,7 +36,7 @@ export default class extends AbstractView {
     // follows the showcase theme (?showcase=1) and paints in its dark mode from
     // the start (?dark=1); it stays hidden until it has the theme's colors.
     frame.src = appUrl(`app/tailwind/sample.html?showcase=1${showcaseIsDark() ? "&dark=1" : ""}`);
-    const reveal = () => frame.classList.add("tailwind-sample-ready");
+    const reveal = () => frame.classList.add("framework-sample-ready");
     // the sample never answered (a script error): show it anyway
     const fallback = window.setTimeout(reveal, 4000);
     const sendTheme = () => frame.contentWindow?.postMessage(showcaseTheme(), location.origin);
