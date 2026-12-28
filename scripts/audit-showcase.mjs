@@ -10,6 +10,7 @@ import { SECTIONS } from "../packages/examples/shared/sections.js";
 import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
 import { RELEASE_HIGHLIGHTS, compareVersions } from "../packages/core/src/app/data/release-notes.js";
+import { CHANGE_TYPES, DEPRECATION_CHANGES, PAGE_CHANGES } from "../packages/core/src/app/data/changes.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -186,6 +187,45 @@ for (const release of RELEASE_HIGHLIGHTS) {
       if (!highlight.media.alt) problems.push(`release notes ${release.version}: "${highlight.title}" image needs alt text`);
     }
   }
+}
+
+// What changed (#407, src/app/data/changes.js): every entry needs a page with a sidebar link
+// (its badge) and a place that lists it: a component page (app-doc does it) or a view with a
+// `data-page-changes` placeholder. Deprecations come from deprecated-api.js, one entry per
+// component and kind, so they cannot be missing; they need a component page.
+const views = new Map(
+  [...app.matchAll(/import (\w+) from "\.\/views\/([^"]+)\.js";/g)].map(([, name, file]) => [name, file])
+);
+const routeViews = new Map([...app.matchAll(/path: "([^"]+)",\s*view: (\w+)/g)].map(([, route, view]) => [route, views.get(view)]));
+const componentPaths = new Set(COMPONENTS.map((component) => component.path));
+const listsChanges = (route) => {
+  if (componentPaths.has(route)) return true;
+  const view = routeViews.get(route);
+  if (!view) return false;
+  return [".js", ".html"].some((ext) => {
+    const file = `packages/core/src/app/views/${view}${ext}`;
+    return existsSync(join(root, file)) && read(file).includes("data-page-changes");
+  });
+};
+for (const change of [...PAGE_CHANGES, ...DEPRECATION_CHANGES]) {
+  const where = `changes.js ${change.path} (${change.type} ${change.version})`;
+  if (!routeViews.has(change.path)) problems.push(`${where}: no route ${change.path} in App.js`);
+  else if (!sidebar.includes(`href="${change.path}"`)) problems.push(`${where}: no sidebar link to show the badge`);
+  else if (!listsChanges(change.path)) {
+    problems.push(`${where}: the page does not list its changes (add <div data-page-changes></div> to the view)`);
+  }
+  if (!CHANGE_TYPES[change.type]) problems.push(`${where}: unknown type`);
+  if (!/^\d+\.\d+\.\d+$/.test(change.version)) problems.push(`${where}: the version must be x.y.z`);
+  if (!change.text?.trim()) problems.push(`${where}: the text is empty`);
+  if (!Number.isInteger(change.issue)) problems.push(`${where}: needs the issue number`);
+}
+for (const change of PAGE_CHANGES) {
+  if (change.type === "deprecated") {
+    problems.push(`changes.js ${change.path}: deprecations come from deprecated-api.js, not PAGE_CHANGES`);
+  }
+}
+for (const change of DEPRECATION_CHANGES) {
+  if (!componentPaths.has(change.path)) problems.push(`deprecated-api.js: ${change.path} is not a component page`);
 }
 
 // The Tailwind CSS guide (/tailwind): its sample page loads the compiled, tracked

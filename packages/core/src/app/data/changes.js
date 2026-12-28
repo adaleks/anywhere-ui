@@ -1,0 +1,188 @@
+// What changed on a showcase page (#407). The sidebar and the /components cards show a
+// badge (New, Updated, Breaking), a page lists its changes under the header and the release
+// notes list the deprecations and breaking changes of a version. Deprecations get no badge:
+// nothing breaks yet and most components have one, so they are listed on the page only.
+//
+// Entries stay as history. The showcase shows those of the latest release and of the next
+// one: the version in packages/core/package.json (the footer's #any-ui-version) and anything
+// newer. A badge therefore disappears on its own one release later; there is nothing to
+// clean up. A change that is not released yet is marked as upcoming.
+//
+// Add an entry for a new component or guide page (`new`), a feature or behaviour change a
+// reader of the page should notice (`updated`) and a removed or changed public API
+// (`breaking`). Deprecations are not listed here: they come from deprecated-api.js, the
+// names the components still accept until 1.0.0. `npm run audit:showcase` checks the
+// routes, types, versions and issues.
+
+import {
+  DEPRECATED_EVENTS,
+  DEPRECATED_MEMBERS,
+  DEPRECATED_PARTS,
+  DEPRECATED_SINCE,
+  DEPRECATION_ISSUES,
+} from "./deprecated-api.js";
+import { compareVersions } from "./release-notes.js";
+
+/** The change types; `label` is the badge, `heading` titles the list of a page. */
+export const CHANGE_TYPES = {
+  breaking: { label: "Breaking", heading: "Breaking changes", icon: "fa-solid:exclamation-triangle" },
+  deprecated: { label: "Deprecations", heading: "Deprecations", icon: "fa-solid:history" },
+  new: { label: "New", heading: "New", icon: "fa-solid:star" },
+  updated: { label: "Updated", heading: "Updated", icon: "fa-solid:sync-alt" },
+};
+
+/** A page shows one badge: the first of these types it has (deprecations are listed, not badged). */
+export const BADGE_PRIORITY = ["breaking", "new", "updated"];
+
+/** The order of a page's list. */
+const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
+
+export const PAGE_CHANGES = [
+  // 0.13.0
+  {
+    path: "/password",
+    version: "0.13.0",
+    type: "new",
+    text: "A masked input with a show/hide button and a strength meter, form-associated like the other inputs.",
+    issue: 391,
+  },
+  {
+    path: "/tailwind",
+    version: "0.13.0",
+    type: "new",
+    text: "The Tailwind CSS v4 theme bridge and v3 plugin, the `any-*` utilities and the `part-*` variants for Pass Through classes.",
+    issue: 389,
+  },
+  {
+    path: "/css-frameworks",
+    version: "0.13.0",
+    type: "new",
+    text: "Theme bridges that make the components follow Bootstrap 5.3 and Bulma 1.x, dark mode included.",
+    issue: 390,
+  },
+  {
+    path: "/theming",
+    version: "0.13.0",
+    type: "updated",
+    text: "Public seed tokens (`--any-primary-*`, `--any-surface-*`, `--any-radius`, …) that every theme sets and the component tokens derive from.",
+    issue: 388,
+  },
+  {
+    path: "/pass-through",
+    version: "0.13.0",
+    type: "updated",
+    text: "The component styles are in the `anywhere-ui` cascade layer, so a Pass Through class wins over the component's look whatever its specificity.",
+    issue: 389,
+  },
+  {
+    path: "/input-text",
+    version: "0.13.0",
+    type: "updated",
+    text: "The input is in the shadow DOM: style it through the `input` and `wrapper` parts. A `<label for>` and constraint validation keep working.",
+    issue: 340,
+  },
+  {
+    path: "/input-number",
+    version: "0.13.0",
+    type: "updated",
+    text: "The input is in the shadow DOM: style it through the forwarded `input` and `wrapper` parts. The form gets the number, not the formatted text.",
+    issue: 340,
+  },
+  {
+    path: "/textarea",
+    version: "0.13.0",
+    type: "updated",
+    text: "The textarea is in the shadow DOM: style it through the `textarea` and `wrapper` parts. A `<label for>` and constraint validation keep working.",
+    issue: 340,
+  },
+  {
+    path: "/date-picker",
+    version: "0.13.0",
+    type: "updated",
+    text: "Form-associated: a form submits the date as `YYYY-MM-DD` (a range as `start,end`) under `name`.",
+    issue: 395,
+  },
+  {
+    path: "/listbox",
+    version: "0.13.0",
+    type: "updated",
+    text: "`required`, `invalid` and `helperText` like the other form controls.",
+    issue: 395,
+  },
+  {
+    path: "/radio-button",
+    version: "0.13.0",
+    type: "updated",
+    text: "RadioGroup takes `disabled`, `required`, `invalid` and `helperText` for all its radios; RadioButton gets `readonly`.",
+    issue: 395,
+  },
+];
+
+/** Component folders whose showcase route is not `/<folder>`. */
+const ROUTES = { "input-textarea": "/textarea" };
+export const componentRoute = (name) => ROUTES[name] ?? `/${name}`;
+
+const DEPRECATED_KINDS = [
+  { names: DEPRECATED_EVENTS, issue: DEPRECATION_ISSUES.events, one: "An event", many: "events", label: "Events" },
+  { names: DEPRECATED_PARTS, issue: DEPRECATION_ISSUES.parts, one: "A CSS part", many: "CSS parts", label: "CSS parts" },
+  { names: DEPRECATED_MEMBERS, issue: DEPRECATION_ISSUES.members, one: "A prop or method", many: "props and methods", label: "Props and methods" },
+];
+
+/** The deprecated names as entries, one per component and kind, with the renames in `names`. */
+export const DEPRECATION_CHANGES = DEPRECATED_KINDS.flatMap(({ names, issue, one, many, label }) =>
+  Object.entries(names).map(([component, renames]) => {
+    const count = Object.keys(renames).length;
+    return {
+      path: componentRoute(component),
+      version: DEPRECATED_SINCE,
+      type: "deprecated",
+      text: `${count === 1 ? `${one} was` : `${count} ${many} were`} renamed. The old ${
+        count === 1 ? "name keeps" : "names keep"
+      } working until 1.0.0; use the new ${count === 1 ? "one" : "ones"}.`,
+      issue,
+      kind: label,
+      names: Object.entries(renames).map(([from, to]) => ({ from, to })),
+    };
+  })
+);
+
+export const ALL_CHANGES = [...PAGE_CHANGES, ...DEPRECATION_CHANGES];
+
+/** "0.13.2" → "0.13.0": the release line a version belongs to. */
+const releaseLine = (version) => version.split(".").slice(0, 2).concat("0").join(".");
+
+/** a >= b, for "x.y.z" versions. */
+const atLeast = (a, b) => compareVersions(a, b) <= 0;
+
+/**
+ * The changes to show: those of the release line of `released` and newer. Without a
+ * released version (a page without the showcase footer) all of them.
+ */
+export const visibleChanges = (released, changes = ALL_CHANGES) =>
+  released ? changes.filter((change) => atLeast(change.version, releaseLine(released))) : changes;
+
+/** True when `version` is newer than the released one: the change is upcoming. */
+export const isUpcoming = (version, released) => Boolean(released) && compareVersions(version, released) < 0;
+
+/** The visible changes of a route, newest version first, in BADGE_PRIORITY order. */
+export const changesFor = (path, released, changes = ALL_CHANGES) =>
+  visibleChanges(released, changes)
+    .filter((change) => change.path === path)
+    .sort(
+      (a, b) =>
+        compareVersions(a.version, b.version) ||
+        LIST_ORDER.indexOf(a.type) - LIST_ORDER.indexOf(b.type)
+    );
+
+/** The badge of a route: `{ type, label, version, upcoming }`, or null. */
+export const badgeFor = (path, released, changes = ALL_CHANGES) => {
+  const list = changesFor(path, released, changes);
+  const type = BADGE_PRIORITY.find((candidate) => list.some((change) => change.type === candidate));
+  if (!type) return null;
+  const version = list.find((change) => change.type === type).version;
+  return { type, label: CHANGE_TYPES[type].label, version, upcoming: isUpcoming(version, released) };
+};
+
+/** The released version the footer shows (packages/core/package.json), or "" outside the showcase. */
+export const releasedVersion = () =>
+  (typeof document !== "undefined" && document.getElementById("any-ui-version")?.textContent.trim()) || "";

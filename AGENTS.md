@@ -155,6 +155,19 @@ This also applies to small or generated changes (changelog refreshes, version bu
   `src/assets/images/release-notes/<name>-light.webp` / `-dark.webp` (1600×1000, showcase-only, not
   in the npm package). The home page's "New in" strip shows the first four highlights of the newest
   curated version. `app-doc/test/release-notes.spec.ts` covers these cases.
+- **What changed** (#407): `src/app/data/changes.js` lists, per showcase route, the changes a reader
+  of the page should notice (`{ path, version, type, text, issue }`, `type` `new`, `updated` or
+  `breaking`); the deprecations come from `src/app/data/deprecated-api.js` (the list the audits
+  read through `scripts/deprecated-api.mjs`), one entry per component and kind. The sidebar and the
+  `/components` cards show one badge (Breaking, New, Updated; deprecations are listed, not badged),
+  a component page lists its changes under the header (`app-doc`), a guide page in its
+  `<div data-page-changes></div>` and the release notes add "Deprecations and breaking changes" per
+  version (`app/page-changes.js`). Only the release line of the footer version
+  (`packages/core/package.json`) and newer ones show, newer ones as upcoming, so entries stay as
+  history and the badges expire on their own one release later. Add a `new` entry with a new
+  component or guide page and an `updated` one for a feature its page should point out;
+  `npm run audit:showcase` checks the routes, sidebar links, types, versions, issues and that the
+  page lists its changes. `app-doc/test/page-changes.spec.ts` and `page-changes.e2e.ts` cover it.
 - `0.12.0` is released (tag `v0.12.0`, all packages on npm `latest`). The next release is `0.13.0`,
   the 1.0 release candidate (milestone 0.13.0: new names land with the old ones deprecated); `1.0.0`
   then freezes the API, removes the deprecated names and makes `deviceMode: "auto"` the default.
@@ -199,7 +212,7 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   Pass Through sections (`part={classNames("item", sections.item.part)}`; a state adds a part next to
   the section's, such as `boxChecked` or `rootFocused`, and a forwarded part keeps the child's name:
   `exportparts="ink"`) and listed with `@part` in the class JSDoc. The older `any-*` aliases listed in
-  `scripts/deprecated-api.mjs` are rendered until 1.0.0 and documented as "Deprecated: use `<name>`";
+  `src/app/data/deprecated-api.js` are rendered until 1.0.0 and documented as "Deprecated: use `<name>`";
   `npm run audit:pt` and `audit:api` fail on any other `any-*` part or an undocumented one. Every
   documented part must be rendered, which `npm run audit:pt` checks, and the JSDoc must sit directly above `@Component` (a helper
   between them takes the comment, and the readme, `docs.json` and API tables lose the
@@ -210,7 +223,7 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `getNativeElement()`, and every component has `anyStyle`, `styleClass`, `pt`, `unstyled`,
   `externalStyles` and `deviceMode` (`npm run audit:api` checks them). A rename keeps the old member
   until the next major: it forwards to the new one, carries `@deprecated` and is listed in
-  `DEPRECATED_MEMBERS` of `scripts/deprecated-api.mjs`.
+  `DEPRECATED_MEMBERS` of `src/app/data/deprecated-api.js`.
 - Never name a component method or prop after an `HTMLElement`/`Object` member (`remove`, `focus`,
   `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced
   `Element.remove()` and the vdom could no longer unmount the element. This covers private fields
@@ -331,7 +344,7 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   from `utils/events.ts` in `componentDidLoad`, so their events stay inside it (a DataTable reports
   one `pageChange`, not also its Paginator's); a new event name goes into `COMPONENT_EVENTS` there.
   A rename keeps the old name until the next major: emit both with `emitRenamed()`, mark the old
-  one `@deprecated` and list it in `DEPRECATED_EVENTS` of `scripts/deprecated-api.mjs`, the only place
+  one `@deprecated` and list it in `DEPRECATED_EVENTS` of `src/app/data/deprecated-api.js`, the only place
   that may break the convention (`npm run audit:api` checks names, `composed`, details, the alias
   and the list). Vue `v-model` mappings live in `vueComponentModels` in `stencil.config.ts` and
   must match the emitted event name (`valueChange`) and target prop (`value` / `checked`).

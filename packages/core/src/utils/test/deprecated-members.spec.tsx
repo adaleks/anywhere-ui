@@ -10,7 +10,7 @@ import "../../components/multiselect/multiselect";
 
 /**
  * #394: the renamed props and methods keep their old names until 1.0.0. The old member
- * forwards to the new one (scripts/deprecated-api.mjs lists them; audit:api checks the
+ * forwards to the new one (src/app/data/deprecated-api.js lists them; audit:api checks the
  * @deprecated tag and that the new member exists).
  */
 describe("deprecated members (#394)", () => {

@@ -4,6 +4,7 @@ import { PASS_THROUGH_SECTIONS } from "../../../../app/data/pass-through-section
 import { PT_DEMOS } from "../../../../app/data/pt-demos";
 import { MOBILE_SUPPORT } from "../../../../app/data/mobile-support";
 import { getRoutePath } from "../../../../app/navigation.js";
+import { pageChangesHtml } from "../../../../app/page-changes.js";
 
 @Component({
   tag: "app-doc",
@@ -62,6 +63,8 @@ export class AppDoc {
       ? (PASS_THROUGH_SECTIONS as any)[tag]
       : undefined;
     const ptDemo = tag ? (PT_DEMOS as any)[tag] : undefined;
+    // what changed in the latest and the next release (#407)
+    const changes = pageChangesHtml(this.route);
 
     return (
       <Host>
@@ -141,6 +144,7 @@ export class AppDoc {
                       </div>
                     </div>
                   </div>
+                  {changes && <div class="doc-changes" innerHTML={changes}></div>}
                 </div>
                 <app-docsection docs={this.docs}></app-docsection>
               </div>

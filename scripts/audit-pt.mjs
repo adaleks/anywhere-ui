@@ -97,7 +97,7 @@ for (const name of readdirSync(COMPONENTS)) {
     }
   }
   // Parts are named after the PT sections (#382): an any-* part is one of the deprecated
-  // aliases (scripts/deprecated-api.mjs), never a new one.
+  // aliases (src/app/data/deprecated-api.js), never a new one.
   for (const part of rendered) {
     if (part.startsWith("any-") && !DEPRECATED_PARTS[name]?.[part]) {
       problems.push(`${name}.tsx: renders the part ${part}: name parts after the Pass Through sections, any-* names are deprecated aliases`);
