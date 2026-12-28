@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import { appTest as test } from "../../../../../utils/test/playwright";
+import { RELEASE_HIGHLIGHTS } from "../../../../../app/data/release-notes.js";
 
 // Showcase release notes page and the home "New in" strip (dev server, desktop project).
 
@@ -118,6 +119,11 @@ test.describe("release notes", () => {
     const cards = page.locator("#landing-news .landing-news__card");
     await expect(cards).toHaveCount(4);
     await expect(page.locator(".landing-eyebrow--link")).toHaveAttribute("href", /release-notes$/);
+    // the hero's link names the newest curated release, like the strip
+    const latest = RELEASE_HIGHLIGHTS[0];
+    await expect(page.locator("#landing-eyebrow-version")).toHaveText(`New in ${latest.version.replace(/\.0$/, "")}`);
+    await expect(page.locator("#landing-eyebrow-title")).toHaveText(latest.title);
+    await expect(page.locator("#landing-news-version")).toHaveText(latest.version.replace(/\.0$/, ""));
     await page.locator(".landing-news__head a").click();
     await expect(page).toHaveURL(/\/release-notes$/);
     await expect(page.locator(".rn-release").first()).toBeVisible();

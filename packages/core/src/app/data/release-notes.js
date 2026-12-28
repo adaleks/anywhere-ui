@@ -5,7 +5,7 @@
 // release lives here, newest first; `npm run audit:showcase` fails when the
 // version in packages/core/package.json has no entry. Images are in
 // assets/images/release-notes as `<image>-light.webp` and `<image>-dark.webp`;
-// `media.type` "ssr" and "forms" are drawn in HTML.
+// `media.type` "ssr", "forms" and "migrate" are drawn in HTML.
 
 /** Sorts "x.y.z" versions newest first. */
 export const compareVersions = (a, b) => {
@@ -18,6 +18,47 @@ export const compareVersions = (a, b) => {
 };
 
 export const RELEASE_HIGHLIGHTS = [
+  {
+    version: "0.13.0",
+    title: "The 1.0 release candidate",
+    summary:
+      "One naming convention across every component, with the old names still working until 1.0, a guide and a codemod to move to the new ones, and first-class Tailwind CSS, Bootstrap and Bulma support.",
+    highlights: [
+      {
+        icon: "fa-solid:magic",
+        title: "Move to the 1.0 names in one command",
+        text: "Events are named `<prop>Change` and `aOn<Action>`, surfaces have `open()` and `close()`, CSS parts follow the Pass Through sections. `npx @anywhere-ui/migrate` rewrites the old names in HTML, React, Vue, Angular, Svelte and CSS files, and `ng update @anywhere-ui/angular` runs it for you.",
+        link: { label: "Migrating to 1.0", href: "migration" },
+        media: { type: "migrate" },
+      },
+      {
+        icon: "fa-brands:css3-alt",
+        title: "Tailwind CSS, Bootstrap and Bulma",
+        text: "Public seed tokens and cascade layers let a CSS framework theme every component: a Tailwind v4 bridge and v3 plugin with `part-*` variants, and Bootstrap 5.3 and Bulma 1.x bridges that follow their dark mode.",
+        link: { label: "Tailwind CSS", href: "tailwind" },
+        media: { type: "image", image: "css-frameworks", alt: "A Bootstrap page with AnywhereUI components next to the native Bootstrap controls" },
+      },
+      {
+        icon: "fa-solid:key",
+        title: "Password",
+        text: "A password field with a strength meter, a show/hide toggle, locale texts and native form submission, in the shared input skin.",
+        link: { label: "Password", href: "password" },
+        media: { type: "image", image: "password", alt: "Password with its strength meter open" },
+      },
+      {
+        icon: "fa-solid:clone",
+        title: "Inputs in Shadow DOM",
+        text: "InputText, InputNumber and InputTextarea render their field in a shadow root, hand its validation to the form and hydrate with slotted children in every framework; DatePicker is form-associated too.",
+        link: { label: "InputText", href: "input-text" },
+      },
+      {
+        icon: "fa-solid:bell",
+        title: "What changed, on every page",
+        text: "The sidebar and the component cards mark what is new, updated or breaking, and each page lists its changes and deprecations with a link to the migration steps.",
+        link: { label: "Components", href: "components" },
+      },
+    ],
+  },
   {
     version: "0.12.0",
     title: "Mobile everywhere, rendered on the server",

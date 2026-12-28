@@ -143,8 +143,14 @@ export default class extends AbstractView {
       .filter((release) => release.highlights?.length)
       .sort((a, b) => compareVersions(a.version, b.version))[0];
     if (!host || !latest?.highlights) return;
+    // the strip's heading and the hero's link name the same release
+    const line = latest.version.replace(/\.0$/, "");
     const versionLabel = document.querySelector("#landing-news-version");
-    if (versionLabel) versionLabel.textContent = latest.version.replace(/\.0$/, "");
+    if (versionLabel) versionLabel.textContent = line;
+    const eyebrowVersion = document.querySelector("#landing-eyebrow-version");
+    if (eyebrowVersion) eyebrowVersion.textContent = `New in ${line}`;
+    const eyebrowTitle = document.querySelector("#landing-eyebrow-title");
+    if (eyebrowTitle) eyebrowTitle.textContent = latest.title;
     host.innerHTML = latest.highlights
       .slice(0, 4)
       .map(

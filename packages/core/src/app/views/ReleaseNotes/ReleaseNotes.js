@@ -148,11 +148,27 @@ const formsMedia = () => `
 <span class="rn-code__dim">// name=Ada · city=BEG · stack=react,svelte</span></code></pre>
   </figure>`;
 
+const migrateMedia = () => `
+  <figure class="rn-media rn-media--migrate" aria-label="npx @anywhere-ui/migrate renaming deprecated names in an Angular template">
+    <pre class="rn-code"><code><span class="rn-code__dim">$</span> npx @anywhere-ui/migrate --dry-run
+src/app/orders.component.html: 3 renames
+  <span class="rn-code__dim">2</span>  <span class="rn-code__del">- &lt;any-confirm-dialog (accept)="remove()"&gt;</span>
+     <span class="rn-code__add">+ &lt;any-confirm-dialog (aOnAccept)="remove()"&gt;</span>
+  <span class="rn-code__dim">5</span>  <span class="rn-code__del">- (editInit)="onEditInit($event)"</span>
+     <span class="rn-code__add">+ (aOnEditInit)="onEditInit($event)"</span>
+  <span class="rn-code__dim">9</span>  <span class="rn-code__del">- &lt;any-input-number [anyAriaRequired]="true"&gt;</span>
+     <span class="rn-code__add">+ &lt;any-input-number [required]="true"&gt;</span>
+
+<span class="rn-code__dim">Would rename 3 names in 1 file.</span></code></pre>
+    <figcaption>The old names keep working until 1.0; the codemod moves an app in one step.</figcaption>
+  </figure>`;
+
 const renderMedia = (media) => {
   if (!media) return "";
   if (media.type === "image") return imageMedia(media);
   if (media.type === "ssr") return ssrMedia();
   if (media.type === "forms") return formsMedia();
+  if (media.type === "migrate") return migrateMedia();
   return "";
 };
 
