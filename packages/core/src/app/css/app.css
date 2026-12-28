@@ -3329,6 +3329,12 @@ body.landing-page .landing-topbar-actions {
 .rn-code__dim {
   color: #7a7f99;
 }
+.rn-code__del {
+  color: #ff8a8a;
+}
+.rn-code__add {
+  color: #8fe3a6;
+}
 
 .rn-changes {
   margin-top: 1.5rem;

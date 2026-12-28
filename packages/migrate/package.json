@@ -1,6 +1,6 @@
 {
   "name": "@anywhere-ui/migrate",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Codemod that moves an app to the current AnywhereUI names: renamed events, CSS parts, props and methods, in HTML, JavaScript, TypeScript, React, Vue, Angular, Svelte and CSS files.",
   "license": "MIT",
   "keywords": [
