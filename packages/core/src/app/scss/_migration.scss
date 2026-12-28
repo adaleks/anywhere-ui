@@ -1,0 +1,92 @@
+/*
+ * The "Migrating to 1.0" guide (/migration, #384): the rename tables (app/migration-guide.js),
+ * the framework switch above the events table, and the link to it on Get Started.
+ */
+.migration-guide {
+  .migration-steps {
+    padding-left: 1.4rem;
+
+    li + li {
+      margin-top: 0.4rem;
+    }
+  }
+
+  .migration-syntax {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0 0 1rem;
+    color: var(--text-color-secondary);
+    font-size: 0.9rem;
+
+    any-select-button {
+      max-width: 100%;
+    }
+  }
+
+  .migration-table {
+    caption {
+      padding: 0 0 0.5rem;
+      color: var(--text-color-secondary);
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    thead th {
+      color: var(--text-color-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody th {
+      font-weight: 600;
+      white-space: nowrap;
+
+      a {
+        color: var(--primaryTextOnSurface);
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    // a name stays on one line: a narrow screen scrolls the table, not the page
+    td code {
+      white-space: nowrap;
+    }
+
+    // the name that 1.0.0 removes
+    .migration-old {
+      color: var(--text-color-secondary);
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in srgb, var(--any-error, #e4677e) 70%, transparent);
+    }
+
+    td:last-child {
+      min-width: 16rem;
+      color: var(--text-color-secondary);
+    }
+  }
+
+  pre {
+    margin: 0 0 1rem;
+  }
+}
+
+.get-started-upgrade {
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--any-primary-500) 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--any-primary-500) 7%, transparent);
+
+  a {
+    color: var(--primaryTextOnSurface);
+    font-weight: 600;
+  }
+}

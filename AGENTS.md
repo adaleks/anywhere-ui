@@ -168,6 +168,16 @@ This also applies to small or generated changes (changelog refreshes, version bu
   component or guide page and an `updated` one for a feature its page should point out;
   `npm run audit:showcase` checks the routes, sidebar links, types, versions, issues and that the
   page lists its changes. `app-doc/test/page-changes.spec.ts` and `page-changes.e2e.ts` cover it.
+- **Migrating to 1.0** (#384): the guide `/migration` (`src/app/views/Migration/`) renders its rename
+  tables from `deprecated-api.js` (`app/migration-guide.js`), so a rename listed there shows in the
+  guide on its own, with the event names in each framework's syntax. `src/app/data/migration.js`
+  adds only what a table cannot derive: a note on a rename and which members are methods. Get
+  Started, the deprecations of a page ("How to migrate", the `anchor` of `DEPRECATION_CHANGES`) and
+  the release notes link to it; the core README's "Migrating to 1.0" section has the steps.
+  `npm run audit:showcase` fails when a note names no rename, `MEMBER_METHODS` disagrees with
+  `docs.json`, the page lacks a kind's section or table, or a rename is missing from the core
+  README's tables. 1.0.0 (#386) turns the guide from a draft into the final one.
+  `app-doc/test/migration.spec.ts` and `migration.e2e.ts` cover it.
 - `0.12.0` is released (tag `v0.12.0`, all packages on npm `latest`). The next release is `0.13.0`,
   the 1.0 release candidate (milestone 0.13.0: new names land with the old ones deprecated); `1.0.0`
   then freezes the API, removes the deprecated names and makes `deviceMode: "auto"` the default.

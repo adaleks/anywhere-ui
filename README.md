@@ -242,6 +242,14 @@ before JavaScript runs and hydrates without a mismatch. Each binding ships the i
 | Angular SSR | `provideAnywhereUIServerRendering()` from `@anywhere-ui/angular/ssr` ([Angular README](packages/angular/README.md)) |
 | SvelteKit   | `export { handleAnywhereUI as handle } from "@anywhere-ui/svelte/kit"` ([Svelte README](packages/svelte/README.md)) |
 
+## Migrating to 1.0
+
+0.13.0 is the 1.0 release candidate: renamed events, CSS parts, props and methods keep their old names
+next to the new ones until 1.0.0, which removes them and makes `deviceMode: "auto"` the default. The
+[Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration) lists
+every rename and the other changes from 0.12; the
+[core README](packages/core/README.md#migrating-to-10) has the steps.
+
 ## Components
 
 `AutoComplete` · `Checkbox` · `Dropdown` · `InputSwitch` · `InputText` · `InputTextarea` · `InputNumber` · `Password` ·
