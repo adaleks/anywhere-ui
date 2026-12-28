@@ -55,6 +55,7 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 | **React**   | [`@anywhere-ui/react`](https://www.npmjs.com/package/@anywhere-ui/react)     | [![version](https://img.shields.io/npm/v/@anywhere-ui/react/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/react)     | [`README.md`](packages/react/README.md)   |
 | **Vue**     | [`@anywhere-ui/vue`](https://www.npmjs.com/package/@anywhere-ui/vue)         | [![version](https://img.shields.io/npm/v/@anywhere-ui/vue/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/vue)         | [`README.md`](packages/vue/README.md)     |
 | **Svelte**  | [`@anywhere-ui/svelte`](https://www.npmjs.com/package/@anywhere-ui/svelte)   | [![version](https://img.shields.io/npm/v/@anywhere-ui/svelte/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/svelte)   | [`README.md`](packages/svelte/README.md)  |
+| **Migrate** | [`@anywhere-ui/migrate`](https://www.npmjs.com/package/@anywhere-ui/migrate) | [![version](https://img.shields.io/npm/v/@anywhere-ui/migrate/latest.svg)](https://www.npmjs.com/package/@anywhere-ui/migrate) | [`README.md`](packages/migrate/README.md) |
 
 ## Quick start
 
@@ -248,7 +249,14 @@ before JavaScript runs and hydrates without a mismatch. Each binding ships the i
 next to the new ones until 1.0.0, which removes them and makes `deviceMode: "auto"` the default. The
 [Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration) lists
 every rename and the other changes from 0.12; the
-[core README](packages/core/README.md#migrating-to-10) has the steps.
+[core README](packages/core/README.md#migrating-to-10) has the steps. A codemod rewrites the renames
+in your files, in every framework's syntax, and lists what needs a hand
+([`@anywhere-ui/migrate`](packages/migrate/README.md)):
+
+```sh
+npx @anywhere-ui/migrate --dry-run   # then without --dry-run to write the changes
+ng update @anywhere-ui/angular       # Angular: runs it as the 0.13.0 migration
+```
 
 ## Components
 

@@ -132,6 +132,9 @@ jobs:
       - name: Audit published package contents
         run: npm run audit:packages
 
+      - name: Migration codemod audit
+        run: npm run audit:migrate
+
       - name: Build framework examples
         run: npm run build.examples.site
 

@@ -18,8 +18,9 @@
       <code>@deprecated</code> in the types, so TypeScript editors strike it through.
     </li>
     <li>
-      <strong>Replace the renamed names</strong>: the <a href="#events">events</a>, the
-      <a href="#parts">CSS parts</a> and the <a href="#members">props and methods</a>.
+      <strong>Replace the renamed names</strong>: the <a href="#codemod">codemod</a> rewrites the
+      <a href="#events">events</a>, the <a href="#parts">CSS parts</a> and the
+      <a href="#members">props and methods</a> in your files and lists the rest.
     </li>
     <li>
       <strong>Style the inputs through their parts</strong>: InputText, InputNumber and InputTextarea
@@ -34,6 +35,27 @@
     </li>
     <li><strong>Update to 1.0.0</strong> once the editor shows no deprecated name and the checks above are done.</li>
   </ol>
+
+  <h2 id="codemod">Automatic migration</h2>
+  <p>
+    <code>@anywhere-ui/migrate</code> (<a href="https://github.com/adaleks/anywhere-ui/issues/410" target="_blank" rel="noopener">#410</a>)
+    rewrites every rename below in your HTML, JavaScript, TypeScript, React, Vue, Angular, Svelte and
+    CSS files, in the syntax of each: <code>(rowClick)</code> becomes <code>(aOnRowClick)</code>,
+    <code>@row-click</code> becomes <code>@a-on-row-click</code>, <code>::part(any-button)</code>
+    becomes <code>::part(root)</code>. Run it on a clean working tree and review the changes.
+  </p>
+  <pre class="language-markup"><code class="language-markup">npx @anywhere-ui/migrate --dry-run   # show the changes
+npx @anywhere-ui/migrate             # write them
+
+# Angular: ng update runs it as the 0.13.0 migration
+ng update @anywhere-ui/angular</code></pre>
+  <p>
+    It lists, with a link to the section here, what it cannot rewrite safely: a name that may be your
+    own in script code (<code>show()</code>, <code>hide()</code>, <code>isOpened</code>, the
+    <code>accept</code> / <code>reject</code> events; on an AnywhereUI element it renames them), the
+    selectors into the inputs, the deprecated theme channels and the <code>deviceMode</code> default.
+    <code>node_modules</code> and build output are skipped, and a second run changes nothing.
+  </p>
 
   <h2 id="events">Events</h2>
   <p>

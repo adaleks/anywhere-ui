@@ -1,0 +1,9 @@
+{
+  "schematics": {
+    "migration-0.13.0": {
+      "version": "0.13.0",
+      "description": "Renames the AnywhereUI events, CSS parts, props and methods deprecated in 0.13.0 and lists what needs a hand (the @anywhere-ui/migrate codemod).",
+      "factory": "./ng-update/index.cjs#migrate"
+    }
+  }
+}

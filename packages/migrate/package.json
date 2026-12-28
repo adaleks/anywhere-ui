@@ -1,0 +1,40 @@
+{
+  "name": "@anywhere-ui/migrate",
+  "version": "0.12.0",
+  "description": "Codemod that moves an app to the current AnywhereUI names: renamed events, CSS parts, props and methods, in HTML, JavaScript, TypeScript, React, Vue, Angular, Svelte and CSS files.",
+  "license": "MIT",
+  "keywords": [
+    "anywhere-ui",
+    "codemod",
+    "migration",
+    "web components"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adaleks/anywhere-ui.git",
+    "directory": "packages/migrate"
+  },
+  "bugs": {
+    "url": "https://github.com/adaleks/anywhere-ui/issues"
+  },
+  "homepage": "https://github.com/adaleks/anywhere-ui/tree/main/packages/migrate#readme",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "anywhere-ui-migrate": "bin/anywhere-ui-migrate.js"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "fixtures": "node test/update-fixtures.js"
+  }
+}

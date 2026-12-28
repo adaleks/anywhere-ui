@@ -13,6 +13,7 @@ plus framework bindings and a documentation/showcase single-page app.
 | Angular bindings   | `packages/angular`  | `@anywhere-ui/angular` | Angular 22 library in `projects/anywhere-ui`                    |
 | React bindings     | `packages/react`    | `@anywhere-ui/react`   | React 19 wrappers, proxied from core                            |
 | Vue bindings       | `packages/vue`      | `@anywhere-ui/vue`     | Vue 3 wrappers, proxied from core                               |
+| Migration codemod  | `packages/migrate`  | `@anywhere-ui/migrate` | `npx @anywhere-ui/migrate`: rewrites deprecated names in apps (#410) |
 
 The showcase site (docs, demos, API tables) is built from `packages/core` and published to GitHub Pages.
 
@@ -80,7 +81,7 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
 | `npm run build.framework-bindings` | Builds `@anywhere-ui/angular`, then `react`, then `vue`                        |
 | `npm run build.watch`              | Stencil dev watch+serve only                                                  |
 | `npm run build-doc-json`           | Regenerates `src/doc/docs.json`                                               |
-| `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest)                     |
+| `npm test`                         | Spec tests via `stencil-test` (Stencil dev build + Vitest), then the codemod's `node --test` tests (`packages/migrate`) |
 | `npm run test:e2e`                 | Browser tests via Playwright (`@stencil/playwright`)                           |
 | `npm run test:e2e:changed`         | Repeats (10×) the e2e tests the branch affects compared with `origin/main` (changed `*.e2e.ts`, the tests of changed components and their showcase demos, the tests of changed `utils/<x>.ts`), then runs them once with slow frames (`--base <ref>`, `--repeat <n>`, `--slow-frames <ms>`, `--list`) |
 | `npm run test:ssr`                 | After `build.core`: renders every component with `hydrate` (Declarative Shadow DOM) and hydrates the page in Chromium |
@@ -178,6 +179,26 @@ This also applies to small or generated changes (changelog refreshes, version bu
   `docs.json`, the page lacks a kind's section or table, or a rename is missing from the core
   README's tables. 1.0.0 (#386) turns the guide from a draft into the final one.
   `app-doc/test/migration.spec.ts` and `migration.e2e.ts` cover it.
+- **Migration codemod** (#410): `packages/migrate` (`@anywhere-ui/migrate`, zero dependencies,
+  `npx @anywhere-ui/migrate [paths] [--dry-run|--check|--json]`) rewrites the deprecated names in an
+  app's files. Its rules, `packages/migrate/src/rules.js`, are generated from `deprecated-api.js`
+  and `migration.js` by `npm run build:migrate-rules` (`scripts/build-migrate-rules.mjs`), one entry
+  per release that deprecated names; the entries stay when a major release empties the list, so
+  `npx @anywhere-ui/migrate` still migrates a 0.12 app after 1.0.0. It renames on an AnywhereUI
+  element (`<any-*>` or a wrapper `Any*`) every name of its component in each framework's attribute
+  syntax, in script code only names that belong to AnywhereUI alone (a generic one such as `show()`,
+  `isOpened` or `"accept"` is reported, `toast.show()` never), and `::part()` names; it reports the
+  light DOM selectors into the inputs, the `--*RGBValue` channels and a missing `deviceMode`
+  setting. `ng update @anywhere-ui/angular` runs it: `projects/anywhere-ui/schematics/` (copied by
+  the `assets` of `angular.json`) holds `migration.json` (one migration per release with rules,
+  named in the package's `"ng-update"`) and `ng-update/index.cjs`, and the Angular package depends on
+  `@anywhere-ui/migrate` (`allowedNonPeerDependencies`). Tests are `packages/migrate/test/*.test.js`:
+  fixtures per framework (`<name>.before.<ext>`, the reviewed `.after.<ext>` and `.reports.txt`;
+  `npm -w @anywhere-ui/migrate run fixtures` rewrites the last two) and the schematic through
+  Angular's `SchematicTestRunner`. `npm run audit:migrate` (CI) fails when the rules are stale, a
+  rename has no fixture case, a version differs or the `ng update` wiring is incomplete. A new
+  deprecation therefore needs `build:migrate-rules`, a fixture case and, for a new release, a
+  migration in `migration.json`.
 - `0.12.0` is released (tag `v0.12.0`, all packages on npm `latest`). The next release is `0.13.0`,
   the 1.0 release candidate (milestone 0.13.0: new names land with the old ones deprecated); `1.0.0`
   then freezes the API, removes the deprecated names and makes `deviceMode: "auto"` the default.
@@ -200,7 +221,8 @@ This also applies to small or generated changes (changelog refreshes, version bu
 Outside `stencil build`: `packages/core/css/tailwind-parts.css` and `tailwind/parts.js`
 (`scripts/tailwind-parts.mjs`) and the showcase's `src/app/tailwind/sample.css`
 (`scripts/build-tailwind-sample.mjs`, tracked because the dev server Playwright starts runs no npm
-script; `audit:showcase` fails when it is stale).
+script; `audit:showcase` fails when it is stale), and the codemod's `packages/migrate/src/rules.js`
+(`npm run build:migrate-rules`; `audit:migrate` fails when it is stale).
 
 Change the component sources or `stencil.config.ts` and rebuild instead. `src/components.d.ts` lists
 every component (the showcase build runs last in `build.core` and the dev server writes the same
@@ -561,7 +583,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] The component is listed in `src/app/data/mobile-support.js`; if its mobile mode is `supported`:
       mobile PT sections, `unstyled` reset, `test/<name>.mobile.e2e.ts`, a "mobile" showcase section, a
       `deviceMode` examples option and a light/dark check in the device preview.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run audit:api`, `npm run audit:tokens`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`, `npm run test:ssr:apps`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run audit:api`, `npm run audit:tokens`, `npm run audit:migrate`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`, `npm run test:ssr:apps`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 

@@ -36,6 +36,12 @@
       "optional": true
     }
   },
+  "dependencies": {
+    "@anywhere-ui/migrate": "^0.12.0"
+  },
+  "ng-update": {
+    "migrations": "./schematics/migration.json"
+  },
   "buildnum": "0",
   "module": "./fesm2022/anywhere-ui.mjs",
   "typings": "./index.d.ts",

@@ -13,7 +13,9 @@
           "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/anywhere-ui/tsconfig.lib.json",
-            "outputPath": "dist/anywhere-ui"
+            "outputPath": "dist/anywhere-ui",
+            "assets": [{ "glob": "**/*", "input": "projects/anywhere-ui/schematics", "output": "schematics" }],
+            "allowedNonPeerDependencies": ["@anywhere-ui/migrate"]
           },
           "configurations": {
             "production": {
