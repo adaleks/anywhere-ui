@@ -136,14 +136,15 @@ if (existsSync(manifestPath)) {
   }
   if (!(core.files ?? []).includes("hydrate/")) problems.push('core: package.json "files" must include "hydrate/"');
 
-  // The Tailwind CSS integration (#389): the v4 stylesheets and the v3 plugin are
-  // published and reachable through `exports`, and their part variants follow
-  // the components' CSS parts (scripts/tailwind-parts.mjs, run by the build).
+  // The CSS framework integrations: Tailwind CSS (#389; the v4 stylesheets and
+  // the v3 plugin, whose part variants follow the components' CSS parts,
+  // scripts/tailwind-parts.mjs, run by the build), Bootstrap and Bulma (#390) are
+  // published and reachable through `exports`.
   for (const folder of ["css/", "tailwind/"]) {
     if (!(core.files ?? []).includes(folder)) problems.push(`core: package.json "files" must include "${folder}"`);
   }
-  for (const entry of ["./css/tailwind.css", "./css/tailwind-utilities.css", "./tailwind"]) {
-    if (!core.exports?.[entry]) problems.push(`core: package.json "exports" has no "${entry}" (Tailwind CSS integration)`);
+  for (const entry of ["./css/tailwind.css", "./css/tailwind-utilities.css", "./tailwind", "./css/bootstrap.css", "./css/bulma.css"]) {
+    if (!core.exports?.[entry]) problems.push(`core: package.json "exports" has no "${entry}" (CSS framework integration)`);
   }
   try {
     execFileSync(process.execPath, ["scripts/tailwind-parts.mjs", "--check"], { cwd: "packages/core", stdio: ["ignore", "pipe", "pipe"] });

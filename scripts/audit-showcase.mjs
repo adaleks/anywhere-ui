@@ -190,8 +190,13 @@ for (const release of RELEASE_HIGHLIGHTS) {
 
 // The Tailwind CSS guide (/tailwind): its sample page loads the compiled, tracked
 // sample.css, which has to follow sample.html and sample.input.css.
-if (!app.includes('path: "/tailwind"') || !sidebar.includes('href="/tailwind"')) {
-  problems.push("Tailwind CSS guide: missing the /tailwind route or sidebar link");
+for (const [name, route] of [
+  ["Tailwind CSS guide", "/tailwind"],
+  ["CSS frameworks guide", "/css-frameworks"],
+]) {
+  if (!app.includes(`path: "${route}"`) || !sidebar.includes(`href="${route}"`)) {
+    problems.push(`${name}: missing the ${route} route or sidebar link`);
+  }
 }
 const tailwindSample = spawnSync(process.execPath, ["scripts/build-tailwind-sample.mjs", "--check"], {
   cwd: join(root, "packages/core"),

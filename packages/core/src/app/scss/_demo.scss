@@ -551,9 +551,9 @@ input-number-vertical .full-card > any-input-number {
   text-align: center;
 }
 
-// Tailwind CSS guide (/tailwind): the sample page in an iframe and the utilities table
-.tailwind-guide {
-  .tailwind-sample {
+// CSS framework guides (/tailwind, /css-frameworks): the sample pages in iframes and the tables
+.framework-guide {
+  .framework-sample {
     display: block;
     width: 100%;
     min-height: 34rem;
@@ -565,8 +565,13 @@ input-number-vertical .full-card > any-input-number {
     opacity: 0;
     transition: opacity 0.15s ease-out;
 
-    &.tailwind-sample-ready {
+    &.framework-sample-ready {
       opacity: 1;
+    }
+
+    // the CSS framework samples are shorter than the Tailwind one
+    &[data-sample] {
+      min-height: 20rem;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -574,7 +579,7 @@ input-number-vertical .full-card > any-input-number {
     }
   }
 
-  .tailwind-utilities {
+  .framework-table {
     overflow-x: auto;
     margin-bottom: 1rem;
 

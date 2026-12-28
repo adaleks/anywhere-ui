@@ -1,10 +1,11 @@
-<div class="doc-component tailwind-guide">
+<div class="doc-component framework-guide">
   <div class="doc-intro">
     <h1>Tailwind CSS</h1>
     <p>
       AnywhereUI works with Tailwind CSS v4 and v3. The components render in shadow roots, which
       the page's classes do not reach, so the integration has three layers: a theme bridge, utilities
-      for the AnywhereUI tokens, and Tailwind classes in Pass Through options.
+      for the AnywhereUI tokens, and Tailwind classes in Pass Through options. Bootstrap and
+      Bulma have their own bridges on the <a href="css-frameworks" data-link>CSS frameworks</a> page.
     </p>
   </div>
 
@@ -35,7 +36,7 @@
   </p>
   <iframe
     id="tailwind-sample"
-    class="tailwind-sample"
+    class="framework-sample"
     title="AnywhereUI with Tailwind CSS"
     loading="lazy"
   ></iframe>
@@ -67,7 +68,8 @@
   </div>
   <p>
     The bridge sets the seed tokens from <code>--color-primary-*</code>,
-    <code>--color-surface-*</code>, <code>--radius-md</code> and <code>--font-sans</code>, and
+    <code>--color-surface-*</code>, <code>--color-red-600</code> (errors; 400 in dark),
+    <code>--radius-md</code> and <code>--font-sans</code>, and
     adds <code>bg-primary-*</code> and <code>bg-surface-*</code> to your utilities. It wins over
     the AnywhereUI named themes; to keep one of them and only use the utilities, import
     <code>@anywhere-ui/core/css/tailwind-utilities.css</code> instead.
@@ -76,7 +78,7 @@
   <h2 id="setup-v3">Setup with Tailwind CSS v3</h2>
   <p>
     Add the plugin. It reads the <code>primary</code> and <code>surface</code> colors of your
-    theme (indigo and slate without them), <code>borderRadius.md</code>,
+    theme (indigo and slate without them), <code>red</code> for errors, <code>borderRadius.md</code>,
     <code>fontFamily.sans</code> and the <code>darkMode</code> setting.
   </p>
   <div class="surface-card border-1 border-round p-3 mb-4">
@@ -104,7 +106,7 @@ module.exports = {
     Both versions add utilities for the AnywhereUI tokens; they follow the active theme and dark
     mode, with or without the bridge, and take opacity modifiers (<code>bg-any-primary/20</code>).
   </p>
-  <div class="tailwind-utilities">
+  <div class="framework-table">
     <table>
       <thead>
         <tr><th>Utility</th><th>Token</th></tr>

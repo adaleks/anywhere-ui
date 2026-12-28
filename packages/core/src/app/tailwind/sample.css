@@ -39,6 +39,8 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-400: oklch(70.4% .191 22.216);
+    --color-red-600: oklch(57.7% .245 27.325);
     --color-amber-50: oklch(98.7% .022 95.277);
     --color-amber-100: oklch(96.2% .059 95.617);
     --color-amber-200: oklch(92.4% .12 95.746);
@@ -763,6 +765,7 @@
   --any-highlight-bg: var(--color-primary-50);
   --any-highlight-text: var(--color-primary-700);
   --any-focus-color: var(--color-primary-200);
+  --any-error: var(--color-red-600);
   --any-radius: var(--radius-md);
   --any-font-family: var(--font-sans);
   color-scheme: light;
@@ -811,6 +814,7 @@
 :is(:root, :root[data-theme], :root[theme]):where(.dark, .dark *) {
   --any-highlight-text: var(--color-primary-200);
   --any-focus-color: var(--color-primary-400);
+  --any-error: var(--color-red-400);
   color-scheme: dark;
 }
 

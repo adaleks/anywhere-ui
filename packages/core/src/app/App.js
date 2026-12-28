@@ -8,6 +8,7 @@ import Theming from "./views/Theming/Theming.js";
 import PassThrough from "./views/PassThrough/PassThrough.js";
 import MobileMode from "./views/MobileMode/MobileMode.js";
 import Tailwind from "./views/Tailwind/Tailwind.js";
+import CssFrameworks from "./views/CssFrameworks/CssFrameworks.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -208,6 +209,10 @@ const router = async () => {
     {
       path: "/tailwind",
       view: Tailwind,
+    },
+    {
+      path: "/css-frameworks",
+      view: CssFrameworks,
     },
     {
       path: "/mobile",

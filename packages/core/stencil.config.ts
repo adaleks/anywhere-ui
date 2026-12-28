@@ -165,6 +165,13 @@ export const showcaseOutputTarget = {
       src: "../../../node_modules/@anywhere-ui/flex/anywhere-flex.css",
       dest: "assets/css/anywhere-flex.css",
     },
+    // the CSS framework bridges and the frameworks for the samples on /css-frameworks
+    { src: "../css", dest: "css" },
+    {
+      src: "../../../node_modules/bootstrap/dist/css/bootstrap.min.css",
+      dest: "app/frameworks/bootstrap.min.css",
+    },
+    { src: "../../../node_modules/bulma/css/bulma.min.css", dest: "app/frameworks/bulma.min.css" },
   ],
 };
 

@@ -63,6 +63,14 @@
       "style": "./css/tailwind-utilities.css",
       "default": "./css/tailwind-utilities.css"
     },
+    "./css/bootstrap.css": {
+      "style": "./css/bootstrap.css",
+      "default": "./css/bootstrap.css"
+    },
+    "./css/bulma.css": {
+      "style": "./css/bulma.css",
+      "default": "./css/bulma.css"
+    },
     "./tailwind": {
       "types": "./tailwind/index.d.ts",
       "default": "./tailwind/index.js"
@@ -110,6 +118,8 @@
     "@tailwindcss/node": "^4.3.5",
     "@types/clusterize.js": "^0.18.3",
     "axe-core": "^4.14.1",
+    "bootstrap": "^5.3.9",
+    "bulma": "^1.0.4",
     "clusterize.js": "^1.0.0",
     "concurrently": "^10.0.7",
     "esbuild": "^0.28.2",

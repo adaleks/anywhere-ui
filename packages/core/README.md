@@ -463,7 +463,7 @@ Tailwind CSS v4, in your stylesheet:
 ```
 
 The bridge reads `--color-primary-*` (indigo by default), `--color-surface-*` (white and slate by
-default), `--radius-md` and `--font-sans`, and follows your `dark` variant (the system preference by
+default), `--color-red-600` (400 in dark) for errors, `--radius-md` and `--font-sans`, and follows your `dark` variant (the system preference by
 default). It replaces the AnywhereUI theme; to keep a named theme and only add the utilities,
 import `@anywhere-ui/core/css/tailwind-utilities.css` instead.
 
@@ -495,6 +495,44 @@ A `dark:` variant based on a class cannot see `<html class="dark">` from inside 
 use the `any-*` utilities there. See the
 [Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-production/tailwind) for the
 setup per bundler, UnoCSS and DaisyUI.
+
+## Bootstrap and Bulma
+
+For an app built with Bootstrap 5.3 or Bulma 1.x, load a theme bridge after the framework and the
+AnywhereUI stylesheet. It sets the seed tokens from the framework's CSS variables, so the components
+take its primary color, surfaces, fields, radius, font and dark mode, without JavaScript:
+
+```css
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+@import "@anywhere-ui/core/css/bootstrap.css";
+```
+
+```css
+@import "bulma/css/bulma.min.css";
+@import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+@import "@anywhere-ui/core/css/bulma.css";
+```
+
+- **Bootstrap** reads `--bs-primary` (600 and 700 are the hover and active shades of
+  `.btn-primary`), `--bs-body-bg`, `--bs-tertiary-bg`, `--bs-secondary-bg`, `--bs-body-color`,
+  `--bs-emphasis-color`, `--bs-secondary-color`, `--bs-border-color`, `--bs-primary-bg-subtle`,
+  `--bs-primary-text-emphasis`, `--bs-form-invalid-color`, `--bs-border-radius` and
+  `--bs-body-font-family`. Dark mode follows `data-bs-theme="dark"` on `<html>`.
+- **Bulma** reads `--bulma-primary` and `--bulma-primary-invert` (600 and 700 from
+  `--bulma-primary-h/s/l` and the hover and active deltas), `--bulma-scheme-main`, `-bis`, `-ter`,
+  `--bulma-scheme-invert`, `--bulma-text`, `--bulma-text-strong`, `--bulma-text-weak`,
+  `--bulma-border`, `--bulma-border-weak`, `--bulma-primary-on-scheme`, `--bulma-danger`,
+  `--bulma-radius` and `--bulma-family-primary`. Dark mode follows Bulma: the system preference,
+  or `data-theme="dark"` / `class="theme-dark"` on `<html>` (`data-theme="light"` forces light).
+  Bulma's `data-theme` is also the attribute of the AnywhereUI named themes: with the bridge no
+  named theme is needed, and to combine one with Bulma, set it as `<html theme="…">`.
+
+A theme set on an inner element (`data-bs-theme` or `data-theme` on a section) is not followed: the
+tokens are resolved on `<html>`. The bridges win over the AnywhereUI named themes; a seed set on
+`:root` after the bridge changes one value. See the
+[CSS frameworks page](https://adaleks.github.io/anywhere-ui-showcase-production/css-frameworks) for
+the full mapping and live samples next to the frameworks' own markup.
 
 ## Server-side rendering
 

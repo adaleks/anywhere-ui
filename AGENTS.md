@@ -54,7 +54,11 @@ The showcase site (docs, demos, API tables) is built from `packages/core` and pu
   `part-<name>:` variants) are generated from `docs.json` by `scripts/tailwind-parts.mjs` in the
   `build` script; `audit:packages` fails when they are stale. `utils/test/tailwind.spec.ts` (Vitest)
   and `tailwind.e2e.ts` compile real stylesheets with the `tailwindcss` (v4), `@tailwindcss/node` and
-  `tailwindcss-v3` devDependencies.
+  `tailwindcss-v3` devDependencies. `css/bootstrap.css` and `css/bulma.css` (#390) are plain CSS
+  theme bridges (the seeds from the framework's own variables, which switch with its dark mode, so
+  the bridge needs no dark rules of its own except Bulma's `color-scheme`); `css-frameworks.e2e.ts`
+  compares each component with the framework's native element on the same page, using the
+  `bootstrap` and `bulma` devDependencies.
 
 ## Toolchain
 
@@ -274,6 +278,11 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `--any-primary-*` on every `data-theme`/`style` change of `<html>`; the `showcase` palette uses
   them as `--color-primary-*`), and `?dark=1` sets the dark class before the first paint; run
   `node packages/core/scripts/build-tailwind-sample.mjs` after changing either file.
+- **CSS frameworks page** (`/css-frameworks`, `src/app/views/CssFrameworks/`): the Bootstrap and Bulma
+  mappings and two samples, `src/app/frameworks/bootstrap.html` and `bulma.html` (the framework's
+  markup next to AnywhereUI components; `frameworks/sample.js` follows the showcase's dark mode with
+  `?showcase=1`). The showcase copies the frameworks' CSS from `node_modules` and the bridges (`css/`)
+  into `www` (`showcaseOutputTarget.copy` in `stencil.config.ts`).
 - **Showcase routing**: routes are history paths (`/components`, not `/#/components`). `scripts/docs.js` writes the deployed project base into `<meta name="any-ui-base">` and emits `www/404.html` for GitHub Pages deep links. Route changes scroll to the top unless the URL has a real anchor hash; never use `location.hash` for routes. Old `#/` links convert on startup.
 - **Device preview**: `app-device-preview` renders a showcase route in an iframe inside a phone/tablet
   frame (`?embed=1` hides the showcase chrome, `section=` scrolls to a demo, `safe-*` sets

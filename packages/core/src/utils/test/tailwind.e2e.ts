@@ -327,7 +327,7 @@ appTest.describe("Tailwind CSS page (showcase)", () => {
     const chip = frame.locator('[title="any-primary-500"]');
 
     // revealed once it has the theme, already dark
-    await expect(frameElement).toHaveClass(/tailwind-sample-ready/);
+    await expect(frameElement).toHaveClass(/framework-sample-ready/);
     await expect(sampleRoot).toHaveClass(/dark/);
     await expect(frame.locator("#primary-picker")).toHaveJSProperty("value", "showcase");
     await expect.poll(() => style(chip, "background-color")).toBe(await showcasePrimary(page));

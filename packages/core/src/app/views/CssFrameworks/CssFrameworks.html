@@ -1,0 +1,130 @@
+<div class="doc-component framework-guide">
+  <div class="doc-intro">
+    <h1>CSS frameworks</h1>
+    <p>
+      The components follow an app built with Bootstrap or Bulma: a small stylesheet, the theme
+      bridge, sets the AnywhereUI seed tokens from the framework's CSS variables, so the primary
+      color, surfaces, fields, radius, font and dark mode match the framework's own markup, without
+      JavaScript. For Tailwind CSS, see the <a href="tailwind" data-link>Tailwind CSS</a> page.
+    </p>
+  </div>
+
+  <h2 id="overview">Overview</h2>
+  <ul>
+    <li><strong>Bootstrap 5.3</strong>: <code>@anywhere-ui/core/css/bootstrap.css</code>, dark mode with <code>data-bs-theme</code>.</li>
+    <li>
+      <strong>Bulma 1.x</strong>: <code>@anywhere-ui/core/css/bulma.css</code>, dark mode with the system
+      preference, <code>data-theme</code> or <code>.theme-dark</code>.
+    </li>
+    <li><strong>Tailwind CSS v4 and v3</strong>: a bridge, utilities and Pass Through classes on its own page.</li>
+  </ul>
+  <p>
+    Load the bridge after the framework and the AnywhereUI stylesheet. It wins over the AnywhereUI
+    named themes (their stylesheet is in the <code>anywhere-ui</code> cascade layer), and a seed token
+    you set on <code>:root</code> after it changes one value. The framework's classes do not reach
+    inside the components (shadow DOM); the bridge passes the theme through the tokens, which do.
+  </p>
+
+  <h2 id="bootstrap">Bootstrap 5.3</h2>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css"&gt;
+&lt;link rel="stylesheet" href="node_modules/@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css"&gt;
+&lt;link rel="stylesheet" href="node_modules/@anywhere-ui/core/css/bootstrap.css"&gt;
+
+/* or in a bundler's stylesheet */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+@import "@anywhere-ui/core/css/bootstrap.css";</code></pre>
+  </div>
+  <div class="framework-table">
+    <table>
+      <thead>
+        <tr><th>AnywhereUI seed</th><th>Bootstrap variable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--any-primary-500</code>, <code>-600</code>, <code>-700</code></td><td><code>--bs-primary</code>, and the 15% and 20% shades of <code>.btn-primary:hover</code> / <code>:active</code></td></tr>
+        <tr><td><code>--any-primary-50</code> … <code>400</code>, <code>800</code> … <code>950</code></td><td><code>--bs-primary</code> mixed with <code>--bs-body-bg</code> / <code>--bs-emphasis-color</code></td></tr>
+        <tr><td><code>--any-primary-contrast</code></td><td>white, the text of <code>.btn-primary</code></td></tr>
+        <tr><td><code>--any-surface-0</code> … <code>950</code></td><td><code>--bs-body-bg</code>, <code>--bs-tertiary-bg</code>, <code>--bs-secondary-bg</code>, <code>--bs-border-color</code>, <code>--bs-body-color</code>, <code>--bs-emphasis-color</code></td></tr>
+        <tr><td><code>--any-text</code>, <code>-emphasis</code>, <code>-muted</code></td><td><code>--bs-body-color</code>, <code>--bs-emphasis-color</code>, <code>--bs-secondary-color</code></td></tr>
+        <tr><td><code>--any-border</code>, <code>--any-field-border</code></td><td><code>--bs-border-color</code></td></tr>
+        <tr><td><code>--any-content-bg</code>, <code>--any-field-bg</code></td><td><code>--bs-body-bg</code></td></tr>
+        <tr><td><code>--any-highlight-bg</code>, <code>-text</code></td><td><code>--bs-primary-bg-subtle</code>, <code>--bs-primary-text-emphasis</code></td></tr>
+        <tr><td><code>--any-focus-color</code></td><td><code>--bs-primary</code> at 25%, as <code>.form-control:focus</code></td></tr>
+        <tr><td><code>--any-error</code></td><td><code>--bs-form-invalid-color</code></td></tr>
+        <tr><td><code>--any-radius</code>, <code>--any-font-family</code></td><td><code>--bs-border-radius</code>, <code>--bs-body-font-family</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Dark mode follows <code>data-bs-theme="dark"</code> on <code>&lt;html&gt;</code>, where Bootstrap
+    switches its variables. A <code>data-bs-theme</code> on an inner element is not followed: the
+    tokens are resolved on <code>&lt;html&gt;</code>.
+  </p>
+  <iframe
+    id="bootstrap-sample"
+    class="framework-sample"
+    data-sample="app/frameworks/bootstrap.html"
+    title="Bootstrap markup next to AnywhereUI components"
+    loading="lazy"
+  ></iframe>
+
+  <h2 id="bulma">Bulma 1.x</h2>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css"&gt;
+&lt;link rel="stylesheet" href="node_modules/@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css"&gt;
+&lt;link rel="stylesheet" href="node_modules/@anywhere-ui/core/css/bulma.css"&gt;
+
+/* or in a bundler's stylesheet */
+@import "bulma/css/bulma.min.css";
+@import "@anywhere-ui/core/dist/anywhere-ui/anywhere-ui.css";
+@import "@anywhere-ui/core/css/bulma.css";</code></pre>
+  </div>
+  <div class="framework-table">
+    <table>
+      <thead>
+        <tr><th>AnywhereUI seed</th><th>Bulma variable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--any-primary-500</code>, <code>-600</code>, <code>-700</code></td><td><code>--bulma-primary</code>, and the hover and active lightness of <code>.button.is-primary</code></td></tr>
+        <tr><td><code>--any-primary-50</code> … <code>400</code>, <code>800</code> … <code>950</code></td><td><code>--bulma-primary</code> mixed with <code>--bulma-scheme-main</code> / <code>--bulma-scheme-invert</code></td></tr>
+        <tr><td><code>--any-primary-contrast</code></td><td><code>--bulma-primary-invert</code></td></tr>
+        <tr><td><code>--any-surface-0</code> … <code>950</code></td><td><code>--bulma-scheme-main</code>, <code>-bis</code>, <code>-ter</code>, <code>--bulma-border-weak</code>, <code>--bulma-border</code>, <code>--bulma-text-weak</code>, <code>--bulma-text</code>, <code>--bulma-text-strong</code>, <code>--bulma-scheme-invert</code></td></tr>
+        <tr><td><code>--any-text</code>, <code>-emphasis</code>, <code>-muted</code></td><td><code>--bulma-text</code>, <code>--bulma-text-strong</code>, <code>--bulma-text-weak</code></td></tr>
+        <tr><td><code>--any-border</code>, <code>--any-field-border</code></td><td><code>--bulma-border</code></td></tr>
+        <tr><td><code>--any-content-bg</code>, <code>--any-field-bg</code></td><td><code>--bulma-scheme-main</code></td></tr>
+        <tr><td><code>--any-highlight-bg</code>, <code>-text</code></td><td><code>--bulma-primary</code> over <code>--bulma-scheme-main</code>, <code>--bulma-primary-on-scheme</code></td></tr>
+        <tr><td><code>--any-error</code></td><td><code>--bulma-danger</code></td></tr>
+        <tr><td><code>--any-radius</code>, <code>--any-font-family</code></td><td><code>--bulma-radius</code>, <code>--bulma-family-primary</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Dark mode follows Bulma: the system preference, or <code>data-theme="dark"</code> /
+    <code>class="theme-dark"</code> on <code>&lt;html&gt;</code> (<code>data-theme="light"</code> forces
+    light). Bulma's <code>data-theme</code> is the attribute the AnywhereUI named themes use too: with
+    the bridge no named theme is needed, and to combine one with Bulma set it with the
+    <code>theme</code> attribute (<code>&lt;html theme="bootstrap4-light-blue"&gt;</code>), which the
+    themes accept as well.
+  </p>
+  <iframe
+    id="bulma-sample"
+    class="framework-sample"
+    data-sample="app/frameworks/bulma.html"
+    title="Bulma markup next to AnywhereUI components"
+    loading="lazy"
+  ></iframe>
+
+  <h2 id="override">Override a value</h2>
+  <p>
+    The bridge only reads the framework's variables, so a theme you build for the framework (Sass
+    or CSS variables) reaches the components too. To change one AnywhereUI value, set its seed
+    after the bridge:
+  </p>
+  <div class="surface-card border-1 border-round p-3 mb-4">
+    <pre class="m-0"><code>:root {
+  --bs-primary: #6f42c1;   /* Bootstrap: the components follow at once */
+  --any-radius: 999px;     /* AnywhereUI only: pill-shaped components */
+}</code></pre>
+  </div>
+</div>
