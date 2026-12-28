@@ -1,0 +1,174 @@
+<div class="doc-component framework-guide migration-guide">
+  <div class="doc-intro">
+    <h1>Migrating to 1.0</h1>
+    <p>
+      AnywhereUI 0.13.0 is the release candidate for 1.0.0. It renames the events, CSS parts, props
+      and methods that did not follow the conventions and keeps every old name working next to the
+      new one, so an app can move at its own pace. 1.0.0 removes the old names and makes
+      <code>deviceMode: "auto"</code> the default. This guide lists every change from 0.12; it is a
+      draft until 1.0.0 finalises it.
+    </p>
+    <div data-page-changes></div>
+  </div>
+
+  <h2 id="overview">Overview</h2>
+  <ol class="migration-steps">
+    <li>
+      <strong>Update to 0.13.0.</strong> Nothing breaks: the old names still work. Every one is marked
+      <code>@deprecated</code> in the types, so TypeScript editors strike it through.
+    </li>
+    <li>
+      <strong>Replace the renamed names</strong>: the <a href="#events">events</a>, the
+      <a href="#parts">CSS parts</a> and the <a href="#members">props and methods</a>.
+    </li>
+    <li>
+      <strong>Style the inputs through their parts</strong>: InputText, InputNumber and InputTextarea
+      render their field in the shadow DOM now (<a href="#shadow-inputs">details</a>).
+    </li>
+    <li>
+      <strong>Choose the device mode</strong> before 1.0.0 changes the default to <code>auto</code>
+      (<a href="#device-mode">details</a>).
+    </li>
+    <li>
+      <strong>Move theme overrides to the seed tokens</strong> (<a href="#theming">details</a>).
+    </li>
+    <li><strong>Update to 1.0.0</strong> once the editor shows no deprecated name and the checks above are done.</li>
+  </ol>
+
+  <h2 id="events">Events</h2>
+  <p>
+    Every event follows one convention (<a href="https://github.com/adaleks/anywhere-ui/issues/381" target="_blank" rel="noopener">#381</a>):
+    <code>&lt;prop&gt;Change</code> for two-way state (<code>valueChange</code>, <code>visibleChange</code>,
+    <code>pageChange</code>) and <code>aOn&lt;Action&gt;</code> for everything else. The old name is
+    emitted after the new one, with the same detail, until 1.0.0. Listen to one of them: a handler
+    on both runs twice.
+  </p>
+  <div class="migration-syntax">
+    <span id="migration-syntax-label">Show the names as written in</span>
+    <any-select-button id="migration-syntax" aria-labelledby="migration-syntax-label"></any-select-button>
+  </div>
+  <div data-migration-table="events"></div>
+
+  <h2 id="parts">CSS parts</h2>
+  <p>
+    The parts are named after the Pass Through sections (<a href="https://github.com/adaleks/anywhere-ui/issues/382" target="_blank" rel="noopener">#382</a>).
+    The old <code>any-*</code> parts are rendered next to the new ones until 1.0.0, so a selector
+    with either name matches the same element. The Tailwind CSS <code>part-&lt;name&gt;:</code>
+    variants use the new names.
+  </p>
+  <pre class="language-css"><code class="language-css">/* 0.12 */
+any-button::part(any-button) { border-radius: 2rem; }
+
+/* 0.13 and 1.0 */
+any-button::part(root) { border-radius: 2rem; }</code></pre>
+  <div data-migration-table="parts"></div>
+
+  <h2 id="members">Props and methods</h2>
+  <p>
+    The members have one set of names (<a href="https://github.com/adaleks/anywhere-ui/issues/394" target="_blank" rel="noopener">#394</a>):
+    a surface opens and closes with <code>open()</code> and <code>close()</code> and its state is
+    <code>visible</code> with <code>visibleChange</code>, <code>setFocus()</code> moves the focus
+    into a component and <code>getNativeElement()</code> returns the native element inside it. The
+    old members forward to the new ones until 1.0.0. <code>toast.show()</code> keeps its name: it adds
+    a message, it does not open a surface.
+  </p>
+  <div data-migration-table="members"></div>
+
+  <h2 id="shadow-inputs">Inputs in the shadow DOM</h2>
+  <p>
+    Up to 0.12, InputText, InputNumber and InputTextarea rendered their native field into the page's
+    DOM, so page CSS such as <code>any-input-text input</code> reached it. Since 0.13.0 the field is
+    in the component's shadow root (<a href="https://github.com/adaleks/anywhere-ui/issues/340" target="_blank" rel="noopener">#340</a>),
+    like every other component: those selectors no longer match. Style the field through its parts,
+    <a href="pass-through" data-link>Pass Through</a> or <code>externalStyles</code>.
+  </p>
+  <pre class="language-css"><code class="language-css">/* 0.12: no longer matches */
+any-input-text input { text-align: right; }
+any-input-textarea textarea { min-height: 8rem; }
+
+/* 0.13 and 1.0 */
+any-input-text::part(input) { text-align: right; }
+any-input-textarea::part(textarea) { min-height: 8rem; }
+any-input-number::part(input) { text-align: right; } /* forwarded from its InputText */</code></pre>
+  <ul>
+    <li>
+      Code that reached the field with <code>querySelector("input")</code> calls
+      <code>await element.getNativeElement()</code> instead.
+    </li>
+    <li>
+      A <code>&lt;label for&gt;</code> that points to the component still names the field, and a form
+      still submits it and checks it: a <code>required</code> empty field blocks the submit.
+    </li>
+    <li>InputNumber submits the number, not the formatted text, and a width set on its host reaches the input.</li>
+  </ul>
+
+  <h2 id="device-mode">Device mode</h2>
+  <p>
+    Until 1.0.0 every component renders its desktop presentation unless you choose otherwise. 1.0.0
+    makes <code>auto</code> the default (<a href="https://github.com/adaleks/anywhere-ui/issues/385" target="_blank" rel="noopener">#385</a>):
+    up to <code>mobileBreakpoint</code> (768px) and on touch-only devices the components switch to
+    their touch presentation, with bottom sheets for anchored panels, action sheets for menus,
+    DataTable as stacked cards and the full-screen AutoComplete search. See
+    <a href="mobile" data-link>Mobile Mode</a> for every component in a device preview.
+  </p>
+  <pre class="language-javascript"><code class="language-javascript">import { setupConfig } from "@anywhere-ui/core";
+
+// try the 1.0 default now
+setupConfig({ deviceMode: "auto" });
+
+// or keep the desktop presentation after 1.0.0
+setupConfig({ deviceMode: "desktop" });</code></pre>
+  <p>
+    A component's own <code>device-mode</code> attribute wins over the global value, and the
+    components inside it inherit it, so <code>&lt;any-dialog device-mode="desktop"&gt;</code> keeps one
+    dialog and its content on the desktop presentation.
+  </p>
+
+  <h2 id="theming">Theme tokens and cascade layers</h2>
+  <p>
+    The seed tokens (<code>--any-primary-*</code>, <code>--any-surface-*</code>, <code>--any-text</code>,
+    <code>--any-radius</code>, …) are the public theming contract
+    (<a href="https://github.com/adaleks/anywhere-ui/issues/388" target="_blank" rel="noopener">#388</a>).
+    The older names (<code>--primaryColor</code>, <code>--surface-border</code>, <code>--text-color</code>, …)
+    keep working and read the seeds, but only the tokens derived from a seed follow it: set the seed.
+    The <code>--*RGBValue</code> triplets and the <code>--primary-color-h/s/l</code> channels are
+    deprecated; mix the seed with <code>color-mix()</code> instead. See <a href="theming" data-link>Theming</a>.
+  </p>
+  <pre class="language-css"><code class="language-css">/* 0.12 */
+:root { --primaryColor: #0f766e; }
+.badge { background: rgba(var(--primaryColorRGBValue), 0.12); }
+
+/* 0.13 and 1.0 */
+:root, :root[data-theme] { --any-primary-500: #0f766e; }
+.badge { background: color-mix(in srgb, var(--any-primary-500) 12%, transparent); }</code></pre>
+  <p>
+    Since 0.13.0 the component styles and the AnywhereUI stylesheet are in the
+    <code>anywhere-ui</code> cascade layer (<a href="https://github.com/adaleks/anywhere-ui/issues/389" target="_blank" rel="noopener">#389</a>):
+    your own CSS wins over them whatever its specificity and order. An override that needed
+    <code>!important</code> does not any more, and one that lost before may win now, so check the
+    overrides of the global stylesheet and of <code>externalStyles</code>.
+  </p>
+
+  <h2 id="frameworks">Frameworks</h2>
+  <p>
+    The bindings list the old and the new names until 1.0.0. The new event names follow each
+    framework's usual pattern, shown here for DataTable's <code>rowClick</code>:
+  </p>
+  <div data-migration-frameworks></div>
+  <ul>
+    <li>
+      <strong>Two-way binding</strong> is unchanged: Vue <code>v-model</code>, Angular
+      <code>ngModel</code> / <code>formControl</code> and Svelte <code>bind:value</code> use
+      <code>valueChange</code>, which kept its name.
+    </li>
+    <li>
+      <strong>React 19 without the wrappers</strong> writes <code>on</code> plus the exact event name:
+      <code>onrowClick</code> becomes <code>onaOnRowClick</code>.
+    </li>
+    <li>
+      <strong>Methods</strong> have the new names in every binding: <code>getButtonRef()</code> becomes
+      <code>getNativeElement()</code> whether you call it on the element (a React ref, an Angular
+      <code>ElementRef</code>) or on a wrapper.
+    </li>
+  </ul>
+</div>

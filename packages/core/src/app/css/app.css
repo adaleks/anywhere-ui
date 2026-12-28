@@ -3986,6 +3986,17 @@ body.landing-page .landing-topbar-actions {
   padding: 0;
   list-style: none;
 }
+.page-changes .page-changes__guide {
+  display: inline-block;
+  margin-top: 0.3rem;
+  color: var(--primaryTextOnSurface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.page-changes .page-changes__guide:hover {
+  text-decoration: underline;
+}
 .page-changes .page-changes__more {
   display: inline-flex;
   align-items: center;
@@ -4042,6 +4053,80 @@ body.landing-page .landing-topbar-actions {
 }
 .rn-api .rn-api__kind {
   color: var(--text-color-secondary);
+  font-weight: 600;
+}
+
+/*
+ * The "Migrating to 1.0" guide (/migration, #384): the rename tables (app/migration-guide.js),
+ * the framework switch above the events table, and the link to it on Get Started.
+ */
+.migration-guide .migration-steps {
+  padding-left: 1.4rem;
+}
+.migration-guide .migration-steps li + li {
+  margin-top: 0.4rem;
+}
+.migration-guide .migration-syntax {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+  color: var(--text-color-secondary);
+  font-size: 0.9rem;
+}
+.migration-guide .migration-syntax any-select-button {
+  max-width: 100%;
+}
+.migration-guide .migration-table caption {
+  padding: 0 0 0.5rem;
+  color: var(--text-color-secondary);
+  font-size: 0.85rem;
+  text-align: left;
+}
+.migration-guide .migration-table thead th {
+  color: var(--text-color-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.migration-guide .migration-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.migration-guide .migration-table tbody th a {
+  color: var(--primaryTextOnSurface);
+  text-decoration: none;
+}
+.migration-guide .migration-table tbody th a:hover {
+  text-decoration: underline;
+}
+.migration-guide .migration-table td code {
+  white-space: nowrap;
+}
+.migration-guide .migration-table .migration-old {
+  color: var(--text-color-secondary);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--any-error, #e4677e) 70%, transparent);
+}
+.migration-guide .migration-table td:last-child {
+  min-width: 16rem;
+  color: var(--text-color-secondary);
+}
+.migration-guide pre {
+  margin: 0 0 1rem;
+}
+
+.get-started-upgrade {
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--any-primary-500) 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--any-primary-500) 7%, transparent);
+}
+.get-started-upgrade a {
+  color: var(--primaryTextOnSurface);
   font-weight: 600;
 }
 

@@ -24,7 +24,9 @@ exact file set (`git show --stat fd313f8` = `chore(release): prepare 0.8.0`).
    `/release-notes` page lists the changes from `CHANGELOG.md` by itself): `audit:showcase` fails after
    the version bump until it is there, so write it in the same PR. Check that every page-worthy
    change of the release has its entry in `packages/core/src/app/data/changes.js` (the sidebar
-   badges and the page lists); the version bump itself turns the "upcoming" marks off.
+   badges and the page lists); the version bump itself turns the "upcoming" marks off. A release
+   that deprecates or removes public names updates `src/app/data/deprecated-api.js` (the migration
+   guide `/migration` and the core README tables follow it; `audit:showcase` checks the README).
 5. **Gate** — ask to commit (`chore(release): prepare <version>`), push and open the release PR. Then
    ask again to merge it.
 6. **Gate** — ask to tag and publish: `git tag v<version>` on the merge commit, `git push origin

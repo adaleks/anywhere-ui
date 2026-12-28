@@ -9,6 +9,7 @@ import PassThrough from "./views/PassThrough/PassThrough.js";
 import MobileMode from "./views/MobileMode/MobileMode.js";
 import Tailwind from "./views/Tailwind/Tailwind.js";
 import CssFrameworks from "./views/CssFrameworks/CssFrameworks.js";
+import Migration from "./views/Migration/Migration.js";
 import Listbox from "./views/Listbox/Listbox.js";
 import Dropdown from "./views/Dropdown/Dropdown.js";
 import VirtualScroller from "./views/VirtualScroller/VirtualScroller.js";
@@ -220,6 +221,10 @@ const router = async () => {
       view: MobileMode,
     },
     {
+      path: "/migration",
+      view: Migration,
+    },
+    {
       path: "/release-notes",
       view: ReleaseNotes,
     },
@@ -428,6 +433,7 @@ const router = async () => {
     "/": "Home",
     "/documentation": "Documentation",
     "/setup": "Documentation",
+    "/migration": "Documentation",
     "/components": "Components",
     "/theming": "Theming",
     "/pass-through": "Pass Through",

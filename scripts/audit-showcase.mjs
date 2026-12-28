@@ -11,6 +11,7 @@ import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-throug
 import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
 import { RELEASE_HIGHLIGHTS, compareVersions } from "../packages/core/src/app/data/release-notes.js";
 import { CHANGE_TYPES, DEPRECATION_CHANGES, PAGE_CHANGES } from "../packages/core/src/app/data/changes.js";
+import { MEMBER_METHODS, RENAME_KINDS, RENAME_NOTES } from "../packages/core/src/app/data/migration.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -228,11 +229,55 @@ for (const change of DEPRECATION_CHANGES) {
   if (!componentPaths.has(change.path)) problems.push(`deprecated-api.js: ${change.path} is not a component page`);
 }
 
+// The migration guide (/migration, #384): its tables render every rename of
+// deprecated-api.js, so they cannot miss one. Check what they cannot derive: the notes belong
+// to a listed rename, a member is written as a method exactly when docs.json has it as one,
+// the page has a section and a table for every kind (the "How to migrate" links of the page
+// lists point to the sections), Get Started links to it and the core README's hand-written
+// tables list every rename as well.
+const migrationPage = read("packages/core/src/app/views/Migration/Migration.html");
+const coreReadmeRows = read("packages/core/README.md")
+  .split(/\r?\n/)
+  .filter((line) => line.startsWith("|"));
+const docsComponent = (folder) => docs.components.find((component) => component.tag === `any-${folder}`);
+for (const kind of RENAME_KINDS) {
+  if (!migrationPage.includes(`id="${kind.id}"`) || !migrationPage.includes(`data-migration-table="${kind.id}"`)) {
+    problems.push(`Migration.html: needs the section id="${kind.id}" and its data-migration-table="${kind.id}" table`);
+  }
+  for (const key of Object.keys(RENAME_NOTES[kind.id] ?? {})) {
+    const [component, from] = [key.slice(0, key.indexOf(".")), key.slice(key.indexOf(".") + 1)];
+    if (!kind.names[component]?.[from]) problems.push(`migration.js: the ${kind.id} note ${key} is not a rename in deprecated-api.js`);
+  }
+  for (const [component, renames] of Object.entries(kind.names)) {
+    for (const [from, to] of Object.entries(renames)) {
+      const listed = (name) => (row) => row.includes(`\`${name}\``) || row.includes(`\`${name}()\``);
+      if (!coreReadmeRows.some((row) => listed(from)(row) && listed(to)(row))) {
+        problems.push(`packages/core/README.md: no table row lists the ${kind.title.toLowerCase()} rename ${component} ${from} → ${to}`);
+      }
+      if (kind.id !== "members") continue;
+      const meta = docsComponent(component);
+      for (const name of [from, to]) {
+        const isMethod = Boolean(meta?.methods.some((method) => method.name === name));
+        if (meta && isMethod !== MEMBER_METHODS.has(name)) {
+          problems.push(`migration.js: MEMBER_METHODS ${isMethod ? "misses" : "lists"} ${component}.${name}, which is ${isMethod ? "a method" : "not a method"} in docs.json`);
+        }
+      }
+    }
+  }
+}
+for (const change of DEPRECATION_CHANGES) {
+  if (!migrationPage.includes(`id="${change.anchor}"`)) problems.push(`changes.js: the migration guide has no section #${change.anchor}`);
+}
+if (!read("packages/core/src/app/views/GetStarted/GetStarted.html").includes('href="migration"')) {
+  problems.push("GetStarted.html: link to the migration guide (/migration)");
+}
+
 // The Tailwind CSS guide (/tailwind): its sample page loads the compiled, tracked
 // sample.css, which has to follow sample.html and sample.input.css.
 for (const [name, route] of [
   ["Tailwind CSS guide", "/tailwind"],
   ["CSS frameworks guide", "/css-frameworks"],
+  ["Migration guide", "/migration"],
 ]) {
   if (!app.includes(`path: "${route}"`) || !sidebar.includes(`href="${route}"`)) {
     problems.push(`${name}: missing the ${route} route or sidebar link`);

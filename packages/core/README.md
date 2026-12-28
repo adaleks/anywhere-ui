@@ -14,6 +14,7 @@
 - [Component showcase and API docs](https://adaleks.github.io/anywhere-ui-showcase-production/)
 - [Interactive examples](https://adaleks.github.io/anywhere-ui-examples-production/)
 - [Pass Through and unstyled mode](https://adaleks.github.io/anywhere-ui-showcase-production/pass-through)
+- [Migrating to 1.0](https://adaleks.github.io/anywhere-ui-showcase-production/migration)
 
 ## Install
 
@@ -564,6 +565,25 @@ server markup instead of rendering again.
   [Angular README](https://github.com/adaleks/anywhere-ui/tree/main/packages/angular/projects/anywhere-ui#server-side-rendering-angular-ssr).
 - SvelteKit: the `handle` hook from `@anywhere-ui/svelte/kit`, see the
   [Svelte README](https://github.com/adaleks/anywhere-ui/tree/main/packages/svelte#server-side-rendering-sveltekit).
+
+## Migrating to 1.0
+
+0.13.0 is the release candidate for 1.0.0: it renames the names that did not follow the conventions
+and keeps every old name working next to the new one. 1.0.0 removes the old names and makes
+`deviceMode: "auto"` the default. To move an app from 0.12:
+
+1. Update to 0.13.0. Nothing breaks, and every old name is marked `@deprecated` in the types.
+2. Replace the renamed [events](#events), [CSS parts](#css-parts) and [props and methods](#props-and-methods)
+   (the tables above list every one).
+3. Style InputText, InputNumber and InputTextarea through their parts: their field is in the shadow DOM
+   since 0.13.0, so selectors such as `any-input-text input` no longer reach it.
+4. Choose the device mode: `setupConfig({ deviceMode: "desktop" })` keeps the desktop presentation after
+   1.0.0 (see [Mobile mode](#mobile-mode)).
+5. Set the [seed tokens](#theming) instead of the older theme variables and the deprecated `--*RGBValue`
+   channels.
+
+The [Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration) has
+the complete tables with notes, the names as each framework writes them and examples for every step.
 
 ## Framework bindings
 

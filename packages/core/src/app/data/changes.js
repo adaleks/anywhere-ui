@@ -61,6 +61,13 @@ export const PAGE_CHANGES = [
     issue: 390,
   },
   {
+    path: "/migration",
+    version: "0.13.0",
+    type: "new",
+    text: "A guide from 0.x to 1.0: every renamed event, CSS part, prop and method, the shadow DOM inputs and the new `deviceMode` default.",
+    issue: 384,
+  },
+  {
     path: "/theming",
     version: "0.13.0",
     type: "updated",
@@ -122,14 +129,15 @@ export const PAGE_CHANGES = [
 const ROUTES = { "input-textarea": "/textarea" };
 export const componentRoute = (name) => ROUTES[name] ?? `/${name}`;
 
+// `anchor` is the section of the migration guide (/migration) that lists the kind
 const DEPRECATED_KINDS = [
-  { names: DEPRECATED_EVENTS, issue: DEPRECATION_ISSUES.events, one: "An event", many: "events", label: "Events" },
-  { names: DEPRECATED_PARTS, issue: DEPRECATION_ISSUES.parts, one: "A CSS part", many: "CSS parts", label: "CSS parts" },
-  { names: DEPRECATED_MEMBERS, issue: DEPRECATION_ISSUES.members, one: "A prop or method", many: "props and methods", label: "Props and methods" },
+  { names: DEPRECATED_EVENTS, issue: DEPRECATION_ISSUES.events, one: "An event", many: "events", label: "Events", anchor: "events" },
+  { names: DEPRECATED_PARTS, issue: DEPRECATION_ISSUES.parts, one: "A CSS part", many: "CSS parts", label: "CSS parts", anchor: "parts" },
+  { names: DEPRECATED_MEMBERS, issue: DEPRECATION_ISSUES.members, one: "A prop or method", many: "props and methods", label: "Props and methods", anchor: "members" },
 ];
 
 /** The deprecated names as entries, one per component and kind, with the renames in `names`. */
-export const DEPRECATION_CHANGES = DEPRECATED_KINDS.flatMap(({ names, issue, one, many, label }) =>
+export const DEPRECATION_CHANGES = DEPRECATED_KINDS.flatMap(({ names, issue, one, many, label, anchor }) =>
   Object.entries(names).map(([component, renames]) => {
     const count = Object.keys(renames).length;
     return {
@@ -141,6 +149,7 @@ export const DEPRECATION_CHANGES = DEPRECATED_KINDS.flatMap(({ names, issue, one
       } working until 1.0.0; use the new ${count === 1 ? "one" : "ones"}.`,
       issue,
       kind: label,
+      anchor,
       names: Object.entries(renames).map(([from, to]) => ({ from, to })),
     };
   })

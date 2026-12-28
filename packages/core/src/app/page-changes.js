@@ -61,7 +61,11 @@ const itemHtml = (change) => `
           change.issue
             ? ` <a href="${ISSUES}/${change.issue}" target="_blank" rel="noopener">#${change.issue}</a>`
             : ""
-        }</p>${renamesHtml(change)}
+        }</p>${renamesHtml(change)}${
+          change.type === "deprecated" && change.anchor
+            ? `<a class="page-changes__guide" href="${appUrl("migration")}#${change.anchor}" data-link>How to migrate</a>`
+            : ""
+        }
       </div>
     </li>`;
 
@@ -124,7 +128,8 @@ export const releaseApiChangesHtml = (version, latestReleased) => {
   return `
     <details class="rn-changes rn-api">
       <summary>Deprecations and breaking changes <span class="rn-changes__count">${pages.length}</span></summary>
-      <p class="rn-api__intro">Deprecated names keep working, next to their replacement, until the next major release.</p>
+      <p class="rn-api__intro">Deprecated names keep working, next to their replacement, until the next major release.
+        <a href="${appUrl("migration")}" data-link>Migrating to 1.0</a> lists every one.</p>
       <ul class="rn-api__list">${pages
         .sort((a, b) => pageName(a).localeCompare(pageName(b)))
         .map(

@@ -170,6 +170,20 @@
     }
   }
 
+  // a deprecation's link to its section of the migration guide (/migration)
+  .page-changes__guide {
+    display: inline-block;
+    margin-top: 0.3rem;
+    color: var(--primaryTextOnSurface);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
   .page-changes__more {
     display: inline-flex;
     align-items: center;
