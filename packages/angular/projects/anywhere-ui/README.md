@@ -274,6 +274,23 @@ components in it with `@anywhere-ui/core/hydrate` (an HTML string works too).
 - The Angular SSR smoke app in this repository (`packages/ssr/angular`) is built, served and
   checked in CI by `npm run test:ssr:apps`.
 
+## Migrating to 1.0 (`ng update`)
+
+0.13.0 renamed the events, CSS parts, props and methods that did not follow the conventions; the old
+names work until 1.0.0. `ng update` runs the 0.13.0 migration, which rewrites them in your templates,
+components and stylesheets (`(rowClick)` → `(aOnRowClick)`, `[anyAriaRequired]` → `[required]`,
+`::part(any-button)` → `::part(root)`) and logs what needs a hand:
+
+```sh
+ng update @anywhere-ui/angular
+# already on 0.13.0: run the migration on its own
+ng update @anywhere-ui/angular --migrate-only --from=0.12.0 --to=0.13.0
+```
+
+It is the [`@anywhere-ui/migrate`](https://github.com/adaleks/anywhere-ui/tree/main/packages/migrate#readme)
+codemod (`npx @anywhere-ui/migrate` does the same outside `ng update`). See the
+[Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration).
+
 ## Migrating from 0.10
 
 - The wrappers are standalone components now and the components come from `dist/components`; the

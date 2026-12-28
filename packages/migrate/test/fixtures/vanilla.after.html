@@ -1,0 +1,49 @@
+<!-- A plain HTML page: attributes, listeners and method calls on the any-* elements. -->
+<any-dropdown visible options="[]"></any-dropdown>
+<any-input-switch aria-labelled-by="switch-label"></any-input-switch>
+<any-input-text required label="Name"></any-input-text>
+<any-date-picker id="due"></any-date-picker>
+<any-tooltip id="hint"></any-tooltip>
+<any-popover id="info"></any-popover>
+<any-menu id="actions"></any-menu>
+<any-checkbox id="terms"></any-checkbox>
+<any-listbox id="cities"></any-listbox>
+<any-input-textarea id="notes"></any-input-textarea>
+<any-data-table id="orders"></any-data-table>
+<any-virtual-scroller id="log"></any-virtual-scroller>
+
+<script type="module">
+  const table = document.querySelector("#orders");
+  table.addEventListener("aOnRowClick", (event) => console.log(event.detail.row));
+  table.addEventListener('aOnRowDblClick', open);
+  table.addEventListener("aOnRowContextMenu", menu);
+  table.addEventListener("aOnLazyLoad", load);
+  table.removeEventListener("aOnStateRestore", restore);
+
+  const log = document.querySelector("#log");
+  log.addEventListener("aOnClusterWillChange", before);
+  log.addEventListener(`aOnScrollProgress`, progress);
+
+  const input = await document.querySelector("any-input-text").getNativeElement();
+  const area = await document.querySelector("#notes")?.getNativeElement();
+  document.querySelector("#cities").setFocus();
+
+  // too generic to rename outside an element: reported
+  document.querySelector("#due").show();
+  document.querySelector("#due").hide();
+  document.querySelector("#hint").show();
+  document.querySelector("#hint").hide();
+  document.querySelector("#info").show();
+  document.querySelector("#actions").focusFirst();
+  document.querySelector("#terms").inputFocus();
+  toast.show({ severity: "info", summary: "Saved" });
+
+  // a light DOM selector into an input
+  document.querySelector("any-input-text input").focus();
+</script>
+
+<style>
+  any-input-text input { text-align: right; }
+  /* a media feature, not a component */
+  @media (any-hover: hover) { a:hover { color: red; } }
+</style>

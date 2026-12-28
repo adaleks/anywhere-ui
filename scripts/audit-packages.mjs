@@ -7,6 +7,7 @@ const packages = [
   ["vue", "packages/vue"],
   ["svelte", "packages/svelte"],
   ["angular", "packages/angular/projects/anywhere-ui"],
+  ["migrate", "packages/migrate"],
 ];
 const problems = [];
 const required = {
@@ -15,6 +16,7 @@ const required = {
   vue: ["unstyled", "visibleChange", "showAnimation"],
   angular: ["unstyled", "visibleChange", "Angular 22"],
   svelte: ["showAnimation", "bind:visible"],
+  migrate: ["npx @anywhere-ui/migrate", "--dry-run", "ng update @anywhere-ui/angular"],
 };
 
 for (const [name, dir] of packages) {

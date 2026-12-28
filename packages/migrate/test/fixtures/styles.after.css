@@ -1,0 +1,25 @@
+/* Every deprecated CSS part, on its component. */
+any-badge::part(badge) { font-weight: 700; }
+any-button::part(root) { border-radius: 2rem; }
+any-button::part(label) { letter-spacing: 0.02em; }
+any-button::part(ink) { background: rgb(0 0 0 / 0.1); }
+any-checkbox::part(box) { border-width: 2px; }
+any-checkbox::part(boxChecked) { background: teal; }
+any-dropdown::part(root rootFocused) { box-shadow: none; }
+any-dropdown::part(ink) { opacity: 0.5; }
+any-input-number::part(input) { text-align: right; }
+any-input-text::part(input) { padding: 0.75rem; }
+any-listbox::part(boxChecked) { background: teal; }
+any-listbox::part(ink) { opacity: 0.4; }
+any-multiselect::part(ink) { opacity: 0.4; }
+any-ripple-effect::part(ink) { opacity: 0.3; }
+any-tab-view::part(ink) { opacity: 0.3; }
+
+/* already migrated: unchanged */
+any-button::part(root) { border-radius: 2rem; }
+
+/* reported */
+any-input-number input { width: 6rem; }
+any-input-textarea > textarea { min-height: 8rem; }
+.badge { background: rgba(var(--primaryColorRGBValue), 0.12); }
+.ring { outline-color: hsl(var(--primary-color-h) 50% 50%); }

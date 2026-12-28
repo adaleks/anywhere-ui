@@ -167,6 +167,14 @@ hydrate module.
 - The Nuxt smoke app in this repository (`packages/ssr/nuxt`) is built, served and checked in CI
   by `npm run test:ssr:apps`.
 
+## Upgrading to 1.0
+
+0.13.0 renamed the events, CSS parts, props and methods that did not follow the conventions; the old
+names work until 1.0.0. `npx @anywhere-ui/migrate` rewrites them in your `.vue` files
+(`@row-click` → `@a-on-row-click`, `:is-opened` → `:visible`, `::part(any-button)` → `::part(root)`)
+and lists what needs a hand; `--dry-run` shows the changes first. See the
+[Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration).
+
 ## Upgrading from 0.11
 
 Up to 0.11 the `AnywhereUIVue` plugin loaded every component through the lazy loader. The wrappers

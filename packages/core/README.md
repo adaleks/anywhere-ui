@@ -574,7 +574,10 @@ and keeps every old name working next to the new one. 1.0.0 removes the old name
 
 1. Update to 0.13.0. Nothing breaks, and every old name is marked `@deprecated` in the types.
 2. Replace the renamed [events](#events), [CSS parts](#css-parts) and [props and methods](#props-and-methods)
-   (the tables above list every one).
+   (the tables above list every one): `npx @anywhere-ui/migrate` rewrites them in your files, in every
+   framework's syntax, and lists what needs a hand (`--dry-run` shows the changes first; Angular apps
+   get it from `ng update @anywhere-ui/angular`). See the
+   [`@anywhere-ui/migrate` README](https://github.com/adaleks/anywhere-ui/tree/main/packages/migrate#readme).
 3. Style InputText, InputNumber and InputTextarea through their parts: their field is in the shadow DOM
    since 0.13.0, so selectors such as `any-input-text input` no longer reach it.
 4. Choose the device mode: `setupConfig({ deviceMode: "desktop" })` keeps the desktop presentation after

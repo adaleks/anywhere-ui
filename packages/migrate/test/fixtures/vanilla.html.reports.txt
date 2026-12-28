@@ -1,0 +1,9 @@
+32:34 #members show() is deprecated on any-date-picker, any-popover, any-tooltip: use open() if this is one of them
+33:34 #members hide() is deprecated on any-date-picker, any-tooltip: use close() if this is one of them
+34:35 #members show() is deprecated on any-date-picker, any-popover, any-tooltip: use open() if this is one of them
+35:35 #members hide() is deprecated on any-date-picker, any-tooltip: use close() if this is one of them
+36:35 #members show() is deprecated on any-date-picker, any-popover, any-tooltip: use open() if this is one of them
+37:38 #members focusFirst() is deprecated on any-menu: use setFocus() if this is one of them
+38:36 #members inputFocus() is deprecated on any-checkbox: use setFocus() if this is one of them
+42:27 #shadow-inputs "any-input-text input" no longer reaches the field, which is in the shadow DOM since 0.13.0: style it through ::part(input) / ::part(textarea), pt or externalStyles
+46:3 #shadow-inputs "any-input-text input" no longer reaches the field, which is in the shadow DOM since 0.13.0: style it through ::part(input) / ::part(textarea), pt or externalStyles

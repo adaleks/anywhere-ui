@@ -175,6 +175,14 @@ Another server can pass a rendered page through `renderAnywhereUI(html)` from th
 
 - `@sveltejs/kit` is an optional peer dependency: only the `/kit` entry needs it.
 
+## Upgrading to 1.0
+
+0.13.0 renamed the events, CSS parts, props and methods that did not follow the conventions; the old
+names work until 1.0.0. `npx @anywhere-ui/migrate` rewrites them in your `.svelte` files
+(`onSlideEnd` → `onAOnSlideEnd`, `bind:isOpened` → `bind:visible`, `on:nodeExpand` →
+`on:aOnNodeToggle`) and lists what needs a hand; `--dry-run` shows the changes first. See the
+[Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration).
+
 ## Typing the raw custom elements
 
 The wrapper components ship their own prop types. If you also use the raw `any-*` tags in a Svelte

@@ -25,10 +25,11 @@ of every failing output.
 
 ## 2. Static audits (fast, no server)
 `npm run audit:showcase` · `npm run audit:demo-code` · `npm run audit:pt` · `npm run audit:inputs` ·
-`npm run audit:packages` · `npm run audit:svelte` · `npm run audit:examples` · `npm run audit:api` · `npm run audit:tokens`
+`npm run audit:packages` · `npm run audit:svelte` · `npm run audit:examples` · `npm run audit:api` · `npm run audit:tokens` ·
+`npm run audit:migrate`
 
 ## 3. Unit tests
-`npm test` (Vitest via stencil-test).
+`npm test` (Vitest via stencil-test, then the `@anywhere-ui/migrate` codemod tests).
 
 ## 4. Browser checks — need the dev server on http://127.0.0.1:3333
 - Check with `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3333/`. If it is not up, start

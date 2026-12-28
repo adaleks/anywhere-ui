@@ -1,0 +1,9 @@
+<!-- Angular: an external component template. -->
+<any-confirm-dialog (accept)="remove()" (reject)="keep()"></any-confirm-dialog>
+<any-data-table
+  [value]="rows"
+  (editInit)="onEditInit($event)"
+  (editComplete)="onEditComplete($event)"
+  (editCancel)="onEditCancel($event)"
+></any-data-table>
+<any-input-number [anyAriaRequired]="true" [(ngModel)]="amount"></any-input-number>
