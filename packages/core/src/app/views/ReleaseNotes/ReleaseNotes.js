@@ -1,6 +1,7 @@
 import AbstractView from "../AbstractView.js";
 import { RELEASE_HIGHLIGHTS, compareVersions } from "../../data/release-notes.js";
 import { appUrl } from "../../navigation.js";
+import { releaseApiChangesHtml } from "../../page-changes.js";
 
 const REPO = "https://github.com/adaleks/anywhere-ui";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -201,7 +202,7 @@ const renderGroups = (release) => {
 
 const versionLabel = (release) => (release.version ? `v${release.version}` : "Next");
 
-const renderRelease = (release, index, latest) => {
+const renderRelease = (release, index, latest, latestReleased) => {
   const tag = release.upcoming ? "Upcoming" : index === latest ? "Latest" : "";
   const date = release.upcoming ? "Coming soon" : release.date ?? "";
   const github = release.released ? `${REPO}/releases/tag/v${release.version}` : `${REPO}/blob/main/CHANGELOG.md`;
@@ -225,6 +226,7 @@ const renderRelease = (release, index, latest) => {
           ? `<div class="rn-highlights">${release.highlights.map(renderHighlight).join("")}</div>`
           : ""
       }
+      ${releaseApiChangesHtml(release.version, latestReleased)}
       ${renderGroups(release)}
     </section>`;
 };
@@ -345,7 +347,10 @@ export default class extends AbstractView {
     }
     const releases = mergeReleases(RELEASE_HIGHLIGHTS, changelog);
     const latest = releases.findIndex((release) => release.released);
-    timeline.innerHTML = releases.map((release, index) => renderRelease(release, index, latest)).join("");
+    const latestReleased = releases[latest]?.version ?? "";
+    timeline.innerHTML = releases
+      .map((release, index) => renderRelease(release, index, latest, latestReleased))
+      .join("");
     document.querySelector("#rn-versions").innerHTML = releases
       .map((release, index) => renderVersionLink(release, index, latest, releases[latest]?.date?.split(" ")[2]))
       .join("");

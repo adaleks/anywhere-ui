@@ -55,6 +55,7 @@ export default class extends AbstractView {
   <div class="feature-intro">
     <h1>Theming</h1>
     <p>Every component is styled through CSS variables, so a theme is just a set of seed tokens.</p>
+    <div data-page-changes></div>
   </div>
 </div>
 <div class="content-section overview">

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { compile } from "@tailwindcss/node";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
@@ -17,9 +17,10 @@ const tailwind4 = async (input: string, candidates: string[]) => {
   return compiler.build(candidates);
 };
 
+const postcss = requireFromCore("postcss");
+const tailwindcss = requireFromCore("tailwindcss-v3");
+
 const tailwind3 = async (config: Record<string, unknown>, html = "<div></div>") => {
-  const postcss = requireFromCore("postcss");
-  const tailwindcss = requireFromCore("tailwindcss-v3");
   const result = await postcss([
     tailwindcss({ content: [{ raw: html }], corePlugins: { preflight: false }, ...config }),
   ]).process("@tailwind base; @tailwind utilities;", { from: undefined });
@@ -83,6 +84,12 @@ describe("Tailwind CSS v4 stylesheets", () => {
 });
 
 describe("Tailwind CSS v3 plugin", () => {
+  // Tailwind v3 loads most of itself on the first build: pay that once here, not in the
+  // 5 s of the first test (it ran out of them in the full, parallel Vitest run)
+  beforeAll(async () => {
+    await tailwind3({});
+  }, 60_000);
+
   it("bridges the theme's colors, with the media dark mode by default", async () => {
     const colors = requireFromCore("tailwindcss-v3/colors");
     const css = compact(await tailwind3({ theme: { extend: { colors: { primary: colors.teal } } }, plugins: [plugin] }));
