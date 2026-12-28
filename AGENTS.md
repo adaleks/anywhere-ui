@@ -199,9 +199,10 @@ This also applies to small or generated changes (changelog refreshes, version bu
   rename has no fixture case, a version differs or the `ng update` wiring is incomplete. A new
   deprecation therefore needs `build:migrate-rules`, a fixture case and, for a new release, a
   migration in `migration.json`.
-- `0.12.0` is released (tag `v0.12.0`, all packages on npm `latest`). The next release is `0.13.0`,
-  the 1.0 release candidate (milestone 0.13.0: new names land with the old ones deprecated); `1.0.0`
-  then freezes the API, removes the deprecated names and makes `deviceMode: "auto"` the default.
+- `0.13.0`, the 1.0 release candidate, is released (tag `v0.13.0`, all packages on npm `latest`,
+  `@anywhere-ui/migrate` included): the new names landed with the old ones deprecated. The next
+  release is `1.0.0` (milestone 1.0.0): it freezes the API (#387), removes the deprecated names
+  (#386) and makes `deviceMode: "auto"` the default (#385).
 - GitHub release titles use the `AnywhereUI <version>` form (for example `AnywhereUI 0.9.0`), not the raw tag.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
