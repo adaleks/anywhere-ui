@@ -13,6 +13,28 @@ To get started with contributing, please follow these steps:
 5. Push your changes to your forked repository.
 6. Submit a pull request to the main repository.
 
+## Versioning and the public API
+
+From 1.0.0 the public API follows semantic versioning; the root README's
+[Versioning](README.md#versioning) section lists what it covers. For a pull request this means:
+
+- **Additions** (a new component, prop, event, method, part, Pass Through section, token or
+  option) go into the next minor release. Document them with JSDoc (it becomes the API tables) and
+  add an entry to `packages/core/src/app/data/changes.js` so the component page shows it.
+- **Bug fixes** that keep the public API go into a patch release.
+- **No breaking change in a minor or patch release:** do not rename or remove a public name,
+  change a default value or the shape of an event `detail`, or raise the minimum Node or framework
+  version. Open an issue for the next major release instead.
+- **Renaming something** in a minor release is a deprecation: add the new name, keep the old one
+  working next to it (a member forwards to the new one, an event is emitted under both names, a part
+  is rendered under both), mark the old one `@deprecated` with the replacement, list the rename in
+  `packages/core/src/app/data/deprecated-api.js` and run `npm run build:migrate-rules`, so the
+  release notes, the component page, the migration guide and `npx @anywhere-ui/migrate` pick it up.
+  The next major release removes the old name and lists the removal as a breaking change.
+- `npm run audit:api` checks the naming conventions and that a removed name does not come back; the
+  release notes and the changelog are generated from the issues of the release's milestone, so give
+  every user-visible change an issue.
+
 ## Issue Tracker
 
 If you find any issues or have any feature requests, please report them in our [issue tracker](https://github.com/adaleks/anywhere-ui/issues). Make sure to search for existing issues before creating a new one.

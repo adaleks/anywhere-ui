@@ -206,6 +206,20 @@ This also applies to small or generated changes (changelog refreshes, version bu
   `@anywhere-ui/migrate` included): the new names landed with the old ones deprecated. The next
   release is `1.0.0` (milestone 1.0.0): it freezes the API (#387), removes the deprecated names
   (#386) and makes `deviceMode: "auto"` the default (#385).
+- **Versioning** (#387): from 1.0.0 the public API follows semver; the root README's "Versioning"
+  section lists what is public (tags, props and their defaults, attributes, events and their
+  `detail`, methods, slots, CSS parts, Pass Through sections, seed and mobile tokens,
+  `data-any-device-mode`, core's exports and entry points, the bindings' exports, the codemod CLI)
+  and what is not (shadow DOM structure and its `any-*` classes, undocumented custom properties,
+  private members, `docs.json`, the visual design). CONTRIBUTING.md has the rules for a PR. Before
+  changing a public name or default, check which release the change targets: a patch only fixes, a
+  minor adds and deprecates, a major removes, renames, changes defaults or event details and raises
+  minimum versions. A breaking change outside a major goes into an issue for the next major
+  instead. A deprecation keeps the old name working next to the new one, marks it `@deprecated`,
+  lists it in `deprecated-api.js` and is removed in the next major. That file and `audit:api` still
+  model the single 0.13.0 → 1.0.0 set (`audit:api` fails on any `@deprecated`): the first
+  deprecation after 1.0 extends them to one set per release (deprecated in, removed in), and the
+  migration guide, `changes.js` and `build:migrate-rules` read the sets.
 - GitHub release titles use the `AnywhereUI <version>` form (for example `AnywhereUI 0.9.0`), not the raw tag.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
