@@ -194,10 +194,17 @@ try {
           window.__removedComponents = [];
           new MutationObserver((records) => {
             for (const record of records) {
+              // the client-only VirtualScroller replaces its own rows (on a phone they hold
+              // ripples): that is no server markup
+              if (record.target.closest?.("any-virtual-scroller")) continue;
               for (const node of record.removedNodes) {
                 if (node.nodeType !== 1) continue;
                 const removed = [node, ...node.querySelectorAll("*")].filter((el) => el.localName.startsWith("any-"));
-                window.__removedComponents.push(...removed.map((el) => el.localName));
+                // where it was removed from, so a failure says which part of the page re-rendered
+                const target = record.target;
+                const host = target.getRootNode?.()?.host;
+                const from = `${target.localName ?? target.nodeName}${host ? ` in <${host.localName}>` : ""}`;
+                window.__removedComponents.push(...removed.map((el) => `${el.localName}> (from ${from}`));
               }
             }
           }).observe(document, { childList: true, subtree: true });
