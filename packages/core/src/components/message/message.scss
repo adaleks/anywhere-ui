@@ -1,0 +1,152 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --messageColor: Base color of the message; set per severity.
+    * @prop --messageBg: Background of the message.
+    * @prop --messageTextColor: Text and icon color of the message.
+    * @prop --messageBorderColor: Border color of the message.
+    * @prop --messagePadding: Padding of the message.
+    * @prop --messageFontSize: Font size of the message.
+    * @prop --messageBorderRadius: Corner radius of the message.
+    */
+  --messageColor: var(--infoButtonBg, #0ea5e9);
+  // A tinted background with a darkened (light theme) or lightened (dark theme)
+  // text keeps every severity readable, like Tag.
+  --messageBg: color-mix(in srgb, var(--messageColor) 12%, var(--surface-card, #ffffff));
+  --messageTextColor: color-mix(in srgb, var(--messageColor) 45%, var(--text-color, #212529));
+  --messageBorderColor: color-mix(in srgb, var(--messageColor) 35%, var(--surface-card, #ffffff));
+  --messagePadding: 0.625rem 0.75rem;
+  --messageFontSize: 0.875rem;
+  --messageBorderRadius: var(--borderRadius, 6px);
+
+  display: block;
+}
+
+:host([severity="success"]) {
+  --messageColor: var(--successButtonBg, #22c55e);
+}
+
+:host([severity="warning"]) {
+  --messageColor: var(--warningButtonBg, #f59e0b);
+}
+
+:host([severity="error"]) {
+  --messageColor: var(--dangerButtonBg, #ef4444);
+}
+
+:host([severity="secondary"]) {
+  --messageColor: var(--secondaryButtonBg, #64748b);
+}
+
+:host([severity="contrast"]) {
+  --messageBg: var(--text-color, #212529);
+  --messageTextColor: var(--surface-card, #ffffff);
+  --messageBorderColor: var(--text-color, #212529);
+}
+
+// Closed: nothing is rendered and the host takes no room. `!important` so a
+// Pass Through class (unlayered) cannot show it again.
+:host(.any-message-hidden) {
+  display: none !important;
+}
+
+.any-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  padding: var(--messagePadding);
+  border: 1px solid var(--messageBorderColor);
+  border-radius: var(--messageBorderRadius);
+  background: var(--messageBg);
+  color: var(--messageTextColor);
+  font-family: var(--any-font-family, inherit);
+  font-size: var(--messageFontSize);
+  line-height: 1.5;
+}
+
+.any-message-closable {
+  padding-right: 0.25rem;
+}
+
+.any-message-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  // the icon sits on the first line of the text
+  height: 1.5em;
+  font-size: 1em;
+}
+
+.any-message-icon:empty {
+  width: 1em;
+}
+
+.any-message-icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.any-message-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.any-message-close {
+  display: inline-flex;
+  flex: none;
+  // centred on the first line of the text
+  margin: calc((1.5em - 1.75rem) / 2) 0;
+  color: inherit;
+}
+
+.any-message-close::part(root) {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  color: inherit;
+  font-size: 0.75rem;
+}
+
+.any-message-close::part(root):hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+// Mobile: larger text and padding and a touch-sized close button (an app can
+// still set --messageFontSize and --messagePadding on the element).
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --messagePadding: 0.75rem 1rem;
+  --messageFontSize: 1rem;
+
+  .any-message-closable {
+    padding-right: 0;
+  }
+
+  .any-message-close {
+    margin: calc((1.5em - var(--anyTouchTarget, 2.75rem)) / 2) 0;
+  }
+
+  .any-message-close::part(root) {
+    width: var(--anyTouchTarget, 2.75rem);
+    height: var(--anyTouchTarget, 2.75rem);
+    font-size: 0.875rem;
+  }
+}
+
+:host(.any-unstyled) {
+  .any-message {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .any-message-close::part(root) {
+    width: auto;
+    height: auto;
+  }
+}

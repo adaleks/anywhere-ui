@@ -104,6 +104,10 @@ export const PT_DEMOS = {
       })),
     },
   },
+  "any-message": {
+    html: `<any-message severity="warning" text="Your trial ends in 3 days." closable></any-message>`,
+    props: {},
+  },
   "any-tag": {
     html: `<any-tag value="Paid" severity="success" icon="fa-solid:check" rounded></any-tag>`,
     props: {},

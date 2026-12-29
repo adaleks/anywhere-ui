@@ -406,6 +406,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "panel", description: "Overlay panel" },
     ...MOBILE_SHEET_SECTIONS,
   ],
+  "any-message": [
+    { name: "root", description: "Message box" },
+    { name: "icon", description: "Severity icon" },
+    { name: "content", description: "Text or slotted content" },
+    { name: "closeButton", description: "Close button" },
+  ],
   "any-toast": [
     { name: "root", description: "Component root" },
     { name: "container", description: "Message stack" },

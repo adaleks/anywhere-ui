@@ -1536,6 +1536,49 @@
   font-size: 0.85rem;
 }
 
+.pt-mock-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 0;
+  padding: 0.625rem 0.25rem 0.625rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--warningButtonBg, #f59e0b) 35%, var(--surface-card, #fff));
+  border-radius: var(--borderRadius, 6px);
+  background: color-mix(in srgb, var(--warningButtonBg, #f59e0b) 12%, var(--surface-card, #fff));
+  color: color-mix(in srgb, var(--warningButtonBg, #f59e0b) 45%, var(--text-color, #212529));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.pt-mock-message__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.pt-mock-message__content {
+  flex: 1 1 auto;
+}
+
+.pt-mock-message__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+}
+
 .pt-mock-tag,
 .pt-mock-chips {
   min-height: 0;

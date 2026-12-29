@@ -29,6 +29,7 @@ import { defineCustomElement as defineAnyInputTextarea } from '@anywhere-ui/core
 import { defineCustomElement as defineAnyListbox } from '@anywhere-ui/core/dist/components/any-listbox.js';
 import { defineCustomElement as defineAnyMenu } from '@anywhere-ui/core/dist/components/any-menu.js';
 import { defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/components/any-menubar.js';
+import { defineCustomElement as defineAnyMessage } from '@anywhere-ui/core/dist/components/any-message.js';
 import { defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
 import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
@@ -1084,6 +1085,45 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
    * Emitted when an item is selected.
    */
   aOnItemSelect: EventEmitter<AnyMenubarCustomEvent<IAnyMenubarMenuItemCommandEvent>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyMessage,
+  inputs: ['anyStyle', 'closable', 'closeAriaLabel', 'deviceMode', 'externalStyles', 'icon', 'life', 'pt', 'severity', 'showIcon', 'styleClass', 'text', 'unstyled', 'visible'],
+  methods: ['open', 'close']
+})
+@Component({
+  selector: 'any-message',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'closable', 'closeAriaLabel', 'deviceMode', 'externalStyles', 'icon', 'life', 'pt', 'severity', 'showIcon', 'styleClass', 'text', 'unstyled', 'visible'],
+  outputs: ['visibleChange', 'aOnClose'],
+})
+export class AnyMessage {
+  protected el: HTMLAnyMessageElement;
+  @Output() visibleChange = new EventEmitter<AnyMessageCustomEvent<boolean>>();
+  @Output() aOnClose = new EventEmitter<AnyMessageCustomEvent<IAnyMessageMessageCloseEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyMessageCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { MessageCloseEvent as IAnyMessageMessageCloseEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyMessage extends Components.AnyMessage {
+  /**
+   * Emitted when the message is shown or hidden, with the new `visible`.
+   */
+  visibleChange: EventEmitter<AnyMessageCustomEvent<boolean>>;
+  /**
+   * Emitted when the message closes, with what closed it.
+   */
+  aOnClose: EventEmitter<AnyMessageCustomEvent<IAnyMessageMessageCloseEvent>>;
 }
 
 

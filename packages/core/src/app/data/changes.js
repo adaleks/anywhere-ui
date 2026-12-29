@@ -41,6 +41,14 @@ export const BADGE_PRIORITY = ["breaking", "new", "updated"];
 const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 
 export const PAGE_CHANGES = [
+  // 1.1.0
+  {
+    path: "/message",
+    version: "1.1.0",
+    type: "new",
+    text: "An inline message in every severity of Toast, closable or closing on its own after `life`, announced to screen readers.",
+    issue: 420,
+  },
   // 1.0.0
   {
     path: "/mobile",

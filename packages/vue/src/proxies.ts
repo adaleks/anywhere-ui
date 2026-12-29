@@ -28,6 +28,7 @@ import { defineCustomElement as defineAnyInputTextarea } from '@anywhere-ui/core
 import { defineCustomElement as defineAnyListbox } from '@anywhere-ui/core/dist/components/any-listbox.js';
 import { defineCustomElement as defineAnyMenu } from '@anywhere-ui/core/dist/components/any-menu.js';
 import { defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/components/any-menubar.js';
+import { defineCustomElement as defineAnyMessage } from '@anywhere-ui/core/dist/components/any-message.js';
 import { defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
 import { defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
@@ -825,6 +826,29 @@ export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ def
   'aOnItemSelect'
 ], [
   'aOnItemSelect'
+]);
+
+
+export const AnyMessage: StencilVueComponent<JSX.AnyMessage> = /*@__PURE__*/ defineContainer<JSX.AnyMessage>('any-message', defineAnyMessage, [
+  'severity',
+  'text',
+  'icon',
+  'showIcon',
+  'closable',
+  'closeAriaLabel',
+  'life',
+  'visible',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'visibleChange',
+  'aOnClose'
+], [
+  'visibleChange',
+  'aOnClose'
 ]);
 
 

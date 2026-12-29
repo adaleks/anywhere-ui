@@ -290,6 +290,64 @@
   max-width: 100%;
 }
 
+// Message: a column of messages, a little wider than a form control
+.message-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  > any-message {
+    width: 100%;
+    max-width: 32rem;
+  }
+}
+
+.message-demo-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+
+  > .message-demo-field,
+  > any-message {
+    width: 18rem;
+    max-width: 100%;
+  }
+}
+
+.message-demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  > label {
+    color: var(--text-color);
+    font-weight: 600;
+  }
+
+  > any-input-text {
+    width: 100%;
+  }
+
+  > any-input-text::part(input) {
+    width: 100%;
+  }
+}
+
+.message-demo-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.message-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 .tag-demo-dot {
   display: inline-block;
   width: 0.5rem;

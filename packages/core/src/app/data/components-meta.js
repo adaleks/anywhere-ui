@@ -259,6 +259,13 @@ export const COMPONENTS = [
     description: "Pointer or keyboard opened menu at viewport coordinates.",
   },
   {
+    name: "Message",
+    path: "/message",
+    category: "Messages",
+    icon: "fa-solid:comment-alt",
+    description: "Inline notes in every severity, closable or timed, for forms and pages.",
+  },
+  {
     name: "Toast",
     path: "/toast",
     category: "Messages",

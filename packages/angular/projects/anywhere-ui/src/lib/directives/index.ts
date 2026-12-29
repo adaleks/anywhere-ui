@@ -25,6 +25,7 @@ export const DIRECTIVES = [
   d.AnyListbox,
   d.AnyMenu,
   d.AnyMenubar,
+  d.AnyMessage,
   d.AnyMultiselect,
   d.AnyOverlay,
   d.AnyPaginator,

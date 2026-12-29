@@ -5377,6 +5377,161 @@ export const COMPONENT_API = {
       "aOnItemSelect"
     ]
   },
+  "any-message": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "closable",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "closeAriaLabel",
+        "type": "string",
+        "default": "undefined",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "life",
+        "type": "number",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyMessagePassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyMessagePassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "severity",
+        "type": "\"contrast\" | \"error\" | \"info\" | \"secondary\" | \"success\" | \"warning\"",
+        "default": "\"info\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "showIcon",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": true
+      }
+    ],
+    "events": [
+      "aOnClose",
+      "visibleChange"
+    ]
+  },
   "any-multiselect": {
     "props": [
       {
@@ -9281,6 +9436,16 @@ export const COMPONENT_META = {
     "mobile": {
       "status": "supported",
       "milestone": "0.12.0"
+    }
+  },
+  "message": {
+    "name": "Message",
+    "category": "Messages",
+    "icon": "fa-solid:comment-alt",
+    "description": "Inline notes in every severity, closable or timed, for forms and pages.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.1.0"
     }
   },
   "toast": {

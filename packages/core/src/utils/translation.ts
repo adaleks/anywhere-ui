@@ -10,4 +10,6 @@ export interface Translation {
   strong?: string;
   /** Password: the accessible label of the show/hide button. */
   showPassword?: string;
+  /** Message: the accessible label of the close button. */
+  close?: string;
 }

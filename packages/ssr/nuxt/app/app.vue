@@ -20,6 +20,7 @@ import {
   AnyTabPanel,
   AnyTabView,
   AnyTag,
+  AnyMessage,
   AnyVirtualScroller,
 } from "@anywhere-ui/vue";
 
@@ -35,6 +36,7 @@ const name = ref("Ada");
     <section data-ssr="static">
       <AnyButton label="Save" icon="fa-solid:check" />
       <AnyTag value="Server" />
+      <AnyMessage severity="warning" text="Rendered on the server" :closable="true" />
       <AnyBadge value="3" />
       <AnyCheckbox label="Accept the terms" :checked="true" />
       <AnyInputText label="Name" value="Ada" helper-text="Rendered on the server" />

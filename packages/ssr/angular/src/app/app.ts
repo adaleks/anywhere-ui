@@ -18,6 +18,7 @@ import {
   AnyTabPanel,
   AnyTabView,
   AnyTag,
+  AnyMessage,
   AnyVirtualScroller,
   TextValueAccessor,
 } from "@anywhere-ui/angular";
@@ -50,6 +51,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyTabPanel,
     AnyTabView,
     AnyTag,
+    AnyMessage,
     AnyVirtualScroller,
   ],
   template: `
@@ -58,6 +60,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
       <section data-ssr="static">
         <any-button label="Save" icon="fa-solid:check"></any-button>
         <any-tag value="Server"></any-tag>
+        <any-message severity="warning" text="Rendered on the server" [closable]="true"></any-message>
         <any-badge value="3"></any-badge>
         <any-checkbox label="Accept the terms" [checked]="true"></any-checkbox>
         <any-input-text label="Name" value="Ada" [helperText]="helper"></any-input-text>
