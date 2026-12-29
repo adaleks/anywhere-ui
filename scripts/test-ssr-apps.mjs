@@ -272,13 +272,24 @@ try {
         }
 
         for (const error of errors) fail(`browser console: ${error.split("\n")[0]}`);
+        const expected = device === "phone" ? "mobile" : "desktop";
+        // the server markup already carries `hydrated`: wait for the client's mode to arrive
+        await page
+          .waitForFunction(
+            (mode) =>
+              [document.documentElement, ...document.querySelectorAll("main *")]
+                .filter((el) => el === document.documentElement || (el.tagName.startsWith("ANY-") && el.hasAttribute("data-any-device-mode")))
+                .every((el) => el.getAttribute("data-any-device-mode") === mode),
+            expected,
+            { timeout: 5_000 }
+          )
+          .catch(() => undefined);
         const resolved = await page.evaluate(() => [
           ["html", document.documentElement.getAttribute("data-any-device-mode")],
           ...[...document.querySelectorAll("main *")]
             .filter((el) => el.tagName.startsWith("ANY-") && el.hasAttribute("data-any-device-mode"))
             .map((el) => [el.localName, el.getAttribute("data-any-device-mode")]),
         ]);
-        const expected = device === "phone" ? "mobile" : "desktop";
         const wrong = resolved.filter(([, mode]) => mode !== expected).map(([tag, mode]) => `<${tag}> ${mode}`);
         if (resolved.length < 2 || wrong.length) {
           fail(`expected every component on "${expected}", got ${wrong.length ? wrong.join(", ") : "no component"}`);
