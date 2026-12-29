@@ -256,8 +256,50 @@ in your files, in every framework's syntax, and lists what needs a hand
 
 ```sh
 npx @anywhere-ui/migrate --dry-run   # then without --dry-run to write the changes
-ng update @anywhere-ui/angular       # Angular: runs it as the 0.13.0 migration
+ng update @anywhere-ui/angular       # Angular: runs it as a migration of the update
 ```
+
+## Versioning
+
+From 1.0.0 AnywhereUI follows [semantic versioning](https://semver.org/). All packages
+(`@anywhere-ui/core`, `angular`, `react`, `vue`, `svelte` and `migrate`) are released together with
+the same version.
+
+**The public API** is what semver covers:
+
+- the custom element tags (`any-*`) and their props, attributes, events (names and `detail`
+  types), methods and slots, and the props' default values;
+- the CSS parts (`::part()`) and the Pass Through sections (`pt` keys) with the context they get;
+- the seed tokens (`--any-primary-*`, `--any-surface-*`, `--any-text`, …, listed on the
+  [Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming)) and the
+  documented theme variables, the mobile tokens and the `data-any-device-mode` attribute;
+- the exported functions, types and objects of `@anywhere-ui/core` (`setupConfig`,
+  `setDeviceMode`, `setMobileBreakpoint`, `adoptStyles`, `toast`, …) and its documented entry
+  points (`/hydrate`, `/loader`, `/dist/components`, the CSS files);
+- the exports of the binding packages (`@anywhere-ui/angular` and `/ssr`, `@anywhere-ui/react`,
+  `/next` and `/next-client`, `@anywhere-ui/vue` and `/nuxt`, `@anywhere-ui/svelte` and `/kit`)
+  and the `@anywhere-ui/migrate` command line.
+
+**Not public**, and free to change in any release: the DOM structure inside a shadow root, the
+`any-*` classes there, undocumented custom properties, private members (and anything not in the
+generated API docs), `docs.json` and the look of a component (spacing, colours and animations follow
+the design; restyle through parts, `pt` and tokens rather than inner selectors).
+
+**What a release may change:**
+
+| Release | Example | May contain |
+| ------- | ------- | ----------- |
+| Patch | 1.0.1 | bug fixes that keep the public API |
+| Minor | 1.1.0 | new components, props, events, parts, tokens and options; deprecations |
+| Major | 2.0.0 | removals and renames, changed defaults or event details, higher minimum versions of Node and the frameworks |
+
+**Deprecations:** a minor release can deprecate a public name. The old name keeps working next to
+its replacement until the next major release removes it; it is marked `@deprecated` in the types,
+listed under "Deprecations and breaking changes" in the
+[release notes](https://adaleks.github.io/anywhere-ui-showcase-production/release-notes) and on its
+component page, and `npx @anywhere-ui/migrate` (or `ng update @anywhere-ui/angular`) renames it. A
+major release then lists the removal as a breaking change. See [CONTRIBUTING.md](CONTRIBUTING.md#versioning-and-the-public-api)
+for what this means for a pull request.
 
 ## Components
 

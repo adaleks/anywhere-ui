@@ -56,8 +56,11 @@ export default class extends AbstractView {
     <a href="https://github.com/adaleks/anywhere-ui/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
       <i class="iconify" data-icon="fa-solid:list"></i> Changelog
     </a>
+    <a href="https://github.com/adaleks/anywhere-ui#versioning" target="_blank" rel="noopener">
+      <i class="iconify" data-icon="fa-solid:code-branch"></i> Versioning
+    </a>
     <a href="https://github.com/adaleks/anywhere-ui/issues" target="_blank" rel="noopener">
-      <i class="iconify" data-icon="fa-solid:circle-exclamation"></i> Issues
+      <i class="iconify" data-icon="fa-solid:exclamation-circle"></i> Issues
     </a>
   </div>
 </div>`;
