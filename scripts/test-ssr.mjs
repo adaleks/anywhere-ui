@@ -209,6 +209,19 @@ const server = createServer((request, response) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
 
+// The server writes the `hydrated` class into its markup, so the class alone does not say
+// that the client ran: wait for every component's componentOnReady() instead.
+const clientReady = (page) =>
+  page.waitForFunction(
+    () =>
+      typeof window.AnywhereUI?.setDeviceMode === "function" &&
+      Promise.all([...document.querySelectorAll("[data-ssr] > *")].map((el) => el.componentOnReady?.() ?? false)).then(
+        (ready) => ready.every(Boolean)
+      ),
+    null,
+    { timeout: 20_000 }
+  );
+
 const browser = await chromium.launch();
 try {
   const tab = await browser.newPage();
@@ -216,13 +229,7 @@ try {
   tab.on("pageerror", (error) => errors.push(error.message));
   tab.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await tab.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
-  await tab
-    .waitForFunction(
-      () => [...document.querySelectorAll("[data-ssr] > *")].every((el) => el.classList.contains("hydrated")),
-      null,
-      { timeout: 20_000 }
-    )
-    .catch(() => undefined);
+  await clientReady(tab).catch(() => fail("client: not every component was ready within 20s"));
   // A framework (React, Vue, Angular, Svelte) owns a component's light DOM and
   // compares it while hydrating, so a shadow component must keep exactly the
   // children the page author wrote: none added on the server or the client.
@@ -261,13 +268,13 @@ try {
   const phone = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
   const phoneTab = await phone.newPage();
   await phoneTab.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
-  await phoneTab
-    .waitForFunction(
-      () => [...document.querySelectorAll("[data-ssr] > *")].every((el) => el.classList.contains("hydrated")),
-      null,
-      { timeout: 20_000 }
-    )
-    .catch(() => fail("phone: not every component hydrated within 20s"));
+  await clientReady(phoneTab).catch(() => fail("phone: not every component was ready within 20s"));
+  const staleHosts = () =>
+    [...document.querySelectorAll("[data-ssr] > *")].filter(
+      (el) => el.hasAttribute("data-any-device-mode") && el.getAttribute("data-any-device-mode") !== "mobile"
+    ).length === 0;
+  // the resolved mode reaches every host right after it is ready; allow it a moment
+  await phoneTab.waitForFunction(staleHosts, null, { timeout: 5_000 }).catch(() => undefined);
   const stale = await phoneTab.evaluate(() =>
     [...document.querySelectorAll("[data-ssr] > *")]
       .filter((el) => el.hasAttribute("data-any-device-mode") && el.getAttribute("data-any-device-mode") !== "mobile")
