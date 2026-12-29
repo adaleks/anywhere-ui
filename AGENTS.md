@@ -202,11 +202,12 @@ This also applies to small or generated changes (changelog refreshes, version bu
   rename has no fixture case, a version differs or the `ng update` wiring is incomplete. A new
   deprecation therefore needs `build:migrate-rules`, a fixture case and, for a new release, a
   migration in `migration.json`.
-- `1.0.0` is released on GitHub (tag `v1.0.0`): it freezes the API (#387), removes the names
-  0.13.0 deprecated (#386) and makes `deviceMode: "auto"` the default (#385). Its npm publish
-  lost `@anywhere-ui/core` 1.0.0 (the registry burned the version), so `1.0.1` (milestone 1.0.1,
-  #436) publishes the same code for every package; until it is out, `latest` of every package
-  points at 0.13.0. Later releases follow semver (milestones 1.1.0, 1.2.0, 1.3.0).
+- `1.0.1` is released (tag `v1.0.1`, all packages on npm `latest`). It is the code of `1.0.0`
+  (tag `v1.0.0`), which froze the API (#387), removed the names 0.13.0 deprecated (#386) and made
+  `deviceMode: "auto"` the default (#385). The 1.0.0 npm publish lost `@anywhere-ui/core` 1.0.0
+  (the registry burned the version), so 1.0.1 published every package again (#436); the bindings'
+  1.0.0 versions resolve `^1.0.0` to core 1.0.1. The next release is `1.1.0` (milestone 1.1.0),
+  then 1.2.0 and 1.3.0; they follow semver.
 - **Publishing** (#436): `npm run release:publish` (`scripts/publish-packages.mjs`, `-- --dry-run`
   first) publishes core, migrate, react, vue, svelte and angular (`packages/angular/dist/anywhere-ui`)
   in that order, logs npm's full output to `.publish-logs/` (git-ignored), stops at the first
