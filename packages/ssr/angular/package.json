@@ -1,7 +1,7 @@
 {
   "name": "@anywhere-ui/ssr-angular",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Angular SSR smoke app for AnywhereUI server-side rendering",
   "type": "module",
   "scripts": {
