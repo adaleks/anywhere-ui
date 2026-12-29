@@ -121,8 +121,9 @@ This also applies to small or generated changes (changelog refreshes, version bu
 
 - The changelog is generated from **issues**, grouped by label. `scripts/changelog-unreleased.mjs`
   reads `.grenrc.json` (`groupBy`, `ignoreIssuesWith`) and takes the closed, non-PR issues of the
-  **open (next) milestone**. Pull requests are ignored, so every release-note-worthy change needs an
-  issue in that milestone.
+  **open (next) milestone**: the lowest open one that `CHANGELOG.md` does not list as released (a
+  released milestone left open is skipped with a warning; close it at the release). Pull requests
+  are ignored, so every release-note-worthy change needs an issue in that milestone.
 - Preview while a release is in progress:
 
   ```bash
