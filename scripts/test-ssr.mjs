@@ -256,6 +256,26 @@ try {
   }
   for (const error of errors) fail(`client console: ${error.split("\n")[0]}`);
 
+  // A phone: `deviceMode` defaults to "auto" (#385), which the server resolves to desktop;
+  // every component must switch to the mobile presentation while it hydrates.
+  const phone = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  const phoneTab = await phone.newPage();
+  await phoneTab.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
+  await phoneTab
+    .waitForFunction(
+      () => [...document.querySelectorAll("[data-ssr] > *")].every((el) => el.classList.contains("hydrated")),
+      null,
+      { timeout: 20_000 }
+    )
+    .catch(() => fail("phone: not every component hydrated within 20s"));
+  const stale = await phoneTab.evaluate(() =>
+    [...document.querySelectorAll("[data-ssr] > *")]
+      .filter((el) => el.hasAttribute("data-any-device-mode") && el.getAttribute("data-any-device-mode") !== "mobile")
+      .map((el) => el.localName)
+  );
+  for (const tag of stale) fail(`phone: <${tag}> kept the server's desktop mode after hydration`);
+  await phone.close();
+
   const elements = await browser.newPage();
   await elements.goto(`http://127.0.0.1:${port}/elements`, { waitUntil: "load" });
   const created = await elements.evaluate(async (files) => {
@@ -294,5 +314,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `[ssr] OK: ${components.length} components, ${renders} server renders (Declarative Shadow DOM), ${elementModules.length + 1} dist/components modules import in Node, client hydration without duplicates or errors, ${elementModules.length} dist/components elements created with createElement`
+  `[ssr] OK: ${components.length} components, ${renders} server renders (Declarative Shadow DOM), ${elementModules.length + 1} dist/components modules import in Node, client hydration without duplicates or errors (on a phone: the mobile presentation), ${elementModules.length} dist/components elements created with createElement`
 );

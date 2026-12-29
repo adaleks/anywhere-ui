@@ -302,8 +302,10 @@ second renderer (a different position, a mobile presentation) gets a `group`, an
 
 Every component renders a desktop or a touch presentation, chosen by `deviceMode`:
 
-- `desktop` (the default until 1.0.0) and `mobile` force one presentation;
-- `auto` is mobile up to `mobileBreakpoint` (768px) and on touch-only devices, and follows resizes live.
+- `auto` (the default since 1.0.0) is mobile up to `mobileBreakpoint` (768px) and on touch-only devices,
+  and follows resizes live;
+- `desktop` and `mobile` force one presentation: `setupConfig({ deviceMode: "desktop" })` keeps an app
+  on the desktop presentation on phones too.
 
 ```ts
 import { setupConfig, setDeviceMode, setMobileBreakpoint } from "@anywhere-ui/core";

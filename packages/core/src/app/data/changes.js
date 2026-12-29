@@ -41,6 +41,14 @@ export const BADGE_PRIORITY = ["breaking", "new", "updated"];
 const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 
 export const PAGE_CHANGES = [
+  // 1.0.0
+  {
+    path: "/mobile",
+    version: "1.0.0",
+    type: "breaking",
+    text: "`deviceMode` defaults to `auto`: phones and touch-only devices get the mobile presentation without configuration; `setupConfig({ deviceMode: \"desktop\" })` keeps the desktop one.",
+    issue: 385,
+  },
   // 0.13.0
   {
     path: "/password",

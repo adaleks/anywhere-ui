@@ -7,17 +7,22 @@
       sections and bindings; only the presentation changes, for example a
       bottom sheet instead of an anchored panel and larger touch targets.
     </p>
+    <div data-page-changes></div>
   </div>
 
   <h2>Device modes</h2>
   <ul>
-    <li><code>desktop</code>: the desktop presentation. This is the default while the mobile mode is opt-in.</li>
-    <li><code>mobile</code>: always the mobile presentation.</li>
     <li>
-      <code>auto</code>: mobile on viewports up to the mobile breakpoint
+      <code>auto</code> (the default since 1.0.0): mobile on viewports up to the mobile breakpoint
       (768px by default) and on touch-only devices
       (<code>(hover: none) and (pointer: coarse)</code>), desktop otherwise.
       It follows resizes and orientation changes live.
+    </li>
+    <li><code>mobile</code>: always the mobile presentation.</li>
+    <li>
+      <code>desktop</code>: always the desktop presentation. Set it with
+      <code>setupConfig({ deviceMode: "desktop" })</code> to keep an app on the desktop presentation
+      on phones too.
     </li>
   </ul>
 

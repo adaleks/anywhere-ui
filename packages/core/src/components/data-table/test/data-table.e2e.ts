@@ -570,7 +570,9 @@ test.describe("any-data-table", () => {
     await page.setViewportSize({ width: 420, height: 800 });
     const table = await mountPeople(
       page,
-      `table.selectionMode = "multiple";
+      // a narrow window: "auto" (the default) would show the stacked cards (#385)
+      `table.deviceMode = "desktop";
+      table.selectionMode = "multiple";
       table.columns = [
         { field: "name", header: "Name", frozen: true, minWidth: 120 },
         { field: "team", header: "Team", minWidth: 220 },
@@ -579,8 +581,10 @@ test.describe("any-data-table", () => {
       ];`
     );
     const container = table.locator(".any-data-table-container");
+    // the table first rendered the cards; wait for the desktop layout to overflow
+    await expect(table).toHaveAttribute("data-any-device-mode", "desktop");
+    await expect.poll(() => container.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
     const containerBox = await container.boundingBox();
-    expect(await container.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
     await container.evaluate((el) => (el.scrollLeft = el.scrollWidth));
     const name = table.locator(".any-data-table-row").first().locator("td").nth(1);
     const age = table.locator(".any-data-table-row").first().locator("td").last();

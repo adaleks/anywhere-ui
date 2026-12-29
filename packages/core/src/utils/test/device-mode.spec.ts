@@ -74,12 +74,28 @@ describe("device mode", () => {
     config.reset({});
   });
 
-  it("defaults to desktop and ignores unknown values", () => {
-    expect(getGlobalDeviceMode()).toBe("desktop");
+  it("defaults to auto (#385) and ignores unknown values", () => {
+    expect(getGlobalDeviceMode()).toBe("auto");
+    // a wide window with a mouse: desktop
     expect(resolveDeviceMode()).toBe("desktop");
+    // a phone-sized window or a touch-only device: mobile, without any configuration
+    resize(375);
+    expect(resolveDeviceMode()).toBe("mobile");
+    resize(1280, true);
+    expect(resolveDeviceMode()).toBe("mobile");
+    resize(1280, false);
     expect(normalizeDeviceMode("tablet")).toBeUndefined();
     config.set("deviceMode", "tablet");
+    expect(getGlobalDeviceMode()).toBe("auto");
     expect(resolveDeviceMode()).toBe("desktop");
+  });
+
+  it("keeps the desktop presentation everywhere with deviceMode desktop", () => {
+    config.set("deviceMode", "desktop");
+    resize(375, true);
+    expect(resolveDeviceMode()).toBe("desktop");
+    // a component's own value still wins
+    expect(resolveDeviceMode("auto")).toBe("mobile");
   });
 
   it("lets the component value win over the global value", () => {
@@ -124,6 +140,28 @@ describe("device mode", () => {
     controller.disconnect();
     setDeviceMode("desktop");
     expect(modes).toHaveLength(4);
+  });
+
+  it("replaces the mode a server-rendered host carries (#385)", () => {
+    // the server resolves auto to desktop; Stencil keeps that attribute on the first client
+    // render, so the controller writes the phone's mode itself
+    const host = document.createElement("div");
+    host.setAttribute("data-any-device-mode", "desktop");
+    document.body.append(host);
+    resize(375);
+    const controller = new DeviceModeController(() => undefined, () => undefined, () => host);
+    controller.connect();
+    expect(host.getAttribute("data-any-device-mode")).toBe("mobile");
+    resize(1280);
+    expect(host.getAttribute("data-any-device-mode")).toBe("desktop");
+    controller.disconnect();
+    // a host without the attribute is left to the render
+    const fresh = document.createElement("div");
+    document.body.append(fresh);
+    new DeviceModeController(() => undefined, () => undefined, () => fresh).update();
+    expect(fresh.hasAttribute("data-any-device-mode")).toBe(false);
+    host.remove();
+    fresh.remove();
   });
 
   it("shares one pair of media queries between all subscribers", () => {

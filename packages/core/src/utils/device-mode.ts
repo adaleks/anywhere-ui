@@ -13,8 +13,11 @@ export type DeviceMode = "auto" | "mobile" | "desktop";
 /** The presentation a component actually renders after `auto` is resolved. */
 export type ResolvedDeviceMode = "mobile" | "desktop";
 
-/** Default for `deviceMode` while the mobile mode is opt-in. */
-export const DEFAULT_DEVICE_MODE: DeviceMode = "desktop";
+/**
+ * Default for `deviceMode` (#385): phones and touch-only devices get the mobile
+ * presentation; `setupConfig({ deviceMode: "desktop" })` keeps the desktop one.
+ */
+export const DEFAULT_DEVICE_MODE: DeviceMode = "auto";
 
 /** Viewport width (px) up to which `auto` resolves to mobile. */
 export const DEFAULT_MOBILE_BREAKPOINT = 768;
@@ -53,7 +56,7 @@ export const normalizeDeviceMode = (value: unknown): DeviceMode | undefined =>
     ? (value as DeviceMode)
     : undefined;
 
-/** The global `deviceMode` from the configuration (`desktop` when unset). */
+/** The global `deviceMode` from the configuration (`auto` when unset). */
 export const getGlobalDeviceMode = (): DeviceMode =>
   normalizeDeviceMode(config.get("deviceMode")) ?? DEFAULT_DEVICE_MODE;
 
@@ -248,7 +251,17 @@ export class DeviceModeController {
 
   /** Re-resolves the mode, for example after the component prop changed. */
   update() {
-    this.onChange(resolveDeviceMode(this.requested));
+    const mode = resolveDeviceMode(this.requested);
+    this.onChange(mode);
+    // The render sets the attribute through `hostAttributes()`, except on the first client
+    // render of a server-rendered host: Stencil then keeps an attribute the host already has
+    // (it reads the host property of that name, which a data attribute has none of). The
+    // server resolves `auto` to desktop, so a phone would keep "desktop" on every component
+    // it hydrates (#385); set it here too.
+    const host = this.getHost?.();
+    if (host?.getAttribute?.(DEVICE_MODE_ATTRIBUTE) && host.getAttribute(DEVICE_MODE_ATTRIBUTE) !== mode) {
+      host.setAttribute(DEVICE_MODE_ATTRIBUTE, mode);
+    }
   }
 
   /**

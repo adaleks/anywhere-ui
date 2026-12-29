@@ -273,7 +273,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   Use the shared resolver in `utils/device-mode.ts` (`DeviceModeController`) — never add a
   `matchMedia` listener per component. The resolved mode is exposed as `data-any-device-mode` on
   `<html>` and on the host (not `device-mode`, which is the prop's own attribute) and as
-  `state.deviceMode` in the PT context. The global default stays `desktop` until 1.0.0.
+  `state.deviceMode` in the PT context. The global default is `auto` since 1.0.0 (#385,
+  `DEFAULT_DEVICE_MODE`): a desktop e2e test that narrows the viewport to 768px or less gets the
+  mobile presentation, so a test about the desktop layout at that width sets `deviceMode="desktop"`.
   A component without its own `deviceMode` inherits the closest ancestor's (a component prop, a
   `device-mode` attribute on any element, or a portaled panel's `data-any-device-mode`), so buttons
   and inputs inside a mobile dialog follow it: pass the host as the controller's third argument and

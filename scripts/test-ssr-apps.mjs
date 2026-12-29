@@ -116,6 +116,11 @@ const waitForServer = async (url, child, output) => {
 };
 
 const failures = [];
+/** The browsers the hydration runs in: a desktop and a phone (touch, 412px). */
+const DEVICES = [
+  ["desktop", {}],
+  ["phone", { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true }],
+];
 const passed = [];
 const browser = await chromium.launch();
 
@@ -172,96 +177,112 @@ try {
       for (const tag of unpainted) fail(`without JavaScript <${tag}> has no shadow root or no size`);
       await staticContext.close();
 
-      // 3. hydration and interaction
-      const context = await browser.newContext();
-      const page = await context.newPage();
-      const errors = [];
-      page.on("pageerror", (error) => errors.push(error.message));
-      page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-      // A framework that fails to hydrate may silently throw the server markup away and
-      // render the page again (Svelte does in production): record every component the
-      // page removes while it starts.
-      await page.addInitScript(() => {
-        window.__removedComponents = [];
-        new MutationObserver((records) => {
-          for (const record of records) {
-            for (const node of record.removedNodes) {
-              if (node.nodeType !== 1) continue;
-              const removed = [node, ...node.querySelectorAll("*")].filter((el) => el.localName.startsWith("any-"));
-              window.__removedComponents.push(...removed.map((el) => el.localName));
+      // 3. hydration and interaction, on a desktop and on a phone: `deviceMode` defaults to
+      // "auto" (#385), so the server renders the desktop presentation and a phone switches
+      // the components to the mobile one while they hydrate
+      for (const [device, contextOptions] of DEVICES) {
+        const fail = (message) => failures.push(`${name} (${device}): ${message}`);
+        const context = await browser.newContext(contextOptions);
+        const page = await context.newPage();
+        const errors = [];
+        page.on("pageerror", (error) => errors.push(error.message));
+        page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+        // A framework that fails to hydrate may silently throw the server markup away and
+        // render the page again (Svelte does in production): record every component the
+        // page removes while it starts.
+        await page.addInitScript(() => {
+          window.__removedComponents = [];
+          new MutationObserver((records) => {
+            for (const record of records) {
+              for (const node of record.removedNodes) {
+                if (node.nodeType !== 1) continue;
+                const removed = [node, ...node.querySelectorAll("*")].filter((el) => el.localName.startsWith("any-"));
+                window.__removedComponents.push(...removed.map((el) => el.localName));
+              }
             }
-          }
-        }).observe(document, { childList: true, subtree: true });
-      });
-      await page.goto(url, { waitUntil: "load" });
-      await page
-        .waitForFunction(
-          () => [...document.querySelectorAll("main *")].filter((el) => el.tagName.startsWith("ANY-")).every((el) => el.classList.contains("hydrated")),
-          null,
-          { timeout: 20_000 }
-        )
-        .catch(() => fail("not every component hydrated within 20s"));
+          }).observe(document, { childList: true, subtree: true });
+        });
+        await page.goto(url, { waitUntil: "load" });
+        await page
+          .waitForFunction(
+            () => [...document.querySelectorAll("main *")].filter((el) => el.tagName.startsWith("ANY-")).every((el) => el.classList.contains("hydrated")),
+            null,
+            { timeout: 20_000 }
+          )
+          .catch(() => fail("not every component hydrated within 20s"));
 
-      const duplicated = await page.evaluate(() =>
-        [...document.querySelectorAll("main *")]
-          .filter((el) => el.tagName.startsWith("ANY-") && el.shadowRoot)
-          .filter((el) => {
-            const first = el.shadowRoot.querySelector(":scope > :not(style)");
-            if (!first?.getAttribute("class")) return false;
-            return el.shadowRoot.querySelectorAll(`:scope > ${first.tagName.toLowerCase()}[class="${first.getAttribute("class")}"]`).length > 1;
-          })
-          .map((el) => el.tagName.toLowerCase())
-      );
-      for (const tag of duplicated) fail(`<${tag}> rendered its content twice after hydration`);
-      const removed = await page.evaluate(() => [...new Set(window.__removedComponents)]);
-      if (removed.length) fail(`hydration replaced the server-rendered ${removed.map((tag) => `<${tag}>`).join(", ")}`);
-      // the slotted child is still the framework's light DOM child, shown in its slot
-      const slotted = await page.evaluate(() => {
-        const child = document.querySelectorAll("[data-slotted]");
-        return {
-          count: child.length,
-          parent: child[0]?.parentElement?.localName,
-          slot: child[0]?.assignedSlot?.name,
-          shown: (child[0]?.getBoundingClientRect().width ?? 0) > 0,
-        };
-      });
-      if (slotted.count !== 1 || slotted.parent !== "any-input-text" || slotted.slot !== "start" || !slotted.shown) {
-        fail(`the slotted InputText child after hydration: ${JSON.stringify(slotted)}`);
-      }
-
-      const state = page.locator("#state");
-      await page.locator("#increment").click();
-      await page.locator("#increment").click();
-      await page.locator("#name input").fill("Grace");
-      try {
-        await page.waitForFunction(
-          () => document.querySelector("#state")?.textContent?.replace(/\s+/g, " ").trim() === "count=2 name=Grace",
-          null,
-          { timeout: 5_000 }
+        const duplicated = await page.evaluate(() =>
+          [...document.querySelectorAll("main *")]
+            .filter((el) => el.tagName.startsWith("ANY-") && el.shadowRoot)
+            .filter((el) => {
+              const first = el.shadowRoot.querySelector(":scope > :not(style)");
+              if (!first?.getAttribute("class")) return false;
+              return el.shadowRoot.querySelectorAll(`:scope > ${first.tagName.toLowerCase()}[class="${first.getAttribute("class")}"]`).length > 1;
+            })
+            .map((el) => el.tagName.toLowerCase())
         );
-      } catch {
-        fail(`state after two clicks and typing is "${(await state.textContent())?.replace(/\s+/g, " ").trim()}", expected "count=2 name=Grace"`);
-      }
-      // React 19 sets custom element props as properties, not attributes
-      const label = await page.locator("#increment").evaluate((button) => button.label);
-      if (label !== "Clicked 2") fail(`the button label is "${label}" after two clicks, expected "Clicked 2"`);
+        for (const tag of duplicated) fail(`<${tag}> rendered its content twice after hydration`);
+        const removed = await page.evaluate(() => [...new Set(window.__removedComponents)]);
+        if (removed.length) fail(`hydration replaced the server-rendered ${removed.map((tag) => `<${tag}>`).join(", ")}`);
+        // the slotted child is still the framework's light DOM child, shown in its slot
+        const slotted = await page.evaluate(() => {
+          const child = document.querySelectorAll("[data-slotted]");
+          return {
+            count: child.length,
+            parent: child[0]?.parentElement?.localName,
+            slot: child[0]?.assignedSlot?.name,
+            shown: (child[0]?.getBoundingClientRect().width ?? 0) > 0,
+          };
+        });
+        if (slotted.count !== 1 || slotted.parent !== "any-input-text" || slotted.slot !== "start" || !slotted.shown) {
+          fail(`the slotted InputText child after hydration: ${JSON.stringify(slotted)}`);
+        }
 
-      // VirtualScroller renders after hydration, with its rows; it builds them once it is
-      // visible (IntersectionObserver), so scroll it into view first
-      try {
-        await page.locator("#rows").scrollIntoViewIfNeeded({ timeout: 10_000 });
-        await page.waitForFunction(() => document.querySelector("#rows")?.textContent?.includes("Row 1"), null, { timeout: 10_000 });
-      } catch {
-        fail("the client-only VirtualScroller did not render its rows after hydration");
-      }
+        const state = page.locator("#state");
+        await page.locator("#increment").click();
+        await page.locator("#increment").click();
+        await page.locator("#name input").fill("Grace");
+        try {
+          await page.waitForFunction(
+            () => document.querySelector("#state")?.textContent?.replace(/\s+/g, " ").trim() === "count=2 name=Grace",
+            null,
+            { timeout: 5_000 }
+          );
+        } catch {
+          fail(`state after two clicks and typing is "${(await state.textContent())?.replace(/\s+/g, " ").trim()}", expected "count=2 name=Grace"`);
+        }
+        // React 19 sets custom element props as properties, not attributes
+        const label = await page.locator("#increment").evaluate((button) => button.label);
+        if (label !== "Clicked 2") fail(`the button label is "${label}" after two clicks, expected "Clicked 2"`);
 
-      for (const error of errors) fail(`browser console: ${error.split("\n")[0]}`);
+        // VirtualScroller renders after hydration, with its rows; it builds them once it is
+        // visible (IntersectionObserver), so scroll it into view first
+        try {
+          await page.locator("#rows").scrollIntoViewIfNeeded({ timeout: 10_000 });
+          await page.waitForFunction(() => document.querySelector("#rows")?.textContent?.includes("Row 1"), null, { timeout: 10_000 });
+        } catch {
+          fail("the client-only VirtualScroller did not render its rows after hydration");
+        }
+
+        for (const error of errors) fail(`browser console: ${error.split("\n")[0]}`);
+        const resolved = await page.evaluate(() => [
+          ["html", document.documentElement.getAttribute("data-any-device-mode")],
+          ...[...document.querySelectorAll("main *")]
+            .filter((el) => el.tagName.startsWith("ANY-") && el.hasAttribute("data-any-device-mode"))
+            .map((el) => [el.localName, el.getAttribute("data-any-device-mode")]),
+        ]);
+        const expected = device === "phone" ? "mobile" : "desktop";
+        const wrong = resolved.filter(([, mode]) => mode !== expected).map(([tag, mode]) => `<${tag}> ${mode}`);
+        if (resolved.length < 2 || wrong.length) {
+          fail(`expected every component on "${expected}", got ${wrong.length ? wrong.join(", ") : "no component"}`);
+        }
+        await context.close();
+      }
       // warnings of the server integration (`@anywhere-ui/vue/nuxt`), and Node parsing a core
       // ES module as CommonJS first (`scripts/mark-esm.mjs` marks the ES module folders)
       for (const line of output.join("").split("\n").filter((line) => line.includes("[anywhere-ui]") || line.includes("MODULE_TYPELESS_PACKAGE_JSON"))) {
         fail(`server log: ${line.trim()}`);
       }
-      await context.close();
       passed.push(name);
     } finally {
       stop(server);
@@ -277,5 +298,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `[ssr-apps] OK: ${passed.join(", ")}: server HTML with Declarative Shadow DOM, painted without JavaScript, hydrated without errors, state and events work`
+  `[ssr-apps] OK: ${passed.join(", ")}: server HTML with Declarative Shadow DOM, painted without JavaScript, hydrated without errors on a desktop and a phone (deviceMode auto), state and events work`
 );
