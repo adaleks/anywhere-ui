@@ -210,8 +210,8 @@ export function createPlayground({ root, framework, adapter, version, variant })
     "select",
     { "aria-label": "Device mode" },
     [
-      ["desktop", "Desktop (default)"],
-      ["auto", "Auto"],
+      ["auto", "Auto (default)"],
+      ["desktop", "Desktop"],
       ["mobile", "Mobile"],
     ].map(([value, label]) => el("option", { value, text: label }))
   );
@@ -345,7 +345,7 @@ export function createPlayground({ root, framework, adapter, version, variant })
     adapter.setDeviceMode(mode);
     saveStore({ device: mode });
   };
-  deviceSelect.value = store.device ?? "desktop";
+  deviceSelect.value = store.device ?? "auto";
   applyDevice(deviceSelect.value);
   deviceSelect.addEventListener("change", () => applyDevice(deviceSelect.value));
 

@@ -33,7 +33,8 @@ export interface AnywhereUIConfig {
    * Chooses between the desktop and the mobile (touch) presentation of every
    * component: `auto` follows the viewport and pointer, `mobile` and
    * `desktop` force one. A component's own `deviceMode` prop wins over this
-   * value. Defaults to `desktop` while the mobile mode is opt-in.
+   * value. Defaults to `auto`; set `desktop` to keep the desktop presentation
+   * everywhere.
    * Change it at runtime with `setDeviceMode()`.
    */
   deviceMode?: DeviceMode;

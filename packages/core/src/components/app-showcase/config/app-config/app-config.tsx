@@ -497,7 +497,7 @@ export class AppConfig {
     this.element.querySelectorAll("[data-style]").forEach((el) => {
       el.classList.toggle("active", el.getAttribute("data-style") === style);
     });
-    const deviceMode = localStorage.getItem("anywhereDeviceMode") || "desktop";
+    const deviceMode = localStorage.getItem("anywhereDeviceMode") || "auto";
     this.element.querySelectorAll("[data-device-mode]").forEach((el) => {
       el.classList.toggle("active", el.getAttribute("data-device-mode") === deviceMode);
     });

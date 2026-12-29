@@ -223,7 +223,8 @@ setupConfig({ deviceMode: "auto", mobileBreakpoint: 768 }); // phones and touch-
 setDeviceMode("mobile"); // or switch at runtime; a component's own device-mode attribute wins
 ```
 
-The default stays `desktop` until 1.0.0. See the
+`auto` is the default since 1.0.0; `setupConfig({ deviceMode: "desktop" })` keeps the desktop presentation
+everywhere. See the
 [Mobile Mode guide](https://adaleks.github.io/anywhere-ui-showcase-production/mobile) for the sheets, the tokens and a live device preview of every component.
 
 <picture>
