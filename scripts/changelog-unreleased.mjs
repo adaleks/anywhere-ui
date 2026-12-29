@@ -5,8 +5,8 @@
  *
  * Default mode keeps the `## [Unreleased]` section up to date from the closed
  * issues of the next release: the lowest open X.Y.Z milestone (later releases,
- * such as 1.0.0 while 0.13.0 is in progress, can be open too). This is what you run while a
- * release is still in progress.
+ * such as 1.0.0 while 0.13.0 is in progress, can be open too) that CHANGELOG.md does not
+ * list as released yet. This is what you run while a release is still in progress.
  *
  * `--release` renders the same issues as a dated, tag-linked section and
  * replaces the Unreleased block, which is what you run when cutting the release.
@@ -97,12 +97,25 @@ function compareVersions(a, b) {
 const milestones = await api(
   `/repos/${username}/${repo}/milestones?state=open&per_page=100`
 );
-// The next release is the lowest open version: later milestones (1.0.0, 1.1.0)
+// A version with a dated section in CHANGELOG.md is released. Its milestone should be
+// closed at the release; one left open must not become "the next release", or this
+// script would replace the released section with an Unreleased one (the preview deploy
+// then showed 0.13.0 as upcoming).
+const releasedVersions = new Set(
+  [...fs.readFileSync(changelogPath, "utf8").matchAll(/^## \[v(\d+\.\d+\.\d+)\]\([^)]*\) \(\d{2}\/\d{2}\/\d{4}\)/gm)].map(
+    (match) => match[1]
+  )
+);
+const openVersions = milestones.filter((m) => /^\d+\.\d+\.\d+$/.test(m.title));
+for (const m of openVersions.filter((m) => releasedVersions.has(m.title))) {
+  console.warn(`Milestone ${m.title} is still open, but CHANGELOG.md lists it as released: skipped (close it).`);
+}
+// The next release is the lowest open, unreleased version: later milestones (1.0.0, 1.1.0)
 // are planned at the same time and must not take the next release's issues.
 const next = requestedMilestone
   ? milestones.find((m) => m.title === requestedMilestone)
-  : milestones
-      .filter((m) => /^\d+\.\d+\.\d+$/.test(m.title))
+  : openVersions
+      .filter((m) => !releasedVersions.has(m.title))
       .sort((a, b) => compareVersions(a.title, b.title))[0];
 
 if (!next) {

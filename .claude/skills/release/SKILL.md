@@ -39,6 +39,8 @@ exact file set (`git show --stat fd313f8` = `chore(release): prepare 0.8.0`).
    if the user confirms the exact command (publishing is irreversible). `@anywhere-ui/migrate`
    (`packages/migrate`, published from its folder) goes out before `@anywhere-ui/angular`, which
    depends on it; its first publish needs `--access public`.
+   Then close the version's milestone (ask; `gh api -X PATCH repos/adaleks/anywhere-ui/milestones/<n> -f state=closed`):
+   the preview deploy's `changelog:unreleased` takes the lowest open milestone as the next release.
 7. Afterwards update the "`0.x` is released / next release" line in AGENTS.md (via a docs PR — ask).
 
 Do not re-add `github-release-notes` (gren).
