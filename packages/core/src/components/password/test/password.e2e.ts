@@ -140,6 +140,10 @@ test.describe("any-password", () => {
     );
     await page.locator("any-password input").focus();
     await page.keyboard.type("Abc12345");
+    // at 320px "auto" (the default) shows the inline strength of the mobile presentation (#385);
+    // it renders after the typing, so wait for it before measuring
+    await expect(page.locator("any-password")).toHaveAttribute("data-any-device-mode", "mobile");
+    await expect(page.locator("any-password .any-password-panel")).toBeVisible();
     const boxes = await page.evaluate(() => {
       const root = document.querySelector("any-password")!.shadowRoot!;
       const box = (element: Element) => element.getBoundingClientRect().toJSON();
