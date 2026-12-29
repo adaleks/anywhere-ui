@@ -29,6 +29,14 @@ test.describe("release notes", () => {
     expect(badges.filter((badge) => /upcoming/i.test(badge)).length).toBeLessThanOrEqual(1);
   });
 
+  test("a drawn figure keeps its own caption or takes the release's", async ({ page }) => {
+    await page.goto("/release-notes");
+    // 0.13.0 drew the codemod first, with the default caption; 1.0.0 reuses it with its own
+    await expect(page.locator("#v0-13-0 .rn-media--migrate figcaption")).toHaveText(/keep working until 1\.0/);
+    await expect(page.locator("#v1-0-0 .rn-media--migrate figcaption")).toHaveText(/removed in 1\.0/);
+    await expect(page.locator("#v0-12-0 .rn-media--ssr figcaption")).toHaveText(/hydrated without mismatches/);
+  });
+
   for (const { name, width } of [
     { name: "a column next to the timeline", width: 1440 },
     { name: "a bar under the topbar", width: 390 },

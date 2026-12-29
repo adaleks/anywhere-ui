@@ -118,7 +118,7 @@ const imageMedia = (media) => {
     </figure>`;
 };
 
-const ssrMedia = () => `
+const ssrMedia = (media) => `
   <figure class="rn-media rn-media--ssr" aria-label="Next.js, Nuxt, Angular SSR and SvelteKit render Declarative Shadow DOM">
     <div class="rn-ssr__frameworks">
       <span><i class="iconify" data-icon="simple-icons:nextdotjs"></i> Next.js</span>
@@ -133,7 +133,7 @@ const ssrMedia = () => `
     <span class="rn-code__tag">&lt;button</span> <span class="rn-code__attr">class</span>=<span class="rn-code__str">"any-button"</span><span class="rn-code__tag">&gt;</span>Save<span class="rn-code__tag">&lt;/button&gt;</span>
   <span class="rn-code__tag">&lt;/template&gt;</span>
 <span class="rn-code__tag">&lt;/any-button&gt;</span></code></pre>
-    <figcaption>Styled before JavaScript runs, hydrated without mismatches.</figcaption>
+    <figcaption>${escapeHtml(media.caption ?? "Styled before JavaScript runs, hydrated without mismatches.")}</figcaption>
   </figure>`;
 
 const formsMedia = () => `
@@ -148,7 +148,7 @@ const formsMedia = () => `
 <span class="rn-code__dim">// name=Ada · city=BEG · stack=react,svelte</span></code></pre>
   </figure>`;
 
-const migrateMedia = () => `
+const migrateMedia = (media) => `
   <figure class="rn-media rn-media--migrate" aria-label="npx @anywhere-ui/migrate renaming deprecated names in an Angular template">
     <pre class="rn-code"><code><span class="rn-code__dim">$</span> npx @anywhere-ui/migrate --dry-run
 src/app/orders.component.html: 3 renames
@@ -160,15 +160,15 @@ src/app/orders.component.html: 3 renames
      <span class="rn-code__add">+ &lt;any-input-number [required]="true"&gt;</span>
 
 <span class="rn-code__dim">Would rename 3 names in 1 file.</span></code></pre>
-    <figcaption>The old names keep working until 1.0; the codemod moves an app in one step.</figcaption>
+    <figcaption>${escapeHtml(media.caption ?? "The old names keep working until 1.0; the codemod moves an app in one step.")}</figcaption>
   </figure>`;
 
 const renderMedia = (media) => {
   if (!media) return "";
   if (media.type === "image") return imageMedia(media);
-  if (media.type === "ssr") return ssrMedia();
+  if (media.type === "ssr") return ssrMedia(media);
   if (media.type === "forms") return formsMedia();
-  if (media.type === "migrate") return migrateMedia();
+  if (media.type === "migrate") return migrateMedia(media);
   return "";
 };
 

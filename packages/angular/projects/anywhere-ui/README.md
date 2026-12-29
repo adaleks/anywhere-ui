@@ -285,7 +285,7 @@ components and stylesheets (`(rowClick)` → `(aOnRowClick)`, `[anyAriaRequired]
 ```sh
 ng update @anywhere-ui/angular
 # already updated: run the migration on its own
-ng update @anywhere-ui/angular --migrate-only --from=0.12.0 --to=0.13.0
+ng update @anywhere-ui/angular --migrate-only --from=0.12.0 --to=1.0.0
 ```
 
 It is the [`@anywhere-ui/migrate`](https://github.com/adaleks/anywhere-ui/tree/main/packages/migrate#readme)
