@@ -5,7 +5,8 @@
 // release lives here, newest first; `npm run audit:showcase` fails when the
 // version in packages/core/package.json has no entry. Images are in
 // assets/images/release-notes as `<image>-light.webp` and `<image>-dark.webp`;
-// `media.type` "ssr", "forms" and "migrate" are drawn in HTML.
+// `media.type` "ssr", "forms" and "migrate" are drawn in HTML ("ssr" and "migrate" take an
+// optional `caption` in place of the one written for the release that introduced them).
 
 /** Sorts "x.y.z" versions newest first. */
 export const compareVersions = (a, b) => {
@@ -18,6 +19,41 @@ export const compareVersions = (a, b) => {
 };
 
 export const RELEASE_HIGHLIGHTS = [
+  {
+    version: "1.0.0",
+    title: "A stable API",
+    summary:
+      "The API is frozen and follows semantic versioning from here on: the names 0.13 deprecated are gone, phones get the mobile presentation without any setup, and a codemod takes an app from 0.12 or 0.13 to 1.0 in one command.",
+    highlights: [
+      {
+        icon: "fa-solid:shield-alt",
+        title: "Semantic versioning",
+        text: "Tags, props and their defaults, events, methods, slots, CSS parts, Pass Through sections, tokens and the package exports are public API: a minor release only adds and deprecates, and only a major release removes or renames.",
+        link: { label: "Documentation", href: "documentation" },
+      },
+      {
+        icon: "fa-solid:magic",
+        title: "The old names are gone",
+        text: "1.0 removes the event names, CSS part aliases, props, methods and theme channels 0.13 deprecated. `npx @anywhere-ui/migrate` and `ng update @anywhere-ui/angular` rewrite them, from 0.12 or 0.13.",
+        link: { label: "Migrating to 1.0", href: "migration" },
+        media: { type: "migrate", caption: "Renamed in 0.13, removed in 1.0: the codemod moves an app from either in one step." },
+      },
+      {
+        icon: "fa-solid:mobile-alt",
+        title: "Mobile by default",
+        text: "`deviceMode` defaults to `auto`: phones, touch tablets and windows up to 768px get bottom sheets, action sheets and touch-sized controls on their own. Set `deviceMode: \"desktop\"` to keep the desktop presentation.",
+        link: { label: "Mobile Mode", href: "mobile" },
+        media: { type: "image", image: "mobile-sheets", alt: "Phones showing DataTable stacked cards and a ContextMenu action sheet" },
+      },
+      {
+        icon: "fa-solid:server",
+        title: "Server rendering that follows the device",
+        text: "The server renders the desktop presentation, and on a phone every component switches to the mobile one while it hydrates, in Next.js, Nuxt, Angular SSR and SvelteKit.",
+        link: { label: "Get Started", href: "setup" },
+        media: { type: "ssr", caption: "Rendered for the desktop, switched to the mobile presentation while it hydrates on a phone." },
+      },
+    ],
+  },
   {
     version: "0.13.0",
     title: "The 1.0 release candidate",

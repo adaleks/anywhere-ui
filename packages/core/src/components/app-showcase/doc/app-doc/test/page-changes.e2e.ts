@@ -124,13 +124,21 @@ test.describe("page changes", () => {
 
   test("the release notes list the deprecations of a release", async ({ page }) => {
     await page.goto("/release-notes");
-    const api = page.locator(".rn-release .rn-api").first();
+    // 0.13.0 deprecated the old names, each kind under the issue that renamed it
+    const api = page.locator("#v0-13-0 .rn-api");
     await expect(api.locator("summary")).toContainText("Deprecations and breaking changes");
     await api.locator("summary").click();
     const table = api.locator(".rn-api__list > li", { has: page.locator('a[href$="/data-table"]') });
     await expect(table).toContainText("Events:");
     await expect(table).toContainText("rowClick → aOnRowClick");
     await expect(table.locator('a[href$="/issues/381"]')).toBeVisible();
+    // 1.0.0 removed them: the same renames, as breaking changes under the removal issue (#386)
+    const removal = page.locator("#v1-0-0 .rn-api");
+    await removal.locator("summary").click();
+    const removed = removal.locator(".rn-api__list > li", { has: page.locator('a[href$="/data-table"]') });
+    await expect(removed.locator(".change-badge--breaking")).toBeVisible();
+    await expect(removed).toContainText("rowClick → aOnRowClick");
+    await expect(removed.locator('a[href$="/issues/386"]').first()).toBeVisible();
   });
 
   test("the list fits a phone without scrolling sideways, in light and dark", async ({ page }) => {

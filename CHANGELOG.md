@@ -1,5 +1,18 @@
 # Changelog
 
+## [v1.0.0](https://github.com/adaleks/anywhere-ui/tree/v1.0.0) (29/12/2026)
+
+ **Implemented New Features and Enhancements:**
+
+- deviceMode "auto" as the default [#385](https://github.com/adaleks/anywhere-ui/issues/385)
+- Remove the APIs deprecated in 0.13.0 [#386](https://github.com/adaleks/anywhere-ui/issues/386)
+
+ **Documentations:**
+
+- Write down the API freeze and semver policy [#387](https://github.com/adaleks/anywhere-ui/issues/387)
+
+---
+
 ## [v0.13.0](https://github.com/adaleks/anywhere-ui/tree/v0.13.0) (28/12/2026)
 
  **Implemented New Features and Enhancements:**
