@@ -9,7 +9,7 @@ import * as view from "../../../../../app/page-changes.js";
 // The "what changed" badges and lists (#407): they follow the released version on their
 // own, so these cases are the ones every release goes through.
 
-const { ALL_CHANGES, DEPRECATION_CHANGES, badgeFor, changesFor, componentRoute, isUpcoming, visibleChanges } =
+const { ALL_CHANGES, DEPRECATION_CHANGES, REMOVAL_CHANGES, badgeFor, changesFor, componentRoute, isUpcoming, visibleChanges } =
   changes as any;
 const { badgeHtml, decorateSidebar, pageChangesHtml, releaseApiChangesHtml } = view as any;
 
@@ -68,6 +68,25 @@ describe("page changes", () => {
     expect(DEPRECATION_CHANGES.every((change: any) => change.version === deprecated.DEPRECATED_SINCE)).toBe(true);
   });
 
+  it("lists the removal of every renamed name in 1.0.0 as a breaking change (#386)", () => {
+    expect(REMOVAL_CHANGES).toHaveLength(DEPRECATION_CHANGES.length);
+    for (const [index, removal] of REMOVAL_CHANGES.entries()) {
+      const deprecation = DEPRECATION_CHANGES[index];
+      expect(removal).toMatchObject({
+        path: deprecation.path,
+        kind: deprecation.kind,
+        anchor: deprecation.anchor,
+        names: deprecation.names,
+        type: "breaking",
+        version: deprecated.REMOVED_IN,
+        issue: deprecated.REMOVAL_ISSUE,
+      });
+    }
+    expect(REMOVAL_CHANGES.find((change: any) => change.path === "/input-switch").text).toBe(
+      "The old name of a prop or method was removed: use the new one (`npx @anywhere-ui/migrate` renames it)."
+    );
+  });
+
   it("puts the badge in the sidebar link and keeps its name for the filter", () => {
     document.body.innerHTML = `
       <nav>
@@ -83,14 +102,19 @@ describe("page changes", () => {
     expect(password.querySelector(".change-badge--new")?.textContent).toBe("New (new in 0.13.0, upcoming)");
     expect(password.querySelector("[aria-hidden]")?.textContent).toBe("New");
     expect(password.dataset.label).toBe("Password");
-    // updated and deprecated: the update shows; deprecations alone get no badge
-    expect(input.querySelector(".change-badge--updated")).not.toBeNull();
-    expect(table.querySelector(".change-badge")).toBeNull();
+    // updated, deprecated and removed in 1.0.0: the removal is breaking and wins
+    expect(input.querySelector(".change-badge--breaking")).not.toBeNull();
+    expect(table.querySelector(".change-badge--breaking")?.textContent).toBe("Breaking (breaking in 1.0.0, upcoming)");
     expect(tag.querySelector(".change-badge")).toBeNull();
     expect(tag.classList.contains("nav__link--badged")).toBe(false);
-    // once 1.0.0 is released the 0.13.0 badges are gone
+    // once 1.0.0 is released the 0.13.0 badges are gone and the removals are current
     document.querySelectorAll(".change-badge").forEach((badge) => badge.remove());
     decorateSidebar(document, "1.0.0");
+    expect(password.querySelector(".change-badge")).toBeNull();
+    expect(table.querySelector(".change-badge--breaking")?.textContent).toBe("Breaking (breaking in 1.0.0)");
+    // one release later they are gone too
+    document.querySelectorAll(".change-badge").forEach((badge) => badge.remove());
+    decorateSidebar(document, "1.1.0");
     expect(document.querySelectorAll(".change-badge")).toHaveLength(0);
   });
 
@@ -102,9 +126,16 @@ describe("page changes", () => {
     expect(upcoming).toContain("<code>getInputRef</code> <span aria-label=\"becomes\">→</span> <code>getNativeElement</code>");
     expect(upcoming).toContain('href="https://github.com/adaleks/anywhere-ui/issues/340"');
     expect(upcoming).toContain("A CSS part was renamed. The old name keeps working until 1.0.0; use the new one.");
+    expect(upcoming).toContain("Coming in 1.0.0");
     expect(pageChangesHtml("/data-table", "0.12.0")).toContain("<summary>The 13 renames</summary>");
     expect(pageChangesHtml("/input-text", "0.13.0")).toContain("What's changed in 0.13.0");
-    expect(pageChangesHtml("/input-text", "1.0.0")).toBe("");
+    const removed = pageChangesHtml("/input-text", "1.0.0");
+    expect(removed).toContain("What's changed in 1.0.0");
+    expect(removed).not.toContain("0.13.0");
+    expect(removed).toContain("The old name of a CSS part was removed");
+    // the removal links to the migration guide like the deprecation did
+    expect(removed).toContain('href="/migration#parts"');
+    expect(pageChangesHtml("/input-text", "1.1.0")).toBe("");
     expect(pageChangesHtml("/tag", "0.12.0")).toBe("");
   });
 
@@ -116,7 +147,14 @@ describe("page changes", () => {
     expect(next).toContain("<code>rowClick</code> → <code>aOnRowClick</code>");
     expect(releaseApiChangesHtml("0.13.0", "0.13.0")).toContain(">DataTable</a>");
     expect(releaseApiChangesHtml("0.12.0", "0.12.0")).toBe("");
-    expect(releaseApiChangesHtml(null, "0.13.0")).toBe("");
+    // 1.0.0 removes them: breaking, with the renames and the codemod
+    const removals = releaseApiChangesHtml("1.0.0", "1.0.0");
+    expect(removals).toContain("change-badge--breaking");
+    expect(removals).toContain("<code>rowClick</code> → <code>aOnRowClick</code>");
+    expect(removals).toContain("These names are gone");
+    expect(removals).not.toContain("keep working");
+    expect(releaseApiChangesHtml(null, "0.13.0")).toContain("change-badge--breaking");
+    expect(releaseApiChangesHtml(null, "1.0.0")).toBe("");
   });
 
   it("escapes the badge text", () => {

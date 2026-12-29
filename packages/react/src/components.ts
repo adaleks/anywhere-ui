@@ -197,9 +197,7 @@ export const AnyChip: StencilReactComponent<AnyChipElement, AnyChipEvents, Compo
 
 export type AnyConfirmDialogEvents = {
   onAOnAccept: EventName<AnyConfirmDialogCustomEvent<void>>,
-  onAccept: EventName<AnyConfirmDialogCustomEvent<void>>,
   onAOnReject: EventName<AnyConfirmDialogCustomEvent<void>>,
-  onReject: EventName<AnyConfirmDialogCustomEvent<void>>,
   onVisibleChange: EventName<AnyConfirmDialogCustomEvent<boolean>>
 };
 
@@ -210,9 +208,7 @@ export const AnyConfirmDialog: StencilReactComponent<AnyConfirmDialogElement, An
     react: React,
     events: {
       onAOnAccept: 'aOnAccept',
-      onAccept: 'accept',
       onAOnReject: 'aOnReject',
-      onReject: 'reject',
       onVisibleChange: 'visibleChange'
     } as AnyConfirmDialogEvents,
     defineCustomElement: defineAnyConfirmDialog,
@@ -245,32 +241,19 @@ export type AnyDataTableEvents = {
   onFilterChange: EventName<AnyDataTableCustomEvent<DataTableFilterEvent>>,
   onColumnVisibilityChange: EventName<AnyDataTableCustomEvent<DataTableColumnVisibilityEvent>>,
   onAOnLazyLoad: EventName<AnyDataTableCustomEvent<DataTableLazyLoadEvent>>,
-  onLazyLoad: EventName<AnyDataTableCustomEvent<DataTableLazyLoadEvent>>,
   onAOnStateRestore: EventName<AnyDataTableCustomEvent<DataTableState>>,
-  onStateRestore: EventName<AnyDataTableCustomEvent<DataTableState>>,
   onAOnRowClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
-  onRowClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
   onAOnRowDblClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
-  onRowDblClick: EventName<AnyDataTableCustomEvent<DataTableRowEvent>>,
   onAOnRowContextMenu: EventName<AnyDataTableCustomEvent<DataTableRowContextMenuEvent>>,
-  onRowContextMenu: EventName<AnyDataTableCustomEvent<DataTableRowContextMenuEvent>>,
   onCellSelectionChange: EventName<AnyDataTableCustomEvent<DataTableCellSelectionEvent>>,
   onAOnRowToggle: EventName<AnyDataTableCustomEvent<DataTableRowToggleEvent>>,
-  onRowToggle: EventName<AnyDataTableCustomEvent<DataTableRowToggleEvent>>,
   onAOnRowGroupToggle: EventName<AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>>,
-  onRowGroupToggle: EventName<AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>>,
   onAOnRowReorder: EventName<AnyDataTableCustomEvent<DataTableRowReorderEvent>>,
-  onRowReorder: EventName<AnyDataTableCustomEvent<DataTableRowReorderEvent>>,
   onAOnColumnResize: EventName<AnyDataTableCustomEvent<DataTableColumnResizeEvent>>,
-  onColumnResize: EventName<AnyDataTableCustomEvent<DataTableColumnResizeEvent>>,
   onAOnColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
-  onColumnReorder: EventName<AnyDataTableCustomEvent<DataTableColumnReorderEvent>>,
   onAOnEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
-  onEditInit: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onAOnEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
-  onEditComplete: EventName<AnyDataTableCustomEvent<DataTableEditCompleteEvent>>,
   onAOnEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
-  onEditCancel: EventName<AnyDataTableCustomEvent<DataTableEditEvent>>,
   onVirtualRangeChange: EventName<AnyDataTableCustomEvent<DataTableVirtualRangeEvent>>
 };
 
@@ -287,32 +270,19 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
       onFilterChange: 'filterChange',
       onColumnVisibilityChange: 'columnVisibilityChange',
       onAOnLazyLoad: 'aOnLazyLoad',
-      onLazyLoad: 'lazyLoad',
       onAOnStateRestore: 'aOnStateRestore',
-      onStateRestore: 'stateRestore',
       onAOnRowClick: 'aOnRowClick',
-      onRowClick: 'rowClick',
       onAOnRowDblClick: 'aOnRowDblClick',
-      onRowDblClick: 'rowDblClick',
       onAOnRowContextMenu: 'aOnRowContextMenu',
-      onRowContextMenu: 'rowContextMenu',
       onCellSelectionChange: 'cellSelectionChange',
       onAOnRowToggle: 'aOnRowToggle',
-      onRowToggle: 'rowToggle',
       onAOnRowGroupToggle: 'aOnRowGroupToggle',
-      onRowGroupToggle: 'rowGroupToggle',
       onAOnRowReorder: 'aOnRowReorder',
-      onRowReorder: 'rowReorder',
       onAOnColumnResize: 'aOnColumnResize',
-      onColumnResize: 'columnResize',
       onAOnColumnReorder: 'aOnColumnReorder',
-      onColumnReorder: 'columnReorder',
       onAOnEditInit: 'aOnEditInit',
-      onEditInit: 'editInit',
       onAOnEditComplete: 'aOnEditComplete',
-      onEditComplete: 'editComplete',
       onAOnEditCancel: 'aOnEditCancel',
-      onEditCancel: 'editCancel',
       onVirtualRangeChange: 'virtualRangeChange'
     } as AnyDataTableEvents,
     defineCustomElement: defineAnyDataTable,
@@ -725,7 +695,6 @@ export const AnySkeleton: StencilReactComponent<AnySkeletonElement, AnySkeletonE
 export type AnySliderEvents = {
   onValueChange: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
   onAOnSlideEnd: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
-  onSlideEnd: EventName<AnySliderCustomEvent<SliderChangeEvent>>,
   onAOnFocus: EventName<AnySliderCustomEvent<FocusEvent>>,
   onAOnBlur: EventName<AnySliderCustomEvent<FocusEvent>>
 };
@@ -738,7 +707,6 @@ export const AnySlider: StencilReactComponent<AnySliderElement, AnySliderEvents,
     events: {
       onValueChange: 'valueChange',
       onAOnSlideEnd: 'aOnSlideEnd',
-      onSlideEnd: 'slideEnd',
       onAOnFocus: 'aOnFocus',
       onAOnBlur: 'aOnBlur'
     } as AnySliderEvents,
@@ -831,9 +799,7 @@ export const AnyTooltip: StencilReactComponent<AnyTooltipElement, AnyTooltipEven
 
 export type AnyTreeEvents = {
   onAOnNodeSelect: EventName<AnyTreeCustomEvent<{ node: TreeNode }>>,
-  onNodeSelect: EventName<AnyTreeCustomEvent<{ node: TreeNode }>>,
   onAOnNodeToggle: EventName<AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>>,
-  onNodeExpand: EventName<AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>>,
   onTreeSelectionChange: EventName<AnyTreeCustomEvent<{ keys: any[]; node?: TreeNode }>>
 };
 
@@ -844,9 +810,7 @@ export const AnyTree: StencilReactComponent<AnyTreeElement, AnyTreeEvents, Compo
     react: React,
     events: {
       onAOnNodeSelect: 'aOnNodeSelect',
-      onNodeSelect: 'nodeSelect',
       onAOnNodeToggle: 'aOnNodeToggle',
-      onNodeExpand: 'nodeExpand',
       onTreeSelectionChange: 'treeSelectionChange'
     } as AnyTreeEvents,
     defineCustomElement: defineAnyTree,
@@ -854,11 +818,8 @@ export const AnyTree: StencilReactComponent<AnyTreeElement, AnyTreeEvents, Compo
 
 export type AnyVirtualScrollerEvents = {
   onAOnScrollProgress: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerScrollProgressEvent>>,
-  onScrollingProgress: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerScrollProgressEvent>>,
   onAOnClusterChange: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>>,
-  onClusterChanged: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>>,
   onAOnClusterWillChange: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerClusterWillChangeEvent>>,
-  onClusterWillChange: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerClusterWillChangeEvent>>,
   onAOnLazyLoad: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>>,
   onAOnItemClick: EventName<AnyVirtualScrollerCustomEvent<VirtualScrollerItemClickEvent>>
 };
@@ -870,11 +831,8 @@ export const AnyVirtualScroller: StencilReactComponent<AnyVirtualScrollerElement
     react: React,
     events: {
       onAOnScrollProgress: 'aOnScrollProgress',
-      onScrollingProgress: 'scrollingProgress',
       onAOnClusterChange: 'aOnClusterChange',
-      onClusterChanged: 'clusterChanged',
       onAOnClusterWillChange: 'aOnClusterWillChange',
-      onClusterWillChange: 'clusterWillChange',
       onAOnLazyLoad: 'aOnLazyLoad',
       onAOnItemClick: 'aOnItemClick'
     } as AnyVirtualScrollerEvents,

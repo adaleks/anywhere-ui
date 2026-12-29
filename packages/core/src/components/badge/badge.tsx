@@ -24,7 +24,6 @@ import type { AnyBadgePassThroughOptions } from "./badge-pt";
  *
  * @part root - The badge host.
  * @part badge - The badge element with the value (or the dot).
- * @part any-badge - Deprecated: use `badge`; removed in 1.0.0.
  */
 @Component({
   tag: "any-badge",
@@ -158,7 +157,7 @@ export class AnyBadge {
       >
         <span
           {...badgePT.attrs}
-          part={classNames("badge", "any-badge", badgePT.part)}
+          part={classNames("badge", badgePT.part)}
           class={classNames(this.containerClass(), badgePT.class)}
           style={mergeStyles(this.anyStyle, badgePT.style)}
           role={this.isDot && this.value ? "img" : undefined}

@@ -106,7 +106,7 @@ Custom events are exposed as `on<EventName>` props, for example:
 The event payload is available on `event.detail`.
 
 Since 0.13.0 every event name is `<prop>Change` or `aOn<Action>` (`onAOnRowClick`, `onAOnSlideEnd`); the
-old names (`onRowClick`, `onSlideEnd`, …) still work until 1.0.0. The renames are listed in the
+old names (`onRowClick`, `onSlideEnd`, …), which 0.13 still emitted, are gone in 1.0.0. The renames are listed in the
 [core README](../core/README.md#events); `npx @anywhere-ui/migrate` rewrites them in your components
 (and the renamed parts, props and methods), see [`@anywhere-ui/migrate`](../migrate/README.md).
 

@@ -1,7 +1,8 @@
 // What changed on a showcase page (#407). The sidebar and the /components cards show a
 // badge (New, Updated, Breaking), a page lists its changes under the header and the release
 // notes list the deprecations and breaking changes of a version. Deprecations get no badge:
-// nothing breaks yet and most components have one, so they are listed on the page only.
+// nothing breaks yet and most components have one, so they are listed on the page only; their
+// removal in 1.0.0 is a breaking change and gets one.
 //
 // Entries stay as history. The showcase shows those of the latest release and of the next
 // one: the version in packages/core/package.json (the footer's #any-ui-version) and anything
@@ -10,9 +11,9 @@
 //
 // Add an entry for a new component or guide page (`new`), a feature or behaviour change a
 // reader of the page should notice (`updated`) and a removed or changed public API
-// (`breaking`). Deprecations are not listed here: they come from deprecated-api.js, the
-// names the components still accept until 1.0.0. `npm run audit:showcase` checks the
-// routes, types, versions and issues.
+// (`breaking`). The renames are not listed here: they come from deprecated-api.js, which
+// gives each component and kind a deprecation in 0.13.0 and its removal in 1.0.0.
+// `npm run audit:showcase` checks the routes, types, versions and issues.
 
 import {
   DEPRECATED_EVENTS,
@@ -20,6 +21,8 @@ import {
   DEPRECATED_PARTS,
   DEPRECATED_SINCE,
   DEPRECATION_ISSUES,
+  REMOVAL_ISSUE,
+  REMOVED_IN,
 } from "./deprecated-api.js";
 import { compareVersions } from "./release-notes.js";
 
@@ -155,7 +158,26 @@ export const DEPRECATION_CHANGES = DEPRECATED_KINDS.flatMap(({ names, issue, one
   })
 );
 
-export const ALL_CHANGES = [...PAGE_CHANGES, ...DEPRECATION_CHANGES];
+/** Their removal in 1.0.0 (#386): a breaking change per component and kind, with the same renames. */
+export const REMOVAL_CHANGES = DEPRECATED_KINDS.flatMap(({ names, one, many, label, anchor }) =>
+  Object.entries(names).map(([component, renames]) => {
+    const count = Object.keys(renames).length;
+    return {
+      path: componentRoute(component),
+      version: REMOVED_IN,
+      type: "breaking",
+      text: `The ${count === 1 ? `old name of ${one[0].toLowerCase()}${one.slice(1)} was` : `old names of ${count} ${many} were`} removed: use the new ${
+        count === 1 ? "one (`npx @anywhere-ui/migrate` renames it)" : "ones (`npx @anywhere-ui/migrate` renames them)"
+      }.`,
+      issue: REMOVAL_ISSUE,
+      kind: label,
+      anchor,
+      names: Object.entries(renames).map(([from, to]) => ({ from, to })),
+    };
+  })
+);
+
+export const ALL_CHANGES = [...PAGE_CHANGES, ...DEPRECATION_CHANGES, ...REMOVAL_CHANGES];
 
 /** "0.13.2" → "0.13.0": the release line a version belongs to. */
 const releaseLine = (version) => version.split(".").slice(0, 2).concat("0").join(".");

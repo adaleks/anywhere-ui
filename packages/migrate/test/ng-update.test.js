@@ -18,12 +18,14 @@ const collection = join(library, "schematics/migration.json");
 const fixture = (name) => readFileSync(join(here, "fixtures", name), "utf8");
 
 describe("ng update @anywhere-ui/angular", () => {
-  it("is listed in the package's ng-update migrations for 0.13.0", () => {
+  it("is listed in the package's ng-update migrations for 0.13.0 and 1.0.0", () => {
     const pkg = JSON.parse(readFileSync(join(library, "package.json"), "utf8"));
     assert.equal(pkg["ng-update"].migrations, "./schematics/migration.json");
     assert.ok(pkg.dependencies["@anywhere-ui/migrate"]);
     const { schematics } = JSON.parse(readFileSync(collection, "utf8"));
-    assert.deepEqual(Object.values(schematics).map((schematic) => schematic.version), ["0.13.0"]);
+    // 1.0.0 removes the names 0.13.0 deprecated: an app on 0.13 gets the same rewrite
+    assert.deepEqual(Object.values(schematics).map((schematic) => schematic.version), ["0.13.0", "1.0.0"]);
+    assert.equal(new Set(Object.values(schematics).map((schematic) => schematic.factory)).size, 1);
   });
 
   it("rewrites the workspace's templates and code, not node_modules", async () => {
@@ -47,5 +49,10 @@ describe("ng update @anywhere-ui/angular", () => {
     assert.ok(logs.some((line) => line.startsWith("warn src/styles.css:22:1")), logs.join("\n"));
     assert.ok(logs.includes("info AnywhereUI: renamed 24 deprecated names in 3 files."), logs.join("\n"));
     assert.ok(logs.some((line) => line.includes('deviceMode "auto"')));
+
+    // an update from 0.12 to 1.0 runs both migrations: the second finds nothing left
+    const again = await runner.runSchematic("migration-1.0.0", {}, result);
+    assert.equal(again.readContent("/src/app/orders.component.html"), fixture("angular.after.html"));
+    assert.ok(logs.some((line) => line.includes("AnywhereUI: no deprecated names to rename")), logs.join("\n"));
   });
 });

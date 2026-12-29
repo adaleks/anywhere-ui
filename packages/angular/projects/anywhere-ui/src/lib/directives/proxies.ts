@@ -239,7 +239,7 @@ export declare interface AnyBreadcrumb extends Components.AnyBreadcrumb {
 @ProxyCmp({
   defineCustomElementFn: defineAnyButton,
   inputs: ['anyStyle', 'badge', 'badgeClass', 'deviceMode', 'disabled', 'externalStyles', 'icon', 'iconHeight', 'iconPos', 'iconWidth', 'label', 'loading', 'loadingIcon', 'loadingIconStyleClass', 'pt', 'ripple', 'styleClass', 'type', 'unstyled'],
-  methods: ['getNativeElement', 'getButtonRef', 'resetRipple']
+  methods: ['getNativeElement', 'resetRipple']
 })
 @Component({
   selector: 'any-button',
@@ -282,7 +282,7 @@ export declare interface AnyButton extends Components.AnyButton {
 @ProxyCmp({
   defineCustomElementFn: defineAnyCheckbox,
   inputs: ['anyStyle', 'anyTabIndex', 'binary', 'checkboxIcon', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'indeterminate', 'inputId', 'invalid', 'label', 'labelStyleClass', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
-  methods: ['setFocus', 'inputFocus']
+  methods: ['setFocus']
 })
 @Component({
   selector: 'any-checkbox',
@@ -368,14 +368,12 @@ cancelled with `preventDefault()`, for example when a list re-renders it.
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['acceptLabel', 'anyStyle', 'deviceMode', 'externalStyles', 'header', 'message', 'pt', 'rejectLabel', 'severity', 'styleClass', 'unstyled', 'visible'],
-  outputs: ['aOnAccept', 'accept', 'aOnReject', 'reject', 'visibleChange'],
+  outputs: ['aOnAccept', 'aOnReject', 'visibleChange'],
 })
 export class AnyConfirmDialog {
   protected el: HTMLAnyConfirmDialogElement;
   @Output() aOnAccept = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
-  @Output() accept = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
   @Output() aOnReject = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
-  @Output() reject = new EventEmitter<AnyConfirmDialogCustomEvent<void>>();
   @Output() visibleChange = new EventEmitter<AnyConfirmDialogCustomEvent<boolean>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -392,17 +390,9 @@ export declare interface AnyConfirmDialog extends Components.AnyConfirmDialog {
    */
   aOnAccept: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
   /**
-   * Deprecated name of `aOnAccept`, emitted with it until 1.0.0. @deprecated Use `aOnAccept`; this name is removed in 1.0.0.
-   */
-  accept: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
-  /**
    * Emitted when the user clicks the reject button.
    */
   aOnReject: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
-  /**
-   * Deprecated name of `aOnReject`, emitted with it until 1.0.0. @deprecated Use `aOnReject`; this name is removed in 1.0.0.
-   */
-  reject: EventEmitter<AnyConfirmDialogCustomEvent<void>>;
   /**
    * Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.
    */
@@ -465,7 +455,7 @@ export declare interface AnyContextmenu extends Components.AnyContextmenu {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['aggregateScope', 'anyStyle', 'columnOrder', 'columnResizeMode', 'columnWidths', 'columns', 'contextMenuSelection', 'csvSeparator', 'dataKey', 'density', 'deviceMode', 'disabled', 'editMode', 'emptyFilterMessage', 'emptyMessage', 'expandableRowGroups', 'expandedRowGroups', 'expandedRows', 'exportFilename', 'externalStyles', 'filterDelay', 'filterDisplay', 'filters', 'globalFilter', 'groupFooter', 'groupHeader', 'groupRowsBy', 'hiddenColumns', 'lazy', 'loading', 'loadingRows', 'mobileLayout', 'multiSortMeta', 'page', 'paginator', 'pt', 'readonly', 'reorderableColumns', 'resizableColumns', 'rowClass', 'rowExpansion', 'rowStyle', 'rows', 'scrollViewportHeight', 'scrollable', 'selectAllScope', 'selection', 'selectionMode', 'showColumnChooser', 'showCurrentPageReport', 'showFilterChips', 'showSelectAll', 'sortField', 'sortMode', 'sortOrder', 'stateKey', 'stateStorage', 'stripedRows', 'styleClass', 'totalRecords', 'unstyled', 'value', 'virtualRowHeight', 'virtualScroll'],
-  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'aOnLazyLoad', 'lazyLoad', 'aOnStateRestore', 'stateRestore', 'aOnRowClick', 'rowClick', 'aOnRowDblClick', 'rowDblClick', 'aOnRowContextMenu', 'rowContextMenu', 'cellSelectionChange', 'aOnRowToggle', 'rowToggle', 'aOnRowGroupToggle', 'rowGroupToggle', 'aOnRowReorder', 'rowReorder', 'aOnColumnResize', 'columnResize', 'aOnColumnReorder', 'columnReorder', 'aOnEditInit', 'editInit', 'aOnEditComplete', 'editComplete', 'aOnEditCancel', 'editCancel', 'virtualRangeChange'],
+  outputs: ['sortChange', 'rowSelectionChange', 'aOnSelectionClear', 'pageChange', 'filterChange', 'columnVisibilityChange', 'aOnLazyLoad', 'aOnStateRestore', 'aOnRowClick', 'aOnRowDblClick', 'aOnRowContextMenu', 'cellSelectionChange', 'aOnRowToggle', 'aOnRowGroupToggle', 'aOnRowReorder', 'aOnColumnResize', 'aOnColumnReorder', 'aOnEditInit', 'aOnEditComplete', 'aOnEditCancel', 'virtualRangeChange'],
 })
 export class AnyDataTable {
   protected el: HTMLAnyDataTableElement;
@@ -476,32 +466,19 @@ export class AnyDataTable {
   @Output() filterChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableFilterEvent>>();
   @Output() columnVisibilityChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnVisibilityEvent>>();
   @Output() aOnLazyLoad = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>();
-  @Output() lazyLoad = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>();
   @Output() aOnStateRestore = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>();
-  @Output() stateRestore = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>();
   @Output() aOnRowClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
-  @Output() rowClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
   @Output() aOnRowDblClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
-  @Output() rowDblClick = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>();
   @Output() aOnRowContextMenu = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>();
-  @Output() rowContextMenu = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>();
   @Output() cellSelectionChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableCellSelectionEvent>>();
   @Output() aOnRowToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>();
-  @Output() rowToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>();
   @Output() aOnRowGroupToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>();
-  @Output() rowGroupToggle = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>();
   @Output() aOnRowReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>();
-  @Output() rowReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>();
   @Output() aOnColumnResize = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>();
-  @Output() columnResize = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>();
   @Output() aOnColumnReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>();
-  @Output() columnReorder = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>();
   @Output() aOnEditInit = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
-  @Output() editInit = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
   @Output() aOnEditComplete = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>();
-  @Output() editComplete = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>();
   @Output() aOnEditCancel = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
-  @Output() editCancel = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>();
   @Output() virtualRangeChange = new EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableVirtualRangeEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -563,43 +540,23 @@ filters change. Load the requested page into `value` and set `totalRecords`.
    */
   aOnLazyLoad: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>;
   /**
-   * Deprecated name of `aOnLazyLoad`, emitted with it until 1.0.0. @deprecated Use `aOnLazyLoad`; this name is removed in 1.0.0.
-   */
-  lazyLoad: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableLazyLoadEvent>>;
-  /**
    * Emitted after load when `stateKey` restored a saved state, so the page can
 sync its own controls (for example a global search input).
    */
   aOnStateRestore: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>;
   /**
-   * Deprecated name of `aOnStateRestore`, emitted with it until 1.0.0. @deprecated Use `aOnStateRestore`; this name is removed in 1.0.0.
-   */
-  stateRestore: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableState>>;
-  /**
    * Emitted when a body row is clicked (not on a button, link or input inside it).
    */
   aOnRowClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
-  /**
-   * Deprecated name of `aOnRowClick`, emitted with it until 1.0.0. @deprecated Use `aOnRowClick`; this name is removed in 1.0.0.
-   */
-  rowClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
   /**
    * Emitted when a body row is double-clicked.
    */
   aOnRowDblClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
   /**
-   * Deprecated name of `aOnRowDblClick`, emitted with it until 1.0.0. @deprecated Use `aOnRowDblClick`; this name is removed in 1.0.0.
-   */
-  rowDblClick: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowEvent>>;
-  /**
    * Emitted on a right-click or the context menu key on a row. Call
 `originalEvent.preventDefault()` and open a menu at `x`/`y`.
    */
   aOnRowContextMenu: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>;
-  /**
-   * Deprecated name of `aOnRowContextMenu`, emitted with it until 1.0.0. @deprecated Use `aOnRowContextMenu`; this name is removed in 1.0.0.
-   */
-  rowContextMenu: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowContextMenuEvent>>;
   /**
    * Emitted when the cell selection changes (`selectionMode="cell"`).
    */
@@ -609,66 +566,34 @@ sync its own controls (for example a global search input).
    */
   aOnRowToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>;
   /**
-   * Deprecated name of `aOnRowToggle`, emitted with it until 1.0.0. @deprecated Use `aOnRowToggle`; this name is removed in 1.0.0.
-   */
-  rowToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowToggleEvent>>;
-  /**
    * Emitted when a row group is expanded or collapsed.
    */
   aOnRowGroupToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>;
-  /**
-   * Deprecated name of `aOnRowGroupToggle`, emitted with it until 1.0.0. @deprecated Use `aOnRowGroupToggle`; this name is removed in 1.0.0.
-   */
-  rowGroupToggle: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowGroupToggleEvent>>;
   /**
    * Emitted after a row was moved with its drag handle or the keyboard.
    */
   aOnRowReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>;
   /**
-   * Deprecated name of `aOnRowReorder`, emitted with it until 1.0.0. @deprecated Use `aOnRowReorder`; this name is removed in 1.0.0.
-   */
-  rowReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableRowReorderEvent>>;
-  /**
    * Emitted when a column resize ends (pointer released, or each key press).
    */
   aOnColumnResize: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>;
-  /**
-   * Deprecated name of `aOnColumnResize`, emitted with it until 1.0.0. @deprecated Use `aOnColumnResize`; this name is removed in 1.0.0.
-   */
-  columnResize: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnResizeEvent>>;
   /**
    * Emitted after a column was moved by dragging its header or with the keyboard.
    */
   aOnColumnReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>;
   /**
-   * Deprecated name of `aOnColumnReorder`, emitted with it until 1.0.0. @deprecated Use `aOnColumnReorder`; this name is removed in 1.0.0.
-   */
-  columnReorder: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableColumnReorderEvent>>;
-  /**
    * A cell or row editor opened (`editMode`).
    */
   aOnEditInit: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
-  /**
-   * Deprecated name of `aOnEditInit`, emitted with it until 1.0.0. @deprecated Use `aOnEditInit`; this name is removed in 1.0.0.
-   */
-  editInit: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
   /**
    * A valid edit is saved: `newRow` replaces the row in `value`. Call
 `preventDefault()` to reject it; the editor then stays open.
    */
   aOnEditComplete: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>;
   /**
-   * Deprecated name of `aOnEditComplete`, emitted with it until 1.0.0. @deprecated Use `aOnEditComplete`; this name is removed in 1.0.0.
-   */
-  editComplete: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditCompleteEvent>>;
-  /**
    * An edit was cancelled (Escape, the Cancel button or `cancelEdit()`).
    */
   aOnEditCancel: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
-  /**
-   * Deprecated name of `aOnEditCancel`, emitted with it until 1.0.0. @deprecated Use `aOnEditCancel`; this name is removed in 1.0.0.
-   */
-  editCancel: EventEmitter<AnyDataTableCustomEvent<IAnyDataTableDataTableEditEvent>>;
   /**
    * Virtual scrolling rendered another range of rows (`virtualScroll`).
    */
@@ -679,7 +604,7 @@ sync its own controls (for example a global search input).
 @ProxyCmp({
   defineCustomElementFn: defineAnyDatePicker,
   inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'name', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
-  methods: ['open', 'close', 'toggle', 'show', 'hide', 'clear']
+  methods: ['open', 'close', 'toggle', 'clear']
 })
 @Component({
   selector: 'any-date-picker',
@@ -802,7 +727,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyDropdown,
-  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   methods: ['open', 'close']
 })
 @Component({
@@ -810,7 +735,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   outputs: ['valueChange', 'visibleChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
 })
 export class AnyDropdown {
@@ -877,7 +802,7 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputNumber,
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
   methods: ['getNativeElement', 'setFocus']
 })
 @Component({
@@ -885,7 +810,7 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
   outputs: ['aOnInput', 'aOnFocus', 'aOnBlur', 'aOnKeyDown', 'valueChange'],
 })
 export class AnyInputNumber {
@@ -932,14 +857,14 @@ export declare interface AnyInputNumber extends Components.AnyInputNumber {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputSwitch,
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'ariaLabelledBy', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled']
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabelledBy', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled']
 })
 @Component({
   selector: 'any-input-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabeledBy', 'ariaLabelledBy', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled'],
+  inputs: ['anyStyle', 'anyTabIndex', 'ariaLabelledBy', 'checked', 'deviceMode', 'disabled', 'externalStyles', 'falseValue', 'helperText', 'inputId', 'invalid', 'name', 'pt', 'readonly', 'required', 'styleClass', 'trueValue', 'unstyled'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
 })
 export class AnyInputSwitch {
@@ -975,15 +900,15 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputText,
-  inputs: ['aTitle', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
-  methods: ['getNativeElement', 'setFocus', 'getInputRef']
+  inputs: ['aTitle', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
+  methods: ['getNativeElement', 'setFocus']
 })
 @Component({
   selector: 'any-input-text',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aTitle', 'anyAriaRequired', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange'],
 })
 export class AnyInputText {
@@ -1009,7 +934,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputTextarea,
   inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
-  methods: ['setFocus', 'getNativeElement', 'getInputElement']
+  methods: ['setFocus', 'getNativeElement']
 })
 @Component({
   selector: 'any-input-textarea',
@@ -1064,7 +989,7 @@ export declare interface AnyInputTextarea extends Components.AnyInputTextarea {
 @ProxyCmp({
   defineCustomElementFn: defineAnyListbox,
   inputs: ['anyStyle', 'ariaLabel', 'checkbox', 'checkmark', 'dataKey', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'externalStyles', 'filter', 'filterBy', 'filterLocale', 'filterMatchMode', 'filterValue', 'group', 'helperText', 'inputId', 'invalid', 'listStyle', 'metaKeySelection', 'multiple', 'name', 'optionDisabled', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'pt', 'readonly', 'required', 'scrollerHeight', 'searchIcon', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll'],
-  methods: ['setFilterInputFocus', 'setListFocus', 'setFocus']
+  methods: ['setFilterInputFocus', 'setFocus']
 })
 @Component({
   selector: 'any-listbox',
@@ -1098,7 +1023,7 @@ export declare interface AnyListbox extends Components.AnyListbox {
 @ProxyCmp({
   defineCustomElementFn: defineAnyMenu,
   inputs: ['anyStyle', 'ariaLabel', 'backLabel', 'deviceMode', 'externalStyles', 'items', 'orientation', 'pt', 'styleClass', 'unstyled'],
-  methods: ['focusFirst', 'setFocus', 'closeSubmenus']
+  methods: ['setFocus', 'closeSubmenus']
 })
 @Component({
   selector: 'any-menu',
@@ -1164,7 +1089,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyMultiselect,
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   methods: ['open', 'close']
 })
 @Component({
@@ -1172,7 +1097,7 @@ export declare interface AnyMenubar extends Components.AnyMenubar {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'isOpened', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   outputs: ['valueChange', 'visibleChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
 })
 export class AnyMultiselect {
@@ -1372,7 +1297,7 @@ export declare interface AnyPassword extends Components.AnyPassword {
 @ProxyCmp({
   defineCustomElementFn: defineAnyPopover,
   inputs: ['anyStyle', 'ariaLabel', 'closeOnEscape', 'contentStyleClass', 'deviceMode', 'dismissable', 'externalStyles', 'header', 'position', 'pt', 'styleClass', 'target', 'unstyled', 'visible'],
-  methods: ['show', 'open', 'close', 'toggle']
+  methods: ['open', 'close', 'toggle']
 })
 @Component({
   selector: 'any-popover',
@@ -1612,13 +1537,12 @@ export declare interface AnySkeleton extends Components.AnySkeleton {}
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'ariaLabel', 'ariaLabelledBy', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'max', 'min', 'name', 'orientation', 'pt', 'range', 'readonly', 'required', 'showTicks', 'step', 'styleClass', 'tooltip', 'unstyled', 'value', 'valueFormat'],
-  outputs: ['valueChange', 'aOnSlideEnd', 'slideEnd', 'aOnFocus', 'aOnBlur'],
+  outputs: ['valueChange', 'aOnSlideEnd', 'aOnFocus', 'aOnBlur'],
 })
 export class AnySlider {
   protected el: HTMLAnySliderElement;
   @Output() valueChange = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
   @Output() aOnSlideEnd = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
-  @Output() slideEnd = new EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>();
   @Output() aOnFocus = new EventEmitter<AnySliderCustomEvent<FocusEvent>>();
   @Output() aOnBlur = new EventEmitter<AnySliderCustomEvent<FocusEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
@@ -1640,10 +1564,6 @@ export declare interface AnySlider extends Components.AnySlider {
    * Emitted once when a drag or a key press ends.
    */
   aOnSlideEnd: EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>;
-  /**
-   * Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0. @deprecated Use `aOnSlideEnd`; this name is removed in 1.0.0.
-   */
-  slideEnd: EventEmitter<AnySliderCustomEvent<IAnySliderSliderChangeEvent>>;
   /**
    * Emitted when a handle receives focus.
    */
@@ -1806,7 +1726,7 @@ export declare interface AnyToggleButton extends Components.AnyToggleButton {
 @ProxyCmp({
   defineCustomElementFn: defineAnyTooltip,
   inputs: ['anyStyle', 'ariaLabel', 'content', 'contentStyleClass', 'deviceMode', 'disabled', 'externalStyles', 'hideDelay', 'position', 'pt', 'showDelay', 'styleClass', 'target', 'touchHideDelay', 'unstyled'],
-  methods: ['open', 'show', 'hide', 'close']
+  methods: ['open', 'close']
 })
 @Component({
   selector: 'any-tooltip',
@@ -1851,14 +1771,12 @@ export declare interface AnyTooltip extends Components.AnyTooltip {
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['anyStyle', 'checkbox', 'deviceMode', 'disabled', 'emptyMessage', 'expandedKeys', 'externalStyles', 'nodes', 'pt', 'selectedKeys', 'selectionMode', 'styleClass', 'unstyled'],
-  outputs: ['aOnNodeSelect', 'nodeSelect', 'aOnNodeToggle', 'nodeExpand', 'treeSelectionChange'],
+  outputs: ['aOnNodeSelect', 'aOnNodeToggle', 'treeSelectionChange'],
 })
 export class AnyTree {
   protected el: HTMLAnyTreeElement;
   @Output() aOnNodeSelect = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>();
-  @Output() nodeSelect = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>();
   @Output() aOnNodeToggle = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>();
-  @Output() nodeExpand = new EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>();
   @Output() treeSelectionChange = new EventEmitter<AnyTreeCustomEvent<{ keys: any[]; node?: IAnyTreeTreeNode }>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1876,17 +1794,9 @@ export declare interface AnyTree extends Components.AnyTree {
    */
   aOnNodeSelect: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>;
   /**
-   * Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0. @deprecated Use `aOnNodeSelect`; this name is removed in 1.0.0.
-   */
-  nodeSelect: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode }>>;
-  /**
    * Emitted when a node expands or collapses.
    */
   aOnNodeToggle: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>;
-  /**
-   * Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0. @deprecated Use `aOnNodeToggle`; this name is removed in 1.0.0.
-   */
-  nodeExpand: EventEmitter<AnyTreeCustomEvent<{ node: IAnyTreeTreeNode; expanded: boolean }>>;
   /**
    * Emitted with the selected keys after the selection changes.
    */
@@ -1896,24 +1806,21 @@ export declare interface AnyTree extends Components.AnyTree {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyVirtualScroller,
-  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'deviceMode', 'emptyMessage', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled']
+  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'deviceMode', 'emptyMessage', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled']
 })
 @Component({
   selector: 'any-virtual-scroller',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'deviceMode', 'emptyMessage', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'noDataText', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled'],
-  outputs: ['aOnScrollProgress', 'scrollingProgress', 'aOnClusterChange', 'clusterChanged', 'aOnClusterWillChange', 'clusterWillChange', 'aOnLazyLoad', 'aOnItemClick'],
+  inputs: ['anyStyle', 'contentElemClass', 'contentElemTag', 'delay', 'deviceMode', 'emptyMessage', 'itemElemClass', 'itemSize', 'itemTag', 'items', 'lazy', 'pt', 'rowsPerPage', 'scrollElemClass', 'scrollerHeight', 'styleClass', 'unstyled'],
+  outputs: ['aOnScrollProgress', 'aOnClusterChange', 'aOnClusterWillChange', 'aOnLazyLoad', 'aOnItemClick'],
 })
 export class AnyVirtualScroller {
   protected el: HTMLAnyVirtualScrollerElement;
   @Output() aOnScrollProgress = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>();
-  @Output() scrollingProgress = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>();
   @Output() aOnClusterChange = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>();
-  @Output() clusterChanged = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>();
   @Output() aOnClusterWillChange = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>();
-  @Output() clusterWillChange = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>();
   @Output() aOnLazyLoad = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>();
   @Output() aOnItemClick = new EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerItemClickEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
@@ -1935,25 +1842,13 @@ export declare interface AnyVirtualScroller extends Components.AnyVirtualScrolle
    */
   aOnScrollProgress: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>;
   /**
-   * Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0. @deprecated Use `aOnScrollProgress`; this name is removed in 1.0.0.
-   */
-  scrollingProgress: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerScrollProgressEvent>>;
-  /**
    * Will be called right after replacing previous cluster with new one
    */
   aOnClusterChange: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>;
   /**
-   * Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0. @deprecated Use `aOnClusterChange`; this name is removed in 1.0.0.
-   */
-  clusterChanged: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerRangeEvent>>;
-  /**
    * Will be called right before replacing previous cluster with new one
    */
   aOnClusterWillChange: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>;
-  /**
-   * Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0. @deprecated Use `aOnClusterWillChange`; this name is removed in 1.0.0.
-   */
-  clusterWillChange: EventEmitter<AnyVirtualScrollerCustomEvent<IAnyVirtualScrollerVirtualScrollerClusterWillChangeEvent>>;
   /**
    * Callback to invoke in lazy mode to load new data
    */

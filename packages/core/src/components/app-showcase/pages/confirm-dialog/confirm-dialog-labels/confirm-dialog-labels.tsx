@@ -45,8 +45,8 @@ dialog.addEventListener("aOnReject", () => {
               message="Your unsaved edits will be lost."
               acceptLabel="Discard"
               onVisibleChange={(event) => (this.visible = event.detail)}
-              onAccept={() => (this.visible = false)}
-              onReject={() => (this.visible = false)}
+              onAOnAccept={() => (this.visible = false)}
+              onAOnReject={() => (this.visible = false)}
             ></any-confirm-dialog>
           </div>
           <app-code code={this.code} selector="confirm-dialog-labels"></app-code>

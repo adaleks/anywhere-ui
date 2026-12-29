@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T20:44:09",
+  "timestamp": "2026-12-28T22:04:58",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -2470,10 +2470,6 @@
         {
           "name": "part",
           "text": "badge - The badge element with the value (or the dot)."
-        },
-        {
-          "name": "part",
-          "text": "any-badge - Deprecated: use `badge`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -2819,10 +2815,6 @@
       "styles": [],
       "slots": [],
       "parts": [
-        {
-          "name": "any-badge",
-          "docs": "Deprecated: use `badge`; removed in 1.0.0."
-        },
         {
           "name": "badge",
           "docs": "The badge element with the value (or the dot)."
@@ -3371,18 +3363,6 @@
         {
           "name": "part",
           "text": "ink - The ripple ink (from `any-ripple-effect`)."
-        },
-        {
-          "name": "part",
-          "text": "any-button - Deprecated: use `root`; removed in 1.0.0."
-        },
-        {
-          "name": "part",
-          "text": "any-button-label - Deprecated: use `label`; removed in 1.0.0."
-        },
-        {
-          "name": "part",
-          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -3985,38 +3965,6 @@
       ],
       "methods": [
         {
-          "name": "getButtonRef",
-          "returns": {
-            "type": "Promise<HTMLButtonElement>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<HTMLButtonElement | null>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              },
-              "HTMLButtonElement": {
-                "location": "global",
-                "id": "global::HTMLButtonElement"
-              }
-            },
-            "return": "Promise<HTMLButtonElement>"
-          },
-          "signature": "getButtonRef() => Promise<HTMLButtonElement | null>",
-          "parameters": [],
-          "docs": "Returns the native `<button>` element inside the shadow root.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `getNativeElement()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `getNativeElement()`; this name is removed in 1.0.0."
-        },
-        {
           "name": "getNativeElement",
           "returns": {
             "type": "Promise<HTMLButtonElement>",
@@ -4134,18 +4082,6 @@
       ],
       "parts": [
         {
-          "name": "any-button",
-          "docs": "Deprecated: use `root`; removed in 1.0.0."
-        },
-        {
-          "name": "any-button-label",
-          "docs": "Deprecated: use `label`; removed in 1.0.0."
-        },
-        {
-          "name": "any-ink",
-          "docs": "Deprecated: use `ink`; removed in 1.0.0."
-        },
-        {
           "name": "badge",
           "docs": "The badge element."
         },
@@ -4246,14 +4182,6 @@
         {
           "name": "part",
           "text": "label - The label."
-        },
-        {
-          "name": "part",
-          "text": "any-checkbox-box - Deprecated: use `box`; the unchecked box, removed in 1.0.0."
-        },
-        {
-          "name": "part",
-          "text": "any-checkbox-box-highlight - Deprecated: use `boxChecked`; removed in 1.0.0."
         },
         {
           "name": "slot",
@@ -4890,34 +4818,6 @@
       ],
       "methods": [
         {
-          "name": "inputFocus",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "inputFocus() => Promise<void>",
-          "parameters": [],
-          "docs": "Moves the focus to the checkbox.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `setFocus()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `setFocus()`; this name is removed in 1.0.0."
-        },
-        {
           "name": "setFocus",
           "returns": {
             "type": "Promise<void>",
@@ -5050,14 +4950,6 @@
         }
       ],
       "parts": [
-        {
-          "name": "any-checkbox-box",
-          "docs": "Deprecated: use `box`; the unchecked box, removed in 1.0.0."
-        },
-        {
-          "name": "any-checkbox-box-highlight",
-          "docs": "Deprecated: use `boxChecked`; removed in 1.0.0."
-        },
         {
           "name": "box",
           "docs": "The visual checkbox box."
@@ -6088,26 +5980,6 @@
       "methods": [],
       "events": [
         {
-          "event": "accept",
-          "detail": "void",
-          "bubbles": true,
-          "complexType": {
-            "original": "void",
-            "resolved": "void",
-            "references": {}
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnAccept`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnAccept`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnAccept`; this name is removed in 1.0.0."
-        },
-        {
           "event": "aOnAccept",
           "detail": "void",
           "bubbles": true,
@@ -6134,26 +6006,6 @@
           "composed": true,
           "docs": "Emitted when the user clicks the reject button.",
           "docsTags": []
-        },
-        {
-          "event": "reject",
-          "detail": "void",
-          "bubbles": true,
-          "complexType": {
-            "original": "void",
-            "resolved": "void",
-            "references": {}
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnReject`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnReject`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnReject`; this name is removed in 1.0.0."
         },
         {
           "event": "visibleChange",
@@ -9562,58 +9414,6 @@
           "docsTags": []
         },
         {
-          "event": "columnReorder",
-          "detail": "DataTableColumnReorderEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableColumnReorderEvent",
-            "resolved": "DataTableColumnReorderEvent",
-            "references": {
-              "DataTableColumnReorderEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableColumnReorderEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnColumnReorder`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnColumnReorder`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnColumnReorder`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "columnResize",
-          "detail": "DataTableColumnResizeEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableColumnResizeEvent",
-            "resolved": "DataTableColumnResizeEvent",
-            "references": {
-              "DataTableColumnResizeEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableColumnResizeEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnColumnResize`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnColumnResize`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnColumnResize`; this name is removed in 1.0.0."
-        },
-        {
           "event": "columnVisibilityChange",
           "detail": "DataTableColumnVisibilityEvent",
           "bubbles": true,
@@ -9632,84 +9432,6 @@
           "composed": true,
           "docs": "Emitted when the column chooser or `setColumnVisible()` shows or hides a column.",
           "docsTags": []
-        },
-        {
-          "event": "editCancel",
-          "detail": "DataTableEditEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableEditEvent",
-            "resolved": "DataTableEditEvent",
-            "references": {
-              "DataTableEditEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableEditEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnEditCancel`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnEditCancel`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnEditCancel`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "editComplete",
-          "detail": "DataTableEditCompleteEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableEditCompleteEvent",
-            "resolved": "DataTableEditCompleteEvent",
-            "references": {
-              "DataTableEditCompleteEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableEditCompleteEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnEditComplete`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnEditComplete`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnEditComplete`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "editInit",
-          "detail": "DataTableEditEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableEditEvent",
-            "resolved": "DataTableEditEvent",
-            "references": {
-              "DataTableEditEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableEditEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnEditInit`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnEditInit`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnEditInit`; this name is removed in 1.0.0."
         },
         {
           "event": "filterChange",
@@ -9733,32 +9455,6 @@
           "docsTags": []
         },
         {
-          "event": "lazyLoad",
-          "detail": "DataTableLazyLoadEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableLazyLoadEvent",
-            "resolved": "DataTableLazyLoadEvent",
-            "references": {
-              "DataTableLazyLoadEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableLazyLoadEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnLazyLoad`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnLazyLoad`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnLazyLoad`; this name is removed in 1.0.0."
-        },
-        {
           "event": "pageChange",
           "detail": "{ page: number; rows: number; first: number; pageCount: number; }",
           "bubbles": true,
@@ -9771,136 +9467,6 @@
           "composed": true,
           "docs": "Emitted when the page changes.",
           "docsTags": []
-        },
-        {
-          "event": "rowClick",
-          "detail": "DataTableRowEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableRowEvent",
-            "resolved": "DataTableRowEvent",
-            "references": {
-              "DataTableRowEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableRowEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnRowClick`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnRowClick`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnRowClick`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "rowContextMenu",
-          "detail": "DataTableRowContextMenuEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableRowContextMenuEvent",
-            "resolved": "DataTableRowContextMenuEvent",
-            "references": {
-              "DataTableRowContextMenuEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableRowContextMenuEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnRowContextMenu`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnRowContextMenu`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnRowContextMenu`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "rowDblClick",
-          "detail": "DataTableRowEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableRowEvent",
-            "resolved": "DataTableRowEvent",
-            "references": {
-              "DataTableRowEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableRowEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnRowDblClick`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnRowDblClick`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnRowDblClick`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "rowGroupToggle",
-          "detail": "DataTableRowGroupToggleEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableRowGroupToggleEvent",
-            "resolved": "DataTableRowGroupToggleEvent",
-            "references": {
-              "DataTableRowGroupToggleEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableRowGroupToggleEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnRowGroupToggle`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnRowGroupToggle`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnRowGroupToggle`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "rowReorder",
-          "detail": "DataTableRowReorderEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableRowReorderEvent",
-            "resolved": "DataTableRowReorderEvent",
-            "references": {
-              "DataTableRowReorderEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableRowReorderEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnRowReorder`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnRowReorder`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnRowReorder`; this name is removed in 1.0.0."
         },
         {
           "event": "rowSelectionChange",
@@ -9923,32 +9489,6 @@
           "docsTags": []
         },
         {
-          "event": "rowToggle",
-          "detail": "DataTableRowToggleEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableRowToggleEvent",
-            "resolved": "DataTableRowToggleEvent",
-            "references": {
-              "DataTableRowToggleEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableRowToggleEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnRowToggle`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnRowToggle`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnRowToggle`; this name is removed in 1.0.0."
-        },
-        {
           "event": "sortChange",
           "detail": "DataTableSortEvent",
           "bubbles": true,
@@ -9967,32 +9507,6 @@
           "composed": true,
           "docs": "Emitted when sorting changes.",
           "docsTags": []
-        },
-        {
-          "event": "stateRestore",
-          "detail": "DataTableState",
-          "bubbles": true,
-          "complexType": {
-            "original": "DataTableState",
-            "resolved": "DataTableState",
-            "references": {
-              "DataTableState": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/data-table/data-table.tsx",
-                "id": "src/components/data-table/data-table.tsx::DataTableState"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnStateRestore`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnStateRestore`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnStateRestore`; this name is removed in 1.0.0."
         },
         {
           "event": "virtualRangeChange",
@@ -11587,34 +11101,6 @@
           "docsTags": []
         },
         {
-          "name": "hide",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "hide() => Promise<void>",
-          "parameters": [],
-          "docs": "Closes the calendar.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `close()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `close()`; this name is removed in 1.0.0."
-        },
-        {
           "name": "open",
           "returns": {
             "type": "Promise<void>",
@@ -11635,34 +11121,6 @@
           "parameters": [],
           "docs": "Opens the calendar.",
           "docsTags": []
-        },
-        {
-          "name": "show",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "show() => Promise<void>",
-          "parameters": [],
-          "docs": "Opens the calendar.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `open()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `open()`; this name is removed in 1.0.0."
         },
         {
           "name": "toggle",
@@ -13701,18 +13159,6 @@
           "text": "ink - The ripple ink of an option (from the inner `any-listbox`)."
         },
         {
-          "name": "part",
-          "text": "any-dropdown - Deprecated: use `root`; removed in 1.0.0."
-        },
-        {
-          "name": "part",
-          "text": "any-dropdown-focused - Deprecated: use `rootFocused`; removed in 1.0.0."
-        },
-        {
-          "name": "part",
-          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
-        },
-        {
           "name": "slot",
           "text": "item - Represents individual items in the dropdown list.\r\nUse this slot to customize the appearance of each item in the list."
         },
@@ -14215,40 +13661,6 @@
             }
           ],
           "default": "false",
-          "values": [
-            {
-              "type": "boolean"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "isOpened",
-          "type": "boolean",
-          "complexType": {
-            "original": "boolean",
-            "resolved": "boolean",
-            "references": {}
-          },
-          "mutable": true,
-          "attr": "is-opened",
-          "reflectToAttr": false,
-          "docs": "Whether the panel is open.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `visible`; this name is removed in 1.0.0."
-            },
-            {
-              "name": "default",
-              "text": "false"
-            }
-          ],
-          "default": "false",
-          "deprecation": "Use `visible`; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "boolean"
@@ -15045,18 +14457,6 @@
       ],
       "parts": [
         {
-          "name": "any-dropdown",
-          "docs": "Deprecated: use `root`; removed in 1.0.0."
-        },
-        {
-          "name": "any-dropdown-focused",
-          "docs": "Deprecated: use `rootFocused`; removed in 1.0.0."
-        },
-        {
-          "name": "any-ink",
-          "docs": "Deprecated: use `ink`; removed in 1.0.0."
-        },
-        {
           "name": "ink",
           "docs": "The ripple ink of an option (from the inner `any-listbox`)."
         },
@@ -15143,10 +14543,6 @@
         {
           "name": "part",
           "text": "input - The input element of the inner `any-input-text` (forwarded)."
-        },
-        {
-          "name": "part",
-          "text": "any-inputtext - Deprecated: use `input`; removed in 1.0.0."
         },
         {
           "name": "slot",
@@ -15247,35 +14643,6 @@
             }
           ],
           "default": "true",
-          "values": [
-            {
-              "type": "boolean"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "anyAriaRequired",
-          "type": "boolean",
-          "complexType": {
-            "original": "boolean",
-            "resolved": "boolean",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "any-aria-required",
-          "reflectToAttr": false,
-          "docs": "Sets `aria-required` on the input.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "boolean"
@@ -16654,10 +16021,6 @@
       ],
       "parts": [
         {
-          "name": "any-inputtext",
-          "docs": "Deprecated: use `input`; removed in 1.0.0."
-        },
-        {
           "name": "buttonGroup",
           "docs": "The stacked button group."
         },
@@ -16785,40 +16148,6 @@
           "values": [
             {
               "type": "number"
-            }
-          ],
-          "optional": true,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "ariaLabeledBy",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "aria-labeled-by",
-          "reflectToAttr": false,
-          "docs": "Establishes relationships between the component and label(s) where its value should be one or more element IDs.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `ariaLabelledBy`; this name is removed in 1.0.0."
-            },
-            {
-              "name": "default",
-              "text": "null"
-            }
-          ],
-          "default": "null",
-          "deprecation": "Use `ariaLabelledBy`; this name is removed in 1.0.0.",
-          "values": [
-            {
-              "type": "string"
             }
           ],
           "optional": true,
@@ -17479,10 +16808,6 @@
         },
         {
           "name": "part",
-          "text": "any-inputtext - Deprecated: use `input`; removed in 1.0.0."
-        },
-        {
-          "name": "part",
           "text": "inputHolder - The wrapper of the input and its start and end slots."
         },
         {
@@ -17520,35 +16845,6 @@
           "values": [
             {
               "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "anyAriaRequired",
-          "type": "boolean",
-          "complexType": {
-            "original": "boolean",
-            "resolved": "boolean",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "any-aria-required",
-          "reflectToAttr": false,
-          "docs": "Sets `aria-required` on the input.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `required`, which marks the input as required for the form and for assistive\r\ntechnology; this name is removed in 1.0.0.",
-          "values": [
-            {
-              "type": "boolean"
             }
           ],
           "optional": false,
@@ -18328,38 +17624,6 @@
       ],
       "methods": [
         {
-          "name": "getInputRef",
-          "returns": {
-            "type": "Promise<HTMLInputElement>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<HTMLInputElement | null>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              },
-              "HTMLInputElement": {
-                "location": "global",
-                "id": "global::HTMLInputElement"
-              }
-            },
-            "return": "Promise<HTMLInputElement>"
-          },
-          "signature": "getInputRef() => Promise<HTMLInputElement | null>",
-          "parameters": [],
-          "docs": "Returns the native `<input>` element.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `getNativeElement()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `getNativeElement()`; this name is removed in 1.0.0."
-        },
-        {
           "name": "getNativeElement",
           "returns": {
             "type": "Promise<HTMLInputElement>",
@@ -18516,10 +17780,6 @@
         }
       ],
       "parts": [
-        {
-          "name": "any-inputtext",
-          "docs": "Deprecated: use `input`; removed in 1.0.0."
-        },
         {
           "name": "iconLeft",
           "docs": "The left icon wrapper."
@@ -19300,38 +18560,6 @@
       ],
       "methods": [
         {
-          "name": "getInputElement",
-          "returns": {
-            "type": "Promise<HTMLTextAreaElement>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<HTMLTextAreaElement>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              },
-              "HTMLTextAreaElement": {
-                "location": "global",
-                "id": "global::HTMLTextAreaElement"
-              }
-            },
-            "return": "Promise<HTMLTextAreaElement>"
-          },
-          "signature": "getInputElement() => Promise<HTMLTextAreaElement>",
-          "parameters": [],
-          "docs": "Returns the native `<textarea>` element used under the hood.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `getNativeElement()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `getNativeElement()`; this name is removed in 1.0.0."
-        },
-        {
           "name": "getNativeElement",
           "returns": {
             "type": "Promise<HTMLTextAreaElement>",
@@ -19627,14 +18855,6 @@
         {
           "name": "part",
           "text": "ink - The ripple ink of an option (from `any-ripple-effect`)."
-        },
-        {
-          "name": "part",
-          "text": "any-checkbox-box-highlight - Deprecated: use `boxChecked`; removed in 1.0.0."
-        },
-        {
-          "name": "part",
-          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         },
         {
           "name": "slot",
@@ -20799,34 +20019,6 @@
           "parameters": [],
           "docs": "Moves the focus to the list; the selected (or first enabled) option becomes\nthe active one.",
           "docsTags": []
-        },
-        {
-          "name": "setListFocus",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "setListFocus() => Promise<void>",
-          "parameters": [],
-          "docs": "Moves the focus to the list; the selected (or first enabled) option becomes\nthe active one.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `setFocus()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `setFocus()`; this name is removed in 1.0.0."
         }
       ],
       "events": [
@@ -20987,14 +20179,6 @@
         }
       ],
       "parts": [
-        {
-          "name": "any-checkbox-box-highlight",
-          "docs": "Deprecated: use `boxChecked`; removed in 1.0.0."
-        },
-        {
-          "name": "any-ink",
-          "docs": "Deprecated: use `ink`; removed in 1.0.0."
-        },
         {
           "name": "box",
           "docs": "The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`)."
@@ -21470,34 +20654,6 @@
           "parameters": [],
           "docs": "Closes all open submenus (in mobile mode: returns to the root items).",
           "docsTags": []
-        },
-        {
-          "name": "focusFirst",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "focusFirst() => Promise<void>",
-          "parameters": [],
-          "docs": "Focuses the first enabled root item.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `setFocus()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `setFocus()`; this name is removed in 1.0.0."
         },
         {
           "name": "setFocus",
@@ -22018,10 +21174,6 @@
         {
           "name": "part",
           "text": "ink - The ripple ink of an option (from the inner `any-listbox`)."
-        },
-        {
-          "name": "part",
-          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         },
         {
           "name": "part",
@@ -22621,40 +21773,6 @@
             }
           ],
           "default": "false",
-          "values": [
-            {
-              "type": "boolean"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "isOpened",
-          "type": "boolean",
-          "complexType": {
-            "original": "boolean",
-            "resolved": "boolean",
-            "references": {}
-          },
-          "mutable": true,
-          "attr": "is-opened",
-          "reflectToAttr": false,
-          "docs": "Whether the panel is open.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `visible`; this name is removed in 1.0.0."
-            },
-            {
-              "name": "default",
-              "text": "false"
-            }
-          ],
-          "default": "false",
-          "deprecation": "Use `visible`; this name is removed in 1.0.0.",
           "values": [
             {
               "type": "boolean"
@@ -23503,10 +22621,6 @@
         }
       ],
       "parts": [
-        {
-          "name": "any-ink",
-          "docs": "Deprecated: use `ink`; removed in 1.0.0."
-        },
         {
           "name": "chip",
           "docs": "The root of each selected value's chip (`any-chip`) in the chip display."
@@ -26687,34 +25801,6 @@
           "docsTags": []
         },
         {
-          "name": "show",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "show() => Promise<void>",
-          "parameters": [],
-          "docs": "Opens the popover.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `open()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `open()`; this name is removed in 1.0.0."
-        },
-        {
           "name": "toggle",
           "returns": {
             "type": "Promise<void>",
@@ -28486,10 +27572,6 @@
         {
           "name": "part",
           "text": "ink - The ripple ink element."
-        },
-        {
-          "name": "part",
-          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -28731,10 +27813,6 @@
       "styles": [],
       "slots": [],
       "parts": [
-        {
-          "name": "any-ink",
-          "docs": "Deprecated: use `ink`; removed in 1.0.0."
-        },
         {
           "name": "ink",
           "docs": "The ripple ink element."
@@ -30915,32 +29993,6 @@
           "docsTags": []
         },
         {
-          "event": "slideEnd",
-          "detail": "SliderChangeEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "SliderChangeEvent",
-            "resolved": "SliderChangeEvent",
-            "references": {
-              "SliderChangeEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/slider/slider.tsx",
-                "id": "src/components/slider/slider.tsx::SliderChangeEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnSlideEnd`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnSlideEnd`; this name is removed in 1.0.0."
-        },
-        {
           "event": "valueChange",
           "detail": "SliderChangeEvent",
           "bubbles": true,
@@ -31191,10 +30243,6 @@
         {
           "name": "part",
           "text": "ink - The ripple ink of a tab (from `any-ripple-effect`)."
-        },
-        {
-          "name": "part",
-          "text": "any-ink - Deprecated: use `ink`; removed in 1.0.0."
         }
       ],
       "usage": {},
@@ -31486,10 +30534,6 @@
         }
       ],
       "parts": [
-        {
-          "name": "any-ink",
-          "docs": "Deprecated: use `ink`; removed in 1.0.0."
-        },
         {
           "name": "ink",
           "docs": "The ripple ink of a tab (from `any-ripple-effect`)."
@@ -33903,34 +32947,6 @@
           "docsTags": []
         },
         {
-          "name": "hide",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "hide() => Promise<void>",
-          "parameters": [],
-          "docs": "Hides the tooltip (after `hideDelay`).",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `close()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `close()`; this name is removed in 1.0.0."
-        },
-        {
           "name": "open",
           "returns": {
             "type": "Promise<void>",
@@ -33951,34 +32967,6 @@
           "parameters": [],
           "docs": "Shows the tooltip (after `showDelay`).",
           "docsTags": []
-        },
-        {
-          "name": "show",
-          "returns": {
-            "type": "Promise<void>",
-            "docs": ""
-          },
-          "complexType": {
-            "signature": "() => Promise<void>",
-            "parameters": [],
-            "references": {
-              "Promise": {
-                "location": "global",
-                "id": "global::Promise"
-              }
-            },
-            "return": "Promise<void>"
-          },
-          "signature": "show() => Promise<void>",
-          "parameters": [],
-          "docs": "Shows the tooltip (after `showDelay`).",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `open()`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `open()`; this name is removed in 1.0.0."
         }
       ],
       "events": [
@@ -34519,58 +33507,6 @@
           "docsTags": []
         },
         {
-          "event": "nodeExpand",
-          "detail": "{ node: TreeNode; expanded: boolean; }",
-          "bubbles": true,
-          "complexType": {
-            "original": "{ node: TreeNode; expanded: boolean }",
-            "resolved": "{ node: TreeNode; expanded: boolean; }",
-            "references": {
-              "TreeNode": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
-                "id": "src/components/tree/tree.tsx::TreeNode"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnNodeToggle`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnNodeToggle`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "nodeSelect",
-          "detail": "{ node: TreeNode; }",
-          "bubbles": true,
-          "complexType": {
-            "original": "{ node: TreeNode }",
-            "resolved": "{ node: TreeNode; }",
-            "references": {
-              "TreeNode": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/tree/tree.tsx",
-                "id": "src/components/tree/tree.tsx::TreeNode"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnNodeSelect`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnNodeSelect`; this name is removed in 1.0.0."
-        },
-        {
           "event": "treeSelectionChange",
           "detail": "{ keys: any[]; node?: TreeNode; }",
           "bubbles": true,
@@ -35004,35 +33940,6 @@
           "setter": false
         },
         {
-          "name": "noDataText",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "no-data-text",
-          "reflectToAttr": false,
-          "docs": "Text of the placeholder shown when there are no items.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `emptyMessage`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `emptyMessage`; this name is removed in 1.0.0.",
-          "values": [
-            {
-              "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
           "name": "pt",
           "type": "AnyVirtualScrollerPassThroughOptions",
           "complexType": {
@@ -35314,84 +34221,6 @@
           "composed": true,
           "docs": "Will be called on scrolling. Returns progress position",
           "docsTags": []
-        },
-        {
-          "event": "clusterChanged",
-          "detail": "VirtualScrollerRangeEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "VirtualScrollerRangeEvent",
-            "resolved": "VirtualScrollerRangeEvent",
-            "references": {
-              "VirtualScrollerRangeEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
-                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerRangeEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnClusterChange`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnClusterChange`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "clusterWillChange",
-          "detail": "VirtualScrollerClusterWillChangeEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "VirtualScrollerClusterWillChangeEvent",
-            "resolved": "VirtualScrollerClusterWillChangeEvent",
-            "references": {
-              "VirtualScrollerClusterWillChangeEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
-                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerClusterWillChangeEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnClusterWillChange`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnClusterWillChange`; this name is removed in 1.0.0."
-        },
-        {
-          "event": "scrollingProgress",
-          "detail": "VirtualScrollerScrollProgressEvent",
-          "bubbles": true,
-          "complexType": {
-            "original": "VirtualScrollerScrollProgressEvent",
-            "resolved": "VirtualScrollerScrollProgressEvent",
-            "references": {
-              "VirtualScrollerScrollProgressEvent": {
-                "location": "local",
-                "path": "C:/work/anywhere-ui/packages/core/src/components/virtual-scroller/virtual-scroller.tsx",
-                "id": "src/components/virtual-scroller/virtual-scroller.tsx::VirtualScrollerScrollProgressEvent"
-              }
-            }
-          },
-          "cancelable": true,
-          "composed": true,
-          "docs": "Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0.",
-          "docsTags": [
-            {
-              "name": "deprecated",
-              "text": "Use `aOnScrollProgress`; this name is removed in 1.0.0."
-            }
-          ],
-          "deprecation": "Use `aOnScrollProgress`; this name is removed in 1.0.0."
         }
       ],
       "listeners": [

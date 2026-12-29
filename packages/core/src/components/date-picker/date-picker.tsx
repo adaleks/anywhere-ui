@@ -455,24 +455,6 @@ export class DatePicker {
     else await this.open();
   }
 
-  /**
-   * Opens the calendar.
-   * @deprecated Use `open()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  async show() {
-    return this.open();
-  }
-
-  /**
-   * Closes the calendar.
-   * @deprecated Use `close()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  async hide() {
-    return this.close();
-  }
-
   /** Clears the selected value. */
   @Method()
   async clear() {

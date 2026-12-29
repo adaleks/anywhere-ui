@@ -47,7 +47,7 @@ import type {
   DataTableFilterType,
   DataTableFilters,
 } from "./data-table-filter";
-import { containComponentEvents, emitRenamed } from "../../utils/events";
+import { containComponentEvents } from "../../utils/events";
 
 export interface DataTableColumn {
   field?: string;
@@ -823,40 +823,16 @@ export class DataTable {
   @Event() aOnLazyLoad: EventEmitter<DataTableLazyLoadEvent>;
 
   /**
-   * Deprecated name of `aOnLazyLoad`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnLazyLoad`; this name is removed in 1.0.0.
-   */
-  @Event() lazyLoad: EventEmitter<DataTableLazyLoadEvent>;
-
-  /**
    * Emitted after load when `stateKey` restored a saved state, so the page can
    * sync its own controls (for example a global search input).
    */
   @Event() aOnStateRestore: EventEmitter<DataTableState>;
 
-  /**
-   * Deprecated name of `aOnStateRestore`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnStateRestore`; this name is removed in 1.0.0.
-   */
-  @Event() stateRestore: EventEmitter<DataTableState>;
-
   /** Emitted when a body row is clicked (not on a button, link or input inside it). */
   @Event() aOnRowClick: EventEmitter<DataTableRowEvent>;
 
-  /**
-   * Deprecated name of `aOnRowClick`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnRowClick`; this name is removed in 1.0.0.
-   */
-  @Event() rowClick: EventEmitter<DataTableRowEvent>;
-
   /** Emitted when a body row is double-clicked. */
   @Event() aOnRowDblClick: EventEmitter<DataTableRowEvent>;
-
-  /**
-   * Deprecated name of `aOnRowDblClick`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnRowDblClick`; this name is removed in 1.0.0.
-   */
-  @Event() rowDblClick: EventEmitter<DataTableRowEvent>;
 
   /**
    * Emitted on a right-click or the context menu key on a row. Call
@@ -864,68 +840,26 @@ export class DataTable {
    */
   @Event() aOnRowContextMenu: EventEmitter<DataTableRowContextMenuEvent>;
 
-  /**
-   * Deprecated name of `aOnRowContextMenu`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnRowContextMenu`; this name is removed in 1.0.0.
-   */
-  @Event() rowContextMenu: EventEmitter<DataTableRowContextMenuEvent>;
-
   /** Emitted when the cell selection changes (`selectionMode="cell"`). */
   @Event() cellSelectionChange: EventEmitter<DataTableCellSelectionEvent>;
 
   /** Emitted when a row is expanded or collapsed. */
   @Event() aOnRowToggle: EventEmitter<DataTableRowToggleEvent>;
 
-  /**
-   * Deprecated name of `aOnRowToggle`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnRowToggle`; this name is removed in 1.0.0.
-   */
-  @Event() rowToggle: EventEmitter<DataTableRowToggleEvent>;
-
   /** Emitted when a row group is expanded or collapsed. */
   @Event() aOnRowGroupToggle: EventEmitter<DataTableRowGroupToggleEvent>;
-
-  /**
-   * Deprecated name of `aOnRowGroupToggle`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnRowGroupToggle`; this name is removed in 1.0.0.
-   */
-  @Event() rowGroupToggle: EventEmitter<DataTableRowGroupToggleEvent>;
 
   /** Emitted after a row was moved with its drag handle or the keyboard. */
   @Event() aOnRowReorder: EventEmitter<DataTableRowReorderEvent>;
 
-  /**
-   * Deprecated name of `aOnRowReorder`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnRowReorder`; this name is removed in 1.0.0.
-   */
-  @Event() rowReorder: EventEmitter<DataTableRowReorderEvent>;
-
   /** Emitted when a column resize ends (pointer released, or each key press). */
   @Event() aOnColumnResize: EventEmitter<DataTableColumnResizeEvent>;
-
-  /**
-   * Deprecated name of `aOnColumnResize`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnColumnResize`; this name is removed in 1.0.0.
-   */
-  @Event() columnResize: EventEmitter<DataTableColumnResizeEvent>;
 
   /** Emitted after a column was moved by dragging its header or with the keyboard. */
   @Event() aOnColumnReorder: EventEmitter<DataTableColumnReorderEvent>;
 
-  /**
-   * Deprecated name of `aOnColumnReorder`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnColumnReorder`; this name is removed in 1.0.0.
-   */
-  @Event() columnReorder: EventEmitter<DataTableColumnReorderEvent>;
-
   /** A cell or row editor opened (`editMode`). */
   @Event() aOnEditInit: EventEmitter<DataTableEditEvent>;
-
-  /**
-   * Deprecated name of `aOnEditInit`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnEditInit`; this name is removed in 1.0.0.
-   */
-  @Event() editInit: EventEmitter<DataTableEditEvent>;
 
   /**
    * A valid edit is saved: `newRow` replaces the row in `value`. Call
@@ -933,20 +867,8 @@ export class DataTable {
    */
   @Event() aOnEditComplete: EventEmitter<DataTableEditCompleteEvent>;
 
-  /**
-   * Deprecated name of `aOnEditComplete`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnEditComplete`; this name is removed in 1.0.0.
-   */
-  @Event() editComplete: EventEmitter<DataTableEditCompleteEvent>;
-
   /** An edit was cancelled (Escape, the Cancel button or `cancelEdit()`). */
   @Event() aOnEditCancel: EventEmitter<DataTableEditEvent>;
-
-  /**
-   * Deprecated name of `aOnEditCancel`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnEditCancel`; this name is removed in 1.0.0.
-   */
-  @Event() editCancel: EventEmitter<DataTableEditEvent>;
 
   /** Virtual scrolling rendered another range of rows (`virtualScroll`). */
   @Event() virtualRangeChange: EventEmitter<DataTableVirtualRangeEvent>;
@@ -1083,7 +1005,7 @@ export class DataTable {
       unstyled: this.isUnstyled,
       styles: this.externalStyles,
     });
-    if (this.restoredState) emitRenamed(this.aOnStateRestore, this.stateRestore, this.restoredState);
+    if (this.restoredState) this.aOnStateRestore.emit(this.restoredState);
     this.restoredState = null;
     this.scheduleLazyLoad();
     // Pinned offsets follow the column widths when the table resizes.
@@ -1140,7 +1062,7 @@ export class DataTable {
     if (this.restoreState()) {
       const restored = this.restoredState;
       this.restoredState = null;
-      emitRenamed(this.aOnStateRestore, this.stateRestore, restored);
+      this.aOnStateRestore.emit(restored);
     } else {
       this.saveState();
     }
@@ -1244,7 +1166,7 @@ export class DataTable {
       this.lastLazyRequest = key;
       // Lazy virtual scrolling: the next `value` holds this page.
       if (this.lazyVirtual) this.virtualRequested = request.page;
-      emitRenamed(this.aOnLazyLoad, this.lazyLoad, request);
+      this.aOnLazyLoad.emit(request);
     }, 0);
   }
 
@@ -1834,7 +1756,7 @@ export class DataTable {
 
   private emitResize(column: DataTableColumn, originalEvent?: Event) {
     const key = this.columnKey(column);
-    emitRenamed(this.aOnColumnResize, this.columnResize, {
+    this.aOnColumnResize.emit({
       column: key,
       width: this.columnWidths[key],
       columnWidths: { ...this.columnWidths },
@@ -1914,7 +1836,7 @@ export class DataTable {
     order.splice(to, 0, key);
     if (to === from) return false;
     this.columnOrder = order;
-    emitRenamed(this.aOnColumnReorder, this.columnReorder, { column: key, dragIndex: from, dropIndex: to, columnOrder: order, originalEvent });
+    this.aOnColumnReorder.emit({ column: key, dragIndex: from, dropIndex: to, columnOrder: order, originalEvent });
     const columns = this.visibleColumns;
     const index = columns.findIndex((column) => this.columnKey(column) === key);
     const header = columns[index]?.header ?? key;
@@ -2929,7 +2851,7 @@ export class DataTable {
     const current = Array.isArray(this.expandedRows) ? this.expandedRows : [];
     const next = expanded ? [...current, row] : current.filter((item) => !this.sameRow(item, row));
     this.expandedRows = next;
-    emitRenamed(this.aOnRowToggle, this.rowToggle, { row, expanded, expandedRows: next, originalEvent });
+    this.aOnRowToggle.emit({ row, expanded, expandedRows: next, originalEvent });
   }
 
   /* ---------- Row groups ---------- */
@@ -2962,7 +2884,7 @@ export class DataTable {
       ? [...current, value]
       : current.filter((item) => this.groupKey(item) !== key);
     this.expandedRowGroups = next;
-    emitRenamed(this.aOnRowGroupToggle, this.rowGroupToggle, { group: value, expanded, expandedRowGroups: next, originalEvent });
+    this.aOnRowGroupToggle.emit({ group: value, expanded, expandedRowGroups: next, originalEvent });
   }
 
   /* ---------- Row reordering ---------- */
@@ -2980,7 +2902,7 @@ export class DataTable {
     next.splice(from, 1);
     next.splice(to, 0, row);
     this.value = next;
-    emitRenamed(this.aOnRowReorder, this.rowReorder, { row, dragIndex: from, dropIndex: to, value: next, originalEvent });
+    this.aOnRowReorder.emit({ row, dragIndex: from, dropIndex: to, value: next, originalEvent });
     this.announce(`${this.rowName(row, from)} moved to position ${to + 1} of ${next.length}`);
     return true;
   }
@@ -3055,7 +2977,7 @@ export class DataTable {
 
   private onRowClick(event: MouseEvent, row: any, rowIndex: number) {
     if (this.isInteractiveTarget(event)) return;
-    emitRenamed(this.aOnRowClick, this.rowClick, { row, rowIndex, originalEvent: event });
+    this.aOnRowClick.emit({ row, rowIndex, originalEvent: event });
     // A click that opens a cell editor does not toggle the row.
     const editCell = (event.target as HTMLElement)?.closest?.(".any-data-table-cell-editable");
     if (this.rowSelection && !editCell) this.toggleRow(row, event);
@@ -3063,7 +2985,7 @@ export class DataTable {
 
   private onRowDblClick(event: MouseEvent, row: any, rowIndex: number) {
     if (this.isInteractiveTarget(event)) return;
-    emitRenamed(this.aOnRowDblClick, this.rowDblClick, { row, rowIndex, originalEvent: event });
+    this.aOnRowDblClick.emit({ row, rowIndex, originalEvent: event });
   }
 
   private onRowContextMenu(event: MouseEvent, row: any, rowIndex: number) {
@@ -3076,7 +2998,7 @@ export class DataTable {
       x = rect.left + 16;
       y = rect.bottom;
     }
-    emitRenamed(this.aOnRowContextMenu, this.rowContextMenu, { row, rowIndex, originalEvent: event, x, y });
+    this.aOnRowContextMenu.emit({ row, rowIndex, originalEvent: event, x, y });
   }
 
   /** Shift+click selects a range: keep the browser from selecting text. */
@@ -3157,7 +3079,7 @@ export class DataTable {
     this.pendingEditorFocus =
       this.editMode === "row" && field && field in draft ? field : targets[0].field;
     this.watchOutsidePointer(this.editMode === "cell");
-    emitRenamed(this.aOnEditInit, this.editInit, {
+    this.aOnEditInit.emit({
       mode: this.editMode,
       row,
       rowIndex: this.visibleRows.indexOf(row),
@@ -3243,7 +3165,7 @@ export class DataTable {
     const value =
       changed && index >= 0 ? source.map((item, i) => (i === index ? newRow : item)) : source;
     const rowIndex = this.visibleRows.indexOf(row);
-    const event = emitRenamed(this.aOnEditComplete, this.editComplete, {
+    const event = this.aOnEditComplete.emit({
       mode: this.editMode,
       row,
       rowIndex,
@@ -3285,7 +3207,7 @@ export class DataTable {
     const editing = this.editing;
     if (!editing) return;
     this.closeEditor(refocus ? { row: editing.row, field: editing.field } : undefined);
-    emitRenamed(this.aOnEditCancel, this.editCancel, {
+    this.aOnEditCancel.emit({
       mode: this.editMode,
       row: editing.row,
       rowIndex: this.visibleRows.indexOf(editing.row),

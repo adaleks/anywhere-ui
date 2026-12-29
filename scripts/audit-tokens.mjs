@@ -176,6 +176,16 @@ for (const file of files) {
 }
 for (const name of Object.keys(HOOKS)) if (!usedHooks.has(name)) fail("declared", `HOOKS lists ${name} but no style reads it (stale)`);
 
+// 0.13.0 deprecated the --*RGBValue triplets and the --primary-color-h/s/l channels (#388);
+// 1.0.0 removed them (#386): no theme, component or showcase script declares or reads them
+for (const file of [...sources, `${CORE}/app/theme-boot.js`]) {
+  const text = stripComments(readFileSync(file, "utf8"));
+  for (const match of text.matchAll(/--[\w-]*RGBValue\b|--primary-color-[hsl]\b/g)) {
+    const where = `${relative(CORE, file).replace(/\\/g, "/")}:${text.slice(0, match.index).split("\n").length}`;
+    fail("removed", `${where} uses ${match[0]}, removed in 1.0.0: mix a seed token with color-mix()`);
+  }
+}
+
 if (failures.length) {
   console.error(`[tokens] ${failures.length} problem(s):\n  ${failures.join("\n  ")}`);
   process.exit(1);

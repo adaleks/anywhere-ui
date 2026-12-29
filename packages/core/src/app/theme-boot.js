@@ -21,12 +21,6 @@
     "--any-primary-600",
     "--any-primary-700",
     "--any-primary-contrast",
-    "--primaryColorRGBValue",
-    "--primaryDarkColorRGBValue",
-    "--primaryDarkerColorRGBValue",
-    "--primary-color-h",
-    "--primary-color-s",
-    "--primary-color-l",
     "--highlight-text-color",
   ];
 
@@ -132,8 +126,6 @@
     var hsl = rgbToHsl(rgb);
     var dark = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.8, 8, 92));
     var darker = hslToHex(hsl.h, hsl.s, clamp(hsl.l * 0.62, 5, 88));
-    var darkRgb = hexToRgb(dark);
-    var darkerRgb = hexToRgb(darker);
     var colorLuminance = luminance(rgb);
     var contrastWithWhite = 1.05 / (colorLuminance + 0.05);
     var contrastWithBlack = (colorLuminance + 0.05) / 0.05;
@@ -143,18 +135,6 @@
     set("--any-primary-600", dark);
     set("--any-primary-700", darker);
     set("--any-primary-contrast", textColor);
-    set("--primaryColorRGBValue", rgb.r + ", " + rgb.g + ", " + rgb.b);
-    set(
-      "--primaryDarkColorRGBValue",
-      darkRgb.r + ", " + darkRgb.g + ", " + darkRgb.b
-    );
-    set(
-      "--primaryDarkerColorRGBValue",
-      darkerRgb.r + ", " + darkerRgb.g + ", " + darkerRgb.b
-    );
-    set("--primary-color-h", hsl.h.toFixed(1));
-    set("--primary-color-s", hsl.s.toFixed(1) + "%");
-    set("--primary-color-l", hsl.l.toFixed(1) + "%");
     set("--highlight-text-color", textColor);
   };
 

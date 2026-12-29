@@ -59,7 +59,7 @@ table.addEventListener("aOnRowReorder", (event) => {
               columns={CHECKLIST_COLUMNS}
               value={this.rows}
               dataKey="id"
-              onRowReorder={(event) => {
+              onAOnRowReorder={(event) => {
                 const { row, dragIndex, dropIndex, value } = event.detail;
                 this.rows = value;
                 this.lastMove = `Moved "${row.step}" from ${dragIndex + 1} to ${dropIndex + 1}`;

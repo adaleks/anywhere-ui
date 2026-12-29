@@ -39,7 +39,6 @@ import {
  * @part input - The main input text element.
  * @part iconLeft - The left icon wrapper.
  * @part iconRight - The right icon wrapper.
- * @part any-inputtext - Deprecated: use `input`; removed in 1.0.0.
  * @part inputHolder - The wrapper of the input and its start and end slots.
  * @slot iconLeft - Slot for an icon to be placed on the left side of the input.
  * @slot start - Slot for content to be placed at the start of the input.
@@ -178,13 +177,6 @@ export class AnyInputText {
    * Title text of the input text.
    */
   @Prop() aTitle: string;
-
-  /**
-   * Sets `aria-required` on the input.
-   * @deprecated Use `required`, which marks the input as required for the form and for assistive
-   * technology; this name is removed in 1.0.0.
-   */
-  @Prop() anyAriaRequired: boolean;
   /**
    * When present, it specifies that an input field is required.
    */
@@ -246,15 +238,6 @@ export class AnyInputText {
   @Method()
   async setFocus(): Promise<void> {
     this.nativeInput?.focus();
-  }
-
-  /**
-   * Returns the native `<input>` element.
-   * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  async getInputRef(): Promise<HTMLInputElement | null> {
-    return this.getNativeElement();
   }
 
   inputChanged(ev: any) {
@@ -389,7 +372,7 @@ export class AnyInputText {
               <slot name="start" />
               <input
                 {...inputPT.attrs}
-                part={classNames("input", "any-inputtext", inputPT.part)}
+                part={classNames("input", inputPT.part)}
                 id={this.inputId}
                 name={this.name}
                 disabled={this.disabled}
@@ -401,7 +384,7 @@ export class AnyInputText {
                 maxlength={this.maxlength}
                 tabindex={this.anyTabIndex}
                 title={this.aTitle}
-                aria-required={this.required || this.anyAriaRequired ? "true" : undefined}
+                aria-required={this.required ? "true" : undefined}
                 aria-invalid={this.invalid ? "true" : undefined}
                 aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
                 aria-label={inputPT.attrs?.["aria-label"] ?? (this.label ? undefined : this.externalLabel)}

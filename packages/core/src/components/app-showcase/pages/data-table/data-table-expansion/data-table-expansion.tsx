@@ -85,7 +85,7 @@ table.addEventListener("aOnRowToggle", (event) => {
               dataKey="id"
               expandedRows={this.expanded}
               rowExpansion={this.renderDetails}
-              onRowToggle={(event) => (this.expanded = event.detail.expandedRows)}
+              onAOnRowToggle={(event) => (this.expanded = event.detail.expandedRows)}
             ></any-data-table>
             <p class="any-data-table-demo-state">
               Expanded: {this.expanded.map((row) => row.name).join(", ") || "none"}

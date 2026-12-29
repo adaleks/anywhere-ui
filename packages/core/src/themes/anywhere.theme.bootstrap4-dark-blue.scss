@@ -152,16 +152,10 @@
 :root[theme="bootstrap4-dark-blue"],
 :root[data-theme="bootstrap4-dark-blue"] {
   --any-primary-500: #8dd0ff;
-  --primaryColorRGBValue: 141, 208, 255;
   --any-primary-600: #56bdff;
-  --primaryDarkColorRGBValue: 86, 189, 255;
   --any-primary-700: #1dadff;
-  --primaryDarkerColorRGBValue: 29, 173, 255;
   --any-primary-contrast: #151515;
 
-  --primary-color-h: 205;
-  --primary-color-s: 100%;
-  --primary-color-l: 78%;
 
   --any-text: rgba(255, 255, 255, 0.87);
   --any-text-muted: rgba(255, 255, 255, 0.6);

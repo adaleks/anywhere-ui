@@ -7,7 +7,7 @@
 // 2. script code: `addEventListener("rowClick")`, `.getButtonRef()`, `.isOpened`; names too
 //    generic to rename outside an element (`show()`, `hide()`, `"accept"`) are reported;
 // 3. CSS parts: `::part(any-button)`, also inside a Tailwind arbitrary variant.
-// What cannot be rewritten safely (light DOM selectors into the inputs, the deprecated theme
+// What cannot be rewritten safely (light DOM selectors into the inputs, the removed theme
 // channels) is reported with the section of the migration guide that explains it.
 
 import { RELEASES } from "./rules.js";
@@ -233,6 +233,10 @@ const attributeRename = (component, name) => {
 const usesAnywhereUI = (source) =>
   /@anywhere-ui\/|<\/?any-[a-z]|\bAny[A-Z][A-Za-z]*\b|::part\(|(?:^|[\s"'`(,>])any-(?!hover\b|pointer\b)[a-z][a-z0-9-]*/m.test(source);
 
+/** `text` with its CSS comments (and `//` lines of Sass and Less) blanked out, at the same offsets. */
+const blankComments = (text) =>
+  text.replace(/\/\*[\s\S]*?\*\/|(?<![:\w])\/\/[^\n]*/g, (comment) => comment.replace(/[^\n]/g, " "));
+
 /** The ranges of `source` that hold CSS selectors: a stylesheet, `<style>` blocks, querySelector() strings. */
 const selectorRanges = (source, file) => {
   if (!file || /\.(css|scss|sass|less)$/i.test(file)) return [[0, source.length]];
@@ -345,12 +349,12 @@ export const migrateSource = (source, file = "") => {
   // what needs a hand
   const inputs = /any-input-(?:text|number)\b[^{};,"'`]*?[\s>+~]+input\b|any-input-textarea\b[^{};,"'`]*?[\s>+~]+textarea\b/g;
   for (const [start, end] of selectorRanges(source, file)) {
-    for (const match of source.slice(start, end).matchAll(inputs)) {
+    for (const match of blankComments(source.slice(start, end)).matchAll(inputs)) {
       report(start + match.index, `"${match[0].trim()}" no longer reaches the field, which is in the shadow DOM since 0.13.0: style it through ::part(input) / ::part(textarea), pt or externalStyles`, "shadow-inputs");
     }
   }
   for (const match of source.matchAll(/--[A-Za-z-]*RGBValue\b|--primary-color-[hsl]\b/g)) {
-    report(match.index, `${match[0]} is deprecated: mix the seed token with color-mix() (color-mix(in srgb, var(--any-primary-500) 12%, transparent))`, "theming");
+    report(match.index, `${match[0]} was removed in 1.0.0 (deprecated in 0.13.0): mix the seed token with color-mix() (color-mix(in srgb, var(--any-primary-500) 12%, transparent))`, "theming");
   }
 
   const order = (a, b) => a.line - b.line || a.column - b.column;

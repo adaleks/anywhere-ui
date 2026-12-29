@@ -615,11 +615,6 @@ export namespace Components {
         "externalStyles"?: AnywhereStyle[];
         /**
           * Returns the native `<button>` element inside the shadow root.
-          * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
-         */
-        "getButtonRef": () => Promise<HTMLButtonElement | null>;
-        /**
-          * Returns the native `<button>` element inside the shadow root.
          */
         "getNativeElement": () => Promise<HTMLButtonElement | null>;
         /**
@@ -744,11 +739,6 @@ export namespace Components {
           * @default false
          */
         "indeterminate": boolean;
-        /**
-          * Moves the focus to the checkbox.
-          * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
-         */
-        "inputFocus": () => Promise<void>;
         /**
           * Identifier of the focus input to match a label defined for the component.
           * @default `any-cb-${checkboxIds++}`
@@ -1477,11 +1467,6 @@ export namespace Components {
          */
         "helperText": string;
         /**
-          * Closes the calendar.
-          * @deprecated Use `close()`; this name is removed in 1.0.0.
-         */
-        "hide": () => Promise<void>;
-        /**
           * Hour format. When omitted, the locale decides between 12h with AM/PM and 24h.
           * @default undefined
          */
@@ -1559,11 +1544,6 @@ export namespace Components {
           * @default "single"
          */
         "selectionMode": "single" | "range";
-        /**
-          * Opens the calendar.
-          * @deprecated Use `open()`; this name is removed in 1.0.0.
-         */
-        "show": () => Promise<void>;
         /**
           * Shows the Today and Clear footer actions.
           * @default true
@@ -1969,12 +1949,6 @@ export namespace Components {
          */
         "invalid": boolean;
         /**
-          * Whether the panel is open.
-          * @deprecated Use `visible`; this name is removed in 1.0.0.
-          * @default false
-         */
-        "isOpened": boolean;
-        /**
           * Name of the dropdown input.
           * @default this.inputId
          */
@@ -2082,11 +2056,6 @@ export namespace Components {
           * @default true
          */
         "allowEmpty": boolean;
-        /**
-          * Sets `aria-required` on the input.
-          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
-         */
-        "anyAriaRequired": boolean;
         /**
           * Inline style of the component.
          */
@@ -2300,12 +2269,6 @@ export namespace Components {
         "anyTabIndex"?: number;
         /**
           * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
-          * @deprecated Use `ariaLabelledBy`; this name is removed in 1.0.0.
-          * @default null
-         */
-        "ariaLabeledBy"?: string;
-        /**
-          * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
           * @default null
          */
         "ariaLabelledBy"?: string;
@@ -2395,11 +2358,6 @@ export namespace Components {
          */
         "aTitle": string;
         /**
-          * Sets `aria-required` on the input.
-          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
-         */
-        "anyAriaRequired": boolean;
-        /**
           * Inline style of the component.
           * @default null
          */
@@ -2431,11 +2389,6 @@ export namespace Components {
           * @default false
          */
         "floatLabel": boolean;
-        /**
-          * Returns the native `<input>` element.
-          * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
-         */
-        "getInputRef": () => Promise<HTMLInputElement | null>;
         /**
           * Returns the native `<input>` element inside the shadow root.
          */
@@ -2585,11 +2538,6 @@ export namespace Components {
           * @default false
          */
         "floatLabel": boolean;
-        /**
-          * Returns the native `<textarea>` element used under the hood.
-          * @deprecated Use `getNativeElement()`; this name is removed in 1.0.0.
-         */
-        "getInputElement": () => Promise<HTMLTextAreaElement>;
         /**
           * Returns the native `<textarea>` element used under the hood.
          */
@@ -2860,11 +2808,6 @@ export namespace Components {
          */
         "setFocus": () => Promise<void>;
         /**
-          * Moves the focus to the list; the selected (or first enabled) option becomes the active one.
-          * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
-         */
-        "setListFocus": () => Promise<void>;
-        /**
           * Whether header checkbox is shown in multiple mode.
           * @default true
          */
@@ -2925,11 +2868,6 @@ export namespace Components {
           * @default null
          */
         "externalStyles"?: AnywhereStyle[];
-        /**
-          * Focuses the first enabled root item.
-          * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
-         */
-        "focusFirst": () => Promise<void>;
         /**
           * Menu items. Items can contain nested `items` for submenus.
           * @default []
@@ -3124,12 +3062,6 @@ export namespace Components {
           * @default false
          */
         "invalid": boolean;
-        /**
-          * Whether the panel is open.
-          * @deprecated Use `visible`; this name is removed in 1.0.0.
-          * @default false
-         */
-        "isOpened": boolean;
         /**
           * Name of the dropdown input.
           * @default this.inputId
@@ -3627,11 +3559,6 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyPopoverPassThroughOptions;
-        /**
-          * Opens the popover.
-          * @deprecated Use `open()`; this name is removed in 1.0.0.
-         */
-        "show": () => Promise<void>;
         /**
           * Style class of the popover panel.
           * @default null
@@ -4656,11 +4583,6 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * Hides the tooltip (after `hideDelay`).
-          * @deprecated Use `close()`; this name is removed in 1.0.0.
-         */
-        "hide": () => Promise<void>;
-        /**
           * Delay before hiding the tooltip.
           * @default 0
          */
@@ -4679,11 +4601,6 @@ export namespace Components {
           * @default null
          */
         "pt"?: AnyTooltipPassThroughOptions;
-        /**
-          * Shows the tooltip (after `showDelay`).
-          * @deprecated Use `open()`; this name is removed in 1.0.0.
-         */
-        "show": () => Promise<void>;
         /**
           * Delay before showing the tooltip.
           * @default 0
@@ -4845,11 +4762,6 @@ export namespace Components {
           * @default false
          */
         "lazy": boolean;
-        /**
-          * Text of the placeholder shown when there are no items.
-          * @deprecated Use `emptyMessage`; this name is removed in 1.0.0.
-         */
-        "noDataText": string;
         /**
           * Pass Through options for the virtual scroller sections.
           * @default null
@@ -6172,9 +6084,7 @@ declare global {
     };
     interface HTMLAnyConfirmDialogElementEventMap {
         "aOnAccept": void;
-        "accept": void;
         "aOnReject": void;
-        "reject": void;
         "visibleChange": boolean;
     }
     /**
@@ -6234,32 +6144,19 @@ declare global {
         "filterChange": DataTableFilterEvent;
         "columnVisibilityChange": DataTableColumnVisibilityEvent;
         "aOnLazyLoad": DataTableLazyLoadEvent;
-        "lazyLoad": DataTableLazyLoadEvent;
         "aOnStateRestore": DataTableState;
-        "stateRestore": DataTableState;
         "aOnRowClick": DataTableRowEvent;
-        "rowClick": DataTableRowEvent;
         "aOnRowDblClick": DataTableRowEvent;
-        "rowDblClick": DataTableRowEvent;
         "aOnRowContextMenu": DataTableRowContextMenuEvent;
-        "rowContextMenu": DataTableRowContextMenuEvent;
         "cellSelectionChange": DataTableCellSelectionEvent;
         "aOnRowToggle": DataTableRowToggleEvent;
-        "rowToggle": DataTableRowToggleEvent;
         "aOnRowGroupToggle": DataTableRowGroupToggleEvent;
-        "rowGroupToggle": DataTableRowGroupToggleEvent;
         "aOnRowReorder": DataTableRowReorderEvent;
-        "rowReorder": DataTableRowReorderEvent;
         "aOnColumnResize": DataTableColumnResizeEvent;
-        "columnResize": DataTableColumnResizeEvent;
         "aOnColumnReorder": DataTableColumnReorderEvent;
-        "columnReorder": DataTableColumnReorderEvent;
         "aOnEditInit": DataTableEditEvent;
-        "editInit": DataTableEditEvent;
         "aOnEditComplete": DataTableEditCompleteEvent;
-        "editComplete": DataTableEditCompleteEvent;
         "aOnEditCancel": DataTableEditEvent;
-        "editCancel": DataTableEditEvent;
         "virtualRangeChange": DataTableVirtualRangeEvent;
     }
     interface HTMLAnyDataTableElement extends Components.AnyDataTable, HTMLStencilElement {
@@ -6794,7 +6691,6 @@ declare global {
     interface HTMLAnySliderElementEventMap {
         "valueChange": SliderChangeEvent;
         "aOnSlideEnd": SliderChangeEvent;
-        "slideEnd": SliderChangeEvent;
         "aOnFocus": FocusEvent;
         "aOnBlur": FocusEvent;
     }
@@ -6925,9 +6821,7 @@ declare global {
     };
     interface HTMLAnyTreeElementEventMap {
         "aOnNodeSelect": { node: TreeNode };
-        "nodeSelect": { node: TreeNode };
         "aOnNodeToggle": { node: TreeNode; expanded: boolean };
-        "nodeExpand": { node: TreeNode; expanded: boolean };
         "treeSelectionChange": { keys: any[]; node?: TreeNode };
     }
     /**
@@ -6953,11 +6847,8 @@ declare global {
     };
     interface HTMLAnyVirtualScrollerElementEventMap {
         "aOnScrollProgress": VirtualScrollerScrollProgressEvent;
-        "scrollingProgress": VirtualScrollerScrollProgressEvent;
         "aOnClusterChange": VirtualScrollerRangeEvent;
-        "clusterChanged": VirtualScrollerRangeEvent;
         "aOnClusterWillChange": VirtualScrollerClusterWillChangeEvent;
-        "clusterWillChange": VirtualScrollerClusterWillChangeEvent;
         "aOnLazyLoad": VirtualScrollerRangeEvent;
         "aOnItemClick": VirtualScrollerItemClickEvent;
     }
@@ -9450,16 +9341,6 @@ declare namespace LocalJSX {
          */
         "onAOnReject"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
         /**
-          * Deprecated name of `aOnAccept`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnAccept`; this name is removed in 1.0.0.
-         */
-        "onAccept"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
-        /**
-          * Deprecated name of `aOnReject`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnReject`; this name is removed in 1.0.0.
-         */
-        "onReject"?: (event: AnyConfirmDialogCustomEvent<void>) => void;
-        /**
           * Emitted with `false` when the confirmation closes: accept, reject, Escape, the backdrop or a swipe.
          */
         "onVisibleChange"?: (event: AnyConfirmDialogCustomEvent<boolean>) => void;
@@ -9794,43 +9675,13 @@ declare namespace LocalJSX {
          */
         "onCellSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableCellSelectionEvent>) => void;
         /**
-          * Deprecated name of `aOnColumnReorder`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnColumnReorder`; this name is removed in 1.0.0.
-         */
-        "onColumnReorder"?: (event: AnyDataTableCustomEvent<DataTableColumnReorderEvent>) => void;
-        /**
-          * Deprecated name of `aOnColumnResize`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnColumnResize`; this name is removed in 1.0.0.
-         */
-        "onColumnResize"?: (event: AnyDataTableCustomEvent<DataTableColumnResizeEvent>) => void;
-        /**
           * Emitted when the column chooser or `setColumnVisible()` shows or hides a column.
          */
         "onColumnVisibilityChange"?: (event: AnyDataTableCustomEvent<DataTableColumnVisibilityEvent>) => void;
         /**
-          * Deprecated name of `aOnEditCancel`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnEditCancel`; this name is removed in 1.0.0.
-         */
-        "onEditCancel"?: (event: AnyDataTableCustomEvent<DataTableEditEvent>) => void;
-        /**
-          * Deprecated name of `aOnEditComplete`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnEditComplete`; this name is removed in 1.0.0.
-         */
-        "onEditComplete"?: (event: AnyDataTableCustomEvent<DataTableEditCompleteEvent>) => void;
-        /**
-          * Deprecated name of `aOnEditInit`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnEditInit`; this name is removed in 1.0.0.
-         */
-        "onEditInit"?: (event: AnyDataTableCustomEvent<DataTableEditEvent>) => void;
-        /**
           * Emitted when a column filter changes from the filter row, a filter menu, `setFilter()` or `clearFilters()`.
          */
         "onFilterChange"?: (event: AnyDataTableCustomEvent<DataTableFilterEvent>) => void;
-        /**
-          * Deprecated name of `aOnLazyLoad`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnLazyLoad`; this name is removed in 1.0.0.
-         */
-        "onLazyLoad"?: (event: AnyDataTableCustomEvent<DataTableLazyLoadEvent>) => void;
         /**
           * Emitted when the page changes.
          */
@@ -9841,48 +9692,13 @@ declare namespace LocalJSX {
     pageCount: number;
   }>) => void;
         /**
-          * Deprecated name of `aOnRowClick`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnRowClick`; this name is removed in 1.0.0.
-         */
-        "onRowClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
-        /**
-          * Deprecated name of `aOnRowContextMenu`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnRowContextMenu`; this name is removed in 1.0.0.
-         */
-        "onRowContextMenu"?: (event: AnyDataTableCustomEvent<DataTableRowContextMenuEvent>) => void;
-        /**
-          * Deprecated name of `aOnRowDblClick`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnRowDblClick`; this name is removed in 1.0.0.
-         */
-        "onRowDblClick"?: (event: AnyDataTableCustomEvent<DataTableRowEvent>) => void;
-        /**
-          * Deprecated name of `aOnRowGroupToggle`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnRowGroupToggle`; this name is removed in 1.0.0.
-         */
-        "onRowGroupToggle"?: (event: AnyDataTableCustomEvent<DataTableRowGroupToggleEvent>) => void;
-        /**
-          * Deprecated name of `aOnRowReorder`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnRowReorder`; this name is removed in 1.0.0.
-         */
-        "onRowReorder"?: (event: AnyDataTableCustomEvent<DataTableRowReorderEvent>) => void;
-        /**
           * Emitted when row selection changes: a row toggle, the select-all checkbox, `selectAll()` or `clearSelection()`. `type` tells them apart.
          */
         "onRowSelectionChange"?: (event: AnyDataTableCustomEvent<DataTableSelectionEvent>) => void;
         /**
-          * Deprecated name of `aOnRowToggle`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnRowToggle`; this name is removed in 1.0.0.
-         */
-        "onRowToggle"?: (event: AnyDataTableCustomEvent<DataTableRowToggleEvent>) => void;
-        /**
           * Emitted when sorting changes.
          */
         "onSortChange"?: (event: AnyDataTableCustomEvent<DataTableSortEvent>) => void;
-        /**
-          * Deprecated name of `aOnStateRestore`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnStateRestore`; this name is removed in 1.0.0.
-         */
-        "onStateRestore"?: (event: AnyDataTableCustomEvent<DataTableState>) => void;
         /**
           * Virtual scrolling rendered another range of rows (`virtualScroll`).
          */
@@ -10598,12 +10414,6 @@ declare namespace LocalJSX {
          */
         "invalid"?: boolean;
         /**
-          * Whether the panel is open.
-          * @deprecated Use `visible`; this name is removed in 1.0.0.
-          * @default false
-         */
-        "isOpened"?: boolean;
-        /**
           * Name of the dropdown input.
           * @default this.inputId
          */
@@ -10743,11 +10553,6 @@ declare namespace LocalJSX {
           * @default true
          */
         "allowEmpty"?: boolean;
-        /**
-          * Sets `aria-required` on the input.
-          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
-         */
-        "anyAriaRequired"?: boolean;
         /**
           * Inline style of the component.
          */
@@ -10977,12 +10782,6 @@ declare namespace LocalJSX {
         "anyTabIndex"?: number;
         /**
           * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
-          * @deprecated Use `ariaLabelledBy`; this name is removed in 1.0.0.
-          * @default null
-         */
-        "ariaLabeledBy"?: string;
-        /**
-          * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
           * @default null
          */
         "ariaLabelledBy"?: string;
@@ -11087,11 +10886,6 @@ declare namespace LocalJSX {
           * Title text of the input text.
          */
         "aTitle"?: string;
-        /**
-          * Sets `aria-required` on the input.
-          * @deprecated Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.
-         */
-        "anyAriaRequired"?: boolean;
         /**
           * Inline style of the component.
           * @default null
@@ -11808,12 +11602,6 @@ declare namespace LocalJSX {
           * @default false
          */
         "invalid"?: boolean;
-        /**
-          * Whether the panel is open.
-          * @deprecated Use `visible`; this name is removed in 1.0.0.
-          * @default false
-         */
-        "isOpened"?: boolean;
         /**
           * Name of the dropdown input.
           * @default this.inputId
@@ -12997,11 +12785,6 @@ declare namespace LocalJSX {
          */
         "onAOnSlideEnd"?: (event: AnySliderCustomEvent<SliderChangeEvent>) => void;
         /**
-          * Deprecated name of `aOnSlideEnd`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnSlideEnd`; this name is removed in 1.0.0.
-         */
-        "onSlideEnd"?: (event: AnySliderCustomEvent<SliderChangeEvent>) => void;
-        /**
           * Emitted on every change while dragging, clicking or using the keyboard.
          */
         "onValueChange"?: (event: AnySliderCustomEvent<SliderChangeEvent>) => void;
@@ -13556,16 +13339,6 @@ declare namespace LocalJSX {
          */
         "onAOnNodeToggle"?: (event: AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>) => void;
         /**
-          * Deprecated name of `aOnNodeToggle`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnNodeToggle`; this name is removed in 1.0.0.
-         */
-        "onNodeExpand"?: (event: AnyTreeCustomEvent<{ node: TreeNode; expanded: boolean }>) => void;
-        /**
-          * Deprecated name of `aOnNodeSelect`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnNodeSelect`; this name is removed in 1.0.0.
-         */
-        "onNodeSelect"?: (event: AnyTreeCustomEvent<{ node: TreeNode }>) => void;
-        /**
           * Emitted with the selected keys after the selection changes.
          */
         "onTreeSelectionChange"?: (event: AnyTreeCustomEvent<{ keys: any[]; node?: TreeNode }>) => void;
@@ -13658,11 +13431,6 @@ declare namespace LocalJSX {
          */
         "lazy"?: boolean;
         /**
-          * Text of the placeholder shown when there are no items.
-          * @deprecated Use `emptyMessage`; this name is removed in 1.0.0.
-         */
-        "noDataText"?: string;
-        /**
           * Will be called right after replacing previous cluster with new one
          */
         "onAOnClusterChange"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>) => void;
@@ -13682,21 +13450,6 @@ declare namespace LocalJSX {
           * Will be called on scrolling. Returns progress position
          */
         "onAOnScrollProgress"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerScrollProgressEvent>) => void;
-        /**
-          * Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnClusterChange`; this name is removed in 1.0.0.
-         */
-        "onClusterChanged"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerRangeEvent>) => void;
-        /**
-          * Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnClusterWillChange`; this name is removed in 1.0.0.
-         */
-        "onClusterWillChange"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerClusterWillChangeEvent>) => void;
-        /**
-          * Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0.
-          * @deprecated Use `aOnScrollProgress`; this name is removed in 1.0.0.
-         */
-        "onScrollingProgress"?: (event: AnyVirtualScrollerCustomEvent<VirtualScrollerScrollProgressEvent>) => void;
         /**
           * Pass Through options for the virtual scroller sections.
           * @default null
@@ -14955,7 +14708,6 @@ declare namespace LocalJSX {
     }
     interface AnyDropdownAttributes {
         "visible": boolean;
-        "isOpened": boolean;
         "optionLabel": string;
         "inputId": string;
         "name": string;
@@ -15001,7 +14753,6 @@ declare namespace LocalJSX {
         "anyTabIndex": string;
         "aTitle": string;
         "label": string;
-        "anyAriaRequired": boolean;
         "name": string;
         "required": boolean;
         "invalid": boolean;
@@ -15048,7 +14799,6 @@ declare namespace LocalJSX {
         "falseValue": string;
         "anyTabIndex": number;
         "ariaLabelledBy": string;
-        "ariaLabeledBy": string;
         "unstyled": boolean;
         "deviceMode": DeviceMode;
     }
@@ -15074,7 +14824,6 @@ declare namespace LocalJSX {
         "maxlength": number;
         "anyTabIndex": string;
         "aTitle": string;
-        "anyAriaRequired": boolean;
         "required": boolean;
         "invalid": boolean;
         "helperText": string;
@@ -15162,7 +14911,6 @@ declare namespace LocalJSX {
     }
     interface AnyMultiselectAttributes {
         "visible": boolean;
-        "isOpened": boolean;
         "anyStyle": string;
         "unstyled": boolean;
         "styleClass": string;
@@ -15489,7 +15237,6 @@ declare namespace LocalJSX {
         "itemTag": string;
         "contentElemTag": string;
         "emptyMessage": string;
-        "noDataText": string;
         "delay": number;
         "contentElemClass": string;
         "scrollElemClass": string;

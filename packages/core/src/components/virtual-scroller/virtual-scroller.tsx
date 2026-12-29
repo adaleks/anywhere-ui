@@ -24,7 +24,6 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import type { AnyVirtualScrollerPassThroughOptions } from "./virtual-scroller-pt";
-import { emitRenamed } from "../../utils/events";
 
 /** Detail of the VirtualScroller `aOnLazyLoad` and `aOnClusterChange` events. */
 export interface VirtualScrollerRangeEvent {
@@ -177,12 +176,6 @@ export class AnyVirtualScroller {
   @Prop() emptyMessage: string = "No Data";
 
   /**
-   * Text of the placeholder shown when there are no items.
-   * @deprecated Use `emptyMessage`; this name is removed in 1.0.0.
-   */
-  @Prop() noDataText: string;
-
-  /**
    * Threshold in milliseconds to delay lazy loading during scrolling
    */
   @Prop() delay: number = 250;
@@ -208,32 +201,14 @@ export class AnyVirtualScroller {
   @Event() aOnScrollProgress: EventEmitter<VirtualScrollerScrollProgressEvent>;
 
   /**
-   * Deprecated name of `aOnScrollProgress`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnScrollProgress`; this name is removed in 1.0.0.
-   */
-  @Event() scrollingProgress: EventEmitter<VirtualScrollerScrollProgressEvent>;
-
-  /**
    * Will be called right after replacing previous cluster with new one
    */
   @Event() aOnClusterChange: EventEmitter<VirtualScrollerRangeEvent>;
 
   /**
-   * Deprecated name of `aOnClusterChange`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnClusterChange`; this name is removed in 1.0.0.
-   */
-  @Event() clusterChanged: EventEmitter<VirtualScrollerRangeEvent>;
-
-  /**
    * Will be called right before replacing previous cluster with new one
    */
   @Event() aOnClusterWillChange: EventEmitter<VirtualScrollerClusterWillChangeEvent>;
-
-  /**
-   * Deprecated name of `aOnClusterWillChange`, emitted with it until 1.0.0.
-   * @deprecated Use `aOnClusterWillChange`; this name is removed in 1.0.0.
-   */
-  @Event() clusterWillChange: EventEmitter<VirtualScrollerClusterWillChangeEvent>;
 
   /**
    * Callback to invoke in lazy mode to load new data
@@ -495,7 +470,7 @@ export class AnyVirtualScroller {
       rows_in_block: this.rowsInBlock,
       blocks_in_cluster: this.blocksInCluster,
       tag: this.itemTag,
-      no_data_text: this.noDataText ?? this.emptyMessage,
+      no_data_text: this.emptyMessage,
       // show_no_data_row: false,
       // no_data_class: "any-no-data",
       callbacks: {
@@ -512,7 +487,7 @@ export class AnyVirtualScroller {
               firstItemInCluster.getAttribute("data-index")
             );
           // console.log("CLUSTER CHANGED", this.rows);
-          emitRenamed(this.aOnClusterChange, this.clusterChanged, {
+          this.aOnClusterChange.emit({
             first: this.first,
             rows: this.rowsPerPage,
           });
@@ -522,7 +497,7 @@ export class AnyVirtualScroller {
             this.first + this.rowsPerPage >= this.items.length
               ? this.items.length - 1
               : this.first + this.rowsPerPage;
-          emitRenamed(this.aOnClusterWillChange, this.clusterWillChange, {
+          this.aOnClusterWillChange.emit({
             next: next,
             rows: this.rowsPerPage,
           });
@@ -534,7 +509,7 @@ export class AnyVirtualScroller {
           }
         },
         scrollingProgress: (progress) => {
-          emitRenamed(this.aOnScrollProgress, this.scrollingProgress, {
+          this.aOnScrollProgress.emit({
             progress: progress,
           });
         },

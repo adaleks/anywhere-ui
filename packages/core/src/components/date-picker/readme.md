@@ -85,29 +85,9 @@ Type: `Promise<void>`
 
 
 
-### `hide() => Promise<void>`
-
-<span style="color:red">**[DEPRECATED]**</span> Use `close()`; this name is removed in 1.0.0.<br/><br/>Closes the calendar.
-
-#### Returns
-
-Type: `Promise<void>`
-
-
-
 ### `open() => Promise<void>`
 
 Opens the calendar.
-
-#### Returns
-
-Type: `Promise<void>`
-
-
-
-### `show() => Promise<void>`
-
-<span style="color:red">**[DEPRECATED]**</span> Use `open()`; this name is removed in 1.0.0.<br/><br/>Opens the calendar.
 
 #### Returns
 

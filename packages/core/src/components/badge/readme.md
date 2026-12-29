@@ -31,11 +31,10 @@ legible on a phone.
 
 ## Shadow Parts
 
-| Part          | Description                                    |
-| ------------- | ---------------------------------------------- |
-| `"any-badge"` | Deprecated: use `badge`; removed in 1.0.0.     |
-| `"badge"`     | The badge element with the value (or the dot). |
-| `"root"`      | The badge host.                                |
+| Part      | Description                                    |
+| --------- | ---------------------------------------------- |
+| `"badge"` | The badge element with the value (or the dot). |
+| `"root"`  | The badge host.                                |
 
 
 ## Dependencies

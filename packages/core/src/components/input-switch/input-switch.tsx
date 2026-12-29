@@ -127,12 +127,6 @@ export class InputSwitch {
   @Prop() ariaLabelledBy?: string = null;
 
   /**
-   * Establishes relationships between the component and label(s) where its value should be one or more element IDs.
-   * @deprecated Use `ariaLabelledBy`; this name is removed in 1.0.0.
-   */
-  @Prop() ariaLabeledBy?: string = null;
-
-  /**
    * Pass Through options for the input switch sections.
    */
   @Prop() pt?: AnyInputSwitchPassThroughOptions = null;
@@ -325,7 +319,7 @@ export class InputSwitch {
                 style={inputPT.style}
                 type="checkbox"
                 tabindex={this.anyTabIndex}
-                aria-labelledby={this.ariaLabelledBy ?? this.ariaLabeledBy ?? undefined}
+                aria-labelledby={this.ariaLabelledBy ?? undefined}
                 role="switch"
                 id={this.inputId}
                 name={this.name}

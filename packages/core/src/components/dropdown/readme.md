@@ -31,7 +31,6 @@ In mobile mode (`deviceMode`) the options open in a bottom sheet.
 | `hideAnimation`     | `hide-animation`      | Transition options of the hide animation.                                                                                                                                                                                                                               | `string`                          | `"fadeScaleOut"`                |
 | `inputId`           | `input-id`            | Identifier of the focus input to match a label defined for the component.                                                                                                                                                                                               | `string`                          | `` `any-dd-${dropdownIds++}` `` |
 | `invalid`           | `invalid`             | Marks the dropdown as invalid and styles the helper text as an error.                                                                                                                                                                                                   | `boolean`                         | `false`                         |
-| `isOpened`          | `is-opened`           | <span style="color:red">**[DEPRECATED]**</span> Use `visible`; this name is removed in 1.0.0.<br/><br/>Whether the panel is open.                                                                                                                                       | `boolean`                         | `false`                         |
 | `name`              | `name`                | Name of the dropdown input.                                                                                                                                                                                                                                             | `string`                          | `this.inputId`                  |
 | `optionLabel`       | `option-label`        | Name of the label field of an option                                                                                                                                                                                                                                    | `string`                          | `"label"`                       |
 | `optionValue`       | `option-value`        | Name of the value field of an option.                                                                                                                                                                                                                                   | `string`                          | `"value"`                       |
@@ -98,17 +97,14 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part                     | Description                                                       |
-| ------------------------ | ----------------------------------------------------------------- |
-| `"any-dropdown"`         | Deprecated: use `root`; removed in 1.0.0.                         |
-| `"any-dropdown-focused"` | Deprecated: use `rootFocused`; removed in 1.0.0.                  |
-| `"any-ink"`              | Deprecated: use `ink`; removed in 1.0.0.                          |
-| `"ink"`                  | The ripple ink of an option (from the inner `any-listbox`).       |
-| `"label"`                | Selected value label.                                             |
-| `"panel"`                | Overlay panel.                                                    |
-| `"root"`                 | Component root.                                                   |
-| `"rootFocused"`          | The root while the dropdown has the focus (together with `root`). |
-| `"trigger"`              | Trigger container.                                                |
+| Part            | Description                                                       |
+| --------------- | ----------------------------------------------------------------- |
+| `"ink"`         | The ripple ink of an option (from the inner `any-listbox`).       |
+| `"label"`       | Selected value label.                                             |
+| `"panel"`       | Overlay panel.                                                    |
+| `"root"`        | Component root.                                                   |
+| `"rootFocused"` | The root while the dropdown has the focus (together with `root`). |
+| `"trigger"`     | Trigger container.                                                |
 
 
 ## CSS Custom Properties

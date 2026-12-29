@@ -10,7 +10,7 @@ import { SECTIONS } from "../packages/examples/shared/sections.js";
 import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
 import { RELEASE_HIGHLIGHTS, compareVersions } from "../packages/core/src/app/data/release-notes.js";
-import { CHANGE_TYPES, DEPRECATION_CHANGES, PAGE_CHANGES } from "../packages/core/src/app/data/changes.js";
+import { CHANGE_TYPES, DEPRECATION_CHANGES, PAGE_CHANGES, REMOVAL_CHANGES } from "../packages/core/src/app/data/changes.js";
 import { MEMBER_METHODS, RENAME_KINDS, RENAME_NOTES } from "../packages/core/src/app/data/migration.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -208,7 +208,7 @@ const listsChanges = (route) => {
     return existsSync(join(root, file)) && read(file).includes("data-page-changes");
   });
 };
-for (const change of [...PAGE_CHANGES, ...DEPRECATION_CHANGES]) {
+for (const change of [...PAGE_CHANGES, ...DEPRECATION_CHANGES, ...REMOVAL_CHANGES]) {
   const where = `changes.js ${change.path} (${change.type} ${change.version})`;
   if (!routeViews.has(change.path)) problems.push(`${where}: no route ${change.path} in App.js`);
   else if (!sidebar.includes(`href="${change.path}"`)) problems.push(`${where}: no sidebar link to show the badge`);
@@ -225,7 +225,7 @@ for (const change of PAGE_CHANGES) {
     problems.push(`changes.js ${change.path}: deprecations come from deprecated-api.js, not PAGE_CHANGES`);
   }
 }
-for (const change of DEPRECATION_CHANGES) {
+for (const change of [...DEPRECATION_CHANGES, ...REMOVAL_CHANGES]) {
   if (!componentPaths.has(change.path)) problems.push(`deprecated-api.js: ${change.path} is not a component page`);
 }
 
@@ -255,17 +255,19 @@ for (const kind of RENAME_KINDS) {
         problems.push(`packages/core/README.md: no table row lists the ${kind.title.toLowerCase()} rename ${component} ${from} → ${to}`);
       }
       if (kind.id !== "members") continue;
+      // docs.json has the new name (1.0.0 removed the old one, #386); a rename keeps the kind
       const meta = docsComponent(component);
-      for (const name of [from, to]) {
-        const isMethod = Boolean(meta?.methods.some((method) => method.name === name));
-        if (meta && isMethod !== MEMBER_METHODS.has(name)) {
-          problems.push(`migration.js: MEMBER_METHODS ${isMethod ? "misses" : "lists"} ${component}.${name}, which is ${isMethod ? "a method" : "not a method"} in docs.json`);
-        }
+      const isMethod = Boolean(meta?.methods.some((method) => method.name === to));
+      if (meta && isMethod !== MEMBER_METHODS.has(to)) {
+        problems.push(`migration.js: MEMBER_METHODS ${isMethod ? "misses" : "lists"} ${component}.${to}, which is ${isMethod ? "a method" : "not a method"} in docs.json`);
+      }
+      if (MEMBER_METHODS.has(from) !== isMethod) {
+        problems.push(`migration.js: MEMBER_METHODS must list ${component}.${from} exactly when it lists ${to} (a rename keeps the member's kind)`);
       }
     }
   }
 }
-for (const change of DEPRECATION_CHANGES) {
+for (const change of [...DEPRECATION_CHANGES, ...REMOVAL_CHANGES]) {
   if (!migrationPage.includes(`id="${change.anchor}"`)) problems.push(`changes.js: the migration guide has no section #${change.anchor}`);
 }
 if (!read("packages/core/src/app/views/GetStarted/GetStarted.html").includes('href="migration"')) {

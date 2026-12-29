@@ -1532,10 +1532,8 @@ export const COMPONENT_API = {
       }
     ],
     "events": [
-      "accept",
       "aOnAccept",
       "aOnReject",
-      "reject",
       "visibleChange"
     ]
   },
@@ -2335,24 +2333,11 @@ export const COMPONENT_API = {
       "aOnSelectionClear",
       "aOnStateRestore",
       "cellSelectionChange",
-      "columnReorder",
-      "columnResize",
       "columnVisibilityChange",
-      "editCancel",
-      "editComplete",
-      "editInit",
       "filterChange",
-      "lazyLoad",
       "pageChange",
-      "rowClick",
-      "rowContextMenu",
-      "rowDblClick",
-      "rowGroupToggle",
-      "rowReorder",
       "rowSelectionChange",
-      "rowToggle",
       "sortChange",
-      "stateRestore",
       "virtualRangeChange"
     ]
   },
@@ -3400,16 +3385,6 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
-        "name": "isOpened",
-        "type": "boolean",
-        "default": "false",
-        "optional": false,
-        "values": [
-          "boolean"
-        ],
-        "mutable": true
-      },
-      {
         "name": "name",
         "type": "string",
         "default": "this.inputId",
@@ -3618,16 +3593,6 @@ export const COMPONENT_API = {
         "name": "allowEmpty",
         "type": "boolean",
         "default": "true",
-        "optional": false,
-        "values": [
-          "boolean"
-        ],
-        "mutable": false
-      },
-      {
-        "name": "anyAriaRequired",
-        "type": "boolean",
-        "default": null,
         "optional": false,
         "values": [
           "boolean"
@@ -4092,16 +4057,6 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
-        "name": "ariaLabeledBy",
-        "type": "string",
-        "default": "null",
-        "optional": true,
-        "values": [
-          "string"
-        ],
-        "mutable": false
-      },
-      {
         "name": "ariaLabelledBy",
         "type": "string",
         "default": "null",
@@ -4279,16 +4234,6 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "string"
-        ],
-        "mutable": false
-      },
-      {
-        "name": "anyAriaRequired",
-        "type": "boolean",
-        "default": null,
-        "optional": false,
-        "values": [
-          "boolean"
         ],
         "mutable": false
       },
@@ -5636,16 +5581,6 @@ export const COMPONENT_API = {
           "boolean"
         ],
         "mutable": false
-      },
-      {
-        "name": "isOpened",
-        "type": "boolean",
-        "default": "false",
-        "optional": false,
-        "values": [
-          "boolean"
-        ],
-        "mutable": true
       },
       {
         "name": "name",
@@ -7871,7 +7806,6 @@ export const COMPONENT_API = {
       "aOnBlur",
       "aOnFocus",
       "aOnSlideEnd",
-      "slideEnd",
       "valueChange"
     ]
   },
@@ -8790,8 +8724,6 @@ export const COMPONENT_API = {
     "events": [
       "aOnNodeSelect",
       "aOnNodeToggle",
-      "nodeExpand",
-      "nodeSelect",
       "treeSelectionChange"
     ]
   },
@@ -8910,16 +8842,6 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
-        "name": "noDataText",
-        "type": "string",
-        "default": null,
-        "optional": false,
-        "values": [
-          "string"
-        ],
-        "mutable": false
-      },
-      {
         "name": "pt",
         "type": "AnyVirtualScrollerPassThroughOptions",
         "default": "null",
@@ -8985,10 +8907,7 @@ export const COMPONENT_API = {
       "aOnClusterWillChange",
       "aOnItemClick",
       "aOnLazyLoad",
-      "aOnScrollProgress",
-      "clusterChanged",
-      "clusterWillChange",
-      "scrollingProgress"
+      "aOnScrollProgress"
     ]
   }
 };

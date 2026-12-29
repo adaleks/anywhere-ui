@@ -45,16 +45,6 @@ Button is an extension to the standard button element with icons and theming.
 
 ## Methods
 
-### `getButtonRef() => Promise<HTMLButtonElement | null>`
-
-<span style="color:red">**[DEPRECATED]**</span> Use `getNativeElement()`; this name is removed in 1.0.0.<br/><br/>Returns the native `<button>` element inside the shadow root.
-
-#### Returns
-
-Type: `Promise<HTMLButtonElement>`
-
-
-
 ### `getNativeElement() => Promise<HTMLButtonElement | null>`
 
 Returns the native `<button>` element inside the shadow root.
@@ -85,18 +75,15 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part                 | Description                                |
-| -------------------- | ------------------------------------------ |
-| `"any-button"`       | Deprecated: use `root`; removed in 1.0.0.  |
-| `"any-button-label"` | Deprecated: use `label`; removed in 1.0.0. |
-| `"any-ink"`          | Deprecated: use `ink`; removed in 1.0.0.   |
-| `"badge"`            | The badge element.                         |
-| `"content"`          | The custom content span.                   |
-| `"icon"`             | The icon element.                          |
-| `"ink"`              | The ripple ink (from `any-ripple-effect`). |
-| `"label"`            | The label element.                         |
-| `"loadingIcon"`      | The icon element while loading.            |
-| `"root"`             | The native button element.                 |
+| Part            | Description                                |
+| --------------- | ------------------------------------------ |
+| `"badge"`       | The badge element.                         |
+| `"content"`     | The custom content span.                   |
+| `"icon"`        | The icon element.                          |
+| `"ink"`         | The ripple ink (from `any-ripple-effect`). |
+| `"label"`       | The label element.                         |
+| `"loadingIcon"` | The icon element while loading.            |
+| `"root"`        | The native button element.                 |
 
 
 ## Dependencies

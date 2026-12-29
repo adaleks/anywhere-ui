@@ -101,7 +101,7 @@ table.addEventListener("aOnColumnResize", (event) => {
               resizableColumns
               columnResizeMode={this.mode}
               columnWidths={this.widths}
-              onColumnResize={(event) => (this.widths = event.detail.columnWidths)}
+              onAOnColumnResize={(event) => (this.widths = event.detail.columnWidths)}
             ></any-data-table>
             <p class="any-data-table-demo-state">
               {this.mode === "fit" ? "Fit" : "Expand"}:{" "}

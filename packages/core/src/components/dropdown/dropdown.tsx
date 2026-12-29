@@ -79,9 +79,6 @@ const parseValue = (value: any) => {
  * @part panel - Overlay panel.
  * @part rootFocused - The root while the dropdown has the focus (together with `root`).
  * @part ink - The ripple ink of an option (from the inner `any-listbox`).
- * @part any-dropdown - Deprecated: use `root`; removed in 1.0.0.
- * @part any-dropdown-focused - Deprecated: use `rootFocused`; removed in 1.0.0.
- * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  * @slot item - Represents individual items in the dropdown list.
  *   Use this slot to customize the appearance of each item in the list.
  * @slot selectedItem - Represents the currently selected item in the dropdown.
@@ -112,11 +109,6 @@ export class AnyDropdown {
   /** Whether the panel is open; `visibleChange` reports every change. */
   @Prop({ mutable: true }) visible: boolean = false;
 
-  /**
-   * Whether the panel is open.
-   * @deprecated Use `visible`; this name is removed in 1.0.0.
-   */
-  @Prop({ mutable: true }) isOpened: boolean = false;
   private openedAt = 0;
 
   /**
@@ -382,14 +374,7 @@ export class AnyDropdown {
   @Watch("visible")
   visibleChanged(opened: boolean) {
     if (opened) this.openedAt = Date.now();
-    this.isOpened = opened;
     this.visibleChange.emit(opened);
-  }
-
-  /** The deprecated `isOpened` opens and closes the panel like `visible`. */
-  @Watch("isOpened")
-  isOpenedChanged(opened: boolean) {
-    this.visible = opened;
   }
 
   @Watch("deviceMode")
@@ -479,9 +464,6 @@ export class AnyDropdown {
   }
 
   componentWillLoad() {
-    // the deprecated isOpened set before the first render opens the panel too
-    if (this.isOpened && !this.visible) this.visible = true;
-    this.isOpened = this.visible;
     this.isUnstyled =
       this.unstyled ?? config.getBoolean("unstyled", false);
     this.hasItemSlot = !!this.element.querySelector('[slot="item"]');
@@ -852,8 +834,6 @@ export class AnyDropdown {
           part={classNames(
             "root",
             this.hasFocus && "rootFocused",
-            "any-dropdown",
-            this.hasFocus && "any-dropdown-focused",
             rootPT.part
           )}
           style={mergeStyles(this.anyStyle, rootPT.style)}
@@ -978,7 +958,7 @@ export class AnyDropdown {
             onAOnShow={(e) => this.onOverlayShow(e)}
           >
             <any-listbox
-              exportparts="ink, any-ink"
+              exportparts="ink"
               name={name}
               disabled={this.disabled}
               readonly={this.readonly}

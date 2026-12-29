@@ -177,8 +177,8 @@ Another server can pass a rendered page through `renderAnywhereUI(html)` from th
 
 ## Upgrading to 1.0
 
-0.13.0 renamed the events, CSS parts, props and methods that did not follow the conventions; the old
-names work until 1.0.0. `npx @anywhere-ui/migrate` rewrites them in your `.svelte` files
+0.13.0 renamed the events, CSS parts, props and methods that did not follow the conventions and kept
+the old names working; 1.0.0 removes them. `npx @anywhere-ui/migrate` rewrites them in your `.svelte` files
 (`onSlideEnd` → `onAOnSlideEnd`, `bind:isOpened` → `bind:visible`, `on:nodeExpand` →
 `on:aOnNodeToggle`) and lists what needs a hand; `--dry-run` shows the changes first. See the
 [Migrating to 1.0 guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration).

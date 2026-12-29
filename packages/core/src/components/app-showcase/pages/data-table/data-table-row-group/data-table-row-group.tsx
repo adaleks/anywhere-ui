@@ -67,7 +67,7 @@ table.addEventListener("aOnRowGroupToggle", (event) => {
               expandableRowGroups
               expandedRowGroups={this.expandedGroups}
               groupFooter={this.groupFooter}
-              onRowGroupToggle={(event) => (this.expandedGroups = event.detail.expandedRowGroups)}
+              onAOnRowGroupToggle={(event) => (this.expandedGroups = event.detail.expandedRowGroups)}
             ></any-data-table>
             <p class="any-data-table-demo-state">
               Expanded: {this.expandedGroups.join(", ") || "none"}

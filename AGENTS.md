@@ -158,8 +158,9 @@ This also applies to small or generated changes (changelog refreshes, version bu
   curated version. `app-doc/test/release-notes.spec.ts` covers these cases.
 - **What changed** (#407): `src/app/data/changes.js` lists, per showcase route, the changes a reader
   of the page should notice (`{ path, version, type, text, issue }`, `type` `new`, `updated` or
-  `breaking`); the deprecations come from `src/app/data/deprecated-api.js` (the list the audits
-  read through `scripts/deprecated-api.mjs`), one entry per component and kind. The sidebar and the
+  `breaking`); the renames come from `src/app/data/deprecated-api.js` (the list the audits
+  read through `scripts/deprecated-api.mjs`): per component and kind a deprecation in 0.13.0 and a
+  `breaking` removal in 1.0.0 (`REMOVAL_CHANGES`, #386). The sidebar and the
   `/components` cards show one badge (Breaking, New, Updated; deprecations are listed, not badged),
   a component page lists its changes under the header (`app-doc`), a guide page in its
   `<div data-page-changes></div>` and the release notes add "Deprecations and breaking changes" per
@@ -177,10 +178,10 @@ This also applies to small or generated changes (changelog refreshes, version bu
   the release notes link to it; the core README's "Migrating to 1.0" section has the steps.
   `npm run audit:showcase` fails when a note names no rename, `MEMBER_METHODS` disagrees with
   `docs.json`, the page lacks a kind's section or table, or a rename is missing from the core
-  README's tables. 1.0.0 (#386) turns the guide from a draft into the final one.
+  README's tables. #386 turned the guide from a draft into its 1.0 form (the old names are gone).
   `app-doc/test/migration.spec.ts` and `migration.e2e.ts` cover it.
 - **Migration codemod** (#410): `packages/migrate` (`@anywhere-ui/migrate`, zero dependencies,
-  `npx @anywhere-ui/migrate [paths] [--dry-run|--check|--json]`) rewrites the deprecated names in an
+  `npx @anywhere-ui/migrate [paths] [--dry-run|--check|--json]`) rewrites the renamed names in an
   app's files. Its rules, `packages/migrate/src/rules.js`, are generated from `deprecated-api.js`
   and `migration.js` by `npm run build:migrate-rules` (`scripts/build-migrate-rules.mjs`), one entry
   per release that deprecated names; the entries stay when a major release empties the list, so
@@ -190,8 +191,9 @@ This also applies to small or generated changes (changelog refreshes, version bu
   `isOpened` or `"accept"` is reported, `toast.show()` never), and `::part()` names; it reports the
   light DOM selectors into the inputs, the `--*RGBValue` channels and a missing `deviceMode`
   setting. `ng update @anywhere-ui/angular` runs it: `projects/anywhere-ui/schematics/` (copied by
-  the `assets` of `angular.json`) holds `migration.json` (one migration per release with rules,
-  named in the package's `"ng-update"`) and `ng-update/index.cjs`, and the Angular package depends on
+  the `assets` of `angular.json`) holds `migration.json` (one migration per release with rules and
+  one for `REMOVED_IN`, 1.0.0, so an app on 0.13 gets it too; named in the package's
+  `"ng-update"`) and `ng-update/index.cjs`, and the Angular package depends on
   `@anywhere-ui/migrate` (`allowedNonPeerDependencies`). Tests are `packages/migrate/test/*.test.js`:
   fixtures per framework (`<name>.before.<ext>`, the reviewed `.after.<ext>` and `.reports.txt`;
   `npm -w @anywhere-ui/migrate run fixtures` rewrites the last two) and the schematic through
@@ -244,9 +246,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `any-element` + `any-component`, CSS classes prefixed `any-`. CSS shadow parts are named after the
   Pass Through sections (`part={classNames("item", sections.item.part)}`; a state adds a part next to
   the section's, such as `boxChecked` or `rootFocused`, and a forwarded part keeps the child's name:
-  `exportparts="ink"`) and listed with `@part` in the class JSDoc. The older `any-*` aliases listed in
-  `src/app/data/deprecated-api.js` are rendered until 1.0.0 and documented as "Deprecated: use `<name>`";
-  `npm run audit:pt` and `audit:api` fail on any other `any-*` part or an undocumented one. Every
+  `exportparts="ink"`) and listed with `@part` in the class JSDoc. 1.0.0 removed the older `any-*`
+  aliases (#386; `src/app/data/deprecated-api.js` keeps the renames for the guide and the codemod):
+  `npm run audit:pt` and `audit:api` fail on any `any-*` part or an undocumented one. Every
   documented part must be rendered, which `npm run audit:pt` checks, and the JSDoc must sit directly above `@Component` (a helper
   between them takes the comment, and the readme, `docs.json` and API tables lose the
   overview and the parts).
@@ -254,9 +256,10 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
 - Member names (#394): a surface has `open()` / `close()` (and `toggle()`), never `show()` /
   `hide()`, and a `visible` state with `visibleChange`; a focus method is `setFocus()`, the inner native element is
   `getNativeElement()`, and every component has `anyStyle`, `styleClass`, `pt`, `unstyled`,
-  `externalStyles` and `deviceMode` (`npm run audit:api` checks them). A rename keeps the old member
-  until the next major: it forwards to the new one, carries `@deprecated` and is listed in
-  `DEPRECATED_MEMBERS` of `src/app/data/deprecated-api.js`.
+  `externalStyles` and `deviceMode` (`npm run audit:api` checks them). 1.0.0 removed the members
+  0.13.0 renamed (#386, listed in `DEPRECATED_MEMBERS` of `src/app/data/deprecated-api.js`), and the
+  1.0 API has no `@deprecated` member, event or part: `audit:api` fails on one and on an old name
+  that comes back.
 - Never name a component method or prop after an `HTMLElement`/`Object` member (`remove`, `focus`,
   `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced
   `Element.remove()` and the vdom could no longer unmount the element. This covers private fields
@@ -285,7 +288,8 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   of the seeds, so a theme sets the seed and never the alias. Custom properties resolve where they
   are declared, so seeds are overridden on `:root` after the AnywhereUI stylesheet. Component styles
   read colors and radii through tokens (`color-mix(in srgb, var(--token) N%, transparent)` instead of
-  the deprecated `--*RGBValue` triplets); `npm run audit:tokens` checks that, that every seed is listed
+  the `--*RGBValue` triplets and `--primary-color-h/s/l` channels, removed in 1.0.0); `npm run audit:tokens`
+  fails on those, and checks that every seed is listed
   in `src/app/data/seed-tokens.js` (the Theming page), that themes do not set an alias and that a
   `var(--name, fallback)` in a component reads a property something declares (otherwise the fallback
   always wins: validation errors read an undeclared `--error-color` until #395; deliberate hooks are
@@ -376,10 +380,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   component that renders `any-*` children calls `containComponentEvents(this.element.shadowRoot)`
   from `utils/events.ts` in `componentDidLoad`, so their events stay inside it (a DataTable reports
   one `pageChange`, not also its Paginator's); a new event name goes into `COMPONENT_EVENTS` there.
-  A rename keeps the old name until the next major: emit both with `emitRenamed()`, mark the old
-  one `@deprecated` and list it in `DEPRECATED_EVENTS` of `src/app/data/deprecated-api.js`, the only place
-  that may break the convention (`npm run audit:api` checks names, `composed`, details, the alias
-  and the list). Vue `v-model` mappings live in `vueComponentModels` in `stencil.config.ts` and
+  1.0.0 removed the old names 0.13.0 emitted next to the new ones (#386; `DEPRECATED_EVENTS` of
+  `src/app/data/deprecated-api.js` keeps the renames), so every event follows the convention
+  (`npm run audit:api` checks names, `composed`, details and that no old name comes back). Vue `v-model` mappings live in `vueComponentModels` in `stencil.config.ts` and
   must match the emitted event name (`valueChange`) and target prop (`value` / `checked`).
 - Tests: `test/<name>.spec.tsx` using `render()` from `@stencil/vitest`; browser tests are
   `test/<name>.e2e.ts` and run with Playwright (`npm run test:e2e`).

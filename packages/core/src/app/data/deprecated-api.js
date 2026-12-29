@@ -1,16 +1,17 @@
-// The public names 0.13.0 deprecated: still emitted / rendered next to their
-// replacement (the value) until 1.0.0 removes them (#386). The only names outside the
-// conventions. `npm run audit:api` and `npm run audit:pt` check them (through
-// scripts/deprecated-api.mjs); the showcase lists them on the component pages and in the
-// release notes (changes.js, #407), and the migration guide (#384) lists them.
+// The public names 0.13.0 renamed (the value is the new name): deprecated in 0.13.0, where
+// the old name still worked next to the new one, and removed in 1.0.0 (#386). The lists stay
+// as the history of the renames: the migration guide (#384) renders its tables from them,
+// `npx @anywhere-ui/migrate` (#410) builds its rules from them, and the showcase lists them on
+// the component pages and in the release notes (changes.js, #407). `npm run audit:api` and
+// `npm run audit:pt` (through scripts/deprecated-api.mjs) fail when an old name comes back.
 
-/** The release that deprecated these names, and the issues that renamed them. */
+/** The release that deprecated these names, the one that removed them and the issues. */
 export const DEPRECATED_SINCE = "0.13.0";
+export const REMOVED_IN = "1.0.0";
 export const DEPRECATION_ISSUES = { events: 381, parts: 382, members: 394 };
+export const REMOVAL_ISSUE = 386;
 
-// The old event names #381 renamed: still emitted after the new name (the value), with the
-// same detail, until 1.0.0 removes them (#386). The only names outside the convention; the
-// migration guide lists them.
+// The old event names #381 renamed; 0.13.0 emitted both, with the same detail.
 export const DEPRECATED_EVENTS = {
   "confirm-dialog": { accept: "aOnAccept", reject: "aOnReject" },
   "data-table": {
@@ -29,9 +30,7 @@ export const DEPRECATED_EVENTS = {
   },
 };
 
-// The old any-* CSS part aliases #382 replaced with the Pass Through names (the value):
-// still rendered next to the new name until 1.0.0 removes them (#386). The only parts
-// outside the naming; each is documented as "Deprecated: use `<name>`".
+// The old any-* CSS part aliases #382 replaced with the Pass Through names; 0.13.0 rendered both.
 export const DEPRECATED_PARTS = {
   badge: { "any-badge": "badge" },
   button: { "any-button": "root", "any-button-label": "label", "any-ink": "ink" },
@@ -45,8 +44,7 @@ export const DEPRECATED_PARTS = {
   "tab-view": { "any-ink": "ink" },
 };
 
-// The props and methods #394 renamed (the value is the new name): the old member still
-// works (it forwards to the new one) and is marked @deprecated until 1.0.0 removes it (#386).
+// The props and methods #394 renamed; in 0.13.0 the old member forwarded to the new one.
 export const DEPRECATED_MEMBERS = {
   button: { getButtonRef: "getNativeElement" },
   checkbox: { inputFocus: "setFocus" },

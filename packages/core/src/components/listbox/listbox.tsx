@@ -78,8 +78,6 @@ const hasSomeParentTheClass = (element, classname) => {
  * @part box - The checkbox box of an option, when `checkbox` is enabled (from `any-checkbox`).
  * @part boxChecked - The checkbox box of a selected option (together with `box`).
  * @part ink - The ripple ink of an option (from `any-ripple-effect`).
- * @part any-checkbox-box-highlight - Deprecated: use `boxChecked`; removed in 1.0.0.
- * @part any-ink - Deprecated: use `ink`; removed in 1.0.0.
  * @slot item - Represents individual items in the listbox.
  *   Use this slot to customize the appearance of each item in the list.
  */
@@ -1104,16 +1102,6 @@ export class AnyListbox {
   /**
    * Moves the focus to the list; the selected (or first enabled) option becomes
    * the active one.
-   * @deprecated Use `setFocus()`; this name is removed in 1.0.0.
-   */
-  @Method()
-  async setListFocus() {
-    return this.setFocus();
-  }
-
-  /**
-   * Moves the focus to the list; the selected (or first enabled) option becomes
-   * the active one.
    */
   @Method()
   async setFocus() {
@@ -1188,7 +1176,7 @@ export class AnyListbox {
       >
         {this.multiple && this.checkbox && (
           <any-checkbox
-            exportparts="box, boxChecked, any-checkbox-box-highlight"
+            exportparts="box, boxChecked"
             inputId={"cb" + key}
             id={"cb" + key}
             // The option is the control (aria-selected): its checkbox is
@@ -1206,7 +1194,7 @@ export class AnyListbox {
           <div innerHTML={this.getContent("item", option)}></div>
         )}
         <any-ripple-effect
-          exportparts="ink, any-ink"
+          exportparts="ink"
           anyStyle={{ zIndex: 100 }}
         ></any-ripple-effect>
       </li>

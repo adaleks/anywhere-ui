@@ -67,8 +67,8 @@ confirmDialog.addEventListener("visibleChange", (event) => {
               rejectLabel="Keep"
               severity="danger"
               deviceMode="mobile"
-              onAccept={() => (this.result = "deleted")}
-              onReject={() => (this.result = "kept")}
+              onAOnAccept={() => (this.result = "deleted")}
+              onAOnReject={() => (this.result = "kept")}
               onVisibleChange={(event) => {
                 this.visible = event.detail;
                 if (!event.detail && this.result === "none") this.result = "dismissed";

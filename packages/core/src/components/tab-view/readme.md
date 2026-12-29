@@ -48,7 +48,6 @@ next or previous tab without blocking vertical scrolling.
 
 | Part        | Description                                         |
 | ----------- | --------------------------------------------------- |
-| `"any-ink"` | Deprecated: use `ink`; removed in 1.0.0.            |
 | `"ink"`     | The ripple ink of a tab (from `any-ripple-effect`). |
 | `"nav"`     | The tab navigation list.                            |
 | `"navLink"` | The clickable tab.                                  |

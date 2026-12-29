@@ -17,7 +17,6 @@ host's `id` (the host forwards the focus to the input and gives it the label's t
 | Property            | Attribute             | Description                                                                                                                                                                                                                                                                                                   | Type                              | Default                              |
 | ------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------ |
 | `aTitle`            | `a-title`             | Title text of the input text.                                                                                                                                                                                                                                                                                 | `string`                          | `undefined`                          |
-| `anyAriaRequired`   | `any-aria-required`   | <span style="color:red">**[DEPRECATED]**</span> Use `required`, which marks the input as required for the form and for assistive technology; this name is removed in 1.0.0.<br/><br/>Sets `aria-required` on the input.                                                                                       | `boolean`                         | `undefined`                          |
 | `anyStyle`          | `any-style`           | Inline style of the component.                                                                                                                                                                                                                                                                                | `any`                             | `null`                               |
 | `anyTabIndex`       | `any-tab-index`       | Specifies tab order of the element.                                                                                                                                                                                                                                                                           | `string`                          | `undefined`                          |
 | `autocomplete`      | `autocomplete`        | Used to define a string that autocomplete attribute the current element.                                                                                                                                                                                                                                      | `string`                          | `undefined`                          |
@@ -56,16 +55,6 @@ host's `id` (the host forwards the focus to the input and gives it the label's t
 
 ## Methods
 
-### `getInputRef() => Promise<HTMLInputElement | null>`
-
-<span style="color:red">**[DEPRECATED]**</span> Use `getNativeElement()`; this name is removed in 1.0.0.<br/><br/>Returns the native `<input>` element.
-
-#### Returns
-
-Type: `Promise<HTMLInputElement>`
-
-
-
 ### `getNativeElement() => Promise<HTMLInputElement | null>`
 
 Returns the native `<input>` element inside the shadow root.
@@ -99,16 +88,15 @@ Type: `Promise<void>`
 
 ## Shadow Parts
 
-| Part              | Description                                           |
-| ----------------- | ----------------------------------------------------- |
-| `"any-inputtext"` | Deprecated: use `input`; removed in 1.0.0.            |
-| `"iconLeft"`      | The left icon wrapper.                                |
-| `"iconRight"`     | The right icon wrapper.                               |
-| `"input"`         | The main input text element.                          |
-| `"inputHolder"`   | The wrapper of the input and its start and end slots. |
-| `"label"`         | The label.                                            |
-| `"root"`          | The component root.                                   |
-| `"wrapper"`       | The input wrapper.                                    |
+| Part            | Description                                           |
+| --------------- | ----------------------------------------------------- |
+| `"iconLeft"`    | The left icon wrapper.                                |
+| `"iconRight"`   | The right icon wrapper.                               |
+| `"input"`       | The main input text element.                          |
+| `"inputHolder"` | The wrapper of the input and its start and end slots. |
+| `"label"`       | The label.                                            |
+| `"root"`        | The component root.                                   |
+| `"wrapper"`     | The input wrapper.                                    |
 
 
 ## CSS Custom Properties
