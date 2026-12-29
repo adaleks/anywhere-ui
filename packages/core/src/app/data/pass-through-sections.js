@@ -143,6 +143,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "value", description: "Progress fill" },
     { name: "label", description: "Progress label" },
   ],
+  "any-progress-spinner": [
+    { name: "root", description: "Spinner (progressbar)" },
+    { name: "svg", description: "Rotating SVG" },
+    { name: "track", description: "Faint full ring" },
+    { name: "circle", description: "Moving arc" },
+  ],
   "any-confirm-dialog": [
     { name: "root", description: "Confirm dialog host" },
     { name: "dialog", description: "Underlying dialog" },

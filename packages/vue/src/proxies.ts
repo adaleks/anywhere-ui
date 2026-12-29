@@ -34,6 +34,7 @@ import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dis
 import { defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
 import { defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
+import { defineCustomElement as defineAnyProgressSpinner } from '@anywhere-ui/core/dist/components/any-progress-spinner.js';
 import { defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
 import { defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
@@ -1014,6 +1015,19 @@ export const AnyProgressBar: StencilVueComponent<JSX.AnyProgressBar> = /*@__PURE
   'respectReducedMotion',
   'striped',
   'animated',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode'
+]);
+
+
+export const AnyProgressSpinner: StencilVueComponent<JSX.AnyProgressSpinner> = /*@__PURE__*/ defineContainer<JSX.AnyProgressSpinner>('any-progress-spinner', defineAnyProgressSpinner, [
+  'strokeWidth',
+  'animationDuration',
+  'ariaLabel',
   'anyStyle',
   'styleClass',
   'pt',

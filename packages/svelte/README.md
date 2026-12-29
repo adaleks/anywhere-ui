@@ -76,7 +76,7 @@ Every wrapper supports:
 `AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
 `AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyTree`, `AnyDataTable`, `AnyPaginator`,
-`AnyProgressBar`, `AnySkeleton` and `AnyConfirmDialog`.
+`AnyProgressBar`, `AnyProgressSpinner`, `AnySkeleton` and `AnyConfirmDialog`.
 
 `AnyPassword` supports `bind:value`; its `footer` snippet fills the strength panel's `footer` slot
 (a requirements list, for example):

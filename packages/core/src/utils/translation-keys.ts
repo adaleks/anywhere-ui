@@ -8,4 +8,5 @@ export class TranslationKeys {
   public static readonly STRONG = "strong";
   public static readonly SHOW_PASSWORD = "showPassword";
   public static readonly CLOSE = "close";
+  public static readonly LOADING = "loading";
 }

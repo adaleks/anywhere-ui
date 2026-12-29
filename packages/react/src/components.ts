@@ -40,6 +40,7 @@ import { AnyPaginator as AnyPaginatorElement, defineCustomElement as defineAnyPa
 import { AnyPassword as AnyPasswordElement, defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
 import { AnyPopover as AnyPopoverElement, defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { AnyProgressBar as AnyProgressBarElement, defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
+import { AnyProgressSpinner as AnyProgressSpinnerElement, defineCustomElement as defineAnyProgressSpinner } from '@anywhere-ui/core/dist/components/any-progress-spinner.js';
 import { AnyRadioButton as AnyRadioButtonElement, defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { AnyRadioGroup as AnyRadioGroupElement, defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
 import { AnyRippleEffect as AnyRippleEffectElement, defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
@@ -633,6 +634,17 @@ export const AnyProgressBar: StencilReactComponent<AnyProgressBarElement, AnyPro
     react: React,
     events: {} as AnyProgressBarEvents,
     defineCustomElement: defineAnyProgressBar,
+});
+
+export type AnyProgressSpinnerEvents = NonNullable<unknown>;
+
+export const AnyProgressSpinner: StencilReactComponent<AnyProgressSpinnerElement, AnyProgressSpinnerEvents, Components.AnyProgressSpinner> = /*@__PURE__*/ createComponent<AnyProgressSpinnerElement, AnyProgressSpinnerEvents, Components.AnyProgressSpinner>({
+    tagName: 'any-progress-spinner',
+    elementClass: AnyProgressSpinnerElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyProgressSpinnerEvents,
+    defineCustomElement: defineAnyProgressSpinner,
 });
 
 export type AnyRadioButtonEvents = {

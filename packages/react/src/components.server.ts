@@ -41,6 +41,7 @@ import { AnyPaginator as AnyPaginatorElement } from '@anywhere-ui/core/dist/comp
 import { AnyPassword as AnyPasswordElement } from '@anywhere-ui/core/dist/components/any-password.js';
 import { AnyPopover as AnyPopoverElement } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { AnyProgressBar as AnyProgressBarElement } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
+import { AnyProgressSpinner as AnyProgressSpinnerElement } from '@anywhere-ui/core/dist/components/any-progress-spinner.js';
 import { AnyRadioButton as AnyRadioButtonElement } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { AnyRadioGroup as AnyRadioGroupElement } from '@anywhere-ui/core/dist/components/any-radio-group.js';
 import { AnyRippleEffect as AnyRippleEffectElement } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
@@ -1075,6 +1076,24 @@ export const AnyProgressBar: StencilReactComponent<AnyProgressBarElement, AnyPro
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyProgressBar as StencilReactComponent<AnyProgressBarElement, AnyProgressBarEvents, Components.AnyProgressBar>,
+    serializeShadowRoot,
+});
+
+export type AnyProgressSpinnerEvents = NonNullable<unknown>;
+
+export const AnyProgressSpinner: StencilReactComponent<AnyProgressSpinnerElement, AnyProgressSpinnerEvents, Components.AnyProgressSpinner> = /*@__PURE__*/ createComponent<AnyProgressSpinnerElement, AnyProgressSpinnerEvents, Components.AnyProgressSpinner>({
+    tagName: 'any-progress-spinner',
+    properties: {
+      strokeWidth: 'stroke-width',
+      animationDuration: 'animation-duration',
+      ariaLabel: 'aria-label',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnyProgressSpinner as StencilReactComponent<AnyProgressSpinnerElement, AnyProgressSpinnerEvents, Components.AnyProgressSpinner>,
     serializeShadowRoot,
 });
 

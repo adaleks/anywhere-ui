@@ -12,4 +12,6 @@ export interface Translation {
   showPassword?: string;
   /** Message: the accessible label of the close button. */
   close?: string;
+  /** ProgressSpinner: the accessible label of the spinner. */
+  loading?: string;
 }

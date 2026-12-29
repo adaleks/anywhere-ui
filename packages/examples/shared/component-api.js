@@ -6915,6 +6915,103 @@ export const COMPONENT_API = {
     ],
     "events": []
   },
+  "any-progress-spinner": {
+    "props": [
+      {
+        "name": "animationDuration",
+        "type": "string",
+        "default": "\"2s\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyProgressSpinnerPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyProgressSpinnerPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "strokeWidth",
+        "type": "number",
+        "default": "4",
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": []
+  },
   "any-radio-button": {
     "props": [
       {
@@ -9276,6 +9373,16 @@ export const COMPONENT_META = {
     "mobile": {
       "status": "supported",
       "milestone": "0.12.0"
+    }
+  },
+  "progress-spinner": {
+    "name": "ProgressSpinner",
+    "category": "Misc",
+    "icon": "fa-solid:spinner",
+    "description": "An indeterminate loading indicator with a size, stroke and speed of your choice.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.1.0"
     }
   },
   "accordion": {

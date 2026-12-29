@@ -290,6 +290,71 @@
   max-width: 100%;
 }
 
+// ProgressSpinner: spinners in a row with captions, and a loading panel
+.progress-spinner-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.progress-spinner-demo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.progress-spinner-demo-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progress-spinner-demo-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 22rem;
+  max-width: 100%;
+  min-height: 8.5rem;
+  padding: 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius, 6px);
+}
+
+.progress-spinner-demo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    justify-content: space-between;
+    color: var(--text-color);
+  }
+}
+
+.progress-spinner-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 // Message: a column of messages, a little wider than a form control
 .message-demo-stack {
   display: flex;

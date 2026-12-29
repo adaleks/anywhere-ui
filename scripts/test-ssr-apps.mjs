@@ -31,6 +31,7 @@ const SERVER_COMPONENTS = {
     "any-badge",
     "any-checkbox",
     "any-progress-bar",
+    "any-progress-spinner",
     "any-skeleton",
     "any-radio-group",
     "any-radio-button",

@@ -32,6 +32,7 @@ export const DIRECTIVES = [
   d.AnyPassword,
   d.AnyPopover,
   d.AnyProgressBar,
+  d.AnyProgressSpinner,
   d.AnyRadioButton,
   d.AnyRadioGroup,
   d.AnyRippleEffect,

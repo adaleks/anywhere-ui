@@ -1,0 +1,101 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --progressSpinnerSize: Width and height of the spinner.
+    * @prop --progressSpinnerColor: Color of the moving arc.
+    * @prop --progressSpinnerTrackColor: Color of the faint ring behind the arc.
+    */
+  --progressSpinnerSize: 2.5rem;
+  --progressSpinnerColor: var(--primary-color, #6366f1);
+  --progressSpinnerTrackColor: color-mix(in srgb, var(--progressSpinnerColor) 16%, transparent);
+
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+// The root carries the size, so `--progressSpinnerSize` works on the element, in the
+// page's CSS and through `anyStyle` alike.
+.any-progress-spinner {
+  display: block;
+  width: var(--progressSpinnerSize);
+  height: var(--progressSpinnerSize);
+}
+
+.any-progress-spinner-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: center;
+  animation: any-progress-spinner-rotate var(--progressSpinnerDuration, 2s) linear infinite;
+}
+
+.any-progress-spinner-track {
+  stroke: var(--progressSpinnerTrackColor);
+}
+
+// The arc grows and shrinks while the SVG turns (the circle is 2π·20 ≈ 125.7 long).
+.any-progress-spinner-circle {
+  stroke: var(--progressSpinnerColor);
+  stroke-dasharray: 1 150;
+  stroke-dashoffset: 0;
+  animation: any-progress-spinner-dash calc(var(--progressSpinnerDuration, 2s) * 0.75) ease-in-out infinite;
+}
+
+@keyframes any-progress-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes any-progress-spinner-dash {
+  0% {
+    stroke-dasharray: 1 150;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 90 150;
+    stroke-dashoffset: -35;
+  }
+
+  100% {
+    stroke-dasharray: 90 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+// Mobile: a larger spinner, next to the larger mobile text.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --progressSpinnerSize: 3rem;
+}
+
+// Unstyled: no colors of its own, it draws in the text color and keeps turning
+// (a spinner that stands still says nothing).
+:host(.any-unstyled) .any-progress-spinner-track {
+  stroke: transparent;
+}
+
+:host(.any-unstyled) .any-progress-spinner-circle {
+  stroke: currentColor;
+}
+
+// Reduced motion: an arc of fixed length that turns slowly.
+@media (prefers-reduced-motion: reduce) {
+  .any-progress-spinner-svg {
+    animation-duration: calc(var(--progressSpinnerDuration, 2s) * 2.5);
+  }
+
+  .any-progress-spinner-circle {
+    stroke-dasharray: 32 150;
+    animation: none;
+  }
+}

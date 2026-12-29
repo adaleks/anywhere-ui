@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T22:33:00",
+  "timestamp": "2026-12-29T23:32:43",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -27067,6 +27067,360 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/progress-spinner/progress-spinner.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-progress-spinner",
+      "readme": "# any-progress-spinner\n\n\n",
+      "docs": "ProgressSpinner is an indeterminate loading indicator: a rotating arc on a\nfaint ring, for work whose length is unknown. Use ProgressBar when the\nprogress can be measured.\n\nIts root is a `role=\"progressbar\"` element with `aria-busy=\"true\"`, named\nby `ariaLabel` or the `loading` translation (\"Loading\"). Its size is\n`--progressSpinnerSize` (2.5rem; set it on the element, in CSS or through\n`anyStyle`) and its color `--progressSpinnerColor` (the primary color). Under `prefers-reduced-motion` the arc keeps its length and\nturns slowly.\n\nIn mobile mode (`deviceMode`) the spinner is larger.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The spinner, the `progressbar` element."
+        },
+        {
+          "name": "part",
+          "text": "svg - The rotating SVG."
+        },
+        {
+          "name": "part",
+          "text": "track - The faint full ring behind the arc."
+        },
+        {
+          "name": "part",
+          "text": "circle - The moving arc."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "animationDuration",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "animation-duration",
+          "reflectToAttr": false,
+          "docs": "Duration of one turn of the arc, a CSS time such as `2s` or `1500ms`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"2s\""
+            }
+          ],
+          "default": "\"2s\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the spinner.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the spinner. Defaults to the `loading` translation (\"Loading\").",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses a larger spinner, `desktop` the compact one\nand `auto` follows the viewport and touch input. Inherits the closest\nancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyProgressSpinnerPassThroughOptions",
+          "complexType": {
+            "original": "AnyProgressSpinnerPassThroughOptions",
+            "resolved": "AnyProgressSpinnerPassThroughOptions",
+            "references": {
+              "AnyProgressSpinnerPassThroughOptions": {
+                "location": "import",
+                "path": "./progress-spinner-pt",
+                "id": "src/components/progress-spinner/progress-spinner-pt.ts::AnyProgressSpinnerPassThroughOptions",
+                "referenceLocation": "AnyProgressSpinnerPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the spinner sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyProgressSpinnerPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "stroke-width",
+          "reflectToAttr": false,
+          "docs": "Thickness of the ring in units of the spinner's 48×48 view box, from 0.5 to 20.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "4"
+            }
+          ],
+          "default": "4",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the spinner.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--progressSpinnerColor",
+          "annotation": "prop",
+          "docs": "Color of the moving arc."
+        },
+        {
+          "name": "--progressSpinnerSize",
+          "annotation": "prop",
+          "docs": "Width and height of the spinner."
+        },
+        {
+          "name": "--progressSpinnerTrackColor",
+          "annotation": "prop",
+          "docs": "Color of the faint ring behind the arc."
+        }
+      ],
+      "slots": [],
+      "parts": [
+        {
+          "name": "circle",
+          "docs": "The moving arc."
+        },
+        {
+          "name": "root",
+          "docs": "The spinner, the `progressbar` element."
+        },
+        {
+          "name": "svg",
+          "docs": "The rotating SVG."
+        },
+        {
+          "name": "track",
+          "docs": "The faint full ring behind the arc."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/radio-button/radio-button.tsx",
       "encapsulation": "shadow",
       "tag": "any-radio-button",
@@ -46460,6 +46814,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/progress-spinner/progress-spinner-demo/progress-spinner-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-spinner-demo",
+      "readme": "# progress-spinner-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/progress-spinner/progress-spinner-mobile/progress-spinner-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "progress-spinner-mobile",
+      "readme": "# progress-spinner-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/radio-button/radio-button-basic/radio-button-basic.tsx",
       "encapsulation": "scoped",
       "tag": "radio-button-basic",
@@ -49358,6 +49846,11 @@
       "declaration": "export interface AnyProgressBarPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  track?: PTSection;\n  value?: PTSection;\n  label?: PTSection;\n}",
       "docstring": "",
       "path": "src/components/progress-bar/progress-bar-pt.ts"
+    },
+    "src/components/progress-spinner/progress-spinner-pt.ts::AnyProgressSpinnerPassThroughOptions": {
+      "declaration": "export interface AnyProgressSpinnerPassThroughOptions extends PTOptions {\n  /** The spinner, the `progressbar` element. */\n  root?: PTSection;\n  /** The rotating SVG. */\n  svg?: PTSection;\n  /** The faint full ring behind the arc. */\n  track?: PTSection;\n  /** The moving arc. */\n  circle?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/progress-spinner/progress-spinner-pt.ts"
     },
     "src/components/radio-button/radio-button-pt.ts::AnyRadioButtonPassThroughOptions": {
       "declaration": "export interface AnyRadioButtonPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native radio input. */\n  input?: PTSection;\n  /** The visual radio box. */\n  box?: PTSection;\n  /** The inner radio icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
