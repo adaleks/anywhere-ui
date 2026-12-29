@@ -21,6 +21,7 @@
     "deploy-site-to-master": "npm -w @anywhere-ui/core run deploy-site-to-master",
     "generate-changelog": "node scripts/changelog-unreleased.mjs --release",
     "changelog:unreleased": "node scripts/changelog-unreleased.mjs",
+    "release:publish": "node scripts/publish-packages.mjs",
     "test:e2e": "npm -w @anywhere-ui/core run test.e2e",
     "test:e2e:changed": "node scripts/test-e2e-changed.mjs",
     "example:vanilla": "npm -w @anywhere-ui/example-vanilla run dev",

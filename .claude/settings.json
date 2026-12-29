@@ -60,6 +60,8 @@
       "Bash(gh issue create*)",
       "Bash(gh issue close*)",
       "Bash(npm publish*)",
+      "Bash(npm run release:publish*)",
+      "Bash(node scripts/publish-packages.mjs*)",
       "Bash(npx lerna publish*)",
       "Bash(npm run generate-changelog*)",
       "Bash(npm run deploy*)",
@@ -69,7 +71,9 @@
       "PowerShell(gh pr create*)",
       "PowerShell(gh pr merge*)",
       "PowerShell(gh release*)",
-      "PowerShell(npm publish*)"
+      "PowerShell(npm publish*)",
+      "PowerShell(npm run release:publish*)",
+      "PowerShell(node scripts/publish-packages.mjs*)"
     ],
     "deny": [
       "Bash(git push origin main*)",

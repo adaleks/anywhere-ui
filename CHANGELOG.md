@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.0.1](https://github.com/adaleks/anywhere-ui/tree/v1.0.1) (29/12/2026)
+
+ **Fixed Bugs:**
+
+- @anywhere-ui/core 1.0.0 failed to publish [#436](https://github.com/adaleks/anywhere-ui/issues/436)
+
+---
+
 ## [v1.0.0](https://github.com/adaleks/anywhere-ui/tree/v1.0.0) (29/12/2026)
 
  **Implemented New Features and Enhancements:**

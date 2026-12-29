@@ -35,10 +35,20 @@ exact file set (`git show --stat fd313f8` = `chore(release): prepare 0.8.0`).
 5. **Gate** — ask to commit (`chore(release): prepare <version>`), push and open the release PR. Then
    ask again to merge it.
 6. **Gate** — ask to tag and publish: `git tag v<version>` on the merge commit, `git push origin
-   v<version>`, `gh release create v<version> --title "AnywhereUI <version>" --notes-file <section>`; npm publish of the packages only
-   if the user confirms the exact command (publishing is irreversible). `@anywhere-ui/migrate`
-   (`packages/migrate`, published from its folder) goes out before `@anywhere-ui/angular`, which
-   depends on it; its first publish needs `--access public`.
+   v<version>`, `gh release create v<version> --title "AnywhereUI <version>" --notes-file <section>`.
+   **Publish** only after the user confirms the exact command (publishing is irreversible), and
+   only with `npm run release:publish` (`scripts/publish-packages.mjs`, #436); run it with
+   `-- --dry-run` first. It publishes core, migrate, react, vue, svelte and angular
+   (`packages/angular/dist/anywhere-ui`) in that order, writes npm's full output to
+   `.publish-logs/`, stops at the first non-zero exit and waits until the registry serves each
+   version (manifest and tarball) before the next, so the bindings never go out without the core
+   they depend on; a package already on the registry is skipped, so it can run again after a
+   failure. Never publish through a loop that filters or pipes npm's output: in 1.0.0 a
+   `| grep … | head` hid core's failed upload and its exit code, the bindings went out without
+   it, and the registry burned the version (1.0.1 replaced it). A package's first publish needs
+   `--access public` (run `npm publish --access public` in its folder and check the registry).
+   If npm asks for a one-time password, stop and ask for it (`-- --otp <code>`). Afterwards check
+   `npm view @anywhere-ui/<name> dist-tags` for every package.
    Then close the version's milestone (ask; `gh api -X PATCH repos/adaleks/anywhere-ui/milestones/<n> -f state=closed`):
    the preview deploy's `changelog:unreleased` takes the lowest open milestone as the next release.
 7. Afterwards update the "`0.x` is released / next release" line in AGENTS.md (via a docs PR — ask).

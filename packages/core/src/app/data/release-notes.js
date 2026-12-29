@@ -20,6 +20,12 @@ export const compareVersions = (a, b) => {
 
 export const RELEASE_HIGHLIGHTS = [
   {
+    version: "1.0.1",
+    title: "The 1.0 release, republished",
+    summary:
+      "The same code as 1.0.0, published again: `@anywhere-ui/core` 1.0.0 failed to reach npm, so the 1.0 packages could not be installed. Install 1.0.1; the release notes of 1.0 are below.",
+  },
+  {
     version: "1.0.0",
     title: "A stable API",
     summary:

@@ -36,6 +36,7 @@ UserInterfaceState.xcuserstate
 
 # local tooling caches (npm cache redirected into the workspace, headless browser profiles)
 .npm-cache/
+.publish-logs/
 .chrome-profile/
 .edge-profile/
 screenshots/

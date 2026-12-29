@@ -127,8 +127,9 @@ test.describe("release notes", () => {
     const cards = page.locator("#landing-news .landing-news__card");
     await expect(cards).toHaveCount(4);
     await expect(page.locator(".landing-eyebrow--link")).toHaveAttribute("href", /release-notes$/);
-    // the hero's link names the newest curated release, like the strip
-    const latest = RELEASE_HIGHLIGHTS[0];
+    // the hero's link names the newest curated release with highlights, like the strip (a patch
+    // release such as 1.0.1 has a story but no highlights, and the strip keeps showing 1.0)
+    const latest = RELEASE_HIGHLIGHTS.find((release) => release.highlights?.length);
     await expect(page.locator("#landing-eyebrow-version")).toHaveText(`New in ${latest.version.replace(/\.0$/, "")}`);
     await expect(page.locator("#landing-eyebrow-title")).toHaveText(latest.title);
     await expect(page.locator("#landing-news-version")).toHaveText(latest.version.replace(/\.0$/, ""));
