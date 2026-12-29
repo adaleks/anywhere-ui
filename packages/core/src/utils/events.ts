@@ -9,6 +9,7 @@ export const COMPONENT_EVENTS: readonly string[] = [
   "aOnBlur",
   "aOnClear",
   "aOnClick",
+  "aOnClose",
   "aOnClusterChange",
   "aOnClusterWillChange",
   "aOnColumnReorder",

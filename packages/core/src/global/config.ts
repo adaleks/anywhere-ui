@@ -50,6 +50,7 @@ export const DEFAULT_TRANSLATIONS = {
   medium: "Medium",
   strong: "Strong",
   showPassword: "Show password",
+  close: "Close",
 };
 
 /**

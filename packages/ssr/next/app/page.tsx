@@ -19,6 +19,7 @@ import {
   AnyTabPanel,
   AnyTabView,
   AnyTag,
+  AnyMessage,
 } from "@anywhere-ui/react/next";
 import { Counter } from "./counter";
 
@@ -29,6 +30,7 @@ export default function Page() {
       <section data-ssr="static">
         <AnyButton label="Save" icon="fa-solid:check" />
         <AnyTag value="Server" />
+        <AnyMessage severity="warning" text="Rendered on the server" closable />
         <AnyBadge value="3" />
         <AnyCheckbox label="Accept the terms" checked />
         <AnyInputText label="Name" value="Ada" helperText="Rendered on the server" />

@@ -27,6 +27,7 @@ const SERVER_COMPONENTS = {
   dsd: [
     "any-button",
     "any-tag",
+    "any-message",
     "any-badge",
     "any-checkbox",
     "any-progress-bar",

@@ -40,6 +40,8 @@ import { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 import { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 import { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 import { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
+import { MessageCloseEvent, MessageSeverity } from "./components/message/message";
+import { AnyMessagePassThroughOptions } from "./components/message/message-pt";
 import { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
 import { MultiSelectChangeEvent, MultiSelectPanelEvent } from "./components/multiselect/multiselect";
 import { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
@@ -106,6 +108,8 @@ export { AnyListboxPassThroughOptions } from "./components/listbox/listbox-pt";
 export { SelectChangeEventDetail } from "./components/listbox/listbox-interface";
 export { AnyMenuPassThroughOptions } from "./components/menu/menu-pt";
 export { AnyMenubarPassThroughOptions } from "./components/menubar/menubar-pt";
+export { MessageCloseEvent, MessageSeverity } from "./components/message/message";
+export { AnyMessagePassThroughOptions } from "./components/message/message-pt";
 export { AnyMultiselectPassThroughOptions } from "./components/multiselect/multiselect-pt";
 export { MultiSelectChangeEvent, MultiSelectPanelEvent } from "./components/multiselect/multiselect";
 export { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation as OverlayMobilePresentation1 } from "./components/overlay/overlay";
@@ -2955,6 +2959,94 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
+     * Message shows an inline note in the layout of a form or a page: a hint, a
+     * validation summary or the result of an action. Unlike Toast it stays where it
+     * is placed until it is closed.
+     * `error` and `warning` messages are announced at once (`role="alert"`), the
+     * others politely (`role="status"`).
+     * In mobile mode (`deviceMode`) the text and padding are larger and the close
+     * button is touch-sized.
+     */
+    interface AnyMessage {
+        /**
+          * Inline style of the message box.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Shows a close button that hides the message.
+          * @default false
+         */
+        "closable": boolean;
+        /**
+          * Hides the message, as its close button does.
+         */
+        "close": () => Promise<void>;
+        /**
+          * Accessible label of the close button. Defaults to the `close` translation.
+          * @default undefined
+         */
+        "closeAriaLabel": string;
+        /**
+          * Presentation: `mobile` uses larger text and padding and a touch-sized close button, `desktop` the compact message and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown before the text, for example `fa-solid:bell`. Defaults to the severity's icon.
+          * @default null
+         */
+        "icon": string;
+        /**
+          * Milliseconds after which the message closes on its own; it waits while pointed at or focused.
+          * @default null
+         */
+        "life": number;
+        /**
+          * Shows the message (again); its `life` starts over.
+         */
+        "open": () => Promise<void>;
+        /**
+          * Pass Through options for the message sections.
+          * @default null
+         */
+        "pt"?: AnyMessagePassThroughOptions;
+        /**
+          * Color and icon of the message; every severity is readable in light and dark themes.
+          * @default "info"
+         */
+        "severity": MessageSeverity;
+        /**
+          * Shows the icon.
+          * @default true
+         */
+        "showIcon": boolean;
+        /**
+          * Style class of the message box.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Text of the message. Content placed inside the element replaces it.
+          * @default null
+         */
+        "text": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the message is shown. Closing it sets `false`; set `true` (or call `open()`) to show it again.
+          * @default true
+         */
+        "visible": boolean;
+    }
+    /**
      * MultiSelect is used to select multiple items from a collection.
      * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
      * filter and "select all" at the top and a Done button below, and the selected
@@ -5463,6 +5555,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface MessageDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface MessageMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface MsBasic {
         "textId": string;
         "textTitle": string;
@@ -5789,6 +5889,10 @@ export interface AnyMenuCustomEvent<T> extends CustomEvent<T> {
 export interface AnyMenubarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyMenubarElement;
+}
+export interface AnyMessageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyMessageElement;
 }
 export interface AnyMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -6442,6 +6546,33 @@ declare global {
     var HTMLAnyMenubarElement: {
         prototype: HTMLAnyMenubarElement;
         new (): HTMLAnyMenubarElement;
+    };
+    interface HTMLAnyMessageElementEventMap {
+        "visibleChange": boolean;
+        "aOnClose": MessageCloseEvent;
+    }
+    /**
+     * Message shows an inline note in the layout of a form or a page: a hint, a
+     * validation summary or the result of an action. Unlike Toast it stays where it
+     * is placed until it is closed.
+     * `error` and `warning` messages are announced at once (`role="alert"`), the
+     * others politely (`role="status"`).
+     * In mobile mode (`deviceMode`) the text and padding are larger and the close
+     * button is touch-sized.
+     */
+    interface HTMLAnyMessageElement extends Components.AnyMessage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyMessageElementEventMap>(type: K, listener: (this: HTMLAnyMessageElement, ev: AnyMessageCustomEvent<HTMLAnyMessageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyMessageElementEventMap>(type: K, listener: (this: HTMLAnyMessageElement, ev: AnyMessageCustomEvent<HTMLAnyMessageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyMessageElement: {
+        prototype: HTMLAnyMessageElement;
+        new (): HTMLAnyMessageElement;
     };
     interface HTMLAnyMultiselectElementEventMap {
         "valueChange": MultiSelectChangeEvent;
@@ -7858,6 +7989,18 @@ declare global {
         prototype: HTMLMenubarMobileElement;
         new (): HTMLMenubarMobileElement;
     };
+    interface HTMLMessageDemoElement extends Components.MessageDemo, HTMLStencilElement {
+    }
+    var HTMLMessageDemoElement: {
+        prototype: HTMLMessageDemoElement;
+        new (): HTMLMessageDemoElement;
+    };
+    interface HTMLMessageMobileElement extends Components.MessageMobile, HTMLStencilElement {
+    }
+    var HTMLMessageMobileElement: {
+        prototype: HTMLMessageMobileElement;
+        new (): HTMLMessageMobileElement;
+    };
     interface HTMLMsBasicElement extends Components.MsBasic, HTMLStencilElement {
     }
     var HTMLMsBasicElement: {
@@ -8265,6 +8408,7 @@ declare global {
         "any-listbox": HTMLAnyListboxElement;
         "any-menu": HTMLAnyMenuElement;
         "any-menubar": HTMLAnyMenubarElement;
+        "any-message": HTMLAnyMessageElement;
         "any-multiselect": HTMLAnyMultiselectElement;
         "any-overlay": HTMLAnyOverlayElement;
         "any-paginator": HTMLAnyPaginatorElement;
@@ -8434,6 +8578,8 @@ declare global {
         "menubar-commands": HTMLMenubarCommandsElement;
         "menubar-examples": HTMLMenubarExamplesElement;
         "menubar-mobile": HTMLMenubarMobileElement;
+        "message-demo": HTMLMessageDemoElement;
+        "message-mobile": HTMLMessageMobileElement;
         "ms-basic": HTMLMsBasicElement;
         "ms-chips": HTMLMsChipsElement;
         "ms-template": HTMLMsTemplateElement;
@@ -11495,6 +11641,94 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
+     * Message shows an inline note in the layout of a form or a page: a hint, a
+     * validation summary or the result of an action. Unlike Toast it stays where it
+     * is placed until it is closed.
+     * `error` and `warning` messages are announced at once (`role="alert"`), the
+     * others politely (`role="status"`).
+     * In mobile mode (`deviceMode`) the text and padding are larger and the close
+     * button is touch-sized.
+     */
+    interface AnyMessage {
+        /**
+          * Inline style of the message box.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Shows a close button that hides the message.
+          * @default false
+         */
+        "closable"?: boolean;
+        /**
+          * Accessible label of the close button. Defaults to the `close` translation.
+          * @default undefined
+         */
+        "closeAriaLabel"?: string;
+        /**
+          * Presentation: `mobile` uses larger text and padding and a touch-sized close button, `desktop` the compact message and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown before the text, for example `fa-solid:bell`. Defaults to the severity's icon.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * Milliseconds after which the message closes on its own; it waits while pointed at or focused.
+          * @default null
+         */
+        "life"?: number;
+        /**
+          * Emitted when the message closes, with what closed it.
+         */
+        "onAOnClose"?: (event: AnyMessageCustomEvent<MessageCloseEvent>) => void;
+        /**
+          * Emitted when the message is shown or hidden, with the new `visible`.
+         */
+        "onVisibleChange"?: (event: AnyMessageCustomEvent<boolean>) => void;
+        /**
+          * Pass Through options for the message sections.
+          * @default null
+         */
+        "pt"?: AnyMessagePassThroughOptions;
+        /**
+          * Color and icon of the message; every severity is readable in light and dark themes.
+          * @default "info"
+         */
+        "severity"?: MessageSeverity;
+        /**
+          * Shows the icon.
+          * @default true
+         */
+        "showIcon"?: boolean;
+        /**
+          * Style class of the message box.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Text of the message. Content placed inside the element replaces it.
+          * @default null
+         */
+        "text"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * Whether the message is shown. Closing it sets `false`; set `true` (or call `open()`) to show it again.
+          * @default true
+         */
+        "visible"?: boolean;
+    }
+    /**
      * MultiSelect is used to select multiple items from a collection.
      * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
      * filter and "select all" at the top and a Done button below, and the selected
@@ -14158,6 +14392,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface MessageDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface MessageMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface MsBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -14906,6 +15148,20 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "header": string;
         "backLabel": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
+    interface AnyMessageAttributes {
+        "severity": MessageSeverity;
+        "text": string;
+        "icon": string;
+        "showIcon": boolean;
+        "closable": boolean;
+        "closeAriaLabel": string;
+        "life": number;
+        "visible": boolean;
+        "anyStyle": string;
+        "styleClass": string;
         "unstyled": boolean;
         "deviceMode": DeviceMode;
     }
@@ -15790,6 +16046,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface MessageDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface MessageMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface MsBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -16045,6 +16309,7 @@ declare namespace LocalJSX {
         "any-listbox": Omit<AnyListbox, keyof AnyListboxAttributes> & { [K in keyof AnyListbox & keyof AnyListboxAttributes]?: AnyListbox[K] } & { [K in keyof AnyListbox & keyof AnyListboxAttributes as `attr:${K}`]?: AnyListboxAttributes[K] } & { [K in keyof AnyListbox & keyof AnyListboxAttributes as `prop:${K}`]?: AnyListbox[K] };
         "any-menu": Omit<AnyMenu, keyof AnyMenuAttributes> & { [K in keyof AnyMenu & keyof AnyMenuAttributes]?: AnyMenu[K] } & { [K in keyof AnyMenu & keyof AnyMenuAttributes as `attr:${K}`]?: AnyMenuAttributes[K] } & { [K in keyof AnyMenu & keyof AnyMenuAttributes as `prop:${K}`]?: AnyMenu[K] };
         "any-menubar": Omit<AnyMenubar, keyof AnyMenubarAttributes> & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes]?: AnyMenubar[K] } & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes as `attr:${K}`]?: AnyMenubarAttributes[K] } & { [K in keyof AnyMenubar & keyof AnyMenubarAttributes as `prop:${K}`]?: AnyMenubar[K] };
+        "any-message": Omit<AnyMessage, keyof AnyMessageAttributes> & { [K in keyof AnyMessage & keyof AnyMessageAttributes]?: AnyMessage[K] } & { [K in keyof AnyMessage & keyof AnyMessageAttributes as `attr:${K}`]?: AnyMessageAttributes[K] } & { [K in keyof AnyMessage & keyof AnyMessageAttributes as `prop:${K}`]?: AnyMessage[K] };
         "any-multiselect": Omit<AnyMultiselect, keyof AnyMultiselectAttributes> & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes]?: AnyMultiselect[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `attr:${K}`]?: AnyMultiselectAttributes[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `prop:${K}`]?: AnyMultiselect[K] };
         "any-overlay": Omit<AnyOverlay, keyof AnyOverlayAttributes> & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes]?: AnyOverlay[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `attr:${K}`]?: AnyOverlayAttributes[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `prop:${K}`]?: AnyOverlay[K] };
         "any-paginator": Omit<AnyPaginator, keyof AnyPaginatorAttributes> & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes]?: AnyPaginator[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `attr:${K}`]?: AnyPaginatorAttributes[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `prop:${K}`]?: AnyPaginator[K] };
@@ -16214,6 +16479,8 @@ declare namespace LocalJSX {
         "menubar-commands": MenubarCommands;
         "menubar-examples": Omit<MenubarExamples, keyof MenubarExamplesAttributes> & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes]?: MenubarExamples[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `attr:${K}`]?: MenubarExamplesAttributes[K] } & { [K in keyof MenubarExamples & keyof MenubarExamplesAttributes as `prop:${K}`]?: MenubarExamples[K] };
         "menubar-mobile": Omit<MenubarMobile, keyof MenubarMobileAttributes> & { [K in keyof MenubarMobile & keyof MenubarMobileAttributes]?: MenubarMobile[K] } & { [K in keyof MenubarMobile & keyof MenubarMobileAttributes as `attr:${K}`]?: MenubarMobileAttributes[K] } & { [K in keyof MenubarMobile & keyof MenubarMobileAttributes as `prop:${K}`]?: MenubarMobile[K] };
+        "message-demo": Omit<MessageDemo, keyof MessageDemoAttributes> & { [K in keyof MessageDemo & keyof MessageDemoAttributes]?: MessageDemo[K] } & { [K in keyof MessageDemo & keyof MessageDemoAttributes as `attr:${K}`]?: MessageDemoAttributes[K] } & { [K in keyof MessageDemo & keyof MessageDemoAttributes as `prop:${K}`]?: MessageDemo[K] };
+        "message-mobile": Omit<MessageMobile, keyof MessageMobileAttributes> & { [K in keyof MessageMobile & keyof MessageMobileAttributes]?: MessageMobile[K] } & { [K in keyof MessageMobile & keyof MessageMobileAttributes as `attr:${K}`]?: MessageMobileAttributes[K] } & { [K in keyof MessageMobile & keyof MessageMobileAttributes as `prop:${K}`]?: MessageMobile[K] };
         "ms-basic": Omit<MsBasic, keyof MsBasicAttributes> & { [K in keyof MsBasic & keyof MsBasicAttributes]?: MsBasic[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `attr:${K}`]?: MsBasicAttributes[K] } & { [K in keyof MsBasic & keyof MsBasicAttributes as `prop:${K}`]?: MsBasic[K] };
         "ms-chips": Omit<MsChips, keyof MsChipsAttributes> & { [K in keyof MsChips & keyof MsChipsAttributes]?: MsChips[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `attr:${K}`]?: MsChipsAttributes[K] } & { [K in keyof MsChips & keyof MsChipsAttributes as `prop:${K}`]?: MsChips[K] };
         "ms-template": Omit<MsTemplate, keyof MsTemplateAttributes> & { [K in keyof MsTemplate & keyof MsTemplateAttributes]?: MsTemplate[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `attr:${K}`]?: MsTemplateAttributes[K] } & { [K in keyof MsTemplate & keyof MsTemplateAttributes as `prop:${K}`]?: MsTemplate[K] };
@@ -16431,6 +16698,16 @@ declare module "@stencil/core" {
              * bottom sheet, where submenus open in place (drill-down).
              */
             "any-menubar": LocalJSX.IntrinsicElements["any-menubar"] & JSXBase.HTMLAttributes<HTMLAnyMenubarElement>;
+            /**
+             * Message shows an inline note in the layout of a form or a page: a hint, a
+             * validation summary or the result of an action. Unlike Toast it stays where it
+             * is placed until it is closed.
+             * `error` and `warning` messages are announced at once (`role="alert"`), the
+             * others politely (`role="status"`).
+             * In mobile mode (`deviceMode`) the text and padding are larger and the close
+             * button is touch-sized.
+             */
+            "any-message": LocalJSX.IntrinsicElements["any-message"] & JSXBase.HTMLAttributes<HTMLAnyMessageElement>;
             /**
              * MultiSelect is used to select multiple items from a collection.
              * In mobile mode (`deviceMode`) the options open in a bottom sheet with the
@@ -16738,6 +17015,8 @@ declare module "@stencil/core" {
             "menubar-commands": LocalJSX.IntrinsicElements["menubar-commands"] & JSXBase.HTMLAttributes<HTMLMenubarCommandsElement>;
             "menubar-examples": LocalJSX.IntrinsicElements["menubar-examples"] & JSXBase.HTMLAttributes<HTMLMenubarExamplesElement>;
             "menubar-mobile": LocalJSX.IntrinsicElements["menubar-mobile"] & JSXBase.HTMLAttributes<HTMLMenubarMobileElement>;
+            "message-demo": LocalJSX.IntrinsicElements["message-demo"] & JSXBase.HTMLAttributes<HTMLMessageDemoElement>;
+            "message-mobile": LocalJSX.IntrinsicElements["message-mobile"] & JSXBase.HTMLAttributes<HTMLMessageMobileElement>;
             "ms-basic": LocalJSX.IntrinsicElements["ms-basic"] & JSXBase.HTMLAttributes<HTMLMsBasicElement>;
             "ms-chips": LocalJSX.IntrinsicElements["ms-chips"] & JSXBase.HTMLAttributes<HTMLMsChipsElement>;
             "ms-template": LocalJSX.IntrinsicElements["ms-template"] & JSXBase.HTMLAttributes<HTMLMsTemplateElement>;

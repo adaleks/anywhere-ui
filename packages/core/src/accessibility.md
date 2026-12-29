@@ -89,6 +89,16 @@ application-shell components added in 0.7.0.
 | Motion | animation and the swipe's slide disabled under `prefers-reduced-motion` |
 | Mobile | full-width messages at the top or bottom edge, clear of the safe areas; a touch-sized close button; a sideways swipe dismisses a message, vertical drags still scroll the page; a finger on a message holds its `life`; at most `mobileStackLimit` messages are shown at once |
 
+## Message
+
+| Aspect | Contract |
+| --- | --- |
+| Announcement | `error` and `warning` use `role="alert"` (read at once); the other severities `role="status"` (read politely); a message that appears with `visible` is announced as it is inserted |
+| Close | the close button (`closable`) is named by `closeAriaLabel` or the `close` translation ("Close"), reachable with Tab and activated with Enter or Space |
+| Timing | `life` closes a message on its own, but waits while the pointer or the focus is on it (WCAG 2.2.1); a message without `life` stays until it is closed |
+| Contrast | every severity keeps 4.5:1 text contrast in the shipped light and dark themes; the icon is decorative (`aria-hidden`) |
+| Mobile | larger text and padding; a 44px touch-sized close button |
+
 ## Chip / Badge / Tag
 
 | Aspect | Contract |

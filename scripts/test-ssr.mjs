@@ -62,6 +62,7 @@ const ATTRS = {
   "any-input-switch": "checked",
   "any-badge": 'value="3"',
   "any-tag": 'value="New"',
+  "any-message": 'severity="warning" text="Rendered on the server" closable',
   "any-chip": 'label="Chip" removable',
   "any-slider": 'value="40"',
   "any-progress-bar": 'value="60"',

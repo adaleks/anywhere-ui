@@ -21,6 +21,7 @@
     AnyTabPanel,
     AnyTabView,
     AnyTag,
+    AnyMessage,
     AnyVirtualScroller,
   } from "@anywhere-ui/svelte";
 
@@ -39,6 +40,7 @@
   <section data-ssr="static">
     <AnyButton label="Save" icon="fa-solid:check" />
     <AnyTag value="Server" />
+    <AnyMessage severity="warning" text="Rendered on the server" closable />
     <AnyBadge value="3" />
     <AnyCheckbox label="Accept the terms" checked={true} />
     <AnyInputText label="Name" value="Ada" helperText="Rendered on the server" />

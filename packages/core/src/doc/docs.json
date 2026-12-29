@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T22:04:58",
+  "timestamp": "2026-12-29T22:33:00",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -4117,6 +4117,7 @@
         "any-data-table",
         "any-date-picker",
         "any-input-number",
+        "any-message",
         "any-multiselect",
         "any-password"
       ],
@@ -4142,6 +4143,9 @@
           "any-button"
         ],
         "any-input-number": [
+          "any-button"
+        ],
+        "any-message": [
           "any-button"
         ],
         "any-multiselect": [
@@ -21149,6 +21153,651 @@
         "any-menubar": [
           "any-menu",
           "any-overlay"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/message/message.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-message",
+      "readme": "# any-message\n\n\n",
+      "docs": "Message shows an inline note in the layout of a form or a page: a hint, a\nvalidation summary or the result of an action. Unlike Toast it stays where it\nis placed until it is closed.\n\n`error` and `warning` messages are announced at once (`role=\"alert\"`), the\nothers politely (`role=\"status\"`).\n\nIn mobile mode (`deviceMode`) the text and padding are larger and the close\nbutton is touch-sized.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Custom content shown instead of `text`."
+        },
+        {
+          "name": "part",
+          "text": "root - The message box."
+        },
+        {
+          "name": "part",
+          "text": "icon - The severity icon."
+        },
+        {
+          "name": "part",
+          "text": "content - The text or the slotted content."
+        },
+        {
+          "name": "part",
+          "text": "closeButton - The close button (`closable`)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the message box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "closable",
+          "reflectToAttr": false,
+          "docs": "Shows a close button that hides the message.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "closeAriaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "close-aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible label of the close button. Defaults to the `close` translation.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses larger text and padding and a touch-sized close\nbutton, `desktop` the compact message and `auto` follows the viewport and\ntouch input. Inherits the closest ancestor's `deviceMode`, then the global\n`deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Iconify icon shown before the text, for example `fa-solid:bell`. Defaults to the severity's icon.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "life",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "life",
+          "reflectToAttr": false,
+          "docs": "Milliseconds after which the message closes on its own; it waits while pointed at or focused.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyMessagePassThroughOptions",
+          "complexType": {
+            "original": "AnyMessagePassThroughOptions",
+            "resolved": "AnyMessagePassThroughOptions",
+            "references": {
+              "AnyMessagePassThroughOptions": {
+                "location": "import",
+                "path": "./message-pt",
+                "id": "src/components/message/message-pt.ts::AnyMessagePassThroughOptions",
+                "referenceLocation": "AnyMessagePassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the message sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyMessagePassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "severity",
+          "type": "\"contrast\" | \"error\" | \"info\" | \"secondary\" | \"success\" | \"warning\"",
+          "complexType": {
+            "original": "MessageSeverity",
+            "resolved": "\"contrast\" | \"error\" | \"info\" | \"secondary\" | \"success\" | \"warning\"",
+            "references": {
+              "MessageSeverity": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/message/message.tsx",
+                "id": "src/components/message/message.tsx::MessageSeverity"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "severity",
+          "reflectToAttr": true,
+          "docs": "Color and icon of the message; every severity is readable in light and dark themes.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"info\""
+            }
+          ],
+          "default": "\"info\"",
+          "values": [
+            {
+              "value": "contrast",
+              "type": "string"
+            },
+            {
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "value": "info",
+              "type": "string"
+            },
+            {
+              "value": "secondary",
+              "type": "string"
+            },
+            {
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "value": "warning",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "showIcon",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "show-icon",
+          "reflectToAttr": false,
+          "docs": "Shows the icon.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the message box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text",
+          "reflectToAttr": false,
+          "docs": "Text of the message. Content placed inside the element replaces it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "visible",
+          "reflectToAttr": true,
+          "docs": "Whether the message is shown. Closing it sets `false`; set `true` (or call `open()`) to show it again.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "true"
+            }
+          ],
+          "default": "true",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "close",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "close() => Promise<void>",
+          "parameters": [],
+          "docs": "Hides the message, as its close button does.",
+          "docsTags": []
+        },
+        {
+          "name": "open",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "open() => Promise<void>",
+          "parameters": [],
+          "docs": "Shows the message (again); its `life` starts over.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnClose",
+          "detail": "MessageCloseEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "MessageCloseEvent",
+            "resolved": "MessageCloseEvent",
+            "references": {
+              "MessageCloseEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/message/message.tsx",
+                "id": "src/components/message/message.tsx::MessageCloseEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the message closes, with what closed it.",
+          "docsTags": []
+        },
+        {
+          "event": "visibleChange",
+          "detail": "boolean",
+          "bubbles": true,
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the message is shown or hidden, with the new `visible`.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--messageBg",
+          "annotation": "prop",
+          "docs": "Background of the message."
+        },
+        {
+          "name": "--messageBorderColor",
+          "annotation": "prop",
+          "docs": "Border color of the message."
+        },
+        {
+          "name": "--messageBorderRadius",
+          "annotation": "prop",
+          "docs": "Corner radius of the message."
+        },
+        {
+          "name": "--messageColor",
+          "annotation": "prop",
+          "docs": "Base color of the message; set per severity."
+        },
+        {
+          "name": "--messageFontSize",
+          "annotation": "prop",
+          "docs": "Font size of the message."
+        },
+        {
+          "name": "--messagePadding",
+          "annotation": "prop",
+          "docs": "Padding of the message."
+        },
+        {
+          "name": "--messageTextColor",
+          "annotation": "prop",
+          "docs": "Text and icon color of the message."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Custom content shown instead of `text`."
+        }
+      ],
+      "parts": [
+        {
+          "name": "closeButton",
+          "docs": "The close button (`closable`)."
+        },
+        {
+          "name": "content",
+          "docs": "The text or the slotted content."
+        },
+        {
+          "name": "icon",
+          "docs": "The severity icon."
+        },
+        {
+          "name": "root",
+          "docs": "The message box."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-button"
+      ],
+      "dependencyGraph": {
+        "any-message": [
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
         ]
       }
     },
@@ -44247,6 +44896,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/message/message-demo/message-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "message-demo",
+      "readme": "# message-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/message/message-mobile/message-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "message-mobile",
+      "readme": "# message-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/multiselect/ms-basic/ms-basic.tsx",
       "encapsulation": "scoped",
       "tag": "ms-basic",
@@ -48350,6 +49133,21 @@
       "declaration": "export interface TextareaChangeEventDetail {\r\n  value?: string | null;\r\n}",
       "docstring": "",
       "path": "src/components/input-textarea/input-textarea-interface.ts"
+    },
+    "src/components/message/message.tsx::MessageSeverity": {
+      "declaration": "export type MessageSeverity = \"success\" | \"info\" | \"warning\" | \"error\" | \"secondary\" | \"contrast\";",
+      "docstring": "",
+      "path": "src/components/message/message.tsx"
+    },
+    "src/components/message/message-pt.ts::AnyMessagePassThroughOptions": {
+      "declaration": "export interface AnyMessagePassThroughOptions extends PTOptions {\n  /** The message box. */\n  root?: PTSection;\n  /** The severity icon. */\n  icon?: PTSection;\n  /** The text or the slotted content. */\n  content?: PTSection;\n  /** The close button (`closable`). */\n  closeButton?: PTSection;\n}",
+      "docstring": "Pass Through options for the message.",
+      "path": "src/components/message/message-pt.ts"
+    },
+    "src/components/message/message.tsx::MessageCloseEvent": {
+      "declaration": "export interface MessageCloseEvent {\n  /** `button`: the close button; `life`: its `life` ran out; `method`: a `close()` call. */\n  reason: \"button\" | \"life\" | \"method\";\n}",
+      "docstring": "Detail of `aOnClose`: what closed the message.",
+      "path": "src/components/message/message.tsx"
     },
     "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
       "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n}",

@@ -35,6 +35,7 @@ import TabView from "./views/TabView/TabView.js";
 import Button from "./views/Button/Button.js";
 import Badge from "./views/Badge/Badge.js";
 import Tag from "./views/Tag/Tag.js";
+import Message from "./views/Message/Message.js";
 import Chip from "./views/Chip/Chip.js";
 import RippleEffect from "./views/RippleEffect/RippleEffect.js";
 import RadioButton from "./views/RadioButton/RadioButton.js";
@@ -327,6 +328,10 @@ const router = async () => {
     {
       path: "/tag",
       view: Tag,
+    },
+    {
+      path: "/message",
+      view: Message,
     },
     {
       path: "/chip",
