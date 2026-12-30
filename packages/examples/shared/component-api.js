@@ -4589,6 +4589,198 @@ export const COMPONENT_API = {
       "valueChange"
     ]
   },
+  "any-input-otp": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "default": "\"one-time-code\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "cellLabel",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "integerOnly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "length",
+        "type": "number",
+        "default": "4",
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "mask",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "`any-input-otp-${inputOtpIds++}`",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyInputOtpPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyInputOtpPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": true
+      }
+    ],
+    "events": [
+      "aOnBlur",
+      "aOnComplete",
+      "aOnFocus",
+      "valueChange"
+    ]
+  },
   "any-input-switch": {
     "props": [
       {
@@ -9785,6 +9977,16 @@ export const COMPONENT_META = {
     "category": "Form",
     "icon": "fa-solid:keyboard",
     "description": "Text field in a fixed format, such as a phone number, a date or an ID, with raw or formatted values.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.1.0"
+    }
+  },
+  "input-otp": {
+    "name": "InputOtp",
+    "category": "Form",
+    "icon": "fa-solid:th-large",
+    "description": "One-time code in cells of one character, with paste, the number pad and dots for a PIN.",
     "mobile": {
       "status": "supported",
       "milestone": "1.1.0"

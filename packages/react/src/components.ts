@@ -31,6 +31,7 @@ import { AnyDrawer as AnyDrawerElement, defineCustomElement as defineAnyDrawer }
 import { AnyDropdown as AnyDropdownElement, defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
 import { AnyInputMask as AnyInputMaskElement, defineCustomElement as defineAnyInputMask } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { AnyInputNumber as AnyInputNumberElement, defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
+import { AnyInputOtp as AnyInputOtpElement, defineCustomElement as defineAnyInputOtp } from '@anywhere-ui/core/dist/components/any-input-otp.js';
 import { AnyInputSwitch as AnyInputSwitchElement, defineCustomElement as defineAnyInputSwitch } from '@anywhere-ui/core/dist/components/any-input-switch.js';
 import { AnyInputText as AnyInputTextElement, defineCustomElement as defineAnyInputText } from '@anywhere-ui/core/dist/components/any-input-text.js';
 import { AnyInputTextarea as AnyInputTextareaElement, defineCustomElement as defineAnyInputTextarea } from '@anywhere-ui/core/dist/components/any-input-textarea.js';
@@ -59,7 +60,7 @@ import { AnyToggleButton as AnyToggleButtonElement, defineCustomElement as defin
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, VirtualScrollerScrollProgressEvent, VirtualScrollerRangeEvent, VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, VirtualScrollerScrollProgressEvent, VirtualScrollerRangeEvent, VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyAccordionEvents = NonNullable<unknown>;
@@ -459,6 +460,27 @@ export const AnyInputNumber: StencilReactComponent<AnyInputNumberElement, AnyInp
       onValueChange: 'valueChange'
     } as AnyInputNumberEvents,
     defineCustomElement: defineAnyInputNumber,
+});
+
+export type AnyInputOtpEvents = {
+  onValueChange: EventName<AnyInputOtpCustomEvent<string | null>>,
+  onAOnComplete: EventName<AnyInputOtpCustomEvent<InputOtpCompleteEvent>>,
+  onAOnFocus: EventName<AnyInputOtpCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyInputOtpCustomEvent<FocusEvent>>
+};
+
+export const AnyInputOtp: StencilReactComponent<AnyInputOtpElement, AnyInputOtpEvents, Components.AnyInputOtp> = /*@__PURE__*/ createComponent<AnyInputOtpElement, AnyInputOtpEvents, Components.AnyInputOtp>({
+    tagName: 'any-input-otp',
+    elementClass: AnyInputOtpElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onValueChange: 'valueChange',
+      onAOnComplete: 'aOnComplete',
+      onAOnFocus: 'aOnFocus',
+      onAOnBlur: 'aOnBlur'
+    } as AnyInputOtpEvents,
+    defineCustomElement: defineAnyInputOtp,
 });
 
 export type AnyInputSwitchEvents = {

@@ -42,6 +42,7 @@ const audited = [
   ["Avatar", "any-avatar", "/avatar"],
   ["Divider", "any-divider", "/divider"],
   ["InputMask", "any-input-mask", "/input-mask"],
+  ["InputOtp", "any-input-otp", "/input-otp"],
 ];
 
 for (const [name, tag, path] of audited) {

@@ -53,6 +53,7 @@ export const DEFAULT_TRANSLATIONS = {
   close: "Close",
   loading: "Loading",
   moreItems: "{0} more",
+  otpCharacter: "Character {0} of {1}",
 };
 
 /**

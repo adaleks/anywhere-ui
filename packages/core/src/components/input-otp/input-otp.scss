@@ -1,0 +1,100 @@
+@import "../../themes/anywhere.globals.scss";
+@import "../input-text/input-text.scss";
+
+:host {
+  /**
+    * @prop --anyInputOtpCellSize: Width and height of a cell.
+    * @prop --anyInputOtpGap: Space between the cells.
+    */
+  --anyInputOtpCellSize: 2.5rem;
+  --anyInputOtpGap: 0.5rem;
+
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: var(--text-color);
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+.any-input-otp {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+// The cells stay in one row and shrink where the row is narrower than they are (eight cells on a
+// 320px phone): no horizontal scroll at any length.
+.any-input-otp-cells {
+  display: flex;
+  gap: var(--anyInputOtpGap);
+}
+
+// `.any-input-otp` in front: the shared skin pads every input.
+.any-input-otp .any-input-otp-cell {
+  box-sizing: border-box;
+  flex: 0 1 var(--anyInputOtpCellSize);
+  width: var(--anyInputOtpCellSize);
+  height: var(--anyInputOtpCellSize);
+  min-width: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  caret-color: var(--primary-color);
+}
+
+.any-input-otp .any-input-otp-cell:focus {
+  border-color: var(--inputFocusBorderColor);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
+  outline: none;
+}
+
+// A focused cell selects its character so typing replaces it; the focus ring marks the cell, so the
+// selection highlight would only cover the character.
+.any-input-otp .any-input-otp-cell::selection {
+  background: transparent;
+}
+
+.any-input-otp .any-input-otp-cell.any-invalid {
+  border-color: var(--any-error, #e4677e);
+}
+
+.any-disabled .any-input-otp-cell {
+  opacity: 0.6;
+  cursor: default;
+}
+
+// Mobile presentation (deviceMode): larger cells, above the touch target.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --anyInputOtpCellSize: max(3rem, var(--anyTouchTarget, 2.75rem));
+}
+
+// Unstyled: the cells as the page styles them, without the skin's frame or focus ring.
+:host(.any-unstyled) {
+  .any-input-otp .any-input-otp-cell {
+    flex: 0 1 auto;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    font-size: inherit;
+  }
+
+  .any-input-otp .any-input-otp-cell:focus {
+    box-shadow: none;
+  }
+
+  .any-input-text-helper {
+    margin-top: 0;
+    font-size: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-input-otp-cell {
+    transition: none;
+  }
+}

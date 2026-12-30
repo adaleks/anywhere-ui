@@ -23,6 +23,7 @@ export const DIRECTIVES = [
   d.AnyDropdown,
   d.AnyInputMask,
   d.AnyInputNumber,
+  d.AnyInputOtp,
   d.AnyInputSwitch,
   d.AnyInputText,
   d.AnyInputTextarea,

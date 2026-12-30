@@ -205,6 +205,16 @@ application-shell components added in 0.7.0.
 | Validation | `required` without a value reports `valueMissing` and an incomplete value `patternMismatch` to the form, with the browser's own messages, so the host matches `:invalid` and blocks the submit |
 | Disabled | `disabled` blocks typing, paste and `setFocus()` and leaves the value out of the form; `readonly` submits it and keeps it unchanged |
 
+## InputOtp
+
+| Aspect | Contract |
+| --- | --- |
+| Group | `role="group"` around the cells, named by a `<label for>` that points to the host (which also focuses the first empty cell) or `pt.root["aria-label"]`; every cell is a native input named by its position (`otpCharacter` translation, "Character 1 of 6", or `cellLabel`) with `aria-invalid` and `aria-describedby` (the helper text) |
+| Keyboard | typing moves to the next cell and Backspace back (removing the character, the ones after it move back); Delete removes the cell's character; Left and Right (mirrored right-to-left), Home and End move between the filled cells and the first empty one; Enter submits the form |
+| Input | a paste, an autofill or the code a phone offers from a text message (`autocomplete="one-time-code"` on the first cell) fills every cell; an input method composes in its cell and the result is taken when it ends; `integerOnly` sets `inputmode="numeric"`; `mask` makes the cells password fields |
+| Validation | `required` without a code reports `valueMissing` and a shorter code `patternMismatch` to the form, with the browser's own messages |
+| Disabled | `disabled` blocks every cell, typing and `setFocus()` and leaves the code out of the form; `readonly` keeps the cells focusable and the code unchanged |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

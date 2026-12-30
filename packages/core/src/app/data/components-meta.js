@@ -49,6 +49,13 @@ export const COMPONENTS = [
     description: "Text field in a fixed format, such as a phone number, a date or an ID, with raw or formatted values.",
   },
   {
+    name: "InputOtp",
+    path: "/input-otp",
+    category: "Form",
+    icon: "fa-solid:th-large",
+    description: "One-time code in cells of one character, with paste, the number pad and dots for a PIN.",
+  },
+  {
     name: "AutoComplete",
     path: "/autocomplete",
     category: "Form",

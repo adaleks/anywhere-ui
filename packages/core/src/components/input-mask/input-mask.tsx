@@ -15,7 +15,7 @@ import {
 import { config } from "../../global/config";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import type { AnyInputMaskPassThroughOptions } from "./input-mask-pt";
-import { externalLabelText, setFormValue } from "../../utils/helpers";
+import { externalLabelText, nativeValidationMessage, setFormValue } from "../../utils/helpers";
 import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../utils/device-mode";
 import { EditKind, MaskToken, ParsedMask, applyEdit, diffText, fit, format, isComplete, parseMask, tokenPosition } from "./mask";
@@ -27,19 +27,6 @@ export interface InputMaskCompleteEvent {
 }
 
 let inputMaskIds = 0;
-
-/** The browser's own (localized) message for a constraint, read from a detached input. */
-const nativeMessage = (constraint: "valueMissing" | "patternMismatch"): string => {
-  if (!Build.isBrowser || typeof document === "undefined") return "";
-  const probe = document.createElement("input");
-  if (constraint === "valueMissing") {
-    probe.required = true;
-  } else {
-    probe.pattern = "a";
-    probe.value = "b";
-  }
-  return probe.validationMessage;
-};
 
 /**
  * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
@@ -433,9 +420,9 @@ export class AnyInputMask {
     if (this.disabled) {
       internals.setValidity({});
     } else if (this.required && !this.raw) {
-      internals.setValidity({ valueMissing: true }, nativeMessage("valueMissing"), anchor);
+      internals.setValidity({ valueMissing: true }, nativeValidationMessage("valueMissing"), anchor);
     } else if (this.raw && !isComplete(this.parsed, this.raw)) {
-      internals.setValidity({ patternMismatch: true }, nativeMessage("patternMismatch"), anchor);
+      internals.setValidity({ patternMismatch: true }, nativeValidationMessage("patternMismatch"), anchor);
     } else {
       internals.setValidity({});
     }

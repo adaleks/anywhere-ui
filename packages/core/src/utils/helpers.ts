@@ -56,6 +56,23 @@ export const setFormValidity = (
 };
 
 /**
+ * The browser's own (localized) message for a constraint, read from a detached input: for a
+ * component that reports its validity through `ElementInternals` without a native control that
+ * has the same state (InputMask's drawn mask, InputOtp's cells).
+ */
+export const nativeValidationMessage = (constraint: "valueMissing" | "patternMismatch"): string => {
+  if (!Build.isBrowser || typeof document === "undefined") return "";
+  const probe = document.createElement("input");
+  if (constraint === "valueMissing") {
+    probe.required = true;
+  } else {
+    probe.pattern = "a";
+    probe.value = "b";
+  }
+  return probe.validationMessage;
+};
+
+/**
  * The text of the `<label>` elements that point to a form-associated host
  * (`<label for="host-id">` or a wrapping label). A label outside the shadow root
  * cannot point to the native control inside it, so the component gives the

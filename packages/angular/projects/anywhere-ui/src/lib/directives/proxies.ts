@@ -27,6 +27,7 @@ import { defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/c
 import { defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
 import { defineCustomElement as defineAnyInputMask } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
+import { defineCustomElement as defineAnyInputOtp } from '@anywhere-ui/core/dist/components/any-input-otp.js';
 import { defineCustomElement as defineAnyInputSwitch } from '@anywhere-ui/core/dist/components/any-input-switch.js';
 import { defineCustomElement as defineAnyInputText } from '@anywhere-ui/core/dist/components/any-input-text.js';
 import { defineCustomElement as defineAnyInputTextarea } from '@anywhere-ui/core/dist/components/any-input-textarea.js';
@@ -986,6 +987,55 @@ export declare interface AnyInputNumber extends Components.AnyInputNumber {
    * Callback to invoke when value of componnt changes
    */
   valueChange: EventEmitter<AnyInputNumberCustomEvent<IAnyInputNumberInputNumberChangeEvent>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyInputOtp,
+  inputs: ['anyStyle', 'autocomplete', 'cellLabel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'integerOnly', 'invalid', 'length', 'mask', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
+  methods: ['getNativeElement', 'setFocus']
+})
+@Component({
+  selector: 'any-input-otp',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'autocomplete', 'cellLabel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'integerOnly', 'invalid', 'length', 'mask', 'name', 'pt', 'readonly', 'required', 'styleClass', 'unstyled', 'value'],
+  outputs: ['valueChange', 'aOnComplete', 'aOnFocus', 'aOnBlur'],
+})
+export class AnyInputOtp {
+  protected el: HTMLAnyInputOtpElement;
+  @Output() valueChange = new EventEmitter<AnyInputOtpCustomEvent<string | null>>();
+  @Output() aOnComplete = new EventEmitter<AnyInputOtpCustomEvent<IAnyInputOtpInputOtpCompleteEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyInputOtpCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyInputOtpCustomEvent<FocusEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyInputOtpCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { InputOtpCompleteEvent as IAnyInputOtpInputOtpCompleteEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyInputOtp extends Components.AnyInputOtp {
+  /**
+   * Emitted when the code changes.
+   */
+  valueChange: EventEmitter<AnyInputOtpCustomEvent<string | null>>;
+  /**
+   * Emitted when the typing or a paste fills the last cell.
+   */
+  aOnComplete: EventEmitter<AnyInputOtpCustomEvent<IAnyInputOtpInputOtpCompleteEvent>>;
+  /**
+   * Emitted when the focus enters the cells.
+   */
+  aOnFocus: EventEmitter<AnyInputOtpCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when the focus leaves the cells.
+   */
+  aOnBlur: EventEmitter<AnyInputOtpCustomEvent<FocusEvent>>;
 }
 
 

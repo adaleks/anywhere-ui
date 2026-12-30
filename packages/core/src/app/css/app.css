@@ -1769,6 +1769,29 @@ input-number-vertical .full-card > any-input-number {
   overflow-wrap: anywhere;
 }
 
+.input-otp-demo-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.input-otp-demo-grid {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+}
+.input-otp-demo-grid label:not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+.input-otp-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 @media screen and (max-width: 960px) {
   app-docsection-nav {
     display: none !important;
