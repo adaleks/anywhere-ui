@@ -51,6 +51,33 @@ jobs:
       - name: Run e2e tests
         run: npm run test:e2e
 
+  # The Unreleased section of CHANGELOG.md lists the next milestone's closed issues and
+  # the ones the PR closes, so the changelog and the release notes always show what
+  # comes next (like changes.js keeps the sidebar badges current). The PR's own issue
+  # comes from "Closes #n" in its commits or description.
+  changelog:
+    name: Changelog lists the next release
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.0.0
+
+      - name: Check the Unreleased section
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run audit:changelog
+
   # Repeats the e2e tests a pull request affects (changed tests, the tests of the
   # changed components and their demos), so a timing bug fails on its pull request
   # instead of on main later (#358). Runs next to the regular e2e job.

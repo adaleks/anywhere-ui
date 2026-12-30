@@ -104,7 +104,7 @@ jobs:
           cd anywhere-ui
           grunt buildnumber && grunt release:build && node packages/core/scripts/update-template-version.js
           npm run build.core
-          cd packages/core && node scripts/docs.js anywhere-ui-showcase-production
+          cd packages/core && node scripts/docs.js anywhere-ui-showcase-production --live-changelog
 
       - name: Checkout Production Project
         uses: actions/checkout@v4

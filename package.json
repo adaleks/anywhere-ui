@@ -45,6 +45,7 @@
     "audit:api": "node scripts/audit-api.mjs",
     "audit:tokens": "node scripts/audit-tokens.mjs",
     "audit:migrate": "node scripts/audit-migrate.mjs",
+    "audit:changelog": "node scripts/changelog-unreleased.mjs --check",
     "build:migrate-rules": "node scripts/build-migrate-rules.mjs",
     "test:pt": "node scripts/test-pt-previews.mjs",
     "test.examples": "node scripts/test-examples-interactions.mjs",

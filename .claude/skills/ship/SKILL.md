@@ -22,7 +22,10 @@ AGENTS.md makes every remote step need an explicit yes. Never chain steps past a
   (summary, test evidence from `/preflight`, screenshots note).
 - Changelog: release notes come from **closed issues in the open milestone**, not PRs. Check
   `gh issue list --milestone "<next>" --state all` for a matching issue; if none, offer to create one
-  (needs approval) and reference it with `Closes #N` in the PR body.
+  (needs approval) and reference it with `Closes #N` in the commit message and the PR body.
+- Unreleased: `GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased -- --closes <N>` and commit
+  `CHANGELOG.md` with the change, also for a PR without an issue when something else closed in the
+  meantime. `npm run audit:changelog` (the CI job "Changelog lists the next release") fails otherwise.
 
 ## 2. Gate 1 — ask: "Commit on `<branch>` and push to origin + open a PR?"
 Show the file list, commit message and PR title. Only after an explicit yes:
