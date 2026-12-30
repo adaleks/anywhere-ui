@@ -26,7 +26,7 @@ of every failing output.
 ## 2. Static audits (fast, no server)
 `npm run audit:showcase` · `npm run audit:demo-code` · `npm run audit:pt` · `npm run audit:inputs` ·
 `npm run audit:packages` · `npm run audit:svelte` · `npm run audit:examples` · `npm run audit:api` · `npm run audit:tokens` ·
-`npm run audit:migrate`
+`npm run audit:migrate` · `npm run audit:changelog` (GitHub API: `GITHUB_TOKEN=$(gh auth token)`)
 
 ## 3. Unit tests
 `npm test` (Vitest via stencil-test, then the `@anywhere-ui/migrate` codemod tests).

@@ -133,15 +133,23 @@ This also applies to small or generated changes (changelog refreshes, version bu
   It rewrites only the `## [Unreleased]` section of `CHANGELOG.md` (idempotent); `--dry-run` prints the
   section without touching the file. A token is read from `GITHUB_TOKEN`/`GREN_GITHUB_TOKEN` or
   `gh auth token`.
-- A PR closes its issue only when it merges, so it cannot list that issue in `Unreleased` itself.
-  The preview deploy (`.github/workflows/deploy.yml`, every push to `main`) therefore runs
-  `changelog:unreleased` before the showcase build: the deployed release notes always list the next
-  milestone's closed issues, while the committed section may lag until someone refreshes it (at the
-  latest `generate-changelog` at the release). A GitHub API failure there keeps the committed
-  section and does not fail the deploy.
+- **The next release is always visible** (like the `changes.js` badges): every PR keeps the committed
+  `## [Unreleased]` section current, and `npm run audit:changelog` (`changelog-unreleased.mjs
+  --check`, the CI job "Changelog lists the next release" on every PR) fails when the section is
+  missing, belongs to another milestone or does not list exactly the milestone's closed issues plus
+  the ones the PR closes. A PR closes its issue only when it merges, so the script also lists the
+  open issues of the milestone the branch closes: `Closes #n` (close, fix, resolve) in its commits
+  since `origin/main`, in the PR description on GitHub Actions, or `-- --closes n` before the commit
+  exists. Run `GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased` (with `-- --closes n`)
+  in every PR and commit `CHANGELOG.md` with it; a PR without an issue still needs the refresh when
+  something else closed in the meantime. A milestone without closed issues gets the section with
+  "Nothing has closed in this milestone yet." The preview deploy (`.github/workflows/deploy.yml`,
+  every push to `main`) also runs `changelog:unreleased` before the showcase build; a GitHub API
+  failure there keeps the committed section and does not fail the deploy.
 - Release: `GITHUB_TOKEN=$(gh auth token) npm run generate-changelog` renders the dated
-  `## [vX.Y.Z](…/tree/vX.Y.Z)` section from the same issues and replaces `Unreleased`. Then tag, push
-  the tag, commit `CHANGELOG.md` and `gh release create`.
+  `## [vX.Y.Z](…/tree/vX.Y.Z)` section from the same issues, replaces `Unreleased` and opens the
+  `## [Unreleased]` section of the following open milestone at once. Then tag, push the tag, commit
+  `CHANGELOG.md` and `gh release create`.
 - Before the release PR, run `npm run sync:examples` so the examples' package versions and displayed
   version follow `@anywhere-ui/core`.
 - The showcase **release notes** page (`/release-notes`, `src/app/views/ReleaseNotes/`) follows
@@ -150,8 +158,15 @@ This also applies to small or generated changes (changelog refreshes, version bu
   refreshes `Unreleased`) and `generate-changelog` at the release are all the upkeep it needs. The story
   of a release (title, summary, highlights with an icon, a link and optional media) comes from
   `src/app/data/release-notes.js`, newest first; a version without an entry still shows, with
-  "AnywhereUI X" and a summary counted from its changes. `## [Unreleased]` belongs to the oldest
-  curated version the changelog does not list yet ("Upcoming"), or shows as "Next" without one.
+  "AnywhereUI X" and a summary counted from its changes. `## [Unreleased]` belongs to its milestone
+  (the comment the script writes under the heading): an upcoming "AnywhereUI X.Y.Z" with "Coming
+  soon", with the curated story when the milestone has one; without a milestone it goes to the oldest
+  curated version the changelog does not list yet, or shows as "Next". The production site is built
+  only at a release (`deploy_production`), so `scripts/docs.js --live-changelog` sets
+  `<meta name="any-ui-changelog-live">` and its release notes read the Unreleased section of
+  `CHANGELOG.md` on `main` from `raw.githubusercontent.com` (`withLiveUnreleased`), unless that
+  milestone is already released there; a failed request keeps the bundled changelog. The dev server,
+  Playwright and the preview leave the meta empty.
   `npm run audit:showcase` fails when the version in `packages/core/package.json` has no entry, so
   the release PR adds it (with the version bump); screenshots are
   `src/assets/images/release-notes/<name>-light.webp` / `-dark.webp` (1600×1000, showcase-only, not
@@ -611,7 +626,7 @@ following. `npm run audit:showcase` enforces the static parts.
 - [ ] The component is listed in `src/app/data/mobile-support.js`; if its mobile mode is `supported`:
       mobile PT sections, `unstyled` reset, `test/<name>.mobile.e2e.ts`, a "mobile" showcase section, a
       `deviceMode` examples option and a light/dark check in the device preview.
-- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run audit:api`, `npm run audit:tokens`, `npm run audit:migrate`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`, `npm run test:ssr:apps`,
+- [ ] `npm run audit:showcase`, `npm run audit:demo-code`, `npm run audit:pt`, `npm run audit:inputs`, `npm run audit:mobile`, `npm run audit:packages`, `npm run audit:svelte`, `npm run audit:examples`, `npm run audit:api`, `npm run audit:tokens`, `npm run audit:migrate`, `npm run audit:changelog`, `npm run test.examples`, `npm run test:pt`, `npm run test:ssr`, `npm run test:ssr:apps`,
       `npm test` and the affected Playwright tests pass.
 ## Component polish rules
 

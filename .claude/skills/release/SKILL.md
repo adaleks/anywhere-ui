@@ -19,7 +19,8 @@ exact file set (`git show --stat fd313f8` = `chore(release): prepare 0.8.0`).
    vue, svelte, migrate, examples — mirror the previous release commit; the Angular package's
    `@anywhere-ui/migrate` dependency follows, `audit:migrate` checks it), run `npm run sync:examples`, update
    version mentions in READMEs, `npm run build` and `/preflight full`.
-4. **Changelog**: `GITHUB_TOKEN=$(gh auth token) npm run generate-changelog` (replaces `Unreleased` with
+4. **Changelog**: `GITHUB_TOKEN=$(gh auth token) npm run generate-changelog` (it also opens the next
+   milestone's `## [Unreleased]` section, which `audit:changelog` then expects; replaces `Unreleased` with
    the dated, tag-linked section). Review the diff. The version needs its story in
    `packages/core/src/app/data/release-notes.js` (title, summary, highlights, screenshots; the showcase
    `/release-notes` page lists the changes from `CHANGELOG.md` by itself): `audit:showcase` fails after

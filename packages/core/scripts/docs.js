@@ -4,6 +4,10 @@ const path = require("path");
 const replace = require("replace");
 
 let subdir = process.argv[2] || "anywhere-ui-showcase";
+// The production site is built at a release: its release notes read the upcoming
+// changes from CHANGELOG.md on main (ReleaseNotes.js, `withLiveUnreleased`).
+const LIVE_CHANGELOG = "https://raw.githubusercontent.com/adaleks/anywhere-ui/main/CHANGELOG.md";
+const liveChangelog = process.argv.includes("--live-changelog");
 const basePath = "/" + String(subdir).replace(/^\/+|\/+$/g, "") + "/";
 console.log(process.cwd() + "/" + subdir);
 
@@ -28,6 +32,10 @@ files.forEach((filename) => {
   rebased = rebased.replace(
     /<meta name="any-ui-base" content="[^"]*">/,
     `<meta name="any-ui-base" content="${basePath}">`
+  );
+  rebased = rebased.replace(
+    /<meta name="any-ui-changelog-live" content="[^"]*">/,
+    `<meta name="any-ui-changelog-live" content="${liveChangelog ? LIVE_CHANGELOG : ""}">`
   );
   fs.writeFileSync(path_to_file, rebased);
   if (filename === "index.html") {

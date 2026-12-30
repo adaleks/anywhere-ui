@@ -33,7 +33,9 @@ From 1.0.0 the public API follows semantic versioning; the root README's
   The next major release removes the old name and lists the removal as a breaking change.
 - `npm run audit:api` checks the naming conventions and that a removed name does not come back; the
   release notes and the changelog are generated from the issues of the release's milestone, so give
-  every user-visible change an issue.
+  every user-visible change an issue, and refresh the `## [Unreleased]` section of `CHANGELOG.md`
+  in the pull request (`GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased -- --closes <issue>`):
+  the "Changelog lists the next release" check fails when it is stale.
 
 ## Issue Tracker
 

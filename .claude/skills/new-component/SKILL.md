@@ -84,7 +84,10 @@ demo tag `<name>-demo`, view `src/app/views/<Pascal>/`, route `/<name>`.
 - Route + import in `app/App.js`; sidebar link `<a href="/<name>" class="nav__link" data-link>` in
   `index.html` in the right category; `COMPONENTS` entry in `app/data/components-meta.js`
   (`name, path, category, icon: "fa-solid:…", description`); a `new` entry for the route in
-  `app/data/changes.js` (version of the open milestone, the issue), which badges it in the sidebar.
+  `app/data/changes.js` (version of the open milestone, the issue), which badges it in the sidebar,
+  and the `## [Unreleased]` section of `CHANGELOG.md`, which shows it as coming soon in the release
+  notes: `GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased -- --closes <issue>`
+  (`npm run audit:changelog` checks it).
 - PT: sections in `app/data/pass-through-sections.js`, a demo with real data in `app/data/pt-demos.js`,
   and **always** an inline `.pt-mock` anatomy (never the real element, also for simple controls) in
   `components/app-showcase/doc/app-pt-demo/app-pt-demo.tsx` (tag added to the mock list in
