@@ -43,6 +43,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/input-mask",
+    version: "1.1.0",
+    type: "new",
+    text: "A text field in a fixed format (phone numbers, dates, IDs) with optional parts, raw or formatted values and an incomplete value reported to the form.",
+    issue: 424,
+  },
+  {
     path: "/divider",
     version: "1.1.0",
     type: "new",

@@ -30,6 +30,7 @@ import { AnyDialog as AnyDialogElement } from '@anywhere-ui/core/dist/components
 import { AnyDivider as AnyDividerElement } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { AnyDrawer as AnyDrawerElement } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement } from '@anywhere-ui/core/dist/components/any-dropdown.js';
+import { AnyInputMask as AnyInputMaskElement } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { AnyInputNumber as AnyInputNumberElement } from '@anywhere-ui/core/dist/components/any-input-number.js';
 import { AnyInputSwitch as AnyInputSwitchElement } from '@anywhere-ui/core/dist/components/any-input-switch.js';
 import { AnyInputText as AnyInputTextElement } from '@anywhere-ui/core/dist/components/any-input-text.js';
@@ -58,7 +59,7 @@ import { AnyToast as AnyToastElement } from '@anywhere-ui/core/dist/components/a
 import { AnyToggleButton as AnyToggleButtonElement } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
 import { AnyTooltip as AnyTooltipElement } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement } from '@anywhere-ui/core/dist/components/any-tree.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export const serializeShadowRoot: SerializeShadowRootOptions = "declarative-shadow-dom";
@@ -648,6 +649,40 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyDropdown as StencilReactComponent<AnyDropdownElement, AnyDropdownEvents, Components.AnyDropdown>,
+    serializeShadowRoot,
+});
+
+export type AnyInputMaskEvents = {
+  onValueChange: EventName<AnyInputMaskCustomEvent<string | null>>,
+  onAOnComplete: EventName<AnyInputMaskCustomEvent<InputMaskCompleteEvent>>,
+  onAOnFocus: EventName<AnyInputMaskCustomEvent<FocusEvent>>,
+  onAOnBlur: EventName<AnyInputMaskCustomEvent<FocusEvent>>
+};
+
+export const AnyInputMask: StencilReactComponent<AnyInputMaskElement, AnyInputMaskEvents, Components.AnyInputMask> = /*@__PURE__*/ createComponent<AnyInputMaskElement, AnyInputMaskEvents, Components.AnyInputMask>({
+    tagName: 'any-input-mask',
+    properties: {
+      value: 'value',
+      mask: 'mask',
+      slotChar: 'slot-char',
+      autoClear: 'auto-clear',
+      unmask: 'unmask',
+      inputId: 'input-id',
+      name: 'name',
+      placeholder: 'placeholder',
+      autocomplete: 'autocomplete',
+      disabled: 'disabled',
+      readonly: 'readonly',
+      required: 'required',
+      invalid: 'invalid',
+      helperText: 'helper-text',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnyInputMask as StencilReactComponent<AnyInputMaskElement, AnyInputMaskEvents, Components.AnyInputMask>,
     serializeShadowRoot,
 });
 

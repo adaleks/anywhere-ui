@@ -3900,6 +3900,218 @@ export const COMPONENT_API = {
       "visibleChange"
     ]
   },
+  "any-input-mask": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "autoClear",
+        "type": "boolean",
+        "default": "true",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "helperText",
+        "type": "string",
+        "default": null,
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "inputId",
+        "type": "string",
+        "default": "`any-input-mask-${inputMaskIds++}`",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "mask",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "this.inputId",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyInputMaskPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyInputMaskPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "readonly",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "slotChar",
+        "type": "string",
+        "default": "\"_\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unmask",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": true
+      }
+    ],
+    "events": [
+      "aOnBlur",
+      "aOnComplete",
+      "aOnFocus",
+      "valueChange"
+    ]
+  },
   "any-input-number": {
     "props": [
       {
@@ -9566,6 +9778,16 @@ export const COMPONENT_META = {
     "mobile": {
       "status": "supported",
       "milestone": "0.13.0"
+    }
+  },
+  "input-mask": {
+    "name": "InputMask",
+    "category": "Form",
+    "icon": "fa-solid:keyboard",
+    "description": "Text field in a fixed format, such as a phone number, a date or an ID, with raw or formatted values.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.1.0"
     }
   },
   "autocomplete": {

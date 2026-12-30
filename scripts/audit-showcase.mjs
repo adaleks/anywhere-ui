@@ -41,6 +41,7 @@ const audited = [
   ["ProgressBar", "any-progress-bar", "/progress-bar"],
   ["Avatar", "any-avatar", "/avatar"],
   ["Divider", "any-divider", "/divider"],
+  ["InputMask", "any-input-mask", "/input-mask"],
 ];
 
 for (const [name, tag, path] of audited) {

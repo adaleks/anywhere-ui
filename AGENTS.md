@@ -413,6 +413,12 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   AutoComplete and DatePicker: InputText is always `type="text"`, and `aria-describedby` cannot
   cross into another shadow root to name the strength text) and follows the same rules; its texts
   default to the `translations` config (`passwordPrompt`, `weak`, `medium`, `strong`, `showPassword`).
+  InputMask (#424) renders its own native input the same way; its mask engine
+  (`components/input-mask/mask.ts`, no DOM) keeps the typed characters as a prefix of the mask's
+  tokens and maps every edit (typing, paste, Backspace over a literal, an IME composition, which it
+  fits when it ends) to them, and it reports `required` and an incomplete mask to the form itself
+  (`valueMissing` / `patternMismatch` with the browser's own messages), because the native field
+  always holds the drawn mask while it has the focus.
 - Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
   interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
   `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A

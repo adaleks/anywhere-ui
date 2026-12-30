@@ -24,6 +24,7 @@ import { defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/c
 import { defineCustomElement as defineAnyDivider } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
+import { defineCustomElement as defineAnyInputMask } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
 import { defineCustomElement as defineAnyInputSwitch } from '@anywhere-ui/core/dist/components/any-input-switch.js';
 import { defineCustomElement as defineAnyInputText } from '@anywhere-ui/core/dist/components/any-input-text.js';
@@ -627,6 +628,40 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'aOnFocus',
   'aOnBlur',
   'aOnClick'
+],
+'value', 'valueChange', undefined);
+
+
+export const AnyInputMask: StencilVueComponent<JSX.AnyInputMask, JSX.AnyInputMask["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputMask, JSX.AnyInputMask["value"]>('any-input-mask', defineAnyInputMask, [
+  'value',
+  'mask',
+  'slotChar',
+  'autoClear',
+  'unmask',
+  'inputId',
+  'name',
+  'placeholder',
+  'autocomplete',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'helperText',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'valueChange',
+  'aOnComplete',
+  'aOnFocus',
+  'aOnBlur'
+], [
+  'valueChange',
+  'aOnComplete',
+  'aOnFocus',
+  'aOnBlur'
 ],
 'value', 'valueChange', undefined);
 

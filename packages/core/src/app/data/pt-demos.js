@@ -28,6 +28,9 @@ export const PT_DEMOS = {
   "any-password": {
     props: { value: "Abc123", toggleMask: true, feedback: true },
   },
+  "any-input-mask": {
+    props: { mask: "(999) 999-9999", value: "5551234567", helperText: "Helper or error message" },
+  },
   "any-input-textarea": {
     props: { label: "Description", value: "A short project description." },
   },

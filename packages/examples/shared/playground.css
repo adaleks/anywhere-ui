@@ -399,7 +399,7 @@ app-root {
 }
 
 /* Form controls use the same compact width as the showcase demos. */
-.pg-preview > :is(any-input-text, any-input-textarea, any-input-number, any-password, any-dropdown, any-multiselect, any-autocomplete, any-date-picker, any-listbox) {
+.pg-preview > :is(any-input-text, any-input-textarea, any-input-number, any-password, any-input-mask, any-dropdown, any-multiselect, any-autocomplete, any-date-picker, any-listbox) {
   width: 18rem;
   max-width: 100%;
 }

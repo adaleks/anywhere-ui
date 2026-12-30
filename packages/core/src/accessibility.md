@@ -195,6 +195,16 @@ application-shell components added in 0.7.0.
 | Strength | the text (prompt, weak, medium, strong) is a polite live region; the panel opens while the field or its button has the focus, Escape closes it and typing opens it again; in mobile mode it shows inline under the field |
 | Disabled | `disabled` blocks typing, the button, the strength panel and `setFocus()`; `readonly` keeps the button and shows no strength |
 
+## InputMask
+
+| Aspect | Contract |
+| --- | --- |
+| Field | a native `<input type="text">` in the shadow root; a `<label for>` outside points to the host's `id` and gives the input its name; `aria-invalid` and `aria-describedby` (the helper text); `autocomplete` passes through (`tel`, `bday`, `cc-number`) |
+| Typing | the field types the literals itself and leaves out characters that do not fit; Backspace and Delete over a literal remove the character before or after it; a paste keeps what fits; an input method (IME) composes freely and the result is fitted when it ends; the browser's undo is turned off, because it would restore texts the mask drew |
+| Keyboard | an all-digit mask sets `inputmode="numeric"` (the number pad on phones), any other `text`; no spelling or capital fix-ups |
+| Validation | `required` without a value reports `valueMissing` and an incomplete value `patternMismatch` to the form, with the browser's own messages, so the host matches `:invalid` and blocks the submit |
+| Disabled | `disabled` blocks typing, paste and `setFocus()` and leaves the value out of the form; `readonly` submits it and keeps it unchanged |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

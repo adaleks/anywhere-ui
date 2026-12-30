@@ -33,6 +33,8 @@ import { AnyDividerPassThroughOptions } from "./components/divider/divider-pt";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 import { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
+import { AnyInputMaskPassThroughOptions } from "./components/input-mask/input-mask-pt";
+import { InputMaskCompleteEvent } from "./components/input-mask/input-mask";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 import { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
 import { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
@@ -107,6 +109,8 @@ export { AnyDividerPassThroughOptions } from "./components/divider/divider-pt";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 export { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
+export { AnyInputMaskPassThroughOptions } from "./components/input-mask/input-mask-pt";
+export { InputMaskCompleteEvent } from "./components/input-mask/input-mask";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 export { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
 export { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
@@ -2251,6 +2255,127 @@ export namespace Components {
           * @default false
          */
         "visible": boolean;
+    }
+    /**
+     * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
+     * or an ID. The `mask` has tokens: `9` a digit, `a` a letter and `*` a letter or a digit; every other
+     * character is a literal that the field types itself (`\` before a token makes it a literal), and the
+     * tokens after a `?` are optional.
+     * While the field has the focus it shows the whole mask, with `slotChar` in the empty places;
+     * characters that do not fit are left out, and a paste, an input method or a phone keyboard go
+     * through the same rules (an all-digit mask opens the numeric keyboard). `value` holds the formatted
+     * text, or with `unmask` only the typed characters. When the field loses the focus with an incomplete
+     * mask, `autoClear` empties it; otherwise the incomplete value stays and the field reports it to the
+     * form as not matching the format.
+     * It is a form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+     * `<label for>` outside it points to the host's `id`.
+     */
+    interface AnyInputMask {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Empties the field when it loses the focus with an incomplete mask. `auto-clear="false"` turns it off in HTML too (a form-associated element reads every other boolean attribute value as true).
+          * @default true
+         */
+        "autoClear": boolean;
+        /**
+          * The `autocomplete` attribute of the input, such as `tel` or `bday`.
+         */
+        "autocomplete": string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px field and a 16px text, so iOS does not zoom in), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Returns the native `<input>` element inside the shadow root.
+         */
+        "getNativeElement": () => Promise<HTMLInputElement | null>;
+        /**
+          * Helper or error message shown below the field.
+         */
+        "helperText": string;
+        /**
+          * Id of the native input inside the shadow root. A `<label for>` outside the component points to the host's `id` instead.
+          * @default `any-input-mask-${inputMaskIds++}`
+         */
+        "inputId": string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * The mask: `9` a digit, `a` a letter, `*` a letter or a digit, every other character a literal (`\9` is a literal 9), and the tokens after `?` optional. For example `(999) 999-9999`, `99/99/9999` or `aa-9999? x999`.
+          * @default null
+         */
+        "mask": string;
+        /**
+          * Name of the form field the value is submitted under.
+          * @default this.inputId
+         */
+        "name": string;
+        /**
+          * Text shown in the empty field without the focus.
+          * @default null
+         */
+        "placeholder": string;
+        /**
+          * Pass Through options for the masked input sections.
+          * @default null
+         */
+        "pt"?: AnyInputMaskPassThroughOptions;
+        /**
+          * The value cannot be changed.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * The field must be filled before the form is submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Moves the focus to the native input.
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Character shown in the empty places of the mask while the field has the focus. A longer text gives one character per place, such as `mm/dd/yyyy` for `99/99/9999`.
+          * @default "_"
+         */
+        "slotChar": string;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * `value`, `valueChange` and the form value hold only the typed characters, without the literals.
+          * @default false
+         */
+        "unmask": boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The value: the formatted text up to the last typed character (`(555) 123-4567`), or with `unmask` only the typed characters (`5551234567`). Either form can be set.
+          * @default null
+         */
+        "value": string;
     }
     /**
      * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
@@ -5687,6 +5812,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface InputMaskDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputMaskMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputNumberButtons {
         "textId": string;
         "textTitle": string;
@@ -6161,6 +6294,10 @@ export interface AnyDrawerCustomEvent<T> extends CustomEvent<T> {
 export interface AnyDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyDropdownElement;
+}
+export interface AnyInputMaskCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyInputMaskElement;
 }
 export interface AnyInputNumberCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -6752,6 +6889,40 @@ declare global {
     var HTMLAnyDropdownElement: {
         prototype: HTMLAnyDropdownElement;
         new (): HTMLAnyDropdownElement;
+    };
+    interface HTMLAnyInputMaskElementEventMap {
+        "valueChange": string | null;
+        "aOnComplete": InputMaskCompleteEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+    }
+    /**
+     * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
+     * or an ID. The `mask` has tokens: `9` a digit, `a` a letter and `*` a letter or a digit; every other
+     * character is a literal that the field types itself (`\` before a token makes it a literal), and the
+     * tokens after a `?` are optional.
+     * While the field has the focus it shows the whole mask, with `slotChar` in the empty places;
+     * characters that do not fit are left out, and a paste, an input method or a phone keyboard go
+     * through the same rules (an all-digit mask opens the numeric keyboard). `value` holds the formatted
+     * text, or with `unmask` only the typed characters. When the field loses the focus with an incomplete
+     * mask, `autoClear` empties it; otherwise the incomplete value stays and the field reports it to the
+     * form as not matching the format.
+     * It is a form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+     * `<label for>` outside it points to the host's `id`.
+     */
+    interface HTMLAnyInputMaskElement extends Components.AnyInputMask, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyInputMaskElementEventMap>(type: K, listener: (this: HTMLAnyInputMaskElement, ev: AnyInputMaskCustomEvent<HTMLAnyInputMaskElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyInputMaskElementEventMap>(type: K, listener: (this: HTMLAnyInputMaskElement, ev: AnyInputMaskCustomEvent<HTMLAnyInputMaskElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyInputMaskElement: {
+        prototype: HTMLAnyInputMaskElement;
+        new (): HTMLAnyInputMaskElement;
     };
     interface HTMLAnyInputNumberElementEventMap {
         "aOnInput": InputNumberInputEvent;
@@ -8164,6 +8335,18 @@ declare global {
         prototype: HTMLFormValidationDemoElement;
         new (): HTMLFormValidationDemoElement;
     };
+    interface HTMLInputMaskDemoElement extends Components.InputMaskDemo, HTMLStencilElement {
+    }
+    var HTMLInputMaskDemoElement: {
+        prototype: HTMLInputMaskDemoElement;
+        new (): HTMLInputMaskDemoElement;
+    };
+    interface HTMLInputMaskMobileElement extends Components.InputMaskMobile, HTMLStencilElement {
+    }
+    var HTMLInputMaskMobileElement: {
+        prototype: HTMLInputMaskMobileElement;
+        new (): HTMLInputMaskMobileElement;
+    };
     interface HTMLInputNumberButtonsElement extends Components.InputNumberButtons, HTMLStencilElement {
     }
     var HTMLInputNumberButtonsElement: {
@@ -8831,6 +9014,7 @@ declare global {
         "any-divider": HTMLAnyDividerElement;
         "any-drawer": HTMLAnyDrawerElement;
         "any-dropdown": HTMLAnyDropdownElement;
+        "any-input-mask": HTMLAnyInputMaskElement;
         "any-input-number": HTMLAnyInputNumberElement;
         "any-input-switch": HTMLAnyInputSwitchElement;
         "any-input-text": HTMLAnyInputTextElement;
@@ -8973,6 +9157,8 @@ declare global {
         "dropdown-template": HTMLDropdownTemplateElement;
         "dropdown-virtual-scroll": HTMLDropdownVirtualScrollElement;
         "form-validation-demo": HTMLFormValidationDemoElement;
+        "input-mask-demo": HTMLInputMaskDemoElement;
+        "input-mask-mobile": HTMLInputMaskMobileElement;
         "input-number-buttons": HTMLInputNumberButtonsElement;
         "input-number-currency": HTMLInputNumberCurrencyElement;
         "input-number-disabled": HTMLInputNumberDisabledElement;
@@ -11319,6 +11505,139 @@ declare namespace LocalJSX {
           * @default false
          */
         "visible"?: boolean;
+    }
+    /**
+     * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
+     * or an ID. The `mask` has tokens: `9` a digit, `a` a letter and `*` a letter or a digit; every other
+     * character is a literal that the field types itself (`\` before a token makes it a literal), and the
+     * tokens after a `?` are optional.
+     * While the field has the focus it shows the whole mask, with `slotChar` in the empty places;
+     * characters that do not fit are left out, and a paste, an input method or a phone keyboard go
+     * through the same rules (an all-digit mask opens the numeric keyboard). `value` holds the formatted
+     * text, or with `unmask` only the typed characters. When the field loses the focus with an incomplete
+     * mask, `autoClear` empties it; otherwise the incomplete value stays and the field reports it to the
+     * form as not matching the format.
+     * It is a form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+     * `<label for>` outside it points to the host's `id`.
+     */
+    interface AnyInputMask {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Empties the field when it loses the focus with an incomplete mask. `auto-clear="false"` turns it off in HTML too (a form-associated element reads every other boolean attribute value as true).
+          * @default true
+         */
+        "autoClear"?: boolean;
+        /**
+          * The `autocomplete` attribute of the input, such as `tel` or `bday`.
+         */
+        "autocomplete"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses the touch sizes (a 44px field and a 16px text, so iOS does not zoom in), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper or error message shown below the field.
+         */
+        "helperText"?: string;
+        /**
+          * Id of the native input inside the shadow root. A `<label for>` outside the component points to the host's `id` instead.
+          * @default `any-input-mask-${inputMaskIds++}`
+         */
+        "inputId"?: string;
+        /**
+          * Marks the field as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * The mask: `9` a digit, `a` a letter, `*` a letter or a digit, every other character a literal (`\9` is a literal 9), and the tokens after `?` optional. For example `(999) 999-9999`, `99/99/9999` or `aa-9999? x999`.
+          * @default null
+         */
+        "mask"?: string;
+        /**
+          * Name of the form field the value is submitted under.
+          * @default this.inputId
+         */
+        "name"?: string;
+        /**
+          * Emitted when the input loses the focus.
+         */
+        "onAOnBlur"?: (event: AnyInputMaskCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the typing fills the last required place of the mask.
+         */
+        "onAOnComplete"?: (event: AnyInputMaskCustomEvent<InputMaskCompleteEvent>) => void;
+        /**
+          * Emitted when the input receives the focus.
+         */
+        "onAOnFocus"?: (event: AnyInputMaskCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the value changes, by typing, a paste, a cut or `autoClear`.
+         */
+        "onValueChange"?: (event: AnyInputMaskCustomEvent<string | null>) => void;
+        /**
+          * Text shown in the empty field without the focus.
+          * @default null
+         */
+        "placeholder"?: string;
+        /**
+          * Pass Through options for the masked input sections.
+          * @default null
+         */
+        "pt"?: AnyInputMaskPassThroughOptions;
+        /**
+          * The value cannot be changed.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * The field must be filled before the form is submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Character shown in the empty places of the mask while the field has the focus. A longer text gives one character per place, such as `mm/dd/yyyy` for `99/99/9999`.
+          * @default "_"
+         */
+        "slotChar"?: string;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * `value`, `valueChange` and the form value hold only the typed characters, without the literals.
+          * @default false
+         */
+        "unmask"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The value: the formatted text up to the last typed character (`(555) 123-4567`), or with `unmask` only the typed characters (`5551234567`). Either form can be set.
+          * @default null
+         */
+        "value"?: string;
     }
     /**
      * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
@@ -14953,6 +15272,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface InputMaskDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface InputMaskMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface InputNumberButtons {
         "textId"?: string;
         "textTitle"?: string;
@@ -15735,6 +16062,26 @@ declare namespace LocalJSX {
         "helperText": string;
         "virtualScroll": boolean;
         "appendTo": "self" | "body";
+    }
+    interface AnyInputMaskAttributes {
+        "value": string;
+        "mask": string;
+        "slotChar": string;
+        "autoClear": boolean;
+        "unmask": boolean;
+        "inputId": string;
+        "name": string;
+        "placeholder": string;
+        "autocomplete": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyInputNumberAttributes {
         "value": number;
@@ -16685,6 +17032,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface InputMaskDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputMaskMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputNumberButtonsAttributes {
         "textId": string;
         "textTitle": string;
@@ -17094,6 +17449,7 @@ declare namespace LocalJSX {
         "any-divider": Omit<AnyDivider, keyof AnyDividerAttributes> & { [K in keyof AnyDivider & keyof AnyDividerAttributes]?: AnyDivider[K] } & { [K in keyof AnyDivider & keyof AnyDividerAttributes as `attr:${K}`]?: AnyDividerAttributes[K] } & { [K in keyof AnyDivider & keyof AnyDividerAttributes as `prop:${K}`]?: AnyDivider[K] };
         "any-drawer": Omit<AnyDrawer, keyof AnyDrawerAttributes> & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes]?: AnyDrawer[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `attr:${K}`]?: AnyDrawerAttributes[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `prop:${K}`]?: AnyDrawer[K] };
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
+        "any-input-mask": Omit<AnyInputMask, keyof AnyInputMaskAttributes> & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes]?: AnyInputMask[K] } & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes as `attr:${K}`]?: AnyInputMaskAttributes[K] } & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes as `prop:${K}`]?: AnyInputMask[K] };
         "any-input-number": Omit<AnyInputNumber, keyof AnyInputNumberAttributes> & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes]?: AnyInputNumber[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `attr:${K}`]?: AnyInputNumberAttributes[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `prop:${K}`]?: AnyInputNumber[K] };
         "any-input-switch": Omit<AnyInputSwitch, keyof AnyInputSwitchAttributes> & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes]?: AnyInputSwitch[K] } & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes as `attr:${K}`]?: AnyInputSwitchAttributes[K] } & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes as `prop:${K}`]?: AnyInputSwitch[K] };
         "any-input-text": Omit<AnyInputText, keyof AnyInputTextAttributes> & { [K in keyof AnyInputText & keyof AnyInputTextAttributes]?: AnyInputText[K] } & { [K in keyof AnyInputText & keyof AnyInputTextAttributes as `attr:${K}`]?: AnyInputTextAttributes[K] } & { [K in keyof AnyInputText & keyof AnyInputTextAttributes as `prop:${K}`]?: AnyInputText[K] };
@@ -17236,6 +17592,8 @@ declare namespace LocalJSX {
         "dropdown-template": Omit<DropdownTemplate, keyof DropdownTemplateAttributes> & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes]?: DropdownTemplate[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `attr:${K}`]?: DropdownTemplateAttributes[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `prop:${K}`]?: DropdownTemplate[K] };
         "dropdown-virtual-scroll": Omit<DropdownVirtualScroll, keyof DropdownVirtualScrollAttributes> & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes]?: DropdownVirtualScroll[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `attr:${K}`]?: DropdownVirtualScrollAttributes[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `prop:${K}`]?: DropdownVirtualScroll[K] };
         "form-validation-demo": Omit<FormValidationDemo, keyof FormValidationDemoAttributes> & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes]?: FormValidationDemo[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `attr:${K}`]?: FormValidationDemoAttributes[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `prop:${K}`]?: FormValidationDemo[K] };
+        "input-mask-demo": Omit<InputMaskDemo, keyof InputMaskDemoAttributes> & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes]?: InputMaskDemo[K] } & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes as `attr:${K}`]?: InputMaskDemoAttributes[K] } & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes as `prop:${K}`]?: InputMaskDemo[K] };
+        "input-mask-mobile": Omit<InputMaskMobile, keyof InputMaskMobileAttributes> & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes]?: InputMaskMobile[K] } & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes as `attr:${K}`]?: InputMaskMobileAttributes[K] } & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes as `prop:${K}`]?: InputMaskMobile[K] };
         "input-number-buttons": Omit<InputNumberButtons, keyof InputNumberButtonsAttributes> & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes]?: InputNumberButtons[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `attr:${K}`]?: InputNumberButtonsAttributes[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `prop:${K}`]?: InputNumberButtons[K] };
         "input-number-currency": Omit<InputNumberCurrency, keyof InputNumberCurrencyAttributes> & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes]?: InputNumberCurrency[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `attr:${K}`]?: InputNumberCurrencyAttributes[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `prop:${K}`]?: InputNumberCurrency[K] };
         "input-number-disabled": Omit<InputNumberDisabled, keyof InputNumberDisabledAttributes> & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes]?: InputNumberDisabled[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `attr:${K}`]?: InputNumberDisabledAttributes[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `prop:${K}`]?: InputNumberDisabled[K] };
@@ -17499,6 +17857,21 @@ declare module "@stencil/core" {
              * In mobile mode (`deviceMode`) the options open in a bottom sheet.
              */
             "any-dropdown": LocalJSX.IntrinsicElements["any-dropdown"] & JSXBase.HTMLAttributes<HTMLAnyDropdownElement>;
+            /**
+             * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
+             * or an ID. The `mask` has tokens: `9` a digit, `a` a letter and `*` a letter or a digit; every other
+             * character is a literal that the field types itself (`\` before a token makes it a literal), and the
+             * tokens after a `?` are optional.
+             * While the field has the focus it shows the whole mask, with `slotChar` in the empty places;
+             * characters that do not fit are left out, and a paste, an input method or a phone keyboard go
+             * through the same rules (an all-digit mask opens the numeric keyboard). `value` holds the formatted
+             * text, or with `unmask` only the typed characters. When the field loses the focus with an incomplete
+             * mask, `autoClear` empties it; otherwise the incomplete value stays and the field reports it to the
+             * form as not matching the format.
+             * It is a form-associated custom element: inside a `<form>` it submits its value under `name`, and a
+             * `<label for>` outside it points to the host's `id`.
+             */
+            "any-input-mask": LocalJSX.IntrinsicElements["any-input-mask"] & JSXBase.HTMLAttributes<HTMLAnyInputMaskElement>;
             /**
              * InputNumber is a component for numeric input, allowing users to input numeric values. It is a
              * form-associated custom element: inside a `<form>` it submits the number (not the formatted
@@ -17838,6 +18211,8 @@ declare module "@stencil/core" {
             "dropdown-template": LocalJSX.IntrinsicElements["dropdown-template"] & JSXBase.HTMLAttributes<HTMLDropdownTemplateElement>;
             "dropdown-virtual-scroll": LocalJSX.IntrinsicElements["dropdown-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLDropdownVirtualScrollElement>;
             "form-validation-demo": LocalJSX.IntrinsicElements["form-validation-demo"] & JSXBase.HTMLAttributes<HTMLFormValidationDemoElement>;
+            "input-mask-demo": LocalJSX.IntrinsicElements["input-mask-demo"] & JSXBase.HTMLAttributes<HTMLInputMaskDemoElement>;
+            "input-mask-mobile": LocalJSX.IntrinsicElements["input-mask-mobile"] & JSXBase.HTMLAttributes<HTMLInputMaskMobileElement>;
             "input-number-buttons": LocalJSX.IntrinsicElements["input-number-buttons"] & JSXBase.HTMLAttributes<HTMLInputNumberButtonsElement>;
             "input-number-currency": LocalJSX.IntrinsicElements["input-number-currency"] & JSXBase.HTMLAttributes<HTMLInputNumberCurrencyElement>;
             "input-number-disabled": LocalJSX.IntrinsicElements["input-number-disabled"] & JSXBase.HTMLAttributes<HTMLInputNumberDisabledElement>;
