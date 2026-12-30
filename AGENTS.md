@@ -423,7 +423,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   any cell fills them all); both write their native fields' text only through their own code in
   the browser (`value={Build.isBrowser ? undefined : text}`), since a render that set it while an
   input method composed would end the composition, and share `nativeValidationMessage()` from
-  `utils/helpers`.
+  `utils/helpers`. Rating (#426) is a radio group of stars (`role="radio"`, a roving tab stop) that
+  reports `required` itself; its default-true `cancel` also reads the `cancel` attribute, because a
+  form-associated element takes every boolean attribute string, `"false"` too, as true (#446).
 - Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
   interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
   `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A

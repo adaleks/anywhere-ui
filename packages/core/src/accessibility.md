@@ -215,6 +215,16 @@ application-shell components added in 0.7.0.
 | Validation | `required` without a code reports `valueMissing` and a shorter code `patternMismatch` to the form, with the browser's own messages |
 | Disabled | `disabled` blocks every cell, typing and `setFocus()` and leaves the code out of the form; `readonly` keeps the cells focusable and the code unchanged |
 
+## Rating
+
+| Aspect | Contract |
+| --- | --- |
+| Group | `role="radiogroup"` around the stars, named by a `<label for>` that points to the host or `pt.root["aria-label"]`, with `aria-required`, `aria-invalid`, `aria-disabled`, `aria-readonly` and `aria-describedby` (the helper text); every star is a `role="radio"` named by its value (`ratingStar` translation, "3 of 5 stars", or `starLabel`), `aria-checked` on the score; the icons are `aria-hidden` |
+| Keyboard | Tab reaches the group once (the selected star, or the first: a roving tab stop); Right and Up raise the score, Left and Down lower it (Left and Right mirrored right-to-left), stopping at the first and the last star; Home and End pick them, a digit picks that star, Space and Enter pick the focused one; with `cancel` Backspace, Delete and 0 clear the score |
+| Pointer | a click or a tap picks a star (with `cancel` the current star clears it); a hovering mouse previews the score, a tap does not leave a preview behind; in mobile mode every star is a 44px target |
+| Validation | `required` without a score reports `valueMissing` to the form, with the browser's own message |
+| Disabled | `disabled` blocks clicks, keys, `setFocus()` and the tab stop and leaves the score out of the form; `readonly` keeps the stars focusable and the score unchanged |
+
 ## Consumer responsibilities
 
 - Provide meaningful `aria-label`/`aria-labelledby` when content is custom.

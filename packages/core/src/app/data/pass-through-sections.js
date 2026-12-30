@@ -52,6 +52,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "info", description: "Strength text (the prompt before anything is typed)" },
     { name: "helper", description: "Helper or error message" },
   ],
+  "any-rating": [
+    { name: "root", description: "Group of stars" },
+    { name: "star", description: "Every star, a radio of the group" },
+    { name: "icon", description: "The icon inside every star" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-input-otp": [
     { name: "root", description: "Group of cells" },
     { name: "cell", description: "Every cell, a native input for one character" },

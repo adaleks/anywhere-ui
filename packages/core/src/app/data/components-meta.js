@@ -119,6 +119,13 @@ export const COMPONENTS = [
     description: "Single choice inside a radio group, with disabled options.",
   },
   {
+    name: "Rating",
+    path: "/rating",
+    category: "Form",
+    icon: "fa-solid:star",
+    description: "Score picked from a row of stars or custom icons, with the keyboard of a radio group.",
+  },
+  {
     name: "Button",
     path: "/button",
     category: "Button",

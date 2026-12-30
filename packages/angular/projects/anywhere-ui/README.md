@@ -111,7 +111,7 @@ forms (`formControl`, `formControlName`) and Signal Forms (`[formField]` from
 | `TextValueAccessor`    | `any-input-text`, `any-input-textarea`, `any-password`, `any-input-mask`, `any-input-otp`                                                                          |
 | `NumericValueAccessor` | `any-input-number`                                                                                                                                                 |
 | `BooleanValueAccessor` | `any-checkbox`, `any-input-switch`, `any-toggle-button`                                                                                                            |
-| `SelectValueAccessor`  | `any-dropdown`, `any-multiselect`, `any-listbox`, `any-autocomplete`, `any-date-picker`, `any-select-button`, `any-slider`, `any-radio-group`, `any-virtual-scroller` |
+| `SelectValueAccessor`  | `any-dropdown`, `any-multiselect`, `any-listbox`, `any-autocomplete`, `any-date-picker`, `any-select-button`, `any-slider`, `any-rating`, `any-radio-group`, `any-virtual-scroller` |
 | `RadioValueAccessor`   | `any-radio-button`                                                                                                                                                 |
 
 ```ts

@@ -1,0 +1,150 @@
+@import "../../themes/anywhere.globals.scss";
+@import "../input-text/input-text.scss";
+
+:host {
+  /**
+    * @prop --anyRatingIconSize: Size of a star's icon.
+    * @prop --anyRatingStarSize: Size of a star's target (the icon and the space around it).
+    * @prop --anyRatingGap: Space between the stars.
+    */
+  --anyRatingIconSize: 1.25rem;
+  --anyRatingStarSize: 1.75rem;
+  --anyRatingGap: 0.125rem;
+
+  display: inline-block;
+  max-width: 100%;
+  color: var(--text-color);
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+.any-rating {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.any-rating-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--anyRatingGap);
+}
+
+.any-rating-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--anyRatingStarSize);
+  height: var(--anyRatingStarSize);
+  border-radius: var(--any-radius, 6px);
+  color: var(--text-color-secondary);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.any-rating-icon {
+  display: inline-flex;
+  font-size: var(--anyRatingIconSize);
+  line-height: 1;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+  }
+
+  // the built-in star: outlined when unselected, filled when selected (Iconify icons keep their own)
+  .any-rating-builtin path {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+}
+
+.any-rating-star-on {
+  color: var(--primary-color);
+
+  .any-rating-icon .any-rating-builtin path {
+    fill: currentColor;
+  }
+}
+
+// the hovered preview is lighter than the score itself
+.any-rating-star-preview.any-rating-star-on {
+  color: color-mix(in srgb, var(--primary-color) 70%, transparent);
+}
+
+.any-rating-star:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 35%, transparent);
+}
+
+.any-rating:not(.any-disabled):not(.any-rating-readonly) .any-rating-star:hover {
+  transform: scale(1.12);
+}
+
+.any-rating-readonly .any-rating-star {
+  cursor: default;
+}
+
+.any-disabled {
+  opacity: 0.6;
+
+  .any-rating-star {
+    cursor: default;
+  }
+}
+
+.any-rating.any-invalid .any-rating-star:not(.any-rating-star-on) {
+  color: var(--any-error, #e4677e);
+}
+
+// Mobile presentation (deviceMode): every star reaches the touch target.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --anyRatingIconSize: 1.75rem;
+  --anyRatingStarSize: max(2.75rem, var(--anyTouchTarget, 2.75rem));
+  --anyRatingGap: 0;
+}
+
+// Unstyled: plain stars in the text color, without the frame, the colors or the motion.
+:host(.any-unstyled) {
+  .any-rating-star {
+    width: auto;
+    height: auto;
+    color: inherit;
+    transition: none;
+  }
+
+  .any-rating:not(.any-disabled):not(.any-rating-readonly) .any-rating-star:hover {
+    transform: none;
+  }
+
+  .any-rating-star:focus-visible {
+    box-shadow: none;
+  }
+
+  .any-input-text-helper {
+    margin-top: 0;
+    font-size: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-rating-star {
+    transition: none;
+  }
+
+  .any-rating:not(.any-disabled):not(.any-rating-readonly) .any-rating-star:hover {
+    transform: none;
+  }
+}

@@ -71,7 +71,7 @@ Every wrapper supports:
 
 ## Components
 
-`AnyAutocomplete`, `AnySelectButton`, `AnyToggleButton`, `AnySlider`, `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyPassword`, `AnyInputMask`, `AnyInputOtp`, `AnyInputSwitch`, `AnyCheckbox`,
+`AnyAutocomplete`, `AnySelectButton`, `AnyToggleButton`, `AnySlider`, `AnyRating`, `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyPassword`, `AnyInputMask`, `AnyInputOtp`, `AnyInputSwitch`, `AnyCheckbox`,
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
 `AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyAvatar`, `AnyAvatarGroup`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,

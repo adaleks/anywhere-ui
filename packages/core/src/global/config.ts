@@ -54,6 +54,7 @@ export const DEFAULT_TRANSLATIONS = {
   loading: "Loading",
   moreItems: "{0} more",
   otpCharacter: "Character {0} of {1}",
+  ratingStar: "{0} of {1} stars",
 };
 
 /**

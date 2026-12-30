@@ -40,6 +40,7 @@ export const DIRECTIVES = [
   d.AnyProgressSpinner,
   d.AnyRadioButton,
   d.AnyRadioGroup,
+  d.AnyRating,
   d.AnyRippleEffect,
   d.AnySelectButton,
   d.AnySkeleton,

@@ -11,6 +11,7 @@
 - Divider component [#423](https://github.com/adaleks/anywhere-ui/issues/423)
 - InputMask component [#424](https://github.com/adaleks/anywhere-ui/issues/424)
 - InputOtp component [#425](https://github.com/adaleks/anywhere-ui/issues/425)
+- Rating component [#426](https://github.com/adaleks/anywhere-ui/issues/426)
 - Keep the next release visible in the changelog and the release notes [#441](https://github.com/adaleks/anywhere-ui/issues/441)
 
 ---

@@ -44,6 +44,7 @@ import Message from "./views/Message/Message.js";
 import Chip from "./views/Chip/Chip.js";
 import RippleEffect from "./views/RippleEffect/RippleEffect.js";
 import RadioButton from "./views/RadioButton/RadioButton.js";
+import Rating from "./views/Rating/Rating.js";
 import Multiselect from "./views/Multiselect/Multiselect.js";
 import Dialog from "./views/Dialog/Dialog.js";
 import Drawer from "./views/Drawer/Drawer.js";
@@ -369,6 +370,10 @@ const router = async () => {
     {
       path: "/radio-button",
       view: RadioButton,
+    },
+    {
+      path: "/rating",
+      view: Rating,
     },
     {
       path: "/multiselect",

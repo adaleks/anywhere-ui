@@ -43,6 +43,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/rating",
+    version: "1.1.0",
+    type: "new",
+    text: "A star rating: a form control with the keyboard of a radio group, a hover preview, custom icons and touch-sized stars.",
+    issue: 426,
+  },
+  {
     path: "/input-otp",
     version: "1.1.0",
     type: "new",

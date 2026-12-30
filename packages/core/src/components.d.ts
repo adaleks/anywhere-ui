@@ -65,6 +65,7 @@ import { AnyProgressSpinnerPassThroughOptions } from "./components/progress-spin
 import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
+import { AnyRatingPassThroughOptions } from "./components/rating/rating-pt";
 import { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
 import { AnySelectButtonPassThroughOptions } from "./components/select-button/select-button-pt";
 import { SelectButtonChangeEvent } from "./components/select-button/select-button";
@@ -143,6 +144,7 @@ export { AnyProgressSpinnerPassThroughOptions } from "./components/progress-spin
 export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
+export { AnyRatingPassThroughOptions } from "./components/rating/rating-pt";
 export { AnyRippleEffectPassThroughOptions } from "./components/ripple-effect/ripple-effect-pt";
 export { AnySelectButtonPassThroughOptions } from "./components/select-button/select-button-pt";
 export { SelectButtonChangeEvent } from "./components/select-button/select-button";
@@ -4432,6 +4434,111 @@ export namespace Components {
         "value"?: any | null;
     }
     /**
+     * Rating takes a score from 1 to `stars`, shown as a row of stars. A click or a tap picks a star,
+     * and with `cancel` (the default) picking the current star again clears the score.
+     * The stars form a radio group: Tab reaches the group once (the selected star, or the first), the
+     * arrow keys change the score (mirrored right-to-left), Home and End pick the first and the last,
+     * a digit picks that star, and with `cancel` Backspace, Delete and 0 clear it. A pointer hovering a
+     * star previews the score.
+     * The stars are drawn by a built-in icon; `selectedIcon` and `unselectedIcon` take Iconify names
+     * instead (`fa-solid:heart`).
+     * It is a form-associated custom element: inside a `<form>` it submits the score under `name`, and
+     * a `<label for>` outside it points to the host's `id` (it names the group).
+     */
+    interface AnyRating {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Picking the current star again, Backspace, Delete or 0 clears the score. Set `cancel="false"` (or the property to `false`) to keep a score once picked.
+          * @default true
+         */
+        "cancel": boolean;
+        /**
+          * Desktop or mobile presentation: `mobile` gives every star the touch target (44px) and a larger icon, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the stars.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Helper or error message shown below the stars.
+         */
+        "helperText": string;
+        /**
+          * Marks the score as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * Name of the form field the score is submitted under.
+          * @default `any-rating-${ratingIds++}`
+         */
+        "name": string;
+        /**
+          * Pass Through options for the rating sections.
+          * @default null
+         */
+        "pt"?: AnyRatingPassThroughOptions;
+        /**
+          * The score cannot be changed; the stars still take the focus.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * A score must be picked before the form is submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Iconify icon of a selected star, for example `fa-solid:heart`. Defaults to a built-in star.
+          * @default null
+         */
+        "selectedIcon": string;
+        /**
+          * Moves the focus to the selected star (the first one without a score).
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Accessible label of each star; `{0}` is its value and `{1}` the number of stars. Defaults to the `ratingStar` translation ("3 of 5 stars").
+         */
+        "starLabel": string;
+        /**
+          * The number of stars.
+          * @default 5
+         */
+        "stars": number;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Iconify icon of an unselected star. Defaults to `selectedIcon`, or the built-in star.
+          * @default null
+         */
+        "unselectedIcon": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The score, from 1 to `stars`, or `null` when nothing is picked.
+          * @default null
+         */
+        "value": number | null;
+    }
+    /**
      * RippleEffect adds an ink ripple to its parent element.
      * A mouse or pen starts the ripple on press. A finger starts it after a short
      * rest (or at once when it lifts sooner), and a touch that moves or scrolls
@@ -6221,6 +6328,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface RatingDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface RatingMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RippleEffectBasic {
         "textId": string;
         "textTitle": string;
@@ -6485,6 +6600,10 @@ export interface AnyRadioButtonCustomEvent<T> extends CustomEvent<T> {
 export interface AnyRadioGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyRadioGroupElement;
+}
+export interface AnyRatingCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyRatingElement;
 }
 export interface AnySelectButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -7485,6 +7604,37 @@ declare global {
     var HTMLAnyRadioGroupElement: {
         prototype: HTMLAnyRadioGroupElement;
         new (): HTMLAnyRadioGroupElement;
+    };
+    interface HTMLAnyRatingElementEventMap {
+        "valueChange": number | null;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+    }
+    /**
+     * Rating takes a score from 1 to `stars`, shown as a row of stars. A click or a tap picks a star,
+     * and with `cancel` (the default) picking the current star again clears the score.
+     * The stars form a radio group: Tab reaches the group once (the selected star, or the first), the
+     * arrow keys change the score (mirrored right-to-left), Home and End pick the first and the last,
+     * a digit picks that star, and with `cancel` Backspace, Delete and 0 clear it. A pointer hovering a
+     * star previews the score.
+     * The stars are drawn by a built-in icon; `selectedIcon` and `unselectedIcon` take Iconify names
+     * instead (`fa-solid:heart`).
+     * It is a form-associated custom element: inside a `<form>` it submits the score under `name`, and
+     * a `<label for>` outside it points to the host's `id` (it names the group).
+     */
+    interface HTMLAnyRatingElement extends Components.AnyRating, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyRatingElementEventMap>(type: K, listener: (this: HTMLAnyRatingElement, ev: AnyRatingCustomEvent<HTMLAnyRatingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyRatingElementEventMap>(type: K, listener: (this: HTMLAnyRatingElement, ev: AnyRatingCustomEvent<HTMLAnyRatingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyRatingElement: {
+        prototype: HTMLAnyRatingElement;
+        new (): HTMLAnyRatingElement;
     };
     /**
      * RippleEffect adds an ink ripple to its parent element.
@@ -8946,6 +9096,18 @@ declare global {
         prototype: HTMLRadioButtonMobileElement;
         new (): HTMLRadioButtonMobileElement;
     };
+    interface HTMLRatingDemoElement extends Components.RatingDemo, HTMLStencilElement {
+    }
+    var HTMLRatingDemoElement: {
+        prototype: HTMLRatingDemoElement;
+        new (): HTMLRatingDemoElement;
+    };
+    interface HTMLRatingMobileElement extends Components.RatingMobile, HTMLStencilElement {
+    }
+    var HTMLRatingMobileElement: {
+        prototype: HTMLRatingMobileElement;
+        new (): HTMLRatingMobileElement;
+    };
     interface HTMLRippleEffectBasicElement extends Components.RippleEffectBasic, HTMLStencilElement {
     }
     var HTMLRippleEffectBasicElement: {
@@ -9206,6 +9368,7 @@ declare global {
         "any-progress-spinner": HTMLAnyProgressSpinnerElement;
         "any-radio-button": HTMLAnyRadioButtonElement;
         "any-radio-group": HTMLAnyRadioGroupElement;
+        "any-rating": HTMLAnyRatingElement;
         "any-ripple-effect": HTMLAnyRippleEffectElement;
         "any-select-button": HTMLAnySelectButtonElement;
         "any-skeleton": HTMLAnySkeletonElement;
@@ -9406,6 +9569,8 @@ declare global {
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
         "radio-button-group-state": HTMLRadioButtonGroupStateElement;
         "radio-button-mobile": HTMLRadioButtonMobileElement;
+        "rating-demo": HTMLRatingDemoElement;
+        "rating-mobile": HTMLRatingMobileElement;
         "ripple-effect-basic": HTMLRippleEffectBasicElement;
         "ripple-effect-color": HTMLRippleEffectColorElement;
         "ripple-effect-mobile": HTMLRippleEffectMobileElement;
@@ -14001,6 +14166,123 @@ declare namespace LocalJSX {
         "value"?: any | null;
     }
     /**
+     * Rating takes a score from 1 to `stars`, shown as a row of stars. A click or a tap picks a star,
+     * and with `cancel` (the default) picking the current star again clears the score.
+     * The stars form a radio group: Tab reaches the group once (the selected star, or the first), the
+     * arrow keys change the score (mirrored right-to-left), Home and End pick the first and the last,
+     * a digit picks that star, and with `cancel` Backspace, Delete and 0 clear it. A pointer hovering a
+     * star previews the score.
+     * The stars are drawn by a built-in icon; `selectedIcon` and `unselectedIcon` take Iconify names
+     * instead (`fa-solid:heart`).
+     * It is a form-associated custom element: inside a `<form>` it submits the score under `name`, and
+     * a `<label for>` outside it points to the host's `id` (it names the group).
+     */
+    interface AnyRating {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Picking the current star again, Backspace, Delete or 0 clears the score. Set `cancel="false"` (or the property to `false`) to keep a score once picked.
+          * @default true
+         */
+        "cancel"?: boolean;
+        /**
+          * Desktop or mobile presentation: `mobile` gives every star the touch target (44px) and a larger icon, `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the stars.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper or error message shown below the stars.
+         */
+        "helperText"?: string;
+        /**
+          * Marks the score as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * Name of the form field the score is submitted under.
+          * @default `any-rating-${ratingIds++}`
+         */
+        "name"?: string;
+        /**
+          * Emitted when the focus leaves the stars.
+         */
+        "onAOnBlur"?: (event: AnyRatingCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the focus enters the stars.
+         */
+        "onAOnFocus"?: (event: AnyRatingCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the score changes (`null` when it is cleared).
+         */
+        "onValueChange"?: (event: AnyRatingCustomEvent<number | null>) => void;
+        /**
+          * Pass Through options for the rating sections.
+          * @default null
+         */
+        "pt"?: AnyRatingPassThroughOptions;
+        /**
+          * The score cannot be changed; the stars still take the focus.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * A score must be picked before the form is submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Iconify icon of a selected star, for example `fa-solid:heart`. Defaults to a built-in star.
+          * @default null
+         */
+        "selectedIcon"?: string;
+        /**
+          * Accessible label of each star; `{0}` is its value and `{1}` the number of stars. Defaults to the `ratingStar` translation ("3 of 5 stars").
+         */
+        "starLabel"?: string;
+        /**
+          * The number of stars.
+          * @default 5
+         */
+        "stars"?: number;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Iconify icon of an unselected star. Defaults to `selectedIcon`, or the built-in star.
+          * @default null
+         */
+        "unselectedIcon"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The score, from 1 to `stars`, or `null` when nothing is picked.
+          * @default null
+         */
+        "value"?: number | null;
+    }
+    /**
      * RippleEffect adds an ink ripple to its parent element.
      * A mouse or pen starts the ripple on press. A finger starts it after a short
      * rest (or at once when it lifts sooner), and a touch that moves or scrolls
@@ -15865,6 +16147,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface RatingDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface RatingMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface RippleEffectBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -16760,6 +17050,24 @@ declare namespace LocalJSX {
         "styleClass": string;
         "deviceMode": DeviceMode;
     }
+    interface AnyRatingAttributes {
+        "value": number | null;
+        "stars": number;
+        "cancel": boolean;
+        "selectedIcon": string;
+        "unselectedIcon": string;
+        "name": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "starLabel": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
     interface AnyRippleEffectAttributes {
         "type": "bounded" | "unbounded";
         "deviceMode": DeviceMode;
@@ -17630,6 +17938,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface RatingDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface RatingMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RippleEffectBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -17801,6 +18117,7 @@ declare namespace LocalJSX {
         "any-progress-spinner": Omit<AnyProgressSpinner, keyof AnyProgressSpinnerAttributes> & { [K in keyof AnyProgressSpinner & keyof AnyProgressSpinnerAttributes]?: AnyProgressSpinner[K] } & { [K in keyof AnyProgressSpinner & keyof AnyProgressSpinnerAttributes as `attr:${K}`]?: AnyProgressSpinnerAttributes[K] } & { [K in keyof AnyProgressSpinner & keyof AnyProgressSpinnerAttributes as `prop:${K}`]?: AnyProgressSpinner[K] };
         "any-radio-button": Omit<AnyRadioButton, keyof AnyRadioButtonAttributes> & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes]?: AnyRadioButton[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `attr:${K}`]?: AnyRadioButtonAttributes[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `prop:${K}`]?: AnyRadioButton[K] };
         "any-radio-group": Omit<AnyRadioGroup, keyof AnyRadioGroupAttributes> & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes]?: AnyRadioGroup[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `attr:${K}`]?: AnyRadioGroupAttributes[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `prop:${K}`]?: AnyRadioGroup[K] };
+        "any-rating": Omit<AnyRating, keyof AnyRatingAttributes> & { [K in keyof AnyRating & keyof AnyRatingAttributes]?: AnyRating[K] } & { [K in keyof AnyRating & keyof AnyRatingAttributes as `attr:${K}`]?: AnyRatingAttributes[K] } & { [K in keyof AnyRating & keyof AnyRatingAttributes as `prop:${K}`]?: AnyRating[K] };
         "any-ripple-effect": Omit<AnyRippleEffect, keyof AnyRippleEffectAttributes> & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes]?: AnyRippleEffect[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `attr:${K}`]?: AnyRippleEffectAttributes[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `prop:${K}`]?: AnyRippleEffect[K] };
         "any-select-button": Omit<AnySelectButton, keyof AnySelectButtonAttributes> & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes]?: AnySelectButton[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `attr:${K}`]?: AnySelectButtonAttributes[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `prop:${K}`]?: AnySelectButton[K] };
         "any-skeleton": Omit<AnySkeleton, keyof AnySkeletonAttributes> & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes]?: AnySkeleton[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `attr:${K}`]?: AnySkeletonAttributes[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `prop:${K}`]?: AnySkeleton[K] };
@@ -18001,6 +18318,8 @@ declare namespace LocalJSX {
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
         "radio-button-group-state": Omit<RadioButtonGroupState, keyof RadioButtonGroupStateAttributes> & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes]?: RadioButtonGroupState[K] } & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes as `attr:${K}`]?: RadioButtonGroupStateAttributes[K] } & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes as `prop:${K}`]?: RadioButtonGroupState[K] };
         "radio-button-mobile": Omit<RadioButtonMobile, keyof RadioButtonMobileAttributes> & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes]?: RadioButtonMobile[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `attr:${K}`]?: RadioButtonMobileAttributes[K] } & { [K in keyof RadioButtonMobile & keyof RadioButtonMobileAttributes as `prop:${K}`]?: RadioButtonMobile[K] };
+        "rating-demo": Omit<RatingDemo, keyof RatingDemoAttributes> & { [K in keyof RatingDemo & keyof RatingDemoAttributes]?: RatingDemo[K] } & { [K in keyof RatingDemo & keyof RatingDemoAttributes as `attr:${K}`]?: RatingDemoAttributes[K] } & { [K in keyof RatingDemo & keyof RatingDemoAttributes as `prop:${K}`]?: RatingDemo[K] };
+        "rating-mobile": Omit<RatingMobile, keyof RatingMobileAttributes> & { [K in keyof RatingMobile & keyof RatingMobileAttributes]?: RatingMobile[K] } & { [K in keyof RatingMobile & keyof RatingMobileAttributes as `attr:${K}`]?: RatingMobileAttributes[K] } & { [K in keyof RatingMobile & keyof RatingMobileAttributes as `prop:${K}`]?: RatingMobile[K] };
         "ripple-effect-basic": Omit<RippleEffectBasic, keyof RippleEffectBasicAttributes> & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes]?: RippleEffectBasic[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `attr:${K}`]?: RippleEffectBasicAttributes[K] } & { [K in keyof RippleEffectBasic & keyof RippleEffectBasicAttributes as `prop:${K}`]?: RippleEffectBasic[K] };
         "ripple-effect-color": Omit<RippleEffectColor, keyof RippleEffectColorAttributes> & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes]?: RippleEffectColor[K] } & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes as `attr:${K}`]?: RippleEffectColorAttributes[K] } & { [K in keyof RippleEffectColor & keyof RippleEffectColorAttributes as `prop:${K}`]?: RippleEffectColor[K] };
         "ripple-effect-mobile": Omit<RippleEffectMobile, keyof RippleEffectMobileAttributes> & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes]?: RippleEffectMobile[K] } & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes as `attr:${K}`]?: RippleEffectMobileAttributes[K] } & { [K in keyof RippleEffectMobile & keyof RippleEffectMobileAttributes as `prop:${K}`]?: RippleEffectMobile[K] };
@@ -18346,6 +18665,19 @@ declare module "@stencil/core" {
              */
             "any-radio-group": LocalJSX.IntrinsicElements["any-radio-group"] & JSXBase.HTMLAttributes<HTMLAnyRadioGroupElement>;
             /**
+             * Rating takes a score from 1 to `stars`, shown as a row of stars. A click or a tap picks a star,
+             * and with `cancel` (the default) picking the current star again clears the score.
+             * The stars form a radio group: Tab reaches the group once (the selected star, or the first), the
+             * arrow keys change the score (mirrored right-to-left), Home and End pick the first and the last,
+             * a digit picks that star, and with `cancel` Backspace, Delete and 0 clear it. A pointer hovering a
+             * star previews the score.
+             * The stars are drawn by a built-in icon; `selectedIcon` and `unselectedIcon` take Iconify names
+             * instead (`fa-solid:heart`).
+             * It is a form-associated custom element: inside a `<form>` it submits the score under `name`, and
+             * a `<label for>` outside it points to the host's `id` (it names the group).
+             */
+            "any-rating": LocalJSX.IntrinsicElements["any-rating"] & JSXBase.HTMLAttributes<HTMLAnyRatingElement>;
+            /**
              * RippleEffect adds an ink ripple to its parent element.
              * A mouse or pen starts the ripple on press. A finger starts it after a short
              * rest (or at once when it lifts sooner), and a touch that moves or scrolls
@@ -18637,6 +18969,8 @@ declare module "@stencil/core" {
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
             "radio-button-group-state": LocalJSX.IntrinsicElements["radio-button-group-state"] & JSXBase.HTMLAttributes<HTMLRadioButtonGroupStateElement>;
             "radio-button-mobile": LocalJSX.IntrinsicElements["radio-button-mobile"] & JSXBase.HTMLAttributes<HTMLRadioButtonMobileElement>;
+            "rating-demo": LocalJSX.IntrinsicElements["rating-demo"] & JSXBase.HTMLAttributes<HTMLRatingDemoElement>;
+            "rating-mobile": LocalJSX.IntrinsicElements["rating-mobile"] & JSXBase.HTMLAttributes<HTMLRatingMobileElement>;
             "ripple-effect-basic": LocalJSX.IntrinsicElements["ripple-effect-basic"] & JSXBase.HTMLAttributes<HTMLRippleEffectBasicElement>;
             "ripple-effect-color": LocalJSX.IntrinsicElements["ripple-effect-color"] & JSXBase.HTMLAttributes<HTMLRippleEffectColorElement>;
             "ripple-effect-mobile": LocalJSX.IntrinsicElements["ripple-effect-mobile"] & JSXBase.HTMLAttributes<HTMLRippleEffectMobileElement>;
