@@ -43,6 +43,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/progress-spinner",
+    version: "1.1.0",
+    type: "new",
+    text: "An indeterminate loading spinner, sized and colored through custom properties, slower and steady under reduced motion.",
+    issue: 421,
+  },
+  {
     path: "/message",
     version: "1.1.0",
     type: "new",

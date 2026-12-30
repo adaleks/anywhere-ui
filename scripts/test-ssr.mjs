@@ -66,6 +66,7 @@ const ATTRS = {
   "any-chip": 'label="Chip" removable',
   "any-slider": 'value="40"',
   "any-progress-bar": 'value="60"',
+  "any-progress-spinner": 'aria-label="Loading on the server" stroke-width="5"',
   "any-dropdown": 'placeholder="Pick a city"',
   "any-multiselect": 'placeholder="Pick cities"',
   "any-autocomplete": 'placeholder="Search"',

@@ -25,6 +25,7 @@ import Accordion from "./views/Accordion/Accordion.js";
 import ConfirmDialog from "./views/ConfirmDialog/ConfirmDialog.js";
 import Skeleton from "./views/Skeleton/Skeleton.js";
 import ProgressBar from "./views/ProgressBar/ProgressBar.js";
+import ProgressSpinner from "./views/ProgressSpinner/ProgressSpinner.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";
@@ -268,6 +269,10 @@ const router = async () => {
     {
       path: "/progress-bar",
       view: ProgressBar,
+    },
+    {
+      path: "/progress-spinner",
+      view: ProgressSpinner,
     },
     {
       path: "/input-text",

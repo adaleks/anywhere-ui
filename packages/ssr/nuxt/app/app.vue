@@ -14,6 +14,7 @@ import {
   AnyInputTextarea,
   AnyPassword,
   AnyProgressBar,
+  AnyProgressSpinner,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -48,6 +49,7 @@ const name = ref("Ada");
       <AnyInputTextarea label="Note" value="A note" />
       <AnyPassword :toggle-mask="true" :feedback="true" placeholder="Password" />
       <AnyProgressBar :value="60" />
+      <AnyProgressSpinner aria-label="Loading on the server" :stroke-width="5" />
       <AnySkeleton width="10rem" height="1rem" />
       <AnyRadioGroup name="size" value="m">
         <AnyRadioButton value="s" label="Small" />

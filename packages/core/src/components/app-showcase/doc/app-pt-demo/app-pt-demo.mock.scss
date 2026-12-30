@@ -1536,6 +1536,30 @@
   font-size: 0.85rem;
 }
 
+.pt-mock-spinner {
+  display: inline-flex;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-spinner__svg {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  transform: rotate(-90deg);
+}
+
+.pt-mock-spinner__track {
+  stroke: color-mix(in srgb, var(--primary-color, #6366f1) 16%, transparent);
+}
+
+.pt-mock-spinner__circle {
+  stroke: var(--primary-color, #6366f1);
+}
+
 .pt-mock-message {
   display: flex;
   align-items: center;

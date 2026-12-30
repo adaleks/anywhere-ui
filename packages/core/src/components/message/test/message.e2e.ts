@@ -38,11 +38,16 @@ test.describe("any-message", () => {
 
   test("keeps every severity readable (4.5:1) in all showcase themes", async ({ page }) => {
     await page.goto("/message", { waitUntil: "networkidle" });
-    await expect(page.locator("message-demo any-message").first()).toHaveClass(/hydrated/);
     for (const theme of THEMES) {
-      const failures = await page.evaluate((name) => {
-        if (name) document.documentElement.setAttribute("data-theme", name);
-        else document.documentElement.removeAttribute("data-theme");
+      // load the page in the theme, as the showcase does after a theme change: setting
+      // data-theme alone leaves the page's dark surfaces out
+      await page.evaluate((name) => {
+        if (name) localStorage.setItem("anywhereTheme", name);
+        else localStorage.removeItem("anywhereTheme");
+      }, theme);
+      await page.reload({ waitUntil: "networkidle" });
+      await expect(page.locator("message-demo any-message").first()).toHaveClass(/hydrated/);
+      const failures = await page.evaluate(() => {
         const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
         const rgba = (color: string) => {
           canvas.clearRect(0, 0, 1, 1);
@@ -58,7 +63,6 @@ test.describe("any-message", () => {
           };
           return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
         };
-        const pageBg = rgba(getComputedStyle(document.body).backgroundColor);
         const over = (top: number[], bottom: number[]) => {
           const alpha = top[3] / 255;
           return [0, 1, 2].map((i) => top[i] * alpha + bottom[i] * (1 - alpha));
@@ -68,13 +72,14 @@ test.describe("any-message", () => {
           .map((host) => {
             const box = host.shadowRoot!.querySelector(".any-message")!;
             const style = getComputedStyle(box);
-            const bg = over(rgba(style.backgroundColor), pageBg);
+            const card = rgba(getComputedStyle(host.closest(".full-card")!).backgroundColor);
+            const bg = over(rgba(style.backgroundColor), card);
             const fg = over(rgba(style.color), bg);
             const [light, dark] = [luminance(bg), luminance(fg)].sort((a, b) => b - a);
             return { severity: host.getAttribute("severity"), ratio: Math.round(((light + 0.05) / (dark + 0.05)) * 100) / 100 };
           })
           .filter((item) => item.ratio < 4.5);
-      }, theme);
+      });
       expect(failures, `theme "${theme || "default"}"`).toEqual([]);
     }
   });

@@ -12,6 +12,7 @@
 @custom-variant part-cell (&::part(cell));
 @custom-variant part-cellLabel (&::part(cellLabel));
 @custom-variant part-chip (&::part(chip));
+@custom-variant part-circle (&::part(circle));
 @custom-variant part-clearButton (&::part(clearButton));
 @custom-variant part-closeButton (&::part(closeButton));
 @custom-variant part-columnChooser (&::part(columnChooser));
@@ -118,6 +119,7 @@
 @custom-variant part-stackHeader (&::part(stackHeader));
 @custom-variant part-submenu (&::part(submenu));
 @custom-variant part-summary (&::part(summary));
+@custom-variant part-svg (&::part(svg));
 @custom-variant part-tab (&::part(tab));
 @custom-variant part-table (&::part(table));
 @custom-variant part-textarea (&::part(textarea));

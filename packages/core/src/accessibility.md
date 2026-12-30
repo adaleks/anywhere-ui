@@ -107,6 +107,16 @@ application-shell components added in 0.7.0.
 | Badge dot | a dot with a value is `role="img"` named by the value |
 | Mobile | larger text (Chip, Tag) and badge size from the mobile tokens; the chip's remove button has a 44px touch area that does not make the chip bigger |
 
+## ProgressSpinner
+
+| Aspect | Contract |
+| --- | --- |
+| Role | `role="progressbar"` with `aria-busy="true"` and no value (the progress is unknown); named by `ariaLabel` or the `loading` translation ("Loading"); the SVG is decorative (`aria-hidden`) |
+| Focus | never focusable: Tab passes it by; announce the result (an `aria-live` region around the content) when the work ends |
+| Contrast | the arc keeps 3:1 against the card in the shipped light and dark themes (WCAG 1.4.11) |
+| Motion | under `prefers-reduced-motion` the arc keeps its length and the spinner turns 2.5 times slower |
+| Mobile | a 3rem spinner instead of 2.5rem; a size the app sets with `--progressSpinnerSize` wins |
+
 ## ProgressBar / Skeleton / RippleEffect
 
 | Aspect | Contract |

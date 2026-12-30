@@ -34,6 +34,7 @@ export { default as AnyTree } from "./components/AnyTree.svelte";
 export { default as AnyDataTable } from "./components/AnyDataTable.svelte";
 export { default as AnyPaginator } from "./components/AnyPaginator.svelte";
 export { default as AnyProgressBar } from "./components/AnyProgressBar.svelte";
+export { default as AnyProgressSpinner } from "./components/AnyProgressSpinner.svelte";
 export { default as AnySkeleton } from "./components/AnySkeleton.svelte";
 export { default as AnyConfirmDialog } from "./components/AnyConfirmDialog.svelte";
 

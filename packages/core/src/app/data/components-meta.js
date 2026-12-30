@@ -147,6 +147,13 @@ export const COMPONENTS = [
     description: "Determinate and indeterminate progress feedback.",
   },
   {
+    name: "ProgressSpinner",
+    path: "/progress-spinner",
+    category: "Misc",
+    icon: "fa-solid:spinner",
+    description: "An indeterminate loading indicator with a size, stroke and speed of your choice.",
+  },
+  {
     name: "Accordion",
     path: "/accordion",
     category: "Panel",

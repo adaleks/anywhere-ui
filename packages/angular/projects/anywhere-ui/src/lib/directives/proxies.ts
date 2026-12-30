@@ -36,6 +36,7 @@ import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dis
 import { defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
 import { defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
+import { defineCustomElement as defineAnyProgressSpinner } from '@anywhere-ui/core/dist/components/any-progress-spinner.js';
 import { defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
 import { defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
@@ -1398,6 +1399,29 @@ export class AnyProgressBar {
 
 
 export declare interface AnyProgressBar extends Components.AnyProgressBar {}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyProgressSpinner,
+  inputs: ['animationDuration', 'anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'pt', 'strokeWidth', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-progress-spinner',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['animationDuration', 'anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'pt', 'strokeWidth', 'styleClass', 'unstyled'],
+})
+export class AnyProgressSpinner {
+  protected el: HTMLAnyProgressSpinnerElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyProgressSpinner extends Components.AnyProgressSpinner {}
 
 
 @ProxyCmp({

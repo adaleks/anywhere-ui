@@ -148,4 +148,5 @@ export const MOBILE_SUPPORT = [
   { tag: "any-password", status: "supported", milestone: "0.13.0", issue: 391, sections: [] },
   // 1.1.0: new components
   { tag: "any-message", status: "supported", milestone: "1.1.0", issue: 420, sections: [] },
+  { tag: "any-progress-spinner", status: "supported", milestone: "1.1.0", issue: 421, sections: [] },
 ];

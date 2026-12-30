@@ -195,6 +195,9 @@ export const PT_DEMOS = {
   "any-progress-bar": {
     html: `<any-progress-bar value="65" label="Uploading"></any-progress-bar>`,
   },
+  "any-progress-spinner": {
+    html: `<any-progress-spinner aria-label="Loading the orders" stroke-width="5" style="--progressSpinnerSize: 3rem"></any-progress-spinner>`,
+  },
   "any-confirm-dialog": {
     html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
     props: { visible: true },

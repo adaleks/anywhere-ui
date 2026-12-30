@@ -52,6 +52,7 @@ import { AnyPasswordPassThroughOptions } from "./components/password/password-pt
 import { OverlayPlacement } from "./utils/overlay";
 import { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 import { AnyProgressBarPassThroughOptions } from "./components/progress-bar/progress-bar-pt";
+import { AnyProgressSpinnerPassThroughOptions } from "./components/progress-spinner/progress-spinner-pt";
 import { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 import { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 import { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
@@ -120,6 +121,7 @@ export { AnyPasswordPassThroughOptions } from "./components/password/password-pt
 export { OverlayPlacement } from "./utils/overlay";
 export { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
 export { AnyProgressBarPassThroughOptions } from "./components/progress-bar/progress-bar-pt";
+export { AnyProgressSpinnerPassThroughOptions } from "./components/progress-spinner/progress-spinner-pt";
 export { AnyRadioButtonPassThroughOptions } from "./components/radio-button/radio-button-pt";
 export { AnyRadioGroupPassThroughOptions } from "./components/radio-group/radio-group-pt";
 export { RadioGroupChangeEventDetail } from "./components/radio-group/radio-group-inteface";
@@ -3757,6 +3759,63 @@ export namespace Components {
          */
         "value": number;
     }
+    /**
+     * ProgressSpinner is an indeterminate loading indicator: a rotating arc on a
+     * faint ring, for work whose length is unknown. Use ProgressBar when the
+     * progress can be measured.
+     * Its root is a `role="progressbar"` element with `aria-busy="true"`, named
+     * by `ariaLabel` or the `loading` translation ("Loading"). Its size is
+     * `--progressSpinnerSize` (2.5rem; set it on the element, in CSS or through
+     * `anyStyle`) and its color `--progressSpinnerColor` (the primary color). Under `prefers-reduced-motion` the arc keeps its length and
+     * turns slowly.
+     * In mobile mode (`deviceMode`) the spinner is larger.
+     */
+    interface AnyProgressSpinner {
+        /**
+          * Duration of one turn of the arc, a CSS time such as `2s` or `1500ms`.
+          * @default "2s"
+         */
+        "animationDuration": string;
+        /**
+          * Inline style of the spinner.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible label of the spinner. Defaults to the `loading` translation ("Loading").
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Presentation: `mobile` uses a larger spinner, `desktop` the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Pass Through options for the spinner sections.
+          * @default null
+         */
+        "pt"?: AnyProgressSpinnerPassThroughOptions;
+        /**
+          * Thickness of the ring in units of the spinner's 48×48 view box, from 0.5 to 20.
+          * @default 4
+         */
+        "strokeWidth": number;
+        /**
+          * Style class of the spinner.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     interface AnyRadioButton {
         /**
           * Inline style of the component.
@@ -5653,6 +5712,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface ProgressSpinnerDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ProgressSpinnerMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RadioButtonBasic {
         "textId": string;
         "textTitle": string;
@@ -6721,6 +6788,23 @@ declare global {
     var HTMLAnyProgressBarElement: {
         prototype: HTMLAnyProgressBarElement;
         new (): HTMLAnyProgressBarElement;
+    };
+    /**
+     * ProgressSpinner is an indeterminate loading indicator: a rotating arc on a
+     * faint ring, for work whose length is unknown. Use ProgressBar when the
+     * progress can be measured.
+     * Its root is a `role="progressbar"` element with `aria-busy="true"`, named
+     * by `ariaLabel` or the `loading` translation ("Loading"). Its size is
+     * `--progressSpinnerSize` (2.5rem; set it on the element, in CSS or through
+     * `anyStyle`) and its color `--progressSpinnerColor` (the primary color). Under `prefers-reduced-motion` the arc keeps its length and
+     * turns slowly.
+     * In mobile mode (`deviceMode`) the spinner is larger.
+     */
+    interface HTMLAnyProgressSpinnerElement extends Components.AnyProgressSpinner, HTMLStencilElement {
+    }
+    var HTMLAnyProgressSpinnerElement: {
+        prototype: HTMLAnyProgressSpinnerElement;
+        new (): HTMLAnyProgressSpinnerElement;
     };
     interface HTMLAnyRadioButtonElementEventMap {
         "aOnSelect": MouseEvent;
@@ -8139,6 +8223,18 @@ declare global {
         prototype: HTMLProgressBarMobileElement;
         new (): HTMLProgressBarMobileElement;
     };
+    interface HTMLProgressSpinnerDemoElement extends Components.ProgressSpinnerDemo, HTMLStencilElement {
+    }
+    var HTMLProgressSpinnerDemoElement: {
+        prototype: HTMLProgressSpinnerDemoElement;
+        new (): HTMLProgressSpinnerDemoElement;
+    };
+    interface HTMLProgressSpinnerMobileElement extends Components.ProgressSpinnerMobile, HTMLStencilElement {
+    }
+    var HTMLProgressSpinnerMobileElement: {
+        prototype: HTMLProgressSpinnerMobileElement;
+        new (): HTMLProgressSpinnerMobileElement;
+    };
     interface HTMLRadioButtonBasicElement extends Components.RadioButtonBasic, HTMLStencilElement {
     }
     var HTMLRadioButtonBasicElement: {
@@ -8415,6 +8511,7 @@ declare global {
         "any-password": HTMLAnyPasswordElement;
         "any-popover": HTMLAnyPopoverElement;
         "any-progress-bar": HTMLAnyProgressBarElement;
+        "any-progress-spinner": HTMLAnyProgressSpinnerElement;
         "any-radio-button": HTMLAnyRadioButtonElement;
         "any-radio-group": HTMLAnyRadioGroupElement;
         "any-ripple-effect": HTMLAnyRippleEffectElement;
@@ -8603,6 +8700,8 @@ declare global {
         "progress-bar-indeterminate": HTMLProgressBarIndeterminateElement;
         "progress-bar-label": HTMLProgressBarLabelElement;
         "progress-bar-mobile": HTMLProgressBarMobileElement;
+        "progress-spinner-demo": HTMLProgressSpinnerDemoElement;
+        "progress-spinner-mobile": HTMLProgressSpinnerMobileElement;
         "radio-button-basic": HTMLRadioButtonBasicElement;
         "radio-button-dynamic": HTMLRadioButtonDynamicElement;
         "radio-button-group-state": HTMLRadioButtonGroupStateElement;
@@ -12503,6 +12602,63 @@ declare namespace LocalJSX {
          */
         "value"?: number;
     }
+    /**
+     * ProgressSpinner is an indeterminate loading indicator: a rotating arc on a
+     * faint ring, for work whose length is unknown. Use ProgressBar when the
+     * progress can be measured.
+     * Its root is a `role="progressbar"` element with `aria-busy="true"`, named
+     * by `ariaLabel` or the `loading` translation ("Loading"). Its size is
+     * `--progressSpinnerSize` (2.5rem; set it on the element, in CSS or through
+     * `anyStyle`) and its color `--progressSpinnerColor` (the primary color). Under `prefers-reduced-motion` the arc keeps its length and
+     * turns slowly.
+     * In mobile mode (`deviceMode`) the spinner is larger.
+     */
+    interface AnyProgressSpinner {
+        /**
+          * Duration of one turn of the arc, a CSS time such as `2s` or `1500ms`.
+          * @default "2s"
+         */
+        "animationDuration"?: string;
+        /**
+          * Inline style of the spinner.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible label of the spinner. Defaults to the `loading` translation ("Loading").
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Presentation: `mobile` uses a larger spinner, `desktop` the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Pass Through options for the spinner sections.
+          * @default null
+         */
+        "pt"?: AnyProgressSpinnerPassThroughOptions;
+        /**
+          * Thickness of the ring in units of the spinner's 48×48 view box, from 0.5 to 20.
+          * @default 4
+         */
+        "strokeWidth"?: number;
+        /**
+          * Style class of the spinner.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     interface AnyRadioButton {
         /**
           * Inline style of the component.
@@ -14490,6 +14646,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ProgressSpinnerDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface ProgressSpinnerMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface RadioButtonBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -15287,6 +15451,15 @@ declare namespace LocalJSX {
         "respectReducedMotion": boolean;
         "striped": boolean;
         "animated": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
+    interface AnyProgressSpinnerAttributes {
+        "strokeWidth": number;
+        "animationDuration": string;
+        "ariaLabel": string;
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
@@ -16137,6 +16310,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ProgressSpinnerDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ProgressSpinnerMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface RadioButtonBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -16316,6 +16497,7 @@ declare namespace LocalJSX {
         "any-password": Omit<AnyPassword, keyof AnyPasswordAttributes> & { [K in keyof AnyPassword & keyof AnyPasswordAttributes]?: AnyPassword[K] } & { [K in keyof AnyPassword & keyof AnyPasswordAttributes as `attr:${K}`]?: AnyPasswordAttributes[K] } & { [K in keyof AnyPassword & keyof AnyPasswordAttributes as `prop:${K}`]?: AnyPassword[K] };
         "any-popover": Omit<AnyPopover, keyof AnyPopoverAttributes> & { [K in keyof AnyPopover & keyof AnyPopoverAttributes]?: AnyPopover[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `attr:${K}`]?: AnyPopoverAttributes[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `prop:${K}`]?: AnyPopover[K] };
         "any-progress-bar": Omit<AnyProgressBar, keyof AnyProgressBarAttributes> & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes]?: AnyProgressBar[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `attr:${K}`]?: AnyProgressBarAttributes[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `prop:${K}`]?: AnyProgressBar[K] };
+        "any-progress-spinner": Omit<AnyProgressSpinner, keyof AnyProgressSpinnerAttributes> & { [K in keyof AnyProgressSpinner & keyof AnyProgressSpinnerAttributes]?: AnyProgressSpinner[K] } & { [K in keyof AnyProgressSpinner & keyof AnyProgressSpinnerAttributes as `attr:${K}`]?: AnyProgressSpinnerAttributes[K] } & { [K in keyof AnyProgressSpinner & keyof AnyProgressSpinnerAttributes as `prop:${K}`]?: AnyProgressSpinner[K] };
         "any-radio-button": Omit<AnyRadioButton, keyof AnyRadioButtonAttributes> & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes]?: AnyRadioButton[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `attr:${K}`]?: AnyRadioButtonAttributes[K] } & { [K in keyof AnyRadioButton & keyof AnyRadioButtonAttributes as `prop:${K}`]?: AnyRadioButton[K] };
         "any-radio-group": Omit<AnyRadioGroup, keyof AnyRadioGroupAttributes> & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes]?: AnyRadioGroup[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `attr:${K}`]?: AnyRadioGroupAttributes[K] } & { [K in keyof AnyRadioGroup & keyof AnyRadioGroupAttributes as `prop:${K}`]?: AnyRadioGroup[K] };
         "any-ripple-effect": Omit<AnyRippleEffect, keyof AnyRippleEffectAttributes> & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes]?: AnyRippleEffect[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `attr:${K}`]?: AnyRippleEffectAttributes[K] } & { [K in keyof AnyRippleEffect & keyof AnyRippleEffectAttributes as `prop:${K}`]?: AnyRippleEffect[K] };
@@ -16504,6 +16686,8 @@ declare namespace LocalJSX {
         "progress-bar-indeterminate": Omit<ProgressBarIndeterminate, keyof ProgressBarIndeterminateAttributes> & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes]?: ProgressBarIndeterminate[K] } & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes as `attr:${K}`]?: ProgressBarIndeterminateAttributes[K] } & { [K in keyof ProgressBarIndeterminate & keyof ProgressBarIndeterminateAttributes as `prop:${K}`]?: ProgressBarIndeterminate[K] };
         "progress-bar-label": Omit<ProgressBarLabel, keyof ProgressBarLabelAttributes> & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes]?: ProgressBarLabel[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `attr:${K}`]?: ProgressBarLabelAttributes[K] } & { [K in keyof ProgressBarLabel & keyof ProgressBarLabelAttributes as `prop:${K}`]?: ProgressBarLabel[K] };
         "progress-bar-mobile": Omit<ProgressBarMobile, keyof ProgressBarMobileAttributes> & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes]?: ProgressBarMobile[K] } & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes as `attr:${K}`]?: ProgressBarMobileAttributes[K] } & { [K in keyof ProgressBarMobile & keyof ProgressBarMobileAttributes as `prop:${K}`]?: ProgressBarMobile[K] };
+        "progress-spinner-demo": Omit<ProgressSpinnerDemo, keyof ProgressSpinnerDemoAttributes> & { [K in keyof ProgressSpinnerDemo & keyof ProgressSpinnerDemoAttributes]?: ProgressSpinnerDemo[K] } & { [K in keyof ProgressSpinnerDemo & keyof ProgressSpinnerDemoAttributes as `attr:${K}`]?: ProgressSpinnerDemoAttributes[K] } & { [K in keyof ProgressSpinnerDemo & keyof ProgressSpinnerDemoAttributes as `prop:${K}`]?: ProgressSpinnerDemo[K] };
+        "progress-spinner-mobile": Omit<ProgressSpinnerMobile, keyof ProgressSpinnerMobileAttributes> & { [K in keyof ProgressSpinnerMobile & keyof ProgressSpinnerMobileAttributes]?: ProgressSpinnerMobile[K] } & { [K in keyof ProgressSpinnerMobile & keyof ProgressSpinnerMobileAttributes as `attr:${K}`]?: ProgressSpinnerMobileAttributes[K] } & { [K in keyof ProgressSpinnerMobile & keyof ProgressSpinnerMobileAttributes as `prop:${K}`]?: ProgressSpinnerMobile[K] };
         "radio-button-basic": Omit<RadioButtonBasic, keyof RadioButtonBasicAttributes> & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes]?: RadioButtonBasic[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `attr:${K}`]?: RadioButtonBasicAttributes[K] } & { [K in keyof RadioButtonBasic & keyof RadioButtonBasicAttributes as `prop:${K}`]?: RadioButtonBasic[K] };
         "radio-button-dynamic": Omit<RadioButtonDynamic, keyof RadioButtonDynamicAttributes> & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes]?: RadioButtonDynamic[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `attr:${K}`]?: RadioButtonDynamicAttributes[K] } & { [K in keyof RadioButtonDynamic & keyof RadioButtonDynamicAttributes as `prop:${K}`]?: RadioButtonDynamic[K] };
         "radio-button-group-state": Omit<RadioButtonGroupState, keyof RadioButtonGroupStateAttributes> & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes]?: RadioButtonGroupState[K] } & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes as `attr:${K}`]?: RadioButtonGroupStateAttributes[K] } & { [K in keyof RadioButtonGroupState & keyof RadioButtonGroupStateAttributes as `prop:${K}`]?: RadioButtonGroupState[K] };
@@ -16755,6 +16939,18 @@ declare module "@stencil/core" {
              * use the larger mobile text.
              */
             "any-progress-bar": LocalJSX.IntrinsicElements["any-progress-bar"] & JSXBase.HTMLAttributes<HTMLAnyProgressBarElement>;
+            /**
+             * ProgressSpinner is an indeterminate loading indicator: a rotating arc on a
+             * faint ring, for work whose length is unknown. Use ProgressBar when the
+             * progress can be measured.
+             * Its root is a `role="progressbar"` element with `aria-busy="true"`, named
+             * by `ariaLabel` or the `loading` translation ("Loading"). Its size is
+             * `--progressSpinnerSize` (2.5rem; set it on the element, in CSS or through
+             * `anyStyle`) and its color `--progressSpinnerColor` (the primary color). Under `prefers-reduced-motion` the arc keeps its length and
+             * turns slowly.
+             * In mobile mode (`deviceMode`) the spinner is larger.
+             */
+            "any-progress-spinner": LocalJSX.IntrinsicElements["any-progress-spinner"] & JSXBase.HTMLAttributes<HTMLAnyProgressSpinnerElement>;
             "any-radio-button": LocalJSX.IntrinsicElements["any-radio-button"] & JSXBase.HTMLAttributes<HTMLAnyRadioButtonElement>;
             /**
              * RadioGroup holds a set of `any-radio-button` children and keeps the selected value; it is the form
@@ -17040,6 +17236,8 @@ declare module "@stencil/core" {
             "progress-bar-indeterminate": LocalJSX.IntrinsicElements["progress-bar-indeterminate"] & JSXBase.HTMLAttributes<HTMLProgressBarIndeterminateElement>;
             "progress-bar-label": LocalJSX.IntrinsicElements["progress-bar-label"] & JSXBase.HTMLAttributes<HTMLProgressBarLabelElement>;
             "progress-bar-mobile": LocalJSX.IntrinsicElements["progress-bar-mobile"] & JSXBase.HTMLAttributes<HTMLProgressBarMobileElement>;
+            "progress-spinner-demo": LocalJSX.IntrinsicElements["progress-spinner-demo"] & JSXBase.HTMLAttributes<HTMLProgressSpinnerDemoElement>;
+            "progress-spinner-mobile": LocalJSX.IntrinsicElements["progress-spinner-mobile"] & JSXBase.HTMLAttributes<HTMLProgressSpinnerMobileElement>;
             "radio-button-basic": LocalJSX.IntrinsicElements["radio-button-basic"] & JSXBase.HTMLAttributes<HTMLRadioButtonBasicElement>;
             "radio-button-dynamic": LocalJSX.IntrinsicElements["radio-button-dynamic"] & JSXBase.HTMLAttributes<HTMLRadioButtonDynamicElement>;
             "radio-button-group-state": LocalJSX.IntrinsicElements["radio-button-group-state"] & JSXBase.HTMLAttributes<HTMLRadioButtonGroupStateElement>;

@@ -51,6 +51,7 @@ export const DEFAULT_TRANSLATIONS = {
   strong: "Strong",
   showPassword: "Show password",
   close: "Close",
+  loading: "Loading",
 };
 
 /**

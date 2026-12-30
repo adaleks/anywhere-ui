@@ -15,6 +15,7 @@
     AnyInputTextarea,
     AnyPassword,
     AnyProgressBar,
+    AnyProgressSpinner,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -53,6 +54,7 @@
     <AnyInputTextarea label="Note" value="A note" />
     <AnyPassword toggleMask feedback placeholder="Password" />
     <AnyProgressBar value={60} />
+    <AnyProgressSpinner ariaLabel="Loading on the server" strokeWidth={5} />
     <AnySkeleton width="10rem" height="1rem" />
     <AnyRadioGroup name="size" value="m">
       <AnyRadioButton value="s" label="Small" />
