@@ -14,4 +14,6 @@ export interface Translation {
   close?: string;
   /** ProgressSpinner: the accessible label of the spinner. */
   loading?: string;
+  /** AvatarGroup: the accessible label of the "+N" avatar; `{0}` is the number of hidden avatars. */
+  moreItems?: string;
 }

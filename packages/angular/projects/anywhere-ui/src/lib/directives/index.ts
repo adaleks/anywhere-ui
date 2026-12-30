@@ -5,6 +5,8 @@ export const DIRECTIVES = [
   d.AnyAccordion,
   d.AnyAccordionPanel,
   d.AnyAutocomplete,
+  d.AnyAvatar,
+  d.AnyAvatarGroup,
   d.AnyBadge,
   d.AnyBadgeOverlay,
   d.AnyBreadcrumb,

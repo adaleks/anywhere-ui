@@ -310,6 +310,17 @@ export const PASS_THROUGH_SECTIONS = {
     // the rows-per-page choices open in the shared bottom sheet in mobile mode
     ...MOBILE_SHEET_SECTIONS,
   ],
+  "any-avatar": [
+    { name: "root", description: "Avatar element" },
+    { name: "image", description: "Image" },
+    { name: "label", description: "Label (initials)" },
+    { name: "icon", description: "Icon" },
+    { name: "badge", description: "Corner with the slotted badge" },
+  ],
+  "any-avatar-group": [
+    { name: "root", description: "Group element" },
+    { name: "overflow", description: "\"+N\" avatar for the hidden ones" },
+  ],
   "any-badge": [
     { name: "root", description: "Badge host" },
     { name: "badge", description: "Badge element with the value" },

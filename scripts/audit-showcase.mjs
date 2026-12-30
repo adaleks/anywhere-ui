@@ -39,6 +39,7 @@ const audited = [
   ["ConfirmDialog", "any-confirm-dialog", "/confirm-dialog"],
   ["Skeleton", "any-skeleton", "/skeleton"],
   ["ProgressBar", "any-progress-bar", "/progress-bar"],
+  ["Avatar", "any-avatar", "/avatar"],
 ];
 
 for (const [name, tag, path] of audited) {

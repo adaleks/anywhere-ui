@@ -103,7 +103,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-overlay"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-overlay"].includes(this.tag)) {
       this.previewHost.innerHTML =
         this.hasMobileSections && this.device === "mobile"
           ? this.mobileMockMarkup(this.tag)
@@ -832,6 +832,27 @@ export class AppPtDemo {
             <span class="pt-mock-radio__label">Two</span>
           </span>
           <span class="pt-mock-helper" data-pt-section="helper">Pick one option</span>
+        </div>`;
+    }
+    if (tag === "any-avatar") {
+      // the root, image and badge on one avatar; a label and an icon avatar show the other content
+      return `
+        <div class="pt-mock pt-mock-avatar">
+          <span class="pt-mock-avatar__item pt-mock-avatar__item--circle" data-pt-section="root">
+            <img class="pt-mock-avatar__img" data-pt-section="image" src="assets/images/avatar/person-1.svg" alt="" />
+            <span class="pt-mock-avatar__badge" data-pt-section="badge"><span class="pt-mock-avatar__badge-value">4</span></span>
+          </span>
+          <span class="pt-mock-avatar__item"><span class="pt-mock-avatar__label" data-pt-section="label">MN</span></span>
+          <span class="pt-mock-avatar__item pt-mock-avatar__item--circle"><span class="pt-mock-avatar__icon" data-pt-section="icon"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M224 256a128 128 0 1 0 0-256 128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3 0 498.7 13.3 512 29.7 512h388.6c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3z"/></svg></span></span>
+        </div>`;
+    }
+    if (tag === "any-avatar-group") {
+      return `
+        <div class="pt-mock pt-mock-avatargroup" data-pt-section="root">
+          <span class="pt-mock-avatar__item pt-mock-avatar__item--circle"><img class="pt-mock-avatar__img" src="assets/images/avatar/person-1.svg" alt="" /></span>
+          <span class="pt-mock-avatar__item pt-mock-avatar__item--circle"><img class="pt-mock-avatar__img" src="assets/images/avatar/person-2.svg" alt="" /></span>
+          <span class="pt-mock-avatar__item pt-mock-avatar__item--circle"><span class="pt-mock-avatar__label">SI</span></span>
+          <span class="pt-mock-avatar__item pt-mock-avatar__item--circle" data-pt-section="overflow"><span class="pt-mock-avatar__label">+2</span></span>
         </div>`;
     }
     if (tag === "any-badge") {

@@ -9,4 +9,5 @@ export class TranslationKeys {
   public static readonly SHOW_PASSWORD = "showPassword";
   public static readonly CLOSE = "close";
   public static readonly LOADING = "loading";
+  public static readonly MORE_ITEMS = "moreItems";
 }

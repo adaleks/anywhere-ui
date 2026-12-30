@@ -1,0 +1,46 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --avatarGroupOverlap: How far each avatar overlaps the one before it, as a share of its size.
+    * @prop --avatarGroupRingWidth: Width of the ring around each avatar, which separates the overlapping avatars.
+    * @prop --avatarGroupRingColor: Color of the ring, the background behind the group.
+    */
+  --avatarGroupOverlap: 0.3;
+  --avatarGroupRingWidth: 2px;
+  --avatarGroupRingColor: var(--any-content-bg, #ffffff);
+
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+.any-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+::slotted(any-avatar),
+.any-avatar-group-overflow {
+  --avatarRingWidth: var(--avatarGroupRingWidth);
+  --avatarRingColor: var(--avatarGroupRingColor);
+}
+
+// every avatar after the first one overlaps the one before it, by a share of its own size
+::slotted(any-avatar:not(:first-of-type)),
+.any-avatar-group-overflow {
+  margin-inline-start: calc(var(--avatarSize) * var(--avatarGroupOverlap) * -1);
+}
+
+// Unstyled: the avatars sit next to each other, without a ring.
+:host(.any-unstyled) {
+  ::slotted(any-avatar),
+  .any-avatar-group-overflow {
+    --avatarRingWidth: 0px;
+    margin-inline-start: 0;
+  }
+}

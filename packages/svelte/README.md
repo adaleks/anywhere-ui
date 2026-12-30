@@ -73,7 +73,7 @@ Every wrapper supports:
 
 `AnyAutocomplete`, `AnySelectButton`, `AnyToggleButton`, `AnySlider`, `AnyButton`, `AnyInputText`, `AnyInputTextarea`, `AnyInputNumber`, `AnyPassword`, `AnyInputSwitch`, `AnyCheckbox`,
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
-`AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
+`AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyAvatar`, `AnyAvatarGroup`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
 `AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyTree`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnyProgressSpinner`, `AnySkeleton` and `AnyConfirmDialog`.

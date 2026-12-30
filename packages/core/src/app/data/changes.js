@@ -43,6 +43,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/avatar",
+    version: "1.1.0",
+    type: "new",
+    text: "Avatar shows an image, initials or an icon, falls back when the image fails and takes a badge; AvatarGroup overlaps avatars and counts the rest with a \"+N\" avatar.",
+    issue: 422,
+  },
+  {
     path: "/progress-spinner",
     version: "1.1.0",
     type: "new",

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T23:32:43",
+  "timestamp": "2026-12-30T07:00:20",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -2453,6 +2453,885 @@
         "any-button": [
           "any-badge",
           "any-ripple-effect"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/avatar/avatar.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-avatar",
+      "readme": "# any-avatar\n\n\n",
+      "docs": "Avatar represents a person or an entity with an image, initials or an\nicon, in that order of precedence. An image that fails to load falls back\nto the label or the icon and emits `aOnImageError`.\n\nThe avatar is one image for assistive technology: it is named by\n`ariaLabel`, then by the shown image's `imageAlt`, then by the label;\nwithout a name it is decorative and hidden from assistive technology. It\nnever takes the focus.\n\nIts size is `--avatarSize` (2rem, 3rem for `large`, 4rem for `xlarge`; set\nit on the element, in CSS or through `anyStyle`), its colors\n`--avatarBg` and `--avatarColor`. A badge sits on its corner through the\n`badge` slot. Several avatars overlap in an `any-avatar-group`.\n\nIn mobile mode (`deviceMode`) the normal avatar is larger, for list rows on\na phone.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "badge - A badge (`any-badge`) shown on the top corner of the avatar."
+        },
+        {
+          "name": "part",
+          "text": "root - The avatar element."
+        },
+        {
+          "name": "part",
+          "text": "image - The image."
+        },
+        {
+          "name": "part",
+          "text": "label - The label (initials)."
+        },
+        {
+          "name": "part",
+          "text": "icon - The icon."
+        },
+        {
+          "name": "part",
+          "text": "badge - The corner that holds the slotted badge."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the avatar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the avatar, such as the person's full name. Wins over `imageAlt` and `label`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` makes the normal avatar larger, `desktop` keeps\nthe compact one and `auto` follows the viewport and touch input. Inherits\nthe closest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "icon",
+          "reflectToAttr": false,
+          "docs": "Iconify icon shown without an image or a label, for example `fa-solid:user`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "image",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "image",
+          "reflectToAttr": false,
+          "docs": "URL of the image. It wins over `label` and `icon` while it loads.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "image-alt",
+          "reflectToAttr": false,
+          "docs": "Alternative text of the image, which also names the avatar while the image shows.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Text of the avatar, usually initials such as `JD`. Shown without an image or when the image fails.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyAvatarPassThroughOptions",
+          "complexType": {
+            "original": "AnyAvatarPassThroughOptions",
+            "resolved": "AnyAvatarPassThroughOptions",
+            "references": {
+              "AnyAvatarPassThroughOptions": {
+                "location": "import",
+                "path": "./avatar-pt",
+                "id": "src/components/avatar/avatar-pt.ts::AnyAvatarPassThroughOptions",
+                "referenceLocation": "AnyAvatarPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the avatar sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyAvatarPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"square\"",
+          "complexType": {
+            "original": "AvatarShape",
+            "resolved": "\"circle\" | \"square\"",
+            "references": {
+              "AvatarShape": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/avatar/avatar.tsx",
+                "id": "src/components/avatar/avatar.tsx::AvatarShape"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "shape",
+          "reflectToAttr": false,
+          "docs": "Shape of the avatar: `square` (rounded corners) or `circle`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"square\""
+            }
+          ],
+          "default": "\"square\"",
+          "values": [
+            {
+              "value": "circle",
+              "type": "string"
+            },
+            {
+              "value": "square",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "\"large\" | \"normal\" | \"xlarge\"",
+          "complexType": {
+            "original": "AvatarSize",
+            "resolved": "\"large\" | \"normal\" | \"xlarge\"",
+            "references": {
+              "AvatarSize": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/avatar/avatar.tsx",
+                "id": "src/components/avatar/avatar.tsx::AvatarSize"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Size of the avatar: `normal` (2rem), `large` (3rem) or `xlarge` (4rem).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"normal\""
+            }
+          ],
+          "default": "\"normal\"",
+          "values": [
+            {
+              "value": "large",
+              "type": "string"
+            },
+            {
+              "value": "normal",
+              "type": "string"
+            },
+            {
+              "value": "xlarge",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the avatar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "aOnImageError",
+          "detail": "AvatarImageErrorEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "AvatarImageErrorEvent",
+            "resolved": "AvatarImageErrorEvent",
+            "references": {
+              "AvatarImageErrorEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/avatar/avatar.tsx",
+                "id": "src/components/avatar/avatar.tsx::AvatarImageErrorEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when the image fails to load; the avatar then shows its label or icon.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--avatarBg",
+          "annotation": "prop",
+          "docs": "Background of the avatar behind the label or the icon."
+        },
+        {
+          "name": "--avatarColor",
+          "annotation": "prop",
+          "docs": "Color of the label and the icon."
+        },
+        {
+          "name": "--avatarRadius",
+          "annotation": "prop",
+          "docs": "Corner radius of a square avatar."
+        },
+        {
+          "name": "--avatarRingColor",
+          "annotation": "prop",
+          "docs": "Color of the ring around the avatar."
+        },
+        {
+          "name": "--avatarRingWidth",
+          "annotation": "prop",
+          "docs": "Width of the ring around the avatar (an avatar group sets it)."
+        },
+        {
+          "name": "--avatarSize",
+          "annotation": "prop",
+          "docs": "Width and height of the avatar; the label is 40% of it and the icon half of it."
+        }
+      ],
+      "slots": [
+        {
+          "name": "badge",
+          "docs": "A badge (`any-badge`) shown on the top corner of the avatar."
+        }
+      ],
+      "parts": [
+        {
+          "name": "badge",
+          "docs": "The corner that holds the slotted badge."
+        },
+        {
+          "name": "icon",
+          "docs": "The icon."
+        },
+        {
+          "name": "image",
+          "docs": "The image."
+        },
+        {
+          "name": "label",
+          "docs": "The label (initials)."
+        },
+        {
+          "name": "root",
+          "docs": "The avatar element."
+        }
+      ],
+      "states": [],
+      "dependents": [
+        "any-avatar-group"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "any-avatar-group": [
+          "any-avatar"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/avatar-group/avatar-group.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-avatar-group",
+      "readme": "# any-avatar-group\n\n\n",
+      "docs": "AvatarGroup overlaps its `any-avatar` children, each with a ring in the\npage's background color, for a set of people such as the members of a\nproject.\n\nWith `max` it shows that many avatars and stands for the rest with a \"+N\"\navatar that takes the size and shape of the first one and is named by the\n`moreItems` translation (\"3 more\"). The hidden avatars stay in the page\n(they are hidden by the group's own styles, so server rendering and\nframeworks keep their children).\n\nThe root is a `role=\"group\"` named by `ariaLabel`. The overlap is\n`--avatarGroupOverlap`, a share of each avatar's size (0.3).\n\nIn mobile mode (`deviceMode`) the avatars of the group, which inherit it,\nand the \"+N\" avatar use the mobile size.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- The `any-avatar` elements of the group."
+        },
+        {
+          "name": "part",
+          "text": "root - The group element."
+        },
+        {
+          "name": "part",
+          "text": "overflow - The \"+N\" avatar that stands for the avatars beyond `max`."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the group.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the group, such as \"Project members\".",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` gives the avatars of the group and the \"+N\"\navatar the mobile size, `desktop` the compact one and `auto` follows the\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "max",
+          "reflectToAttr": false,
+          "docs": "How many avatars to show; the rest are hidden and counted by a \"+N\" avatar. All show when not set.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyAvatarGroupPassThroughOptions",
+          "complexType": {
+            "original": "AnyAvatarGroupPassThroughOptions",
+            "resolved": "AnyAvatarGroupPassThroughOptions",
+            "references": {
+              "AnyAvatarGroupPassThroughOptions": {
+                "location": "import",
+                "path": "./avatar-group-pt",
+                "id": "src/components/avatar-group/avatar-group-pt.ts::AnyAvatarGroupPassThroughOptions",
+                "referenceLocation": "AnyAvatarGroupPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the group sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyAvatarGroupPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the group.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--avatarGroupOverlap",
+          "annotation": "prop",
+          "docs": "How far each avatar overlaps the one before it, as a share of its size."
+        },
+        {
+          "name": "--avatarGroupRingColor",
+          "annotation": "prop",
+          "docs": "Color of the ring, the background behind the group."
+        },
+        {
+          "name": "--avatarGroupRingWidth",
+          "annotation": "prop",
+          "docs": "Width of the ring around each avatar, which separates the overlapping avatars."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The `any-avatar` elements of the group."
+        }
+      ],
+      "parts": [
+        {
+          "name": "overflow",
+          "docs": "The \"+N\" avatar that stands for the avatars beyond `max`."
+        },
+        {
+          "name": "root",
+          "docs": "The group element."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-avatar"
+      ],
+      "dependencyGraph": {
+        "any-avatar-group": [
+          "any-avatar"
         ]
       }
     },
@@ -36719,6 +37598,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/avatar/avatar-demo/avatar-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "avatar-demo",
+      "readme": "# avatar-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/avatar/avatar-mobile/avatar-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "avatar-mobile",
+      "readme": "# avatar-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/badge/badge-dot/badge-dot.tsx",
       "encapsulation": "scoped",
       "tag": "badge-dot",
@@ -49397,10 +50410,20 @@
     }
   ],
   "typeLibrary": {
-    "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
-      "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
-      "docstring": "Pass Through options for the checkbox.",
-      "path": "src/components/checkbox/checkbox-pt.ts"
+    "src/components/avatar/avatar.tsx::AvatarSize": {
+      "declaration": "export type AvatarSize = \"normal\" | \"large\" | \"xlarge\";",
+      "docstring": "",
+      "path": "src/components/avatar/avatar.tsx"
+    },
+    "src/components/avatar/avatar.tsx::AvatarShape": {
+      "declaration": "export type AvatarShape = \"square\" | \"circle\";",
+      "docstring": "",
+      "path": "src/components/avatar/avatar.tsx"
+    },
+    "src/components/avatar/avatar-pt.ts::AnyAvatarPassThroughOptions": {
+      "declaration": "export interface AnyAvatarPassThroughOptions extends PTOptions {\n  /** The avatar element. */\n  root?: PTSection;\n  /** The image. */\n  image?: PTSection;\n  /** The label (initials). */\n  label?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The corner that holds the slotted badge. */\n  badge?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/avatar/avatar-pt.ts"
     },
     "src/utils/styles.ts::AnywhereStyle": {
       "declaration": "export type AnywhereStyle = CSSStyleSheet | string;",
@@ -49411,6 +50434,16 @@
       "declaration": "export type DeviceMode = \"auto\" | \"mobile\" | \"desktop\";",
       "docstring": "",
       "path": "src/utils/device-mode.ts"
+    },
+    "src/components/avatar/avatar.tsx::AvatarImageErrorEvent": {
+      "declaration": "export interface AvatarImageErrorEvent {\n  /** The URL of the image that failed to load. */\n  image: string;\n  /** The image's `error` event. */\n  originalEvent: Event;\n}",
+      "docstring": "",
+      "path": "src/components/avatar/avatar.tsx"
+    },
+    "src/components/checkbox/checkbox-pt.ts::AnyCheckboxPassThroughOptions": {
+      "declaration": "export interface AnyCheckboxPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The native checkbox input. */\n  input?: PTSection;\n  /** The visual checkbox box. */\n  box?: PTSection;\n  /** The check icon. */\n  icon?: PTSection;\n  /** The label. */\n  label?: PTSection;\n}",
+      "docstring": "Pass Through options for the checkbox.",
+      "path": "src/components/checkbox/checkbox-pt.ts"
     },
     "src/components/checkbox/checkbox.tsx::CheckboxChangeEvent": {
       "declaration": "export interface CheckboxChangeEvent {\n  /** Whether the box is checked now. */\n  checked: boolean;\n  /** `binary`: the new checked state; otherwise the checkbox's `value`. */\n  value: any;\n}",
@@ -49746,6 +50779,11 @@
       "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** Multiple selection: the field box with the chips and the input. */\n  container?: PTSection;\n  /** Multiple selection: the chip of a chosen option (in the field and the mobile search). */\n  chip?: PTSection;\n  /** The button that shows the suggestions without typing (`dropdown`). */\n  dropdownButton?: PTSection;\n  /** Mobile: the search input at the top of the full-screen search. */\n  search?: PTSection;\n  /** Mobile, multiple selection: the chosen chips above the suggestions. */\n  searchChips?: PTSection;\n  /** Mobile: the full-screen search surface (forwarded to `any-overlay`). */\n  sheet?: PTSection;\n  /** Mobile: the header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable content with the search input and the suggestions. */\n  sheetContent?: PTSection;\n  /** Mobile, multiple selection: the footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
       "docstring": "Pass Through options for the autocomplete.",
       "path": "src/components/autocomplete/autocomplete-pt.ts"
+    },
+    "src/components/avatar-group/avatar-group-pt.ts::AnyAvatarGroupPassThroughOptions": {
+      "declaration": "export interface AnyAvatarGroupPassThroughOptions extends PTOptions {\n  /** The group element. */\n  root?: PTSection;\n  /** The \"+N\" avatar that stands for the avatars beyond `max`. */\n  overflow?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/avatar-group/avatar-group-pt.ts"
     },
     "src/components/badge/badge-pt.ts::AnyBadgePassThroughOptions": {
       "declaration": "export interface AnyBadgePassThroughOptions extends PTOptions {\n  /** The badge host. */\n  root?: PTSection;\n  /** The badge element with the value (or the dot). */\n  badge?: PTSection;\n}",

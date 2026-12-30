@@ -81,6 +81,10 @@ const PREVIEWS = {
       )
     ),
 
+  // the badge slot; the avatar's own props come from the section
+  avatar: ({ props, config }) =>
+    h("any-avatar", props, config.badge ? h("any-badge", { slot: "badge", value: "4", severity: "danger" }) : null),
+
   "tab-view": ({ props, config }) =>
     h(
       "any-tab-view",

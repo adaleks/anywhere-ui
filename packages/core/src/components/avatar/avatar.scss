@@ -1,0 +1,127 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --avatarSize: Width and height of the avatar; the label is 40% of it and the icon half of it.
+    * @prop --avatarBg: Background of the avatar behind the label or the icon.
+    * @prop --avatarColor: Color of the label and the icon.
+    * @prop --avatarRadius: Corner radius of a square avatar.
+    * @prop --avatarRingWidth: Width of the ring around the avatar (an avatar group sets it).
+    * @prop --avatarRingColor: Color of the ring around the avatar.
+    */
+  --avatarSize: 2rem;
+  --avatarBg: color-mix(in srgb, var(--any-text, #334155) 12%, var(--any-content-bg, #ffffff));
+  --avatarColor: var(--any-text-emphasis, #1e293b);
+  --avatarRadius: var(--any-radius, 6px);
+  --avatarRingWidth: 0px;
+  --avatarRingColor: var(--any-content-bg, #ffffff);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+:host(.any-avatar-large) {
+  --avatarSize: 3rem;
+}
+
+:host(.any-avatar-xlarge) {
+  --avatarSize: 4rem;
+}
+
+// The root carries the size, so `--avatarSize` works on the element, in the page's CSS
+// and through `anyStyle` alike.
+.any-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--avatarSize);
+  height: var(--avatarSize);
+  border-radius: var(--avatarRadius);
+  background: var(--avatarBg);
+  box-shadow: 0 0 0 var(--avatarRingWidth) var(--avatarRingColor);
+  color: var(--avatarColor);
+  user-select: none;
+}
+
+:host(.any-avatar-circle) .any-avatar {
+  border-radius: 50%;
+}
+
+// An image fills the avatar without the background behind it.
+.any-avatar-image {
+  background: transparent;
+}
+
+.any-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+// `.any-avatar` in front: the global `.any-component *` gives every descendant the theme's
+// font size, and the label and the icon follow the avatar's size instead.
+.any-avatar .any-avatar-label {
+  font-size: calc(var(--avatarSize) * 0.4);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.any-avatar .any-avatar-icon {
+  display: inline-flex;
+  font-size: calc(var(--avatarSize) * 0.5);
+  line-height: 0;
+
+  // Iconify sizes the SVG in em (keeping the icon's aspect ratio)
+  svg {
+    font-size: inherit;
+  }
+}
+
+// The badge sits on the top corner: of the box for a square avatar, of the circle for a
+// round one (14.6% is where the circle meets the corner's diagonal).
+.any-avatar-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  line-height: 0;
+  transform: translate(50%, -50%);
+}
+
+:host(.any-avatar-circle) .any-avatar-badge {
+  top: 14.6%;
+  right: 14.6%;
+}
+
+// Mobile: the normal avatar grows for list rows on a phone; the larger sizes stay.
+:host([data-any-device-mode="mobile"].any-avatar-normal:not(.any-unstyled)) {
+  --avatarSize: 2.5rem;
+}
+
+// Unstyled: no colors or corners of its own; the size stays, so an image or the
+// initials keep their place.
+:host(.any-unstyled) {
+  .any-avatar {
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+  }
+
+  .any-avatar .any-avatar-label {
+    font-weight: inherit;
+    letter-spacing: normal;
+  }
+}

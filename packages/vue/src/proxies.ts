@@ -8,6 +8,8 @@ import type { JSX } from '@anywhere-ui/core/dist/components';
 import { defineCustomElement as defineAnyAccordion } from '@anywhere-ui/core/dist/components/any-accordion.js';
 import { defineCustomElement as defineAnyAccordionPanel } from '@anywhere-ui/core/dist/components/any-accordion-panel.js';
 import { defineCustomElement as defineAnyAutocomplete } from '@anywhere-ui/core/dist/components/any-autocomplete.js';
+import { defineCustomElement as defineAnyAvatar } from '@anywhere-ui/core/dist/components/any-avatar.js';
+import { defineCustomElement as defineAnyAvatarGroup } from '@anywhere-ui/core/dist/components/any-avatar-group.js';
 import { defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/components/any-badge.js';
 import { defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
@@ -132,6 +134,38 @@ export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete, JSX.AnyAu
   'aOnClear'
 ],
 'value', 'valueChange', undefined);
+
+
+export const AnyAvatar: StencilVueComponent<JSX.AnyAvatar> = /*@__PURE__*/ defineContainer<JSX.AnyAvatar>('any-avatar', defineAnyAvatar, [
+  'image',
+  'imageAlt',
+  'label',
+  'icon',
+  'size',
+  'shape',
+  'ariaLabel',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'aOnImageError'
+], [
+  'aOnImageError'
+]);
+
+
+export const AnyAvatarGroup: StencilVueComponent<JSX.AnyAvatarGroup> = /*@__PURE__*/ defineContainer<JSX.AnyAvatarGroup>('any-avatar-group', defineAnyAvatarGroup, [
+  'max',
+  'ariaLabel',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode'
+]);
 
 
 export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineContainer<JSX.AnyBadge>('any-badge', defineAnyBadge, [

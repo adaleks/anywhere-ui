@@ -9,6 +9,9 @@ import { AnyAccordionPassThroughOptions } from "./components/accordion/accordion
 import { AnywhereStyle } from "./utils/styles";
 import { DeviceMode } from "./utils/device-mode";
 import { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
+import { AvatarImageErrorEvent, AvatarShape, AvatarSize } from "./components/avatar/avatar";
+import { AnyAvatarPassThroughOptions } from "./components/avatar/avatar-pt";
+import { AnyAvatarGroupPassThroughOptions } from "./components/avatar-group/avatar-group-pt";
 import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
@@ -78,6 +81,9 @@ export { AnyAccordionPassThroughOptions } from "./components/accordion/accordion
 export { AnywhereStyle } from "./utils/styles";
 export { DeviceMode } from "./utils/device-mode";
 export { AnyAutocompletePassThroughOptions } from "./components/autocomplete/autocomplete-pt";
+export { AvatarImageErrorEvent, AvatarShape, AvatarSize } from "./components/avatar/avatar";
+export { AnyAvatarPassThroughOptions } from "./components/avatar/avatar-pt";
+export { AnyAvatarGroupPassThroughOptions } from "./components/avatar-group/avatar-group-pt";
 export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
@@ -463,6 +469,142 @@ export namespace Components {
           * @default null
          */
         "value": any;
+    }
+    /**
+     * Avatar represents a person or an entity with an image, initials or an
+     * icon, in that order of precedence. An image that fails to load falls back
+     * to the label or the icon and emits `aOnImageError`.
+     * The avatar is one image for assistive technology: it is named by
+     * `ariaLabel`, then by the shown image's `imageAlt`, then by the label;
+     * without a name it is decorative and hidden from assistive technology. It
+     * never takes the focus.
+     * Its size is `--avatarSize` (2rem, 3rem for `large`, 4rem for `xlarge`; set
+     * it on the element, in CSS or through `anyStyle`), its colors
+     * `--avatarBg` and `--avatarColor`. A badge sits on its corner through the
+     * `badge` slot. Several avatars overlap in an `any-avatar-group`.
+     * In mobile mode (`deviceMode`) the normal avatar is larger, for list rows on
+     * a phone.
+     */
+    interface AnyAvatar {
+        /**
+          * Inline style of the avatar.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible name of the avatar, such as the person's full name. Wins over `imageAlt` and `label`.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Presentation: `mobile` makes the normal avatar larger, `desktop` keeps the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown without an image or a label, for example `fa-solid:user`.
+          * @default null
+         */
+        "icon": string;
+        /**
+          * URL of the image. It wins over `label` and `icon` while it loads.
+          * @default null
+         */
+        "image": string;
+        /**
+          * Alternative text of the image, which also names the avatar while the image shows.
+          * @default null
+         */
+        "imageAlt": string;
+        /**
+          * Text of the avatar, usually initials such as `JD`. Shown without an image or when the image fails.
+          * @default null
+         */
+        "label": string;
+        /**
+          * Pass Through options for the avatar sections.
+          * @default null
+         */
+        "pt"?: AnyAvatarPassThroughOptions;
+        /**
+          * Shape of the avatar: `square` (rounded corners) or `circle`.
+          * @default "square"
+         */
+        "shape": AvatarShape;
+        /**
+          * Size of the avatar: `normal` (2rem), `large` (3rem) or `xlarge` (4rem).
+          * @default "normal"
+         */
+        "size": AvatarSize;
+        /**
+          * Style class of the avatar.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * AvatarGroup overlaps its `any-avatar` children, each with a ring in the
+     * page's background color, for a set of people such as the members of a
+     * project.
+     * With `max` it shows that many avatars and stands for the rest with a "+N"
+     * avatar that takes the size and shape of the first one and is named by the
+     * `moreItems` translation ("3 more"). The hidden avatars stay in the page
+     * (they are hidden by the group's own styles, so server rendering and
+     * frameworks keep their children).
+     * The root is a `role="group"` named by `ariaLabel`. The overlap is
+     * `--avatarGroupOverlap`, a share of each avatar's size (0.3).
+     * In mobile mode (`deviceMode`) the avatars of the group, which inherit it,
+     * and the "+N" avatar use the mobile size.
+     */
+    interface AnyAvatarGroup {
+        /**
+          * Inline style of the group.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible name of the group, such as "Project members".
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Presentation: `mobile` gives the avatars of the group and the "+N" avatar the mobile size, `desktop` the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * How many avatars to show; the rest are hidden and counted by a "+N" avatar. All show when not set.
+          * @default null
+         */
+        "max": number;
+        /**
+          * Pass Through options for the group sections.
+          * @default null
+         */
+        "pt"?: AnyAvatarGroupPassThroughOptions;
+        /**
+          * Style class of the group.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Badge is a small status indicator for another element.
@@ -5082,6 +5224,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface AvatarDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AvatarMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeDot {
         "textId": string;
         "textTitle": string;
@@ -5885,6 +6035,10 @@ export interface AnyAutocompleteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyAutocompleteElement;
 }
+export interface AnyAvatarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyAvatarElement;
+}
 export interface AnyBreadcrumbCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyBreadcrumbElement;
@@ -6143,6 +6297,58 @@ declare global {
     var HTMLAnyAutocompleteElement: {
         prototype: HTMLAnyAutocompleteElement;
         new (): HTMLAnyAutocompleteElement;
+    };
+    interface HTMLAnyAvatarElementEventMap {
+        "aOnImageError": AvatarImageErrorEvent;
+    }
+    /**
+     * Avatar represents a person or an entity with an image, initials or an
+     * icon, in that order of precedence. An image that fails to load falls back
+     * to the label or the icon and emits `aOnImageError`.
+     * The avatar is one image for assistive technology: it is named by
+     * `ariaLabel`, then by the shown image's `imageAlt`, then by the label;
+     * without a name it is decorative and hidden from assistive technology. It
+     * never takes the focus.
+     * Its size is `--avatarSize` (2rem, 3rem for `large`, 4rem for `xlarge`; set
+     * it on the element, in CSS or through `anyStyle`), its colors
+     * `--avatarBg` and `--avatarColor`. A badge sits on its corner through the
+     * `badge` slot. Several avatars overlap in an `any-avatar-group`.
+     * In mobile mode (`deviceMode`) the normal avatar is larger, for list rows on
+     * a phone.
+     */
+    interface HTMLAnyAvatarElement extends Components.AnyAvatar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyAvatarElementEventMap>(type: K, listener: (this: HTMLAnyAvatarElement, ev: AnyAvatarCustomEvent<HTMLAnyAvatarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyAvatarElementEventMap>(type: K, listener: (this: HTMLAnyAvatarElement, ev: AnyAvatarCustomEvent<HTMLAnyAvatarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyAvatarElement: {
+        prototype: HTMLAnyAvatarElement;
+        new (): HTMLAnyAvatarElement;
+    };
+    /**
+     * AvatarGroup overlaps its `any-avatar` children, each with a ring in the
+     * page's background color, for a set of people such as the members of a
+     * project.
+     * With `max` it shows that many avatars and stands for the rest with a "+N"
+     * avatar that takes the size and shape of the first one and is named by the
+     * `moreItems` translation ("3 more"). The hidden avatars stay in the page
+     * (they are hidden by the group's own styles, so server rendering and
+     * frameworks keep their children).
+     * The root is a `role="group"` named by `ariaLabel`. The overlap is
+     * `--avatarGroupOverlap`, a share of each avatar's size (0.3).
+     * In mobile mode (`deviceMode`) the avatars of the group, which inherit it,
+     * and the "+N" avatar use the mobile size.
+     */
+    interface HTMLAnyAvatarGroupElement extends Components.AnyAvatarGroup, HTMLStencilElement {
+    }
+    var HTMLAnyAvatarGroupElement: {
+        prototype: HTMLAnyAvatarGroupElement;
+        new (): HTMLAnyAvatarGroupElement;
     };
     /**
      * Badge is a small status indicator for another element.
@@ -7179,6 +7385,18 @@ declare global {
     var HTMLAutocompleteMobileElement: {
         prototype: HTMLAutocompleteMobileElement;
         new (): HTMLAutocompleteMobileElement;
+    };
+    interface HTMLAvatarDemoElement extends Components.AvatarDemo, HTMLStencilElement {
+    }
+    var HTMLAvatarDemoElement: {
+        prototype: HTMLAvatarDemoElement;
+        new (): HTMLAvatarDemoElement;
+    };
+    interface HTMLAvatarMobileElement extends Components.AvatarMobile, HTMLStencilElement {
+    }
+    var HTMLAvatarMobileElement: {
+        prototype: HTMLAvatarMobileElement;
+        new (): HTMLAvatarMobileElement;
     };
     interface HTMLBadgeDotElement extends Components.BadgeDot, HTMLStencilElement {
     }
@@ -8484,6 +8702,8 @@ declare global {
         "any-accordion": HTMLAnyAccordionElement;
         "any-accordion-panel": HTMLAnyAccordionPanelElement;
         "any-autocomplete": HTMLAnyAutocompleteElement;
+        "any-avatar": HTMLAnyAvatarElement;
+        "any-avatar-group": HTMLAnyAvatarGroupElement;
         "any-badge": HTMLAnyBadgeElement;
         "any-badge-overlay": HTMLAnyBadgeOverlayElement;
         "any-breadcrumb": HTMLAnyBreadcrumbElement;
@@ -8539,6 +8759,8 @@ declare global {
         "app-pttable": HTMLAppPttableElement;
         "autocomplete-demo": HTMLAutocompleteDemoElement;
         "autocomplete-mobile": HTMLAutocompleteMobileElement;
+        "avatar-demo": HTMLAvatarDemoElement;
+        "avatar-mobile": HTMLAvatarMobileElement;
         "badge-dot": HTMLBadgeDotElement;
         "badge-inline": HTMLBadgeInlineElement;
         "badge-mobile": HTMLBadgeMobileElement;
@@ -9094,6 +9316,146 @@ declare namespace LocalJSX {
           * @default null
          */
         "value"?: any;
+    }
+    /**
+     * Avatar represents a person or an entity with an image, initials or an
+     * icon, in that order of precedence. An image that fails to load falls back
+     * to the label or the icon and emits `aOnImageError`.
+     * The avatar is one image for assistive technology: it is named by
+     * `ariaLabel`, then by the shown image's `imageAlt`, then by the label;
+     * without a name it is decorative and hidden from assistive technology. It
+     * never takes the focus.
+     * Its size is `--avatarSize` (2rem, 3rem for `large`, 4rem for `xlarge`; set
+     * it on the element, in CSS or through `anyStyle`), its colors
+     * `--avatarBg` and `--avatarColor`. A badge sits on its corner through the
+     * `badge` slot. Several avatars overlap in an `any-avatar-group`.
+     * In mobile mode (`deviceMode`) the normal avatar is larger, for list rows on
+     * a phone.
+     */
+    interface AnyAvatar {
+        /**
+          * Inline style of the avatar.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible name of the avatar, such as the person's full name. Wins over `imageAlt` and `label`.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Presentation: `mobile` makes the normal avatar larger, `desktop` keeps the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Iconify icon shown without an image or a label, for example `fa-solid:user`.
+          * @default null
+         */
+        "icon"?: string;
+        /**
+          * URL of the image. It wins over `label` and `icon` while it loads.
+          * @default null
+         */
+        "image"?: string;
+        /**
+          * Alternative text of the image, which also names the avatar while the image shows.
+          * @default null
+         */
+        "imageAlt"?: string;
+        /**
+          * Text of the avatar, usually initials such as `JD`. Shown without an image or when the image fails.
+          * @default null
+         */
+        "label"?: string;
+        /**
+          * Emitted when the image fails to load; the avatar then shows its label or icon.
+         */
+        "onAOnImageError"?: (event: AnyAvatarCustomEvent<AvatarImageErrorEvent>) => void;
+        /**
+          * Pass Through options for the avatar sections.
+          * @default null
+         */
+        "pt"?: AnyAvatarPassThroughOptions;
+        /**
+          * Shape of the avatar: `square` (rounded corners) or `circle`.
+          * @default "square"
+         */
+        "shape"?: AvatarShape;
+        /**
+          * Size of the avatar: `normal` (2rem), `large` (3rem) or `xlarge` (4rem).
+          * @default "normal"
+         */
+        "size"?: AvatarSize;
+        /**
+          * Style class of the avatar.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * AvatarGroup overlaps its `any-avatar` children, each with a ring in the
+     * page's background color, for a set of people such as the members of a
+     * project.
+     * With `max` it shows that many avatars and stands for the rest with a "+N"
+     * avatar that takes the size and shape of the first one and is named by the
+     * `moreItems` translation ("3 more"). The hidden avatars stay in the page
+     * (they are hidden by the group's own styles, so server rendering and
+     * frameworks keep their children).
+     * The root is a `role="group"` named by `ariaLabel`. The overlap is
+     * `--avatarGroupOverlap`, a share of each avatar's size (0.3).
+     * In mobile mode (`deviceMode`) the avatars of the group, which inherit it,
+     * and the "+N" avatar use the mobile size.
+     */
+    interface AnyAvatarGroup {
+        /**
+          * Inline style of the group.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible name of the group, such as "Project members".
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Presentation: `mobile` gives the avatars of the group and the "+N" avatar the mobile size, `desktop` the compact one and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * How many avatars to show; the rest are hidden and counted by a "+N" avatar. All show when not set.
+          * @default null
+         */
+        "max"?: number;
+        /**
+          * Pass Through options for the group sections.
+          * @default null
+         */
+        "pt"?: AnyAvatarGroupPassThroughOptions;
+        /**
+          * Style class of the group.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Badge is a small status indicator for another element.
@@ -14009,6 +14371,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface AvatarDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface AvatarMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface BadgeDot {
         "textId"?: string;
         "textTitle"?: string;
@@ -14885,6 +15255,27 @@ declare namespace LocalJSX {
         "header": string;
         "closeLabel": string;
     }
+    interface AnyAvatarAttributes {
+        "image": string;
+        "imageAlt": string;
+        "label": string;
+        "icon": string;
+        "size": AvatarSize;
+        "shape": AvatarShape;
+        "ariaLabel": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
+    interface AnyAvatarGroupAttributes {
+        "max": number;
+        "ariaLabel": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
     interface AnyBadgeAttributes {
         "styleClass": string;
         "anyStyle": string;
@@ -15729,6 +16120,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface AvatarDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface AvatarMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface BadgeDotAttributes {
         "textId": string;
         "textTitle": string;
@@ -16470,6 +16869,8 @@ declare namespace LocalJSX {
         "any-accordion": Omit<AnyAccordion, keyof AnyAccordionAttributes> & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes]?: AnyAccordion[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `attr:${K}`]?: AnyAccordionAttributes[K] } & { [K in keyof AnyAccordion & keyof AnyAccordionAttributes as `prop:${K}`]?: AnyAccordion[K] };
         "any-accordion-panel": Omit<AnyAccordionPanel, keyof AnyAccordionPanelAttributes> & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes]?: AnyAccordionPanel[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `attr:${K}`]?: AnyAccordionPanelAttributes[K] } & { [K in keyof AnyAccordionPanel & keyof AnyAccordionPanelAttributes as `prop:${K}`]?: AnyAccordionPanel[K] };
         "any-autocomplete": Omit<AnyAutocomplete, keyof AnyAutocompleteAttributes> & { [K in keyof AnyAutocomplete & keyof AnyAutocompleteAttributes]?: AnyAutocomplete[K] } & { [K in keyof AnyAutocomplete & keyof AnyAutocompleteAttributes as `attr:${K}`]?: AnyAutocompleteAttributes[K] } & { [K in keyof AnyAutocomplete & keyof AnyAutocompleteAttributes as `prop:${K}`]?: AnyAutocomplete[K] };
+        "any-avatar": Omit<AnyAvatar, keyof AnyAvatarAttributes> & { [K in keyof AnyAvatar & keyof AnyAvatarAttributes]?: AnyAvatar[K] } & { [K in keyof AnyAvatar & keyof AnyAvatarAttributes as `attr:${K}`]?: AnyAvatarAttributes[K] } & { [K in keyof AnyAvatar & keyof AnyAvatarAttributes as `prop:${K}`]?: AnyAvatar[K] };
+        "any-avatar-group": Omit<AnyAvatarGroup, keyof AnyAvatarGroupAttributes> & { [K in keyof AnyAvatarGroup & keyof AnyAvatarGroupAttributes]?: AnyAvatarGroup[K] } & { [K in keyof AnyAvatarGroup & keyof AnyAvatarGroupAttributes as `attr:${K}`]?: AnyAvatarGroupAttributes[K] } & { [K in keyof AnyAvatarGroup & keyof AnyAvatarGroupAttributes as `prop:${K}`]?: AnyAvatarGroup[K] };
         "any-badge": Omit<AnyBadge, keyof AnyBadgeAttributes> & { [K in keyof AnyBadge & keyof AnyBadgeAttributes]?: AnyBadge[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `attr:${K}`]?: AnyBadgeAttributes[K] } & { [K in keyof AnyBadge & keyof AnyBadgeAttributes as `prop:${K}`]?: AnyBadge[K] };
         "any-badge-overlay": Omit<AnyBadgeOverlay, keyof AnyBadgeOverlayAttributes> & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes]?: AnyBadgeOverlay[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `attr:${K}`]?: AnyBadgeOverlayAttributes[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `prop:${K}`]?: AnyBadgeOverlay[K] };
         "any-breadcrumb": Omit<AnyBreadcrumb, keyof AnyBreadcrumbAttributes> & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes]?: AnyBreadcrumb[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `attr:${K}`]?: AnyBreadcrumbAttributes[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `prop:${K}`]?: AnyBreadcrumb[K] };
@@ -16525,6 +16926,8 @@ declare namespace LocalJSX {
         "app-pttable": Omit<AppPttable, keyof AppPttableAttributes> & { [K in keyof AppPttable & keyof AppPttableAttributes]?: AppPttable[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `attr:${K}`]?: AppPttableAttributes[K] } & { [K in keyof AppPttable & keyof AppPttableAttributes as `prop:${K}`]?: AppPttable[K] } & OneOf<"tag", AppPttable["tag"], AppPttableAttributes["tag"]>;
         "autocomplete-demo": Omit<AutocompleteDemo, keyof AutocompleteDemoAttributes> & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes]?: AutocompleteDemo[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `attr:${K}`]?: AutocompleteDemoAttributes[K] } & { [K in keyof AutocompleteDemo & keyof AutocompleteDemoAttributes as `prop:${K}`]?: AutocompleteDemo[K] };
         "autocomplete-mobile": Omit<AutocompleteMobile, keyof AutocompleteMobileAttributes> & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes]?: AutocompleteMobile[K] } & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes as `attr:${K}`]?: AutocompleteMobileAttributes[K] } & { [K in keyof AutocompleteMobile & keyof AutocompleteMobileAttributes as `prop:${K}`]?: AutocompleteMobile[K] };
+        "avatar-demo": Omit<AvatarDemo, keyof AvatarDemoAttributes> & { [K in keyof AvatarDemo & keyof AvatarDemoAttributes]?: AvatarDemo[K] } & { [K in keyof AvatarDemo & keyof AvatarDemoAttributes as `attr:${K}`]?: AvatarDemoAttributes[K] } & { [K in keyof AvatarDemo & keyof AvatarDemoAttributes as `prop:${K}`]?: AvatarDemo[K] };
+        "avatar-mobile": Omit<AvatarMobile, keyof AvatarMobileAttributes> & { [K in keyof AvatarMobile & keyof AvatarMobileAttributes]?: AvatarMobile[K] } & { [K in keyof AvatarMobile & keyof AvatarMobileAttributes as `attr:${K}`]?: AvatarMobileAttributes[K] } & { [K in keyof AvatarMobile & keyof AvatarMobileAttributes as `prop:${K}`]?: AvatarMobile[K] };
         "badge-dot": Omit<BadgeDot, keyof BadgeDotAttributes> & { [K in keyof BadgeDot & keyof BadgeDotAttributes]?: BadgeDot[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `attr:${K}`]?: BadgeDotAttributes[K] } & { [K in keyof BadgeDot & keyof BadgeDotAttributes as `prop:${K}`]?: BadgeDot[K] };
         "badge-inline": Omit<BadgeInline, keyof BadgeInlineAttributes> & { [K in keyof BadgeInline & keyof BadgeInlineAttributes]?: BadgeInline[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `attr:${K}`]?: BadgeInlineAttributes[K] } & { [K in keyof BadgeInline & keyof BadgeInlineAttributes as `prop:${K}`]?: BadgeInline[K] };
         "badge-mobile": Omit<BadgeMobile, keyof BadgeMobileAttributes> & { [K in keyof BadgeMobile & keyof BadgeMobileAttributes]?: BadgeMobile[K] } & { [K in keyof BadgeMobile & keyof BadgeMobileAttributes as `attr:${K}`]?: BadgeMobileAttributes[K] } & { [K in keyof BadgeMobile & keyof BadgeMobileAttributes as `prop:${K}`]?: BadgeMobile[K] };
@@ -16766,6 +17169,37 @@ declare module "@stencil/core" {
              * keyboard, with touch-sized suggestions below it.
              */
             "any-autocomplete": LocalJSX.IntrinsicElements["any-autocomplete"] & JSXBase.HTMLAttributes<HTMLAnyAutocompleteElement>;
+            /**
+             * Avatar represents a person or an entity with an image, initials or an
+             * icon, in that order of precedence. An image that fails to load falls back
+             * to the label or the icon and emits `aOnImageError`.
+             * The avatar is one image for assistive technology: it is named by
+             * `ariaLabel`, then by the shown image's `imageAlt`, then by the label;
+             * without a name it is decorative and hidden from assistive technology. It
+             * never takes the focus.
+             * Its size is `--avatarSize` (2rem, 3rem for `large`, 4rem for `xlarge`; set
+             * it on the element, in CSS or through `anyStyle`), its colors
+             * `--avatarBg` and `--avatarColor`. A badge sits on its corner through the
+             * `badge` slot. Several avatars overlap in an `any-avatar-group`.
+             * In mobile mode (`deviceMode`) the normal avatar is larger, for list rows on
+             * a phone.
+             */
+            "any-avatar": LocalJSX.IntrinsicElements["any-avatar"] & JSXBase.HTMLAttributes<HTMLAnyAvatarElement>;
+            /**
+             * AvatarGroup overlaps its `any-avatar` children, each with a ring in the
+             * page's background color, for a set of people such as the members of a
+             * project.
+             * With `max` it shows that many avatars and stands for the rest with a "+N"
+             * avatar that takes the size and shape of the first one and is named by the
+             * `moreItems` translation ("3 more"). The hidden avatars stay in the page
+             * (they are hidden by the group's own styles, so server rendering and
+             * frameworks keep their children).
+             * The root is a `role="group"` named by `ariaLabel`. The overlap is
+             * `--avatarGroupOverlap`, a share of each avatar's size (0.3).
+             * In mobile mode (`deviceMode`) the avatars of the group, which inherit it,
+             * and the "+N" avatar use the mobile size.
+             */
+            "any-avatar-group": LocalJSX.IntrinsicElements["any-avatar-group"] & JSXBase.HTMLAttributes<HTMLAnyAvatarGroupElement>;
             /**
              * Badge is a small status indicator for another element.
              * In mobile mode (`deviceMode`) its size and text come from the mobile tokens
@@ -17075,6 +17509,8 @@ declare module "@stencil/core" {
             "app-pttable": LocalJSX.IntrinsicElements["app-pttable"] & JSXBase.HTMLAttributes<HTMLAppPttableElement>;
             "autocomplete-demo": LocalJSX.IntrinsicElements["autocomplete-demo"] & JSXBase.HTMLAttributes<HTMLAutocompleteDemoElement>;
             "autocomplete-mobile": LocalJSX.IntrinsicElements["autocomplete-mobile"] & JSXBase.HTMLAttributes<HTMLAutocompleteMobileElement>;
+            "avatar-demo": LocalJSX.IntrinsicElements["avatar-demo"] & JSXBase.HTMLAttributes<HTMLAvatarDemoElement>;
+            "avatar-mobile": LocalJSX.IntrinsicElements["avatar-mobile"] & JSXBase.HTMLAttributes<HTMLAvatarMobileElement>;
             "badge-dot": LocalJSX.IntrinsicElements["badge-dot"] & JSXBase.HTMLAttributes<HTMLBadgeDotElement>;
             "badge-inline": LocalJSX.IntrinsicElements["badge-inline"] & JSXBase.HTMLAttributes<HTMLBadgeInlineElement>;
             "badge-mobile": LocalJSX.IntrinsicElements["badge-mobile"] & JSXBase.HTMLAttributes<HTMLBadgeMobileElement>;

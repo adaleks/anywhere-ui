@@ -15,6 +15,8 @@ import {
   AnyPassword,
   AnyProgressBar,
   AnyProgressSpinner,
+  AnyAvatar,
+  AnyAvatarGroup,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -50,6 +52,11 @@ const name = ref("Ada");
       <AnyPassword :toggle-mask="true" :feedback="true" placeholder="Password" />
       <AnyProgressBar :value="60" />
       <AnyProgressSpinner aria-label="Loading on the server" :stroke-width="5" />
+      <AnyAvatarGroup :max="2" aria-label="Team">
+        <AnyAvatar label="AL" shape="circle" />
+        <AnyAvatar label="GH" shape="circle" />
+        <AnyAvatar label="AT" shape="circle" />
+      </AnyAvatarGroup>
       <AnySkeleton width="10rem" height="1rem" />
       <AnyRadioGroup name="size" value="m">
         <AnyRadioButton value="s" label="Small" />

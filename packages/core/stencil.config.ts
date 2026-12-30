@@ -203,6 +203,8 @@ export const config: Config = {
     { components: ["any-tab-view", "any-tab-panel"] },
     { components: ["any-button"] },
     { components: ["any-badge", "any-badge-overlay"] },
+    // the group renders its "+N" avatar
+    { components: ["any-avatar", "any-avatar-group"] },
     { components: ["any-ripple-effect"] },
     { components: ["any-radio-button", "any-radio-group"] },
     { components: ["any-overlay"] },
