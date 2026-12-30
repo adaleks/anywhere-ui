@@ -149,4 +149,6 @@ export const MOBILE_SUPPORT = [
   // 1.1.0: new components
   { tag: "any-message", status: "supported", milestone: "1.1.0", issue: 420, sections: [] },
   { tag: "any-progress-spinner", status: "supported", milestone: "1.1.0", issue: 421, sections: [] },
+  { tag: "any-avatar", status: "supported", milestone: "1.1.0", issue: 422, sections: [] },
+  { tag: "any-avatar-group", status: "supported", milestone: "1.1.0", issue: 422, sections: [] },
 ];

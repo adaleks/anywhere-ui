@@ -14,6 +14,8 @@ import {
   AnyPassword,
   AnyProgressBar,
   AnyProgressSpinner,
+  AnyAvatar,
+  AnyAvatarGroup,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -44,6 +46,11 @@ export default function Page() {
         <AnyPassword toggleMask feedback placeholder="Password" />
         <AnyProgressBar value={60} />
         <AnyProgressSpinner ariaLabel="Loading on the server" strokeWidth={5} />
+        <AnyAvatarGroup max={2} ariaLabel="Team">
+          <AnyAvatar label="AL" shape="circle" />
+          <AnyAvatar label="GH" shape="circle" />
+          <AnyAvatar label="AT" shape="circle" />
+        </AnyAvatarGroup>
         <AnySkeleton width="10rem" height="1rem" />
         <AnyRadioGroup name="size" value="m">
           <AnyRadioButton value="s" label="Small" />

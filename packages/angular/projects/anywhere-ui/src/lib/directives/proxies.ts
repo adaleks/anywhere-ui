@@ -9,6 +9,8 @@ import type { Components } from '@anywhere-ui/core/dist/components';
 import { defineCustomElement as defineAnyAccordion } from '@anywhere-ui/core/dist/components/any-accordion.js';
 import { defineCustomElement as defineAnyAccordionPanel } from '@anywhere-ui/core/dist/components/any-accordion-panel.js';
 import { defineCustomElement as defineAnyAutocomplete } from '@anywhere-ui/core/dist/components/any-autocomplete.js';
+import { defineCustomElement as defineAnyAvatar } from '@anywhere-ui/core/dist/components/any-avatar.js';
+import { defineCustomElement as defineAnyAvatarGroup } from '@anywhere-ui/core/dist/components/any-avatar-group.js';
 import { defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/components/any-badge.js';
 import { defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
@@ -157,6 +159,62 @@ export declare interface AnyAutocomplete extends Components.AnyAutocomplete {
    */
   aOnClear: EventEmitter<AnyAutocompleteCustomEvent<void>>;
 }
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyAvatar,
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'shape', 'size', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-avatar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'icon', 'image', 'imageAlt', 'label', 'pt', 'shape', 'size', 'styleClass', 'unstyled'],
+  outputs: ['aOnImageError'],
+})
+export class AnyAvatar {
+  protected el: HTMLAnyAvatarElement;
+  @Output() aOnImageError = new EventEmitter<AnyAvatarCustomEvent<IAnyAvatarAvatarImageErrorEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyAvatarCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { AvatarImageErrorEvent as IAnyAvatarAvatarImageErrorEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyAvatar extends Components.AnyAvatar {
+  /**
+   * Emitted when the image fails to load; the avatar then shows its label or icon.
+   */
+  aOnImageError: EventEmitter<AnyAvatarCustomEvent<IAnyAvatarAvatarImageErrorEvent>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyAvatarGroup,
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'max', 'pt', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-avatar-group',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'max', 'pt', 'styleClass', 'unstyled'],
+})
+export class AnyAvatarGroup {
+  protected el: HTMLAnyAvatarGroupElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyAvatarGroup extends Components.AnyAvatarGroup {}
 
 
 @ProxyCmp({

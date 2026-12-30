@@ -15,6 +15,8 @@ export { default as AnyMultiselect } from "./components/AnyMultiselect.svelte";
 export { default as AnyTabView } from "./components/AnyTabView.svelte";
 export { default as AnyTabPanel } from "./components/AnyTabPanel.svelte";
 export { default as AnyVirtualScroller } from "./components/AnyVirtualScroller.svelte";
+export { default as AnyAvatar } from "./components/AnyAvatar.svelte";
+export { default as AnyAvatarGroup } from "./components/AnyAvatarGroup.svelte";
 export { default as AnyBadge } from "./components/AnyBadge.svelte";
 export { default as AnyRippleEffect } from "./components/AnyRippleEffect.svelte";
 export { default as AnyDialog } from "./components/AnyDialog.svelte";

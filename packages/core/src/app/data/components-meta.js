@@ -154,6 +154,13 @@ export const COMPONENTS = [
     description: "An indeterminate loading indicator with a size, stroke and speed of your choice.",
   },
   {
+    name: "Avatar",
+    path: "/avatar",
+    category: "Misc",
+    icon: "fa-solid:user-circle",
+    description: "A person or an entity as an image, initials or an icon, alone or overlapping in a group.",
+  },
+  {
     name: "Accordion",
     path: "/accordion",
     category: "Panel",

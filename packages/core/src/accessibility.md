@@ -117,6 +117,17 @@ application-shell components added in 0.7.0.
 | Motion | under `prefers-reduced-motion` the arc keeps its length and the spinner turns 2.5 times slower |
 | Mobile | a 3rem spinner instead of 2.5rem; a size the app sets with `--progressSpinnerSize` wins |
 
+## Avatar / AvatarGroup
+
+| Aspect | Contract |
+| --- | --- |
+| Role | one `role="img"` named by `ariaLabel`, then the shown image's `imageAlt`, then the label; the image, label and icon inside are hidden from assistive technology (no second announcement). Without a name the avatar is decorative (`aria-hidden`) |
+| Badge | the slotted badge stays outside the image role, so its own text is read; say what it means in the avatar's name ("Mila Novak, 4 unread messages") |
+| Fallback | an image that fails gives way to the label or the icon, and the name stays (`aOnImageError` tells the page) |
+| Group | `role="group"` named by `ariaLabel`; with `max` the hidden avatars are `display: none` (out of the accessibility tree) and the "+N" avatar is named by the `moreItems` translation ("3 more") |
+| Focus | never focusable: put a link or a button around an avatar that does something |
+| Mobile | a normal avatar is 2.5rem instead of 2rem; a size the app sets with `--avatarSize` wins |
+
 ## ProgressBar / Skeleton / RippleEffect
 
 | Aspect | Contract |

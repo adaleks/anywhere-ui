@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Illustrated portrait">
+  <rect width="96" height="96" fill="#fee2e2"/>
+  <path d="M14 96c2-18 16-28 34-28s32 10 34 28z" fill="#b91c1c"/>
+  <rect x="41" y="56" width="14" height="14" rx="6" fill="#f7d7c4"/>
+  <ellipse cx="48" cy="42" rx="17" ry="19" fill="#f7d7c4"/>
+  <path d="M27 37c0-11 7-18 21-18s21 7 21 18c-4-6-11-8-21-8s-17 2-21 8z" fill="#c08a3e"/>
+</svg>

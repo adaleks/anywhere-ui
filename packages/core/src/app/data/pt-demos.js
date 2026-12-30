@@ -198,6 +198,18 @@ export const PT_DEMOS = {
   "any-progress-spinner": {
     html: `<any-progress-spinner aria-label="Loading the orders" stroke-width="5" style="--progressSpinnerSize: 3rem"></any-progress-spinner>`,
   },
+  "any-avatar": {
+    html: `<any-avatar image="assets/images/avatar/person-1.svg" image-alt="Mila Novak" size="xlarge" shape="circle"><any-badge slot="badge" value="4" severity="danger"></any-badge></any-avatar>`,
+  },
+  "any-avatar-group": {
+    html: `<any-avatar-group max="3" aria-label="Project members">
+  <any-avatar image="assets/images/avatar/person-1.svg" image-alt="Mila Novak" size="large" shape="circle"></any-avatar>
+  <any-avatar image="assets/images/avatar/person-2.svg" image-alt="Jonas Berg" size="large" shape="circle"></any-avatar>
+  <any-avatar label="SI" aria-label="Sara Ilić" size="large" shape="circle"></any-avatar>
+  <any-avatar image="assets/images/avatar/person-4.svg" image-alt="Theo Lang" size="large" shape="circle"></any-avatar>
+  <any-avatar image="assets/images/avatar/person-5.svg" image-alt="Nina Park" size="large" shape="circle"></any-avatar>
+</any-avatar-group>`,
+  },
   "any-confirm-dialog": {
     html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
     props: { visible: true },

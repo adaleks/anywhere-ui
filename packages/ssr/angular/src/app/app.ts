@@ -13,6 +13,8 @@ import {
   AnyPassword,
   AnyProgressBar,
   AnyProgressSpinner,
+  AnyAvatar,
+  AnyAvatarGroup,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -47,6 +49,8 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyPassword,
     AnyProgressBar,
     AnyProgressSpinner,
+    AnyAvatar,
+    AnyAvatarGroup,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -75,6 +79,11 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
         <any-password [toggleMask]="true" [feedback]="true" placeholder="Password"></any-password>
         <any-progress-bar [value]="60"></any-progress-bar>
         <any-progress-spinner ariaLabel="Loading on the server" [strokeWidth]="5"></any-progress-spinner>
+        <any-avatar-group [max]="2" ariaLabel="Team">
+          <any-avatar label="AL" shape="circle"></any-avatar>
+          <any-avatar label="GH" shape="circle"></any-avatar>
+          <any-avatar label="AT" shape="circle"></any-avatar>
+        </any-avatar-group>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">
           <any-radio-button value="s" label="Small"></any-radio-button>
