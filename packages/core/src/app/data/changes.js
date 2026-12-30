@@ -43,6 +43,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/input-otp",
+    version: "1.1.0",
+    type: "new",
+    text: "A one-time code input: cells that act as one form control, with paste, the code from a text message, digits only and a masked PIN.",
+    issue: 425,
+  },
+  {
     path: "/input-mask",
     version: "1.1.0",
     type: "new",

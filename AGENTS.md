@@ -418,7 +418,12 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   tokens and maps every edit (typing, paste, Backspace over a literal, an IME composition, which it
   fits when it ends) to them, and it reports `required` and an incomplete mask to the form itself
   (`valueMissing` / `patternMismatch` with the browser's own messages), because the native field
-  always holds the drawn mask while it has the focus.
+  always holds the drawn mask while it has the focus. InputOtp (#425) follows the same rules with one
+  native input per cell (no gaps between the typed cells; a paste or a one-time-code autofill into
+  any cell fills them all); both write their native fields' text only through their own code in
+  the browser (`value={Build.isBrowser ? undefined : text}`), since a render that set it while an
+  input method composed would end the composition, and share `nativeValidationMessage()` from
+  `utils/helpers`.
 - Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
   interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
   `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A

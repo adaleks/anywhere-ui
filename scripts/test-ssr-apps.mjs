@@ -47,6 +47,7 @@ const SERVER_COMPONENTS = {
     "any-input-textarea",
     "any-password",
     "any-input-mask",
+    "any-input-otp",
   ],
 };
 

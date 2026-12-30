@@ -48,7 +48,7 @@ for (const [name, dir] of packages) {
 }
 
 const rootReadme = readFileSync("README.md", "utf8");
-for (const term of ["Svelte", "43 components", "any-overlay", "AutoComplete", "DatePicker", "DataTable", "Pass Through"]) {
+for (const term of ["Svelte", "44 components", "any-overlay", "AutoComplete", "DatePicker", "DataTable", "Pass Through"]) {
   if (!rootReadme.includes(term)) problems.push(`root README must mention "${term}"`);
 }
 for (const asset of ["assets/readme/showcase-light.png", "assets/readme/showcase-dark.png", "assets/readme/docs-dark.png"]) {
@@ -57,8 +57,8 @@ for (const asset of ["assets/readme/showcase-light.png", "assets/readme/showcase
 }
 
 const exampleReadme = readFileSync("packages/examples/README.md", "utf8");
-if (!exampleReadme.includes("43 components")) problems.push("examples: README component count is stale");
-if (exampleReadme.includes("42 components") || exampleReadme.includes("41 components") || exampleReadme.includes("40 components") || exampleReadme.includes("39 components") || exampleReadme.includes("38 components") || exampleReadme.includes("35 components") || exampleReadme.includes("34 components") || exampleReadme.includes("32 components") || exampleReadme.includes("31 components") || exampleReadme.includes("27 components") || exampleReadme.includes("14 components")) problems.push("examples: README still has an old component count");
+if (!exampleReadme.includes("44 components")) problems.push("examples: README component count is stale");
+if (exampleReadme.includes("43 components") || exampleReadme.includes("42 components") || exampleReadme.includes("41 components") || exampleReadme.includes("40 components") || exampleReadme.includes("39 components") || exampleReadme.includes("38 components") || exampleReadme.includes("35 components") || exampleReadme.includes("34 components") || exampleReadme.includes("32 components") || exampleReadme.includes("31 components") || exampleReadme.includes("27 components") || exampleReadme.includes("14 components")) problems.push("examples: README still has an old component count");
 
 const core = JSON.parse(readFileSync("packages/core/package.json", "utf8"));
 if (core.homepage !== "https://adaleks.github.io/anywhere-ui-showcase-production") {
@@ -160,9 +160,11 @@ if (existsSync(manifestPath)) {
   // component styles inlined; only servers load it): 2.14 MB tarball, 12.46 MB
   // unpacked, 596 files, plus ~15% headroom.
   // #391 adds Password (0.36 MB, most of it its code and styles in both hydrate builds):
-  // 2.48 MB tarball, 14.32 MB unpacked, 640 files, plus ~15% headroom. Sizes are MiB.
-  // Raise it deliberately, in the PR that needs it and with the reason in the PR text.
-  const budget = { size: 2.85, unpackedSize: 16.5, entryCount: 740 };
+  // 2.48 MB tarball, 14.32 MB unpacked, 640 files, plus ~15% headroom.
+  // #425 (InputOtp) after the 1.1.0 components Message, ProgressSpinner, Avatar, AvatarGroup,
+  // Divider and InputMask: 2.76 MB tarball, 16.57 MB unpacked, 735 files, plus ~15% headroom.
+  // Sizes are MiB. Raise it deliberately, in the PR that needs it and with the reason in the PR text.
+  const budget = { size: 3.2, unpackedSize: 19.1, entryCount: 845 };
   // run npm's own CLI through node (npm_execpath is set by npm run), so no shell is needed on Windows
   const packArgs = ["pack", "--dry-run", "--json", "--ignore-scripts"];
   const npmCli = process.env.npm_execpath;

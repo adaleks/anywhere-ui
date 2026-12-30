@@ -37,6 +37,8 @@ import { AnyInputMaskPassThroughOptions } from "./components/input-mask/input-ma
 import { InputMaskCompleteEvent } from "./components/input-mask/input-mask";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 import { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
+import { AnyInputOtpPassThroughOptions } from "./components/input-otp/input-otp-pt";
+import { InputOtpCompleteEvent } from "./components/input-otp/input-otp";
 import { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
 import { InputSwitchChangeEvent } from "./components/input-switch/input-switch";
 import { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
@@ -113,6 +115,8 @@ export { AnyInputMaskPassThroughOptions } from "./components/input-mask/input-ma
 export { InputMaskCompleteEvent } from "./components/input-mask/input-mask";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
 export { InputNumberChangeEvent, InputNumberInputEvent } from "./components/input-number/input-number";
+export { AnyInputOtpPassThroughOptions } from "./components/input-otp/input-otp-pt";
+export { InputOtpCompleteEvent } from "./components/input-otp/input-otp";
 export { AnyInputSwitchPassThroughOptions } from "./components/input-switch/input-switch-pt";
 export { InputSwitchChangeEvent } from "./components/input-switch/input-switch";
 export { AnyInputTextPassThroughOptions } from "./components/input-text/input-text-pt";
@@ -2596,6 +2600,117 @@ export namespace Components {
           * @default null
          */
         "value": number;
+    }
+    /**
+     * InputOtp takes a one-time code, such as a sign-in or verification code: `length` cells of one
+     * character each that act as one form control. Typing moves to the next cell and Backspace back;
+     * the arrow keys, Home and End move between the cells; a paste, or the code a phone offers from a
+     * text message (`autocomplete="one-time-code"` on the first cell), fills every cell at once.
+     * `integerOnly` takes digits only and opens the number pad, and `mask` shows dots instead of the
+     * characters.
+     * The cells have no gaps: a cell after the typed characters passes the focus to the first empty
+     * one, and removing a character moves the ones after it back. `value` is the code; a code shorter
+     * than `length` is reported to the form as not matching the format.
+     * It is a form-associated custom element: inside a `<form>` it submits the code under `name`, and a
+     * `<label for>` outside it points to the host's `id` (it names the group and focuses the first empty
+     * cell).
+     */
+    interface AnyInputOtp {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * The `autocomplete` attribute of the first cell. `one-time-code` lets the phone offer the code from a text message.
+          * @default "one-time-code"
+         */
+        "autocomplete": string;
+        /**
+          * Accessible label of each cell; `{0}` is its position and `{1}` the length. Defaults to the `otpCharacter` translation ("Character 1 of 6").
+         */
+        "cellLabel": string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses larger cells (3rem, above the 44px touch target), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables every cell.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Returns the first cell's native `<input>` element.
+         */
+        "getNativeElement": () => Promise<HTMLInputElement | null>;
+        /**
+          * Helper or error message shown below the cells.
+         */
+        "helperText": string;
+        /**
+          * Takes digits only and opens the number pad on phones.
+          * @default false
+         */
+        "integerOnly": boolean;
+        /**
+          * Marks the code as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * The number of cells.
+          * @default 4
+         */
+        "length": number;
+        /**
+          * Shows dots instead of the characters.
+          * @default false
+         */
+        "mask": boolean;
+        /**
+          * Name of the form field the code is submitted under.
+          * @default `any-input-otp-${inputOtpIds++}`
+         */
+        "name": string;
+        /**
+          * Pass Through options for the code input sections.
+          * @default null
+         */
+        "pt"?: AnyInputOtpPassThroughOptions;
+        /**
+          * The code cannot be changed; the cells still take the focus.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * The code must be filled in before the form is submitted.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Moves the focus to the first empty cell (the last one when the code is complete).
+         */
+        "setFocus": () => Promise<void>;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The code, up to `length` characters.
+          * @default null
+         */
+        "value": string;
     }
     /**
      * InputSwitch is used to select a boolean value.
@@ -5856,6 +5971,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface InputOtpDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputOtpMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputSwitchBasic {
         "textId": string;
         "textTitle": string;
@@ -6302,6 +6425,10 @@ export interface AnyInputMaskCustomEvent<T> extends CustomEvent<T> {
 export interface AnyInputNumberCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyInputNumberElement;
+}
+export interface AnyInputOtpCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyInputOtpElement;
 }
 export interface AnyInputSwitchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -6949,6 +7076,40 @@ declare global {
     var HTMLAnyInputNumberElement: {
         prototype: HTMLAnyInputNumberElement;
         new (): HTMLAnyInputNumberElement;
+    };
+    interface HTMLAnyInputOtpElementEventMap {
+        "valueChange": string | null;
+        "aOnComplete": InputOtpCompleteEvent;
+        "aOnFocus": FocusEvent;
+        "aOnBlur": FocusEvent;
+    }
+    /**
+     * InputOtp takes a one-time code, such as a sign-in or verification code: `length` cells of one
+     * character each that act as one form control. Typing moves to the next cell and Backspace back;
+     * the arrow keys, Home and End move between the cells; a paste, or the code a phone offers from a
+     * text message (`autocomplete="one-time-code"` on the first cell), fills every cell at once.
+     * `integerOnly` takes digits only and opens the number pad, and `mask` shows dots instead of the
+     * characters.
+     * The cells have no gaps: a cell after the typed characters passes the focus to the first empty
+     * one, and removing a character moves the ones after it back. `value` is the code; a code shorter
+     * than `length` is reported to the form as not matching the format.
+     * It is a form-associated custom element: inside a `<form>` it submits the code under `name`, and a
+     * `<label for>` outside it points to the host's `id` (it names the group and focuses the first empty
+     * cell).
+     */
+    interface HTMLAnyInputOtpElement extends Components.AnyInputOtp, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyInputOtpElementEventMap>(type: K, listener: (this: HTMLAnyInputOtpElement, ev: AnyInputOtpCustomEvent<HTMLAnyInputOtpElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyInputOtpElementEventMap>(type: K, listener: (this: HTMLAnyInputOtpElement, ev: AnyInputOtpCustomEvent<HTMLAnyInputOtpElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyInputOtpElement: {
+        prototype: HTMLAnyInputOtpElement;
+        new (): HTMLAnyInputOtpElement;
     };
     interface HTMLAnyInputSwitchElementEventMap {
         "valueChange": InputSwitchChangeEvent;
@@ -8401,6 +8562,18 @@ declare global {
         prototype: HTMLInputNumberVerticalElement;
         new (): HTMLInputNumberVerticalElement;
     };
+    interface HTMLInputOtpDemoElement extends Components.InputOtpDemo, HTMLStencilElement {
+    }
+    var HTMLInputOtpDemoElement: {
+        prototype: HTMLInputOtpDemoElement;
+        new (): HTMLInputOtpDemoElement;
+    };
+    interface HTMLInputOtpMobileElement extends Components.InputOtpMobile, HTMLStencilElement {
+    }
+    var HTMLInputOtpMobileElement: {
+        prototype: HTMLInputOtpMobileElement;
+        new (): HTMLInputOtpMobileElement;
+    };
     interface HTMLInputSwitchBasicElement extends Components.InputSwitchBasic, HTMLStencilElement {
     }
     var HTMLInputSwitchBasicElement: {
@@ -9016,6 +9189,7 @@ declare global {
         "any-dropdown": HTMLAnyDropdownElement;
         "any-input-mask": HTMLAnyInputMaskElement;
         "any-input-number": HTMLAnyInputNumberElement;
+        "any-input-otp": HTMLAnyInputOtpElement;
         "any-input-switch": HTMLAnyInputSwitchElement;
         "any-input-text": HTMLAnyInputTextElement;
         "any-input-textarea": HTMLAnyInputTextareaElement;
@@ -9168,6 +9342,8 @@ declare global {
         "input-number-numeral": HTMLInputNumberNumeralElement;
         "input-number-prefix-and-suffix": HTMLInputNumberPrefixAndSuffixElement;
         "input-number-vertical": HTMLInputNumberVerticalElement;
+        "input-otp-demo": HTMLInputOtpDemoElement;
+        "input-otp-mobile": HTMLInputOtpMobileElement;
         "input-switch-basic": HTMLInputSwitchBasicElement;
         "input-switch-disabled": HTMLInputSwitchDisabledElement;
         "input-switch-mobile": HTMLInputSwitchMobileElement;
@@ -11874,6 +12050,129 @@ declare namespace LocalJSX {
           * @default null
          */
         "value"?: number;
+    }
+    /**
+     * InputOtp takes a one-time code, such as a sign-in or verification code: `length` cells of one
+     * character each that act as one form control. Typing moves to the next cell and Backspace back;
+     * the arrow keys, Home and End move between the cells; a paste, or the code a phone offers from a
+     * text message (`autocomplete="one-time-code"` on the first cell), fills every cell at once.
+     * `integerOnly` takes digits only and opens the number pad, and `mask` shows dots instead of the
+     * characters.
+     * The cells have no gaps: a cell after the typed characters passes the focus to the first empty
+     * one, and removing a character moves the ones after it back. `value` is the code; a code shorter
+     * than `length` is reported to the form as not matching the format.
+     * It is a form-associated custom element: inside a `<form>` it submits the code under `name`, and a
+     * `<label for>` outside it points to the host's `id` (it names the group and focuses the first empty
+     * cell).
+     */
+    interface AnyInputOtp {
+        /**
+          * Inline style of the component.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * The `autocomplete` attribute of the first cell. `one-time-code` lets the phone offer the code from a text message.
+          * @default "one-time-code"
+         */
+        "autocomplete"?: string;
+        /**
+          * Accessible label of each cell; `{0}` is its position and `{1}` the length. Defaults to the `otpCharacter` translation ("Character 1 of 6").
+         */
+        "cellLabel"?: string;
+        /**
+          * Desktop or mobile presentation: `mobile` uses larger cells (3rem, above the 44px touch target), `desktop` the theme sizes and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables every cell.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Helper or error message shown below the cells.
+         */
+        "helperText"?: string;
+        /**
+          * Takes digits only and opens the number pad on phones.
+          * @default false
+         */
+        "integerOnly"?: boolean;
+        /**
+          * Marks the code as invalid and styles the helper text as an error.
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * The number of cells.
+          * @default 4
+         */
+        "length"?: number;
+        /**
+          * Shows dots instead of the characters.
+          * @default false
+         */
+        "mask"?: boolean;
+        /**
+          * Name of the form field the code is submitted under.
+          * @default `any-input-otp-${inputOtpIds++}`
+         */
+        "name"?: string;
+        /**
+          * Emitted when the focus leaves the cells.
+         */
+        "onAOnBlur"?: (event: AnyInputOtpCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the typing or a paste fills the last cell.
+         */
+        "onAOnComplete"?: (event: AnyInputOtpCustomEvent<InputOtpCompleteEvent>) => void;
+        /**
+          * Emitted when the focus enters the cells.
+         */
+        "onAOnFocus"?: (event: AnyInputOtpCustomEvent<FocusEvent>) => void;
+        /**
+          * Emitted when the code changes.
+         */
+        "onValueChange"?: (event: AnyInputOtpCustomEvent<string | null>) => void;
+        /**
+          * Pass Through options for the code input sections.
+          * @default null
+         */
+        "pt"?: AnyInputOtpPassThroughOptions;
+        /**
+          * The code cannot be changed; the cells still take the focus.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * The code must be filled in before the form is submitted.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Style class of the component.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The code, up to `length` characters.
+          * @default null
+         */
+        "value"?: string;
     }
     /**
      * InputSwitch is used to select a boolean value.
@@ -15316,6 +15615,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface InputOtpDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface InputOtpMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface InputSwitchBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -16126,6 +16433,24 @@ declare namespace LocalJSX {
         "inputStyle": string;
         "inputWrapperClass": string;
         "inputStyleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
+    interface AnyInputOtpAttributes {
+        "value": string;
+        "length": number;
+        "integerOnly": boolean;
+        "mask": boolean;
+        "name": string;
+        "autocomplete": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+        "helperText": string;
+        "cellLabel": string;
+        "anyStyle": string;
+        "styleClass": string;
         "unstyled": boolean;
         "deviceMode": DeviceMode;
     }
@@ -17076,6 +17401,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface InputOtpDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface InputOtpMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface InputSwitchBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -17451,6 +17784,7 @@ declare namespace LocalJSX {
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
         "any-input-mask": Omit<AnyInputMask, keyof AnyInputMaskAttributes> & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes]?: AnyInputMask[K] } & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes as `attr:${K}`]?: AnyInputMaskAttributes[K] } & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes as `prop:${K}`]?: AnyInputMask[K] };
         "any-input-number": Omit<AnyInputNumber, keyof AnyInputNumberAttributes> & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes]?: AnyInputNumber[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `attr:${K}`]?: AnyInputNumberAttributes[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `prop:${K}`]?: AnyInputNumber[K] };
+        "any-input-otp": Omit<AnyInputOtp, keyof AnyInputOtpAttributes> & { [K in keyof AnyInputOtp & keyof AnyInputOtpAttributes]?: AnyInputOtp[K] } & { [K in keyof AnyInputOtp & keyof AnyInputOtpAttributes as `attr:${K}`]?: AnyInputOtpAttributes[K] } & { [K in keyof AnyInputOtp & keyof AnyInputOtpAttributes as `prop:${K}`]?: AnyInputOtp[K] };
         "any-input-switch": Omit<AnyInputSwitch, keyof AnyInputSwitchAttributes> & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes]?: AnyInputSwitch[K] } & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes as `attr:${K}`]?: AnyInputSwitchAttributes[K] } & { [K in keyof AnyInputSwitch & keyof AnyInputSwitchAttributes as `prop:${K}`]?: AnyInputSwitch[K] };
         "any-input-text": Omit<AnyInputText, keyof AnyInputTextAttributes> & { [K in keyof AnyInputText & keyof AnyInputTextAttributes]?: AnyInputText[K] } & { [K in keyof AnyInputText & keyof AnyInputTextAttributes as `attr:${K}`]?: AnyInputTextAttributes[K] } & { [K in keyof AnyInputText & keyof AnyInputTextAttributes as `prop:${K}`]?: AnyInputText[K] };
         "any-input-textarea": Omit<AnyInputTextarea, keyof AnyInputTextareaAttributes> & { [K in keyof AnyInputTextarea & keyof AnyInputTextareaAttributes]?: AnyInputTextarea[K] } & { [K in keyof AnyInputTextarea & keyof AnyInputTextareaAttributes as `attr:${K}`]?: AnyInputTextareaAttributes[K] } & { [K in keyof AnyInputTextarea & keyof AnyInputTextareaAttributes as `prop:${K}`]?: AnyInputTextarea[K] };
@@ -17603,6 +17937,8 @@ declare namespace LocalJSX {
         "input-number-numeral": Omit<InputNumberNumeral, keyof InputNumberNumeralAttributes> & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes]?: InputNumberNumeral[K] } & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes as `attr:${K}`]?: InputNumberNumeralAttributes[K] } & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes as `prop:${K}`]?: InputNumberNumeral[K] };
         "input-number-prefix-and-suffix": Omit<InputNumberPrefixAndSuffix, keyof InputNumberPrefixAndSuffixAttributes> & { [K in keyof InputNumberPrefixAndSuffix & keyof InputNumberPrefixAndSuffixAttributes]?: InputNumberPrefixAndSuffix[K] } & { [K in keyof InputNumberPrefixAndSuffix & keyof InputNumberPrefixAndSuffixAttributes as `attr:${K}`]?: InputNumberPrefixAndSuffixAttributes[K] } & { [K in keyof InputNumberPrefixAndSuffix & keyof InputNumberPrefixAndSuffixAttributes as `prop:${K}`]?: InputNumberPrefixAndSuffix[K] };
         "input-number-vertical": Omit<InputNumberVertical, keyof InputNumberVerticalAttributes> & { [K in keyof InputNumberVertical & keyof InputNumberVerticalAttributes]?: InputNumberVertical[K] } & { [K in keyof InputNumberVertical & keyof InputNumberVerticalAttributes as `attr:${K}`]?: InputNumberVerticalAttributes[K] } & { [K in keyof InputNumberVertical & keyof InputNumberVerticalAttributes as `prop:${K}`]?: InputNumberVertical[K] };
+        "input-otp-demo": Omit<InputOtpDemo, keyof InputOtpDemoAttributes> & { [K in keyof InputOtpDemo & keyof InputOtpDemoAttributes]?: InputOtpDemo[K] } & { [K in keyof InputOtpDemo & keyof InputOtpDemoAttributes as `attr:${K}`]?: InputOtpDemoAttributes[K] } & { [K in keyof InputOtpDemo & keyof InputOtpDemoAttributes as `prop:${K}`]?: InputOtpDemo[K] };
+        "input-otp-mobile": Omit<InputOtpMobile, keyof InputOtpMobileAttributes> & { [K in keyof InputOtpMobile & keyof InputOtpMobileAttributes]?: InputOtpMobile[K] } & { [K in keyof InputOtpMobile & keyof InputOtpMobileAttributes as `attr:${K}`]?: InputOtpMobileAttributes[K] } & { [K in keyof InputOtpMobile & keyof InputOtpMobileAttributes as `prop:${K}`]?: InputOtpMobile[K] };
         "input-switch-basic": Omit<InputSwitchBasic, keyof InputSwitchBasicAttributes> & { [K in keyof InputSwitchBasic & keyof InputSwitchBasicAttributes]?: InputSwitchBasic[K] } & { [K in keyof InputSwitchBasic & keyof InputSwitchBasicAttributes as `attr:${K}`]?: InputSwitchBasicAttributes[K] } & { [K in keyof InputSwitchBasic & keyof InputSwitchBasicAttributes as `prop:${K}`]?: InputSwitchBasic[K] };
         "input-switch-disabled": Omit<InputSwitchDisabled, keyof InputSwitchDisabledAttributes> & { [K in keyof InputSwitchDisabled & keyof InputSwitchDisabledAttributes]?: InputSwitchDisabled[K] } & { [K in keyof InputSwitchDisabled & keyof InputSwitchDisabledAttributes as `attr:${K}`]?: InputSwitchDisabledAttributes[K] } & { [K in keyof InputSwitchDisabled & keyof InputSwitchDisabledAttributes as `prop:${K}`]?: InputSwitchDisabled[K] };
         "input-switch-mobile": Omit<InputSwitchMobile, keyof InputSwitchMobileAttributes> & { [K in keyof InputSwitchMobile & keyof InputSwitchMobileAttributes]?: InputSwitchMobile[K] } & { [K in keyof InputSwitchMobile & keyof InputSwitchMobileAttributes as `attr:${K}`]?: InputSwitchMobileAttributes[K] } & { [K in keyof InputSwitchMobile & keyof InputSwitchMobileAttributes as `prop:${K}`]?: InputSwitchMobile[K] };
@@ -17878,6 +18214,21 @@ declare module "@stencil/core" {
              * text) under `name`, and a `<label for>` outside it points to the host's `id`.
              */
             "any-input-number": LocalJSX.IntrinsicElements["any-input-number"] & JSXBase.HTMLAttributes<HTMLAnyInputNumberElement>;
+            /**
+             * InputOtp takes a one-time code, such as a sign-in or verification code: `length` cells of one
+             * character each that act as one form control. Typing moves to the next cell and Backspace back;
+             * the arrow keys, Home and End move between the cells; a paste, or the code a phone offers from a
+             * text message (`autocomplete="one-time-code"` on the first cell), fills every cell at once.
+             * `integerOnly` takes digits only and opens the number pad, and `mask` shows dots instead of the
+             * characters.
+             * The cells have no gaps: a cell after the typed characters passes the focus to the first empty
+             * one, and removing a character moves the ones after it back. `value` is the code; a code shorter
+             * than `length` is reported to the form as not matching the format.
+             * It is a form-associated custom element: inside a `<form>` it submits the code under `name`, and a
+             * `<label for>` outside it points to the host's `id` (it names the group and focuses the first empty
+             * cell).
+             */
+            "any-input-otp": LocalJSX.IntrinsicElements["any-input-otp"] & JSXBase.HTMLAttributes<HTMLAnyInputOtpElement>;
             /**
              * InputSwitch is used to select a boolean value.
              */
@@ -18222,6 +18573,8 @@ declare module "@stencil/core" {
             "input-number-numeral": LocalJSX.IntrinsicElements["input-number-numeral"] & JSXBase.HTMLAttributes<HTMLInputNumberNumeralElement>;
             "input-number-prefix-and-suffix": LocalJSX.IntrinsicElements["input-number-prefix-and-suffix"] & JSXBase.HTMLAttributes<HTMLInputNumberPrefixAndSuffixElement>;
             "input-number-vertical": LocalJSX.IntrinsicElements["input-number-vertical"] & JSXBase.HTMLAttributes<HTMLInputNumberVerticalElement>;
+            "input-otp-demo": LocalJSX.IntrinsicElements["input-otp-demo"] & JSXBase.HTMLAttributes<HTMLInputOtpDemoElement>;
+            "input-otp-mobile": LocalJSX.IntrinsicElements["input-otp-mobile"] & JSXBase.HTMLAttributes<HTMLInputOtpMobileElement>;
             "input-switch-basic": LocalJSX.IntrinsicElements["input-switch-basic"] & JSXBase.HTMLAttributes<HTMLInputSwitchBasicElement>;
             "input-switch-disabled": LocalJSX.IntrinsicElements["input-switch-disabled"] & JSXBase.HTMLAttributes<HTMLInputSwitchDisabledElement>;
             "input-switch-mobile": LocalJSX.IntrinsicElements["input-switch-mobile"] & JSXBase.HTMLAttributes<HTMLInputSwitchMobileElement>;

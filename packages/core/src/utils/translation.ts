@@ -16,4 +16,6 @@ export interface Translation {
   loading?: string;
   /** AvatarGroup: the accessible label of the "+N" avatar; `{0}` is the number of hidden avatars. */
   moreItems?: string;
+  /** InputOtp: the accessible label of a cell; `{0}` is its position and `{1}` the length. */
+  otpCharacter?: string;
 }

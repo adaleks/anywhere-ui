@@ -28,6 +28,7 @@ const FORM = `
     <any-input-textarea name="bio" value="Engines"></any-input-textarea>
     <any-password name="secret" value="s3cret"></any-password>
     <any-input-mask name="phone" mask="(999) 999-9999" value="5551234567"></any-input-mask>
+    <any-input-otp name="code" length="4" value="2468"></any-input-otp>
   </form>
 `;
 
@@ -79,6 +80,7 @@ test.describe("form-associated controls", () => {
       bio: "Engines",
       secret: "s3cret",
       phone: "(555) 123-4567",
+      code: "2468",
     });
     // the disabled checkbox is left out; no hidden <input> in any host
     // (light DOM only: Playwright locators would also count the shadow inputs)
@@ -100,13 +102,16 @@ test.describe("form-associated controls", () => {
     const phone = page.locator("any-input-mask[name='phone'] input");
     await phone.fill("");
     await phone.pressSequentially("2125550100");
+    const code = page.locator("any-input-otp[name='code'] input").first();
+    await code.focus();
+    await page.keyboard.insertText("1357");
     const guests = page.locator("any-input-number[name='guests'] input");
     await guests.fill("");
     await guests.pressSequentially("42");
     await guests.blur();
     await expect
       .poll(() => formData(page))
-      .toMatchObject({ email: "grace@example.com", bio: "Compilers", guests: "42", secret: "Abc12345", phone: "(212) 555-0100" });
+      .toMatchObject({ email: "grace@example.com", bio: "Compilers", guests: "42", secret: "Abc12345", phone: "(212) 555-0100", code: "1357" });
 
     // disabling a control takes it out of the form data
     await page.evaluate(() => Object.assign(document.querySelector("any-slider"), { disabled: true }));
@@ -132,6 +137,7 @@ test.describe("form-associated inputs", () => {
         <any-input-textarea name="note" required></any-input-textarea>
         <any-password name="secret" required></any-password>
         <any-input-mask name="phone" mask="999-9999" required></any-input-mask>
+        <any-input-otp name="code" length="4" required></any-input-otp>
       </form>
     `);
     for (const host of await page.locator("form > *").all()) {
@@ -140,7 +146,7 @@ test.describe("form-associated inputs", () => {
     // a form-associated host matches :invalid while its ElementInternals report it invalid
     const invalid = () =>
       page.evaluate(() => Array.from(document.querySelectorAll("form > :invalid")).map((host) => host.localName));
-    await expect.poll(invalid).toEqual(["any-input-text", "any-input-number", "any-input-textarea", "any-password", "any-input-mask"]);
+    await expect.poll(invalid).toEqual(["any-input-text", "any-input-number", "any-input-textarea", "any-password", "any-input-mask", "any-input-otp"]);
     expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(false);
 
     await page.locator("form > any-input-text input").fill("Ada");
@@ -149,8 +155,13 @@ test.describe("form-associated inputs", () => {
     await page.locator("any-password input").fill("s3cret");
     // an incomplete mask still keeps the form from submitting
     await page.locator("any-input-mask input").pressSequentially("555");
-    await expect.poll(invalid).toEqual(["any-input-mask"]);
+    await expect.poll(invalid).toEqual(["any-input-mask", "any-input-otp"]);
     await page.locator("any-input-mask input").pressSequentially("1234");
+    // a code shorter than its length too
+    await page.locator("any-input-otp input").first().focus();
+    await page.keyboard.type("12");
+    await expect.poll(invalid).toEqual(["any-input-otp"]);
+    await page.keyboard.type("34");
     await expect.poll(invalid).toEqual([]);
     expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(true);
   });

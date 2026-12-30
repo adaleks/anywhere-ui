@@ -10,6 +10,7 @@
 - Avatar and AvatarGroup components [#422](https://github.com/adaleks/anywhere-ui/issues/422)
 - Divider component [#423](https://github.com/adaleks/anywhere-ui/issues/423)
 - InputMask component [#424](https://github.com/adaleks/anywhere-ui/issues/424)
+- InputOtp component [#425](https://github.com/adaleks/anywhere-ui/issues/425)
 - Keep the next release visible in the changelog and the release notes [#441](https://github.com/adaleks/anywhere-ui/issues/441)
 
 ---

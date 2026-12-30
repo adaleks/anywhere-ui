@@ -28,6 +28,9 @@ export const PT_DEMOS = {
   "any-password": {
     props: { value: "Abc123", toggleMask: true, feedback: true },
   },
+  "any-input-otp": {
+    props: { length: 6, integerOnly: true, value: "2468", helperText: "Helper or error message" },
+  },
   "any-input-mask": {
     props: { mask: "(999) 999-9999", value: "5551234567", helperText: "Helper or error message" },
   },

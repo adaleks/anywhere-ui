@@ -79,6 +79,7 @@ const ATTRS = {
   "any-autocomplete": 'placeholder="Search"',
   "any-password": 'toggle-mask feedback placeholder="Password"',
   "any-input-mask": 'mask="(999) 999-9999" value="5551234567" name="phone"',
+  "any-input-otp": 'length="6" integer-only value="2468" name="code"',
   "any-date-picker": 'placeholder="Date"',
   "any-paginator": 'total-records="120" rows="10"',
   "any-skeleton": 'width="10rem" height="1rem"',
