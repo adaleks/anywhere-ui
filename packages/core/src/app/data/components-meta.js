@@ -168,6 +168,13 @@ export const COMPONENTS = [
     description: "Collapsible panels with single or multiple open sections.",
   },
   {
+    name: "Divider",
+    path: "/divider",
+    category: "Panel",
+    icon: "fa-solid:grip-lines",
+    description: "A horizontal or vertical separator, solid, dashed or dotted, with optional content on the line.",
+  },
+  {
     name: "Tree",
     path: "/tree",
     category: "Data",

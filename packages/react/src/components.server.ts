@@ -27,6 +27,7 @@ import { AnyContextmenu as AnyContextmenuElement } from '@anywhere-ui/core/dist/
 import { AnyDataTable as AnyDataTableElement } from '@anywhere-ui/core/dist/components/any-data-table.js';
 import { AnyDatePicker as AnyDatePickerElement } from '@anywhere-ui/core/dist/components/any-date-picker.js';
 import { AnyDialog as AnyDialogElement } from '@anywhere-ui/core/dist/components/any-dialog.js';
+import { AnyDivider as AnyDividerElement } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { AnyDrawer as AnyDrawerElement } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement } from '@anywhere-ui/core/dist/components/any-dropdown.js';
 import { AnyInputNumber as AnyInputNumberElement } from '@anywhere-ui/core/dist/components/any-input-number.js';
@@ -543,6 +544,25 @@ export const AnyDialog: StencilReactComponent<AnyDialogElement, AnyDialogEvents,
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyDialog as StencilReactComponent<AnyDialogElement, AnyDialogEvents, Components.AnyDialog>,
+    serializeShadowRoot,
+});
+
+export type AnyDividerEvents = NonNullable<unknown>;
+
+export const AnyDivider: StencilReactComponent<AnyDividerElement, AnyDividerEvents, Components.AnyDivider> = /*@__PURE__*/ createComponent<AnyDividerElement, AnyDividerEvents, Components.AnyDivider>({
+    tagName: 'any-divider',
+    properties: {
+      layout: 'layout',
+      type: 'type',
+      align: 'align',
+      ariaLabel: 'aria-label',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnyDivider as StencilReactComponent<AnyDividerElement, AnyDividerEvents, Components.AnyDivider>,
     serializeShadowRoot,
 });
 

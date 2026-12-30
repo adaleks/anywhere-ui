@@ -34,6 +34,7 @@ const SERVER_COMPONENTS = {
     "any-progress-spinner",
     "any-avatar",
     "any-avatar-group",
+    "any-divider",
     "any-skeleton",
     "any-radio-group",
     "any-radio-button",

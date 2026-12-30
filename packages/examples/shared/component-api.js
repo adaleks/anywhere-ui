@@ -3214,6 +3214,120 @@ export const COMPONENT_API = {
       "visibleChange"
     ]
   },
+  "any-divider": {
+    "props": [
+      {
+        "name": "align",
+        "type": "\"bottom\" | \"center\" | \"left\" | \"right\" | \"top\"",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "layout",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyDividerPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyDividerPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "type",
+        "type": "\"dashed\" | \"dotted\" | \"solid\"",
+        "default": "\"solid\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": []
+  },
   "any-drawer": {
     "props": [
       {
@@ -9632,6 +9746,16 @@ export const COMPONENT_META = {
     "mobile": {
       "status": "supported",
       "milestone": "0.12.0"
+    }
+  },
+  "divider": {
+    "name": "Divider",
+    "category": "Panel",
+    "icon": "fa-solid:grip-lines",
+    "description": "A horizontal or vertical separator, solid, dashed or dotted, with optional content on the line.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.1.0"
     }
   },
   "tree": {

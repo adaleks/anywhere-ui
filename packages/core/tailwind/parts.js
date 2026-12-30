@@ -59,6 +59,7 @@ module.exports = [
   "items",
   "label",
   "last",
+  "line",
   "link",
   "list",
   "loading",

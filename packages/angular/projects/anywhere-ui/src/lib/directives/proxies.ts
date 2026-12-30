@@ -22,6 +22,7 @@ import { defineCustomElement as defineAnyContextmenu } from '@anywhere-ui/core/d
 import { defineCustomElement as defineAnyDataTable } from '@anywhere-ui/core/dist/components/any-data-table.js';
 import { defineCustomElement as defineAnyDatePicker } from '@anywhere-ui/core/dist/components/any-date-picker.js';
 import { defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/components/any-dialog.js';
+import { defineCustomElement as defineAnyDivider } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
 import { defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
@@ -740,6 +741,29 @@ export declare interface AnyDialog extends Components.AnyDialog {
    */
   aOnHide: EventEmitter<AnyDialogCustomEvent<void>>;
 }
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyDivider,
+  inputs: ['align', 'anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'layout', 'pt', 'styleClass', 'type', 'unstyled']
+})
+@Component({
+  selector: 'any-divider',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['align', 'anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'layout', 'pt', 'styleClass', 'type', 'unstyled'],
+})
+export class AnyDivider {
+  protected el: HTMLAnyDividerElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyDivider extends Components.AnyDivider {}
 
 
 @ProxyCmp({

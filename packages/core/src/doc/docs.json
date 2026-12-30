@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T07:00:20",
+  "timestamp": "2026-12-30T08:53:39",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -13141,6 +13141,444 @@
           "any-dialog"
         ]
       }
+    },
+    {
+      "filePath": "src/components/divider/divider.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-divider",
+      "readme": "# any-divider\n\n\n",
+      "docs": "Divider separates content: a horizontal line between sections, or a\nvertical one between items in a row, optionally with content (text, an\nicon) on the line.\n\nIts root is a `role=\"separator\"` with `aria-orientation`. The children of\na separator are presentational, so a divider with content is named by\n`ariaLabel` or else by the text of its content.\n\n`align` places the content: `left`, `center` or `right` on a horizontal\ndivider (`left` is the start of the line, the right side in a right-to-left\npage), `top`, `center` or `bottom` on a vertical one; by default at the\nstart of a horizontal line and in the middle of a vertical one. The line is\n`--dividerColor` and `--dividerWidth` thick; `--dividerSpacing` is the\nroom around it.\n\nIn mobile mode (`deviceMode`) the divider leaves more room around it and\nits content is larger, to match the mobile text.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- Content shown on the line, such as a label or an icon."
+        },
+        {
+          "name": "part",
+          "text": "root - The separator element."
+        },
+        {
+          "name": "part",
+          "text": "line - The lines before and after the content (one line without content)."
+        },
+        {
+          "name": "part",
+          "text": "content - The slotted content."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "align",
+          "type": "\"bottom\" | \"center\" | \"left\" | \"right\" | \"top\"",
+          "complexType": {
+            "original": "DividerAlign",
+            "resolved": "\"bottom\" | \"center\" | \"left\" | \"right\" | \"top\"",
+            "references": {
+              "DividerAlign": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/divider/divider.tsx",
+                "id": "src/components/divider/divider.tsx::DividerAlign"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "align",
+          "reflectToAttr": false,
+          "docs": "Position of the content: `left`, `center` or `right` for a horizontal\ndivider, `top`, `center` or `bottom` for a vertical one. Defaults to\n`left` (horizontal) and `center` (vertical).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "value": "bottom",
+              "type": "string"
+            },
+            {
+              "value": "center",
+              "type": "string"
+            },
+            {
+              "value": "left",
+              "type": "string"
+            },
+            {
+              "value": "right",
+              "type": "string"
+            },
+            {
+              "value": "top",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the divider.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the separator. Defaults to the text of its content.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` leaves more room around the divider and uses\nlarger content, `desktop` the compact divider and `auto` follows the\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "layout",
+          "type": "\"horizontal\" | \"vertical\"",
+          "complexType": {
+            "original": "DividerLayout",
+            "resolved": "\"horizontal\" | \"vertical\"",
+            "references": {
+              "DividerLayout": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/divider/divider.tsx",
+                "id": "src/components/divider/divider.tsx::DividerLayout"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": false,
+          "docs": "Direction of the line: `horizontal` between sections, `vertical` between items in a row.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"horizontal\""
+            }
+          ],
+          "default": "\"horizontal\"",
+          "values": [
+            {
+              "value": "horizontal",
+              "type": "string"
+            },
+            {
+              "value": "vertical",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyDividerPassThroughOptions",
+          "complexType": {
+            "original": "AnyDividerPassThroughOptions",
+            "resolved": "AnyDividerPassThroughOptions",
+            "references": {
+              "AnyDividerPassThroughOptions": {
+                "location": "import",
+                "path": "./divider-pt",
+                "id": "src/components/divider/divider-pt.ts::AnyDividerPassThroughOptions",
+                "referenceLocation": "AnyDividerPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the divider sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyDividerPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the divider.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "type",
+          "type": "\"dashed\" | \"dotted\" | \"solid\"",
+          "complexType": {
+            "original": "DividerType",
+            "resolved": "\"dashed\" | \"dotted\" | \"solid\"",
+            "references": {
+              "DividerType": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/divider/divider.tsx",
+                "id": "src/components/divider/divider.tsx::DividerType"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "type",
+          "reflectToAttr": false,
+          "docs": "Style of the line: `solid`, `dashed` or `dotted`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"solid\""
+            }
+          ],
+          "default": "\"solid\"",
+          "values": [
+            {
+              "value": "dashed",
+              "type": "string"
+            },
+            {
+              "value": "dotted",
+              "type": "string"
+            },
+            {
+              "value": "solid",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--dividerColor",
+          "annotation": "prop",
+          "docs": "Color of the line."
+        },
+        {
+          "name": "--dividerInset",
+          "annotation": "prop",
+          "docs": "Length of the line before content at the start, or after content at the end."
+        },
+        {
+          "name": "--dividerSpacing",
+          "annotation": "prop",
+          "docs": "Room around the divider (above and below a horizontal one, beside a vertical one)."
+        },
+        {
+          "name": "--dividerWidth",
+          "annotation": "prop",
+          "docs": "Thickness of the line."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Content shown on the line, such as a label or an icon."
+        }
+      ],
+      "parts": [
+        {
+          "name": "content",
+          "docs": "The slotted content."
+        },
+        {
+          "name": "line",
+          "docs": "The lines before and after the content (one line without content)."
+        },
+        {
+          "name": "root",
+          "docs": "The separator element."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "src/components/drawer/drawer.tsx",
@@ -43184,6 +43622,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/divider/divider-demo/divider-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "divider-demo",
+      "readme": "# divider-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/divider/divider-mobile/divider-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "divider-mobile",
+      "readme": "# divider-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/drawer/drawer-basic/drawer-basic.tsx",
       "encapsulation": "scoped",
       "tag": "drawer-basic",
@@ -50599,6 +51171,26 @@
       "declaration": "export type OverlayDismissReason = \"backdrop\" | \"swipe\" | \"escape\" | \"close\";",
       "docstring": "",
       "path": "src/components/overlay/overlay.tsx"
+    },
+    "src/components/divider/divider.tsx::DividerLayout": {
+      "declaration": "export type DividerLayout = \"horizontal\" | \"vertical\";",
+      "docstring": "",
+      "path": "src/components/divider/divider.tsx"
+    },
+    "src/components/divider/divider.tsx::DividerType": {
+      "declaration": "export type DividerType = \"solid\" | \"dashed\" | \"dotted\";",
+      "docstring": "",
+      "path": "src/components/divider/divider.tsx"
+    },
+    "src/components/divider/divider.tsx::DividerAlign": {
+      "declaration": "export type DividerAlign = \"left\" | \"center\" | \"right\" | \"top\" | \"bottom\";",
+      "docstring": "",
+      "path": "src/components/divider/divider.tsx"
+    },
+    "src/components/divider/divider-pt.ts::AnyDividerPassThroughOptions": {
+      "declaration": "export interface AnyDividerPassThroughOptions extends PTOptions {\n  /** The separator element. */\n  root?: PTSection;\n  /** The lines before and after the content (one line without content). */\n  line?: PTSection;\n  /** The slotted content. */\n  content?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/divider/divider-pt.ts"
     },
     "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
       "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n}",

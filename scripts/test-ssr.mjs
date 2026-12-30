@@ -48,6 +48,7 @@ const CONTENT = {
   "any-tab-view": '<any-tab-panel header="One">First</any-tab-panel><any-tab-panel header="Two">Second</any-tab-panel>',
   "any-badge-overlay": '<any-button label="Inbox"></any-button>',
   "any-avatar": '<any-badge slot="badge" value="4"></any-badge>',
+  "any-divider": "<span>Or continue with</span>",
   "any-avatar-group":
     '<any-avatar label="AL" shape="circle"></any-avatar><any-avatar label="GH" shape="circle"></any-avatar><any-avatar label="AT" shape="circle"></any-avatar>',
   "any-dialog": "<p>Dialog body</p>",
@@ -72,6 +73,7 @@ const ATTRS = {
   "any-progress-spinner": 'aria-label="Loading on the server" stroke-width="5"',
   "any-avatar": 'label="AL" aria-label="Ada Lovelace" size="large" shape="circle"',
   "any-avatar-group": 'max="2" aria-label="Team"',
+  "any-divider": 'align="center" type="dashed"',
   "any-dropdown": 'placeholder="Pick a city"',
   "any-multiselect": 'placeholder="Pick cities"',
   "any-autocomplete": 'placeholder="Search"',

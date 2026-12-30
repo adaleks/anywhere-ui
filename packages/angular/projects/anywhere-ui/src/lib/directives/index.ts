@@ -18,6 +18,7 @@ export const DIRECTIVES = [
   d.AnyDataTable,
   d.AnyDatePicker,
   d.AnyDialog,
+  d.AnyDivider,
   d.AnyDrawer,
   d.AnyDropdown,
   d.AnyInputNumber,
