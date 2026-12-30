@@ -52,6 +52,11 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "info", description: "Strength text (the prompt before anything is typed)" },
     { name: "helper", description: "Helper or error message" },
   ],
+  "any-input-mask": [
+    { name: "root", description: "Component root" },
+    { name: "input", description: "Native masked input" },
+    { name: "helper", description: "Helper or error message" },
+  ],
   "any-input-textarea": [
     { name: "root", description: "Component root" },
     { name: "wrapper", description: "Textarea and label wrapper" },

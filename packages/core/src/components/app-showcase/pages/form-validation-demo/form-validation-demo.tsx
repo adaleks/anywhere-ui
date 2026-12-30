@@ -74,6 +74,8 @@ export class FormValidationDemo {
         };
       case "any-password":
         return { value: "abc", placeholder: "Password", toggleMask: true };
+      case "any-input-mask":
+        return { mask: "(999) 999-9999", value: "555123", autoClear: false, placeholder: "(555) 123-4567" };
       case "any-date-picker":
         return { value: new Date(2024, 5, 10), placeholder: "Select a date" };
       case "any-checkbox":
@@ -117,6 +119,15 @@ field.value = "react";`;
 field.toggleMask = true;
 field.addEventListener("valueChange", (event) => {
   field.invalid = event.detail.length < 8;
+  field.helperText = field.invalid ? "${this.helper}" : "";
+});`;
+      case "any-input-mask":
+        return `field.mask = "(999) 999-9999";
+field.autoClear = false;
+field.value = "555123";
+field.addEventListener("valueChange", (event) => {
+  // the formatted value is complete at 14 characters
+  field.invalid = (event.detail ?? "").length < 14;
   field.helperText = field.invalid ? "${this.helper}" : "";
 });`;
       case "any-date-picker":

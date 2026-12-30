@@ -27,6 +27,7 @@ const FORM = `
     <any-input-number name="guests" value="1200"></any-input-number>
     <any-input-textarea name="bio" value="Engines"></any-input-textarea>
     <any-password name="secret" value="s3cret"></any-password>
+    <any-input-mask name="phone" mask="(999) 999-9999" value="5551234567"></any-input-mask>
   </form>
 `;
 
@@ -77,6 +78,7 @@ test.describe("form-associated controls", () => {
       guests: "1200",
       bio: "Engines",
       secret: "s3cret",
+      phone: "(555) 123-4567",
     });
     // the disabled checkbox is left out; no hidden <input> in any host
     // (light DOM only: Playwright locators would also count the shadow inputs)
@@ -95,13 +97,16 @@ test.describe("form-associated controls", () => {
     await page.locator("any-input-text[name='email'] input").fill("grace@example.com");
     await page.locator("any-input-textarea[name='bio'] textarea").fill("Compilers");
     await page.locator("any-password[name='secret'] input").fill("Abc12345");
+    const phone = page.locator("any-input-mask[name='phone'] input");
+    await phone.fill("");
+    await phone.pressSequentially("2125550100");
     const guests = page.locator("any-input-number[name='guests'] input");
     await guests.fill("");
     await guests.pressSequentially("42");
     await guests.blur();
     await expect
       .poll(() => formData(page))
-      .toMatchObject({ email: "grace@example.com", bio: "Compilers", guests: "42", secret: "Abc12345" });
+      .toMatchObject({ email: "grace@example.com", bio: "Compilers", guests: "42", secret: "Abc12345", phone: "(212) 555-0100" });
 
     // disabling a control takes it out of the form data
     await page.evaluate(() => Object.assign(document.querySelector("any-slider"), { disabled: true }));
@@ -126,6 +131,7 @@ test.describe("form-associated inputs", () => {
         <any-input-number name="age" required></any-input-number>
         <any-input-textarea name="note" required></any-input-textarea>
         <any-password name="secret" required></any-password>
+        <any-input-mask name="phone" mask="999-9999" required></any-input-mask>
       </form>
     `);
     for (const host of await page.locator("form > *").all()) {
@@ -134,13 +140,17 @@ test.describe("form-associated inputs", () => {
     // a form-associated host matches :invalid while its ElementInternals report it invalid
     const invalid = () =>
       page.evaluate(() => Array.from(document.querySelectorAll("form > :invalid")).map((host) => host.localName));
-    await expect.poll(invalid).toEqual(["any-input-text", "any-input-number", "any-input-textarea", "any-password"]);
+    await expect.poll(invalid).toEqual(["any-input-text", "any-input-number", "any-input-textarea", "any-password", "any-input-mask"]);
     expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(false);
 
     await page.locator("form > any-input-text input").fill("Ada");
     await page.locator("any-input-number input").pressSequentially("36");
     await page.locator("any-input-textarea textarea").fill("Hi");
     await page.locator("any-password input").fill("s3cret");
+    // an incomplete mask still keeps the form from submitting
+    await page.locator("any-input-mask input").pressSequentially("555");
+    await expect.poll(invalid).toEqual(["any-input-mask"]);
+    await page.locator("any-input-mask input").pressSequentially("1234");
     await expect.poll(invalid).toEqual([]);
     expect(await page.evaluate(() => document.querySelector("form").checkValidity())).toBe(true);
   });
@@ -154,13 +164,16 @@ test.describe("form-associated inputs", () => {
       <label>Bio <any-input-textarea id="bio"></any-input-textarea></label>
       <label for="secret">Password</label>
       <any-password id="secret" toggle-mask></any-password>
+      <label for="phone">Phone</label>
+      <any-input-mask id="phone" mask="(999) 999-9999"></any-input-mask>
     `);
-    for (const host of await page.locator("any-input-text, any-input-number, any-input-textarea, any-password").all()) {
+    for (const host of await page.locator("any-input-text, any-input-number, any-input-textarea, any-password, any-input-mask").all()) {
       await expect(host).toHaveClass(/hydrated/);
     }
     await expect(page.getByRole("textbox", { name: "Email" })).toHaveCount(1);
     await expect(page.getByRole("textbox", { name: "Guests" })).toHaveCount(1);
     await expect(page.getByRole("textbox", { name: "Bio" })).toHaveCount(1);
+    await expect(page.getByRole("textbox", { name: "Phone" })).toHaveCount(1);
 
     const focused = () =>
       page.evaluate(() => {

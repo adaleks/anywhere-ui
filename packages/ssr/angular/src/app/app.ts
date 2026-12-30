@@ -11,6 +11,7 @@ import {
   AnyInputText,
   AnyInputTextarea,
   AnyPassword,
+  AnyInputMask,
   AnyProgressBar,
   AnyProgressSpinner,
   AnyAvatar,
@@ -48,6 +49,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyInputText,
     AnyInputTextarea,
     AnyPassword,
+    AnyInputMask,
     AnyProgressBar,
     AnyProgressSpinner,
     AnyAvatar,
@@ -79,6 +81,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
         <any-input-number label="Guests" [value]="2"></any-input-number>
         <any-input-textarea label="Note" value="A note"></any-input-textarea>
         <any-password [toggleMask]="true" [feedback]="true" placeholder="Password"></any-password>
+        <any-input-mask mask="(999) 999-9999" value="5551234567"></any-input-mask>
         <any-progress-bar [value]="60"></any-progress-bar>
         <any-progress-spinner ariaLabel="Loading on the server" [strokeWidth]="5"></any-progress-spinner>
         <any-avatar-group [max]="2" ariaLabel="Team">

@@ -42,6 +42,13 @@ export const COMPONENTS = [
     description: "Masked field with a show/hide button and a password strength meter.",
   },
   {
+    name: "InputMask",
+    path: "/input-mask",
+    category: "Form",
+    icon: "fa-solid:keyboard",
+    description: "Text field in a fixed format, such as a phone number, a date or an ID, with raw or formatted values.",
+  },
+  {
     name: "AutoComplete",
     path: "/autocomplete",
     category: "Form",

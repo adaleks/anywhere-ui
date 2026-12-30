@@ -21,6 +21,7 @@ export const DIRECTIVES = [
   d.AnyDivider,
   d.AnyDrawer,
   d.AnyDropdown,
+  d.AnyInputMask,
   d.AnyInputNumber,
   d.AnyInputSwitch,
   d.AnyInputText,

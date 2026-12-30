@@ -1,0 +1,68 @@
+@import "../../themes/anywhere.globals.scss";
+@import "../input-text/input-text.scss";
+
+:host {
+  position: relative;
+  display: inline-block;
+  color: var(--text-color);
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+.any-input-mask {
+  position: relative;
+  width: 100%;
+}
+
+.any-input-mask-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  // the places of the mask line up while typing
+  font-variant-numeric: tabular-nums;
+}
+
+.any-input-mask-input:focus {
+  border-color: var(--inputFocusBorderColor);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
+  outline: none;
+}
+
+.any-input-mask-input.any-invalid {
+  border-color: var(--any-error, #e4677e);
+}
+
+.any-disabled .any-input-mask-input {
+  opacity: 0.6;
+  cursor: default;
+}
+
+// Mobile presentation (deviceMode): the field reaches the touch target and the text is 16px
+// through the shared skin, so iOS does not zoom into it.
+
+// Unstyled: the field as the page styles it, without the skin's frame, padding or focus ring.
+:host(.any-unstyled) {
+  .any-input-mask-input {
+    min-height: 0;
+    padding: 0;
+    font-variant-numeric: normal;
+  }
+
+  .any-input-mask-input:focus {
+    box-shadow: none;
+  }
+
+  .any-input-text-helper {
+    margin-top: 0;
+    font-size: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-input-mask-input {
+    transition: none;
+  }
+}

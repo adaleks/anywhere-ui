@@ -14,6 +14,7 @@
     AnyInputText,
     AnyInputTextarea,
     AnyPassword,
+    AnyInputMask,
     AnyProgressBar,
     AnyProgressSpinner,
     AnyAvatar,
@@ -56,6 +57,7 @@
     <AnyInputNumber label="Guests" value={2} />
     <AnyInputTextarea label="Note" value="A note" />
     <AnyPassword toggleMask feedback placeholder="Password" />
+    <AnyInputMask mask="(999) 999-9999" value="5551234567" />
     <AnyProgressBar value={60} />
     <AnyProgressSpinner ariaLabel="Loading on the server" strokeWidth={5} />
     <AnyAvatarGroup max={2} ariaLabel="Team">

@@ -25,6 +25,7 @@ import { defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/c
 import { defineCustomElement as defineAnyDivider } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
+import { defineCustomElement as defineAnyInputMask } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
 import { defineCustomElement as defineAnyInputSwitch } from '@anywhere-ui/core/dist/components/any-input-switch.js';
 import { defineCustomElement as defineAnyInputText } from '@anywhere-ui/core/dist/components/any-input-text.js';
@@ -881,6 +882,55 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
    * Callback to invoke when component is clicked.
    */
   aOnClick: EventEmitter<AnyDropdownCustomEvent<MouseEvent>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyInputMask,
+  inputs: ['anyStyle', 'autoClear', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'mask', 'name', 'placeholder', 'pt', 'readonly', 'required', 'slotChar', 'styleClass', 'unmask', 'unstyled', 'value'],
+  methods: ['getNativeElement', 'setFocus']
+})
+@Component({
+  selector: 'any-input-mask',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'autoClear', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'mask', 'name', 'placeholder', 'pt', 'readonly', 'required', 'slotChar', 'styleClass', 'unmask', 'unstyled', 'value'],
+  outputs: ['valueChange', 'aOnComplete', 'aOnFocus', 'aOnBlur'],
+})
+export class AnyInputMask {
+  protected el: HTMLAnyInputMaskElement;
+  @Output() valueChange = new EventEmitter<AnyInputMaskCustomEvent<string | null>>();
+  @Output() aOnComplete = new EventEmitter<AnyInputMaskCustomEvent<IAnyInputMaskInputMaskCompleteEvent>>();
+  @Output() aOnFocus = new EventEmitter<AnyInputMaskCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyInputMaskCustomEvent<FocusEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyInputMaskCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { InputMaskCompleteEvent as IAnyInputMaskInputMaskCompleteEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyInputMask extends Components.AnyInputMask {
+  /**
+   * Emitted when the value changes, by typing, a paste, a cut or `autoClear`.
+   */
+  valueChange: EventEmitter<AnyInputMaskCustomEvent<string | null>>;
+  /**
+   * Emitted when the typing fills the last required place of the mask.
+   */
+  aOnComplete: EventEmitter<AnyInputMaskCustomEvent<IAnyInputMaskInputMaskCompleteEvent>>;
+  /**
+   * Emitted when the input receives the focus.
+   */
+  aOnFocus: EventEmitter<AnyInputMaskCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when the input loses the focus.
+   */
+  aOnBlur: EventEmitter<AnyInputMaskCustomEvent<FocusEvent>>;
 }
 
 

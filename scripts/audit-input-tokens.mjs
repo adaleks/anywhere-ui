@@ -6,6 +6,7 @@ const components = [
   "input-switch",
   "input-textarea",
   "password",
+  "input-mask",
   "dropdown",
   "multiselect",
   "date-picker",

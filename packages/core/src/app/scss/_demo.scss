@@ -607,7 +607,8 @@ any-date-picker.date-picker-p1-inline {
 .full-card > any-multiselect,
 .full-card > any-date-picker,
 .full-card > any-autocomplete,
-.full-card > any-password {
+.full-card > any-password,
+.full-card > any-input-mask {
   width: 18rem;
   max-width: 100%;
 }
@@ -820,4 +821,52 @@ input-number-vertical .full-card > any-input-number {
   color: var(--text-color-secondary);
   font-size: 0.875rem;
   text-align: center;
+}
+
+// InputMask demos: centered 18rem fields with a label above, and a state line
+.input-mask-demo-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.input-mask-demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 18rem;
+  max-width: 100%;
+
+  any-input-mask {
+    width: 100%;
+  }
+}
+
+.input-mask-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem);
+  justify-content: center;
+  gap: 0.375rem;
+
+  label:not(:first-child) {
+    margin-top: 0.75rem;
+  }
+
+  any-input-mask {
+    width: 100%;
+  }
+
+  any-button {
+    margin-top: 1rem;
+    justify-self: center;
+  }
+}
+
+.input-mask-demo-state {
+  margin: 0.75rem 0 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+  overflow-wrap: anywhere;
 }

@@ -4,6 +4,7 @@ export { default as AnyButton } from "./components/AnyButton.svelte";
 export { default as AnyInputText } from "./components/AnyInputText.svelte";
 export { default as AnyInputTextarea } from "./components/AnyInputTextarea.svelte";
 export { default as AnyPassword } from "./components/AnyPassword.svelte";
+export { default as AnyInputMask } from "./components/AnyInputMask.svelte";
 export { default as AnyInputNumber } from "./components/AnyInputNumber.svelte";
 export { default as AnyInputSwitch } from "./components/AnyInputSwitch.svelte";
 export { default as AnyCheckbox } from "./components/AnyCheckbox.svelte";

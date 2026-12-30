@@ -13,6 +13,7 @@ import {
   AnyInputText,
   AnyInputTextarea,
   AnyPassword,
+  AnyInputMask,
   AnyProgressBar,
   AnyProgressSpinner,
   AnyAvatar,
@@ -51,6 +52,7 @@ const name = ref("Ada");
       <AnyInputNumber label="Guests" :value="2" />
       <AnyInputTextarea label="Note" value="A note" />
       <AnyPassword :toggle-mask="true" :feedback="true" placeholder="Password" />
+      <AnyInputMask mask="(999) 999-9999" value="5551234567" />
       <AnyProgressBar :value="60" />
       <AnyProgressSpinner aria-label="Loading on the server" :stroke-width="5" />
       <AnyAvatarGroup :max="2" aria-label="Team">
