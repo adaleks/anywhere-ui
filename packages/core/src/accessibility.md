@@ -117,6 +117,16 @@ application-shell components added in 0.7.0.
 | Motion | under `prefers-reduced-motion` the arc keeps its length and the spinner turns 2.5 times slower |
 | Mobile | a 3rem spinner instead of 2.5rem; a size the app sets with `--progressSpinnerSize` wins |
 
+## Divider
+
+| Aspect | Contract |
+| --- | --- |
+| Role | `role="separator"` with `aria-orientation` (`horizontal` or `vertical`); the children of a separator are presentational, so a divider with content is named by `ariaLabel` or else by the text of its content |
+| Focus | never focusable: it separates, it does nothing |
+| Direction | `align="left"` is the start of the line (the right side in a right-to-left page) |
+| Contrast | the line is the theme's border color, a decorative boundary; the content is the muted text color |
+| Mobile | 1.25rem around it instead of 1rem and 15px content; `--dividerSpacing` set by the app wins |
+
 ## Avatar / AvatarGroup
 
 | Aspect | Contract |

@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.divider-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+}
+
+.divider-mobile__item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 18rem;
+  max-width: 100%;
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}

@@ -1661,6 +1661,70 @@ input-number-vertical .full-card > any-input-number {
   text-align: center;
 }
 
+.divider-demo-text {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.divider-demo-text p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.divider-demo-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.divider-demo-form {
+  display: flex;
+  flex-direction: column;
+  width: 18rem;
+  max-width: 100%;
+}
+.divider-demo-form any-button::part(root) {
+  width: 100%;
+}
+
+.divider-demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.divider-demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.divider-demo-row a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.divider-demo-split {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.divider-demo-split p {
+  flex: 1 1 0;
+  max-width: 14rem;
+  margin: 0;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+.divider-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 @media screen and (max-width: 960px) {
   app-docsection-nav {
     display: none !important;

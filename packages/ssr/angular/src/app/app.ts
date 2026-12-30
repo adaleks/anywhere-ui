@@ -15,6 +15,7 @@ import {
   AnyProgressSpinner,
   AnyAvatar,
   AnyAvatarGroup,
+  AnyDivider,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -51,6 +52,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyProgressSpinner,
     AnyAvatar,
     AnyAvatarGroup,
+    AnyDivider,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -84,6 +86,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
           <any-avatar label="GH" shape="circle"></any-avatar>
           <any-avatar label="AT" shape="circle"></any-avatar>
         </any-avatar-group>
+        <any-divider align="center" type="dashed"><span>Or continue with</span></any-divider>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">
           <any-radio-button value="s" label="Small"></any-radio-button>

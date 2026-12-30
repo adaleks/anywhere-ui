@@ -43,6 +43,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/divider",
+    version: "1.1.0",
+    type: "new",
+    text: "A horizontal or vertical separator with solid, dashed or dotted lines and optional content placed at the start, center or end.",
+    issue: 423,
+  },
+  {
     path: "/avatar",
     version: "1.1.0",
     type: "new",

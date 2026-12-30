@@ -59,6 +59,7 @@
 @custom-variant part-items (&::part(items));
 @custom-variant part-label (&::part(label));
 @custom-variant part-last (&::part(last));
+@custom-variant part-line (&::part(line));
 @custom-variant part-link (&::part(link));
 @custom-variant part-list (&::part(list));
 @custom-variant part-loading (&::part(loading));

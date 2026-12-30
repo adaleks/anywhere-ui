@@ -17,6 +17,7 @@ import {
   AnyProgressSpinner,
   AnyAvatar,
   AnyAvatarGroup,
+  AnyDivider,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -57,6 +58,7 @@ const name = ref("Ada");
         <AnyAvatar label="GH" shape="circle" />
         <AnyAvatar label="AT" shape="circle" />
       </AnyAvatarGroup>
+      <AnyDivider align="center" type="dashed"><span>Or continue with</span></AnyDivider>
       <AnySkeleton width="10rem" height="1rem" />
       <AnyRadioGroup name="size" value="m">
         <AnyRadioButton value="s" label="Small" />

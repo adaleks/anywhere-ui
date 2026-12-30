@@ -2383,3 +2383,27 @@
 .pt-mock-avatargroup .pt-mock-avatar__item + .pt-mock-avatar__item {
   margin-inline-start: -0.9rem;
 }
+
+.pt-mock-divider {
+  display: flex;
+  align-items: center;
+  width: 20rem;
+  max-width: 100%;
+  min-height: 0;
+  padding: 1rem 0;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-divider__line {
+  flex: 1 1 0;
+  height: 0.75rem;
+  background: linear-gradient(var(--any-border, #e2e8f0), var(--any-border, #e2e8f0)) center / 100% 1px no-repeat;
+}
+
+.pt-mock-divider__content {
+  padding: 0 0.75rem;
+  color: var(--any-text-muted, #64748b);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}

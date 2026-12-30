@@ -40,6 +40,7 @@ const audited = [
   ["Skeleton", "any-skeleton", "/skeleton"],
   ["ProgressBar", "any-progress-bar", "/progress-bar"],
   ["Avatar", "any-avatar", "/avatar"],
+  ["Divider", "any-divider", "/divider"],
 ];
 
 for (const [name, tag, path] of audited) {

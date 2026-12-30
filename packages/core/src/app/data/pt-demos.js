@@ -214,6 +214,9 @@ export const PT_DEMOS = {
     html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
     props: { visible: true },
   },
+  "any-divider": {
+    html: `<any-divider align="center" type="dashed"><span>Or continue with</span></any-divider>`,
+  },
   "any-accordion": {
     html: `<any-accordion><any-accordion-panel header="One">First panel</any-accordion-panel><any-accordion-panel header="Two">Second panel</any-accordion-panel></any-accordion>`,
   },

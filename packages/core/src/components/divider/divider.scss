@@ -1,0 +1,133 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --dividerColor: Color of the line.
+    * @prop --dividerWidth: Thickness of the line.
+    * @prop --dividerSpacing: Room around the divider (above and below a horizontal one, beside a vertical one).
+    * @prop --dividerInset: Length of the line before content at the start, or after content at the end.
+    */
+  --dividerColor: var(--any-border, #e2e8f0);
+  --dividerWidth: 1px;
+  --dividerSpacing: 1rem;
+  --dividerInset: 1rem;
+
+  display: block;
+}
+
+// A vertical divider stretches to the height of the row it sits in.
+:host(.any-divider-vertical) {
+  display: flex;
+  align-self: stretch;
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+.any-divider {
+  display: flex;
+  align-items: center;
+  margin: var(--dividerSpacing) 0;
+}
+
+:host(.any-divider-vertical) .any-divider {
+  flex-direction: column;
+  min-height: 1.5rem;
+  margin: 0 var(--dividerSpacing);
+}
+
+// The lines: both grow around centered content; content at the start or the end keeps a
+// short line on its own side. Without content, one line takes the whole length.
+// A line never shrinks below --dividerInset, so long content wraps instead of pushing the
+// divider wider than its container.
+:host(.any-divider-horizontal) .any-divider-line {
+  flex: 1 1 0;
+  min-width: var(--dividerInset);
+}
+
+:host(.any-divider-vertical) .any-divider-line {
+  flex: 1 1 0;
+  min-height: var(--dividerInset);
+}
+
+.any-divider:not(.any-divider-has-content) .any-divider-line {
+  min-width: 0;
+  min-height: 0;
+}
+
+:host(.any-divider-horizontal) .any-divider-line {
+  border-top: var(--dividerWidth) solid var(--dividerColor);
+}
+
+:host(.any-divider-vertical) .any-divider-line {
+  border-left: var(--dividerWidth) solid var(--dividerColor);
+}
+
+:host(.any-divider-horizontal) .any-divider-dashed .any-divider-line {
+  border-top-style: dashed;
+}
+
+:host(.any-divider-horizontal) .any-divider-dotted .any-divider-line {
+  border-top-style: dotted;
+}
+
+:host(.any-divider-vertical) .any-divider-dashed .any-divider-line {
+  border-left-style: dashed;
+}
+
+:host(.any-divider-vertical) .any-divider-dotted .any-divider-line {
+  border-left-style: dotted;
+}
+
+.any-divider-has-content.any-divider-start .any-divider-line-before,
+.any-divider-has-content.any-divider-end .any-divider-line-after {
+  flex: 0 0 var(--dividerInset);
+}
+
+.any-divider:not(.any-divider-has-content) {
+  .any-divider-content,
+  .any-divider-line-after {
+    display: none;
+  }
+}
+
+// `.any-divider` in front: the global `.any-component *` gives every descendant the theme's
+// font size.
+.any-divider .any-divider-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  color: var(--any-text-muted, #64748b);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:host(.any-divider-vertical) .any-divider .any-divider-content {
+  padding: 0.5rem 0;
+}
+
+// Mobile: more room around the divider and larger content, next to the larger mobile text.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --dividerSpacing: 1.25rem;
+
+  .any-divider .any-divider-content {
+    font-size: 0.9375rem;
+  }
+}
+
+// Unstyled: the shared reset removes the line's border like every other border, so a Pass
+// Through class draws it; no room around the divider and the content as the page styles it.
+:host(.any-unstyled) {
+  --dividerSpacing: 0;
+
+  .any-divider .any-divider-content {
+    color: inherit;
+    font-size: inherit;
+  }
+}

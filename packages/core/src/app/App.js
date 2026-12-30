@@ -27,6 +27,7 @@ import Skeleton from "./views/Skeleton/Skeleton.js";
 import ProgressBar from "./views/ProgressBar/ProgressBar.js";
 import ProgressSpinner from "./views/ProgressSpinner/ProgressSpinner.js";
 import Avatar from "./views/Avatar/Avatar.js";
+import Divider from "./views/Divider/Divider.js";
 import InputText from "./views/InputText/InputText.js";
 import InputTextarea from "./views/InputTextarea/InputTextarea.js";
 import InputNumber from "./views/InputNumber/InputNumber.js";
@@ -278,6 +279,10 @@ const router = async () => {
     {
       path: "/avatar",
       view: Avatar,
+    },
+    {
+      path: "/divider",
+      view: Divider,
     },
     {
       path: "/input-text",

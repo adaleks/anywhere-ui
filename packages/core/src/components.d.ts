@@ -28,6 +28,8 @@ import { DatePickerDateTemplate, DatePickerPreset } from "./components/date-pick
 import { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 import { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 import { OverlayMobilePresentation } from "./components/overlay/overlay";
+import { DividerAlign, DividerLayout, DividerType } from "./components/divider/divider";
+import { AnyDividerPassThroughOptions } from "./components/divider/divider-pt";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 import { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
@@ -100,6 +102,8 @@ export { DatePickerDateTemplate, DatePickerPreset } from "./components/date-pick
 export { AnyDatePickerPassThroughOptions } from "./components/date-picker/date-picker-pt";
 export { AnyDialogPassThroughOptions } from "./components/dialog/dialog-pt";
 export { OverlayMobilePresentation } from "./components/overlay/overlay";
+export { DividerAlign, DividerLayout, DividerType } from "./components/divider/divider";
+export { AnyDividerPassThroughOptions } from "./components/divider/divider-pt";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 export { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
@@ -1879,6 +1883,73 @@ export namespace Components {
           * @default "min(90vw, 32rem)"
          */
         "width": string;
+    }
+    /**
+     * Divider separates content: a horizontal line between sections, or a
+     * vertical one between items in a row, optionally with content (text, an
+     * icon) on the line.
+     * Its root is a `role="separator"` with `aria-orientation`. The children of
+     * a separator are presentational, so a divider with content is named by
+     * `ariaLabel` or else by the text of its content.
+     * `align` places the content: `left`, `center` or `right` on a horizontal
+     * divider (`left` is the start of the line, the right side in a right-to-left
+     * page), `top`, `center` or `bottom` on a vertical one; by default at the
+     * start of a horizontal line and in the middle of a vertical one. The line is
+     * `--dividerColor` and `--dividerWidth` thick; `--dividerSpacing` is the
+     * room around it.
+     * In mobile mode (`deviceMode`) the divider leaves more room around it and
+     * its content is larger, to match the mobile text.
+     */
+    interface AnyDivider {
+        /**
+          * Position of the content: `left`, `center` or `right` for a horizontal divider, `top`, `center` or `bottom` for a vertical one. Defaults to `left` (horizontal) and `center` (vertical).
+          * @default null
+         */
+        "align": DividerAlign;
+        /**
+          * Inline style of the divider.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible name of the separator. Defaults to the text of its content.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Presentation: `mobile` leaves more room around the divider and uses larger content, `desktop` the compact divider and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Direction of the line: `horizontal` between sections, `vertical` between items in a row.
+          * @default "horizontal"
+         */
+        "layout": DividerLayout;
+        /**
+          * Pass Through options for the divider sections.
+          * @default null
+         */
+        "pt"?: AnyDividerPassThroughOptions;
+        /**
+          * Style class of the divider.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Style of the line: `solid`, `dashed` or `dotted`.
+          * @default "solid"
+         */
+        "type": DividerType;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Drawer is a panel displayed from an edge of the screen. In mobile mode
@@ -5566,6 +5637,14 @@ export namespace Components {
     }
     interface DialogPositions {
     }
+    interface DividerDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DividerMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DrawerBasic {
     }
     interface DrawerExamples {
@@ -6596,6 +6675,28 @@ declare global {
     var HTMLAnyDialogElement: {
         prototype: HTMLAnyDialogElement;
         new (): HTMLAnyDialogElement;
+    };
+    /**
+     * Divider separates content: a horizontal line between sections, or a
+     * vertical one between items in a row, optionally with content (text, an
+     * icon) on the line.
+     * Its root is a `role="separator"` with `aria-orientation`. The children of
+     * a separator are presentational, so a divider with content is named by
+     * `ariaLabel` or else by the text of its content.
+     * `align` places the content: `left`, `center` or `right` on a horizontal
+     * divider (`left` is the start of the line, the right side in a right-to-left
+     * page), `top`, `center` or `bottom` on a vertical one; by default at the
+     * start of a horizontal line and in the middle of a vertical one. The line is
+     * `--dividerColor` and `--dividerWidth` thick; `--dividerSpacing` is the
+     * room around it.
+     * In mobile mode (`deviceMode`) the divider leaves more room around it and
+     * its content is larger, to match the mobile text.
+     */
+    interface HTMLAnyDividerElement extends Components.AnyDivider, HTMLStencilElement {
+    }
+    var HTMLAnyDividerElement: {
+        prototype: HTMLAnyDividerElement;
+        new (): HTMLAnyDividerElement;
     };
     interface HTMLAnyDrawerElementEventMap {
         "visibleChange": boolean;
@@ -7985,6 +8086,18 @@ declare global {
         prototype: HTMLDialogPositionsElement;
         new (): HTMLDialogPositionsElement;
     };
+    interface HTMLDividerDemoElement extends Components.DividerDemo, HTMLStencilElement {
+    }
+    var HTMLDividerDemoElement: {
+        prototype: HTMLDividerDemoElement;
+        new (): HTMLDividerDemoElement;
+    };
+    interface HTMLDividerMobileElement extends Components.DividerMobile, HTMLStencilElement {
+    }
+    var HTMLDividerMobileElement: {
+        prototype: HTMLDividerMobileElement;
+        new (): HTMLDividerMobileElement;
+    };
     interface HTMLDrawerBasicElement extends Components.DrawerBasic, HTMLStencilElement {
     }
     var HTMLDrawerBasicElement: {
@@ -8715,6 +8828,7 @@ declare global {
         "any-data-table": HTMLAnyDataTableElement;
         "any-date-picker": HTMLAnyDatePickerElement;
         "any-dialog": HTMLAnyDialogElement;
+        "any-divider": HTMLAnyDividerElement;
         "any-drawer": HTMLAnyDrawerElement;
         "any-dropdown": HTMLAnyDropdownElement;
         "any-input-number": HTMLAnyInputNumberElement;
@@ -8846,6 +8960,8 @@ declare global {
         "dialog-examples": HTMLDialogExamplesElement;
         "dialog-mobile": HTMLDialogMobileElement;
         "dialog-positions": HTMLDialogPositionsElement;
+        "divider-demo": HTMLDividerDemoElement;
+        "divider-mobile": HTMLDividerMobileElement;
         "drawer-basic": HTMLDrawerBasicElement;
         "drawer-examples": HTMLDrawerExamplesElement;
         "drawer-mobile": HTMLDrawerMobileElement;
@@ -10803,6 +10919,73 @@ declare namespace LocalJSX {
           * @default "min(90vw, 32rem)"
          */
         "width"?: string;
+    }
+    /**
+     * Divider separates content: a horizontal line between sections, or a
+     * vertical one between items in a row, optionally with content (text, an
+     * icon) on the line.
+     * Its root is a `role="separator"` with `aria-orientation`. The children of
+     * a separator are presentational, so a divider with content is named by
+     * `ariaLabel` or else by the text of its content.
+     * `align` places the content: `left`, `center` or `right` on a horizontal
+     * divider (`left` is the start of the line, the right side in a right-to-left
+     * page), `top`, `center` or `bottom` on a vertical one; by default at the
+     * start of a horizontal line and in the middle of a vertical one. The line is
+     * `--dividerColor` and `--dividerWidth` thick; `--dividerSpacing` is the
+     * room around it.
+     * In mobile mode (`deviceMode`) the divider leaves more room around it and
+     * its content is larger, to match the mobile text.
+     */
+    interface AnyDivider {
+        /**
+          * Position of the content: `left`, `center` or `right` for a horizontal divider, `top`, `center` or `bottom` for a vertical one. Defaults to `left` (horizontal) and `center` (vertical).
+          * @default null
+         */
+        "align"?: DividerAlign;
+        /**
+          * Inline style of the divider.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible name of the separator. Defaults to the text of its content.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Presentation: `mobile` leaves more room around the divider and uses larger content, `desktop` the compact divider and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Direction of the line: `horizontal` between sections, `vertical` between items in a row.
+          * @default "horizontal"
+         */
+        "layout"?: DividerLayout;
+        /**
+          * Pass Through options for the divider sections.
+          * @default null
+         */
+        "pt"?: AnyDividerPassThroughOptions;
+        /**
+          * Style class of the divider.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Style of the line: `solid`, `dashed` or `dotted`.
+          * @default "solid"
+         */
+        "type"?: DividerType;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
     }
     /**
      * Drawer is a panel displayed from an edge of the screen. In mobile mode
@@ -14720,6 +14903,14 @@ declare namespace LocalJSX {
     }
     interface DialogPositions {
     }
+    interface DividerDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface DividerMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface DrawerBasic {
     }
     interface DrawerExamples {
@@ -15481,6 +15672,16 @@ declare namespace LocalJSX {
         "unstyled": boolean;
         "deviceMode": DeviceMode;
         "mobilePresentation": OverlayMobilePresentation;
+    }
+    interface AnyDividerAttributes {
+        "layout": DividerLayout;
+        "type": DividerType;
+        "align": DividerAlign;
+        "ariaLabel": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyDrawerAttributes {
         "visible": boolean;
@@ -16441,6 +16642,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface DividerDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface DividerMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface DrawerExamplesAttributes {
         "textId": string;
     }
@@ -16882,6 +17091,7 @@ declare namespace LocalJSX {
         "any-data-table": Omit<AnyDataTable, keyof AnyDataTableAttributes> & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes]?: AnyDataTable[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `attr:${K}`]?: AnyDataTableAttributes[K] } & { [K in keyof AnyDataTable & keyof AnyDataTableAttributes as `prop:${K}`]?: AnyDataTable[K] };
         "any-date-picker": Omit<AnyDatePicker, keyof AnyDatePickerAttributes> & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes]?: AnyDatePicker[K] } & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes as `attr:${K}`]?: AnyDatePickerAttributes[K] } & { [K in keyof AnyDatePicker & keyof AnyDatePickerAttributes as `prop:${K}`]?: AnyDatePicker[K] };
         "any-dialog": Omit<AnyDialog, keyof AnyDialogAttributes> & { [K in keyof AnyDialog & keyof AnyDialogAttributes]?: AnyDialog[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `attr:${K}`]?: AnyDialogAttributes[K] } & { [K in keyof AnyDialog & keyof AnyDialogAttributes as `prop:${K}`]?: AnyDialog[K] };
+        "any-divider": Omit<AnyDivider, keyof AnyDividerAttributes> & { [K in keyof AnyDivider & keyof AnyDividerAttributes]?: AnyDivider[K] } & { [K in keyof AnyDivider & keyof AnyDividerAttributes as `attr:${K}`]?: AnyDividerAttributes[K] } & { [K in keyof AnyDivider & keyof AnyDividerAttributes as `prop:${K}`]?: AnyDivider[K] };
         "any-drawer": Omit<AnyDrawer, keyof AnyDrawerAttributes> & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes]?: AnyDrawer[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `attr:${K}`]?: AnyDrawerAttributes[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `prop:${K}`]?: AnyDrawer[K] };
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
         "any-input-number": Omit<AnyInputNumber, keyof AnyInputNumberAttributes> & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes]?: AnyInputNumber[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `attr:${K}`]?: AnyInputNumberAttributes[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `prop:${K}`]?: AnyInputNumber[K] };
@@ -17013,6 +17223,8 @@ declare namespace LocalJSX {
         "dialog-examples": Omit<DialogExamples, keyof DialogExamplesAttributes> & { [K in keyof DialogExamples & keyof DialogExamplesAttributes]?: DialogExamples[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `attr:${K}`]?: DialogExamplesAttributes[K] } & { [K in keyof DialogExamples & keyof DialogExamplesAttributes as `prop:${K}`]?: DialogExamples[K] };
         "dialog-mobile": Omit<DialogMobile, keyof DialogMobileAttributes> & { [K in keyof DialogMobile & keyof DialogMobileAttributes]?: DialogMobile[K] } & { [K in keyof DialogMobile & keyof DialogMobileAttributes as `attr:${K}`]?: DialogMobileAttributes[K] } & { [K in keyof DialogMobile & keyof DialogMobileAttributes as `prop:${K}`]?: DialogMobile[K] };
         "dialog-positions": DialogPositions;
+        "divider-demo": Omit<DividerDemo, keyof DividerDemoAttributes> & { [K in keyof DividerDemo & keyof DividerDemoAttributes]?: DividerDemo[K] } & { [K in keyof DividerDemo & keyof DividerDemoAttributes as `attr:${K}`]?: DividerDemoAttributes[K] } & { [K in keyof DividerDemo & keyof DividerDemoAttributes as `prop:${K}`]?: DividerDemo[K] };
+        "divider-mobile": Omit<DividerMobile, keyof DividerMobileAttributes> & { [K in keyof DividerMobile & keyof DividerMobileAttributes]?: DividerMobile[K] } & { [K in keyof DividerMobile & keyof DividerMobileAttributes as `attr:${K}`]?: DividerMobileAttributes[K] } & { [K in keyof DividerMobile & keyof DividerMobileAttributes as `prop:${K}`]?: DividerMobile[K] };
         "drawer-basic": DrawerBasic;
         "drawer-examples": Omit<DrawerExamples, keyof DrawerExamplesAttributes> & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes]?: DrawerExamples[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `attr:${K}`]?: DrawerExamplesAttributes[K] } & { [K in keyof DrawerExamples & keyof DrawerExamplesAttributes as `prop:${K}`]?: DrawerExamples[K] };
         "drawer-mobile": Omit<DrawerMobile, keyof DrawerMobileAttributes> & { [K in keyof DrawerMobile & keyof DrawerMobileAttributes]?: DrawerMobile[K] } & { [K in keyof DrawerMobile & keyof DrawerMobileAttributes as `attr:${K}`]?: DrawerMobileAttributes[K] } & { [K in keyof DrawerMobile & keyof DrawerMobileAttributes as `prop:${K}`]?: DrawerMobile[K] };
@@ -17257,6 +17469,23 @@ declare module "@stencil/core" {
              * (`mobilePresentation`) with the footer pinned below the content.
              */
             "any-dialog": LocalJSX.IntrinsicElements["any-dialog"] & JSXBase.HTMLAttributes<HTMLAnyDialogElement>;
+            /**
+             * Divider separates content: a horizontal line between sections, or a
+             * vertical one between items in a row, optionally with content (text, an
+             * icon) on the line.
+             * Its root is a `role="separator"` with `aria-orientation`. The children of
+             * a separator are presentational, so a divider with content is named by
+             * `ariaLabel` or else by the text of its content.
+             * `align` places the content: `left`, `center` or `right` on a horizontal
+             * divider (`left` is the start of the line, the right side in a right-to-left
+             * page), `top`, `center` or `bottom` on a vertical one; by default at the
+             * start of a horizontal line and in the middle of a vertical one. The line is
+             * `--dividerColor` and `--dividerWidth` thick; `--dividerSpacing` is the
+             * room around it.
+             * In mobile mode (`deviceMode`) the divider leaves more room around it and
+             * its content is larger, to match the mobile text.
+             */
+            "any-divider": LocalJSX.IntrinsicElements["any-divider"] & JSXBase.HTMLAttributes<HTMLAnyDividerElement>;
             /**
              * Drawer is a panel displayed from an edge of the screen. In mobile mode
              * (`deviceMode`) a `bottom` drawer opens as the shared bottom sheet (handle,
@@ -17596,6 +17825,8 @@ declare module "@stencil/core" {
             "dialog-examples": LocalJSX.IntrinsicElements["dialog-examples"] & JSXBase.HTMLAttributes<HTMLDialogExamplesElement>;
             "dialog-mobile": LocalJSX.IntrinsicElements["dialog-mobile"] & JSXBase.HTMLAttributes<HTMLDialogMobileElement>;
             "dialog-positions": LocalJSX.IntrinsicElements["dialog-positions"] & JSXBase.HTMLAttributes<HTMLDialogPositionsElement>;
+            "divider-demo": LocalJSX.IntrinsicElements["divider-demo"] & JSXBase.HTMLAttributes<HTMLDividerDemoElement>;
+            "divider-mobile": LocalJSX.IntrinsicElements["divider-mobile"] & JSXBase.HTMLAttributes<HTMLDividerMobileElement>;
             "drawer-basic": LocalJSX.IntrinsicElements["drawer-basic"] & JSXBase.HTMLAttributes<HTMLDrawerBasicElement>;
             "drawer-examples": LocalJSX.IntrinsicElements["drawer-examples"] & JSXBase.HTMLAttributes<HTMLDrawerExamplesElement>;
             "drawer-mobile": LocalJSX.IntrinsicElements["drawer-mobile"] & JSXBase.HTMLAttributes<HTMLDrawerMobileElement>;

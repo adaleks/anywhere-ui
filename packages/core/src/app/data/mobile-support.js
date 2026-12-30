@@ -151,4 +151,5 @@ export const MOBILE_SUPPORT = [
   { tag: "any-progress-spinner", status: "supported", milestone: "1.1.0", issue: 421, sections: [] },
   { tag: "any-avatar", status: "supported", milestone: "1.1.0", issue: 422, sections: [] },
   { tag: "any-avatar-group", status: "supported", milestone: "1.1.0", issue: 422, sections: [] },
+  { tag: "any-divider", status: "supported", milestone: "1.1.0", issue: 423, sections: [] },
 ];

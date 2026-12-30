@@ -26,6 +26,7 @@ import { AnyContextmenu as AnyContextmenuElement, defineCustomElement as defineA
 import { AnyDataTable as AnyDataTableElement, defineCustomElement as defineAnyDataTable } from '@anywhere-ui/core/dist/components/any-data-table.js';
 import { AnyDatePicker as AnyDatePickerElement, defineCustomElement as defineAnyDatePicker } from '@anywhere-ui/core/dist/components/any-date-picker.js';
 import { AnyDialog as AnyDialogElement, defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/components/any-dialog.js';
+import { AnyDivider as AnyDividerElement, defineCustomElement as defineAnyDivider } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { AnyDrawer as AnyDrawerElement, defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement, defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
 import { AnyInputNumber as AnyInputNumberElement, defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
@@ -352,6 +353,17 @@ export const AnyDialog: StencilReactComponent<AnyDialogElement, AnyDialogEvents,
       onAOnHide: 'aOnHide'
     } as AnyDialogEvents,
     defineCustomElement: defineAnyDialog,
+});
+
+export type AnyDividerEvents = NonNullable<unknown>;
+
+export const AnyDivider: StencilReactComponent<AnyDividerElement, AnyDividerEvents, Components.AnyDivider> = /*@__PURE__*/ createComponent<AnyDividerElement, AnyDividerEvents, Components.AnyDivider>({
+    tagName: 'any-divider',
+    elementClass: AnyDividerElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyDividerEvents,
+    defineCustomElement: defineAnyDivider,
 });
 
 export type AnyDrawerEvents = {

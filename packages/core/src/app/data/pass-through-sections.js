@@ -158,6 +158,11 @@ export const PASS_THROUGH_SECTIONS = {
     ...MOBILE_SHEET_SECTIONS,
     MOBILE_SHEET_FOOTER_SECTION,
   ],
+  "any-divider": [
+    { name: "root", description: "Separator element" },
+    { name: "line", description: "Lines before and after the content" },
+    { name: "content", description: "Content on the line" },
+  ],
   "any-accordion": [
     { name: "root", description: "Accordion host" },
     { name: "panel", description: "Accordion panel" },

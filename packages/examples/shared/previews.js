@@ -81,6 +81,18 @@ const PREVIEWS = {
       )
     ),
 
+  // the content on the line; a vertical divider gets a row of its own height
+  divider: ({ props, config }) =>
+    props.layout === "vertical"
+      ? h(
+          "div",
+          { style: "display: flex; align-items: stretch; height: 6rem" },
+          h("span", {}, "Docs"),
+          h("any-divider", props, config.content ? h("span", {}, config.content) : null),
+          h("span", {}, "GitHub")
+        )
+      : h("any-divider", props, config.content ? h("span", {}, config.content) : null),
+
   // the badge slot; the avatar's own props come from the section
   avatar: ({ props, config }) =>
     h("any-avatar", props, config.badge ? h("any-badge", { slot: "badge", value: "4", severity: "danger" }) : null),
