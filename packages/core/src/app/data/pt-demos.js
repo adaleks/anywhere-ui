@@ -239,6 +239,29 @@ export const PT_DEMOS = {
       selectionMode: "single",
     },
   },
+  "any-tree-table": {
+    html: `<any-tree-table></any-tree-table>`,
+    props: {
+      columns: [
+        { field: "name", header: "Name", sortable: true, filter: true },
+        { field: "size", header: "Size (KB)", align: "right" },
+      ],
+      value: [
+        {
+          key: "src",
+          data: { name: "src", size: 16 },
+          children: [
+            { key: "main", data: { name: "main.ts", size: 2 } },
+            { key: "router", data: { name: "router.ts", size: 5 } },
+          ],
+        },
+        { key: "readme", data: { name: "README.md", size: 4 } },
+      ],
+      expandedKeys: ["src"],
+      selectionMode: "checkbox",
+      selectedKeys: ["main"],
+    },
+  },
   "any-autocomplete": {
     html: `<any-autocomplete placeholder="Search a framework"></any-autocomplete>`,
     props: {

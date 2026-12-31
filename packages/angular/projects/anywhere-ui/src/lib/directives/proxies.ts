@@ -56,6 +56,7 @@ import { defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/co
 import { defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
 import { defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
+import { defineCustomElement as defineAnyTreeTable } from '@anywhere-ui/core/dist/components/any-tree-table.js';
 import { defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 @ProxyCmp({
   defineCustomElementFn: defineAnyAccordion,
@@ -2091,6 +2092,58 @@ export declare interface AnyTree extends Components.AnyTree {
    * Emitted with the selected keys after the selection changes.
    */
   treeSelectionChange: EventEmitter<AnyTreeCustomEvent<{ keys: any[]; node?: IAnyTreeTreeNode }>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyTreeTable,
+  inputs: ['anyStyle', 'columns', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'expandedKeys', 'externalStyles', 'filterMode', 'filters', 'globalFilter', 'loading', 'pt', 'selectedKeys', 'selectionMode', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
+  methods: ['expandAll', 'collapseAll']
+})
+@Component({
+  selector: 'any-tree-table',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'columns', 'deviceMode', 'disabled', 'emptyFilterMessage', 'emptyMessage', 'expandedKeys', 'externalStyles', 'filterMode', 'filters', 'globalFilter', 'loading', 'pt', 'selectedKeys', 'selectionMode', 'sortField', 'sortOrder', 'styleClass', 'unstyled', 'value'],
+  outputs: ['aOnNodeToggle', 'selectedKeysChange', 'sortChange', 'filterChange'],
+})
+export class AnyTreeTable {
+  protected el: HTMLAnyTreeTableElement;
+  @Output() aOnNodeToggle = new EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableToggleEvent>>();
+  @Output() selectedKeysChange = new EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableSelectionEvent>>();
+  @Output() sortChange = new EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableSortEvent>>();
+  @Output() filterChange = new EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableFilterEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyTreeTableCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { TreeTableToggleEvent as IAnyTreeTableTreeTableToggleEvent } from '@anywhere-ui/core/dist/components';
+import type { TreeTableSelectionEvent as IAnyTreeTableTreeTableSelectionEvent } from '@anywhere-ui/core/dist/components';
+import type { TreeTableSortEvent as IAnyTreeTableTreeTableSortEvent } from '@anywhere-ui/core/dist/components';
+import type { TreeTableFilterEvent as IAnyTreeTableTreeTableFilterEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyTreeTable extends Components.AnyTreeTable {
+  /**
+   * Emitted when a row expands or collapses; a `leaf: false` node loads its children here.
+   */
+  aOnNodeToggle: EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableToggleEvent>>;
+  /**
+   * Emitted with the selected keys after the selection changes.
+   */
+  selectedKeysChange: EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableSelectionEvent>>;
+  /**
+   * Emitted when a column header changes the sort.
+   */
+  sortChange: EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableSortEvent>>;
+  /**
+   * Emitted when a filter of the filter row changes.
+   */
+  filterChange: EventEmitter<AnyTreeTableCustomEvent<IAnyTreeTableTreeTableFilterEvent>>;
 }
 
 

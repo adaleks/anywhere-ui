@@ -10,6 +10,7 @@
     AnyButton,
     AnyCheckbox,
     AnyDataTable,
+    AnyTreeTable,
     AnyDatePicker,
     AnyDropdown,
     AnyInputNumber,
@@ -48,6 +49,8 @@
     { name: "Ada", city: "London" },
     { name: "Grace", city: "Arlington" },
   ];
+  const FILE_COLUMNS = [{ field: "name", header: "File" }];
+  const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", data: { name: "app.ts" } }] }];
 
   let count = $state(0);
   let name = $state("Ada");
@@ -100,6 +103,7 @@
     <AnyDatePicker inline={true} placeholder="Date" />
     <AnyDropdown options={CITIES} value="RM" placeholder="City" />
     <AnyDataTable columns={COLUMNS} value={PEOPLE} />
+    <AnyTreeTable columns={FILE_COLUMNS} value={FILES} expandedKeys={["src"]} />
   </section>
   <section data-ssr="interactive">
     <AnyButton id="increment" label={`Clicked ${count}`} onAOnClick={() => count++} />

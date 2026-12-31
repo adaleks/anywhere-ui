@@ -175,6 +175,16 @@ application-shell components added in 0.7.0.
 | Mobile sheets | sorting, filters and the column chooser open in a bottom sheet (`role="dialog"`, named after its title) from buttons with `aria-haspopup="dialog"` and `aria-expanded`; the Sort and Filter buttons of the stack layout name the current sort and the number of active filters; the sheet focuses its list, the filter's value input or the first column checkbox, swaps its content in place (filter list → one filter) and returns the focus to its button when it closes |
 | Mobile (`mobileLayout="scroll"`) | the table keeps its header and semantics, scrolls sideways inside its container and pins its first data column (with the expander or drag handle before it) |
 
+## TreeTable
+
+| Aspect | Contract |
+| --- | --- |
+| Roles | `role="treegrid"` (`aria-multiselectable` for `multiple` and `checkbox`, `aria-busy` while `loading`, `aria-disabled` while disabled); rows have `aria-level`, `aria-posinset`, `aria-setsize`, `aria-expanded` on a parent, `aria-selected` with a `selectionMode` and `aria-busy` while lazy children load; sortable headers carry `aria-sort` |
+| Keyboard | one tab stop on the rows (the last focused row keeps it): Up and Down move, Home and End jump to the first and last row, Right expands a parent and then moves to its first child, Left collapses and then moves to the parent, Enter expands or collapses a parent and selects a leaf, Space selects; the toggles and checkboxes inside the rows are not tab stops, the sort buttons and filter inputs in the header are |
+| Names | a toggle is named "Expand"/"Collapse" plus the row's name (its expander column), a row checkbox "Select" plus the name, a filter input "Filter" plus the column header |
+| Disabled | a disabled table does not expand, collapse, sort, filter or select from a tap, a click, the keyboard or `expandAll()`/`collapseAll()`, and its rows take no focus; a disabled node cannot be selected (its row has no `aria-selected`, its checkbox is disabled) but still expands, so its row is not `aria-disabled` |
+| Mobile | touch-sized rows, toggles and checkboxes with a compact indentation; the table scrolls sideways inside its container instead of the page |
+
 ## AutoComplete
 
 | Aspect | Contract |

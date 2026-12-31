@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T17:31:56",
+  "timestamp": "2026-12-31T19:45:11",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -5864,7 +5864,8 @@
       "dependents": [
         "any-data-table",
         "any-listbox",
-        "any-tree"
+        "any-tree",
+        "any-tree-table"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -5875,6 +5876,9 @@
           "any-checkbox"
         ],
         "any-tree": [
+          "any-checkbox"
+        ],
+        "any-tree-table": [
           "any-checkbox"
         ]
       }
@@ -18219,7 +18223,8 @@
       ],
       "states": [],
       "dependents": [
-        "any-data-table"
+        "any-data-table",
+        "any-tree-table"
       ],
       "dependencies": [
         "any-input-text",
@@ -18235,6 +18240,9 @@
           "any-ripple-effect"
         ],
         "any-data-table": [
+          "any-input-number"
+        ],
+        "any-tree-table": [
           "any-input-number"
         ]
       }
@@ -20759,7 +20767,8 @@
       "dependents": [
         "any-data-table",
         "any-input-number",
-        "any-listbox"
+        "any-listbox",
+        "any-tree-table"
       ],
       "dependencies": [],
       "dependencyGraph": {
@@ -20770,6 +20779,9 @@
           "any-input-text"
         ],
         "any-listbox": [
+          "any-input-text"
+        ],
+        "any-tree-table": [
           "any-input-text"
         ]
       }
@@ -38277,6 +38289,979 @@
       }
     },
     {
+      "filePath": "src/components/tree-table/tree-table.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-tree-table",
+      "readme": "# any-tree-table\n\n\n",
+      "docs": "TreeTable shows hierarchical data in columns: rows expand and collapse,\nchildren can load when a row first expands, and rows can be selected one at\na time, several at a time or with checkboxes, where a parent shows a partial\nstate while only some of its children are checked. Sorting orders the\nsiblings at every level and filtering keeps the ancestors of every match, so\nthe hierarchy stays intact. It is a `treegrid`: the arrow keys move between\nrows and expand or collapse them.\n\nIn mobile mode (`deviceMode`) the rows, toggles and checkboxes are\ntouch-sized, the indentation is compact so deep levels still fit a 320px\nscreen, the table scrolls sideways when its columns do not fit, and a\npressed row gets feedback instead of a hover state.",
+      "docsTags": [
+        {
+          "name": "part",
+          "text": "root - The host element."
+        },
+        {
+          "name": "part",
+          "text": "container - The scroll container around the table."
+        },
+        {
+          "name": "part",
+          "text": "table - The `<table role=\"treegrid\">`."
+        },
+        {
+          "name": "part",
+          "text": "header - The table head (column headers and the filter row)."
+        },
+        {
+          "name": "part",
+          "text": "headerCell - A column header cell."
+        },
+        {
+          "name": "part",
+          "text": "sortButton - The button of a sortable column header."
+        },
+        {
+          "name": "part",
+          "text": "sortIcon - The sort arrows of a sortable column header."
+        },
+        {
+          "name": "part",
+          "text": "filter - A filter input of the filter row."
+        },
+        {
+          "name": "part",
+          "text": "body - The table body."
+        },
+        {
+          "name": "part",
+          "text": "row - A row (one node)."
+        },
+        {
+          "name": "part",
+          "text": "rowSelected - A selected row (together with `row`)."
+        },
+        {
+          "name": "part",
+          "text": "cell - A body cell."
+        },
+        {
+          "name": "part",
+          "text": "rowToggler - The expand/collapse button of a parent row."
+        },
+        {
+          "name": "part",
+          "text": "rowCheckbox - The checkbox of a row (`selectionMode=\"checkbox\"`)."
+        },
+        {
+          "name": "part",
+          "text": "empty - The row shown when there are no rows to show."
+        },
+        {
+          "name": "part",
+          "text": "loading - The loading mask over the table (`loading`)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the host.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "columns",
+          "type": "TreeTableColumn[]",
+          "complexType": {
+            "original": "TreeTableColumn[]",
+            "resolved": "TreeTableColumn[]",
+            "references": {
+              "TreeTableColumn": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableColumn"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "columns",
+          "reflectToAttr": false,
+          "docs": "The columns, in order.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "TreeTableColumn[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` uses touch-sized rows, toggles and checkboxes with\na compact indentation, `desktop` the compact rows and `auto` follows the\nviewport and touch input. Inherits the closest ancestor's `deviceMode`,\nthen the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Disables the whole table: nothing expands, collapses, sorts, filters or gets selected.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "emptyFilterMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "empty-filter-message",
+          "reflectToAttr": false,
+          "docs": "Message shown when no row matches the filters.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No matching records found.\""
+            }
+          ],
+          "default": "\"No matching records found.\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "empty-message",
+          "reflectToAttr": false,
+          "docs": "Message shown when there are no rows.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"No records found.\""
+            }
+          ],
+          "default": "\"No records found.\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "expandedKeys",
+          "type": "TreeTableKey[]",
+          "complexType": {
+            "original": "TreeTableKey[]",
+            "resolved": "TreeTableKey[]",
+            "references": {
+              "TreeTableKey": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableKey"
+              }
+            }
+          },
+          "mutable": true,
+          "attr": "expanded-keys",
+          "reflectToAttr": false,
+          "docs": "Keys of the expanded nodes.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "TreeTableKey[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "filterMode",
+          "type": "\"lenient\" | \"strict\"",
+          "complexType": {
+            "original": "\"lenient\" | \"strict\"",
+            "resolved": "\"lenient\" | \"strict\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "filter-mode",
+          "reflectToAttr": false,
+          "docs": "How filtering treats the children of a match: `lenient` shows every\ndescendant of a matching row, `strict` filters the descendants too. The\nancestors of a match always show, and expand.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"lenient\""
+            }
+          ],
+          "default": "\"lenient\"",
+          "values": [
+            {
+              "value": "lenient",
+              "type": "string"
+            },
+            {
+              "value": "strict",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "filters",
+          "type": "{ [x: string]: DataTableFilterMeta; }",
+          "complexType": {
+            "original": "DataTableFilters",
+            "resolved": "{ [x: string]: DataTableFilterMeta; }",
+            "references": {
+              "DataTableFilters": {
+                "location": "import",
+                "path": "../data-table/data-table-filter",
+                "id": "src/components/data-table/data-table-filter.ts::DataTableFilters",
+                "referenceLocation": "DataTableFilters"
+              }
+            }
+          },
+          "mutable": true,
+          "attr": "filters",
+          "reflectToAttr": false,
+          "docs": "Column filters by field (the DataTable filter model): `{ name: { value:\n\"src\", matchMode: \"contains\" } }`. The filter row edits them.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "{}"
+            }
+          ],
+          "default": "{}",
+          "values": [
+            {
+              "type": "{ [x: string]: DataTableFilterMeta; }"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "globalFilter",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "global-filter",
+          "reflectToAttr": false,
+          "docs": "Text searched in every column with a `field`; matching rows keep their ancestors.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"\""
+            }
+          ],
+          "default": "\"\"",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "loading",
+          "reflectToAttr": false,
+          "docs": "Shows the loading mask over the table and marks it `aria-busy`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyTreeTablePassThroughOptions",
+          "complexType": {
+            "original": "AnyTreeTablePassThroughOptions",
+            "resolved": "AnyTreeTablePassThroughOptions",
+            "references": {
+              "AnyTreeTablePassThroughOptions": {
+                "location": "import",
+                "path": "./tree-table-pt",
+                "id": "src/components/tree-table/tree-table-pt.ts::AnyTreeTablePassThroughOptions",
+                "referenceLocation": "AnyTreeTablePassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the tree table sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyTreeTablePassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selectedKeys",
+          "type": "TreeTableKey[]",
+          "complexType": {
+            "original": "TreeTableKey[]",
+            "resolved": "TreeTableKey[]",
+            "references": {
+              "TreeTableKey": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableKey"
+              }
+            }
+          },
+          "mutable": true,
+          "attr": "selected-keys",
+          "reflectToAttr": false,
+          "docs": "Keys of the selected nodes (with `checkbox`, every checked node, parents included).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "TreeTableKey[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "selectionMode",
+          "type": "\"checkbox\" | \"multiple\" | \"single\"",
+          "complexType": {
+            "original": "\"single\" | \"multiple\" | \"checkbox\"",
+            "resolved": "\"checkbox\" | \"multiple\" | \"single\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "selection-mode",
+          "reflectToAttr": false,
+          "docs": "Selection: one row (`single`), several rows (`multiple`, a click toggles a\nrow) or `checkbox`, where checking a row checks its children and a parent\nis checked once all of its children are; none when unset.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "value": "checkbox",
+              "type": "string"
+            },
+            {
+              "value": "multiple",
+              "type": "string"
+            },
+            {
+              "value": "single",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "sortField",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "sort-field",
+          "reflectToAttr": false,
+          "docs": "Field of the sorted column; the rows keep their order when unset.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "sortOrder",
+          "type": "-1 | 1",
+          "complexType": {
+            "original": "1 | -1",
+            "resolved": "-1 | 1",
+            "references": {}
+          },
+          "mutable": true,
+          "attr": "sort-order",
+          "reflectToAttr": false,
+          "docs": "Direction of the sort: `1` ascending, `-1` descending.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "1"
+            }
+          ],
+          "default": "1",
+          "values": [
+            {
+              "value": "-1",
+              "type": "number"
+            },
+            {
+              "value": "1",
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the host.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "value",
+          "type": "TreeTableNode[]",
+          "complexType": {
+            "original": "TreeTableNode[]",
+            "resolved": "TreeTableNode[]",
+            "references": {
+              "TreeTableNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableNode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "value",
+          "reflectToAttr": false,
+          "docs": "The top-level nodes; a node's `children` are shown while it is expanded.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "[]"
+            }
+          ],
+          "default": "[]",
+          "values": [
+            {
+              "type": "TreeTableNode[]"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "collapseAll",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "collapseAll() => Promise<void>",
+          "parameters": [],
+          "docs": "Collapses every node.",
+          "docsTags": []
+        },
+        {
+          "name": "expandAll",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              },
+              "TreeTableKey": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableKey"
+              },
+              "TreeTableNode": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableNode"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "expandAll() => Promise<void>",
+          "parameters": [],
+          "docs": "Expands every loaded node that has children. Lazy nodes (`leaf: false`) stay collapsed.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnNodeToggle",
+          "detail": "TreeTableToggleEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "TreeTableToggleEvent",
+            "resolved": "TreeTableToggleEvent",
+            "references": {
+              "TreeTableToggleEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableToggleEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a row expands or collapses; a `leaf: false` node loads its children here.",
+          "docsTags": []
+        },
+        {
+          "event": "filterChange",
+          "detail": "TreeTableFilterEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "TreeTableFilterEvent",
+            "resolved": "TreeTableFilterEvent",
+            "references": {
+              "TreeTableFilterEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableFilterEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a filter of the filter row changes.",
+          "docsTags": []
+        },
+        {
+          "event": "selectedKeysChange",
+          "detail": "TreeTableSelectionEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "TreeTableSelectionEvent",
+            "resolved": "TreeTableSelectionEvent",
+            "references": {
+              "TreeTableSelectionEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableSelectionEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted with the selected keys after the selection changes.",
+          "docsTags": []
+        },
+        {
+          "event": "sortChange",
+          "detail": "TreeTableSortEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "TreeTableSortEvent",
+            "resolved": "TreeTableSortEvent",
+            "references": {
+              "TreeTableSortEvent": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/tree-table/tree-table.tsx",
+                "id": "src/components/tree-table/tree-table.tsx::TreeTableSortEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a column header changes the sort.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--any-tree-table-cell-padding-x",
+          "annotation": "prop",
+          "docs": "Horizontal padding of a cell."
+        },
+        {
+          "name": "--any-tree-table-cell-padding-y",
+          "annotation": "prop",
+          "docs": "Vertical padding of a cell."
+        },
+        {
+          "name": "--any-tree-table-indent",
+          "annotation": "prop",
+          "docs": "Indentation per level."
+        }
+      ],
+      "slots": [],
+      "parts": [
+        {
+          "name": "body",
+          "docs": "The table body."
+        },
+        {
+          "name": "cell",
+          "docs": "A body cell."
+        },
+        {
+          "name": "container",
+          "docs": "The scroll container around the table."
+        },
+        {
+          "name": "empty",
+          "docs": "The row shown when there are no rows to show."
+        },
+        {
+          "name": "filter",
+          "docs": "A filter input of the filter row."
+        },
+        {
+          "name": "header",
+          "docs": "The table head (column headers and the filter row)."
+        },
+        {
+          "name": "headerCell",
+          "docs": "A column header cell."
+        },
+        {
+          "name": "loading",
+          "docs": "The loading mask over the table (`loading`)."
+        },
+        {
+          "name": "root",
+          "docs": "The host element."
+        },
+        {
+          "name": "row",
+          "docs": "A row (one node)."
+        },
+        {
+          "name": "rowCheckbox",
+          "docs": "The checkbox of a row (`selectionMode=\"checkbox\"`)."
+        },
+        {
+          "name": "rowSelected",
+          "docs": "A selected row (together with `row`)."
+        },
+        {
+          "name": "rowToggler",
+          "docs": "The expand/collapse button of a parent row."
+        },
+        {
+          "name": "sortButton",
+          "docs": "The button of a sortable column header."
+        },
+        {
+          "name": "sortIcon",
+          "docs": "The sort arrows of a sortable column header."
+        },
+        {
+          "name": "table",
+          "docs": "The `<table role=\"treegrid\">`."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [
+        "any-input-number",
+        "any-input-text",
+        "any-checkbox"
+      ],
+      "dependencyGraph": {
+        "any-tree-table": [
+          "any-input-number",
+          "any-input-text",
+          "any-checkbox"
+        ],
+        "any-input-number": [
+          "any-input-text",
+          "any-button"
+        ],
+        "any-button": [
+          "any-badge",
+          "any-ripple-effect"
+        ]
+      }
+    },
+    {
       "filePath": "src/components/virtual-scroller/virtual-scroller.tsx",
       "encapsulation": "scoped",
       "tag": "any-virtual-scroller",
@@ -53573,6 +54558,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/tree-table/tree-table-demo/tree-table-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "tree-table-demo",
+      "readme": "# tree-table-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/tree-table/tree-table-mobile/tree-table-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "tree-table-mobile",
+      "readme": "# tree-table-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/virtual-scroller/vs-lazy/vs-lazy.tsx",
       "encapsulation": "scoped",
       "tag": "vs-lazy",
@@ -54149,6 +55268,46 @@
       "declaration": "export interface AnyTreePassThroughOptions extends PTOptions {\n  root?: PTSection;\n  tree?: PTSection;\n  node?: PTSection;\n  nodeContent?: PTSection;\n  toggle?: PTSection;\n  label?: PTSection;\n  checkbox?: PTSection;\n  group?: PTSection;\n  loading?: PTSection;\n}",
       "docstring": "",
       "path": "src/components/tree/tree-pt.ts"
+    },
+    "src/components/tree-table/tree-table.tsx::TreeTableNode": {
+      "declaration": "export interface TreeTableNode {\n  /** Unique key of the node among all nodes of the table. */\n  key: TreeTableKey;\n  /** The values of the row, read by the columns' `field`. */\n  data: Record<string, any>;\n  /** Child rows, shown while the node is expanded. */\n  children?: TreeTableNode[];\n  /**\n   * `false` marks a node whose children load later: it shows a toggle without\n   * `children`, expanding it emits `aOnNodeToggle`, and the app then sets its\n   * `children` (in a new `value` array) while the toggle shows a spinner.\n   */\n  leaf?: boolean;\n  /** The node cannot be selected; it still expands, so its children stay reachable. */\n  disabled?: boolean;\n}",
+      "docstring": "",
+      "path": "src/components/tree-table/tree-table.tsx"
+    },
+    "src/components/tree-table/tree-table.tsx::TreeTableColumn": {
+      "declaration": "export interface TreeTableColumn {\n  /** Field of the node's `data` shown in the column (a dotted path reads nested values). */\n  field?: string;\n  /** Header text. */\n  header?: string;\n  /**\n   * The column with the indentation, the expand/collapse toggle and, with\n   * `selectionMode=\"checkbox\"`, the checkbox. Default: the first column.\n   */\n  expander?: boolean;\n  /** The header sorts the rows by this column; siblings are sorted at every level. */\n  sortable?: boolean;\n  /**\n   * Custom comparator for sorting this column: receives the two cell values\n   * and their nodes and returns a negative, zero or positive number for\n   * ascending order. Empty values are always sorted last.\n   */\n  sortCompare?: (left: any, right: any, nodeA: TreeTableNode, nodeB: TreeTableNode) => number;\n  /** Shows a filter input for the column in the filter row. */\n  filter?: boolean;\n  /** How the filter value is edited and compared: `text` (default) or `numeric`. */\n  filterType?: \"text\" | \"numeric\";\n  /** The operator of the filter. Default `contains` for text and `equals` for numeric columns. */\n  filterMatchMode?: DataTableFilterMatchMode;\n  /** Placeholder of the filter input. */\n  filterPlaceholder?: string;\n  /** Width of the column (any CSS length). */\n  width?: string;\n  /** Alignment of the header and the cells. */\n  align?: \"left\" | \"center\" | \"right\";\n  /**\n   * Custom cell content: text, a DOM node or, in JSX/TSX, a virtual node,\n   * from the node's `data`, the column and the node.\n   */\n  body?: (data: any, column: TreeTableColumn, node: TreeTableNode) => any;\n}",
+      "docstring": "A column of `any-tree-table`: a subset of the DataTable column definition\n(`DataTableColumn`), so the same objects describe both tables.",
+      "path": "src/components/tree-table/tree-table.tsx"
+    },
+    "src/components/tree-table/tree-table.tsx::TreeTableKey": {
+      "declaration": "export type TreeTableKey = string | number;",
+      "docstring": "",
+      "path": "src/components/tree-table/tree-table.tsx"
+    },
+    "src/components/tree-table/tree-table-pt.ts::AnyTreeTablePassThroughOptions": {
+      "declaration": "export interface AnyTreeTablePassThroughOptions extends PTOptions {\n  /** The host element. */\n  root?: PTSection;\n  /** The scroll container around the table. */\n  container?: PTSection;\n  /** The `<table role=\"treegrid\">`. */\n  table?: PTSection;\n  /** The table head (column headers and the filter row). */\n  header?: PTSection;\n  /** A column header cell. */\n  headerCell?: PTSection;\n  /** The button of a sortable column header. */\n  sortButton?: PTSection;\n  /** The sort arrows of a sortable column header. */\n  sortIcon?: PTSection;\n  /** A filter input of the filter row. */\n  filter?: PTSection;\n  /** The table body. */\n  body?: PTSection;\n  /** A row (one node). */\n  row?: PTSection;\n  /** A body cell. */\n  cell?: PTSection;\n  /** The expand/collapse button of a parent row. */\n  rowToggler?: PTSection;\n  /** The checkbox of a row (`selectionMode=\"checkbox\"`). */\n  rowCheckbox?: PTSection;\n  /** The row shown when there are no rows to show. */\n  empty?: PTSection;\n  /** The loading mask over the table (`loading`). */\n  loading?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/tree-table/tree-table-pt.ts"
+    },
+    "src/components/tree-table/tree-table.tsx::TreeTableToggleEvent": {
+      "declaration": "export interface TreeTableToggleEvent {\n  /** The node that expanded or collapsed. */\n  node: TreeTableNode;\n  /** Whether it is expanded now. */\n  expanded: boolean;\n}",
+      "docstring": "",
+      "path": "src/components/tree-table/tree-table.tsx"
+    },
+    "src/components/tree-table/tree-table.tsx::TreeTableSelectionEvent": {
+      "declaration": "export interface TreeTableSelectionEvent {\n  /** The selected keys after the change (also set as `selectedKeys`). */\n  keys: TreeTableKey[];\n  /** The node that was selected or unselected. */\n  node: TreeTableNode;\n}",
+      "docstring": "",
+      "path": "src/components/tree-table/tree-table.tsx"
+    },
+    "src/components/tree-table/tree-table.tsx::TreeTableSortEvent": {
+      "declaration": "export interface TreeTableSortEvent {\n  /** The field of the sorted column (also set as `sortField`). */\n  field: string;\n  /** Its direction (also set as `sortOrder`). */\n  order: 1 | -1;\n}",
+      "docstring": "",
+      "path": "src/components/tree-table/tree-table.tsx"
+    },
+    "src/components/tree-table/tree-table.tsx::TreeTableFilterEvent": {
+      "declaration": "export interface TreeTableFilterEvent {\n  /** All active filters after the change (also set as `filters`). */\n  filters: DataTableFilters;\n  /** The column whose filter changed. */\n  field: string;\n  /** Number of nodes that match the filters themselves (their ancestors show too). */\n  filteredCount: number;\n}",
+      "docstring": "",
+      "path": "src/components/tree-table/tree-table.tsx"
     },
     "src/components/virtual-scroller/virtual-scroller-pt.ts::AnyVirtualScrollerPassThroughOptions": {
       "declaration": "export interface AnyVirtualScrollerPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The scroll container. */\n  scroller?: PTSection;\n  /** The content container. */\n  content?: PTSection;\n  /** The optional header. */\n  header?: PTSection;\n  /** The footer. */\n  footer?: PTSection;\n}",

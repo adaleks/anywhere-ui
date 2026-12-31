@@ -58,6 +58,7 @@ export const COMPONENT_EVENTS: readonly string[] = [
   "filterChange",
   "pageChange",
   "rowSelectionChange",
+  "selectedKeysChange",
   "sortChange",
   "treeSelectionChange",
   "valueChange",

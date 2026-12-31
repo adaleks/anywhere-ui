@@ -45,6 +45,7 @@ import Chip from "./views/Chip/Chip.js";
 import RippleEffect from "./views/RippleEffect/RippleEffect.js";
 import RadioButton from "./views/RadioButton/RadioButton.js";
 import Rating from "./views/Rating/Rating.js";
+import TreeTable from "./views/TreeTable/TreeTable.js";
 import Multiselect from "./views/Multiselect/Multiselect.js";
 import Dialog from "./views/Dialog/Dialog.js";
 import Drawer from "./views/Drawer/Drawer.js";
@@ -258,6 +259,10 @@ const router = async () => {
     {
       path: "/tree",
       view: Tree,
+    },
+    {
+      path: "/tree-table",
+      view: TreeTable,
     },
     {
       path: "/accordion",

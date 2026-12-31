@@ -346,6 +346,7 @@
 .pt-mock-scroller,
 .pt-mock-breadcrumb,
 .pt-mock-tree,
+.pt-mock-treetable,
 .pt-mock-datatable,
 .pt-mock-menu,
 .pt-mock-menubar {
@@ -2479,4 +2480,138 @@
   path {
     fill: currentColor;
   }
+}
+
+// TreeTable: the treegrid with a filter row, a partially checked parent and a checked child.
+.pt-mock-treetable {
+  width: 100%;
+  max-width: 30rem;
+}
+
+.pt-mock-treetable__container {
+  position: relative;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--borderRadius);
+  background: var(--surface-a);
+  overflow: hidden;
+}
+
+.pt-mock-treetable__row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.pt-mock-treetable__row--head {
+  background: var(--surface-b);
+  font-weight: 600;
+}
+
+.pt-mock-treetable__row--filter {
+  background: var(--surface-a);
+}
+
+.pt-mock-treetable__row--selected {
+  background: color-mix(in srgb, var(--primaryColor) 10%, var(--surface-a));
+}
+
+.pt-mock-treetable__cell {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.pt-mock-treetable__cell--right {
+  justify-content: flex-end;
+}
+
+.pt-mock-treetable__cell--child {
+  padding-left: 2rem;
+}
+
+.pt-mock-treetable__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pt-mock-treetable__sort-icon {
+  color: var(--primaryColor);
+  font-size: 0.75rem;
+}
+
+.pt-mock-treetable__filter {
+  flex: 1;
+  padding: 0.2rem 0.45rem;
+  border: var(--inputBorder);
+  border-radius: 0.25rem;
+  background: var(--inputBgColor);
+  color: var(--text-color-secondary);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.pt-mock-treetable__toggler,
+.pt-mock-treetable__spacer {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.pt-mock-treetable__toggler {
+  border-radius: 50%;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-treetable__checkbox {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--surface-border);
+  border-radius: 0.25rem;
+  background: var(--surface-a);
+  color: var(--primary-color-text, #fff);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.pt-mock-treetable__checkbox--checked,
+.pt-mock-treetable__checkbox--partial {
+  border-color: var(--primaryColor);
+  background: var(--primaryColor);
+}
+
+.pt-mock-treetable__empty {
+  padding: 0.6rem 0.75rem;
+  color: var(--text-color-secondary);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.pt-mock-treetable__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-top: 1px dashed var(--surface-border);
+  background: color-mix(in srgb, var(--surface-a) 70%, transparent);
+  color: var(--text-color);
+  font-size: 0.8rem;
+}
+
+.pt-mock-treetable__spinner {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid color-mix(in srgb, var(--primaryColor) 25%, transparent);
+  border-top-color: var(--primaryColor);
+  border-radius: 50%;
 }

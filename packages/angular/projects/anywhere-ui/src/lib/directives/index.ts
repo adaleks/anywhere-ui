@@ -52,5 +52,6 @@ export const DIRECTIVES = [
   d.AnyToggleButton,
   d.AnyTooltip,
   d.AnyTree,
+  d.AnyTreeTable,
   d.AnyVirtualScroller
 ];

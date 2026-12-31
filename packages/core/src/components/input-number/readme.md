@@ -144,6 +144,7 @@ Type: `Promise<void>`
 ### Used by
 
  - [any-data-table](../data-table)
+ - [any-tree-table](../tree-table)
 
 ### Depends on
 
@@ -158,6 +159,7 @@ graph TD;
   any-button --> any-badge
   any-button --> any-ripple-effect
   any-data-table --> any-input-number
+  any-tree-table --> any-input-number
   style any-input-number fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

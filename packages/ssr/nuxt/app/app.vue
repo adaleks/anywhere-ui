@@ -9,6 +9,7 @@ import {
   AnyButton,
   AnyCheckbox,
   AnyDataTable,
+  AnyTreeTable,
   AnyDatePicker,
   AnyDropdown,
   AnyInputNumber,
@@ -47,6 +48,8 @@ const PEOPLE = [
   { name: "Ada", city: "London" },
   { name: "Grace", city: "Arlington" },
 ];
+const FILE_COLUMNS = [{ field: "name", header: "File" }];
+const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", data: { name: "app.ts" } }] }];
 
 const count = ref(0);
 const name = ref("Ada");
@@ -95,6 +98,7 @@ const name = ref("Ada");
       <AnyDatePicker :inline="true" placeholder="Date" />
       <AnyDropdown :options="CITIES" value="RM" placeholder="City" />
       <AnyDataTable :columns="COLUMNS" :value="PEOPLE" />
+      <AnyTreeTable :columns="FILE_COLUMNS" :value="FILES" :expanded-keys="['src']" />
     </section>
     <section data-ssr="interactive">
       <AnyButton id="increment" :label="`Clicked ${count}`" @a-on-click="count++" />

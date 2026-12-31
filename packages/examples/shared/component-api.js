@@ -9917,6 +9917,222 @@ export const COMPONENT_API = {
       "treeSelectionChange"
     ]
   },
+  "any-tree-table": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "columns",
+        "type": "TreeTableColumn[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "TreeTableColumn[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "emptyFilterMessage",
+        "type": "string",
+        "default": "\"No matching records found.\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "emptyMessage",
+        "type": "string",
+        "default": "\"No records found.\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "expandedKeys",
+        "type": "TreeTableKey[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "TreeTableKey[]"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "filterMode",
+        "type": "\"lenient\" | \"strict\"",
+        "default": "\"lenient\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "filters",
+        "type": "{ [x: string]: DataTableFilterMeta; }",
+        "default": "{}",
+        "optional": false,
+        "values": [
+          "{ [x: string]: DataTableFilterMeta; }"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "globalFilter",
+        "type": "string",
+        "default": "\"\"",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyTreeTablePassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyTreeTablePassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "selectedKeys",
+        "type": "TreeTableKey[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "TreeTableKey[]"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "selectionMode",
+        "type": "\"checkbox\" | \"multiple\" | \"single\"",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "sortField",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "sortOrder",
+        "type": "-1 | 1",
+        "default": "1",
+        "optional": false,
+        "values": [
+          "number",
+          "number"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "value",
+        "type": "TreeTableNode[]",
+        "default": "[]",
+        "optional": false,
+        "values": [
+          "TreeTableNode[]"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": [
+      "aOnNodeToggle",
+      "filterChange",
+      "selectedKeysChange",
+      "sortChange"
+    ]
+  },
   "any-virtual-scroller": {
     "props": [
       {
@@ -10391,6 +10607,16 @@ export const COMPONENT_META = {
     "mobile": {
       "status": "supported",
       "milestone": "0.12.0"
+    }
+  },
+  "tree-table": {
+    "name": "TreeTable",
+    "category": "Data",
+    "icon": "fa-solid:sitemap",
+    "description": "Hierarchical rows in columns with lazy children, checkbox selection, sorting and filtering.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.1.0"
     }
   },
   "data-table": {

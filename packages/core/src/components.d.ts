@@ -82,6 +82,8 @@ import { ToggleButtonChangeEvent } from "./components/toggle-button/toggle-butto
 import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { TreeNode } from "./components/tree/tree";
 import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
+import { TreeTableColumn, TreeTableFilterEvent, TreeTableKey, TreeTableNode, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableToggleEvent } from "./components/tree-table/tree-table";
+import { AnyTreeTablePassThroughOptions } from "./components/tree-table/tree-table-pt";
 import { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 import { VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, VirtualScrollerRangeEvent, VirtualScrollerScrollProgressEvent } from "./components/virtual-scroller/virtual-scroller";
 export { AnyAccordionPassThroughOptions } from "./components/accordion/accordion-pt";
@@ -161,6 +163,8 @@ export { ToggleButtonChangeEvent } from "./components/toggle-button/toggle-butto
 export { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 export { TreeNode } from "./components/tree/tree";
 export { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
+export { TreeTableColumn, TreeTableFilterEvent, TreeTableKey, TreeTableNode, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableToggleEvent } from "./components/tree-table/tree-table";
+export { AnyTreeTablePassThroughOptions } from "./components/tree-table/tree-table-pt";
 export { AnyVirtualScrollerPassThroughOptions } from "./components/virtual-scroller/virtual-scroller-pt";
 export { VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, VirtualScrollerRangeEvent, VirtualScrollerScrollProgressEvent } from "./components/virtual-scroller/virtual-scroller";
 export namespace Components {
@@ -5412,6 +5416,128 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
+     * TreeTable shows hierarchical data in columns: rows expand and collapse,
+     * children can load when a row first expands, and rows can be selected one at
+     * a time, several at a time or with checkboxes, where a parent shows a partial
+     * state while only some of its children are checked. Sorting orders the
+     * siblings at every level and filtering keeps the ancestors of every match, so
+     * the hierarchy stays intact. It is a `treegrid`: the arrow keys move between
+     * rows and expand or collapse them.
+     * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+     * touch-sized, the indentation is compact so deep levels still fit a 320px
+     * screen, the table scrolls sideways when its columns do not fit, and a
+     * pressed row gets feedback instead of a hover state.
+     */
+    interface AnyTreeTable {
+        /**
+          * Inline style of the host.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Collapses every node.
+         */
+        "collapseAll": () => Promise<void>;
+        /**
+          * The columns, in order.
+          * @default []
+         */
+        "columns": TreeTableColumn[];
+        /**
+          * Presentation: `mobile` uses touch-sized rows, toggles and checkboxes with a compact indentation, `desktop` the compact rows and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the whole table: nothing expands, collapses, sorts, filters or gets selected.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Message shown when no row matches the filters.
+          * @default "No matching records found."
+         */
+        "emptyFilterMessage": string;
+        /**
+          * Message shown when there are no rows.
+          * @default "No records found."
+         */
+        "emptyMessage": string;
+        /**
+          * Expands every loaded node that has children. Lazy nodes (`leaf: false`) stay collapsed.
+         */
+        "expandAll": () => Promise<void>;
+        /**
+          * Keys of the expanded nodes.
+          * @default []
+         */
+        "expandedKeys": TreeTableKey[];
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * How filtering treats the children of a match: `lenient` shows every descendant of a matching row, `strict` filters the descendants too. The ancestors of a match always show, and expand.
+          * @default "lenient"
+         */
+        "filterMode": "lenient" | "strict";
+        /**
+          * Column filters by field (the DataTable filter model): `{ name: { value: "src", matchMode: "contains" } }`. The filter row edits them.
+          * @default {}
+         */
+        "filters": DataTableFilters;
+        /**
+          * Text searched in every column with a `field`; matching rows keep their ancestors.
+          * @default ""
+         */
+        "globalFilter": string;
+        /**
+          * Shows the loading mask over the table and marks it `aria-busy`.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Pass Through options for the tree table sections.
+          * @default null
+         */
+        "pt"?: AnyTreeTablePassThroughOptions;
+        /**
+          * Keys of the selected nodes (with `checkbox`, every checked node, parents included).
+          * @default []
+         */
+        "selectedKeys": TreeTableKey[];
+        /**
+          * Selection: one row (`single`), several rows (`multiple`, a click toggles a row) or `checkbox`, where checking a row checks its children and a parent is checked once all of its children are; none when unset.
+          * @default null
+         */
+        "selectionMode": "single" | "multiple" | "checkbox";
+        /**
+          * Field of the sorted column; the rows keep their order when unset.
+          * @default null
+         */
+        "sortField": string;
+        /**
+          * Direction of the sort: `1` ascending, `-1` descending.
+          * @default 1
+         */
+        "sortOrder": 1 | -1;
+        /**
+          * Style class of the host.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The top-level nodes; a node's `children` are shown while it is expanded.
+          * @default []
+         */
+        "value": TreeTableNode[];
+    }
+    /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
      * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
      * scroll to itself (no scroll chaining into the page), and every row is at
@@ -6464,6 +6590,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface TreeTableDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeTableMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface VsLazy {
         "textId": string;
         "textTitle": string;
@@ -6628,6 +6762,10 @@ export interface AnyTooltipCustomEvent<T> extends CustomEvent<T> {
 export interface AnyTreeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyTreeElement;
+}
+export interface AnyTreeTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyTreeTableElement;
 }
 export interface AnyVirtualScrollerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -7848,6 +7986,39 @@ declare global {
     var HTMLAnyTreeElement: {
         prototype: HTMLAnyTreeElement;
         new (): HTMLAnyTreeElement;
+    };
+    interface HTMLAnyTreeTableElementEventMap {
+        "aOnNodeToggle": TreeTableToggleEvent;
+        "selectedKeysChange": TreeTableSelectionEvent;
+        "sortChange": TreeTableSortEvent;
+        "filterChange": TreeTableFilterEvent;
+    }
+    /**
+     * TreeTable shows hierarchical data in columns: rows expand and collapse,
+     * children can load when a row first expands, and rows can be selected one at
+     * a time, several at a time or with checkboxes, where a parent shows a partial
+     * state while only some of its children are checked. Sorting orders the
+     * siblings at every level and filtering keeps the ancestors of every match, so
+     * the hierarchy stays intact. It is a `treegrid`: the arrow keys move between
+     * rows and expand or collapse them.
+     * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+     * touch-sized, the indentation is compact so deep levels still fit a 320px
+     * screen, the table scrolls sideways when its columns do not fit, and a
+     * pressed row gets feedback instead of a hover state.
+     */
+    interface HTMLAnyTreeTableElement extends Components.AnyTreeTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyTreeTableElementEventMap>(type: K, listener: (this: HTMLAnyTreeTableElement, ev: AnyTreeTableCustomEvent<HTMLAnyTreeTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyTreeTableElementEventMap>(type: K, listener: (this: HTMLAnyTreeTableElement, ev: AnyTreeTableCustomEvent<HTMLAnyTreeTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyTreeTableElement: {
+        prototype: HTMLAnyTreeTableElement;
+        new (): HTMLAnyTreeTableElement;
     };
     interface HTMLAnyVirtualScrollerElementEventMap {
         "aOnScrollProgress": VirtualScrollerScrollProgressEvent;
@@ -9306,6 +9477,18 @@ declare global {
         prototype: HTMLTreeSelectionElement;
         new (): HTMLTreeSelectionElement;
     };
+    interface HTMLTreeTableDemoElement extends Components.TreeTableDemo, HTMLStencilElement {
+    }
+    var HTMLTreeTableDemoElement: {
+        prototype: HTMLTreeTableDemoElement;
+        new (): HTMLTreeTableDemoElement;
+    };
+    interface HTMLTreeTableMobileElement extends Components.TreeTableMobile, HTMLStencilElement {
+    }
+    var HTMLTreeTableMobileElement: {
+        prototype: HTMLTreeTableMobileElement;
+        new (): HTMLTreeTableMobileElement;
+    };
     interface HTMLVsLazyElement extends Components.VsLazy, HTMLStencilElement {
     }
     var HTMLVsLazyElement: {
@@ -9380,6 +9563,7 @@ declare global {
         "any-toggle-button": HTMLAnyToggleButtonElement;
         "any-tooltip": HTMLAnyTooltipElement;
         "any-tree": HTMLAnyTreeElement;
+        "any-tree-table": HTMLAnyTreeTableElement;
         "any-virtual-scroller": HTMLAnyVirtualScrollerElement;
         "app-code": HTMLAppCodeElement;
         "app-config": HTMLAppConfigElement;
@@ -9604,6 +9788,8 @@ declare global {
         "tree-disabled": HTMLTreeDisabledElement;
         "tree-mobile": HTMLTreeMobileElement;
         "tree-selection": HTMLTreeSelectionElement;
+        "tree-table-demo": HTMLTreeTableDemoElement;
+        "tree-table-mobile": HTMLTreeTableMobileElement;
         "vs-lazy": HTMLVsLazyElement;
         "vs-mobile": HTMLVsMobileElement;
         "vs-prepopulated": HTMLVsPrepopulatedElement;
@@ -15204,6 +15390,136 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
+     * TreeTable shows hierarchical data in columns: rows expand and collapse,
+     * children can load when a row first expands, and rows can be selected one at
+     * a time, several at a time or with checkboxes, where a parent shows a partial
+     * state while only some of its children are checked. Sorting orders the
+     * siblings at every level and filtering keeps the ancestors of every match, so
+     * the hierarchy stays intact. It is a `treegrid`: the arrow keys move between
+     * rows and expand or collapse them.
+     * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+     * touch-sized, the indentation is compact so deep levels still fit a 320px
+     * screen, the table scrolls sideways when its columns do not fit, and a
+     * pressed row gets feedback instead of a hover state.
+     */
+    interface AnyTreeTable {
+        /**
+          * Inline style of the host.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * The columns, in order.
+          * @default []
+         */
+        "columns"?: TreeTableColumn[];
+        /**
+          * Presentation: `mobile` uses touch-sized rows, toggles and checkboxes with a compact indentation, `desktop` the compact rows and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Disables the whole table: nothing expands, collapses, sorts, filters or gets selected.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Message shown when no row matches the filters.
+          * @default "No matching records found."
+         */
+        "emptyFilterMessage"?: string;
+        /**
+          * Message shown when there are no rows.
+          * @default "No records found."
+         */
+        "emptyMessage"?: string;
+        /**
+          * Keys of the expanded nodes.
+          * @default []
+         */
+        "expandedKeys"?: TreeTableKey[];
+        /**
+          * External styles adopted into this component's shadow root.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * How filtering treats the children of a match: `lenient` shows every descendant of a matching row, `strict` filters the descendants too. The ancestors of a match always show, and expand.
+          * @default "lenient"
+         */
+        "filterMode"?: "lenient" | "strict";
+        /**
+          * Column filters by field (the DataTable filter model): `{ name: { value: "src", matchMode: "contains" } }`. The filter row edits them.
+          * @default {}
+         */
+        "filters"?: DataTableFilters;
+        /**
+          * Text searched in every column with a `field`; matching rows keep their ancestors.
+          * @default ""
+         */
+        "globalFilter"?: string;
+        /**
+          * Shows the loading mask over the table and marks it `aria-busy`.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Emitted when a row expands or collapses; a `leaf: false` node loads its children here.
+         */
+        "onAOnNodeToggle"?: (event: AnyTreeTableCustomEvent<TreeTableToggleEvent>) => void;
+        /**
+          * Emitted when a filter of the filter row changes.
+         */
+        "onFilterChange"?: (event: AnyTreeTableCustomEvent<TreeTableFilterEvent>) => void;
+        /**
+          * Emitted with the selected keys after the selection changes.
+         */
+        "onSelectedKeysChange"?: (event: AnyTreeTableCustomEvent<TreeTableSelectionEvent>) => void;
+        /**
+          * Emitted when a column header changes the sort.
+         */
+        "onSortChange"?: (event: AnyTreeTableCustomEvent<TreeTableSortEvent>) => void;
+        /**
+          * Pass Through options for the tree table sections.
+          * @default null
+         */
+        "pt"?: AnyTreeTablePassThroughOptions;
+        /**
+          * Keys of the selected nodes (with `checkbox`, every checked node, parents included).
+          * @default []
+         */
+        "selectedKeys"?: TreeTableKey[];
+        /**
+          * Selection: one row (`single`), several rows (`multiple`, a click toggles a row) or `checkbox`, where checking a row checks its children and a parent is checked once all of its children are; none when unset.
+          * @default null
+         */
+        "selectionMode"?: "single" | "multiple" | "checkbox";
+        /**
+          * Field of the sorted column; the rows keep their order when unset.
+          * @default null
+         */
+        "sortField"?: string;
+        /**
+          * Direction of the sort: `1` ascending, `-1` descending.
+          * @default 1
+         */
+        "sortOrder"?: 1 | -1;
+        /**
+          * Style class of the host.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+        /**
+          * The top-level nodes; a node's `children` are shown while it is expanded.
+          * @default []
+         */
+        "value"?: TreeTableNode[];
+    }
+    /**
      * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
      * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
      * scroll to itself (no scroll chaining into the page), and every row is at
@@ -16283,6 +16599,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface TreeTableDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface TreeTableMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface VsLazy {
         "textId"?: string;
         "textTitle"?: string;
@@ -17248,6 +17572,26 @@ declare namespace LocalJSX {
         "styleClass": string;
         "unstyled": boolean;
     }
+    interface AnyTreeTableAttributes {
+        "value": string;
+        "columns": string;
+        "expandedKeys": string;
+        "selectionMode": "single" | "multiple" | "checkbox";
+        "selectedKeys": string;
+        "sortField": string;
+        "sortOrder": 1 | -1;
+        "filters": string;
+        "filterMode": "lenient" | "strict";
+        "globalFilter": string;
+        "loading": boolean;
+        "disabled": boolean;
+        "emptyMessage": string;
+        "emptyFilterMessage": string;
+        "deviceMode": DeviceMode;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+    }
     interface AnyVirtualScrollerAttributes {
         "scrollerHeight": string;
         "itemSize": number;
@@ -18082,6 +18426,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface TreeTableDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface TreeTableMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface VsLazyAttributes {
         "textId": string;
         "textTitle": string;
@@ -18151,6 +18503,7 @@ declare namespace LocalJSX {
         "any-toggle-button": Omit<AnyToggleButton, keyof AnyToggleButtonAttributes> & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes]?: AnyToggleButton[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `attr:${K}`]?: AnyToggleButtonAttributes[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `prop:${K}`]?: AnyToggleButton[K] };
         "any-tooltip": Omit<AnyTooltip, keyof AnyTooltipAttributes> & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes]?: AnyTooltip[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `attr:${K}`]?: AnyTooltipAttributes[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `prop:${K}`]?: AnyTooltip[K] };
         "any-tree": Omit<AnyTree, keyof AnyTreeAttributes> & { [K in keyof AnyTree & keyof AnyTreeAttributes]?: AnyTree[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `attr:${K}`]?: AnyTreeAttributes[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `prop:${K}`]?: AnyTree[K] };
+        "any-tree-table": Omit<AnyTreeTable, keyof AnyTreeTableAttributes> & { [K in keyof AnyTreeTable & keyof AnyTreeTableAttributes]?: AnyTreeTable[K] } & { [K in keyof AnyTreeTable & keyof AnyTreeTableAttributes as `attr:${K}`]?: AnyTreeTableAttributes[K] } & { [K in keyof AnyTreeTable & keyof AnyTreeTableAttributes as `prop:${K}`]?: AnyTreeTable[K] };
         "any-virtual-scroller": Omit<AnyVirtualScroller, keyof AnyVirtualScrollerAttributes> & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes]?: AnyVirtualScroller[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `attr:${K}`]?: AnyVirtualScrollerAttributes[K] } & { [K in keyof AnyVirtualScroller & keyof AnyVirtualScrollerAttributes as `prop:${K}`]?: AnyVirtualScroller[K] };
         "app-code": Omit<AppCode, keyof AppCodeAttributes> & { [K in keyof AppCode & keyof AppCodeAttributes]?: AppCode[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `attr:${K}`]?: AppCodeAttributes[K] } & { [K in keyof AppCode & keyof AppCodeAttributes as `prop:${K}`]?: AppCode[K] } & OneOf<"code", AppCode["code"], AppCodeAttributes["code"]> & OneOf<"selector", AppCode["selector"], AppCodeAttributes["selector"]>;
         "app-config": AppConfig;
@@ -18375,6 +18728,8 @@ declare namespace LocalJSX {
         "tree-disabled": Omit<TreeDisabled, keyof TreeDisabledAttributes> & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes]?: TreeDisabled[K] } & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes as `attr:${K}`]?: TreeDisabledAttributes[K] } & { [K in keyof TreeDisabled & keyof TreeDisabledAttributes as `prop:${K}`]?: TreeDisabled[K] };
         "tree-mobile": Omit<TreeMobile, keyof TreeMobileAttributes> & { [K in keyof TreeMobile & keyof TreeMobileAttributes]?: TreeMobile[K] } & { [K in keyof TreeMobile & keyof TreeMobileAttributes as `attr:${K}`]?: TreeMobileAttributes[K] } & { [K in keyof TreeMobile & keyof TreeMobileAttributes as `prop:${K}`]?: TreeMobile[K] };
         "tree-selection": Omit<TreeSelection, keyof TreeSelectionAttributes> & { [K in keyof TreeSelection & keyof TreeSelectionAttributes]?: TreeSelection[K] } & { [K in keyof TreeSelection & keyof TreeSelectionAttributes as `attr:${K}`]?: TreeSelectionAttributes[K] } & { [K in keyof TreeSelection & keyof TreeSelectionAttributes as `prop:${K}`]?: TreeSelection[K] };
+        "tree-table-demo": Omit<TreeTableDemo, keyof TreeTableDemoAttributes> & { [K in keyof TreeTableDemo & keyof TreeTableDemoAttributes]?: TreeTableDemo[K] } & { [K in keyof TreeTableDemo & keyof TreeTableDemoAttributes as `attr:${K}`]?: TreeTableDemoAttributes[K] } & { [K in keyof TreeTableDemo & keyof TreeTableDemoAttributes as `prop:${K}`]?: TreeTableDemo[K] };
+        "tree-table-mobile": Omit<TreeTableMobile, keyof TreeTableMobileAttributes> & { [K in keyof TreeTableMobile & keyof TreeTableMobileAttributes]?: TreeTableMobile[K] } & { [K in keyof TreeTableMobile & keyof TreeTableMobileAttributes as `attr:${K}`]?: TreeTableMobileAttributes[K] } & { [K in keyof TreeTableMobile & keyof TreeTableMobileAttributes as `prop:${K}`]?: TreeTableMobile[K] };
         "vs-lazy": Omit<VsLazy, keyof VsLazyAttributes> & { [K in keyof VsLazy & keyof VsLazyAttributes]?: VsLazy[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `attr:${K}`]?: VsLazyAttributes[K] } & { [K in keyof VsLazy & keyof VsLazyAttributes as `prop:${K}`]?: VsLazy[K] };
         "vs-mobile": Omit<VsMobile, keyof VsMobileAttributes> & { [K in keyof VsMobile & keyof VsMobileAttributes]?: VsMobile[K] } & { [K in keyof VsMobile & keyof VsMobileAttributes as `attr:${K}`]?: VsMobileAttributes[K] } & { [K in keyof VsMobile & keyof VsMobileAttributes as `prop:${K}`]?: VsMobile[K] };
         "vs-prepopulated": Omit<VsPrepopulated, keyof VsPrepopulatedAttributes> & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes]?: VsPrepopulated[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `attr:${K}`]?: VsPrepopulatedAttributes[K] } & { [K in keyof VsPrepopulated & keyof VsPrepopulatedAttributes as `prop:${K}`]?: VsPrepopulated[K] };
@@ -18782,6 +19137,20 @@ declare module "@stencil/core" {
              */
             "any-tree": LocalJSX.IntrinsicElements["any-tree"] & JSXBase.HTMLAttributes<HTMLAnyTreeElement>;
             /**
+             * TreeTable shows hierarchical data in columns: rows expand and collapse,
+             * children can load when a row first expands, and rows can be selected one at
+             * a time, several at a time or with checkboxes, where a parent shows a partial
+             * state while only some of its children are checked. Sorting orders the
+             * siblings at every level and filtering keeps the ancestors of every match, so
+             * the hierarchy stays intact. It is a `treegrid`: the arrow keys move between
+             * rows and expand or collapse them.
+             * In mobile mode (`deviceMode`) the rows, toggles and checkboxes are
+             * touch-sized, the indentation is compact so deep levels still fit a 320px
+             * screen, the table scrolls sideways when its columns do not fit, and a
+             * pressed row gets feedback instead of a hover state.
+             */
+            "any-tree-table": LocalJSX.IntrinsicElements["any-tree-table"] & JSXBase.HTMLAttributes<HTMLAnyTreeTableElement>;
+            /**
              * Virtual Scroller renders large collections efficiently by keeping only the visible rows in the DOM.
              * In mobile mode (`deviceMode`) the list scrolls with momentum and keeps its
              * scroll to itself (no scroll chaining into the page), and every row is at
@@ -19026,6 +19395,8 @@ declare module "@stencil/core" {
             "tree-disabled": LocalJSX.IntrinsicElements["tree-disabled"] & JSXBase.HTMLAttributes<HTMLTreeDisabledElement>;
             "tree-mobile": LocalJSX.IntrinsicElements["tree-mobile"] & JSXBase.HTMLAttributes<HTMLTreeMobileElement>;
             "tree-selection": LocalJSX.IntrinsicElements["tree-selection"] & JSXBase.HTMLAttributes<HTMLTreeSelectionElement>;
+            "tree-table-demo": LocalJSX.IntrinsicElements["tree-table-demo"] & JSXBase.HTMLAttributes<HTMLTreeTableDemoElement>;
+            "tree-table-mobile": LocalJSX.IntrinsicElements["tree-table-mobile"] & JSXBase.HTMLAttributes<HTMLTreeTableMobileElement>;
             "vs-lazy": LocalJSX.IntrinsicElements["vs-lazy"] & JSXBase.HTMLAttributes<HTMLVsLazyElement>;
             "vs-mobile": LocalJSX.IntrinsicElements["vs-mobile"] & JSXBase.HTMLAttributes<HTMLVsMobileElement>;
             "vs-prepopulated": LocalJSX.IntrinsicElements["vs-prepopulated"] & JSXBase.HTMLAttributes<HTMLVsPrepopulatedElement>;

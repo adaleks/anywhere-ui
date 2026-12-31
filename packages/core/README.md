@@ -25,7 +25,7 @@ npm install @anywhere-ui/core
 ## Features
 
 - Small, lazily loaded Web Components with no framework runtime
-- 45 production components: forms, AutoComplete, Password, InputMask, InputOtp, Rating, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, ProgressSpinner, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
+- 46 production components: forms, AutoComplete, Password, InputMask, InputOtp, Rating, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, ProgressSpinner, DatePicker, DataTable, TreeTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
 - Mobile mode for every component: bottom and action sheets, stacked DataTable cards, full-screen search,
   touch targets and safe areas
 - Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
@@ -566,7 +566,8 @@ server markup instead of rendering again.
   AutoComplete), `items` (Menu, Menubar, Breadcrumb, ContextMenu), `nodes`, `expandedKeys` and
   `selectedKeys` (Tree), `rowsPerPageOptions` (Paginator) and a DataTable's `value`, `columns`,
   `selection`, `expandedRows`, `expandedRowGroups`, `filters`, `multiSortMeta`, `hiddenColumns`
-  and `columnOrder`. The server renders that data, and the browser reads the same JSON while it
+  and `columnOrder`, and a TreeTable's `value`, `columns`, `expandedKeys`, `selectedKeys` and
+  `filters`. The server renders that data, and the browser reads the same JSON while it
   hydrates; a property set later wins as usual. The framework integrations below write it for you.
 
   ```html

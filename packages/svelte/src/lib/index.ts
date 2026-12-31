@@ -37,6 +37,7 @@ export { default as AnyDatePicker } from "./components/AnyDatePicker.svelte";
 export { default as AnyAccordion } from "./components/AnyAccordion.svelte";
 export { default as AnyAccordionPanel } from "./components/AnyAccordionPanel.svelte";
 export { default as AnyTree } from "./components/AnyTree.svelte";
+export { default as AnyTreeTable } from "./components/AnyTreeTable.svelte";
 export { default as AnyDataTable } from "./components/AnyDataTable.svelte";
 export { default as AnyPaginator } from "./components/AnyPaginator.svelte";
 export { default as AnyProgressBar } from "./components/AnyProgressBar.svelte";
