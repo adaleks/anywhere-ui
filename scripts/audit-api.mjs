@@ -129,6 +129,22 @@ for (const component of components) {
     if (!hasProp(component, shared)) report("shared-props", `${name}.${shared}`, `missing the shared prop ${shared}`);
   }
 
+  // #446: Stencil reads every string of a form-associated element's boolean attribute as true, so a
+  // default-true boolean prop needs FalseAttributes (utils/false-attributes.ts) to be turned off with
+  // the attribute "false", and must be mutable because the component sets it.
+  if (/formAssociated:\s*true/.test(code)) {
+    const list = code.match(/new FalseAttributes\([^[]*\[([^\]]*)\]/)?.[1] ?? "";
+    const listed = new Set([...list.matchAll(/"([^"]+)"/g)].map((match) => match[1]));
+    const defaultTrue = component.props.filter((prop) => prop.type.replace(/ \| undefined$/, "") === "boolean" && prop.default === "true");
+    for (const prop of defaultTrue) {
+      if (!listed.has(prop.name)) report("false-attribute", `${name}.${prop.name}`, 'default-true boolean of a form-associated component not listed in its FalseAttributes: the attribute "false" cannot turn it off');
+      else if (!prop.mutable) report("false-attribute", `${name}.${prop.name}`, "listed in FalseAttributes but not mutable");
+    }
+    for (const prop of listed) {
+      if (!defaultTrue.some((entry) => entry.name === prop)) report("false-attribute", `${name}.${prop}`, "listed in FalseAttributes but not a boolean prop that defaults to true");
+    }
+  }
+
   const formAssociated = /formAssociated:\s*true/.test(code);
   const formControl = formAssociated || (hasProp(component, "name") && (hasProp(component, "value") || hasProp(component, "checked")))
     || ["date-picker", "radio-button", "input-text", "input-number", "input-textarea"].includes(name);

@@ -24,6 +24,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 
 /** Pass Through sections forwarded to the full-screen search of `any-overlay`. */
@@ -153,7 +154,7 @@ export class AnyAutocomplete {
   @Prop() filterMatchMode: "contains" | "startsWith" | "endsWith" | "equals" = "contains";
 
   /** Whether local options are filtered by the typed query. */
-  @Prop() filter: boolean = true;
+  @Prop({ mutable: true }) filter: boolean = true;
 
   /** Whether suggestions are loading. */
   @Prop() loading: boolean = false;
@@ -233,6 +234,9 @@ export class AnyAutocomplete {
    */
   @State() dropdownSource: "blank" | "current" | null = null;
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["filter"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => {
@@ -263,10 +267,12 @@ export class AnyAutocomplete {
   private renderedFieldValue = "";
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
     this.chipResizeObserver?.disconnect();
     this.chipResizeObserver = undefined;

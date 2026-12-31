@@ -424,8 +424,14 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   the browser (`value={Build.isBrowser ? undefined : text}`), since a render that set it while an
   input method composed would end the composition, and share `nativeValidationMessage()` from
   `utils/helpers`. Rating (#426) is a radio group of stars (`role="radio"`, a roving tab stop) that
-  reports `required` itself; its default-true `cancel` also reads the `cancel` attribute, because a
-  form-associated element takes every boolean attribute string, `"false"` too, as true (#446).
+  reports `required` itself.
+- **Boolean attributes of form controls** (#446): Stencil reads a boolean attribute of a
+  form-associated element as HTML does for a native field, so any string, `"false"` too, is `true`.
+  A boolean prop that defaults to `true` on such a component is therefore `mutable` and listed in
+  its `FalseAttributes` (`utils/false-attributes.ts`, connected in `connectedCallback`), which turns
+  it off for the attribute `"false"` when the component connects and on every later attribute
+  change (a `MutationObserver`); a property set keeps its value. `npm run audit:api` fails for a
+  default-true boolean of a form-associated component that is not listed.
 - Events use `@Event()` with the defaults (bubbling, `composed`) and a typed detail (an exported
   interface, never `any`). Names (#381): `<prop>Change` for two-way state (`valueChange`,
   `visibleChange`, `pageChange`), `aOn<Action>` for everything else (`aOnFocus`, `aOnRowClick`). A

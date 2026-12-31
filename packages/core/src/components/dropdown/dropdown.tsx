@@ -33,6 +33,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 import type { OverlayAnimationDetail } from "../overlay/overlay";
 
@@ -223,6 +224,9 @@ export class AnyDropdown {
   /** Whether the root has the focus: adds the `rootFocused` part. */
   @State() private hasFocus = false;
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["autoZIndex"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => (this.resolvedDeviceMode = mode),
@@ -242,7 +246,7 @@ export class AnyDropdown {
   /**
    * Whether to automatically manage layering.
    */
-  @Prop() autoZIndex?: boolean = true;
+  @Prop({ mutable: true }) autoZIndex?: boolean = true;
 
   /**
    * Value of the dropdown list.
@@ -389,10 +393,12 @@ export class AnyDropdown {
   }
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
   }
 

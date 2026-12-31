@@ -339,7 +339,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "filterMatchMode",
@@ -2868,7 +2868,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "showTime",
@@ -3593,7 +3593,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "baseZIndex",
@@ -3920,7 +3920,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "autocomplete",
@@ -4152,7 +4152,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "anyStyle",
@@ -4286,7 +4286,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "helperText",
@@ -4568,7 +4568,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "value",
@@ -5728,7 +5728,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "multiple",
@@ -5858,7 +5858,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "styleClass",
@@ -6309,7 +6309,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "clearIcon",
@@ -6422,7 +6422,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "group",
@@ -6612,7 +6612,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "styleClass",
@@ -8109,7 +8109,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "deviceMode",
@@ -8368,7 +8368,7 @@ export const COMPONENT_API = {
         "values": [
           "boolean"
         ],
-        "mutable": false
+        "mutable": true
       },
       {
         "name": "anyStyle",

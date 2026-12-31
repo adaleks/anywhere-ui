@@ -38,6 +38,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 
 const parseValue = (value: any) => {
@@ -185,6 +186,9 @@ export class AnyListbox {
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["metaKeySelection", "showToggleAll"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => (this.resolvedDeviceMode = mode),
@@ -266,12 +270,12 @@ export class AnyListbox {
    * of each item can be toggled individually. On touch enabled devices,
    * metaKeySelection is turned off automatically.
    */
-  @Prop() metaKeySelection: boolean = true;
+  @Prop({ mutable: true }) metaKeySelection: boolean = true;
 
   /**
    * Whether header checkbox is shown in multiple mode.
    */
-  @Prop() showToggleAll: boolean = true;
+  @Prop({ mutable: true }) showToggleAll: boolean = true;
 
   /**
    * When specified, displays a filter input at header.
@@ -387,11 +391,13 @@ export class AnyListbox {
   }
 
   async connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
     this.mutationO = watchForOptions(this.element, "li", async () => {});
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
     clearTimeout(this.typeaheadTimer);
     if (this.mutationO) {

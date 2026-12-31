@@ -14,6 +14,10 @@
 - Rating component [#426](https://github.com/adaleks/anywhere-ui/issues/426)
 - Keep the next release visible in the changelog and the release notes [#441](https://github.com/adaleks/anywhere-ui/issues/441)
 
+ **Fixed Bugs:**
+
+- Boolean props that default to true cannot be turned off with an attribute on form-associated components [#446](https://github.com/adaleks/anywhere-ui/issues/446)
+
 ---
 
 ## [v1.0.1](https://github.com/adaleks/anywhere-ui/tree/v1.0.1) (29/12/2026)
