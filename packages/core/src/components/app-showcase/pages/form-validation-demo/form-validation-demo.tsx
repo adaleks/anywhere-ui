@@ -78,6 +78,8 @@ export class FormValidationDemo {
         return { mask: "(999) 999-9999", value: "555123", autoClear: false, placeholder: "(555) 123-4567" };
       case "any-input-otp":
         return { length: 6, integerOnly: true, value: "123" };
+      case "any-rating":
+        return { value: 2 };
       case "any-date-picker":
         return { value: new Date(2024, 5, 10), placeholder: "Select a date" };
       case "any-checkbox":
@@ -130,6 +132,12 @@ field.value = "555123";
 field.addEventListener("valueChange", (event) => {
   // the formatted value is complete at 14 characters
   field.invalid = (event.detail ?? "").length < 14;
+  field.helperText = field.invalid ? "${this.helper}" : "";
+});`;
+      case "any-rating":
+        return `field.value = 2;
+field.addEventListener("valueChange", (event) => {
+  field.invalid = (event.detail ?? 0) < 3;
   field.helperText = field.invalid ? "${this.helper}" : "";
 });`;
       case "any-input-otp":

@@ -2436,3 +2436,47 @@
   font-size: 1.25rem;
   text-align: center;
 }
+
+.pt-mock-rating {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pt-mock-rating__stars {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.pt-mock-rating__star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--text-color-secondary);
+}
+
+.pt-mock-rating__icon {
+  display: inline-flex;
+  font-size: 1.25rem;
+
+  path {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+}
+
+.pt-mock-rating__star--on {
+  color: var(--primary-color);
+
+  path {
+    fill: currentColor;
+  }
+}

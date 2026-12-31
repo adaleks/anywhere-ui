@@ -118,6 +118,8 @@ module.exports = [
   "sortButton",
   "sortIcon",
   "stackHeader",
+  "star",
+  "starSelected",
   "submenu",
   "summary",
   "svg",

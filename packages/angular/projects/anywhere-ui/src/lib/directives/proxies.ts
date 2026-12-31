@@ -44,6 +44,7 @@ import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/d
 import { defineCustomElement as defineAnyProgressSpinner } from '@anywhere-ui/core/dist/components/any-progress-spinner.js';
 import { defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
+import { defineCustomElement as defineAnyRating } from '@anywhere-ui/core/dist/components/any-rating.js';
 import { defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
 import { defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
@@ -1679,6 +1680,49 @@ export declare interface AnyRadioGroup extends Components.AnyRadioGroup {
    * Emitted when the value has changed.
    */
   valueChange: EventEmitter<AnyRadioGroupCustomEvent<IAnyRadioGroupRadioGroupChangeEventDetail>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyRating,
+  inputs: ['anyStyle', 'cancel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'invalid', 'name', 'pt', 'readonly', 'required', 'selectedIcon', 'starLabel', 'stars', 'styleClass', 'unselectedIcon', 'unstyled', 'value'],
+  methods: ['setFocus']
+})
+@Component({
+  selector: 'any-rating',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'cancel', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'invalid', 'name', 'pt', 'readonly', 'required', 'selectedIcon', 'starLabel', 'stars', 'styleClass', 'unselectedIcon', 'unstyled', 'value'],
+  outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
+})
+export class AnyRating {
+  protected el: HTMLAnyRatingElement;
+  @Output() valueChange = new EventEmitter<AnyRatingCustomEvent<number | null>>();
+  @Output() aOnFocus = new EventEmitter<AnyRatingCustomEvent<FocusEvent>>();
+  @Output() aOnBlur = new EventEmitter<AnyRatingCustomEvent<FocusEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyRatingCustomEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyRating extends Components.AnyRating {
+  /**
+   * Emitted when the score changes (`null` when it is cleared).
+   */
+  valueChange: EventEmitter<AnyRatingCustomEvent<number | null>>;
+  /**
+   * Emitted when the focus enters the stars.
+   */
+  aOnFocus: EventEmitter<AnyRatingCustomEvent<FocusEvent>>;
+  /**
+   * Emitted when the focus leaves the stars.
+   */
+  aOnBlur: EventEmitter<AnyRatingCustomEvent<FocusEvent>>;
 }
 
 

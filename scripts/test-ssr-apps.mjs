@@ -48,6 +48,7 @@ const SERVER_COMPONENTS = {
     "any-password",
     "any-input-mask",
     "any-input-otp",
+    "any-rating",
   ],
 };
 

@@ -42,6 +42,7 @@ import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/d
 import { defineCustomElement as defineAnyProgressSpinner } from '@anywhere-ui/core/dist/components/any-progress-spinner.js';
 import { defineCustomElement as defineAnyRadioButton } from '@anywhere-ui/core/dist/components/any-radio-button.js';
 import { defineCustomElement as defineAnyRadioGroup } from '@anywhere-ui/core/dist/components/any-radio-group.js';
+import { defineCustomElement as defineAnyRating } from '@anywhere-ui/core/dist/components/any-rating.js';
 import { defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/dist/components/any-ripple-effect.js';
 import { defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
@@ -1201,6 +1202,36 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
   'valueChange'
 ], [
   'valueChange'
+],
+'value', 'valueChange', undefined);
+
+
+export const AnyRating: StencilVueComponent<JSX.AnyRating, JSX.AnyRating["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyRating, JSX.AnyRating["value"]>('any-rating', defineAnyRating, [
+  'value',
+  'stars',
+  'cancel',
+  'selectedIcon',
+  'unselectedIcon',
+  'name',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'helperText',
+  'starLabel',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
+], [
+  'valueChange',
+  'aOnFocus',
+  'aOnBlur'
 ],
 'value', 'valueChange', undefined);
 

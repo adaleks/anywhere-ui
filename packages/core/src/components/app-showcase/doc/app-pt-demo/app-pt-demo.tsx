@@ -103,7 +103,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-input-mask", "any-input-otp", "any-overlay"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
       this.previewHost.innerHTML =
         this.hasMobileSections && this.device === "mobile"
           ? this.mobileMockMarkup(this.tag)
@@ -962,6 +962,20 @@ export class AppPtDemo {
             <span class="pt-mock-textarea__label" data-pt-section="label">Description</span>
             <textarea class="pt-mock-textarea__field" data-pt-section="textarea" rows="4" readonly>A short project description.</textarea>
           </div>
+          <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
+        </div>`;
+    }
+    if (tag === "any-rating") {
+      const star = `<svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z" /></svg>`;
+      const stars = [1, 2, 3, 4, 5]
+        .map(
+          (value) =>
+            `<span class="pt-mock-rating__star${value <= 3 ? " pt-mock-rating__star--on" : ""}" ${value === 1 ? 'data-pt-section="star"' : ""}><span class="pt-mock-rating__icon" ${value === 1 ? 'data-pt-section="icon"' : ""}>${star}</span></span>`,
+        )
+        .join("");
+      return `
+        <div class="pt-mock pt-mock-rating" data-pt-section="root">
+          <div class="pt-mock-rating__stars">${stars}</div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
     }

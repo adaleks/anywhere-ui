@@ -25,7 +25,7 @@ npm install @anywhere-ui/core
 ## Features
 
 - Small, lazily loaded Web Components with no framework runtime
-- 44 production components: forms, AutoComplete, Password, InputMask, InputOtp, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, ProgressSpinner, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
+- 45 production components: forms, AutoComplete, Password, InputMask, InputOtp, Rating, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, ProgressSpinner, DatePicker, DataTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
 - Mobile mode for every component: bottom and action sheets, stacked DataTable cards, full-screen search,
   touch targets and safe areas
 - Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
@@ -156,7 +156,7 @@ and the `focused` state in the item's Pass Through context, so `unstyled` themes
 
 ## Forms
 
-The form controls (InputText, InputNumber, InputTextarea, Password, InputMask, InputOtp, Checkbox, InputSwitch, ToggleButton,
+The form controls (InputText, InputNumber, InputTextarea, Password, InputMask, InputOtp, Rating, Checkbox, InputSwitch, ToggleButton,
 RadioGroup, Slider, SelectButton, Dropdown, MultiSelect, Listbox, AutoComplete, DatePicker) are
 form-associated custom elements: inside a `<form>` they submit their value under their `name`, like
 native inputs, and appear in `new FormData(form)`. A disabled control, or one in a disabled
@@ -289,6 +289,7 @@ setupConfig({
     loading: "Učitavanje", // ProgressSpinner: the spinner's accessible label
     moreItems: "još {0}", // AvatarGroup: the "+N" avatar's accessible label
     otpCharacter: "Znak {0} od {1}", // InputOtp: a cell's accessible label
+    ratingStar: "{0} od {1} zvezdica", // Rating: a star's accessible label
   },
 });
 ```

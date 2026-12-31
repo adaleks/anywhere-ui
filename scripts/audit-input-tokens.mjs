@@ -8,6 +8,7 @@ const components = [
   "password",
   "input-mask",
   "input-otp",
+  "rating",
   "dropdown",
   "multiselect",
   "date-picker",

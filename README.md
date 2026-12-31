@@ -27,7 +27,7 @@ Style it once with CSS variables and use it everywhere — no framework lock-in.
 ## Features
 
 - Framework agnostic Web Components — use them in Angular, React, Vue, Svelte or plain HTML
-- 44 components: Message, ProgressSpinner, Avatar, Divider, InputMask, InputOtp, AutoComplete, Password, DatePicker, SelectButton, ToggleButton, Slider, Tag, Chip, DataTable, Tree, Accordion, TabView, Dropdown, MultiSelect, overlays, navigation and more
+- 45 components: Message, ProgressSpinner, Avatar, Divider, InputMask, InputOtp, Rating, AutoComplete, Password, DatePicker, SelectButton, ToggleButton, Slider, Tag, Chip, DataTable, Tree, Accordion, TabView, Dropdown, MultiSelect, overlays, navigation and more
 - [Mobile mode](#mobile-mode) for every component: bottom sheets, action sheets, stacked DataTable cards,
   full-screen search, touch targets and safe areas, switched with one `deviceMode` setting
 - [Server-side rendering](#server-side-rendering) with Declarative Shadow DOM, ready for Next.js, Nuxt,
@@ -303,7 +303,7 @@ for what this means for a pull request.
 
 ## Components
 
-`AutoComplete` · `Checkbox` · `Dropdown` · `InputSwitch` · `InputText` · `InputTextarea` · `InputNumber` · `Password` · `InputMask` · `InputOtp` ·
+`AutoComplete` · `Checkbox` · `Dropdown` · `InputSwitch` · `InputText` · `InputTextarea` · `InputNumber` · `Password` · `InputMask` · `InputOtp` · `Rating` ·
 `DatePicker` · `Listbox` · `MultiSelect` · `RadioButton` · `SelectButton` · `Slider` · `ToggleButton` ·
 `Button` · `VirtualScroller` · `Paginator` · `ConfirmDialog` · `Skeleton` · `ProgressBar` · `Accordion` ·
 `Tree` · `DataTable` · `TabView` · `Badge` · `Tag` · `Chip` · `RippleEffect` · `Dialog` · `Drawer` ·

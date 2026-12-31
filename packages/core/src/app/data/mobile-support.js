@@ -154,4 +154,5 @@ export const MOBILE_SUPPORT = [
   { tag: "any-divider", status: "supported", milestone: "1.1.0", issue: 423, sections: [] },
   { tag: "any-input-mask", status: "supported", milestone: "1.1.0", issue: 424, sections: [] },
   { tag: "any-input-otp", status: "supported", milestone: "1.1.0", issue: 425, sections: [] },
+  { tag: "any-rating", status: "supported", milestone: "1.1.0", issue: 426, sections: [] },
 ];

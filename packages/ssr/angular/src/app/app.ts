@@ -13,6 +13,7 @@ import {
   AnyPassword,
   AnyInputMask,
   AnyInputOtp,
+  AnyRating,
   AnyProgressBar,
   AnyProgressSpinner,
   AnyAvatar,
@@ -52,6 +53,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyPassword,
     AnyInputMask,
     AnyInputOtp,
+    AnyRating,
     AnyProgressBar,
     AnyProgressSpinner,
     AnyAvatar,
@@ -85,6 +87,7 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
         <any-password [toggleMask]="true" [feedback]="true" placeholder="Password"></any-password>
         <any-input-mask mask="(999) 999-9999" value="5551234567"></any-input-mask>
         <any-input-otp [length]="6" [integerOnly]="true" value="2468"></any-input-otp>
+        <any-rating [value]="3"></any-rating>
         <any-progress-bar [value]="60"></any-progress-bar>
         <any-progress-spinner ariaLabel="Loading on the server" [strokeWidth]="5"></any-progress-spinner>
         <any-avatar-group [max]="2" ariaLabel="Team">

@@ -15,6 +15,7 @@ import {
   AnyPassword,
   AnyInputMask,
   AnyInputOtp,
+  AnyRating,
   AnyProgressBar,
   AnyProgressSpinner,
   AnyAvatar,
@@ -55,6 +56,7 @@ const name = ref("Ada");
       <AnyPassword :toggle-mask="true" :feedback="true" placeholder="Password" />
       <AnyInputMask mask="(999) 999-9999" value="5551234567" />
       <AnyInputOtp :length="6" :integer-only="true" value="2468" />
+      <AnyRating :value="3" />
       <AnyProgressBar :value="60" />
       <AnyProgressSpinner aria-label="Loading on the server" :stroke-width="5" />
       <AnyAvatarGroup :max="2" aria-label="Team">

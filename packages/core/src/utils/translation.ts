@@ -18,4 +18,6 @@ export interface Translation {
   moreItems?: string;
   /** InputOtp: the accessible label of a cell; `{0}` is its position and `{1}` the length. */
   otpCharacter?: string;
+  /** Rating: the accessible label of a star; `{0}` is its value and `{1}` the number of stars. */
+  ratingStar?: string;
 }
