@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   Component,
   Element,
   Event,
@@ -20,6 +21,7 @@ import {
 } from "../../utils/device-mode";
 import type { AnyTreePassThroughOptions } from "./tree-pt";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 export interface TreeNode {
   key?: string | number;
@@ -50,6 +52,12 @@ export class Tree {
   /** The nodes to show; a node's `children` are shown when it is expanded. */
   @Prop() nodes: TreeNode[] = [];
 
+  /** Reads `nodes` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("nodes")
+  protected nodesFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
+
   /** Selection: one node (`single`) or several (`multiple`); none when unset. */
   @Prop() selectionMode: "single" | "multiple" = null;
 
@@ -59,8 +67,20 @@ export class Tree {
   /** Keys (`key`, or `label` without one) of the expanded nodes. */
   @Prop({ mutable: true }) expandedKeys: any[] = [];
 
+  /** Reads `expandedKeys` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("expandedKeys")
+  protected expandedKeysFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
+
   /** Keys of the selected nodes. */
   @Prop({ mutable: true }) selectedKeys: any[] = [];
+
+  /** Reads `selectedKeys` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("selectedKeys")
+  protected selectedKeysFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /** Disables the whole tree: nothing expands, collapses or gets selected. */
   @Prop() disabled: boolean = false;

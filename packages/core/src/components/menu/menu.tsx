@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   Component,
   Element,
   Event,
@@ -32,6 +33,7 @@ import {
 } from "../../utils/menu-model";
 import type { MenuItem, MenuItemCommandEvent } from "../../utils/menu-model";
 import type { AnyMenuPassThroughOptions } from "./menu-pt";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /**
  * Menu displays a vertical or horizontal list of commands and nested submenus.
@@ -64,6 +66,12 @@ export class AnyMenu {
    * Menu items. Items can contain nested `items` for submenus.
    */
   @Prop() items: MenuItem[] = [];
+
+  /** Reads `items` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("items")
+  protected itemsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /**
    * Root menu orientation; submenus always open vertically.

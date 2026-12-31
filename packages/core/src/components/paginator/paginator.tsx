@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   Component,
   Element,
   Event,
@@ -21,6 +22,7 @@ import {
 } from "../../utils/device-mode";
 import type { AnyPaginatorPassThroughOptions } from "./paginator-pt";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /** Sections of the mobile rows-per-page sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -79,6 +81,12 @@ export class Paginator {
 
   /** Available rows-per-page values. */
   @Prop() rowsPerPageOptions: number[] = [10, 20, 50];
+
+  /** Reads `rowsPerPageOptions` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("rowsPerPageOptions")
+  protected rowsPerPageOptionsFromAttribute(value: string) {
+    return parseJsonAttribute(value, [10, 20, 50]);
+  }
 
   /** Shows the rows-per-page selector. */
   @Prop() showRowsPerPage: boolean = true;

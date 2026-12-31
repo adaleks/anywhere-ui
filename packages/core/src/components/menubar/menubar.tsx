@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   Component,
   Element,
   Event,
@@ -20,6 +21,7 @@ import {
 import type { MenuItem, MenuItemCommandEvent } from "../../utils/menu-model";
 import type { AnyMenubarPassThroughOptions } from "./menubar-pt";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /** Sections of the mobile bottom sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -46,6 +48,12 @@ export class AnyMenubar {
    * Menu items. Items can contain nested `items` for submenus.
    */
   @Prop() items: MenuItem[] = [];
+
+  /** Reads `items` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("items")
+  protected itemsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /**
    * Inline style of the menu.

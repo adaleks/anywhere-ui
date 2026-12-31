@@ -5,11 +5,15 @@
 //   name. Vue's server renderer writes the props of a custom element under their own names
 //   (`helperText="…"`), which HTML reads as `helpertext`, an attribute no component knows;
 //   the renderer renames them to the component's attributes (`helper-text`).
+// - `JSON_ATTRIBUTES`: per component, the attributes of its object and array props that read
+//   JSON (#339, `scripts/ssr-json-props.mjs`): the renderer keeps the JSON the wrappers write
+//   for them (`ssr-prop.ts`) and drops it for every other object.
 // - `LIGHT_DOM_TAGS`: the components without shadow DOM. They render into their light DOM,
 //   so Vue cannot hydrate one that has children of its own (see the renderer).
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isJsonProp } from "../../../scripts/ssr-json-props.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const docs = JSON.parse(readFileSync(join(root, "../core/src/doc/docs.json"), "utf8"));
@@ -27,6 +31,12 @@ for (const component of components) {
     attributes.set(key, prop.attr);
   }
 }
+const jsonAttributes = Object.fromEntries(
+  components
+    .map((component) => [component.tag, component.props.filter(isJsonProp).map((prop) => prop.attr).sort()])
+    .filter(([, names]) => names.length)
+    .sort(([a], [b]) => a.localeCompare(b))
+);
 const lightDomTags = components
   .filter((component) => component.encapsulation !== "shadow")
   .map((component) => component.tag)
@@ -39,6 +49,7 @@ writeFileSync(
     `export const SSR_ATTRIBUTES: Record<string, string> = {\n` +
     entries.map(([key, attr]) => `  ${key}: "${attr}",\n`).join("") +
     `};\n\n` +
+    `export const JSON_ATTRIBUTES: Record<string, string[]> = ${JSON.stringify(jsonAttributes)};\n\n` +
     `export const LIGHT_DOM_TAGS: string[] = ${JSON.stringify(lightDomTags)};\n`
 );
 console.log(`ssr-metadata: ${entries.length} attributes, ${lightDomTags.length} light DOM components`);

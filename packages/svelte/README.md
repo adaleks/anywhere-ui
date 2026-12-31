@@ -119,7 +119,8 @@ and the [Tailwind CSS page](https://adaleks.github.io/anywhere-ui-showcase-produ
 ## Server-side rendering (SvelteKit)
 
 The wrappers render on the server: their string, number and boolean props are written as the
-components' attributes. Add the `handle` hook from `@anywhere-ui/svelte/kit` and every component in
+components' attributes, and the object and array props that hold a component's data (`options`,
+`items`, `nodes`, a DataTable's `value` and `columns`) as JSON attributes. Add the `handle` hook from `@anywhere-ui/svelte/kit` and every component in
 the page SvelteKit renders comes out with its markup and styles as Declarative Shadow DOM
 (`@anywhere-ui/core/hydrate`), so the page looks right before any JavaScript runs; the components
 hydrate in the browser.
@@ -153,8 +154,8 @@ server):
 
 Another server can pass a rendered page through `renderAnywhereUI(html)` from the same entry.
 
-- Object and array props (`options`, `items`, the `value` of a DataTable) reach the components when
-  they hydrate in the browser; overlays and modals render closed on the server.
+- Other objects (`pt`, `anyStyle`) and functions (`rowClass`, a menu item's `command`) reach the
+  components when they hydrate in the browser; overlays and modals render closed on the server.
 - `AnyVirtualScroller` has no shadow DOM and renders its rows into its light DOM, around the item
   template it gets as a child, which Svelte cannot hydrate: it would render the whole page again.
   Render it in the browser only; the hook logs an `[anywhere-ui]` warning otherwise. Every other

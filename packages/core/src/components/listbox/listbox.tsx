@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   AttachInternals,
   Component,
   Prop,
@@ -40,6 +41,7 @@ import {
 } from "../../utils/device-mode";
 import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 const parseValue = (value: any) => {
   if (value == null) {
@@ -124,6 +126,12 @@ export class AnyListbox {
    * An array of objects to display as the available options.
    */
   @Prop() options: any[] = null;
+
+  /** Reads `options` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("options")
+  protected optionsFromAttribute(value: string) {
+    return parseJsonAttribute(value, null);
+  }
 
   /**
    * Name of the label field of an option.

@@ -292,6 +292,9 @@ export const config: Config = {
             // they use and no lazy loader runs.
             includeImportCustomElements: true,
             customElementsDir: "dist/components",
+            // the wrappers' server render writes the props through `ssrProp()`, so the
+            // object and array props that read JSON reach the server render (#339)
+            ssrPropModule: "./ssr-prop",
           }),
           reactOutputTarget({
             outDir: "../react/src",

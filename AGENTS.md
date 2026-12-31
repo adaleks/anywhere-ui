@@ -407,6 +407,17 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   form input), and keep every `dist/components` module importable in plain Node (load a library
   that touches `document` at import time with a dynamic `import()` in browser-only code, as
   VirtualScroller does with Clusterize.js). `npm run test:ssr` guards all of this.
+  The hydrate module only sees attributes, so an object or array prop that holds the data a
+  component renders (`options`, `items`, `nodes`, a DataTable's `value`) reads JSON from its
+  attribute (#339): `@AttrDeserialize("<prop>")` returning `parseJsonAttribute(value, <default>)`
+  from `utils/json-attribute.ts`. That gives the prop an attribute in `docs.json`, which
+  `scripts/ssr-json-props.mjs` (`isJsonProp()`) reads, and the bindings' server integrations then
+  write the prop's value as JSON (React's server wrappers set it as a property before the render).
+  A new one needs a sample in `JSON_SAMPLES` of `scripts/test-ssr.mjs`, which fails otherwise. A
+  component must also take such a prop after the others: a framework sets the props only once the
+  element started (React after hydration), so watch it (`@Watch("options")` next to `value`, as
+  Dropdown and MultiSelect do) and never assume it is set in `componentWillLoad`. Functions,
+  elements and dates stay browser-only.
 - **Form controls are form-associated**: `formAssociated: true`, `@AttachInternals() internals`,
   and `setFormValue(this.internals, name, value, disabled)` from `utils/helpers` in `render()`; the
   entry is submitted under the `name` prop and left out while disabled. Specs read it with
@@ -493,7 +504,11 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   deprecated, needs Vue's runtime compiler and still made Vue report hydration mismatches. Vue's
   server renderer writes camelCase props as lowercase attributes (`helpertext`), so the plugin renames
   them from `src/ssr-metadata.ts` (git-ignored, generated from `docs.json` by
-  `packages/vue/scripts/ssr-metadata.mjs` on every Vue build). Vue compares every child while
+  `packages/vue/scripts/ssr-metadata.mjs` on every Vue build). Vue's server renderer drops objects,
+  so `vueOutputTarget` gets `ssrPropModule: "./ssr-prop"` (#339): the wrappers write every prop
+  Stencil does not read as a plain attribute through `src/ssr-prop.ts`, which marks an object as
+  JSON, and the renderer keeps it for the props in `JSON_ATTRIBUTES` (`ssr-metadata.ts`) and drops
+  it for any other (`pt`). Vue compares every child while
   hydrating, so a component without shadow DOM (only VirtualScroller since #340) only
   server-renders without children; with children it goes in `<ClientOnly>` and the plugin logs an
   `[anywhere-ui]` warning otherwise (`test:ssr:apps` fails on it). The smoke apps render an
@@ -519,9 +534,12 @@ The generated wrapper APIs depend on the installed output-target versions, so ke
   `dist/types` path from a `.d.ts` file, which core's `exports` map lists).
 - Svelte SSR (`packages/svelte`, hand-written wrappers): `internal/AnyElement.svelte` sets props as
   properties in effects, which never run on the server, so in the server render it writes the string,
-  number and boolean props as attributes (names from `src/lib/internal/ssr-metadata.ts`, git-ignored,
-  generated from `docs.json` by `scripts/ssr-metadata.mjs` on every build; a false HTML boolean
-  attribute such as `disabled` is left out, because Svelte would write it as present).
+  number and boolean props as attributes and the JSON props (#339, `JSON_PROPS`) as JSON (names from
+  `src/lib/internal/ssr-metadata.ts`, git-ignored, generated from `docs.json` by
+  `scripts/ssr-metadata.mjs` on every build; a false HTML boolean attribute such as `disabled` is
+  left out, because Svelte would write it as present). Angular's
+  `provideAnywhereUIServerRendering()` writes them the same way (`JSON_PROPS` of its
+  `ssr/ssr-metadata.ts`).
   `@anywhere-ui/svelte/kit` (`src/lib/kit.ts`) has the `handleAnywhereUI` hook, which passes the page
   SvelteKit rendered through the hydrate module, and `renderAnywhereUI(html)`. Svelte has the same
   limit as Vue and Angular, but worse: in production a failed hydration silently renders the whole

@@ -214,8 +214,8 @@ export default function Page() {
 Client components (`"use client"`) import from `@anywhere-ui/react/next` as well and use state and
 events as usual (`onAOnClick`, `onValueChange`).
 
-- The server only sees attributes: object and array props (`options`, `items`) are applied when the
-  component hydrates.
+- Object and array props (`options`, `items`, a DataTable's `value` and `columns`) reach the server
+  render: the server wrappers set them on the element before it renders, so it draws their data.
 - Overlays and modals render closed on the server and open in the browser.
 - VirtualScroller renders in the browser after hydration (it builds its rows around the children
   you pass). Every other component hydrates with the children you pass, such as an icon in

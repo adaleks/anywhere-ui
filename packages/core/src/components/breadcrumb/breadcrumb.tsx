@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   Component,
   Element,
   Event,
@@ -27,6 +28,7 @@ import {
 } from "../../utils/device-mode";
 import type { AnyBreadcrumbPassThroughOptions } from "./breadcrumb-pt";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /** Sections of the mobile sheet with the hidden items, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -62,6 +64,12 @@ export class AnyBreadcrumb {
    * Breadcrumb items.
    */
   @Prop() items: MenuItem[] = [];
+
+  /** Reads `items` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("items")
+  protected itemsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /**
    * Separator between items.

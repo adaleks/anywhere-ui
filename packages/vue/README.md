@@ -157,8 +157,10 @@ runs; in the browser the wrappers hydrate it, with `v-model` and events as usual
 Vue compiler that plain `<any-*>` tags are custom elements. The client bundle does not include the
 hydrate module.
 
-- The server only sees attributes: object and array props (`options`, `items`) are applied when the
-  component hydrates.
+- The object and array props that hold a component's data (`options`, `items`, `nodes`, a
+  DataTable's `value` and `columns`) are written as JSON attributes, which the server render reads,
+  so it draws the data. Other objects (`pt`, `anyStyle`) and functions (`rowClass`, a menu item's
+  `command`) are applied when the component hydrates.
 - Overlays and modals render closed on the server and open in the browser.
 - VirtualScroller has no shadow DOM: it renders its rows around its item template in the light DOM,
   which Vue cannot hydrate, so put it in `<ClientOnly>`. The server logs an `[anywhere-ui]` warning

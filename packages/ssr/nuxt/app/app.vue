@@ -8,7 +8,9 @@ import {
   AnyBadge,
   AnyButton,
   AnyCheckbox,
+  AnyDataTable,
   AnyDatePicker,
+  AnyDropdown,
   AnyInputNumber,
   AnyInputText,
   AnyInputTextarea,
@@ -32,6 +34,19 @@ import {
 } from "@anywhere-ui/vue";
 
 const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 1}` }));
+// object and array props reach the server render as JSON attributes (#339)
+const CITIES = [
+  { label: "New York", value: "NY" },
+  { label: "Rome", value: "RM" },
+];
+const COLUMNS = [
+  { field: "name", header: "Name" },
+  { field: "city", header: "City" },
+];
+const PEOPLE = [
+  { name: "Ada", city: "London" },
+  { name: "Grace", city: "Arlington" },
+];
 
 const count = ref(0);
 const name = ref("Ada");
@@ -78,6 +93,8 @@ const name = ref("Ada");
         <AnyTabPanel header="Two">Second tab</AnyTabPanel>
       </AnyTabView>
       <AnyDatePicker :inline="true" placeholder="Date" />
+      <AnyDropdown :options="CITIES" value="RM" placeholder="City" />
+      <AnyDataTable :columns="COLUMNS" :value="PEOPLE" />
     </section>
     <section data-ssr="interactive">
       <AnyButton id="increment" :label="`Clicked ${count}`" @a-on-click="count++" />

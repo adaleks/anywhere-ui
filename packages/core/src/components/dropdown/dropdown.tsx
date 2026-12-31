@@ -1,6 +1,7 @@
 // import Iconify from '@iconify/iconify';
 import {
   AttachInternals,
+  AttrDeserialize,
   Component,
   Prop,
   State,
@@ -18,6 +19,7 @@ import Iconify from "@iconify/iconify";
 import { loadIcons } from "../../utils/load-icons";
 import { findAndReplaceInnerHtml, get } from "../../utils/utils";
 import { setFormValue } from "../../utils/helpers";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 import { config } from "../../global/config";
 import {
   classNames,
@@ -116,6 +118,12 @@ export class AnyDropdown {
    * An array of objects to display as the available options.
    */
   @Prop() options: any[] = null;
+
+  /** Reads `options` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("options")
+  protected optionsFromAttribute(value: string) {
+    return parseJsonAttribute(value, null);
+  }
 
   /**
    * Name of the label field of an option
@@ -327,13 +335,17 @@ export class AnyDropdown {
    */
   @Event() aOnClick?: EventEmitter<MouseEvent>;
 
+  // the options can arrive after the value: a framework sets its props once the element
+  // started (React after hydration), so the label follows either of them
+  @Watch("options")
   @Watch("value")
   valueChanged() {
-    // console.debug("The new value of DropDown is: ", newValue, oldValue);
-    if (this.options) {
+    if (Array.isArray(this.options)) {
       this.selectedItem = this.options.find((x) =>
         isEqual(x.value, this.value)
       );
+      // before the first render there is no label to update yet
+      if (!this.element.shadowRoot?.querySelector(".any-dropdown-label")) return;
       if (this.selectedItem && this.showClear) {
         const dropdownClearElement = this.element.shadowRoot.querySelector(
           ".any-dropdown-clear-icon"
@@ -478,7 +490,7 @@ export class AnyDropdown {
     );
 
     this.loadIcons();
-    if (this.value) {
+    if (this.value && Array.isArray(this.options)) {
       this.selectedItem = this.options.find((x) =>
         isEqual(x.value, this.value)
       );
