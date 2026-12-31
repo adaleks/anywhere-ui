@@ -70,8 +70,8 @@ const itemHtml = (change) => `
     </li>`;
 
 /** The changes of a route under its header, grouped by version (newest first), or "". */
-export const pageChangesHtml = (path, released = releasedVersion()) => {
-  const changes = changesFor(path, released);
+export const pageChangesHtml = (path, released = releasedVersion(), all = ALL_CHANGES) => {
+  const changes = changesFor(path, released, all);
   if (!changes.length) return "";
   const versions = [...new Set(changes.map((change) => change.version))].sort(compareVersions);
   return `
@@ -109,8 +109,8 @@ export const renderPageChanges = (root, path, released = releasedVersion()) => {
  * The deprecations and breaking changes of a release for the release notes, grouped by
  * page. `version` null is the next release: the changes newer than `latestReleased`.
  */
-export const releaseApiChangesHtml = (version, latestReleased) => {
-  const changes = ALL_CHANGES.filter(
+export const releaseApiChangesHtml = (version, latestReleased, all = ALL_CHANGES) => {
+  const changes = all.filter(
     (change) =>
       (change.type === "breaking" || change.type === "deprecated") &&
       (version ? change.version === version : !latestReleased || isUpcoming(change.version, latestReleased))

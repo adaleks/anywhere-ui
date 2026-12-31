@@ -36,6 +36,9 @@ export class AppDocSectionNav {
   }
 
   initScrollListener() {
+    // the timer can outlive the page: a route change within 500ms replaced it, and the new
+    // page's hash would scroll that page instead (the migration guide jumped back to the top)
+    if (!this.element.isConnected) return;
     this.activeId = this.getCurrentHash();
     this.scrollToLabelById(this.activeId);
   }
@@ -159,6 +162,8 @@ export class AppDocSectionNav {
 
   disconnectedCallback() {
     window.removeEventListener("scroll", this.scrollListener, true);
+    clearTimeout(this.scrollInitTimer);
+    clearTimeout(this.scrollEndTimer);
   }
 
   render() {

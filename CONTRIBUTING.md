@@ -28,10 +28,16 @@ From 1.0.0 the public API follows semantic versioning; the root README's
 - **Renaming something** in a minor release is a deprecation: add the new name, keep the old one
   working next to it (a member forwards to the new one, an event is emitted under both names, a part
   is rendered under both), mark the old one `@deprecated` with the replacement, list the rename in
-  `packages/core/src/app/data/deprecated-api.js` and run `npm run build:migrate-rules`, so the
-  release notes, the component page, the migration guide and `npx @anywhere-ui/migrate` pick it up.
-  The next major release removes the old name and lists the removal as a breaking change.
-- `npm run audit:api` checks the naming conventions and that a removed name does not come back; the
+  the set of that minor in `packages/core/src/app/data/deprecated-api.js` (add the set,
+  `{ deprecatedIn: "1.2.0", removedIn: "2.0.0", issues: { … }, members: { … } }`, when the minor
+  has none yet) and run `npm run build:migrate-rules`, so the release notes, the component page,
+  the migration guide ("Deprecated since 1.0") and `npx @anywhere-ui/migrate` pick it up. Add the
+  old name to a codemod fixture (`packages/migrate/test/fixtures`) and, for the first rename of a
+  minor, a migration for it in `packages/angular/projects/anywhere-ui/schematics/migration.json`.
+  The next major release removes the old name and adds `removalIssue` to the set, which lists the
+  removal as a breaking change.
+- `npm run audit:api` checks the naming conventions, that every `@deprecated` name is listed in a
+  set and keeps working until its major, and that a removed name does not come back; the
   release notes and the changelog are generated from the issues of the release's milestone, so give
   every user-visible change an issue, and refresh the `## [Unreleased]` section of `CHANGELOG.md`
   in the pull request (`GITHUB_TOKEN=$(gh auth token) npm run changelog:unreleased -- --closes <issue>`):

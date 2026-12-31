@@ -1,5 +1,5 @@
 // Guardrail for the @anywhere-ui/migrate codemod (#410):
-// - its rules (packages/migrate/src/rules.js) follow deprecated-api.js;
+// - its rules (packages/migrate/src/rules.js) follow the sets of deprecated-api.js (#419);
 // - every rename has a fixture case that the codemod rewrites or, for a name too generic to
 //   rewrite in script code, reports;
 // - every fixture has its expected output and reports;
@@ -20,7 +20,9 @@ const rules = spawnSync(process.execPath, ["scripts/build-migrate-rules.mjs", "-
 if (rules.status !== 0) problems.push((rules.stderr || rules.stdout).trim());
 
 const { RENAMES, migrateSource } = await import("../packages/migrate/src/index.js");
-const { REMOVED_IN } = await import("./deprecated-api.mjs");
+const { DEPRECATION_SETS, isRemoved } = await import("./deprecated-api.mjs");
+// the majors that removed the names of a set
+const REMOVALS = DEPRECATION_SETS.filter(isRemoved).map((set) => set.removedIn);
 const fixtures = "packages/migrate/test/fixtures";
 const befores = readdirSync(join(root, fixtures)).filter((name) => name.includes(".before."));
 const seen = new Set();
@@ -77,14 +79,15 @@ if (!migrations || !existsSync(join(root, library, migrations))) {
   for (const [id, schematic] of Object.entries(json(join(library, migrations)).schematics)) {
     const [file, name] = schematic.factory.split("#");
     if (typeof require(file)[name] !== "function") problems.push(`${migrations} ${id}: ${schematic.factory} exports no factory`);
-    if (!RENAMES.some((rename) => rename.version === schematic.version) && schematic.version !== REMOVED_IN) {
+    if (!RENAMES.some((rename) => rename.version === schematic.version) && !REMOVALS.includes(schematic.version)) {
       problems.push(`${migrations} ${id}: no codemod rules for version ${schematic.version}`);
     }
   }
-  // a release with rules needs a migration, so `ng update` crosses it, and so does the release
-  // that removed the names (an app on the release that deprecated them updates past it)
+  // a release with rules (a set's minor) needs a migration, so `ng update` crosses it, and so
+  // does the major that removed a set's names (an app on the minor that deprecated them
+  // updates past it)
   const versions = new Set(Object.values(json(join(library, migrations)).schematics).map((schematic) => schematic.version));
-  for (const version of new Set([...RENAMES.map((rename) => rename.version), REMOVED_IN])) {
+  for (const version of new Set([...RENAMES.map((rename) => rename.version), ...REMOVALS])) {
     if (!versions.has(version)) problems.push(`${migrations}: add a migration for ${version}, which has codemod rules or removes renamed names`);
   }
 }

@@ -296,8 +296,10 @@ the design; restyle through parts, `pt` and tokens rather than inner selectors).
 **Deprecations:** a minor release can deprecate a public name. The old name keeps working next to
 its replacement until the next major release removes it; it is marked `@deprecated` in the types,
 listed under "Deprecations and breaking changes" in the
-[release notes](https://adaleks.github.io/anywhere-ui-showcase-production/release-notes) and on its
-component page, and `npx @anywhere-ui/migrate` (or `ng update @anywhere-ui/angular`) renames it. A
+[release notes](https://adaleks.github.io/anywhere-ui-showcase-production/release-notes), on its
+component page and under "Deprecated since 1.0" in the
+[migration guide](https://adaleks.github.io/anywhere-ui-showcase-production/migration#deprecations),
+and `npx @anywhere-ui/migrate` (or `ng update @anywhere-ui/angular`) renames it. A
 major release then lists the removal as a breaking change. See [CONTRIBUTING.md](CONTRIBUTING.md#versioning-and-the-public-api)
 for what this means for a pull request.
 

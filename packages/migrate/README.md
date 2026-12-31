@@ -74,6 +74,10 @@ import { migrateSource } from "@anywhere-ui/migrate";
 const { code, changes, reports } = migrateSource(source, "src/app/orders.component.html");
 ```
 
+`migrateSource()` uses the published rules. `compileRules(releases)` builds the rules from a list in
+the shape of `RELEASES` (`src/rules.js`), and `migrateSource(source, file, rules)` applies them
+instead.
+
 ## License
 
 MIT

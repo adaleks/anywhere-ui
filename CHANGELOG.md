@@ -5,6 +5,7 @@
 
  **Implemented New Features and Enhancements:**
 
+- Tooling for deprecations after 1.0 [#419](https://github.com/adaleks/anywhere-ui/issues/419)
 - Message component [#420](https://github.com/adaleks/anywhere-ui/issues/420)
 - ProgressSpinner component [#421](https://github.com/adaleks/anywhere-ui/issues/421)
 - Avatar and AvatarGroup components [#422](https://github.com/adaleks/anywhere-ui/issues/422)
