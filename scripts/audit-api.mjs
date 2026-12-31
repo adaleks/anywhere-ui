@@ -12,13 +12,15 @@
 // renames or removes a member, delete its KNOWN entries in the same PR.
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
-import { DEPRECATED_EVENTS, DEPRECATED_MEMBERS, DEPRECATED_PARTS } from "./deprecated-api.mjs";
+import { activeRename, deprecationProblems } from "./deprecated-api.mjs";
 
 const docs = JSON.parse(readFileSync("packages/core/src/doc/docs.json", "utf8"));
 const components = docs.components.filter((component) => component.tag.startsWith("any-"));
 const short = (component) => component.tag.slice(4);
 const source = (component) => readFileSync(`packages/core/${component.filePath.replace(/^\.\//, "")}`, "utf8");
 const hasProp = (component, name) => component.props.some((prop) => prop.name === name);
+/** A name a deprecation set lists and has not removed yet: the old name keeps it until the major. */
+const deprecated = (kind, component, name) => Boolean(activeRename(kind, short(component), name));
 
 // ------------------------------------------------------------------ conventions
 
@@ -156,27 +158,20 @@ for (const component of components) {
   }
 
   for (const member of [...component.props.map((prop) => prop.name), ...component.methods.map((method) => method.name)]) {
-    if (/^aria[A-Z]/.test(member)) continue;
+    if (/^aria[A-Z]/.test(member) || deprecated("members", component, member)) continue;
     if (HOST_MEMBERS.has(member)) report("host-members", `${name}.${member}`, "shadows a member of the host element");
     if (/^on[A-Z]/.test(member)) report("host-members", `${name}.${member}`, "starts with on (read as an event listener by the React wrappers)");
   }
 
-  // 1.0.0 removed the names 0.13.0 deprecated (#386) and freezes the API: nothing is
-  // deprecated, and a renamed member, event or part does not come back
-  for (const member of [...component.props, ...component.methods, ...component.events]) {
-    const label = member.event ?? member.name;
-    if (member.deprecation !== undefined) report("deprecated", `${name}.${label}`, "@deprecated: the 1.0 API has no deprecated names; remove it or keep it undeprecated");
-  }
-  const renamed = DEPRECATED_MEMBERS[name] ?? {};
-  for (const member of [...component.props, ...component.methods]) {
-    if (renamed[member.name]) report("removed", `${name}.${member.name}`, `removed in 1.0.0 (#386): use ${renamed[member.name]}`);
-  }
-
+  // a deprecated name (deprecated-api.js, #419) keeps its old spelling until the major removes
+  // it, so the naming rules skip it; deprecationProblems() below checks the deprecations
   for (const prop of component.props) {
+    if (deprecated("members", component, prop.name)) continue;
     if (SYNONYMS[prop.name]) report("synonyms", `${name}.${prop.name}`, `use ${SYNONYMS[prop.name]}, as the other components do`);
   }
 
   for (const method of component.methods) {
+    if (deprecated("members", component, method.name)) continue;
     if (SURFACE_VERBS.includes(method.name) && name !== "toast") {
       report("surface-verbs", `${name}.${method.name}`, "open / close / toggle a surface (toast.show() adds a message)");
     }
@@ -189,9 +184,7 @@ for (const component of components) {
   }
 
   for (const event of component.events) {
-    const replacement = DEPRECATED_EVENTS[name]?.[event.event];
-    if (replacement) report("removed", `${name}.${event.event}`, `removed in 1.0.0 (#386): emit ${replacement}`);
-    else if (!EVENT_NAME.test(event.event)) report("event-names", `${name}.${event.event}`, "event outside the convention (#381)");
+    if (!deprecated("events", component, event.event) && !EVENT_NAME.test(event.event)) report("event-names", `${name}.${event.event}`, "event outside the convention (#381)");
     // a typed detail; `any` only where it mirrors a `value` prop that is `any` itself
     const mirrorsValue = event.event === "valueChange" && component.props.some((prop) => prop.name === "value" && prop.type === "any");
     if (/^any$/.test(event.detail.trim()) && !mirrorsValue) report("event-detail", `${name}.${event.event}`, "detail typed as any: export an interface for it");
@@ -201,27 +194,21 @@ for (const component of components) {
   }
 
   for (const part of component.parts) {
-    const replacement = DEPRECATED_PARTS[name]?.[part.name];
-    if (replacement) report("removed", `${name}::${part.name}`, `removed in 1.0.0 (#386): use ${replacement}`);
-    else if (!PART_NAME.test(part.name)) report("part-names", `${name}::${part.name}`, "part outside the Pass Through naming (#382)");
+    if (!deprecated("parts", component, part.name) && !PART_NAME.test(part.name)) report("part-names", `${name}::${part.name}`, "part outside the Pass Through naming (#382)");
   }
 }
 
-// the renames stay listed (the migration guide and the codemod read them): each names a
-// component that has the new name
-const hasMember = (component, member) => hasProp(component, member) || component.methods.some((method) => method.name === member);
-const listed = [
-  ["DEPRECATED_MEMBERS", DEPRECATED_MEMBERS, (component, member) => hasMember(component, member), "member"],
-  ["DEPRECATED_EVENTS", DEPRECATED_EVENTS, (component, event) => component.events.some((other) => other.event === event), "event"],
-  ["DEPRECATED_PARTS", DEPRECATED_PARTS, (component, part) => component.parts.some((other) => other.name === part), "part"],
-];
-for (const [list, renames, has, kind] of listed) {
-  for (const [name, entries] of Object.entries(renames)) {
-    const component = components.find((candidate) => short(candidate) === name);
-    for (const [old, now] of Object.entries(entries)) {
-      if (!component || !has(component, now)) report("rename-target", `${name}.${old}`, `${list} renames it to the ${kind} ${now}, which the component does not have`);
-    }
-  }
+// Deprecations (#419): the sets of deprecated-api.js are sound, a `@deprecated` name is listed
+// in a set that is not removed yet, which keeps it working and marked until its major, a
+// removed name does not come back and every rename names a member, event or part the
+// component has (the migration guide and the codemod read them).
+const coreVersion = JSON.parse(readFileSync("packages/core/package.json", "utf8")).version;
+for (const problem of deprecationProblems(
+  components.map((component) => ({ ...component, name: short(component) })),
+  undefined,
+  coreVersion
+)) {
+  report(problem.rule, problem.where, problem.message);
 }
 
 // containComponentEvents() (utils/events.ts) stops the events of the any-* components a

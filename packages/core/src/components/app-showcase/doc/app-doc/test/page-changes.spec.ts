@@ -57,7 +57,8 @@ describe("page changes", () => {
     const listed = new Set(
       DEPRECATION_CHANGES.flatMap((change: any) => change.names.map((name: any) => `${change.path} ${name.from}>${name.to}`))
     );
-    for (const names of [deprecated.DEPRECATED_EVENTS, deprecated.DEPRECATED_PARTS, deprecated.DEPRECATED_MEMBERS]) {
+    const set = deprecated.guideSet();
+    for (const names of [set.events, set.parts, set.members]) {
       for (const [component, renames] of Object.entries(names as Record<string, Record<string, string>>)) {
         for (const [from, to] of Object.entries(renames)) {
           expect(listed.has(`${componentRoute(component)} ${from}>${to}`), `${component} ${from}`).toBe(true);
@@ -65,7 +66,7 @@ describe("page changes", () => {
       }
     }
     expect(componentRoute("input-textarea")).toBe("/textarea");
-    expect(DEPRECATION_CHANGES.every((change: any) => change.version === deprecated.DEPRECATED_SINCE)).toBe(true);
+    expect(DEPRECATION_CHANGES.every((change: any) => change.version === set.deprecatedIn)).toBe(true);
   });
 
   it("lists the removal of every renamed name in 1.0.0 as a breaking change (#386)", () => {
@@ -78,8 +79,8 @@ describe("page changes", () => {
         anchor: deprecation.anchor,
         names: deprecation.names,
         type: "breaking",
-        version: deprecated.REMOVED_IN,
-        issue: deprecated.REMOVAL_ISSUE,
+        version: deprecated.guideSet().removedIn,
+        issue: deprecated.guideSet().removalIssue,
       });
     }
     expect(REMOVAL_CHANGES.find((change: any) => change.path === "/input-switch").text).toBe(

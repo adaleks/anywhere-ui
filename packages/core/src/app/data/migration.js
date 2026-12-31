@@ -1,28 +1,22 @@
-// The "Migrating to 1.0" guide (/migration, #384). Its rename tables come from
-// deprecated-api.js, the names 0.13.0 deprecated and 1.0.0 removed (#386),
-// so the guide lists every rename the audits know of and cannot miss one. This file only adds
+// The "Migrating to 1.0" guide (/migration, #384). Its rename tables come from the sets of
+// deprecated-api.js (#419): the main tables list the names 0.13.0 deprecated and 1.0.0
+// removed (#386), and "Deprecated since 1.0" lists the sets of the 1.x minors. The guide
+// therefore lists every rename the audits know of and cannot miss one. This file only adds
 // what a table cannot derive: a note on a rename whose replacement behaves a little
 // differently. `npm run audit:showcase` checks that every note belongs to a listed rename and
-// that the core README's tables list every rename too.
+// that the core README's tables list every rename of the 1.0 set too.
 
-import {
-  DEPRECATED_EVENTS,
-  DEPRECATED_MEMBERS,
-  DEPRECATED_PARTS,
-  DEPRECATED_SINCE,
-  DEPRECATION_ISSUES,
-  REMOVED_IN,
-} from "./deprecated-api.js";
+import { DEPRECATION_SETS, RENAME_KIND_IDS, guideSet, setAnchor, setRenames } from "./deprecated-api.js";
 
-/** The release that removes the deprecated names and makes `deviceMode: "auto"` the default. */
-export const MIGRATION_TARGET = REMOVED_IN;
-export const MIGRATION_SINCE = DEPRECATED_SINCE;
+/** The release that removes the guide's names and makes `deviceMode: "auto"` the default. */
+export const MIGRATION_TARGET = guideSet().removedIn;
+export const MIGRATION_SINCE = guideSet().deprecatedIn;
 
-/** The kinds of rename, in the order of the guide; `id` is the section's anchor. */
+/** The kinds of rename, in the order of the guide; `id` is the section's anchor in the guide set. */
 export const RENAME_KINDS = [
-  { id: "events", names: DEPRECATED_EVENTS, issue: DEPRECATION_ISSUES.events, title: "Events" },
-  { id: "parts", names: DEPRECATED_PARTS, issue: DEPRECATION_ISSUES.parts, title: "CSS parts" },
-  { id: "members", names: DEPRECATED_MEMBERS, issue: DEPRECATION_ISSUES.members, title: "Props and methods" },
+  { id: "events", title: "Events" },
+  { id: "parts", title: "CSS parts" },
+  { id: "members", title: "Props and methods" },
 ];
 
 /** Notes on single renames, per kind, keyed `<component folder>.<old name>`. */
@@ -51,9 +45,12 @@ export const MEMBER_METHODS = new Set([
   "hide", "inputFocus", "open", "setFocus", "setListFocus", "show",
 ]);
 
-/** Every rename as a row: `{ kind, component, from, to, note }`, components in alphabetical order. */
-export const migrationRenames = (kind) => {
-  const { names } = RENAME_KINDS.find((candidate) => candidate.id === kind);
+/**
+ * Every rename of a kind in a set (the guide's by default) as a row: `{ kind, component, from,
+ * to, note }`, components in alphabetical order.
+ */
+export const migrationRenames = (kind, set = guideSet()) => {
+  const names = setRenames(set, kind);
   return Object.keys(names)
     .sort()
     .flatMap((component) =>
@@ -66,6 +63,49 @@ export const migrationRenames = (kind) => {
       }))
     );
 };
+
+/** Sorted copies, so the codemod's rules do not change with the order of the source objects. */
+const sorted = (value) =>
+  value && typeof value === "object" && !Array.isArray(value)
+    ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, sorted(value[key])]))
+    : value;
+
+/**
+ * The rules of the @anywhere-ui/migrate codemod (#410), one entry per set, oldest first:
+ * `{ version, events, parts, members, methods, notes }`. `methods` lists the member names (old
+ * and new) that are methods (`el.show()`, not an attribute), `notes` the set's own notes and,
+ * for a set after the guide's, `anchors` points its reports to the guide's tables of that set.
+ * scripts/build-migrate-rules.mjs writes them to packages/migrate/src/rules.js.
+ */
+export const codemodReleases = (sets = DEPRECATION_SETS) =>
+  [...sets]
+    .sort((a, b) => a.deprecatedIn.localeCompare(b.deprecatedIn, undefined, { numeric: true }))
+    .map((set) => {
+      const members = setRenames(set, "members");
+      const notes = {};
+      for (const kind of RENAME_KIND_IDS) {
+        for (const [key, note] of Object.entries(RENAME_NOTES[kind] ?? {})) {
+          const [component, from] = [key.slice(0, key.indexOf(".")), key.slice(key.indexOf(".") + 1)];
+          if (setRenames(set, kind)[component]?.[from]) (notes[kind] ??= {})[key] = note;
+        }
+      }
+      const anchors = Object.fromEntries(RENAME_KIND_IDS.map((kind) => [kind, setAnchor(set, kind)]));
+      return {
+        version: set.deprecatedIn,
+        events: sorted(setRenames(set, "events")),
+        parts: sorted(setRenames(set, "parts")),
+        members: sorted(members),
+        methods: [
+          ...new Set(
+            Object.values(members)
+              .flatMap((renames) => Object.entries(renames).flat())
+              .filter((name) => MEMBER_METHODS.has(name))
+          ),
+        ].sort(),
+        notes: sorted(notes),
+        ...(RENAME_KIND_IDS.some((kind) => anchors[kind] !== kind) ? { anchors } : {}),
+      };
+    });
 
 /**
  * The frameworks the events table can show the names for, as their templates write them;

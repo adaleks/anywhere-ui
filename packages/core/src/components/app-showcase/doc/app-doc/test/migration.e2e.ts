@@ -1,11 +1,13 @@
 import { expect, type Page } from "@playwright/test";
 import { appTest as test } from "../../../../../utils/test/playwright";
 // @ts-ignore: browser-ready showcase module without type declarations
-import { DEPRECATED_EVENTS, DEPRECATED_MEMBERS, DEPRECATED_PARTS } from "../../../../../app/data/deprecated-api.js";
+import { guideSet } from "../../../../../app/data/deprecated-api.js";
 
-// The "Migrating to 1.0" guide (/migration, #384): the tables render every rename of
-// deprecated-api.js, the events table follows the chosen framework, and Get Started, the
-// deprecations of a component page and the release notes link to it.
+// The "Migrating to 1.0" guide (/migration, #384): the tables render every rename of the sets
+// of deprecated-api.js (#419), the events table follows the chosen framework, and Get Started,
+// the deprecations of a component page and the release notes link to it.
+
+const { events: DEPRECATED_EVENTS, members: DEPRECATED_MEMBERS, parts: DEPRECATED_PARTS } = guideSet();
 
 const pinReleasedVersion = (page: Page, version: string) =>
   page.addInitScript((version) => {
@@ -59,6 +61,16 @@ test.describe("migration guide", () => {
     }
     // the other tables are CSS and element APIs: the same in every framework
     await expect(table(page, "parts").locator('[data-rename="button.any-button"] td').nth(1)).toHaveText("::part(root)");
+  });
+
+  test("lists the deprecations since 1.0 from the later sets (#419)", async ({ page }) => {
+    await page.goto("/migration");
+    const later = page.locator("[data-migration-later]");
+    // deprecation-sets.spec.ts renders a test set; the data has none after 1.0 yet
+    await expect(later.locator(".migration-none")).toHaveText(
+      "Nothing is deprecated since 1.0.0: every name of the 1.0 API works in each 1.x release."
+    );
+    await expect(page.locator("#deprecations")).toHaveText("Deprecated since 1.0");
   });
 
   test("the overview links scroll to their sections on the same page", async ({ page }) => {

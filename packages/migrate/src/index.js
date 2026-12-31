@@ -45,22 +45,27 @@ const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // ------------------------------------------------------------------------------ the rules
 
-/** Every rename of every release, oldest first: `{ version, kind, component, from, to, method, note }`. */
-export const RENAMES = RELEASES.flatMap((release) =>
-  ["events", "parts", "members"].flatMap((kind) =>
-    Object.entries(release[kind]).flatMap(([component, renames]) =>
-      Object.entries(renames).map(([from, to]) => ({
-        version: release.version,
-        kind,
-        component,
-        from,
-        to,
-        method: kind === "members" && release.methods.includes(from),
-        note: release.notes?.[kind]?.[`${component}.${from}`] ?? "",
-      }))
+/**
+ * Every rename of the releases, oldest first: `{ version, kind, component, from, to, method,
+ * note, anchor }`; `anchor` is the guide's section for it.
+ */
+const renamesOf = (releases) =>
+  releases.flatMap((release) =>
+    ["events", "parts", "members"].flatMap((kind) =>
+      Object.entries(release[kind]).flatMap(([component, renames]) =>
+        Object.entries(renames).map(([from, to]) => ({
+          version: release.version,
+          kind,
+          component,
+          from,
+          to,
+          method: kind === "members" && release.methods.includes(from),
+          note: release.notes?.[kind]?.[`${component}.${from}`] ?? "",
+          anchor: release.anchors?.[kind] ?? kind,
+        }))
+      )
     )
-  )
-);
+  );
 
 /** The attribute spellings of a rename on its element, old → new. */
 const attributeForms = (rename) => {
@@ -94,35 +99,52 @@ const attributeForms = (rename) => {
   return [];
 };
 
-/** Per component folder: attribute name → { to, rename }. */
-const ATTRIBUTES = new Map();
-for (const rename of RENAMES) {
-  const map = ATTRIBUTES.get(rename.component) ?? new Map();
-  for (const [from, to] of attributeForms(rename)) if (!map.has(from)) map.set(from, { to, rename });
-  ATTRIBUTES.set(rename.component, map);
-}
-
-/** Old name → the renames that use it, per kind (one old name can belong to several components). */
-const byOldName = (kind, filter = () => true) => {
-  const map = new Map();
-  for (const rename of RENAMES.filter((candidate) => candidate.kind === kind && filter(candidate))) {
-    map.set(rename.from, [...(map.get(rename.from) ?? []), rename]);
+/**
+ * The rules of `releases` (the shape of rules.js) indexed for the passes: `{ renames,
+ * attributes, events, methods, props, parts }`. migrateSource() takes them as its third
+ * argument, so a test can run the codemod on rules of its own.
+ */
+export const compileRules = (releases) => {
+  const renames = renamesOf(releases);
+  // per component folder: attribute name → { to, rename }
+  const attributes = new Map();
+  for (const rename of renames) {
+    const map = attributes.get(rename.component) ?? new Map();
+    for (const [from, to] of attributeForms(rename)) if (!map.has(from)) map.set(from, { to, rename });
+    attributes.set(rename.component, map);
   }
-  return map;
+  // old name → the renames that use it, per kind (one old name can belong to several components)
+  const byOldName = (kind, filter = () => true) => {
+    const map = new Map();
+    for (const rename of renames.filter((candidate) => candidate.kind === kind && filter(candidate))) {
+      map.set(rename.from, [...(map.get(rename.from) ?? []), rename]);
+    }
+    return map;
+  };
+  return {
+    renames,
+    attributes,
+    events: byOldName("events"),
+    methods: byOldName("members", (rename) => rename.method),
+    props: byOldName("members", (rename) => !rename.method),
+    parts: byOldName("parts"),
+  };
 };
-const EVENTS = byOldName("events");
-const METHODS = byOldName("members", (rename) => rename.method);
-const PROPS = byOldName("members", (rename) => !rename.method);
-const PARTS = byOldName("parts");
 
 /** The single new name of an old one, or null when the components disagree. */
 const unique = (renames) => (new Set(renames.map((rename) => rename.to)).size === 1 ? renames[0].to : null);
 
 /** `any-data-table` / `AnyDataTable` → `data-table`, when it names a component with renames. */
-const componentOf = (tag) => {
+const componentOf = (tag, rules) => {
   const name = tag.startsWith("any-") ? tag.slice(4) : kebab(tag.slice(3)).replace(/^-/, "");
-  return ATTRIBUTES.has(name) ? name : null;
+  return rules.attributes.has(name) ? name : null;
 };
+
+/** The rules of the published releases (rules.js). */
+const RULES = compileRules(RELEASES);
+
+/** Every rename of every release, oldest first: `{ version, kind, component, from, to, method, note, anchor }`. */
+export const RENAMES = RULES.renames;
 
 // ---------------------------------------------------------------------------- the passes
 
@@ -150,12 +172,12 @@ const applyEdits = (source, edits) => {
  * Scans each opening tag to its `>`, skipping quoted values and `{…}` expressions (JSX,
  * Svelte), so a `>` inside a handler does not end the tag.
  */
-const elementAttributes = (source) => {
+const elementAttributes = (source, rules) => {
   const found = [];
   const tagPattern = /<(any-[a-z0-9-]+|Any[A-Z][A-Za-z0-9]*)(?=[\s/>])/g;
   let match;
   while ((match = tagPattern.exec(source))) {
-    const component = componentOf(match[1]);
+    const component = componentOf(match[1], rules);
     let index = match.index + match[0].length;
     if (!component) continue;
     while (index < source.length) {
@@ -218,8 +240,8 @@ const skipBraces = (source, start) => {
 };
 
 /** An attribute's rename on its component: exact, or without Vue (`.stop`) / Svelte (`|once`) modifiers. */
-const attributeRename = (component, name) => {
-  const map = ATTRIBUTES.get(component);
+const attributeRename = (component, name, rules) => {
+  const map = rules.attributes.get(component);
   if (map.has(name)) return { ...map.get(name), suffix: "" };
   const split = /^((?:@|v-on:|on:)[^.|]+)([.|].*)$/.exec(name);
   if (split && map.has(split[1])) return { ...map.get(split[1]), suffix: split[2] };
@@ -255,9 +277,9 @@ const selectorRanges = (source, file) => {
 /**
  * Migrates one file's text. Returns the new text, the renames made (`{ line, column, kind,
  * from, to, components, note }`) and the reports (`{ line, column, message, guide }`) of what
- * needs a hand.
+ * needs a hand. `rules` defaults to the published releases (rules.js, see compileRules()).
  */
-export const migrateSource = (source, file = "") => {
+export const migrateSource = (source, file = "", rules = RULES) => {
   const changes = [];
   const reports = [];
   if (!usesAnywhereUI(source)) return { code: source, changes, reports };
@@ -278,8 +300,8 @@ export const migrateSource = (source, file = "") => {
   const taken = (start, end) => edits.some((edit) => start < edit.end && end > edit.start);
 
   // 1. attributes of AnywhereUI elements and wrappers
-  for (const attribute of elementAttributes(source)) {
-    const found = attributeRename(attribute.component, attribute.name);
+  for (const attribute of elementAttributes(source, rules)) {
+    const found = attributeRename(attribute.component, attribute.name, rules);
     if (!found) continue;
     const text = found.to + found.suffix;
     edits.push({ start: attribute.start, end: attribute.end, text });
@@ -289,13 +311,13 @@ export const migrateSource = (source, file = "") => {
   // 2. script code
   const listener = /\b((?:add|remove)EventListener\s*\(\s*)(["'`])([A-Za-z]+)\2/g;
   for (const match of source.matchAll(listener)) {
-    const renames = EVENTS.get(match[3]);
+    const renames = rules.events.get(match[3]);
     if (!renames) continue;
     const start = match.index + match[1].length + 1;
     const to = unique(renames);
     if (GENERIC.has(match[3]) || !to) {
       if (mentions(source, renames)) {
-        report(start, `"${match[3]}" is a deprecated event of ${names(renames)}: listen to "${options(renames)}" if this is one of them`, "events", renames);
+        report(start, `"${match[3]}" is a deprecated event of ${names(renames)}: listen to "${options(renames)}" if this is one of them`, renames[0].anchor, renames);
       }
       continue;
     }
@@ -303,9 +325,9 @@ export const migrateSource = (source, file = "") => {
     edits.push({ start, end: start + match[3].length, text: to });
     record(start, renames[0], match[3], to, components(renames));
   }
-  for (const [map, pattern, anchor] of [
-    [METHODS, /(\??\.\s*)([A-Za-z]+)(?=\s*\()/g, "members"],
-    [PROPS, /(\??\.)([A-Za-z]+)\b(?!\s*\()/g, "members"],
+  for (const [map, pattern] of [
+    [rules.methods, /(\??\.\s*)([A-Za-z]+)(?=\s*\()/g],
+    [rules.props, /(\??\.)([A-Za-z]+)\b(?!\s*\()/g],
   ]) {
     for (const match of source.matchAll(pattern)) {
       const renames = map.get(match[2]);
@@ -317,8 +339,8 @@ export const migrateSource = (source, file = "") => {
         // reported only where a component that had the name is used; `toast.show()` keeps its name
         const object = /([A-Za-z_$][\w$]*)\s*$/.exec(source.slice(0, match.index))?.[1];
         if (object !== "toast" && mentions(source, renames)) {
-          const call = map === METHODS ? "()" : "";
-          report(start, `${match[2]}${call} is deprecated on ${names(renames)}: use ${options(renames, call)} if this is one of them`, anchor, renames);
+          const call = map === rules.methods ? "()" : "";
+          report(start, `${match[2]}${call} is deprecated on ${names(renames)}: use ${options(renames, call)} if this is one of them`, renames[0].anchor, renames);
         }
         continue;
       }
@@ -329,10 +351,10 @@ export const migrateSource = (source, file = "") => {
 
   // 3. CSS parts: `::part(a b)`, also in a Tailwind arbitrary variant (`[&::part(any-ink)]:…`)
   for (const match of source.matchAll(/(?:(any-[a-z0-9-]+))?::part\(([^)]*)\)/g)) {
-    const host = match[1] ? componentOf(match[1]) ?? match[1].slice(4) : null;
+    const host = match[1] ? componentOf(match[1], rules) ?? match[1].slice(4) : null;
     let offset = match.index + match[0].indexOf("(") + 1;
     for (const token of match[2].split(/(\s+|_)/)) {
-      const renames = PARTS.get(token);
+      const renames = rules.parts.get(token);
       const own = renames?.filter((rename) => rename.component === host);
       const chosen = own?.length ? own : renames;
       const to = chosen && unique(chosen);
@@ -340,7 +362,7 @@ export const migrateSource = (source, file = "") => {
         edits.push({ start: offset, end: offset + token.length, text: to });
         record(offset, chosen[0], token, to, components(chosen));
       } else if (renames) {
-        report(offset, `::part(${token}) is deprecated: use ${options(renames)} (it depends on the component)`, "parts", renames);
+        report(offset, `::part(${token}) is deprecated: use ${options(renames)} (it depends on the component)`, renames[0].anchor, renames);
       }
       offset += token.length;
     }

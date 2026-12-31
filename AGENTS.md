@@ -174,9 +174,10 @@ This also applies to small or generated changes (changelog refreshes, version bu
   curated version. `app-doc/test/release-notes.spec.ts` covers these cases.
 - **What changed** (#407): `src/app/data/changes.js` lists, per showcase route, the changes a reader
   of the page should notice (`{ path, version, type, text, issue }`, `type` `new`, `updated` or
-  `breaking`); the renames come from `src/app/data/deprecated-api.js` (the list the audits
-  read through `scripts/deprecated-api.mjs`): per component and kind a deprecation in 0.13.0 and a
-  `breaking` removal in 1.0.0 (`REMOVAL_CHANGES`, #386). The sidebar and the
+  `breaking`); the renames come from the sets of `src/app/data/deprecated-api.js` (#419; the
+  audits read them through `scripts/deprecated-api.mjs`): per set, component and kind a
+  deprecation in the set's minor (`deprecationChanges()`) and, once its major removed the names, a
+  `breaking` removal there (`removalChanges()`; 0.13.0 → 1.0.0, #386). The sidebar and the
   `/components` cards show one badge (Breaking, New, Updated; deprecations are listed, not badged),
   a component page lists its changes under the header (`app-doc`), a guide page in its
   `<div data-page-changes></div>` and the release notes add "Deprecations and breaking changes" per
@@ -187,28 +188,35 @@ This also applies to small or generated changes (changelog refreshes, version bu
   `npm run audit:showcase` checks the routes, sidebar links, types, versions, issues and that the
   page lists its changes. `app-doc/test/page-changes.spec.ts` and `page-changes.e2e.ts` cover it.
 - **Migrating to 1.0** (#384): the guide `/migration` (`src/app/views/Migration/`) renders its rename
-  tables from `deprecated-api.js` (`app/migration-guide.js`), so a rename listed there shows in the
-  guide on its own, with the event names in each framework's syntax. `src/app/data/migration.js`
+  tables from the sets of `deprecated-api.js` (`app/migration-guide.js`), so a rename listed there
+  shows in the guide on its own, with the event names in each framework's syntax: the main tables
+  list the 1.0 set (`guideSet()`, `#events`, `#parts`, `#members`) and "Deprecated since 1.0"
+  (`#deprecations`, `data-migration-later`) every 1.x set, a table per kind under
+  `#<kind>-<version>` (`#members-1-2-0`). `src/app/data/migration.js`
   adds only what a table cannot derive: a note on a rename and which members are methods. Get
   Started, the deprecations of a page ("How to migrate", the `anchor` of `DEPRECATION_CHANGES`) and
   the release notes link to it; the core README's "Migrating to 1.0" section has the steps.
   `npm run audit:showcase` fails when a note names no rename, `MEMBER_METHODS` disagrees with
-  `docs.json`, the page lacks a kind's section or table, or a rename is missing from the core
-  README's tables. #386 turned the guide from a draft into its 1.0 form (the old names are gone).
-  `app-doc/test/migration.spec.ts` and `migration.e2e.ts` cover it.
+  `docs.json`, the page lacks a kind's section or table, or a rename of the 1.0 set is missing
+  from the core README's tables. #386 turned the guide from a draft into its 1.0 form (the old
+  names are gone). `app-doc/test/migration.spec.ts` and `migration.e2e.ts` cover it, and
+  `deprecation-sets.spec.ts` takes a test 1.2.0 set through the audit, the guide, the page
+  changes, the release notes, the codemod and a simulated 2.0.0 that removes it.
 - **Migration codemod** (#410): `packages/migrate` (`@anywhere-ui/migrate`, zero dependencies,
   `npx @anywhere-ui/migrate [paths] [--dry-run|--check|--json]`) rewrites the renamed names in an
-  app's files. Its rules, `packages/migrate/src/rules.js`, are generated from `deprecated-api.js`
-  and `migration.js` by `npm run build:migrate-rules` (`scripts/build-migrate-rules.mjs`), one entry
-  per release that deprecated names; the entries stay when a major release empties the list, so
-  `npx @anywhere-ui/migrate` still migrates a 0.12 app after 1.0.0. It renames on an AnywhereUI
+  app's files. Its rules, `packages/migrate/src/rules.js`, are generated from the sets of
+  `deprecated-api.js` by `codemodReleases()` of `migration.js` (`npm run build:migrate-rules`,
+  `scripts/build-migrate-rules.mjs`), one entry per set; the sets stay after their major removed
+  the names, so `npx @anywhere-ui/migrate` still migrates a 0.12 app after 1.0.0. A later set's
+  entry has `anchors`, so its reports link to its own tables in the guide; `compileRules()`
+  indexes rules for `migrateSource(source, file, rules)`, so a test can run its own. It renames on an AnywhereUI
   element (`<any-*>` or a wrapper `Any*`) every name of its component in each framework's attribute
   syntax, in script code only names that belong to AnywhereUI alone (a generic one such as `show()`,
   `isOpened` or `"accept"` is reported, `toast.show()` never), and `::part()` names; it reports the
   light DOM selectors into the inputs, the `--*RGBValue` channels and a missing `deviceMode`
   setting. `ng update @anywhere-ui/angular` runs it: `projects/anywhere-ui/schematics/` (copied by
-  the `assets` of `angular.json`) holds `migration.json` (one migration per release with rules and
-  one for `REMOVED_IN`, 1.0.0, so an app on 0.13 gets it too; named in the package's
+  the `assets` of `angular.json`) holds `migration.json` (one migration per set's minor and one
+  per major that removed a set's names, 1.0.0, so an app on 0.13 gets it too; named in the package's
   `"ng-update"`) and `ng-update/index.cjs`, and the Angular package depends on
   `@anywhere-ui/migrate` (`allowedNonPeerDependencies`). Tests are `packages/migrate/test/*.test.js`:
   fixtures per framework (`<name>.before.<ext>`, the reviewed `.after.<ext>` and `.reports.txt`;
@@ -237,11 +245,16 @@ This also applies to small or generated changes (changelog refreshes, version bu
   changing a public name or default, check which release the change targets: a patch only fixes, a
   minor adds and deprecates, a major removes, renames, changes defaults or event details and raises
   minimum versions. A breaking change outside a major goes into an issue for the next major
-  instead. A deprecation keeps the old name working next to the new one, marks it `@deprecated`,
-  lists it in `deprecated-api.js` and is removed in the next major. That file and `audit:api` still
-  model the single 0.13.0 → 1.0.0 set (`audit:api` fails on any `@deprecated`): the first
-  deprecation after 1.0 extends them to one set per release (deprecated in, removed in), and the
-  migration guide, `changes.js` and `build:migrate-rules` read the sets.
+  instead. A deprecation keeps the old name working next to the new one, marks it `@deprecated`
+  with the replacement in the text and lists the rename in the set of its minor in
+  `deprecated-api.js` (#419: `{ deprecatedIn, removedIn, issues, events, parts, members }`, one set
+  per release, 0.13.0 → 1.0.0 the first); the next major removes the name and adds
+  `removalIssue` to the set, which turns its entries into breaking changes. `audit:api`
+  (`deprecationProblems()` in `scripts/deprecated-api.mjs`) fails on a `@deprecated` name no set
+  lists, on a listed name that is gone or unmarked before its major, on a removed name that comes
+  back and on a set that is not a minor's, not removed by the next major or still open after it.
+  A new deprecation also needs `build:migrate-rules`, a codemod fixture case and, for the first
+  one of a minor, a migration in `migration.json`.
 - GitHub release titles use the `AnywhereUI <version>` form (for example `AnywhereUI 0.9.0`), not the raw tag.
 - Do **not** re-add `github-release-notes` (gren): it depends on `npm@6`, which lands in
   `node_modules/npm` and shadows the workflow's npm on GitHub Actions, breaking `npm -w …`.
@@ -294,9 +307,9 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `hide()`, and a `visible` state with `visibleChange`; a focus method is `setFocus()`, the inner native element is
   `getNativeElement()`, and every component has `anyStyle`, `styleClass`, `pt`, `unstyled`,
   `externalStyles` and `deviceMode` (`npm run audit:api` checks them). 1.0.0 removed the members
-  0.13.0 renamed (#386, listed in `DEPRECATED_MEMBERS` of `src/app/data/deprecated-api.js`), and the
-  1.0 API has no `@deprecated` member, event or part: `audit:api` fails on one and on an old name
-  that comes back.
+  0.13.0 renamed (#386, listed in the 1.0 set of `src/app/data/deprecated-api.js`), and a
+  `@deprecated` member, event or part must be listed in a set that is not removed yet (#419):
+  `audit:api` fails on an unlisted one and on an old name that comes back.
 - Never name a component method or prop after an `HTMLElement`/`Object` member (`remove`, `focus`,
   `click`, `valueOf`, …): Stencil proxies members onto the host, so a private `remove()` replaced
   `Element.remove()` and the vdom could no longer unmount the element. This covers private fields
@@ -438,7 +451,7 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   component that renders `any-*` children calls `containComponentEvents(this.element.shadowRoot)`
   from `utils/events.ts` in `componentDidLoad`, so their events stay inside it (a DataTable reports
   one `pageChange`, not also its Paginator's); a new event name goes into `COMPONENT_EVENTS` there.
-  1.0.0 removed the old names 0.13.0 emitted next to the new ones (#386; `DEPRECATED_EVENTS` of
+  1.0.0 removed the old names 0.13.0 emitted next to the new ones (#386; the 1.0 set of
   `src/app/data/deprecated-api.js` keeps the renames), so every event follows the convention
   (`npm run audit:api` checks names, `composed`, details and that no old name comes back). Vue `v-model` mappings live in `vueComponentModels` in `stencil.config.ts` and
   must match the emitted event name (`valueChange`) and target prop (`value` / `checked`).

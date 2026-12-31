@@ -1,7 +1,7 @@
 import { PASS_THROUGH_SECTIONS } from "../packages/core/src/app/data/pass-through-sections.js";
 import { PT_DEMOS } from "../packages/core/src/app/data/pt-demos.js";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { DEPRECATED_PARTS } from "./deprecated-api.mjs";
+import { activeRename, findRename } from "./deprecated-api.mjs";
 
 const problems = [];
 const tags = Object.keys(PASS_THROUGH_SECTIONS);
@@ -97,13 +97,14 @@ for (const name of readdirSync(COMPONENTS)) {
     }
   }
   // Parts are named after the PT sections (#382); 1.0.0 removed the old any-* aliases
-  // (#386, src/app/data/deprecated-api.js), so no part is an any-* name any more.
+  // (#386), so no part is an any-* name any more, except one a deprecation set of
+  // src/app/data/deprecated-api.js keeps until its major (#419).
   for (const part of new Set([...rendered, ...documented])) {
-    if (!part.startsWith("any-")) continue;
-    const replacement = DEPRECATED_PARTS[name]?.[part];
+    if (!part.startsWith("any-") || activeRename("parts", name, part)) continue;
+    const found = findRename("parts", name, part);
     problems.push(
-      replacement
-        ? `${name}.tsx: renders or documents the part ${part}, removed in 1.0.0 (#386): use ${replacement}`
+      found
+        ? `${name}.tsx: renders or documents the part ${part}, removed in ${found.set.removedIn} (#${found.set.removalIssue}): use ${found.to}`
         : `${name}.tsx: renders or documents the part ${part}: name parts after the Pass Through sections`
     );
   }

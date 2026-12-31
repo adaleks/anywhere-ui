@@ -27,10 +27,12 @@ exact file set (`git show --stat fd313f8` = `chore(release): prepare 0.8.0`).
    the version bump until it is there, so write it in the same PR. Check that every page-worthy
    change of the release has its entry in `packages/core/src/app/data/changes.js` (the sidebar
    badges and the page lists); the version bump itself turns the "upcoming" marks off. A release
-   that deprecates or removes public names updates `src/app/data/deprecated-api.js` (the migration
-   guide `/migration` and the core README tables follow it; `audit:showcase` checks the README),
-   runs `npm run build:migrate-rules`, adds the new names to a codemod fixture and, for a new set
-   of renames, a migration for the version in
+   that deprecates or removes public names updates its set in `src/app/data/deprecated-api.js`
+   (#419: a minor's set lists its renames, a major adds `removalIssue` to the sets it removes; the
+   migration guide `/migration`, the page changes and the release notes follow it, and
+   `audit:api` fails when a major ships with a set still open), runs
+   `npm run build:migrate-rules`, adds the new names to a codemod fixture and, for a new set of
+   renames or a major that removes one, a migration for the version in
    `packages/angular/projects/anywhere-ui/schematics/migration.json` (`audit:migrate` checks all
    three).
 5. **Gate** — ask to commit (`chore(release): prepare <version>`), push and open the release PR. Then

@@ -10,10 +10,11 @@ import * as changes from "../../../../../app/data/changes.js";
 // @ts-ignore: browser-ready showcase module without type declarations
 import * as view from "../../../../../app/page-changes.js";
 
-// The "Migrating to 1.0" guide (#384): its tables render every rename of deprecated-api.js,
-// so a rename added there shows in the guide without touching it.
+// The "Migrating to 1.0" guide (#384): its tables render every rename of the sets of
+// deprecated-api.js (#419), so a rename added there shows in the guide without touching it
+// (deprecation-sets.spec.ts adds a 1.x set).
 
-const { DEPRECATED_EVENTS, DEPRECATED_MEMBERS, DEPRECATED_PARTS } = deprecated as any;
+const { events: DEPRECATED_EVENTS, members: DEPRECATED_MEMBERS, parts: DEPRECATED_PARTS } = (deprecated as any).guideSet();
 const { EVENT_SYNTAX, RENAME_KINDS, RENAME_NOTES, migrationRenames } = migration as any;
 const { componentName, formatName, frameworkTableHtml, migrationTableHtml, renderMigrationTables } = guide as any;
 const { DEPRECATION_CHANGES } = changes as any;

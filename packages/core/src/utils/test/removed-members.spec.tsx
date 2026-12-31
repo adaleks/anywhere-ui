@@ -13,12 +13,14 @@ import "../../components/multiselect/multiselect";
 import "../../components/popover/popover";
 import "../../components/tooltip/tooltip";
 import "../../components/virtual-scroller/virtual-scroller";
-import { DEPRECATED_MEMBERS } from "../../app/data/deprecated-api.js";
+import { guideSet } from "../../app/data/deprecated-api.js";
+
+const DEPRECATED_MEMBERS = guideSet().members;
 
 /**
  * #394 renamed these props and methods and 0.13.0 kept the old names as aliases; 1.0.0
  * removed them (#386). The element has the new member and no longer the old one
- * (src/app/data/deprecated-api.js lists the renames, `npx @anywhere-ui/migrate` applies them).
+ * (the 1.0 set of src/app/data/deprecated-api.js lists the renames, `npx @anywhere-ui/migrate` applies them).
  */
 describe("members removed in 1.0.0 (#386)", () => {
   for (const [component, renames] of Object.entries(DEPRECATED_MEMBERS) as [string, Record<string, string>][]) {
