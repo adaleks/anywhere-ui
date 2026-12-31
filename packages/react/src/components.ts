@@ -60,8 +60,9 @@ import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } fr
 import { AnyToggleButton as AnyToggleButtonElement, defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
+import { AnyTreeTable as AnyTreeTableElement, defineCustomElement as defineAnyTreeTable } from '@anywhere-ui/core/dist/components/any-tree-table.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, VirtualScrollerScrollProgressEvent, VirtualScrollerRangeEvent, VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, TreeTableToggleEvent, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableFilterEvent, AnyTreeTableCustomEvent, VirtualScrollerScrollProgressEvent, VirtualScrollerRangeEvent, VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyAccordionEvents = NonNullable<unknown>;
@@ -948,6 +949,27 @@ export const AnyTree: StencilReactComponent<AnyTreeElement, AnyTreeEvents, Compo
       onTreeSelectionChange: 'treeSelectionChange'
     } as AnyTreeEvents,
     defineCustomElement: defineAnyTree,
+});
+
+export type AnyTreeTableEvents = {
+  onAOnNodeToggle: EventName<AnyTreeTableCustomEvent<TreeTableToggleEvent>>,
+  onSelectedKeysChange: EventName<AnyTreeTableCustomEvent<TreeTableSelectionEvent>>,
+  onSortChange: EventName<AnyTreeTableCustomEvent<TreeTableSortEvent>>,
+  onFilterChange: EventName<AnyTreeTableCustomEvent<TreeTableFilterEvent>>
+};
+
+export const AnyTreeTable: StencilReactComponent<AnyTreeTableElement, AnyTreeTableEvents, Components.AnyTreeTable> = /*@__PURE__*/ createComponent<AnyTreeTableElement, AnyTreeTableEvents, Components.AnyTreeTable>({
+    tagName: 'any-tree-table',
+    elementClass: AnyTreeTableElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnNodeToggle: 'aOnNodeToggle',
+      onSelectedKeysChange: 'selectedKeysChange',
+      onSortChange: 'sortChange',
+      onFilterChange: 'filterChange'
+    } as AnyTreeTableEvents,
+    defineCustomElement: defineAnyTreeTable,
 });
 
 export type AnyVirtualScrollerEvents = {

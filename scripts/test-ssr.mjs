@@ -160,6 +160,24 @@ const JSON_SAMPLES = {
     attrs: 'selection-mode="single"',
     shows: ["Fruit", "Apple"],
   },
+  "any-tree-table": {
+    props: {
+      columns: [
+        { field: "name", header: "Name" },
+        { field: "size", header: "Size" },
+      ],
+      value: [
+        { key: "src", data: { name: "src", size: "3 KB" }, children: [{ key: "app", data: { name: "app.ts", size: "1 KB" } }] },
+        { key: "docs", data: { name: "docs", size: "2 KB" }, children: [{ key: "guide", data: { name: "guide.md", size: "2 KB" } }] },
+      ],
+      expandedKeys: ["src"],
+      selectedKeys: ["app"],
+      filters: {},
+    },
+    attrs: 'selection-mode="single"',
+    shows: ["Name", "src", "app.ts", "docs"],
+    hides: ["guide.md"],
+  },
 };
 const JSON_PROPS = jsonProps(components);
 const attributeOf = (tag, prop) =>

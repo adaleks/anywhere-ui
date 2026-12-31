@@ -203,6 +203,13 @@ export const COMPONENTS = [
     description: "Hierarchical nodes with expand, collapse and selection.",
   },
   {
+    name: "TreeTable",
+    path: "/tree-table",
+    category: "Data",
+    icon: "fa-solid:sitemap",
+    description: "Hierarchical rows in columns with lazy children, checkbox selection, sorting and filtering.",
+  },
+  {
     name: "DataTable",
     path: "/data-table",
     category: "Data",

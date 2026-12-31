@@ -91,6 +91,7 @@
 @custom-variant part-root (&::part(root));
 @custom-variant part-rootFocused (&::part(rootFocused));
 @custom-variant part-row (&::part(row));
+@custom-variant part-rowCheckbox (&::part(rowCheckbox));
 @custom-variant part-rowEditorCancel (&::part(rowEditorCancel));
 @custom-variant part-rowEditorInit (&::part(rowEditorInit));
 @custom-variant part-rowEditorSave (&::part(rowEditorSave));
@@ -98,6 +99,7 @@
 @custom-variant part-rowGroupFooter (&::part(rowGroupFooter));
 @custom-variant part-rowGroupHeader (&::part(rowGroupHeader));
 @custom-variant part-rowReorderHandle (&::part(rowReorderHandle));
+@custom-variant part-rowSelected (&::part(rowSelected));
 @custom-variant part-rowToggler (&::part(rowToggler));
 @custom-variant part-rowsPerPage (&::part(rowsPerPage));
 @custom-variant part-rowsPerPageDropdown (&::part(rowsPerPageDropdown));

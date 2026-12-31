@@ -2,7 +2,7 @@
 
 A multi-framework playground for the AnywhereUI web components. Its job is to show every component
 with all its props, styles and events, and to make any difference between the framework bindings
-visible. Every chapter shows the same 45 components in a full-width layout:
+visible. Every chapter shows the same 46 components in a full-width layout:
 
 - a sidebar with search and the showcase categories (a dot marks mobile-ready components);
 - a top bar to switch the framework (the component stays selected), the theme, the global device

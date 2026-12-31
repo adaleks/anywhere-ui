@@ -36,6 +36,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/tree-table",
+    version: "1.1.0",
+    type: "new",
+    text: "Hierarchical rows in columns: expansion with lazy children, single, multiple and checkbox selection with a partial state, sorting and filtering that keep the hierarchy, and the keyboard of a treegrid.",
+    issue: 277,
+  },
+  {
     path: "/setup",
     version: "1.1.0",
     type: "updated",

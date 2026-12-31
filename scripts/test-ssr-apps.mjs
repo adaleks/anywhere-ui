@@ -51,6 +51,7 @@ const SERVER_COMPONENTS = {
     "any-rating",
     "any-dropdown",
     "any-data-table",
+    "any-tree-table",
   ],
 };
 
@@ -181,6 +182,9 @@ try {
       if (!table.includes("City") || !table.includes("Arlington")) {
         fail("server HTML has no DataTable columns and rows (an array prop did not reach the server render)");
       }
+      if (!shadowOf("any-tree-table").includes("app.ts")) {
+        fail("server HTML has no TreeTable child row (its value and expandedKeys did not reach the server render)");
+      }
       if (!html.includes("Clicked 0")) fail("server HTML misses the client component's initial state");
       // a camelCase prop (`helperText`) reaches the server render
       if (!/<small[^>]*>(?:<!--[^>]*-->)?Rendered on the server<\/small>/.test(html)) {
@@ -275,11 +279,12 @@ try {
           .waitForFunction(
             () =>
               document.querySelector("any-dropdown")?.shadowRoot?.querySelector(".any-dropdown-label")?.textContent?.trim() === "Rome" &&
-              !!document.querySelector("any-data-table")?.shadowRoot?.textContent?.includes("Arlington"),
+              !!document.querySelector("any-data-table")?.shadowRoot?.textContent?.includes("Arlington") &&
+              !!document.querySelector("any-tree-table")?.shadowRoot?.textContent?.includes("app.ts"),
             null,
             { timeout: 5_000 }
           )
-          .catch(() => fail("after hydration the Dropdown does not show \"Rome\" or the DataTable lost its rows"));
+          .catch(() => fail("after hydration the Dropdown does not show \"Rome\" or the DataTable or TreeTable lost its rows"));
 
         const state = page.locator("#state");
         await page.locator("#increment").click();

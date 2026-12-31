@@ -100,6 +100,7 @@ Type: `Promise<void>`
  - [any-data-table](../data-table)
  - [any-listbox](../listbox)
  - [any-tree](../tree)
+ - [any-tree-table](../tree-table)
 
 ### Graph
 ```mermaid
@@ -107,6 +108,7 @@ graph TD;
   any-data-table --> any-checkbox
   any-listbox --> any-checkbox
   any-tree --> any-checkbox
+  any-tree-table --> any-checkbox
   style any-checkbox fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

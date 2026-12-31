@@ -126,6 +126,7 @@ Type: `Promise<void>`
  - [any-data-table](../data-table)
  - [any-input-number](../input-number)
  - [any-listbox](../listbox)
+ - [any-tree-table](../tree-table)
 
 ### Graph
 ```mermaid
@@ -133,6 +134,7 @@ graph TD;
   any-data-table --> any-input-text
   any-input-number --> any-input-text
   any-listbox --> any-input-text
+  any-tree-table --> any-input-text
   style any-input-text fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

@@ -5,6 +5,7 @@
 
  **Implemented New Features and Enhancements:**
 
+- TreeTable: hierarchical rows (split out of DataTable P1) [#277](https://github.com/adaleks/anywhere-ui/issues/277)
 - SSR: server-render object and array props with the Stencil v5 ssr target [#339](https://github.com/adaleks/anywhere-ui/issues/339)
 - Tooling for deprecations after 1.0 [#419](https://github.com/adaleks/anywhere-ui/issues/419)
 - Message component [#420](https://github.com/adaleks/anywhere-ui/issues/420)

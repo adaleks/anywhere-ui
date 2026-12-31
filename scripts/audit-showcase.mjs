@@ -45,6 +45,7 @@ const audited = [
   ["InputMask", "any-input-mask", "/input-mask"],
   ["InputOtp", "any-input-otp", "/input-otp"],
   ["Rating", "any-rating", "/rating"],
+  ["TreeTable", "any-tree-table", "/tree-table"],
 ];
 
 for (const [name, tag, path] of audited) {
@@ -106,6 +107,7 @@ for (const [name, tag, path] of audited) {
       "any-data-table",
       "any-date-picker",
       "any-tree",
+      "any-tree-table",
       "any-accordion",
       "any-confirm-dialog",
       "any-skeleton",

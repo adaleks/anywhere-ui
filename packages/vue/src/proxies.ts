@@ -54,6 +54,7 @@ import { defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/co
 import { defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
 import { defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
+import { defineCustomElement as defineAnyTreeTable } from '@anywhere-ui/core/dist/components/any-tree-table.js';
 import { defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
 import { ssrProp } from './ssr-prop';
 
@@ -1472,6 +1473,39 @@ export const AnyTree: StencilVueComponent<JSX.AnyTree> = /*@__PURE__*/ defineCon
   'aOnNodeToggle',
   'treeSelectionChange'
 ], undefined, undefined, undefined, undefined, { ssrProp, refs: ['nodes', 'expandedKeys', 'selectedKeys', 'anyStyle', 'pt', 'externalStyles'] });
+
+
+export const AnyTreeTable: StencilVueComponent<JSX.AnyTreeTable> = /*@__PURE__*/ defineContainer<JSX.AnyTreeTable>('any-tree-table', defineAnyTreeTable, [
+  'value',
+  'columns',
+  'expandedKeys',
+  'selectionMode',
+  'selectedKeys',
+  'sortField',
+  'sortOrder',
+  'filters',
+  'filterMode',
+  'globalFilter',
+  'loading',
+  'disabled',
+  'emptyMessage',
+  'emptyFilterMessage',
+  'deviceMode',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'aOnNodeToggle',
+  'selectedKeysChange',
+  'sortChange',
+  'filterChange'
+], [
+  'aOnNodeToggle',
+  'selectedKeysChange',
+  'sortChange',
+  'filterChange'
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['value', 'columns', 'expandedKeys', 'selectedKeys', 'filters', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyVirtualScroller: StencilVueComponent<JSX.AnyVirtualScroller> = /*@__PURE__*/ defineContainer<JSX.AnyVirtualScroller>('any-virtual-scroller', defineAnyVirtualScroller, [

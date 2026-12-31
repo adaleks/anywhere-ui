@@ -103,7 +103,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-tree-table", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
       this.previewHost.innerHTML =
         this.hasMobileSections && this.device === "mobile"
           ? this.mobileMockMarkup(this.tag)
@@ -1077,6 +1077,55 @@ export class AppPtDemo {
             </li>
             <li class="pt-mock-breadcrumb__item"><span class="pt-mock-breadcrumb__link">Breadcrumb</span></li>
           </ol>
+        </div>`;
+    }
+    if (tag === "any-tree-table") {
+      return `
+        <div class="pt-mock pt-mock-treetable" data-pt-section="root">
+          <div class="pt-mock-treetable__container" data-pt-section="container">
+            <div class="pt-mock-treetable__table" data-pt-section="table">
+              <div class="pt-mock-treetable__header" data-pt-section="header">
+                <div class="pt-mock-treetable__row pt-mock-treetable__row--head">
+                  <div class="pt-mock-treetable__cell" data-pt-section="headerCell">
+                    <span class="pt-mock-treetable__sort" data-pt-section="sortButton">Name <span class="pt-mock-treetable__sort-icon" data-pt-section="sortIcon">↕</span></span>
+                  </div>
+                  <div class="pt-mock-treetable__cell pt-mock-treetable__cell--right">Size (KB)</div>
+                </div>
+                <div class="pt-mock-treetable__row pt-mock-treetable__row--filter">
+                  <div class="pt-mock-treetable__cell"><span class="pt-mock-treetable__filter" data-pt-section="filter">Search names</span></div>
+                  <div class="pt-mock-treetable__cell"></div>
+                </div>
+              </div>
+              <div class="pt-mock-treetable__body" data-pt-section="body">
+                <div class="pt-mock-treetable__row" data-pt-section="row">
+                  <div class="pt-mock-treetable__cell" data-pt-section="cell">
+                    <span class="pt-mock-treetable__toggler" data-pt-section="rowToggler">⌄</span>
+                    <span class="pt-mock-treetable__checkbox pt-mock-treetable__checkbox--partial" data-pt-section="rowCheckbox">–</span>
+                    src
+                  </div>
+                  <div class="pt-mock-treetable__cell pt-mock-treetable__cell--right">16</div>
+                </div>
+                <div class="pt-mock-treetable__row pt-mock-treetable__row--selected">
+                  <div class="pt-mock-treetable__cell pt-mock-treetable__cell--child">
+                    <span class="pt-mock-treetable__spacer"></span>
+                    <span class="pt-mock-treetable__checkbox pt-mock-treetable__checkbox--checked">✓</span>
+                    main.ts
+                  </div>
+                  <div class="pt-mock-treetable__cell pt-mock-treetable__cell--right">2</div>
+                </div>
+                <div class="pt-mock-treetable__row">
+                  <div class="pt-mock-treetable__cell pt-mock-treetable__cell--child">
+                    <span class="pt-mock-treetable__spacer"></span>
+                    <span class="pt-mock-treetable__checkbox"></span>
+                    router.ts
+                  </div>
+                  <div class="pt-mock-treetable__cell pt-mock-treetable__cell--right">5</div>
+                </div>
+                <div class="pt-mock-treetable__empty" data-pt-section="empty">No records found.</div>
+              </div>
+            </div>
+            <div class="pt-mock-treetable__loading" data-pt-section="loading"><span class="pt-mock-treetable__spinner"></span> Loading</div>
+          </div>
         </div>`;
     }
     if (tag === "any-tree") {

@@ -12,6 +12,7 @@ import {
   AnyInputNumber,
   AnyInputText,
   AnyInputTextarea,
+  AnyTreeTable,
   AnyPassword,
   AnyInputMask,
   AnyInputOtp,
@@ -46,6 +47,8 @@ const PEOPLE = [
   { name: "Ada", city: "London" },
   { name: "Grace", city: "Arlington" },
 ];
+const FILE_COLUMNS = [{ field: "name", header: "File" }];
+const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", data: { name: "app.ts" } }] }];
 
 // The regular `@anywhere-ui/angular` wrappers: on the server the components render as
 // Declarative Shadow DOM (`app.config.server.ts`, `server.ts`), and they hydrate in the
@@ -62,6 +65,7 @@ const PEOPLE = [
     AnyButton,
     AnyCheckbox,
     AnyDataTable,
+    AnyTreeTable,
     AnyDatePicker,
     AnyDropdown,
     AnyInputNumber,
@@ -128,6 +132,7 @@ const PEOPLE = [
         <any-date-picker [inline]="true" placeholder="Date"></any-date-picker>
         <any-dropdown [options]="cities" value="RM" placeholder="City"></any-dropdown>
         <any-data-table [columns]="columns" [value]="people"></any-data-table>
+        <any-tree-table [columns]="fileColumns" [value]="files" [expandedKeys]="['src']"></any-tree-table>
       </section>
       <section data-ssr="interactive">
         <any-button id="increment" [label]="'Clicked ' + count()" (aOnClick)="count.set(count() + 1)"></any-button>
@@ -149,6 +154,8 @@ export class App {
   readonly cities = CITIES;
   readonly columns = COLUMNS;
   readonly people = PEOPLE;
+  readonly fileColumns = FILE_COLUMNS;
+  readonly files = FILES;
   readonly count = signal(0);
   name = "Ada";
 }

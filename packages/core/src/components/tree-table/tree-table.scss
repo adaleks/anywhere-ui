@@ -1,0 +1,363 @@
+:host {
+  /**
+    * @prop --any-tree-table-indent: Indentation per level.
+    * @prop --any-tree-table-cell-padding-y: Vertical padding of a cell.
+    * @prop --any-tree-table-cell-padding-x: Horizontal padding of a cell.
+    */
+  --any-tree-table-indent: 1.25rem;
+  --any-tree-table-cell-padding-y: 0.5rem;
+  --any-tree-table-cell-padding-x: 1rem;
+  --any-tree-table-toggler-size: 1.5rem;
+
+  display: block;
+  color: var(--text-color);
+
+  .any-tree-table-container {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--border-radius);
+    background: var(--surface-card);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+  }
+
+  .any-tree-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .any-tree-table-head th {
+    background: var(--surface-section);
+  }
+
+  .any-tree-table-header-cell {
+    padding: 0.75rem var(--any-tree-table-cell-padding-x);
+    border-bottom: 1px solid var(--surface-border);
+    color: var(--text-color);
+    font-weight: 600;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .any-tree-table-sort {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .any-tree-table-sort:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  .any-tree-table-sort:disabled {
+    cursor: default;
+  }
+
+  .any-tree-table-sort-icon {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 0;
+    color: var(--text-color-secondary);
+  }
+
+  .any-tree-table-sort-icon svg {
+    width: 0.65rem;
+    height: 0.65rem;
+    opacity: 0.55;
+  }
+
+  .any-tree-table-sort-icon .any-tree-table-sort-arrow-active {
+    color: var(--primary-color);
+    opacity: 1;
+  }
+
+  .any-tree-table-filter-row th {
+    padding: 0.45rem var(--any-tree-table-cell-padding-x) 0.7rem;
+    border-bottom: 1px solid var(--surface-border);
+    background: var(--surface-card);
+  }
+
+  .any-tree-table-filter {
+    display: block;
+    width: 100%;
+    min-width: 7rem;
+  }
+
+  .any-tree-table-cell {
+    padding: var(--any-tree-table-cell-padding-y) var(--any-tree-table-cell-padding-x);
+    border-bottom: 1px solid var(--surface-border);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .any-tree-table-body > .any-tree-table-row:last-child > .any-tree-table-cell {
+    border-bottom: 0;
+  }
+
+  .any-tree-table-align-center {
+    text-align: center;
+  }
+
+  .any-tree-table-align-right {
+    text-align: right;
+  }
+
+  .any-tree-table-align-center .any-tree-table-sort {
+    justify-content: center;
+  }
+
+  .any-tree-table-align-right .any-tree-table-sort {
+    flex-direction: row-reverse;
+  }
+
+  .any-tree-table-row {
+    cursor: default;
+    transition: background-color 0.15s;
+  }
+
+  @media (hover: hover) {
+    .any-tree-table-row:hover {
+      background: var(--surface-hover);
+    }
+  }
+
+  .any-tree-table-row-selectable {
+    cursor: pointer;
+  }
+
+  .any-tree-table-row-disabled {
+    color: var(--text-color-secondary);
+  }
+
+  .any-tree-table-row-selected {
+    background: color-mix(in srgb, var(--primary-color) 10%, var(--surface-card));
+  }
+
+  @media (hover: hover) {
+    .any-tree-table-row-selected:hover {
+      background: color-mix(in srgb, var(--primary-color) 15%, var(--surface-card));
+    }
+  }
+
+  .any-tree-table-row:focus {
+    outline: none;
+  }
+
+  .any-tree-table-row:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+  }
+
+  .any-tree-table-expander {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-left: calc(var(--any-tree-table-level, 0) * var(--any-tree-table-indent));
+  }
+
+  .any-tree-table-toggler,
+  .any-tree-table-toggler-spacer {
+    flex: none;
+    width: var(--any-tree-table-toggler-size);
+    height: var(--any-tree-table-toggler-size);
+  }
+
+  .any-tree-table-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color-secondary);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  @media (hover: hover) {
+    .any-tree-table-toggler:hover:not(:disabled) {
+      background: var(--surface-hover);
+      color: var(--text-color);
+    }
+  }
+
+  .any-tree-table-toggler:disabled {
+    cursor: default;
+  }
+
+  .any-tree-table-chevron {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.15s;
+  }
+
+  .any-tree-table-chevron-open {
+    transform: rotate(90deg);
+  }
+
+  .any-tree-table-checkbox {
+    flex: none;
+  }
+
+  .any-tree-table-cell-content {
+    min-width: 0;
+    // break-word does not lower a column's min-content width, so no column breaks
+    // a word ("package.json", "Margaret"): a table that does not fit scrolls
+    // sideways inside its container, never the page
+    overflow-wrap: break-word;
+  }
+
+  .any-tree-table-empty td {
+    padding: 1.5rem var(--any-tree-table-cell-padding-x);
+    color: var(--text-color-secondary);
+    text-align: center;
+  }
+
+  .any-tree-table-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: color-mix(in srgb, var(--surface-card) 70%, transparent);
+    color: var(--text-color);
+    font-size: 0.875rem;
+  }
+
+  .any-tree-table-spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: any-tree-table-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes any-tree-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:host(.any-tree-table-disabled:not(.any-unstyled)) {
+  opacity: 0.6;
+
+  * {
+    cursor: default !important;
+  }
+}
+
+// Mobile: touch-sized rows, toggles and checkboxes, larger text, and a compact
+// indentation so deep levels still fit 320px; pressed feedback instead of a hover state.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --any-tree-table-indent: 0.875rem;
+  --any-tree-table-cell-padding-x: 0.75rem;
+  --any-tree-table-toggler-size: var(--anyTouchTarget, 2.75rem);
+
+  .any-tree-table {
+    font-size: 1rem;
+  }
+
+  .any-tree-table-cell {
+    height: var(--anyTouchTarget, 2.75rem);
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .any-tree-table-expander {
+    gap: 0.25rem;
+  }
+
+  .any-tree-table-row-selectable:active,
+  .any-tree-table-row:has(.any-tree-table-toggler):active {
+    background: var(--surface-hover);
+  }
+
+  .any-tree-table-row-selected:active {
+    background: color-mix(in srgb, var(--primary-color) 22%, var(--surface-card));
+  }
+
+  .any-tree-table-sort {
+    min-height: var(--anyTouchTarget, 2.75rem);
+  }
+}
+
+:host(.any-unstyled) {
+  .any-tree-table-container {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .any-tree-table-head th,
+  .any-tree-table-filter-row th,
+  .any-tree-table-header-cell,
+  .any-tree-table-cell {
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .any-tree-table-row:hover,
+  .any-tree-table-row-selected,
+  .any-tree-table-row-selected:hover,
+  .any-tree-table-toggler:hover {
+    background: transparent;
+    color: inherit;
+  }
+
+  .any-tree-table-row-selected {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .any-tree-table-toggler,
+  .any-tree-table-sort-icon,
+  .any-tree-table-empty td {
+    color: inherit;
+  }
+
+  .any-tree-table-loading {
+    background: transparent;
+  }
+
+  .any-tree-table-spinner {
+    border-color: currentColor;
+    border-top-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    .any-tree-table-row,
+    .any-tree-table-toggler,
+    .any-tree-table-chevron {
+      transition: none;
+    }
+
+    .any-tree-table-spinner {
+      animation-duration: 2.4s;
+    }
+  }
+}
