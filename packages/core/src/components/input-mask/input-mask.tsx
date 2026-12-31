@@ -18,6 +18,7 @@ import type { AnyInputMaskPassThroughOptions } from "./input-mask-pt";
 import { externalLabelText, nativeValidationMessage, setFormValue } from "../../utils/helpers";
 import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import { EditKind, MaskToken, ParsedMask, applyEdit, diffText, fit, format, isComplete, parseMask, tokenPosition } from "./mask";
 
 /** Detail of `aOnComplete`: the value once every required character is typed. */
@@ -79,10 +80,10 @@ export class AnyInputMask {
   @Prop() slotChar: string = "_";
 
   /**
-   * Empties the field when it loses the focus with an incomplete mask. `auto-clear="false"` turns it
-   * off in HTML too (a form-associated element reads every other boolean attribute value as true).
+   * Empties the field when it loses the focus with an incomplete mask; `auto-clear="false"` turns it
+   * off.
    */
-  @Prop() autoClear: boolean = true;
+  @Prop({ mutable: true }) autoClear: boolean = true;
 
   /** `value`, `valueChange` and the form value hold only the typed characters, without the literals. */
   @Prop() unmask: boolean = false;
@@ -161,6 +162,9 @@ export class AnyInputMask {
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["autoClear"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => (this.resolvedDeviceMode = mode),
@@ -223,10 +227,12 @@ export class AnyInputMask {
   }
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
   }
 
@@ -397,17 +403,12 @@ export class AnyInputMask {
     this.focused = false;
     this.composing = false;
     this.pending = null;
-    if (this.clearsIncomplete && this.raw && !isComplete(this.parsed, this.raw) && !this.readonly && !this.disabled) {
+    if (this.autoClear && this.raw && !isComplete(this.parsed, this.raw) && !this.readonly && !this.disabled) {
       this.commit("", true);
     }
     this.showText();
     this.aOnBlur.emit(event);
   };
-
-  /** `autoClear`, also off with `auto-clear="false"` in HTML. */
-  private get clearsIncomplete(): boolean {
-    return this.autoClear !== false && this.element.getAttribute("auto-clear") !== "false";
-  }
 
   /**
    * Hands the constraints to the form: `required` without a value, and an incomplete mask (with

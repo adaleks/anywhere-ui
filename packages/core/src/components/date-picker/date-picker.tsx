@@ -22,6 +22,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import type {
   DatePickerDateMeta,
   DatePickerDateTemplate,
@@ -183,7 +184,7 @@ export class DatePicker {
   @Prop() firstDayOfWeek: number = 0;
 
   /** Shows the Today and Clear footer actions. */
-  @Prop() showButtonBar: boolean = true;
+  @Prop({ mutable: true }) showButtonBar: boolean = true;
 
   /** Initial calendar granularity: date, month or year. */
   @Prop() view: "date" | "month" | "year" = "date";
@@ -285,6 +286,9 @@ export class DatePicker {
   @State() private hasFooterContent = false;
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["showButtonBar"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => {
@@ -344,10 +348,12 @@ export class DatePicker {
   }
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.removeDocumentListener();
     this.deviceModeController.disconnect();
   }

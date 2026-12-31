@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T23:21:26",
+  "timestamp": "2026-12-31T00:10:10",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -1518,7 +1518,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "filter",
           "reflectToAttr": false,
           "docs": "Whether local options are filtered by the typed query.",
@@ -11635,7 +11635,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "show-button-bar",
           "reflectToAttr": false,
           "docs": "Shows the Today and Clear footer actions.",
@@ -14590,7 +14590,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "auto-z-index",
           "reflectToAttr": false,
           "docs": "Whether to automatically manage layering.",
@@ -15885,10 +15885,10 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "auto-clear",
           "reflectToAttr": false,
-          "docs": "Empties the field when it loses the focus with an incomplete mask. `auto-clear=\"false\"` turns it\noff in HTML too (a form-associated element reads every other boolean attribute value as true).",
+          "docs": "Empties the field when it loses the focus with an incomplete mask; `auto-clear=\"false\"` turns it\noff.",
           "docsTags": [
             {
               "name": "default",
@@ -16783,7 +16783,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "allow-empty",
           "reflectToAttr": false,
           "docs": "Determines whether the input field is empty.",
@@ -17149,7 +17149,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "format",
           "reflectToAttr": false,
           "docs": "Whether to format the value.",
@@ -17887,7 +17887,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "use-grouping",
           "reflectToAttr": false,
           "docs": "Whether to use grouping separators, such as thousands separators or thousand/lakh/crore separators.",
@@ -22382,7 +22382,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "meta-key-selection",
           "reflectToAttr": false,
           "docs": "Defines how multiple items can be selected, when true metaKey\nneeds to be pressed to select or unselect an item and when set to false selection\nof each item can be toggled individually. On touch enabled devices,\nmetaKeySelection is turned off automatically.",
@@ -22758,7 +22758,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "show-toggle-all",
           "reflectToAttr": false,
           "docs": "Whether header checkbox is shown in multiple mode.",
@@ -24838,7 +24838,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "checkbox",
           "reflectToAttr": false,
           "docs": "When specified, allows selecting items with checkboxes",
@@ -25178,7 +25178,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "filter",
           "reflectToAttr": false,
           "docs": "When specified, displays a filter input at header",
@@ -25722,7 +25722,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "show-toggle-all",
           "reflectToAttr": false,
           "docs": "Whether header checkbox is shown in multiple mode",
@@ -31557,7 +31557,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "cancel",
           "reflectToAttr": false,
           "docs": "Picking the current star again, Backspace, Delete or 0 clears the score. Set\n`cancel=\"false\"` (or the property to `false`) to keep a score once picked.",
@@ -32564,7 +32564,7 @@
             "resolved": "boolean",
             "references": {}
           },
-          "mutable": false,
+          "mutable": true,
           "attr": "allow-empty",
           "reflectToAttr": false,
           "docs": "Allows clearing the selection by clicking the selected option again.",

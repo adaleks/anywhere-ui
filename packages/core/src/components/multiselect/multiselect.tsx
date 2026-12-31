@@ -34,6 +34,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 import type { OverlayAnimationDetail } from "../overlay/overlay";
 
@@ -170,6 +171,9 @@ export class AnyMultiselect {
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["checkbox", "filter", "showToggleAll"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => (this.resolvedDeviceMode = mode),
@@ -198,7 +202,7 @@ export class AnyMultiselect {
   /**
    * When specified, allows selecting items with checkboxes
    */
-  @Prop() checkbox: boolean = true;
+  @Prop({ mutable: true }) checkbox: boolean = true;
 
   /**
    * When present, it specifies that the element should be disabled
@@ -213,7 +217,7 @@ export class AnyMultiselect {
   /**
    * When specified, displays a filter input at header
    */
-  @Prop() filter: boolean = true;
+  @Prop({ mutable: true }) filter: boolean = true;
 
   /**
    * Whether to display options as grouped when nested options are provided
@@ -307,7 +311,7 @@ export class AnyMultiselect {
   /**
    * Whether header checkbox is shown in multiple mode
    */
-  @Prop() showToggleAll: boolean = true;
+  @Prop({ mutable: true }) showToggleAll: boolean = true;
 
   /**
    * Callback to invoke when value of dropdown changes
@@ -390,10 +394,12 @@ export class AnyMultiselect {
   }
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
     this.chipResizeObserver?.disconnect();
     this.chipResizeObserver = undefined;

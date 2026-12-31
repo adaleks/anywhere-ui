@@ -21,6 +21,7 @@ import { loadIcons } from "../../utils/load-icons";
 import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 import { TranslationKeys } from "../../utils/translation-keys";
 import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 
 let ratingIds = 0;
 
@@ -70,7 +71,7 @@ export class AnyRating {
    * Picking the current star again, Backspace, Delete or 0 clears the score. Set
    * `cancel="false"` (or the property to `false`) to keep a score once picked.
    */
-  @Prop() cancel: boolean = true;
+  @Prop({ mutable: true }) cancel: boolean = true;
 
   /** Iconify icon of a selected star, for example `fa-solid:heart`. Defaults to a built-in star. */
   @Prop() selectedIcon: string = null;
@@ -141,6 +142,9 @@ export class AnyRating {
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["cancel"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => (this.resolvedDeviceMode = mode),
@@ -188,10 +192,12 @@ export class AnyRating {
   }
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
   }
 
@@ -217,14 +223,6 @@ export class AnyRating {
   private get count(): number {
     const stars = Math.floor(Number(this.stars));
     return Number.isFinite(stars) && stars > 0 ? Math.min(stars, 50) : 5;
-  }
-
-  /**
-   * `cancel` read from the attribute too: a form-associated element reads every string of a
-   * boolean attribute as `true`, so `cancel="false"` would not turn it off (#446).
-   */
-  private get cancels(): boolean {
-    return this.cancel !== false && this.element.getAttribute("cancel") !== "false";
   }
 
   /** A whole score from 1 to the number of stars, or `null`. */
@@ -255,7 +253,7 @@ export class AnyRating {
 
   private pick(star: number) {
     if (!this.editable) return;
-    this.commit(this.cancels && this.value === star ? null : star);
+    this.commit(this.cancel && this.value === star ? null : star);
   }
 
   private focusStar(star: number) {
@@ -317,7 +315,7 @@ export class AnyRating {
       case "Backspace":
       case "Delete":
       case "0":
-        if (!this.cancels) return;
+        if (!this.cancel) return;
         next = null;
         break;
       default:

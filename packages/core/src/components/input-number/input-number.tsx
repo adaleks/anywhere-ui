@@ -24,6 +24,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 import { externalLabelText, setFormValidity, setFormValue } from "../../utils/helpers";
 import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
@@ -81,7 +82,7 @@ export class InputNumber {
   /**
    * Whether to format the value.
    */
-  @Prop() format: boolean = true;
+  @Prop({ mutable: true }) format: boolean = true;
 
   /**
    * Displays spinner buttons.
@@ -220,7 +221,7 @@ export class InputNumber {
   /**
    * Determines whether the input field is empty.
    */
-  @Prop() allowEmpty: boolean = true;
+  @Prop({ mutable: true }) allowEmpty: boolean = true;
 
   /**
    * Locale to be used in formatting.
@@ -256,7 +257,7 @@ export class InputNumber {
   /**
    * Whether to use grouping separators, such as thousands separators or thousand/lakh/crore separators.
    */
-  @Prop() useGrouping: boolean = true;
+  @Prop({ mutable: true }) useGrouping: boolean = true;
 
   /**
    * The minimum number of fraction digits to use.
@@ -321,6 +322,9 @@ export class InputNumber {
   @Prop() deviceMode?: DeviceMode;
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
+
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["format", "allowEmpty", "useGrouping"]);
 
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
@@ -518,10 +522,12 @@ export class InputNumber {
 
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
     this.input?.removeEventListener("input", this.onUserInput, false);
     this.input?.removeEventListener("keydown", this.onInputKeyDown, false);

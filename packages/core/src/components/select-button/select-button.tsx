@@ -23,6 +23,7 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import { FalseAttributes } from "../../utils/false-attributes";
 import type { ToggleButtonChangeEvent } from "../toggle-button/toggle-button";
 import { containComponentEvents } from "../../utils/events";
 
@@ -93,7 +94,7 @@ export class AnySelectButton {
   @Prop() multiple: boolean = false;
 
   /** Allows clearing the selection by clicking the selected option again. */
-  @Prop() allowEmpty: boolean = true;
+  @Prop({ mutable: true }) allowEmpty: boolean = true;
 
   /** Size of the buttons. */
   @Prop() size: "small" | "normal" | "large" = "normal";
@@ -152,6 +153,9 @@ export class AnySelectButton {
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
+  /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
+  private readonly falseAttributes = new FalseAttributes(() => this.element, this, ["allowEmpty"]);
+
   private readonly deviceModeController = new DeviceModeController(
     () => this.deviceMode,
     (mode) => (this.resolvedDeviceMode = mode),
@@ -179,10 +183,12 @@ export class AnySelectButton {
   private itemTemplate: HTMLElement = null;
 
   connectedCallback() {
+    this.falseAttributes.connect();
     this.deviceModeController.connect();
   }
 
   disconnectedCallback() {
+    this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
   }
 

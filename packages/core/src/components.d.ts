@@ -2283,7 +2283,7 @@ export namespace Components {
          */
         "anyStyle": any;
         /**
-          * Empties the field when it loses the focus with an incomplete mask. `auto-clear="false"` turns it off in HTML too (a form-associated element reads every other boolean attribute value as true).
+          * Empties the field when it loses the focus with an incomplete mask; `auto-clear="false"` turns it off.
           * @default true
          */
         "autoClear": boolean;
@@ -11868,7 +11868,7 @@ declare namespace LocalJSX {
          */
         "anyStyle"?: any;
         /**
-          * Empties the field when it loses the focus with an incomplete mask. `auto-clear="false"` turns it off in HTML too (a form-associated element reads every other boolean attribute value as true).
+          * Empties the field when it loses the focus with an incomplete mask; `auto-clear="false"` turns it off.
           * @default true
          */
         "autoClear"?: boolean;
