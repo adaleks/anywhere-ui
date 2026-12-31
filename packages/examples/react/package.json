@@ -1,7 +1,7 @@
 {
   "name": "@anywhere-ui/example-react",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "AnywhereUI React bindings example",
   "type": "module",
   "scripts": {

@@ -25,6 +25,8 @@
   .any-tree-table {
     width: 100%;
     border-collapse: collapse;
+    // a page in quirks mode (no doctype) resets the color of a table
+    color: inherit;
     font-size: 0.875rem;
   }
 

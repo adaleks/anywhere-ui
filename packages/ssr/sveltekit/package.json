@@ -1,7 +1,7 @@
 {
   "name": "@anywhere-ui/ssr-sveltekit",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "SvelteKit smoke app for AnywhereUI server-side rendering",
   "type": "module",
   "scripts": {

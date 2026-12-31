@@ -20,6 +20,48 @@ export const compareVersions = (a, b) => {
 
 export const RELEASE_HIGHLIGHTS = [
   {
+    version: "1.1.0",
+    title: "TreeTable, new form controls and server-rendered data",
+    summary:
+      "TreeTable brings hierarchical rows to the data components, InputMask, InputOtp and Rating join the form controls, Message, ProgressSpinner, Avatar and Divider fill in the everyday building blocks, and the server now renders the data of options, menus, trees and tables.",
+    highlights: [
+      {
+        icon: "fa-solid:sitemap",
+        title: "TreeTable",
+        text: "Hierarchical rows in columns: lazy children, single, multiple and checkbox selection with a partial state, sorting and filtering that keep the hierarchy, and the keyboard of a treegrid, with touch-sized rows in mobile mode.",
+        link: { label: "TreeTable", href: "tree-table" },
+        media: { type: "image", image: "tree-table", alt: "TreeTable with expanded folders and two files checked, their parents in the partial state" },
+      },
+      {
+        icon: "fa-solid:keyboard",
+        title: "InputMask, InputOtp and Rating",
+        text: "A field in a fixed format such as a phone number, a one-time code that takes a paste or the code from a text message, and a star rating: all three are form-associated and report `required` to the form.",
+        link: { label: "InputMask", href: "input-mask" },
+        media: { type: "image", image: "form-inputs", alt: "A phone number in InputMask, four digits typed into InputOtp and four of five Rating stars" },
+      },
+      {
+        icon: "fa-solid:comment-alt",
+        title: "Message, ProgressSpinner, Avatar and Divider",
+        text: "Inline messages in every severity, an indeterminate spinner, avatars with images, initials or icons that overlap in a group, and separators with content.",
+        link: { label: "Message", href: "message" },
+        media: { type: "image", image: "display", alt: "Success and info messages, a divider labelled Team, an avatar group with a +2 avatar and a spinner" },
+      },
+      {
+        icon: "fa-solid:server",
+        title: "The server renders the data too",
+        text: "`options`, `items`, `nodes` and the rows and columns of DataTable and TreeTable take JSON in their attribute, so the server draws them; the Next.js, Nuxt, Angular and SvelteKit integrations write it for you.",
+        link: { label: "Get Started", href: "setup" },
+        media: { type: "ssr", caption: "Options, menus, trees and table rows rendered on the server and picked up while the page hydrates." },
+      },
+      {
+        icon: "fa-solid:bell",
+        title: "The next release, always visible",
+        text: "The changelog and these release notes list what is coming in the next version as its issues close, and false boolean attributes such as `cancel=\"false\"` now turn a default-true option off on form controls.",
+        link: { label: "Release notes", href: "release-notes" },
+      },
+    ],
+  },
+  {
     version: "1.0.1",
     title: "The 1.0 release, republished",
     summary:
