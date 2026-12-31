@@ -15,6 +15,11 @@ async function setup(page: any, props: Record<string, unknown> = {}) {
     const autocomplete = document.querySelector("any-autocomplete") as any;
     Object.assign(autocomplete, values);
   }, { options: OPTIONS, ...props });
+  // `multiple` renders the input anew inside the chip box; typing before that render lands
+  // would go to the input it replaces (a key pressed in between reaches nothing)
+  if (props.multiple) {
+    await expect(page.locator("any-autocomplete .any-autocomplete-multiple-input")).toBeAttached();
+  }
 }
 
 test.describe("any-autocomplete", () => {
