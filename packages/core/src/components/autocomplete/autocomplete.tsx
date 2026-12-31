@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   AttachInternals,
   Component,
   Element,
@@ -26,6 +27,7 @@ import {
 } from "../../utils/device-mode";
 import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /** Pass Through sections forwarded to the full-screen search of `any-overlay`. */
 const SHEET_SECTIONS = ["sheet", "sheetHeader", "sheetContent", "sheetFooter"] as const;
@@ -74,6 +76,12 @@ export class AnyAutocomplete {
 
   /** Suggestions shown in the overlay. */
   @Prop() options: any[] = [];
+
+  /** Reads `options` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("options")
+  protected optionsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /** Name of the label field of an option. */
   @Prop() optionLabel: string = "label";

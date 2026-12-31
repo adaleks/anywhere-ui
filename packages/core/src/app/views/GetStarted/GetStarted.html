@@ -6,6 +6,7 @@
       Upgrading an app from 0.12 or earlier? <a href="migration" data-link>Migrating to 1.0</a> lists
       every renamed event, CSS part, prop and method and the other changes on the way to 1.0.
     </p>
+    <div data-page-changes></div>
   </div>
 </div>
 <div class="content-section documentation">
@@ -175,9 +176,13 @@ const { html } = await renderToString(pageHtml, {
 });
   </code></pre>
   <p>
-    The server only sees attributes: object and array props (<code>options</code>,
-    <code>items</code>) are applied when the component hydrates, and overlays render closed until
-    the client opens them.
+    The server only sees attributes, so the object and array props that hold the data
+    (<code>options</code>, <code>items</code>, <code>nodes</code>, a DataTable's <code>value</code>
+    and <code>columns</code>) take JSON in their attribute, such as
+    <code>options='[{"label":"Rome","value":"RM"}]'</code>: the server renders the data and the
+    browser reads the same JSON while it hydrates. The framework integrations write it for you.
+    Functions and elements reach the component in the browser, and overlays render closed until the
+    client opens them.
   </p>
 
   <h5>Run the showcase locally</h5>

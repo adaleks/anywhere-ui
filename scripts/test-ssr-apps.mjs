@@ -49,6 +49,8 @@ const SERVER_COMPONENTS = {
     "any-input-mask",
     "any-input-otp",
     "any-rating",
+    "any-dropdown",
+    "any-data-table",
   ],
 };
 
@@ -165,6 +167,20 @@ try {
       if (!/<any-input-text[^>]*>\s*<template shadowrootmode="open"[\s\S]*?<\/template>(?:<!--[^>]*-->|\s)*<span[^>]*slot="start"[^>]*data-slotted/.test(html)) {
         fail("server HTML has no <any-input-text> with its slotted child after the shadow root");
       }
+      // object and array props reach the server render as JSON attributes (#339): the
+      // Dropdown shows the label of its value from its options, the DataTable its rows
+      // (from its shadow root, not its attributes, which hold the JSON; the shadow root holds
+      // other components' templates, so read up to the closing tag)
+      const shadowOf = (tag) => {
+        const host = html.search(new RegExp(`<${tag}[\\s>]`));
+        const start = host < 0 ? -1 : html.indexOf('<template shadowrootmode="open"', host);
+        return start < 0 ? "" : html.slice(start, html.indexOf(`</${tag}>`, start));
+      };
+      if (!shadowOf("any-dropdown").includes("Rome")) fail("server HTML has no Dropdown label from its options (an array prop did not reach the server render)");
+      const table = shadowOf("any-data-table");
+      if (!table.includes("City") || !table.includes("Arlington")) {
+        fail("server HTML has no DataTable columns and rows (an array prop did not reach the server render)");
+      }
       if (!html.includes("Clicked 0")) fail("server HTML misses the client component's initial state");
       // a camelCase prop (`helperText`) reaches the server render
       if (!/<small[^>]*>(?:<!--[^>]*-->)?Rendered on the server<\/small>/.test(html)) {
@@ -252,6 +268,18 @@ try {
         if (slotted.count !== 1 || slotted.parent !== "any-input-text" || slotted.slot !== "start" || !slotted.shown) {
           fail(`the slotted InputText child after hydration: ${JSON.stringify(slotted)}`);
         }
+
+        // the data the server rendered stays after hydration (#339): React sets the props only
+        // after the components started, so the Dropdown takes its options after its value
+        await page
+          .waitForFunction(
+            () =>
+              document.querySelector("any-dropdown")?.shadowRoot?.querySelector(".any-dropdown-label")?.textContent?.trim() === "Rome" &&
+              !!document.querySelector("any-data-table")?.shadowRoot?.textContent?.includes("Arlington"),
+            null,
+            { timeout: 5_000 }
+          )
+          .catch(() => fail("after hydration the Dropdown does not show \"Rome\" or the DataTable lost its rows"));
 
         const state = page.locator("#state");
         await page.locator("#increment").click();

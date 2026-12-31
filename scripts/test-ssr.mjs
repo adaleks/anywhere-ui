@@ -14,6 +14,9 @@
 // 3. Client: the server HTML is opened in Chromium with the regular `dist` build.
 //    Every component must hydrate (`.hydrated`) without console errors and
 //    without rendering its content twice next to the server markup.
+//    Object and array props read JSON from their attribute (#339): every one has a sample
+//    that each render carries, the server render must read it into the prop and draw the
+//    data, and the client must read the same value while it hydrates.
 // 4. Custom elements: every `dist/components` element (the build the Angular,
 //    React and Vue wrappers use) is defined and created with
 //    `document.createElement`. A constructor that sets an attribute makes the
@@ -26,6 +29,7 @@ import { createReadStream, existsSync, readdirSync, readFileSync, statSync } fro
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
+import { jsonProps } from "./ssr-json-props.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const core = join(here, "../packages/core");
@@ -99,8 +103,79 @@ const STATES = {
   "any-overlay": ["visible"],
 };
 
+// A sample for every object and array prop that reads JSON from its attribute (#339,
+// `scripts/ssr-json-props.mjs`): each render of the component carries it. `attrs` adds plain
+// attributes, `shows` is text the server render must draw from the data (in the shadow root,
+// not in the attributes) and `hides` text it must not (a hidden column).
+const CITIES = [
+  { label: "New York", value: "NY" },
+  { label: "Rome", value: "RM" },
+];
+const JSON_SAMPLES = {
+  "any-autocomplete": { props: { options: CITIES } },
+  "any-breadcrumb": { props: { items: [{ label: "Home" }, { label: "Components" }] }, shows: ["Components"] },
+  "any-contextmenu": { props: { items: [{ label: "Copy" }, { label: "Paste" }] } },
+  "any-data-table": {
+    props: {
+      columns: [
+        { field: "name", header: "Name" },
+        { field: "city", header: "City" },
+      ],
+      value: [
+        { id: 1, name: "Ada", city: "London" },
+        { id: 2, name: "Grace", city: "Arlington" },
+      ],
+      selection: [],
+      expandedRows: [],
+      expandedRowGroups: [],
+      filters: {},
+      multiSortMeta: [],
+      hiddenColumns: ["city"],
+      columnOrder: ["name", "city"],
+    },
+    shows: ["Name", "Ada", "Grace"],
+    hides: ["Arlington"],
+  },
+  "any-dropdown": { props: { options: CITIES }, attrs: 'value="RM"', shows: ["Rome"] },
+  "any-listbox": { props: { options: CITIES }, shows: ["New York", "Rome"] },
+  "any-menu": { props: { items: [{ label: "Profile" }, { label: "Sign out" }] }, shows: ["Sign out"] },
+  "any-menubar": { props: { items: [{ label: "File" }, { label: "Edit" }] }, shows: ["Edit"] },
+  "any-multiselect": { props: { options: CITIES } },
+  "any-paginator": { props: { rowsPerPageOptions: [5, 15] } },
+  "any-select-button": {
+    props: {
+      options: [
+        { label: "Day", value: "d" },
+        { label: "Week", value: "w" },
+      ],
+    },
+    shows: ["Day", "Week"],
+  },
+  "any-tree": {
+    props: {
+      nodes: [{ key: "fruit", label: "Fruit", children: [{ key: "apple", label: "Apple" }] }],
+      expandedKeys: ["fruit"],
+      selectedKeys: ["apple"],
+    },
+    attrs: 'selection-mode="single"',
+    shows: ["Fruit", "Apple"],
+  },
+};
+const JSON_PROPS = jsonProps(components);
+const attributeOf = (tag, prop) =>
+  components.find((component) => component.tag === tag).props.find((p) => p.name === prop).attr;
+const jsonAttribute = (value) => `'${JSON.stringify(value).replace(/&/g, "&amp;").replace(/'/g, "&#39;")}'`;
+const sampleAttrs = (tag) => {
+  const sample = JSON_SAMPLES[tag];
+  if (!sample) return "";
+  const json = Object.entries(sample.props)
+    .filter(([prop]) => JSON_PROPS[tag]?.includes(prop))
+    .map(([prop, value]) => `${attributeOf(tag, prop)}=${jsonAttribute(value)}`);
+  return [sample.attrs ?? "", ...json].join(" ");
+};
+
 const markup = (tag, extra = "") =>
-  `<${tag} ${ATTRS[tag] ?? ""} ${extra}>${CONTENT[tag] ?? ""}</${tag}>`;
+  `<${tag} ${ATTRS[tag] ?? ""} ${sampleAttrs(tag)} ${extra}>${CONTENT[tag] ?? ""}</${tag}>`;
 
 const failures = [];
 const fail = (message) => failures.push(message);
@@ -108,7 +183,7 @@ let renders = 0;
 
 // ------------------------------------------------------------------ server
 
-const serverRender = async (html, label) => {
+const serverRender = async (html, label, options = {}) => {
   renders++;
   let result;
   try {
@@ -117,6 +192,7 @@ const serverRender = async (html, label) => {
       fullDocument: false,
       prettyHtml: false,
       timeout: 10_000,
+      ...options,
     });
   } catch (error) {
     fail(`${label}: renderToString threw ${error.message}`);
@@ -154,6 +230,38 @@ for (const { tag } of components) {
     if (shadowTags.has(tag) && !new RegExp(`<${tag}[^>]*>\\s*<template shadowrootmode="open"`).test(html)) {
       fail(`${label}: no Declarative Shadow DOM for a shadow component`);
     }
+  }
+}
+
+// The JSON props: a sample for each, read into the prop and drawn by the server render.
+for (const tag of Object.keys(JSON_SAMPLES)) {
+  if (!JSON_PROPS[tag]) fail(`${tag}: JSON_SAMPLES has a sample, but the component reads no JSON attribute`);
+}
+for (const [tag, names] of Object.entries(JSON_PROPS)) {
+  const sample = JSON_SAMPLES[tag];
+  const missing = names.filter((name) => !(name in (sample?.props ?? {})));
+  if (missing.length) {
+    fail(`${tag}: no sample for the JSON prop(s) ${missing.join(", ")} (JSON_SAMPLES in scripts/test-ssr.mjs)`);
+    continue;
+  }
+  const read = {};
+  const html = await serverRender(markup(tag), `${tag} (JSON props)`, {
+    afterHydrate: (document) => {
+      const element = document.querySelector(tag);
+      for (const name of names) read[name] = JSON.stringify(element?.[name]);
+    },
+  });
+  for (const name of names) {
+    if (read[name] !== JSON.stringify(sample.props[name])) {
+      fail(`${tag}: the server render read ${name} as ${read[name]} from its JSON attribute`);
+    }
+  }
+  const shadow = html.slice(Math.max(0, html.indexOf("<template")));
+  for (const text of sample.shows ?? []) {
+    if (!shadow.includes(text)) fail(`${tag}: the server render does not show "${text}" from its JSON props`);
+  }
+  for (const text of sample.hides ?? []) {
+    if (shadow.includes(text)) fail(`${tag}: the server render shows "${text}", which its JSON props hide`);
   }
 }
 
@@ -274,6 +382,18 @@ try {
     if (duplicates > 1) fail(`client: ${tag} rendered its content ${duplicates} times`);
   }
   for (const error of errors) fail(`client console: ${error.split("\n")[0]}`);
+  // the client reads the same JSON while it hydrates
+  const misread = await tab.evaluate(
+    ({ samples, json }) =>
+      Object.entries(json).flatMap(([tag, names]) => {
+        const element = document.querySelector(`[data-ssr="${tag}"] > ${tag}`);
+        return names
+          .filter((name) => JSON.stringify(element?.[name]) !== JSON.stringify(samples[tag].props[name]))
+          .map((name) => `${tag}.${name} = ${JSON.stringify(element?.[name])}`);
+      }),
+    { samples: JSON_SAMPLES, json: JSON_PROPS }
+  );
+  for (const prop of misread) fail(`client: ${prop} after hydration, not its JSON attribute's value`);
 
   // A phone: `deviceMode` defaults to "auto" (#385), which the server resolves to desktop;
   // every component must switch to the mobile presentation while it hydrates.

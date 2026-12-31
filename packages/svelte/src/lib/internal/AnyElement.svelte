@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { BROWSER } from "esm-env";
-  import { SSR_PROPS } from "./ssr-metadata";
+  import { JSON_PROPS, SSR_PROPS } from "./ssr-metadata";
 
   let {
     tag,
@@ -74,11 +74,13 @@
 
   // On the server the effects below never run, so the props are written as the
   // component's attributes (`helperText` → `helper-text`): the components render
-  // with them on the server (`@anywhere-ui/svelte/kit`). Objects and arrays only
-  // reach the component in the browser.
+  // with them on the server (`@anywhere-ui/svelte/kit`). An object or array prop the
+  // component reads from JSON (`options`, `items`, a DataTable's `value`, #339) is written
+  // as JSON; any other object only reaches the component in the browser.
   const serverAttributes = $derived.by(() => {
     if (BROWSER) return {};
     const names = SSR_PROPS[tag] ?? {};
+    const json = JSON_PROPS[tag] ?? [];
     const values: Record<string, any> = { ...forwarded.properties, ...props };
     if (model === "value" || model === "both" || model === "value-visible") values.value = value;
     if (model === "checked" || model === "both") values.checked = checked;
@@ -86,6 +88,10 @@
     const attributes: Record<string, string | undefined> = {};
     for (const [key, val] of Object.entries(values)) {
       const name = names[key];
+      if (name && val != null && typeof val === "object" && json.includes(key)) {
+        attributes[name] = JSON.stringify(val);
+        continue;
+      }
       if (!name || !["string", "number", "boolean"].includes(typeof val)) continue;
       // Svelte writes HTML boolean attributes (`disabled`, `readonly`, …) as present or
       // absent, so `disabled="false"` would arrive as `disabled=""` (true): leave a

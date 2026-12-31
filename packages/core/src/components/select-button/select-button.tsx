@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   AttachInternals,
   Component,
   Element,
@@ -26,6 +27,7 @@ import {
 import { FalseAttributes } from "../../utils/false-attributes";
 import type { ToggleButtonChangeEvent } from "../toggle-button/toggle-button";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 const selectButtonIds = { current: 0 };
 
@@ -74,6 +76,12 @@ export class AnySelectButton {
 
   /** Options to choose from: objects or primitive values. */
   @Prop() options: any[] = [];
+
+  /** Reads `options` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("options")
+  protected optionsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /** Name of the label field of an option object. */
   @Prop() optionLabel: string = "label";

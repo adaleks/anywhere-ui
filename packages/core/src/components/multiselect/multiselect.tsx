@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   AttachInternals,
   Component,
   Element,
@@ -37,6 +38,7 @@ import {
 import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 import type { OverlayAnimationDetail } from "../overlay/overlay";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /**
  * Detail of the MultiSelect panel events (`aOnPanelShow`, `aOnPanelHide`, ...): the event of
@@ -264,6 +266,12 @@ export class AnyMultiselect {
    */
   @Prop() options: any[] = null;
 
+  /** Reads `options` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("options")
+  protected optionsFromAttribute(value: string) {
+    return parseJsonAttribute(value, null);
+  }
+
   /**
    * Name of the value field of an option
    */
@@ -368,6 +376,9 @@ export class AnyMultiselect {
    */
   @Event() aOnClick?: EventEmitter<MouseEvent>;
 
+  // the options can arrive after the value: a framework sets its props once the element
+  // started (React after hydration), so the label follows either of them
+  @Watch("options")
   @Watch("value")
   valueChanged() {
     this.updateLabel();
@@ -646,11 +657,13 @@ export class AnyMultiselect {
   }
 
   findLabelByValue(val: any): string {
+    // a value can come before its options (see valueChanged)
+    const options = Array.isArray(this.options) ? this.options : [];
     if (this.group) {
       let label = null;
 
-      for (let i = 0; i < this.options.length; i++) {
-        let subOptions = this.getOptionGroupChildren(this.options[i]);
+      for (let i = 0; i < options.length; i++) {
+        let subOptions = this.getOptionGroupChildren(options[i]);
         if (subOptions) {
           label = this.searchLabelByValue(val, subOptions);
 
@@ -662,7 +675,7 @@ export class AnyMultiselect {
 
       return label;
     } else {
-      return this.searchLabelByValue(val, this.options);
+      return this.searchLabelByValue(val, options);
     }
   }
 

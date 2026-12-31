@@ -55,6 +55,8 @@ import { defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/
 import { defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
+import { ssrProp } from './ssr-prop';
+
 
 
 
@@ -69,7 +71,7 @@ export const AnyAccordion: StencilVueComponent<JSX.AnyAccordion> = /*@__PURE__*/
   'unstyled',
   'externalStyles',
   'deviceMode'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyAccordionPanel: StencilVueComponent<JSX.AnyAccordionPanel> = /*@__PURE__*/ defineContainer<JSX.AnyAccordionPanel>('any-accordion-panel', defineAnyAccordionPanel, [
@@ -85,7 +87,7 @@ export const AnyAccordionPanel: StencilVueComponent<JSX.AnyAccordionPanel> = /*@
   'aOnToggle'
 ], [
   'aOnToggle'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete, JSX.AnyAutocomplete["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyAutocomplete, JSX.AnyAutocomplete["value"]>('any-autocomplete', defineAnyAutocomplete, [
@@ -137,7 +139,7 @@ export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete, JSX.AnyAu
   'aOnBlur',
   'aOnClear'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'value', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyAvatar: StencilVueComponent<JSX.AnyAvatar> = /*@__PURE__*/ defineContainer<JSX.AnyAvatar>('any-avatar', defineAnyAvatar, [
@@ -157,7 +159,7 @@ export const AnyAvatar: StencilVueComponent<JSX.AnyAvatar> = /*@__PURE__*/ defin
   'aOnImageError'
 ], [
   'aOnImageError'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyAvatarGroup: StencilVueComponent<JSX.AnyAvatarGroup> = /*@__PURE__*/ defineContainer<JSX.AnyAvatarGroup>('any-avatar-group', defineAnyAvatarGroup, [
@@ -169,7 +171,7 @@ export const AnyAvatarGroup: StencilVueComponent<JSX.AnyAvatarGroup> = /*@__PURE
   'unstyled',
   'externalStyles',
   'deviceMode'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineContainer<JSX.AnyBadge>('any-badge', defineAnyBadge, [
@@ -183,12 +185,12 @@ export const AnyBadge: StencilVueComponent<JSX.AnyBadge> = /*@__PURE__*/ defineC
   'pt',
   'unstyled',
   'externalStyles'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyBadgeOverlay: StencilVueComponent<JSX.AnyBadgeOverlay> = /*@__PURE__*/ defineContainer<JSX.AnyBadgeOverlay>('any-badge-overlay', defineAnyBadgeOverlay, [
   'styleClass'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp });
 
 
 export const AnyBreadcrumb: StencilVueComponent<JSX.AnyBreadcrumb> = /*@__PURE__*/ defineContainer<JSX.AnyBreadcrumb>('any-breadcrumb', defineAnyBreadcrumb, [
@@ -205,7 +207,7 @@ export const AnyBreadcrumb: StencilVueComponent<JSX.AnyBreadcrumb> = /*@__PURE__
   'aOnItemSelect'
 ], [
   'aOnItemSelect'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['items', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyButton: StencilVueComponent<JSX.AnyButton> = /*@__PURE__*/ defineContainer<JSX.AnyButton>('any-button', defineAnyButton, [
@@ -235,7 +237,7 @@ export const AnyButton: StencilVueComponent<JSX.AnyButton> = /*@__PURE__*/ defin
   'aOnClick',
   'aOnFocus',
   'aOnBlur'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["checked"]> = /*@__PURE__*/ defineContainer<JSX.AnyCheckbox, JSX.AnyCheckbox["checked"]>('any-checkbox', defineAnyCheckbox, [
@@ -268,7 +270,7 @@ export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["
   'aOnFocus',
   'aOnBlur'
 ],
-'checked', 'valueChange', undefined);
+'checked', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles', 'styleClass', 'value'] });
 
 
 export const AnyChip: StencilVueComponent<JSX.AnyChip> = /*@__PURE__*/ defineContainer<JSX.AnyChip>('any-chip', defineAnyChip, [
@@ -290,7 +292,7 @@ export const AnyChip: StencilVueComponent<JSX.AnyChip> = /*@__PURE__*/ defineCon
   'aOnRemove'
 ], [
   'aOnRemove'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyConfirmDialog: StencilVueComponent<JSX.AnyConfirmDialog> = /*@__PURE__*/ defineContainer<JSX.AnyConfirmDialog>('any-confirm-dialog', defineAnyConfirmDialog, [
@@ -313,7 +315,7 @@ export const AnyConfirmDialog: StencilVueComponent<JSX.AnyConfirmDialog> = /*@__
   'aOnAccept',
   'aOnReject',
   'visibleChange'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'externalStyles', 'pt'] });
 
 
 export const AnyContextmenu: StencilVueComponent<JSX.AnyContextmenu> = /*@__PURE__*/ defineContainer<JSX.AnyContextmenu>('any-contextmenu', defineAnyContextmenu, [
@@ -335,7 +337,7 @@ export const AnyContextmenu: StencilVueComponent<JSX.AnyContextmenu> = /*@__PURE
   'aOnItemSelect',
   'aOnShow',
   'aOnHide'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['items', 'target', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/ defineContainer<JSX.AnyDataTable>('any-data-table', defineAnyDataTable, [
@@ -446,7 +448,7 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
   'aOnEditComplete',
   'aOnEditCancel',
   'virtualRangeChange'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['value', 'columns', 'selection', 'rowClass', 'rowStyle', 'expandedRows', 'rowExpansion', 'groupHeader', 'groupFooter', 'expandedRowGroups', 'contextMenuSelection', 'columnWidths', 'columnOrder', 'filters', 'hiddenColumns', 'multiSortMeta', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker, JSX.AnyDatePicker["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDatePicker, JSX.AnyDatePicker["value"]>('any-date-picker', defineAnyDatePicker, [
@@ -494,7 +496,7 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker, JSX.AnyDatePi
   'valueChange',
   'visibleChange'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['disabledDates', 'presets', 'dateTemplate', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defineContainer<JSX.AnyDialog>('any-dialog', defineAnyDialog, [
@@ -528,7 +530,7 @@ export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defin
   'visibleChange',
   'aOnShow',
   'aOnHide'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyDivider: StencilVueComponent<JSX.AnyDivider> = /*@__PURE__*/ defineContainer<JSX.AnyDivider>('any-divider', defineAnyDivider, [
@@ -542,7 +544,7 @@ export const AnyDivider: StencilVueComponent<JSX.AnyDivider> = /*@__PURE__*/ def
   'unstyled',
   'externalStyles',
   'deviceMode'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyDrawer: StencilVueComponent<JSX.AnyDrawer> = /*@__PURE__*/ defineContainer<JSX.AnyDrawer>('any-drawer', defineAnyDrawer, [
@@ -574,7 +576,7 @@ export const AnyDrawer: StencilVueComponent<JSX.AnyDrawer> = /*@__PURE__*/ defin
   'visibleChange',
   'aOnShow',
   'aOnHide'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDropdown, JSX.AnyDropdown["value"]>('any-dropdown', defineAnyDropdown, [
@@ -631,7 +633,7 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'aOnBlur',
   'aOnClick'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'anyStyle', 'pt', 'styleClass', 'externalStyles', 'value'] });
 
 
 export const AnyInputMask: StencilVueComponent<JSX.AnyInputMask, JSX.AnyInputMask["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputMask, JSX.AnyInputMask["value"]>('any-input-mask', defineAnyInputMask, [
@@ -665,7 +667,7 @@ export const AnyInputMask: StencilVueComponent<JSX.AnyInputMask, JSX.AnyInputMas
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInputNumber["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputNumber, JSX.AnyInputNumber["value"]>('any-input-number', defineAnyInputNumber, [
@@ -727,7 +729,7 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
   'aOnKeyDown',
   'valueChange'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'externalStyles', 'inputStyle', 'pt'] });
 
 
 export const AnyInputOtp: StencilVueComponent<JSX.AnyInputOtp, JSX.AnyInputOtp["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputOtp, JSX.AnyInputOtp["value"]>('any-input-otp', defineAnyInputOtp, [
@@ -759,7 +761,7 @@ export const AnyInputOtp: StencilVueComponent<JSX.AnyInputOtp, JSX.AnyInputOtp["
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyInputSwitch: StencilVueComponent<JSX.AnyInputSwitch, JSX.AnyInputSwitch["checked"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputSwitch, JSX.AnyInputSwitch["checked"]>('any-input-switch', defineAnyInputSwitch, [
@@ -789,7 +791,7 @@ export const AnyInputSwitch: StencilVueComponent<JSX.AnyInputSwitch, JSX.AnyInpu
   'aOnFocus',
   'aOnBlur'
 ],
-'checked', 'valueChange', undefined);
+'checked', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'styleClass', 'trueValue', 'falseValue', 'pt', 'externalStyles'] });
 
 
 export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputText["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputText, JSX.AnyInputText["value"]>('any-input-text', defineAnyInputText, [
@@ -825,7 +827,7 @@ export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputTex
 ], [
   'valueChange'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['inputStyle', 'pt', 'anyStyle', 'styleClass', 'externalStyles'] });
 
 
 export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.AnyInputTextarea["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputTextarea, JSX.AnyInputTextarea["value"]>('any-input-textarea', defineAnyInputTextarea, [
@@ -865,7 +867,7 @@ export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.Any
   'aOnInput',
   'valueChange'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['pt', 'anyStyle', 'styleClass', 'externalStyles'] });
 
 
 export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyListbox, JSX.AnyListbox["value"]>('any-listbox', defineAnyListbox, [
@@ -911,7 +913,7 @@ export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["val
 ], [
   'valueChange'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'value', 'anyStyle', 'pt', 'styleClass', 'externalStyles', 'listStyle'] });
 
 
 export const AnyMenu: StencilVueComponent<JSX.AnyMenu> = /*@__PURE__*/ defineContainer<JSX.AnyMenu>('any-menu', defineAnyMenu, [
@@ -928,7 +930,7 @@ export const AnyMenu: StencilVueComponent<JSX.AnyMenu> = /*@__PURE__*/ defineCon
   'aOnItemSelect'
 ], [
   'aOnItemSelect'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['items', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ defineContainer<JSX.AnyMenubar>('any-menubar', defineAnyMenubar, [
@@ -945,7 +947,7 @@ export const AnyMenubar: StencilVueComponent<JSX.AnyMenubar> = /*@__PURE__*/ def
   'aOnItemSelect'
 ], [
   'aOnItemSelect'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['items', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyMessage: StencilVueComponent<JSX.AnyMessage> = /*@__PURE__*/ defineContainer<JSX.AnyMessage>('any-message', defineAnyMessage, [
@@ -968,7 +970,7 @@ export const AnyMessage: StencilVueComponent<JSX.AnyMessage> = /*@__PURE__*/ def
 ], [
   'visibleChange',
   'aOnClose'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyMultiselect, JSX.AnyMultiselect["value"]>('any-multiselect', defineAnyMultiselect, [
@@ -1030,7 +1032,7 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
   'aOnBlur',
   'aOnClick'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'styleClass', 'externalStyles', 'options', 'value'] });
 
 
 export const AnyPaginator: StencilVueComponent<JSX.AnyPaginator> = /*@__PURE__*/ defineContainer<JSX.AnyPaginator>('any-paginator', defineAnyPaginator, [
@@ -1055,7 +1057,7 @@ export const AnyPaginator: StencilVueComponent<JSX.AnyPaginator> = /*@__PURE__*/
   'pageChange'
 ], [
   'pageChange'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['rowsPerPageOptions', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyPassword: StencilVueComponent<JSX.AnyPassword, JSX.AnyPassword["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyPassword, JSX.AnyPassword["value"]>('any-password', defineAnyPassword, [
@@ -1095,7 +1097,7 @@ export const AnyPassword: StencilVueComponent<JSX.AnyPassword, JSX.AnyPassword["
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ defineContainer<JSX.AnyPopover>('any-popover', defineAnyPopover, [
@@ -1120,7 +1122,7 @@ export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ def
   'visibleChange',
   'aOnShow',
   'aOnHide'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['target', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyProgressBar: StencilVueComponent<JSX.AnyProgressBar> = /*@__PURE__*/ defineContainer<JSX.AnyProgressBar>('any-progress-bar', defineAnyProgressBar, [
@@ -1139,7 +1141,7 @@ export const AnyProgressBar: StencilVueComponent<JSX.AnyProgressBar> = /*@__PURE
   'unstyled',
   'externalStyles',
   'deviceMode'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyProgressSpinner: StencilVueComponent<JSX.AnyProgressSpinner> = /*@__PURE__*/ defineContainer<JSX.AnyProgressSpinner>('any-progress-spinner', defineAnyProgressSpinner, [
@@ -1152,7 +1154,7 @@ export const AnyProgressSpinner: StencilVueComponent<JSX.AnyProgressSpinner> = /
   'unstyled',
   'externalStyles',
   'deviceMode'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyRadioButton: StencilVueComponent<JSX.AnyRadioButton, JSX.AnyRadioButton["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyRadioButton, JSX.AnyRadioButton["value"]>('any-radio-button', defineAnyRadioButton, [
@@ -1181,7 +1183,7 @@ export const AnyRadioButton: StencilVueComponent<JSX.AnyRadioButton, JSX.AnyRadi
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['value', 'anyStyle', 'styleClass', 'pt', 'externalStyles'] });
 
 
 export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioGroup["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyRadioGroup, JSX.AnyRadioGroup["value"]>('any-radio-group', defineAnyRadioGroup, [
@@ -1203,7 +1205,7 @@ export const AnyRadioGroup: StencilVueComponent<JSX.AnyRadioGroup, JSX.AnyRadioG
 ], [
   'valueChange'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['value', 'pt', 'anyStyle', 'styleClass', 'externalStyles'] });
 
 
 export const AnyRating: StencilVueComponent<JSX.AnyRating, JSX.AnyRating["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyRating, JSX.AnyRating["value"]>('any-rating', defineAnyRating, [
@@ -1233,7 +1235,7 @@ export const AnyRating: StencilVueComponent<JSX.AnyRating, JSX.AnyRating["value"
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyRippleEffect: StencilVueComponent<JSX.AnyRippleEffect> = /*@__PURE__*/ defineContainer<JSX.AnyRippleEffect>('any-ripple-effect', defineAnyRippleEffect, [
@@ -1244,7 +1246,7 @@ export const AnyRippleEffect: StencilVueComponent<JSX.AnyRippleEffect> = /*@__PU
   'unstyled',
   'styleClass',
   'externalStyles'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'styleClass', 'externalStyles'] });
 
 
 export const AnySelectButton: StencilVueComponent<JSX.AnySelectButton, JSX.AnySelectButton["value"]> = /*@__PURE__*/ defineContainer<JSX.AnySelectButton, JSX.AnySelectButton["value"]>('any-select-button', defineAnySelectButton, [
@@ -1280,7 +1282,7 @@ export const AnySelectButton: StencilVueComponent<JSX.AnySelectButton, JSX.AnySe
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'value', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnySkeleton: StencilVueComponent<JSX.AnySkeleton> = /*@__PURE__*/ defineContainer<JSX.AnySkeleton>('any-skeleton', defineAnySkeleton, [
@@ -1296,7 +1298,7 @@ export const AnySkeleton: StencilVueComponent<JSX.AnySkeleton> = /*@__PURE__*/ d
   'unstyled',
   'externalStyles',
   'deviceMode'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnySlider: StencilVueComponent<JSX.AnySlider, JSX.AnySlider["value"]> = /*@__PURE__*/ defineContainer<JSX.AnySlider, JSX.AnySlider["value"]>('any-slider', defineAnySlider, [
@@ -1334,14 +1336,14 @@ export const AnySlider: StencilVueComponent<JSX.AnySlider, JSX.AnySlider["value"
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined);
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['valueFormat', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyTabPanel: StencilVueComponent<JSX.AnyTabPanel> = /*@__PURE__*/ defineContainer<JSX.AnyTabPanel>('any-tab-panel', defineAnyTabPanel, [
   'header',
   'disabled',
   'selected'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp });
 
 
 export const AnyTabView: StencilVueComponent<JSX.AnyTabView> = /*@__PURE__*/ defineContainer<JSX.AnyTabView>('any-tab-view', defineAnyTabView, [
@@ -1356,7 +1358,7 @@ export const AnyTabView: StencilVueComponent<JSX.AnyTabView> = /*@__PURE__*/ def
   'aOnTabChange'
 ], [
   'aOnTabChange'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyTag: StencilVueComponent<JSX.AnyTag> = /*@__PURE__*/ defineContainer<JSX.AnyTag>('any-tag', defineAnyTag, [
@@ -1370,7 +1372,7 @@ export const AnyTag: StencilVueComponent<JSX.AnyTag> = /*@__PURE__*/ defineConta
   'unstyled',
   'externalStyles',
   'deviceMode'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyToast: StencilVueComponent<JSX.AnyToast> = /*@__PURE__*/ defineContainer<JSX.AnyToast>('any-toast', defineAnyToast, [
@@ -1386,7 +1388,7 @@ export const AnyToast: StencilVueComponent<JSX.AnyToast> = /*@__PURE__*/ defineC
   'unstyled',
   'styleClass',
   'externalStyles'
-]);
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'styleClass', 'externalStyles'] });
 
 
 export const AnyToggleButton: StencilVueComponent<JSX.AnyToggleButton, JSX.AnyToggleButton["checked"]> = /*@__PURE__*/ defineContainer<JSX.AnyToggleButton, JSX.AnyToggleButton["checked"]>('any-toggle-button', defineAnyToggleButton, [
@@ -1421,7 +1423,7 @@ export const AnyToggleButton: StencilVueComponent<JSX.AnyToggleButton, JSX.AnyTo
   'aOnFocus',
   'aOnBlur'
 ],
-'checked', 'valueChange', undefined);
+'checked', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ defineContainer<JSX.AnyTooltip>('any-tooltip', defineAnyTooltip, [
@@ -1445,7 +1447,7 @@ export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ def
 ], [
   'aOnShow',
   'aOnHide'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['target', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyTree: StencilVueComponent<JSX.AnyTree> = /*@__PURE__*/ defineContainer<JSX.AnyTree>('any-tree', defineAnyTree, [
@@ -1469,7 +1471,7 @@ export const AnyTree: StencilVueComponent<JSX.AnyTree> = /*@__PURE__*/ defineCon
   'aOnNodeSelect',
   'aOnNodeToggle',
   'treeSelectionChange'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['nodes', 'expandedKeys', 'selectedKeys', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyVirtualScroller: StencilVueComponent<JSX.AnyVirtualScroller> = /*@__PURE__*/ defineContainer<JSX.AnyVirtualScroller>('any-virtual-scroller', defineAnyVirtualScroller, [
@@ -1501,6 +1503,6 @@ export const AnyVirtualScroller: StencilVueComponent<JSX.AnyVirtualScroller> = /
   'aOnClusterWillChange',
   'aOnLazyLoad',
   'aOnItemClick'
-]);
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['items', 'scrollerHeight', 'anyStyle', 'pt'] });
 
 

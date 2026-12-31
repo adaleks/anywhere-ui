@@ -7,7 +7,9 @@ import {
   AnyBadge,
   AnyButton,
   AnyCheckbox,
+  AnyDataTable,
   AnyDatePicker,
+  AnyDropdown,
   AnyInputNumber,
   AnyInputText,
   AnyInputTextarea,
@@ -29,6 +31,20 @@ import {
   AnyMessage,
 } from "@anywhere-ui/react/next";
 import { Counter } from "./counter";
+
+// object and array props reach the server render as JSON attributes (#339)
+const CITIES = [
+  { label: "New York", value: "NY" },
+  { label: "Rome", value: "RM" },
+];
+const COLUMNS = [
+  { field: "name", header: "Name" },
+  { field: "city", header: "City" },
+];
+const PEOPLE = [
+  { name: "Ada", city: "London" },
+  { name: "Grace", city: "Arlington" },
+];
 
 export default function Page() {
   return (
@@ -74,6 +90,8 @@ export default function Page() {
           <AnyTabPanel header="Two">Second tab</AnyTabPanel>
         </AnyTabView>
         <AnyDatePicker inline placeholder="Date" />
+        <AnyDropdown options={CITIES} value="RM" placeholder="City" />
+        <AnyDataTable columns={COLUMNS} value={PEOPLE} />
       </section>
       <Counter />
     </main>

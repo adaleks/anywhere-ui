@@ -1,5 +1,7 @@
 import { directChild } from "../../utils/helpers";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 import {
+  AttrDeserialize,
   Component,
   Element,
   Event,
@@ -504,6 +506,18 @@ export class DataTable {
   /** Column definitions. */
   @Prop() columns: DataTableColumn[] = [];
 
+  /** Reads `value` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("value")
+  protected valueFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
+
+  /** Reads `columns` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("columns")
+  protected columnsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
+
   /** Rows per page when pagination is enabled. */
   @Prop({ mutable: true }) rows: number = 10;
 
@@ -527,6 +541,12 @@ export class DataTable {
   /** Selected rows, or `{ row, field }` cells when `selectionMode` is `cell`. */
   @Prop({ mutable: true }) selection: any[] = [];
 
+  /** Reads `selection` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("selection")
+  protected selectionFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
+
   /**
    * Extra classes of a body row. Rows live in the shadow root, so style the
    * classes through `externalStyles` (or use `rowStyle`).
@@ -538,6 +558,12 @@ export class DataTable {
 
   /** Rows whose `rowExpansion` content is shown (matched like the selection). */
   @Prop({ mutable: true }) expandedRows: any[] = [];
+
+  /** Reads `expandedRows` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("expandedRows")
+  protected expandedRowsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /**
    * Content below an expanded row: text, a DOM node or, in JSX/TSX, a virtual
@@ -566,6 +592,12 @@ export class DataTable {
    */
   @Prop({ mutable: true }) expandedRowGroups: any[] = null;
 
+  /** Reads `expandedRowGroups` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("expandedRowGroups")
+  protected expandedRowGroupsFromAttribute(value: string) {
+    return parseJsonAttribute(value, null);
+  }
+
   /** The row a context menu was opened for; it stays highlighted until cleared. */
   @Prop({ mutable: true }) contextMenuSelection: any = null;
 
@@ -592,6 +624,12 @@ export class DataTable {
 
   /** Column keys in display order; columns not listed keep their place after them. */
   @Prop({ mutable: true }) columnOrder: string[] = [];
+
+  /** Reads `columnOrder` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("columnOrder")
+  protected columnOrderFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /**
    * Inline editing of the columns with an `editor`. `cell` edits one cell at
@@ -637,6 +675,12 @@ export class DataTable {
    */
   @Prop({ mutable: true }) filters: DataTableFilters = {};
 
+  /** Reads `filters` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("filters")
+  protected filtersFromAttribute(value: string) {
+    return parseJsonAttribute(value, {});
+  }
+
   /**
    * Where filterable columns are edited: an input row below the header (`row`)
    * or a menu button in each header cell (`menu`). A column can add the menu
@@ -650,6 +694,12 @@ export class DataTable {
    * column always stays visible.
    */
   @Prop({ mutable: true }) hiddenColumns: string[] = [];
+
+  /** Reads `hiddenColumns` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("hiddenColumns")
+  protected hiddenColumnsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /** Shows a "Columns" button above the table to show and hide columns. */
   @Prop() showColumnChooser: boolean = false;
@@ -675,6 +725,12 @@ export class DataTable {
 
   /** Sorted columns in priority order when `sortMode` is `multiple`. */
   @Prop({ mutable: true }) multiSortMeta: DataTableSortMeta[] = [];
+
+  /** Reads `multiSortMeta` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("multiSortMeta")
+  protected multiSortMetaFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /**
    * Server-side mode: `value` holds only the current page, the table does not

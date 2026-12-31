@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T00:10:10",
+  "timestamp": "2026-12-31T17:31:56",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -1897,6 +1897,7 @@
             "references": {}
           },
           "mutable": false,
+          "attr": "options",
           "reflectToAttr": false,
           "docs": "Suggestions shown in the overlay.",
           "docsTags": [
@@ -3959,6 +3960,7 @@
             }
           },
           "mutable": false,
+          "attr": "items",
           "reflectToAttr": false,
           "docs": "Breadcrumb items.",
           "docsTags": [
@@ -7166,6 +7168,7 @@
             }
           },
           "mutable": false,
+          "attr": "items",
           "reflectToAttr": false,
           "docs": "Menu items.",
           "docsTags": [
@@ -7716,6 +7719,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "column-order",
           "reflectToAttr": false,
           "docs": "Column keys in display order; columns not listed keep their place after them.",
           "docsTags": [
@@ -7820,6 +7824,7 @@
             }
           },
           "mutable": false,
+          "attr": "columns",
           "reflectToAttr": false,
           "docs": "Column definitions.",
           "docsTags": [
@@ -8162,6 +8167,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "expanded-row-groups",
           "reflectToAttr": false,
           "docs": "Expanded group values when `expandableRowGroups` is set; `null` expands\nevery group.",
           "docsTags": [
@@ -8190,6 +8196,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "expanded-rows",
           "reflectToAttr": false,
           "docs": "Rows whose `rowExpansion` content is shown (matched like the selection).",
           "docsTags": [
@@ -8352,6 +8359,7 @@
             }
           },
           "mutable": true,
+          "attr": "filters",
           "reflectToAttr": false,
           "docs": "Column filters by field: `{ value, matchMode }`. Updated by the filter row,\nthe filter menus, `setFilter()` and `clearFilters()`.",
           "docsTags": [
@@ -8494,6 +8502,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "hidden-columns",
           "reflectToAttr": false,
           "docs": "Keys (see `DataTableColumn.key`) of the columns that are not rendered.\nUpdated by the column chooser and `setColumnVisible()`. At least one\ncolumn always stays visible.",
           "docsTags": [
@@ -8649,6 +8658,7 @@
             }
           },
           "mutable": true,
+          "attr": "multi-sort-meta",
           "reflectToAttr": false,
           "docs": "Sorted columns in priority order when `sortMode` is `multiple`.",
           "docsTags": [
@@ -9067,6 +9077,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "selection",
           "reflectToAttr": false,
           "docs": "Selected rows, or `{ row, field }` cells when `selectionMode` is `cell`.",
           "docsTags": [
@@ -9525,6 +9536,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "value",
           "reflectToAttr": false,
           "docs": "Rows to render. Row reordering replaces it with the reordered array.",
           "docsTags": [
@@ -15088,6 +15100,7 @@
             "references": {}
           },
           "mutable": false,
+          "attr": "options",
           "reflectToAttr": false,
           "docs": "An array of objects to display as the available options.",
           "docsTags": [
@@ -22580,6 +22593,7 @@
             "references": {}
           },
           "mutable": false,
+          "attr": "options",
           "reflectToAttr": false,
           "docs": "An array of objects to display as the available options.",
           "docsTags": [
@@ -23418,6 +23432,7 @@
             }
           },
           "mutable": false,
+          "attr": "items",
           "reflectToAttr": false,
           "docs": "Menu items. Items can contain nested `items` for submenus.",
           "docsTags": [
@@ -23922,6 +23937,7 @@
             }
           },
           "mutable": false,
+          "attr": "items",
           "reflectToAttr": false,
           "docs": "Menu items. Items can contain nested `items` for submenus.",
           "docsTags": [
@@ -25486,6 +25502,7 @@
             "references": {}
           },
           "mutable": false,
+          "attr": "options",
           "reflectToAttr": false,
           "docs": "An array of objects to display as the available options.",
           "docsTags": [
@@ -27434,6 +27451,7 @@
             "references": {}
           },
           "mutable": false,
+          "attr": "rows-per-page-options",
           "reflectToAttr": false,
           "docs": "Available rows-per-page values.",
           "docsTags": [
@@ -33039,6 +33057,7 @@
             "references": {}
           },
           "mutable": false,
+          "attr": "options",
           "reflectToAttr": false,
           "docs": "Options to choose from: objects or primitive values.",
           "docsTags": [
@@ -37909,6 +37928,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "expanded-keys",
           "reflectToAttr": false,
           "docs": "Keys (`key`, or `label` without one) of the expanded nodes.",
           "docsTags": [
@@ -37978,6 +37998,7 @@
             }
           },
           "mutable": false,
+          "attr": "nodes",
           "reflectToAttr": false,
           "docs": "The nodes to show; a node's `children` are shown when it is expanded.",
           "docsTags": [
@@ -38041,6 +38062,7 @@
             "references": {}
           },
           "mutable": true,
+          "attr": "selected-keys",
           "reflectToAttr": false,
           "docs": "Keys of the selected nodes.",
           "docsTags": [

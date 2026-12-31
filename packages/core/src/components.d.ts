@@ -16336,6 +16336,7 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
     }
     interface AnyAutocompleteAttributes {
+        "options": string;
         "optionLabel": string;
         "optionValue": string;
         "value": string;
@@ -16405,6 +16406,7 @@ declare namespace LocalJSX {
         "styleClass": string;
     }
     interface AnyBreadcrumbAttributes {
+        "items": string;
         "separator": string;
         "anyStyle": string;
         "styleClass": string;
@@ -16482,6 +16484,7 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
     }
     interface AnyContextmenuAttributes {
+        "items": string;
         "disabled": boolean;
         "anyStyle": string;
         "styleClass": string;
@@ -16491,17 +16494,23 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
     }
     interface AnyDataTableAttributes {
+        "value": string;
+        "columns": string;
         "rows": number;
         "page": number;
         "paginator": boolean;
         "showCurrentPageReport": boolean;
         "selectionMode": "single" | "multiple" | "cell";
+        "selection": string;
+        "expandedRows": string;
         "groupRowsBy": string;
         "expandableRowGroups": boolean;
+        "expandedRowGroups": string;
         "contextMenuSelection": string;
         "resizableColumns": boolean;
         "columnResizeMode": "fit" | "expand";
         "reorderableColumns": boolean;
+        "columnOrder": string;
         "editMode": "cell" | "row";
         "readonly": boolean;
         "disabled": boolean;
@@ -16509,12 +16518,15 @@ declare namespace LocalJSX {
         "showSelectAll": boolean;
         "selectAllScope": "filtered" | "page";
         "globalFilter": string;
+        "filters": string;
         "filterDisplay": "row" | "menu";
+        "hiddenColumns": string;
         "showColumnChooser": boolean;
         "aggregateScope": "filtered" | "page";
         "sortField": string;
         "sortOrder": 1 | -1;
         "sortMode": "single" | "multiple";
+        "multiSortMeta": string;
         "lazy": boolean;
         "totalRecords": number;
         "filterDelay": number;
@@ -16630,6 +16642,7 @@ declare namespace LocalJSX {
     }
     interface AnyDropdownAttributes {
         "visible": boolean;
+        "options": string;
         "optionLabel": string;
         "inputId": string;
         "name": string;
@@ -16815,6 +16828,7 @@ declare namespace LocalJSX {
         "value": string | null;
     }
     interface AnyListboxAttributes {
+        "options": string;
         "optionLabel": string;
         "inputId": string;
         "name": string;
@@ -16852,6 +16866,7 @@ declare namespace LocalJSX {
         "emptyFilterMessage": string;
     }
     interface AnyMenuAttributes {
+        "items": string;
         "orientation": "vertical" | "horizontal";
         "anyStyle": string;
         "styleClass": string;
@@ -16861,6 +16876,7 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
     }
     interface AnyMenubarAttributes {
+        "items": string;
         "anyStyle": string;
         "styleClass": string;
         "ariaLabel": string;
@@ -16906,6 +16922,7 @@ declare namespace LocalJSX {
         "defaultLabel": string;
         "optionGroupChildren": string;
         "optionLabel": string;
+        "options": string;
         "optionValue": string;
         "panelScrollHeight": string;
         "readonly": boolean;
@@ -16941,6 +16958,7 @@ declare namespace LocalJSX {
         "page": number;
         "rows": number;
         "totalRecords": number;
+        "rowsPerPageOptions": string;
         "showRowsPerPage": boolean;
         "showPageLinks": boolean;
         "maxPageLinks": number;
@@ -17076,6 +17094,7 @@ declare namespace LocalJSX {
         "styleClass": string;
     }
     interface AnySelectButtonAttributes {
+        "options": string;
         "optionLabel": string;
         "optionValue": string;
         "optionDisabled": string;
@@ -17217,8 +17236,11 @@ declare namespace LocalJSX {
         "deviceMode": DeviceMode;
     }
     interface AnyTreeAttributes {
+        "nodes": string;
         "selectionMode": "single" | "multiple";
         "checkbox": boolean;
+        "expandedKeys": string;
+        "selectedKeys": string;
         "disabled": boolean;
         "emptyMessage": string;
         "deviceMode": DeviceMode;

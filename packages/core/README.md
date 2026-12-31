@@ -561,8 +561,21 @@ const { html } = await renderToString(pageHtml, {
 Load the components on the client as usual (the loader or `dist/components`); they pick up the
 server markup instead of rendering again.
 
-- The server only sees attributes: props that are objects or arrays (`options`, `items`, `value`
-  of a DataTable) are applied when the component hydrates in the browser.
+- The server only sees attributes, so the object and array props that hold a component's data
+  take JSON in their attribute: `options` (Dropdown, MultiSelect, Listbox, SelectButton,
+  AutoComplete), `items` (Menu, Menubar, Breadcrumb, ContextMenu), `nodes`, `expandedKeys` and
+  `selectedKeys` (Tree), `rowsPerPageOptions` (Paginator) and a DataTable's `value`, `columns`,
+  `selection`, `expandedRows`, `expandedRowGroups`, `filters`, `multiSortMeta`, `hiddenColumns`
+  and `columnOrder`. The server renders that data, and the browser reads the same JSON while it
+  hydrates; a property set later wins as usual. The framework integrations below write it for you.
+
+  ```html
+  <any-dropdown value="RM" options='[{"label":"New York","value":"NY"},{"label":"Rome","value":"RM"}]'></any-dropdown>
+  ```
+
+  Functions (a DataTable's `rowClass`, a menu item's `command`), elements (`target`) and dates
+  (DatePicker `presets`) do not survive JSON: they reach the component when it hydrates in the
+  browser.
 - Overlays and modals render closed on the server and open on the client.
 - Next.js (App Router): `@anywhere-ui/react/next`, see the
   [React README](https://github.com/adaleks/anywhere-ui/tree/main/packages/react#server-side-rendering-nextjs).

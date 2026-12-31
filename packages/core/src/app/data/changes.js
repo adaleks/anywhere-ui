@@ -36,6 +36,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.1.0
   {
+    path: "/setup",
+    version: "1.1.0",
+    type: "updated",
+    text: "Server-side rendering draws the data of object and array props: `options`, `items`, `nodes` and a DataTable's rows and columns take JSON in their attribute, which the Next.js, Nuxt, Angular and SvelteKit integrations write.",
+    issue: 339,
+  },
+  {
     path: "/rating",
     version: "1.1.0",
     type: "new",

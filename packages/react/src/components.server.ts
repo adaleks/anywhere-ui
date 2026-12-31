@@ -116,6 +116,7 @@ export type AnyAutocompleteEvents = {
 export const AnyAutocomplete: StencilReactComponent<AnyAutocompleteElement, AnyAutocompleteEvents, Components.AnyAutocomplete> = /*@__PURE__*/ createComponent<AnyAutocompleteElement, AnyAutocompleteEvents, Components.AnyAutocomplete>({
     tagName: 'any-autocomplete',
     properties: {
+      options: 'options',
       optionLabel: 'option-label',
       optionValue: 'option-value',
       value: 'value',
@@ -234,6 +235,7 @@ export type AnyBreadcrumbEvents = {
 export const AnyBreadcrumb: StencilReactComponent<AnyBreadcrumbElement, AnyBreadcrumbEvents, Components.AnyBreadcrumb> = /*@__PURE__*/ createComponent<AnyBreadcrumbElement, AnyBreadcrumbEvents, Components.AnyBreadcrumb>({
     tagName: 'any-breadcrumb',
     properties: {
+      items: 'items',
       separator: 'separator',
       anyStyle: 'any-style',
       styleClass: 'style-class',
@@ -374,6 +376,7 @@ export type AnyContextmenuEvents = {
 export const AnyContextmenu: StencilReactComponent<AnyContextmenuElement, AnyContextmenuEvents, Components.AnyContextmenu> = /*@__PURE__*/ createComponent<AnyContextmenuElement, AnyContextmenuEvents, Components.AnyContextmenu>({
     tagName: 'any-contextmenu',
     properties: {
+      items: 'items',
       disabled: 'disabled',
       anyStyle: 'any-style',
       styleClass: 'style-class',
@@ -414,17 +417,23 @@ export type AnyDataTableEvents = {
 export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable> = /*@__PURE__*/ createComponent<AnyDataTableElement, AnyDataTableEvents, Components.AnyDataTable>({
     tagName: 'any-data-table',
     properties: {
+      value: 'value',
+      columns: 'columns',
       rows: 'rows',
       page: 'page',
       paginator: 'paginator',
       showCurrentPageReport: 'show-current-page-report',
       selectionMode: 'selection-mode',
+      selection: 'selection',
+      expandedRows: 'expanded-rows',
       groupRowsBy: 'group-rows-by',
       expandableRowGroups: 'expandable-row-groups',
+      expandedRowGroups: 'expanded-row-groups',
       contextMenuSelection: 'context-menu-selection',
       resizableColumns: 'resizable-columns',
       columnResizeMode: 'column-resize-mode',
       reorderableColumns: 'reorderable-columns',
+      columnOrder: 'column-order',
       editMode: 'edit-mode',
       readonly: 'readonly',
       disabled: 'disabled',
@@ -432,12 +441,15 @@ export const AnyDataTable: StencilReactComponent<AnyDataTableElement, AnyDataTab
       showSelectAll: 'show-select-all',
       selectAllScope: 'select-all-scope',
       globalFilter: 'global-filter',
+      filters: 'filters',
       filterDisplay: 'filter-display',
+      hiddenColumns: 'hidden-columns',
       showColumnChooser: 'show-column-chooser',
       aggregateScope: 'aggregate-scope',
       sortField: 'sort-field',
       sortOrder: 'sort-order',
       sortMode: 'sort-mode',
+      multiSortMeta: 'multi-sort-meta',
       lazy: 'lazy',
       totalRecords: 'total-records',
       filterDelay: 'filter-delay',
@@ -619,6 +631,7 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
     tagName: 'any-dropdown',
     properties: {
       visible: 'visible',
+      options: 'options',
       optionLabel: 'option-label',
       inputId: 'input-id',
       name: 'name',
@@ -897,6 +910,7 @@ export type AnyListboxEvents = {
 export const AnyListbox: StencilReactComponent<AnyListboxElement, AnyListboxEvents, Components.AnyListbox> = /*@__PURE__*/ createComponent<AnyListboxElement, AnyListboxEvents, Components.AnyListbox>({
     tagName: 'any-listbox',
     properties: {
+      options: 'options',
       optionLabel: 'option-label',
       inputId: 'input-id',
       name: 'name',
@@ -945,6 +959,7 @@ export type AnyMenuEvents = {
 export const AnyMenu: StencilReactComponent<AnyMenuElement, AnyMenuEvents, Components.AnyMenu> = /*@__PURE__*/ createComponent<AnyMenuElement, AnyMenuEvents, Components.AnyMenu>({
     tagName: 'any-menu',
     properties: {
+      items: 'items',
       orientation: 'orientation',
       anyStyle: 'any-style',
       styleClass: 'style-class',
@@ -965,6 +980,7 @@ export type AnyMenubarEvents = {
 export const AnyMenubar: StencilReactComponent<AnyMenubarElement, AnyMenubarEvents, Components.AnyMenubar> = /*@__PURE__*/ createComponent<AnyMenubarElement, AnyMenubarEvents, Components.AnyMenubar>({
     tagName: 'any-menubar',
     properties: {
+      items: 'items',
       anyStyle: 'any-style',
       styleClass: 'style-class',
       ariaLabel: 'aria-label',
@@ -1041,6 +1057,7 @@ export const AnyMultiselect: StencilReactComponent<AnyMultiselectElement, AnyMul
       defaultLabel: 'default-label',
       optionGroupChildren: 'option-group-children',
       optionLabel: 'option-label',
+      options: 'options',
       optionValue: 'option-value',
       panelScrollHeight: 'panel-scroll-height',
       readonly: 'readonly',
@@ -1102,6 +1119,7 @@ export const AnyPaginator: StencilReactComponent<AnyPaginatorElement, AnyPaginat
       page: 'page',
       rows: 'rows',
       totalRecords: 'total-records',
+      rowsPerPageOptions: 'rows-per-page-options',
       showRowsPerPage: 'show-rows-per-page',
       showPageLinks: 'show-page-links',
       maxPageLinks: 'max-page-links',
@@ -1340,6 +1358,7 @@ export type AnySelectButtonEvents = {
 export const AnySelectButton: StencilReactComponent<AnySelectButtonElement, AnySelectButtonEvents, Components.AnySelectButton> = /*@__PURE__*/ createComponent<AnySelectButtonElement, AnySelectButtonEvents, Components.AnySelectButton>({
     tagName: 'any-select-button',
     properties: {
+      options: 'options',
       optionLabel: 'option-label',
       optionValue: 'option-value',
       optionDisabled: 'option-disabled',
@@ -1569,8 +1588,11 @@ export type AnyTreeEvents = {
 export const AnyTree: StencilReactComponent<AnyTreeElement, AnyTreeEvents, Components.AnyTree> = /*@__PURE__*/ createComponent<AnyTreeElement, AnyTreeEvents, Components.AnyTree>({
     tagName: 'any-tree',
     properties: {
+      nodes: 'nodes',
       selectionMode: 'selection-mode',
       checkbox: 'checkbox',
+      expandedKeys: 'expanded-keys',
+      selectedKeys: 'selected-keys',
       disabled: 'disabled',
       emptyMessage: 'empty-message',
       deviceMode: 'device-mode',

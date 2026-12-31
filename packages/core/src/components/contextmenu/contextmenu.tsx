@@ -1,4 +1,5 @@
 import {
+  AttrDeserialize,
   Component,
   Element,
   Event,
@@ -29,6 +30,7 @@ import { LongPressController } from "../../utils/long-press";
 import type { MenuItem, MenuItemCommandEvent } from "../../utils/menu-model";
 import type { AnyContextMenuPassThroughOptions } from "./contextmenu-pt";
 import { containComponentEvents } from "../../utils/events";
+import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /** Sections of the mobile action sheet, forwarded to `any-overlay`. */
 const SHEET_SECTIONS = ["backdrop", "sheet", "sheetHandle", "sheetHeader", "sheetContent"];
@@ -67,6 +69,12 @@ export class AnyContextMenu {
    * Menu items.
    */
   @Prop() items: MenuItem[] = [];
+
+  /** Reads `items` from its JSON attribute (server rendering, #339). */
+  @AttrDeserialize("items")
+  protected itemsFromAttribute(value: string) {
+    return parseJsonAttribute(value, []);
+  }
 
   /**
    * Optional external trigger. Defaults to the host element.

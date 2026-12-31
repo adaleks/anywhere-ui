@@ -265,7 +265,10 @@ The wrappers set inputs as properties, which the server DOM does not serialize:
 components' attributes before Angular serializes the page, and `renderAnywhereUI()` renders the
 components in it with `@anywhere-ui/core/hydrate` (an HTML string works too).
 
-- Object and array inputs (`options`, `items`) are applied when the component hydrates.
+- The object and array inputs that hold a component's data (`[options]`, `[items]`, `[nodes]`, a
+  DataTable's `[value]` and `[columns]`) are written as JSON attributes, so the server render draws
+  the data. Other objects (`[pt]`, `[anyStyle]`) and functions (`[rowClass]`) are applied when the
+  component hydrates.
 - Overlays and modals render closed on the server and open in the browser.
 - VirtualScroller has no shadow DOM: it renders its rows around its item template in the light DOM,
   which Angular cannot hydrate (`NG0500`), so render it in the browser only with `@defer`. The

@@ -1,6 +1,7 @@
 import { renderToString } from "@anywhere-ui/core/hydrate";
 import type { RendererPlugin } from "nuxt/server";
-import { LIGHT_DOM_TAGS, SSR_ATTRIBUTES } from "./ssr-metadata";
+import { JSON_ATTRIBUTES, LIGHT_DOM_TAGS, SSR_ATTRIBUTES } from "./ssr-metadata";
+import { SSR_JSON_MARK } from "./ssr-prop";
 
 interface ServerNode {
   nodeType: number;
@@ -29,6 +30,9 @@ const warned = new Set<string>();
  *   reads `helperText="…"` as `helpertext`: rename those to the component's attribute
  *   (`helper-text`), and drop `modelvalue`, which only the wrapper reads (`v-model` also
  *   sets the component's own prop).
+ * - The wrappers write an object or array prop as marked JSON (`ssr-prop.ts`): unmark it for a
+ *   prop the component reads from JSON (#339), so the server renders its data, and drop it for
+ *   any other.
  * - A component without shadow DOM (VirtualScroller) renders its markup around the children
  *   Vue gave it, so the page no longer matches what Vue hydrates. Such a component with children has to render in the browser only
  *   (`<ClientOnly>`); warn once per tag.
@@ -40,6 +44,11 @@ const prepareComponents = (document: ServerDocument) => {
 
     const attributes = Array.from({ length: element.attributes.length }, (_, index) => element.attributes.item(index));
     for (const { name, value } of attributes) {
+      if (value.startsWith(SSR_JSON_MARK)) {
+        if (JSON_ATTRIBUTES[tag]?.includes(name)) element.setAttribute(name, value.slice(SSR_JSON_MARK.length));
+        else element.removeAttribute(name);
+        continue;
+      }
       if (name === "modelvalue") {
         element.removeAttribute(name);
         continue;

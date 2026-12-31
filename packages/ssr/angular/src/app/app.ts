@@ -6,7 +6,9 @@ import {
   AnyBadge,
   AnyButton,
   AnyCheckbox,
+  AnyDataTable,
   AnyDatePicker,
+  AnyDropdown,
   AnyInputNumber,
   AnyInputText,
   AnyInputTextarea,
@@ -31,6 +33,19 @@ import {
 } from "@anywhere-ui/angular";
 
 const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 1}` }));
+// object and array props reach the server render as JSON attributes (#339)
+const CITIES = [
+  { label: "New York", value: "NY" },
+  { label: "Rome", value: "RM" },
+];
+const COLUMNS = [
+  { field: "name", header: "Name" },
+  { field: "city", header: "City" },
+];
+const PEOPLE = [
+  { name: "Ada", city: "London" },
+  { name: "Grace", city: "Arlington" },
+];
 
 // The regular `@anywhere-ui/angular` wrappers: on the server the components render as
 // Declarative Shadow DOM (`app.config.server.ts`, `server.ts`), and they hydrate in the
@@ -46,7 +61,9 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
     AnyBadge,
     AnyButton,
     AnyCheckbox,
+    AnyDataTable,
     AnyDatePicker,
+    AnyDropdown,
     AnyInputNumber,
     AnyInputText,
     AnyInputTextarea,
@@ -109,6 +126,8 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
           <any-tab-panel header="Two">Second tab</any-tab-panel>
         </any-tab-view>
         <any-date-picker [inline]="true" placeholder="Date"></any-date-picker>
+        <any-dropdown [options]="cities" value="RM" placeholder="City"></any-dropdown>
+        <any-data-table [columns]="columns" [value]="people"></any-data-table>
       </section>
       <section data-ssr="interactive">
         <any-button id="increment" [label]="'Clicked ' + count()" (aOnClick)="count.set(count() + 1)"></any-button>
@@ -127,6 +146,9 @@ const ROWS = Array.from({ length: 200 }, (_, index) => ({ label: `Row ${index + 
 export class App {
   readonly helper = "Rendered on the server";
   readonly rows = ROWS;
+  readonly cities = CITIES;
+  readonly columns = COLUMNS;
+  readonly people = PEOPLE;
   readonly count = signal(0);
   name = "Ada";
 }
