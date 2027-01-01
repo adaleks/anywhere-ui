@@ -823,6 +823,107 @@ input-number-vertical .full-card > any-input-number {
   text-align: center;
 }
 
+// Panel and Fieldset demos: a centered container at a readable width, controls and a state line
+.panel-demo-center,
+.fieldset-demo-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.panel-demo-panel,
+.fieldset-demo-fieldset {
+  width: 28rem;
+  max-width: 100%;
+
+  p {
+    margin: 0;
+  }
+}
+
+.fieldset-demo-fieldset any-input-text,
+.fieldset-mobile__item any-input-text {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+// a form inside the fieldset: each label above a full-width field
+.fieldset-demo-fieldset any-input-text::part(wrapper),
+.fieldset-mobile__item any-input-text::part(wrapper) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.375rem;
+}
+
+.fieldset-demo-fieldset any-input-text::part(inputHolder),
+.fieldset-mobile__item any-input-text::part(inputHolder) {
+  display: block;
+}
+
+.fieldset-demo-fieldset any-input-text::part(input),
+.fieldset-mobile__item any-input-text::part(input) {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.panel-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.panel-demo-header,
+.fieldset-demo-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  h3 {
+    margin: 0;
+    font: inherit;
+  }
+}
+
+.panel-demo-muted {
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.panel-demo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--any-border);
+  }
+
+  li:last-child {
+    border-bottom: 0;
+  }
+
+  span {
+    color: var(--text-color-secondary);
+  }
+}
+
+.panel-demo-state,
+.fieldset-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 // Card demos: a centered card (product, order), a grid of plans and a row of styled cards
 .card-demo-center {
   display: flex;

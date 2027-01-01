@@ -31,6 +31,7 @@ import { AnyDialog as AnyDialogElement } from '@anywhere-ui/core/dist/components
 import { AnyDivider as AnyDividerElement } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { AnyDrawer as AnyDrawerElement } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { AnyDropdown as AnyDropdownElement } from '@anywhere-ui/core/dist/components/any-dropdown.js';
+import { AnyFieldset as AnyFieldsetElement } from '@anywhere-ui/core/dist/components/any-fieldset.js';
 import { AnyInputMask as AnyInputMaskElement } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { AnyInputNumber as AnyInputNumberElement } from '@anywhere-ui/core/dist/components/any-input-number.js';
 import { AnyInputOtp as AnyInputOtpElement } from '@anywhere-ui/core/dist/components/any-input-otp.js';
@@ -44,6 +45,7 @@ import { AnyMessage as AnyMessageElement } from '@anywhere-ui/core/dist/componen
 import { AnyMultiselect as AnyMultiselectElement } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { AnyOverlay as AnyOverlayElement } from '@anywhere-ui/core/dist/components/any-overlay.js';
 import { AnyPaginator as AnyPaginatorElement } from '@anywhere-ui/core/dist/components/any-paginator.js';
+import { AnyPanel as AnyPanelElement } from '@anywhere-ui/core/dist/components/any-panel.js';
 import { AnyPassword as AnyPasswordElement } from '@anywhere-ui/core/dist/components/any-password.js';
 import { AnyPopover as AnyPopoverElement } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { AnyProgressBar as AnyProgressBarElement } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
@@ -63,7 +65,7 @@ import { AnyToggleButton as AnyToggleButtonElement } from '@anywhere-ui/core/dis
 import { AnyTooltip as AnyTooltipElement } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyTreeTable as AnyTreeTableElement } from '@anywhere-ui/core/dist/components/any-tree-table.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, TreeTableToggleEvent, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableFilterEvent, AnyTreeTableCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, AnyFieldsetCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPanelCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, TreeTableToggleEvent, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableFilterEvent, AnyTreeTableCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export const serializeShadowRoot: SerializeShadowRootOptions = "declarative-shadow-dom";
@@ -686,6 +688,26 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
     serializeShadowRoot,
 });
 
+export type AnyFieldsetEvents = {
+  onCollapsedChange: EventName<AnyFieldsetCustomEvent<boolean>>
+};
+
+export const AnyFieldset: StencilReactComponent<AnyFieldsetElement, AnyFieldsetEvents, Components.AnyFieldset> = /*@__PURE__*/ createComponent<AnyFieldsetElement, AnyFieldsetEvents, Components.AnyFieldset>({
+    tagName: 'any-fieldset',
+    properties: {
+      legend: 'legend',
+      toggleable: 'toggleable',
+      collapsed: 'collapsed',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnyFieldset as StencilReactComponent<AnyFieldsetElement, AnyFieldsetEvents, Components.AnyFieldset>,
+    serializeShadowRoot,
+});
+
 export type AnyInputMaskEvents = {
   onValueChange: EventName<AnyInputMaskCustomEvent<string | null>>,
   onAOnComplete: EventName<AnyInputMaskCustomEvent<InputMaskCompleteEvent>>,
@@ -1154,6 +1176,28 @@ export const AnyPaginator: StencilReactComponent<AnyPaginatorElement, AnyPaginat
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyPaginator as StencilReactComponent<AnyPaginatorElement, AnyPaginatorEvents, Components.AnyPaginator>,
+    serializeShadowRoot,
+});
+
+export type AnyPanelEvents = {
+  onCollapsedChange: EventName<AnyPanelCustomEvent<boolean>>
+};
+
+export const AnyPanel: StencilReactComponent<AnyPanelElement, AnyPanelEvents, Components.AnyPanel> = /*@__PURE__*/ createComponent<AnyPanelElement, AnyPanelEvents, Components.AnyPanel>({
+    tagName: 'any-panel',
+    properties: {
+      header: 'header',
+      toggleable: 'toggleable',
+      collapsed: 'collapsed',
+      disabled: 'disabled',
+      toggleAriaLabel: 'toggle-aria-label',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnyPanel as StencilReactComponent<AnyPanelElement, AnyPanelEvents, Components.AnyPanel>,
     serializeShadowRoot,
 });
 

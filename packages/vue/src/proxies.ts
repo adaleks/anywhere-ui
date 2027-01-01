@@ -25,6 +25,7 @@ import { defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/c
 import { defineCustomElement as defineAnyDivider } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
+import { defineCustomElement as defineAnyFieldset } from '@anywhere-ui/core/dist/components/any-fieldset.js';
 import { defineCustomElement as defineAnyInputMask } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
 import { defineCustomElement as defineAnyInputOtp } from '@anywhere-ui/core/dist/components/any-input-otp.js';
@@ -37,6 +38,7 @@ import { defineCustomElement as defineAnyMenubar } from '@anywhere-ui/core/dist/
 import { defineCustomElement as defineAnyMessage } from '@anywhere-ui/core/dist/components/any-message.js';
 import { defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
+import { defineCustomElement as defineAnyPanel } from '@anywhere-ui/core/dist/components/any-panel.js';
 import { defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
 import { defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
@@ -650,6 +652,22 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
 'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'anyStyle', 'pt', 'styleClass', 'externalStyles', 'value'] });
 
 
+export const AnyFieldset: StencilVueComponent<JSX.AnyFieldset> = /*@__PURE__*/ defineContainer<JSX.AnyFieldset>('any-fieldset', defineAnyFieldset, [
+  'legend',
+  'toggleable',
+  'collapsed',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'collapsedChange'
+], [
+  'collapsedChange'
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
+
+
 export const AnyInputMask: StencilVueComponent<JSX.AnyInputMask, JSX.AnyInputMask["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputMask, JSX.AnyInputMask["value"]>('any-input-mask', defineAnyInputMask, [
   'value',
   'mask',
@@ -1072,6 +1090,24 @@ export const AnyPaginator: StencilVueComponent<JSX.AnyPaginator> = /*@__PURE__*/
 ], [
   'pageChange'
 ], undefined, undefined, undefined, undefined, { ssrProp, refs: ['rowsPerPageOptions', 'anyStyle', 'pt', 'externalStyles'] });
+
+
+export const AnyPanel: StencilVueComponent<JSX.AnyPanel> = /*@__PURE__*/ defineContainer<JSX.AnyPanel>('any-panel', defineAnyPanel, [
+  'header',
+  'toggleable',
+  'collapsed',
+  'disabled',
+  'toggleAriaLabel',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'collapsedChange'
+], [
+  'collapsedChange'
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyPassword: StencilVueComponent<JSX.AnyPassword, JSX.AnyPassword["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyPassword, JSX.AnyPassword["value"]>('any-password', defineAnyPassword, [

@@ -43,6 +43,8 @@ const audited = [
   ["Avatar", "any-avatar", "/avatar"],
   ["Divider", "any-divider", "/divider"],
   ["Card", "any-card", "/card"],
+  ["Panel", "any-panel", "/panel"],
+  ["Fieldset", "any-fieldset", "/fieldset"],
   ["InputMask", "any-input-mask", "/input-mask"],
   ["InputOtp", "any-input-otp", "/input-otp"],
   ["Rating", "any-rating", "/rating"],

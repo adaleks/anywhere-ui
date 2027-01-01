@@ -374,6 +374,13 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `utils/long-press.ts` (Tooltip shows its text, ContextMenu opens its action sheet) instead of its own
   pointer timers: it cancels a press that moves (a scroll), swallows the click and the tap's focus
   after a long press, and keeps the browser's own context menu and text selection out of the way.
+- **Collapsible content and slot checks**: a container that collapses (Panel, Fieldset) animates a
+  wrapper's `grid-template-rows` between `0fr` and `1fr`, makes the collapsed content `inert` and
+  follows the animation with `CollapseController` from `utils/collapse.ts` (it marks the expanded
+  content settled, so popups inside may overflow, also without a transition under reduced motion).
+  A component that hides an empty section reads which named slots have content with
+  `filledSlots()` / `observeSlots()` from `utils/slots.ts` (Card, Panel) instead of its own
+  `MutationObserver`.
 - **Tailwind CSS page** (`/tailwind`, `src/app/views/Tailwind/`): a guide plus a live sample in an
   iframe, `src/app/tailwind/sample.html` (Tailwind v4 with the bridge and a headless Dialog styled
   through PT classes), whose CSS is compiled from `sample.input.css`. With `?showcase=1` it follows

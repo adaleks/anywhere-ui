@@ -103,7 +103,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-tree-table", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-card", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-tree-table", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-card", "any-panel", "any-fieldset", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
       this.previewHost.innerHTML =
         this.hasMobileSections && this.device === "mobile"
           ? this.mobileMockMarkup(this.tag)
@@ -832,6 +832,33 @@ export class AppPtDemo {
             <span class="pt-mock-radio__label">Two</span>
           </span>
           <span class="pt-mock-helper" data-pt-section="helper">Pick one option</span>
+        </div>`;
+    }
+    if (tag === "any-panel") {
+      return `
+        <div class="pt-mock pt-mock-panel" data-pt-section="root">
+          <div class="pt-mock-panel__header" data-pt-section="header">
+            <span class="pt-mock-panel__title" data-pt-section="title">Monthly report</span>
+            <span class="pt-mock-panel__icons" data-pt-section="icons"><span class="pt-mock-panel__action">Export</span></span>
+            <span class="pt-mock-panel__toggle" data-pt-section="toggleButton"><span class="pt-mock-panel__chevron" data-pt-section="toggleIcon"><svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </div>
+          <div class="pt-mock-panel__content" data-pt-section="content">Orders grew by 12% compared with last month.</div>
+          <div class="pt-mock-panel__footer" data-pt-section="footer">Updated today</div>
+        </div>`;
+    }
+    if (tag === "any-fieldset") {
+      return `
+        <div class="pt-mock pt-mock-fieldset" data-pt-section="root">
+          <span class="pt-mock-fieldset__legend" data-pt-section="legend">
+            <span class="pt-mock-fieldset__toggle" data-pt-section="toggleButton">
+              <span class="pt-mock-fieldset__chevron" data-pt-section="toggleIcon"><svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="pt-mock-fieldset__label" data-pt-section="legendLabel">Shipping address</span>
+            </span>
+          </span>
+          <div class="pt-mock-fieldset__content" data-pt-section="content">
+            <span class="pt-mock-fieldset__field-label">City</span>
+            <span class="pt-mock-fieldset__input">Belgrade</span>
+          </div>
         </div>`;
     }
     if (tag === "any-card") {

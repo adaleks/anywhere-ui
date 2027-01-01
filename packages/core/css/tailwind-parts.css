@@ -49,6 +49,7 @@
 @custom-variant part-icon (&::part(icon));
 @custom-variant part-iconLeft (&::part(iconLeft));
 @custom-variant part-iconRight (&::part(iconRight));
+@custom-variant part-icons (&::part(icons));
 @custom-variant part-image (&::part(image));
 @custom-variant part-info (&::part(info));
 @custom-variant part-ink (&::part(ink));
@@ -60,6 +61,8 @@
 @custom-variant part-items (&::part(items));
 @custom-variant part-label (&::part(label));
 @custom-variant part-last (&::part(last));
+@custom-variant part-legend (&::part(legend));
+@custom-variant part-legendLabel (&::part(legendLabel));
 @custom-variant part-line (&::part(line));
 @custom-variant part-link (&::part(link));
 @custom-variant part-list (&::part(list));
@@ -136,6 +139,7 @@
 @custom-variant part-title (&::part(title));
 @custom-variant part-todayButton (&::part(todayButton));
 @custom-variant part-toggle (&::part(toggle));
+@custom-variant part-toggleButton (&::part(toggleButton));
 @custom-variant part-toggleIcon (&::part(toggleIcon));
 @custom-variant part-toolbar (&::part(toolbar));
 @custom-variant part-tooltip (&::part(tooltip));

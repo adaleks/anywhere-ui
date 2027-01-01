@@ -25,6 +25,8 @@ import {
   AnyAvatarGroup,
   AnyDivider,
   AnyCard,
+  AnyPanel,
+  AnyFieldset,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -88,6 +90,12 @@ const name = ref("Ada");
         <p>Your order left the warehouse.</p>
         <AnyButton slot="footer" label="Track parcel" />
       </AnyCard>
+      <AnyPanel header="Monthly report" toggleable>
+        <p>Orders grew by 12% compared with last month.</p>
+      </AnyPanel>
+      <AnyFieldset legend="Shipping address" toggleable>
+        <AnyInputText label="City" />
+      </AnyFieldset>
       <AnySkeleton width="10rem" height="1rem" />
       <AnyRadioGroup name="size" value="m">
         <AnyRadioButton value="s" label="Small" />

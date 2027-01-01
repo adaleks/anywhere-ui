@@ -3987,6 +3987,105 @@ export const COMPONENT_API = {
       "visibleChange"
     ]
   },
+  "any-fieldset": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "legend",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyFieldsetPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyFieldsetPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "toggleable",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": [
+      "collapsedChange"
+    ]
+  },
   "any-input-mask": {
     "props": [
       {
@@ -7136,6 +7235,125 @@ export const COMPONENT_API = {
     ],
     "events": [
       "pageChange"
+    ]
+  },
+  "any-panel": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": true
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyPanelPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyPanelPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "toggleAriaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "toggleable",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": [
+      "collapsedChange"
     ]
   },
   "any-password": {
@@ -10691,6 +10909,26 @@ export const COMPONENT_META = {
     "category": "Panel",
     "icon": "fa-solid:id-card",
     "description": "A content container with optional media, a title and a subtitle, the content and a footer for actions.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.2.0"
+    }
+  },
+  "panel": {
+    "name": "Panel",
+    "category": "Panel",
+    "icon": "fa-solid:window-maximize",
+    "description": "A container with a header, header actions and a footer that can collapse, with an animated height.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.2.0"
+    }
+  },
+  "fieldset": {
+    "name": "Fieldset",
+    "category": "Panel",
+    "icon": "fa-solid:object-group",
+    "description": "Groups related controls under a legend in a native fieldset, with a legend that can collapse it.",
     "mobile": {
       "status": "supported",
       "milestone": "1.2.0"

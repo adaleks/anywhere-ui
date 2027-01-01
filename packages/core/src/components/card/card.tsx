@@ -1,35 +1,13 @@
-import { Build, Component, Element, Host, Prop, State, Watch, h } from "@stencil/core";
+import { Component, Element, Host, Prop, State, Watch, h } from "@stencil/core";
 import { config } from "../../global/config";
 import { classNames, getPT, mergeStyles, splitPT } from "../../utils/pt";
 import { applyShadowStyles } from "../../utils/styles";
 import type { AnywhereStyle } from "../../utils/styles";
 import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../utils/device-mode";
+import { FilledSlots, emptySlots, filledSlots, observeSlots, slotsChanged } from "../../utils/slots";
 import type { AnyCardPassThroughOptions } from "./card-pt";
 
-/** The named slots of the card, plus `default` for the content. */
-type CardSlot = "header" | "title" | "subtitle" | "default" | "footer";
-
-/** Which slots have content in the light DOM (a text node counts only when it is not blank). */
-const slotsOf = (host: HTMLElement): Record<CardSlot, boolean> => {
-  const filled: Record<CardSlot, boolean> = {
-    header: false,
-    title: false,
-    subtitle: false,
-    default: false,
-    footer: false,
-  };
-  Array.from(host.childNodes).forEach((node) => {
-    if (node.nodeType === 3 /* text */) {
-      if (node.textContent.trim()) filled.default = true;
-      return;
-    }
-    if (node.nodeType !== 1 /* element */) return;
-    const slot = (node as Element).getAttribute("slot");
-    if (!slot) filled.default = true;
-    else if (slot in filled && slot !== "default") filled[slot as CardSlot] = true;
-  });
-  return filled;
-};
+const CARD_SLOTS = ["header", "title", "subtitle", "footer"] as const;
 
 /**
  * Card is a content container: an optional media area on top (the `header`
@@ -104,13 +82,7 @@ export class AnyCard {
   @State() private isUnstyled = false;
 
   /** Which slots have content, read when the card loads and when its light DOM changes. */
-  @State() private filled: Record<CardSlot, boolean> = {
-    header: false,
-    title: false,
-    subtitle: false,
-    default: false,
-    footer: false,
-  };
+  @State() private filled: FilledSlots<(typeof CARD_SLOTS)[number]> = emptySlots(CARD_SLOTS);
 
   /** Follows the light DOM: children added or removed, their `slot` changed and text edited in place. */
   private slotObserver: MutationObserver = null;
@@ -123,16 +95,7 @@ export class AnyCard {
 
   connectedCallback() {
     this.deviceModeController.connect();
-    if (Build.isBrowser && typeof MutationObserver !== "undefined") {
-      this.slotObserver = new MutationObserver(this.readSlots);
-      this.slotObserver.observe(this.element, {
-        childList: true,
-        characterData: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["slot"],
-      });
-    }
+    this.slotObserver = observeSlots(this.element, this.readSlots);
   }
 
   disconnectedCallback() {
@@ -158,16 +121,16 @@ export class AnyCard {
 
   /** `unstyled` can change at runtime: re-render and swap the shadow styles. */
   @Watch("unstyled")
+  @Watch("externalStyles")
   unstyledChanged() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
     applyShadowStyles(this.element, { unstyled: this.isUnstyled, styles: this.externalStyles });
   }
 
   private readSlots = () => {
-    const next = slotsOf(this.element);
-    const current = this.filled;
+    const next = filledSlots(this.element, CARD_SLOTS);
     // a new object only when something changed, so edits deep in the content do not re-render
-    if ((Object.keys(next) as CardSlot[]).some((slot) => next[slot] !== current[slot])) this.filled = next;
+    if (slotsChanged(this.filled, next)) this.filled = next;
   };
 
   render() {

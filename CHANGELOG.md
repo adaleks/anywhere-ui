@@ -6,6 +6,7 @@
  **Implemented New Features and Enhancements:**
 
 - Card component [#427](https://github.com/adaleks/anywhere-ui/issues/427)
+- Panel and Fieldset components [#428](https://github.com/adaleks/anywhere-ui/issues/428)
 
 ---
 

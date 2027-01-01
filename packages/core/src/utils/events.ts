@@ -54,6 +54,7 @@ export const COMPONENT_EVENTS: readonly string[] = [
   "aOnTabChange",
   "aOnToggle",
   "cellSelectionChange",
+  "collapsedChange",
   "columnVisibilityChange",
   "filterChange",
   "pageChange",
