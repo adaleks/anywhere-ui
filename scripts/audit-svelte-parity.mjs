@@ -10,6 +10,7 @@ const problems = [];
 const required = [
   ...COMPONENTS.map((component) => component.name),
   "AccordionPanel",
+  "SplitterPanel",
 ];
 
 for (const name of required) {

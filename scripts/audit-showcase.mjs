@@ -46,6 +46,7 @@ const audited = [
   ["Panel", "any-panel", "/panel"],
   ["Fieldset", "any-fieldset", "/fieldset"],
   ["Toolbar", "any-toolbar", "/toolbar"],
+  ["Splitter", "any-splitter", "/splitter"],
   ["InputMask", "any-input-mask", "/input-mask"],
   ["InputOtp", "any-input-otp", "/input-otp"],
   ["Rating", "any-rating", "/rating"],

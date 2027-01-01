@@ -23,7 +23,7 @@ export const RELEASE_HIGHLIGHTS = [
     version: "1.2.0",
     title: "Themes with character, and the layout containers",
     summary:
-      "Four new themes change shape, density, type and elevation along with color, new seed tokens let any theme do the same, and Card, Panel, Fieldset and Toolbar give pages their structure.",
+      "Four new themes change shape, density, type and elevation along with color, new seed tokens let any theme do the same, and Card, Panel, Fieldset, Toolbar and Splitter give pages their structure.",
     highlights: [
       {
         icon: "fa-solid:palette",
@@ -49,6 +49,12 @@ export const RELEASE_HIGHLIGHTS = [
         title: "Toolbar",
         text: "Actions in start, center and end groups with role=\"toolbar\": the arrow keys move between its controls, and a narrow screen wraps or scrolls it instead of widening the page.",
         link: { label: "Toolbar", href: "toolbar" },
+      },
+      {
+        icon: "fa-solid:columns",
+        title: "Splitter",
+        text: "Resizable panels, side by side or one below the other: gutters for the pointer, touch and the arrow keys, minimum sizes, nesting and sizes that survive a reload.",
+        link: { label: "Splitter", href: "splitter" },
       },
     ],
   },

@@ -171,6 +171,17 @@ application-shell components added in 0.7.0.
 | Contrast | the background is `--any-content-bg` with 4% of `--any-text`, the text `--any-text`, in light and dark themes |
 | Mobile | the controls inside follow the toolbar into mobile mode and reach the 44px touch target, with more room between them |
 
+## Splitter
+
+| Aspect | Contract |
+| --- | --- |
+| Role | every gutter is a `role="separator"` with `aria-orientation`, `aria-controls` (the panel before it) and that panel's size in percent as `aria-valuenow` / `aria-valuemin` / `aria-valuemax`; its name is the panel's `gutterAriaLabel` or the `resizePanel` translation ("Resize panel 1") |
+| Keyboard | a gutter is a Tab stop between the contents of its two panels; the arrow keys along the splitter move it by `step` percent (Left and Right are reversed in a right-to-left page), Home and End to its limits, Escape gives up a drag |
+| Disabled | the gutters leave the tab order, are marked `aria-disabled` and cannot be dragged |
+| Focus | a drag focuses its gutter, so the arrow keys work next; the focused gutter takes the primary color and an outline |
+| Motion | only the gutter's color fades, and not with reduced motion |
+| Mobile | panels side by side stack without gutters (`mobileLayout="stack"`); a gutter that stays is 12px thick and reaches the 44px touch target |
+
 ## Avatar / AvatarGroup
 
 | Aspect | Contract |

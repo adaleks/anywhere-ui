@@ -29,6 +29,8 @@
     AnyPanel,
     AnyFieldset,
     AnyToolbar,
+    AnySplitter,
+    AnySplitterPanel,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -112,6 +114,10 @@
         <AnyButton label="Share" />
       {/snippet}
     </AnyToolbar>
+    <AnySplitter>
+      <AnySplitterPanel size={30} minSize={20}>Files</AnySplitterPanel>
+      <AnySplitterPanel>Preview</AnySplitterPanel>
+    </AnySplitter>
     <AnySkeleton width="10rem" height="1rem" />
     <AnyRadioGroup name="size" value="m">
       <AnyRadioButton value="s" label="Small" />

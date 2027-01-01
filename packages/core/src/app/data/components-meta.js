@@ -224,6 +224,13 @@ export const COMPONENTS = [
     description: "A bar of actions with start, center and end groups, arrow-key navigation and a layout that wraps or scrolls.",
   },
   {
+    name: "Splitter",
+    path: "/splitter",
+    category: "Panel",
+    icon: "fa-solid:columns",
+    description: "Resizable panels with draggable, keyboard-operable gutters, minimum sizes, nesting and saved sizes.",
+  },
+  {
     name: "Tree",
     path: "/tree",
     category: "Data",

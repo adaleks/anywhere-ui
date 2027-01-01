@@ -32,6 +32,7 @@ import Card from "./views/Card/Card.js";
 import Panel from "./views/Panel/Panel.js";
 import Fieldset from "./views/Fieldset/Fieldset.js";
 import Toolbar from "./views/Toolbar/Toolbar.js";
+import Splitter from "./views/Splitter/Splitter.js";
 import InputMask from "./views/InputMask/InputMask.js";
 import InputOtp from "./views/InputOtp/InputOtp.js";
 import InputText from "./views/InputText/InputText.js";
@@ -311,6 +312,10 @@ const router = async () => {
     {
       path: "/toolbar",
       view: Toolbar,
+    },
+    {
+      path: "/splitter",
+      view: Splitter,
     },
     {
       path: "/input-mask",

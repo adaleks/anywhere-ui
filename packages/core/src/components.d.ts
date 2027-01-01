@@ -75,6 +75,8 @@ import { SelectButtonChangeEvent } from "./components/select-button/select-butto
 import { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
 import { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
 import { SliderChangeEvent } from "./components/slider/slider";
+import { SplitterLayout, SplitterMobileLayout, SplitterPlacement, SplitterResizeEvent } from "./components/splitter/splitter-layout";
+import { AnySplitterPassThroughOptions } from "./components/splitter/splitter-pt";
 import { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 import { TabViewChangeEvent } from "./components/tab-view/tab-view";
 import { AnyTagPassThroughOptions } from "./components/tag/tag-pt";
@@ -161,6 +163,8 @@ export { SelectButtonChangeEvent } from "./components/select-button/select-butto
 export { AnySkeletonPassThroughOptions } from "./components/skeleton/skeleton-pt";
 export { AnySliderPassThroughOptions } from "./components/slider/slider-pt";
 export { SliderChangeEvent } from "./components/slider/slider";
+export { SplitterLayout, SplitterMobileLayout, SplitterPlacement, SplitterResizeEvent } from "./components/splitter/splitter-layout";
+export { AnySplitterPassThroughOptions } from "./components/splitter/splitter-pt";
 export { AnyTabViewPassThroughOptions } from "./components/tab-view/tab-view-pt";
 export { TabViewChangeEvent } from "./components/tab-view/tab-view";
 export { AnyTagPassThroughOptions } from "./components/tag/tag-pt";
@@ -5122,6 +5126,147 @@ export namespace Components {
          */
         "valueFormat": (value: number) => string;
     }
+    /**
+     * Splitter divides its space between `any-splitter-panel` children, side by
+     * side or (`layout="vertical"`) one below the other, with a gutter between
+     * every two that resizes them. A gutter moves only its two neighbors and
+     * stops at their `minSize`.
+     * Every gutter is a focusable `role="separator"` with the size of the panel
+     * before it as its value: the arrow keys move it by `step` percent, Home and
+     * End to its limits. With `stateKey` the sizes are kept in `localStorage` or
+     * `sessionStorage` and restored on the next visit. A vertical splitter needs
+     * room to divide: it is 16rem high unless the element gets a height. A splitter
+     * inside a panel fills it, without a border of its own.
+     * In mobile mode (`deviceMode`) panels that are side by side are stacked below
+     * each other at their own height (`mobileLayout="stack"`), or stay side by
+     * side with `mobileLayout="split"`; the gutters are thicker and reach the touch
+     * target.
+     */
+    interface AnySplitter {
+        /**
+          * Inline style of the splitter.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Presentation: `mobile` stacks panels that are side by side (see `mobileLayout`) and gives the gutters a touch target, `desktop` is the regular splitter and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Fixes the sizes: the gutters cannot be dragged or focused.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Thickness of the gutters in pixels. In mobile mode they are at least 12 pixels thick.
+          * @default 4
+         */
+        "gutterSize": number;
+        /**
+          * Panels side by side (`horizontal`) or one below the other (`vertical`).
+          * @default "horizontal"
+         */
+        "layout": SplitterLayout;
+        /**
+          * What panels that are side by side do in mobile mode: `stack` puts them below each other at their own height, without gutters, `split` keeps them side by side. A vertical splitter keeps its gutters either way.
+          * @default "stack"
+         */
+        "mobileLayout": SplitterMobileLayout;
+        /**
+          * Pass Through options for the splitter sections. The panel sections (`panel`, `gutter`, `gutterHandle`) apply to every panel without its own `pt`.
+          * @default null
+         */
+        "pt"?: AnySplitterPassThroughOptions;
+        /**
+          * Puts the panels back to their start sizes and forgets the sizes saved under `stateKey`.
+         */
+        "resetSizes": () => Promise<void>;
+        /**
+          * Saves the sizes under this key in `stateStorage` after every resize and restores them on load. Saved sizes win over the panels' `size` until `resetSizes()` forgets them.
+          * @default null
+         */
+        "stateKey": string;
+        /**
+          * Where `stateKey` keeps the sizes: `localStorage` or `sessionStorage`.
+          * @default "local"
+         */
+        "stateStorage": "local" | "session";
+        /**
+          * How many percent an arrow key moves a gutter.
+          * @default 5
+         */
+        "step": number;
+        /**
+          * Style class of the splitter.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles of the splitter and its panels. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * A panel of `any-splitter`: its content, which scrolls when it is larger than
+     * the panel, and the gutter to the next panel. Without its own `pt`,
+     * `unstyled` or `deviceMode` it uses the splitter's.
+     */
+    interface AnySplitterPanel {
+        /**
+          * Inline style of the content area.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Desktop or mobile presentation of the gutter and the components inside. Inherits the splitter's `deviceMode`, then the global `deviceMode` config; the splitter's mode decides whether the panels are stacked.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Accessible name of the gutter after the panel, such as "Resize the file list". Defaults to the `resizePanel` translation with the panel's position.
+          * @default null
+         */
+        "gutterAriaLabel": string;
+        /**
+          * The smallest size in percent a gutter can give the panel.
+          * @default 0
+         */
+        "minSize": number;
+        /**
+          * Set by the splitter: the panel's size, limits and place.
+         */
+        "placement"?: SplitterPlacement;
+        /**
+          * Pass Through options for the panel sections. Falls back to the splitter's `pt`.
+          * @default null
+         */
+        "pt"?: AnySplitterPassThroughOptions;
+        /**
+          * Start size in percent. Panels without one share the room the others leave. Resizing does not change it; setting a new size applies it.
+          * @default null
+         */
+        "size": number;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the splitter's `unstyled`, then the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     interface AnyTabPanel {
         /**
           * When true, tab cannot be activated.
@@ -6799,6 +6944,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface SplitterDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface SplitterMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TabViewBasic {
         "textId": string;
         "textTitle": string;
@@ -7051,6 +7204,10 @@ export interface AnySelectButtonCustomEvent<T> extends CustomEvent<T> {
 export interface AnySliderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnySliderElement;
+}
+export interface AnySplitterCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnySplitterElement;
 }
 export interface AnyTabViewCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -8243,6 +8400,51 @@ declare global {
     var HTMLAnySliderElement: {
         prototype: HTMLAnySliderElement;
         new (): HTMLAnySliderElement;
+    };
+    interface HTMLAnySplitterElementEventMap {
+        "aOnResizeStart": SplitterResizeEvent;
+        "aOnResizeEnd": SplitterResizeEvent;
+    }
+    /**
+     * Splitter divides its space between `any-splitter-panel` children, side by
+     * side or (`layout="vertical"`) one below the other, with a gutter between
+     * every two that resizes them. A gutter moves only its two neighbors and
+     * stops at their `minSize`.
+     * Every gutter is a focusable `role="separator"` with the size of the panel
+     * before it as its value: the arrow keys move it by `step` percent, Home and
+     * End to its limits. With `stateKey` the sizes are kept in `localStorage` or
+     * `sessionStorage` and restored on the next visit. A vertical splitter needs
+     * room to divide: it is 16rem high unless the element gets a height. A splitter
+     * inside a panel fills it, without a border of its own.
+     * In mobile mode (`deviceMode`) panels that are side by side are stacked below
+     * each other at their own height (`mobileLayout="stack"`), or stay side by
+     * side with `mobileLayout="split"`; the gutters are thicker and reach the touch
+     * target.
+     */
+    interface HTMLAnySplitterElement extends Components.AnySplitter, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnySplitterElementEventMap>(type: K, listener: (this: HTMLAnySplitterElement, ev: AnySplitterCustomEvent<HTMLAnySplitterElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnySplitterElementEventMap>(type: K, listener: (this: HTMLAnySplitterElement, ev: AnySplitterCustomEvent<HTMLAnySplitterElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnySplitterElement: {
+        prototype: HTMLAnySplitterElement;
+        new (): HTMLAnySplitterElement;
+    };
+    /**
+     * A panel of `any-splitter`: its content, which scrolls when it is larger than
+     * the panel, and the gutter to the next panel. Without its own `pt`,
+     * `unstyled` or `deviceMode` it uses the splitter's.
+     */
+    interface HTMLAnySplitterPanelElement extends Components.AnySplitterPanel, HTMLStencilElement {
+    }
+    var HTMLAnySplitterPanelElement: {
+        prototype: HTMLAnySplitterPanelElement;
+        new (): HTMLAnySplitterPanelElement;
     };
     interface HTMLAnyTabPanelElement extends Components.AnyTabPanel, HTMLStencilElement {
     }
@@ -9801,6 +10003,18 @@ declare global {
         prototype: HTMLSliderMobileElement;
         new (): HTMLSliderMobileElement;
     };
+    interface HTMLSplitterDemoElement extends Components.SplitterDemo, HTMLStencilElement {
+    }
+    var HTMLSplitterDemoElement: {
+        prototype: HTMLSplitterDemoElement;
+        new (): HTMLSplitterDemoElement;
+    };
+    interface HTMLSplitterMobileElement extends Components.SplitterMobile, HTMLStencilElement {
+    }
+    var HTMLSplitterMobileElement: {
+        prototype: HTMLSplitterMobileElement;
+        new (): HTMLSplitterMobileElement;
+    };
     interface HTMLTabViewBasicElement extends Components.TabViewBasic, HTMLStencilElement {
     }
     var HTMLTabViewBasicElement: {
@@ -10021,6 +10235,8 @@ declare global {
         "any-select-button": HTMLAnySelectButtonElement;
         "any-skeleton": HTMLAnySkeletonElement;
         "any-slider": HTMLAnySliderElement;
+        "any-splitter": HTMLAnySplitterElement;
+        "any-splitter-panel": HTMLAnySplitterPanelElement;
         "any-tab-panel": HTMLAnyTabPanelElement;
         "any-tab-view": HTMLAnyTabViewElement;
         "any-tag": HTMLAnyTagElement;
@@ -10239,6 +10455,8 @@ declare global {
         "skeleton-sizes": HTMLSkeletonSizesElement;
         "slider-demo": HTMLSliderDemoElement;
         "slider-mobile": HTMLSliderMobileElement;
+        "splitter-demo": HTMLSplitterDemoElement;
+        "splitter-mobile": HTMLSplitterMobileElement;
         "tab-view-basic": HTMLTabViewBasicElement;
         "tab-view-disabled": HTMLTabViewDisabledElement;
         "tab-view-mobile": HTMLTabViewMobileElement;
@@ -15540,6 +15758,151 @@ declare namespace LocalJSX {
          */
         "valueFormat"?: (value: number) => string;
     }
+    /**
+     * Splitter divides its space between `any-splitter-panel` children, side by
+     * side or (`layout="vertical"`) one below the other, with a gutter between
+     * every two that resizes them. A gutter moves only its two neighbors and
+     * stops at their `minSize`.
+     * Every gutter is a focusable `role="separator"` with the size of the panel
+     * before it as its value: the arrow keys move it by `step` percent, Home and
+     * End to its limits. With `stateKey` the sizes are kept in `localStorage` or
+     * `sessionStorage` and restored on the next visit. A vertical splitter needs
+     * room to divide: it is 16rem high unless the element gets a height. A splitter
+     * inside a panel fills it, without a border of its own.
+     * In mobile mode (`deviceMode`) panels that are side by side are stacked below
+     * each other at their own height (`mobileLayout="stack"`), or stay side by
+     * side with `mobileLayout="split"`; the gutters are thicker and reach the touch
+     * target.
+     */
+    interface AnySplitter {
+        /**
+          * Inline style of the splitter.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Presentation: `mobile` stacks panels that are side by side (see `mobileLayout`) and gives the gutters a touch target, `desktop` is the regular splitter and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Fixes the sizes: the gutters cannot be dragged or focused.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Thickness of the gutters in pixels. In mobile mode they are at least 12 pixels thick.
+          * @default 4
+         */
+        "gutterSize"?: number;
+        /**
+          * Panels side by side (`horizontal`) or one below the other (`vertical`).
+          * @default "horizontal"
+         */
+        "layout"?: SplitterLayout;
+        /**
+          * What panels that are side by side do in mobile mode: `stack` puts them below each other at their own height, without gutters, `split` keeps them side by side. A vertical splitter keeps its gutters either way.
+          * @default "stack"
+         */
+        "mobileLayout"?: SplitterMobileLayout;
+        /**
+          * Emitted when a gutter stops, with the new sizes.
+         */
+        "onAOnResizeEnd"?: (event: AnySplitterCustomEvent<SplitterResizeEvent>) => void;
+        /**
+          * Emitted when a gutter starts to move, by a pointer or a key, with the sizes before the move.
+         */
+        "onAOnResizeStart"?: (event: AnySplitterCustomEvent<SplitterResizeEvent>) => void;
+        /**
+          * Pass Through options for the splitter sections. The panel sections (`panel`, `gutter`, `gutterHandle`) apply to every panel without its own `pt`.
+          * @default null
+         */
+        "pt"?: AnySplitterPassThroughOptions;
+        /**
+          * Saves the sizes under this key in `stateStorage` after every resize and restores them on load. Saved sizes win over the panels' `size` until `resetSizes()` forgets them.
+          * @default null
+         */
+        "stateKey"?: string;
+        /**
+          * Where `stateKey` keeps the sizes: `localStorage` or `sessionStorage`.
+          * @default "local"
+         */
+        "stateStorage"?: "local" | "session";
+        /**
+          * How many percent an arrow key moves a gutter.
+          * @default 5
+         */
+        "step"?: number;
+        /**
+          * Style class of the splitter.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles of the splitter and its panels. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * A panel of `any-splitter`: its content, which scrolls when it is larger than
+     * the panel, and the gutter to the next panel. Without its own `pt`,
+     * `unstyled` or `deviceMode` it uses the splitter's.
+     */
+    interface AnySplitterPanel {
+        /**
+          * Inline style of the content area.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Desktop or mobile presentation of the gutter and the components inside. Inherits the splitter's `deviceMode`, then the global `deviceMode` config; the splitter's mode decides whether the panels are stacked.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Accessible name of the gutter after the panel, such as "Resize the file list". Defaults to the `resizePanel` translation with the panel's position.
+          * @default null
+         */
+        "gutterAriaLabel"?: string;
+        /**
+          * The smallest size in percent a gutter can give the panel.
+          * @default 0
+         */
+        "minSize"?: number;
+        /**
+          * Set by the splitter: the panel's size, limits and place.
+         */
+        "placement"?: SplitterPlacement;
+        /**
+          * Pass Through options for the panel sections. Falls back to the splitter's `pt`.
+          * @default null
+         */
+        "pt"?: AnySplitterPassThroughOptions;
+        /**
+          * Start size in percent. Panels without one share the room the others leave. Resizing does not change it; setting a new size applies it.
+          * @default null
+         */
+        "size"?: number;
+        /**
+          * Style class of the content area.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the splitter's `unstyled`, then the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
     interface AnyTabPanel {
         /**
           * When true, tab cannot be activated.
@@ -17272,6 +17635,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface SplitterDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface SplitterMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface TabViewBasic {
         "textId"?: string;
         "textTitle"?: string;
@@ -18265,6 +18636,28 @@ declare namespace LocalJSX {
         "unstyled": boolean;
         "deviceMode": DeviceMode;
     }
+    interface AnySplitterAttributes {
+        "layout": SplitterLayout;
+        "gutterSize": number;
+        "step": number;
+        "disabled": boolean;
+        "stateKey": string;
+        "stateStorage": "local" | "session";
+        "mobileLayout": SplitterMobileLayout;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
+    interface AnySplitterPanelAttributes {
+        "size": number;
+        "minSize": number;
+        "gutterAriaLabel": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
     interface AnyTabPanelAttributes {
         "header": string;
         "disabled": boolean;
@@ -19181,6 +19574,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface SplitterDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface SplitterMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TabViewBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -19328,6 +19729,8 @@ declare namespace LocalJSX {
         "any-select-button": Omit<AnySelectButton, keyof AnySelectButtonAttributes> & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes]?: AnySelectButton[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `attr:${K}`]?: AnySelectButtonAttributes[K] } & { [K in keyof AnySelectButton & keyof AnySelectButtonAttributes as `prop:${K}`]?: AnySelectButton[K] };
         "any-skeleton": Omit<AnySkeleton, keyof AnySkeletonAttributes> & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes]?: AnySkeleton[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `attr:${K}`]?: AnySkeletonAttributes[K] } & { [K in keyof AnySkeleton & keyof AnySkeletonAttributes as `prop:${K}`]?: AnySkeleton[K] };
         "any-slider": Omit<AnySlider, keyof AnySliderAttributes> & { [K in keyof AnySlider & keyof AnySliderAttributes]?: AnySlider[K] } & { [K in keyof AnySlider & keyof AnySliderAttributes as `attr:${K}`]?: AnySliderAttributes[K] } & { [K in keyof AnySlider & keyof AnySliderAttributes as `prop:${K}`]?: AnySlider[K] };
+        "any-splitter": Omit<AnySplitter, keyof AnySplitterAttributes> & { [K in keyof AnySplitter & keyof AnySplitterAttributes]?: AnySplitter[K] } & { [K in keyof AnySplitter & keyof AnySplitterAttributes as `attr:${K}`]?: AnySplitterAttributes[K] } & { [K in keyof AnySplitter & keyof AnySplitterAttributes as `prop:${K}`]?: AnySplitter[K] };
+        "any-splitter-panel": Omit<AnySplitterPanel, keyof AnySplitterPanelAttributes> & { [K in keyof AnySplitterPanel & keyof AnySplitterPanelAttributes]?: AnySplitterPanel[K] } & { [K in keyof AnySplitterPanel & keyof AnySplitterPanelAttributes as `attr:${K}`]?: AnySplitterPanelAttributes[K] } & { [K in keyof AnySplitterPanel & keyof AnySplitterPanelAttributes as `prop:${K}`]?: AnySplitterPanel[K] };
         "any-tab-panel": Omit<AnyTabPanel, keyof AnyTabPanelAttributes> & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes]?: AnyTabPanel[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `attr:${K}`]?: AnyTabPanelAttributes[K] } & { [K in keyof AnyTabPanel & keyof AnyTabPanelAttributes as `prop:${K}`]?: AnyTabPanel[K] };
         "any-tab-view": Omit<AnyTabView, keyof AnyTabViewAttributes> & { [K in keyof AnyTabView & keyof AnyTabViewAttributes]?: AnyTabView[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `attr:${K}`]?: AnyTabViewAttributes[K] } & { [K in keyof AnyTabView & keyof AnyTabViewAttributes as `prop:${K}`]?: AnyTabView[K] };
         "any-tag": Omit<AnyTag, keyof AnyTagAttributes> & { [K in keyof AnyTag & keyof AnyTagAttributes]?: AnyTag[K] } & { [K in keyof AnyTag & keyof AnyTagAttributes as `attr:${K}`]?: AnyTagAttributes[K] } & { [K in keyof AnyTag & keyof AnyTagAttributes as `prop:${K}`]?: AnyTag[K] };
@@ -19546,6 +19949,8 @@ declare namespace LocalJSX {
         "skeleton-sizes": Omit<SkeletonSizes, keyof SkeletonSizesAttributes> & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes]?: SkeletonSizes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `attr:${K}`]?: SkeletonSizesAttributes[K] } & { [K in keyof SkeletonSizes & keyof SkeletonSizesAttributes as `prop:${K}`]?: SkeletonSizes[K] };
         "slider-demo": Omit<SliderDemo, keyof SliderDemoAttributes> & { [K in keyof SliderDemo & keyof SliderDemoAttributes]?: SliderDemo[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `attr:${K}`]?: SliderDemoAttributes[K] } & { [K in keyof SliderDemo & keyof SliderDemoAttributes as `prop:${K}`]?: SliderDemo[K] };
         "slider-mobile": Omit<SliderMobile, keyof SliderMobileAttributes> & { [K in keyof SliderMobile & keyof SliderMobileAttributes]?: SliderMobile[K] } & { [K in keyof SliderMobile & keyof SliderMobileAttributes as `attr:${K}`]?: SliderMobileAttributes[K] } & { [K in keyof SliderMobile & keyof SliderMobileAttributes as `prop:${K}`]?: SliderMobile[K] };
+        "splitter-demo": Omit<SplitterDemo, keyof SplitterDemoAttributes> & { [K in keyof SplitterDemo & keyof SplitterDemoAttributes]?: SplitterDemo[K] } & { [K in keyof SplitterDemo & keyof SplitterDemoAttributes as `attr:${K}`]?: SplitterDemoAttributes[K] } & { [K in keyof SplitterDemo & keyof SplitterDemoAttributes as `prop:${K}`]?: SplitterDemo[K] };
+        "splitter-mobile": Omit<SplitterMobile, keyof SplitterMobileAttributes> & { [K in keyof SplitterMobile & keyof SplitterMobileAttributes]?: SplitterMobile[K] } & { [K in keyof SplitterMobile & keyof SplitterMobileAttributes as `attr:${K}`]?: SplitterMobileAttributes[K] } & { [K in keyof SplitterMobile & keyof SplitterMobileAttributes as `prop:${K}`]?: SplitterMobile[K] };
         "tab-view-basic": Omit<TabViewBasic, keyof TabViewBasicAttributes> & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes]?: TabViewBasic[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `attr:${K}`]?: TabViewBasicAttributes[K] } & { [K in keyof TabViewBasic & keyof TabViewBasicAttributes as `prop:${K}`]?: TabViewBasic[K] };
         "tab-view-disabled": Omit<TabViewDisabled, keyof TabViewDisabledAttributes> & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes]?: TabViewDisabled[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `attr:${K}`]?: TabViewDisabledAttributes[K] } & { [K in keyof TabViewDisabled & keyof TabViewDisabledAttributes as `prop:${K}`]?: TabViewDisabled[K] };
         "tab-view-mobile": Omit<TabViewMobile, keyof TabViewMobileAttributes> & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes]?: TabViewMobile[K] } & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes as `attr:${K}`]?: TabViewMobileAttributes[K] } & { [K in keyof TabViewMobile & keyof TabViewMobileAttributes as `prop:${K}`]?: TabViewMobile[K] };
@@ -19976,6 +20381,29 @@ declare module "@stencil/core" {
              * the track or using the keyboard.
              */
             "any-slider": LocalJSX.IntrinsicElements["any-slider"] & JSXBase.HTMLAttributes<HTMLAnySliderElement>;
+            /**
+             * Splitter divides its space between `any-splitter-panel` children, side by
+             * side or (`layout="vertical"`) one below the other, with a gutter between
+             * every two that resizes them. A gutter moves only its two neighbors and
+             * stops at their `minSize`.
+             * Every gutter is a focusable `role="separator"` with the size of the panel
+             * before it as its value: the arrow keys move it by `step` percent, Home and
+             * End to its limits. With `stateKey` the sizes are kept in `localStorage` or
+             * `sessionStorage` and restored on the next visit. A vertical splitter needs
+             * room to divide: it is 16rem high unless the element gets a height. A splitter
+             * inside a panel fills it, without a border of its own.
+             * In mobile mode (`deviceMode`) panels that are side by side are stacked below
+             * each other at their own height (`mobileLayout="stack"`), or stay side by
+             * side with `mobileLayout="split"`; the gutters are thicker and reach the touch
+             * target.
+             */
+            "any-splitter": LocalJSX.IntrinsicElements["any-splitter"] & JSXBase.HTMLAttributes<HTMLAnySplitterElement>;
+            /**
+             * A panel of `any-splitter`: its content, which scrolls when it is larger than
+             * the panel, and the gutter to the next panel. Without its own `pt`,
+             * `unstyled` or `deviceMode` it uses the splitter's.
+             */
+            "any-splitter-panel": LocalJSX.IntrinsicElements["any-splitter-panel"] & JSXBase.HTMLAttributes<HTMLAnySplitterPanelElement>;
             "any-tab-panel": LocalJSX.IntrinsicElements["any-tab-panel"] & JSXBase.HTMLAttributes<HTMLAnyTabPanelElement>;
             /**
              * TabView groups content into tabs: each `any-tab-panel` child is a tab, its
@@ -20288,6 +20716,8 @@ declare module "@stencil/core" {
             "skeleton-sizes": LocalJSX.IntrinsicElements["skeleton-sizes"] & JSXBase.HTMLAttributes<HTMLSkeletonSizesElement>;
             "slider-demo": LocalJSX.IntrinsicElements["slider-demo"] & JSXBase.HTMLAttributes<HTMLSliderDemoElement>;
             "slider-mobile": LocalJSX.IntrinsicElements["slider-mobile"] & JSXBase.HTMLAttributes<HTMLSliderMobileElement>;
+            "splitter-demo": LocalJSX.IntrinsicElements["splitter-demo"] & JSXBase.HTMLAttributes<HTMLSplitterDemoElement>;
+            "splitter-mobile": LocalJSX.IntrinsicElements["splitter-mobile"] & JSXBase.HTMLAttributes<HTMLSplitterMobileElement>;
             "tab-view-basic": LocalJSX.IntrinsicElements["tab-view-basic"] & JSXBase.HTMLAttributes<HTMLTabViewBasicElement>;
             "tab-view-disabled": LocalJSX.IntrinsicElements["tab-view-disabled"] & JSXBase.HTMLAttributes<HTMLTabViewDisabledElement>;
             "tab-view-mobile": LocalJSX.IntrinsicElements["tab-view-mobile"] & JSXBase.HTMLAttributes<HTMLTabViewMobileElement>;

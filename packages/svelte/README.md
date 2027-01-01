@@ -75,7 +75,7 @@ Every wrapper supports:
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
 `AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyAvatar`, `AnyAvatarGroup`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
-`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyPanel`, `AnyFieldset`, `AnyToolbar`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
+`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyPanel`, `AnyFieldset`, `AnyToolbar`, `AnySplitter`, `AnySplitterPanel`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnyProgressSpinner`, `AnySkeleton` and `AnyConfirmDialog`.
 
 `AnyPassword`, `AnyInputMask` and `AnyInputOtp` support `bind:value`; its `footer` snippet fills the strength panel's `footer` slot
@@ -134,6 +134,16 @@ join the start group); each control in a snippet is its own item of the group:
     <AnyButton label="Share" />
   {/snippet}
 </AnyToolbar>
+```
+
+`AnySplitter` divides its space between its `AnySplitterPanel` children; `onAOnResizeEnd` gets the
+new sizes, and `stateKey` keeps them for the next visit:
+
+```svelte
+<AnySplitter stateKey="files" style="height: 20rem" onAOnResizeEnd={(event) => (sizes = event.detail.sizes)}>
+  <AnySplitterPanel size={30} minSize={20}>Files</AnySplitterPanel>
+  <AnySplitterPanel minSize={30}>Preview</AnySplitterPanel>
+</AnySplitter>
 ```
 
 `AnyDatePicker` supports `bind:value` and `bind:visible`, and its children can fill the

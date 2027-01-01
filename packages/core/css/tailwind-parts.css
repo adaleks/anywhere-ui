@@ -42,6 +42,8 @@
 @custom-variant part-footerContent (&::part(footerContent));
 @custom-variant part-group (&::part(group));
 @custom-variant part-groups (&::part(groups));
+@custom-variant part-gutter (&::part(gutter));
+@custom-variant part-gutterHandle (&::part(gutterHandle));
 @custom-variant part-handle (&::part(handle));
 @custom-variant part-header (&::part(header));
 @custom-variant part-headerCell (&::part(headerCell));

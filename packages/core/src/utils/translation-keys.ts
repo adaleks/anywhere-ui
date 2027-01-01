@@ -13,4 +13,5 @@ export class TranslationKeys {
   public static readonly OTP_CHARACTER = "otpCharacter";
   public static readonly RATING_STAR = "ratingStar";
   public static readonly TOGGLE = "toggle";
+  public static readonly RESIZE_PANEL = "resizePanel";
 }

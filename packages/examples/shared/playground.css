@@ -357,6 +357,20 @@ app-root {
   font-weight: 600;
 }
 
+.pg-preview-splitter {
+  width: 36rem;
+  max-width: 100%;
+}
+
+.pg-preview-splitter any-splitter {
+  --splitterPanelPadding: 1rem;
+  height: 14rem;
+}
+
+.pg-preview-splitter p {
+  margin: 0;
+}
+
 .pg-preview-panel {
   width: 24rem;
   max-width: 100%;

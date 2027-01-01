@@ -26,6 +26,8 @@ export { default as AnyCard } from "./components/AnyCard.svelte";
 export { default as AnyPanel } from "./components/AnyPanel.svelte";
 export { default as AnyFieldset } from "./components/AnyFieldset.svelte";
 export { default as AnyToolbar } from "./components/AnyToolbar.svelte";
+export { default as AnySplitter } from "./components/AnySplitter.svelte";
+export { default as AnySplitterPanel } from "./components/AnySplitterPanel.svelte";
 export { default as AnyRippleEffect } from "./components/AnyRippleEffect.svelte";
 export { default as AnyDialog } from "./components/AnyDialog.svelte";
 export { default as AnyDrawer } from "./components/AnyDrawer.svelte";

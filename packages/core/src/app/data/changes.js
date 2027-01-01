@@ -36,6 +36,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.2.0
   {
+    path: "/splitter",
+    version: "1.2.0",
+    type: "new",
+    text: "Resizable panels side by side or one below the other: drag the gutters or move them with the arrow keys, set minimum sizes, and keep the sizes with stateKey. On phones the panels stack.",
+    issue: 430,
+  },
+  {
     path: "/theming",
     version: "1.2.0",
     type: "updated",

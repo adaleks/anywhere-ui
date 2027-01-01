@@ -400,6 +400,12 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   Tab order, without disabled or hidden ones), keeps every Tab stop and leaves a key alone when the
   control uses it itself (a text field, a select, a slider, or a handler that called
   `preventDefault()`).
+- **Splitter** (#430): the gutter belongs to the `any-splitter-panel` before it, so the Tab order, `aria-controls`
+  and the server HTML need nothing in the page's light DOM. `any-splitter` owns the sizes and hands every
+  panel its place through the `@internal` prop `placement`; `splitter-layout.ts` has the arithmetic (no DOM
+  state), which a panel uses itself until the splitter has run (server rendering). A panel's `size` is only
+  the start size and is never written back: React sets every prop again on each render, which would undo
+  the user's resize.
 - **Tailwind CSS page** (`/tailwind`, `src/app/views/Tailwind/`): a guide plus a live sample in an
   iframe, `src/app/tailwind/sample.html` (Tailwind v4 with the bridge and a headless Dialog styled
   through PT classes), whose CSS is compiled from `sample.input.css`. With `?showcase=1` it follows

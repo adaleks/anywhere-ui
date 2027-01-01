@@ -2642,6 +2642,44 @@
   justify-content: flex-end;
 }
 
+.pt-mock-splitter {
+  display: flex;
+  width: 32rem;
+  max-width: 100%;
+  min-height: 9rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--any-border, #dee2e6);
+  border-radius: calc(var(--any-radius, 3px) * 2);
+  background: var(--any-content-bg, #ffffff);
+  color: var(--any-text, #495057);
+}
+
+.pt-mock-splitter__panel {
+  flex: 65 1 0;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.pt-mock-splitter__panel--small {
+  flex-grow: 35;
+}
+
+.pt-mock-splitter__gutter {
+  display: flex;
+  flex: 0 0 12px;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, rgb(from var(--any-text, #495057) r g b / 1) 8%, var(--any-content-bg, #ffffff));
+}
+
+.pt-mock-splitter__handle {
+  width: 4px;
+  height: 1.5rem;
+  border-radius: var(--any-radius, 3px);
+  background: var(--any-text-muted, #6c757d);
+}
+
 .pt-mock-otp {
   display: inline-flex;
   flex-direction: column;

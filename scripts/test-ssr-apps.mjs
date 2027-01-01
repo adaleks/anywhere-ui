@@ -39,6 +39,8 @@ const SERVER_COMPONENTS = {
     "any-panel",
     "any-fieldset",
     "any-toolbar",
+    "any-splitter",
+    "any-splitter-panel",
     "any-skeleton",
     "any-radio-group",
     "any-radio-button",

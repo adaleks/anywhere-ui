@@ -1,0 +1,165 @@
+@import "../../themes/anywhere.globals.scss";
+
+// The tokens (`--splitterPanelPadding`, `--splitterGutterBg`, …) are declared on any-splitter.
+
+:host {
+  display: flex;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+}
+
+:host([hidden]) {
+  display: none !important;
+}
+
+:host(.any-splitter-panel-vertical) {
+  flex-direction: column;
+}
+
+// stacked in mobile mode: as high as the content
+:host(.any-splitter-panel-stacked) {
+  flex: 0 0 auto;
+}
+
+.any-splitter-content {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--splitterPanelPadding, 0);
+  overflow: auto;
+}
+
+.any-splitter-content-divided {
+  border-bottom: var(--splitterDivider);
+}
+
+.any-splitter-gutter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background: var(--splitterGutterBg);
+  cursor: col-resize;
+  // a finger on the gutter drags it instead of scrolling the page
+  touch-action: none;
+  user-select: none;
+  transition: background-color 150ms ease;
+
+  // a thin gutter is easier to grab than it looks: the area reaches over its neighbors
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: min(0px, calc((100% - 0.75rem) / 2));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--any-focus-color, var(--any-primary-500, #3b82f6));
+    outline-offset: 1px;
+  }
+}
+
+.any-splitter-gutter-vertical {
+  cursor: row-resize;
+
+  &::before {
+    inset-block: min(0px, calc((100% - 0.75rem) / 2));
+    inset-inline: 0;
+  }
+}
+
+.any-splitter-handle {
+  flex: 0 0 auto;
+  width: min(100%, 4px);
+  height: 1.5rem;
+  max-height: 100%;
+  border-radius: var(--any-radius, 3px);
+  background: var(--splitterHandleColor);
+  pointer-events: none;
+  transition: background-color 150ms ease;
+}
+
+.any-splitter-gutter-vertical .any-splitter-handle {
+  width: 1.5rem;
+  max-width: 100%;
+  height: min(100%, 4px);
+}
+
+.any-splitter-gutter-active,
+.any-splitter-gutter:focus-visible {
+  background: var(--splitterGutterActiveBg);
+
+  .any-splitter-handle {
+    background: var(--splitterHandleActiveColor);
+  }
+}
+
+// hover only where a pointer can hover: a tap must not leave a hover state behind
+@media (hover: hover) {
+  .any-splitter-gutter:not(.any-splitter-gutter-disabled):hover {
+    background: var(--splitterGutterActiveBg);
+
+    .any-splitter-handle {
+      background: var(--splitterHandleActiveColor);
+    }
+  }
+}
+
+// fixed sizes: a plain line between the panels
+.any-splitter-gutter-disabled {
+  cursor: default;
+  touch-action: auto;
+
+  .any-splitter-handle {
+    visibility: hidden;
+  }
+
+  &::before {
+    content: none;
+  }
+}
+
+// Mobile: the gutter is thicker (the splitter sets that) and reaches the touch target.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  .any-splitter-gutter::before {
+    inset-inline: min(0px, calc((100% - var(--anyTouchTarget, 2.75rem)) / 2));
+  }
+
+  .any-splitter-gutter-vertical::before {
+    inset-block: min(0px, calc((100% - var(--anyTouchTarget, 2.75rem)) / 2));
+    inset-inline: 0;
+  }
+
+  .any-splitter-handle {
+    height: 2rem;
+  }
+
+  .any-splitter-gutter-vertical .any-splitter-handle {
+    width: 2rem;
+    height: min(100%, 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-splitter-gutter,
+  .any-splitter-handle {
+    transition: none;
+  }
+}
+
+// Unstyled: no look, but the gutter keeps its thickness, its cursor and its keyboard.
+:host(.any-unstyled) {
+  .any-splitter-content {
+    padding: 0;
+  }
+
+  .any-splitter-gutter,
+  .any-splitter-handle {
+    transition: none;
+  }
+}

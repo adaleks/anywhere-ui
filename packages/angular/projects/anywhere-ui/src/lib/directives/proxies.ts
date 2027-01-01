@@ -52,6 +52,8 @@ import { defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/
 import { defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
 import { defineCustomElement as defineAnySlider } from '@anywhere-ui/core/dist/components/any-slider.js';
+import { defineCustomElement as defineAnySplitter } from '@anywhere-ui/core/dist/components/any-splitter.js';
+import { defineCustomElement as defineAnySplitterPanel } from '@anywhere-ui/core/dist/components/any-splitter-panel.js';
 import { defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
@@ -1957,6 +1959,68 @@ export declare interface AnySlider extends Components.AnySlider {
    */
   aOnBlur: EventEmitter<AnySliderCustomEvent<FocusEvent>>;
 }
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnySplitter,
+  inputs: ['anyStyle', 'deviceMode', 'disabled', 'externalStyles', 'gutterSize', 'layout', 'mobileLayout', 'pt', 'stateKey', 'stateStorage', 'step', 'styleClass', 'unstyled'],
+  methods: ['resetSizes']
+})
+@Component({
+  selector: 'any-splitter',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'deviceMode', 'disabled', 'externalStyles', 'gutterSize', 'layout', 'mobileLayout', 'pt', 'stateKey', 'stateStorage', 'step', 'styleClass', 'unstyled'],
+  outputs: ['aOnResizeStart', 'aOnResizeEnd'],
+})
+export class AnySplitter {
+  protected el: HTMLAnySplitterElement;
+  @Output() aOnResizeStart = new EventEmitter<AnySplitterCustomEvent<IAnySplitterSplitterResizeEvent>>();
+  @Output() aOnResizeEnd = new EventEmitter<AnySplitterCustomEvent<IAnySplitterSplitterResizeEvent>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnySplitterCustomEvent } from '@anywhere-ui/core/dist/components';
+import type { SplitterResizeEvent as IAnySplitterSplitterResizeEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnySplitter extends Components.AnySplitter {
+  /**
+   * Emitted when a gutter starts to move, by a pointer or a key, with the sizes before the move.
+   */
+  aOnResizeStart: EventEmitter<AnySplitterCustomEvent<IAnySplitterSplitterResizeEvent>>;
+  /**
+   * Emitted when a gutter stops, with the new sizes.
+   */
+  aOnResizeEnd: EventEmitter<AnySplitterCustomEvent<IAnySplitterSplitterResizeEvent>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnySplitterPanel,
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'gutterAriaLabel', 'minSize', 'pt', 'size', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-splitter-panel',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'gutterAriaLabel', 'minSize', 'pt', 'size', 'styleClass', 'unstyled'],
+})
+export class AnySplitterPanel {
+  protected el: HTMLAnySplitterPanelElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnySplitterPanel extends Components.AnySplitterPanel {}
 
 
 @ProxyCmp({

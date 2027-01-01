@@ -160,6 +160,19 @@ const PREVIEWS = {
       )
     ),
 
+  // a file list next to its preview; size and minSize belong to the first panel
+  splitter: ({ props, config }) =>
+    h(
+      "div",
+      { class: "pg-preview-splitter" },
+      h(
+        "any-splitter",
+        props,
+        h("any-splitter-panel", { size: config.size, minSize: config.minSize }, h("p", {}, "Files")),
+        h("any-splitter-panel", { minSize: 20 }, h("p", {}, "Preview"))
+      )
+    ),
+
   // the badge slot; the avatar's own props come from the section
   avatar: ({ props, config }) =>
     h("any-avatar", props, config.badge ? h("any-badge", { slot: "badge", value: "4", severity: "danger" }) : null),

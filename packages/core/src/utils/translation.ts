@@ -22,4 +22,6 @@ export interface Translation {
   ratingStar?: string;
   /** Panel: the accessible label of the toggle button when the panel has no title. */
   toggle?: string;
+  /** Splitter: the accessible label of a gutter; `{0}` is the position of the panel it resizes. */
+  resizePanel?: string;
 }
