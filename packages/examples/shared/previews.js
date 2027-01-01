@@ -93,7 +93,8 @@ const PREVIEWS = {
     props.layout === "vertical"
       ? h(
           "div",
-          { style: "display: flex; align-items: stretch; height: 6rem" },
+          // a class, not an inline style string: React takes `style` only as an object
+          { class: "pg-preview-row" },
           h("span", {}, "Docs"),
           h("any-divider", props, config.content ? h("span", {}, config.content) : null),
           h("span", {}, "GitHub")
@@ -104,14 +105,14 @@ const PREVIEWS = {
   card: ({ props, config }) =>
     h(
       "div",
-      { style: "width: 20rem; max-width: 100%" },
+      { class: "pg-preview-card" },
       h(
         "any-card",
         props,
         config.media
           ? h("img", { slot: "header", src: CARD_MEDIA, alt: "" })
           : null,
-        h("p", { style: "margin: 0" }, "A light everyday watch with a bamboo case and a leather strap."),
+        h("p", {}, "A light everyday watch with a bamboo case and a leather strap."),
         config.footer ? h("any-button", { slot: "footer", label: "Add to cart" }) : null
       )
     ),

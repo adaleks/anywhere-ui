@@ -331,6 +331,23 @@ app-root {
   font-size: 0.8rem;
 }
 
+/* Layout helpers of the preview trees (previews.js): a class, because React takes
+   `style` only as an object and every chapter renders the same tree. */
+.pg-preview-row {
+  display: flex;
+  align-items: stretch;
+  height: 6rem;
+}
+
+.pg-preview-card {
+  width: 20rem;
+  max-width: 100%;
+}
+
+.pg-preview-card p {
+  margin: 0;
+}
+
 .preview-description {
   display: flex;
   flex-wrap: wrap;
