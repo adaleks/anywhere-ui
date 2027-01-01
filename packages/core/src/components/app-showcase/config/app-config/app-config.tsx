@@ -67,6 +67,31 @@ const hslToHex = (h: number, s: number, l: number) => {
   return "#" + channel(red) + channel(green) + channel(blue);
 };
 
+/** Relative luminance (WCAG), which the contrast ratio is computed from. */
+const luminance = ({ r, g, b }: { r: number; g: number; b: number }) => {
+  const channel = (value: number) => {
+    const c = value / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+
+/**
+ * `color` in another hue and saturation with the same luminance, so a tinted theme keeps its
+ * contrast (the same HSL lightness is brighter or darker depending on the hue).
+ */
+const tint = (color: { r: number; g: number; b: number }, hue: number, saturation: number) => {
+  const target = luminance(color);
+  let low = 0;
+  let high = 100;
+  for (let step = 0; step < 12; step++) {
+    const middle = (low + high) / 2;
+    if (luminance(hexToRgb(hslToHex(hue, saturation, middle))) < target) low = middle;
+    else high = middle;
+  }
+  return hslToHex(hue, saturation, high);
+};
+
 const parseColor = (value: string) => {
   const hex = value.match(/^#([0-9a-f]{3,8})$/i);
   if (hex) {
@@ -83,6 +108,13 @@ const parseColor = (value: string) => {
     a: parts[3] === undefined ? 1 : Number(parts[3]),
   };
 };
+
+/**
+ * The seeds and older tokens that are neutral by role. They take the surface tint whatever
+ * their saturation: HSL calls a near white (#fffdfa) or a dark slate (#111827) saturated.
+ */
+const NEUTRAL_TOKEN =
+  /^--(?:any-)?surface-|^--any-(?:content-bg|text|text-emphasis|text-muted|border|field-bg|field-border)$/;
 
 @Component({
   tag: "app-config",
@@ -362,25 +394,29 @@ export class AppConfig {
     const saturation = preset.saturation ?? 0;
     const root = document.documentElement;
     const tokens = this.getThemeColorTokens();
-    const overridden: string[] = [];
+    const overrides = new Map<string, string>();
 
+    // Read every token before writing any: a write between two reads makes the browser
+    // compute the style of the whole page again, once per token.
+    const style = getComputedStyle(root);
     for (const name of tokens) {
-      const raw = getComputedStyle(root).getPropertyValue(name).trim();
+      const raw = style.getPropertyValue(name).trim();
       const parsed = parseColor(raw);
       if (!parsed) continue;
       const hsl = rgbToHsl(parsed);
       // Keep the primary/accent colors; tint only the neutral palette.
-      if (hsl.s > 30) continue;
-      const tinted = hexToRgb(hslToHex(hue, saturation, hsl.l));
+      if (hsl.s > 30 && !NEUTRAL_TOKEN.test(name)) continue;
+      const hex = tint(parsed, hue, saturation);
+      const tinted = hexToRgb(hex);
       const value =
         parsed.a < 1
           ? `rgba(${tinted.r}, ${tinted.g}, ${tinted.b}, ${parsed.a})`
-          : hslToHex(hue, saturation, hsl.l);
-      root.style.setProperty(name, value);
-      overridden.push(name);
+          : hex;
+      overrides.set(name, value);
     }
+    overrides.forEach((value, name) => root.style.setProperty(name, value));
 
-    this.surfaceOverrideNames = overridden;
+    this.surfaceOverrideNames = Array.from(overrides.keys());
     localStorage.setItem("anywhereSurface", preset.id);
     this.updatePanelState();
   }
@@ -389,24 +425,31 @@ export class AppConfig {
     if (this.themeColorTokens) return this.themeColorTokens;
 
     const names = new Set<string>();
-    for (const sheet of Array.from(document.styleSheets)) {
-      let rules: CSSRuleList | null = null;
-      try {
-        rules = sheet.cssRules;
-      } catch {
-        continue;
-      }
-      if (!rules) continue;
+    // The themes are inside `@layer anywhere-ui` (#389), so grouping rules are searched too.
+    const collect = (rules: CSSRuleList) => {
       for (const rule of Array.from(rules)) {
         const styleRule = rule as CSSStyleRule;
-        if (!styleRule.selectorText?.includes("[data-theme")) continue;
-        for (const name of Array.from(styleRule.style)) {
-          if (name.startsWith("--")) names.add(name);
+        if (styleRule.selectorText === undefined) {
+          const nested = (rule as CSSGroupingRule).cssRules;
+          if (nested) collect(nested);
+        } else if (styleRule.selectorText.includes("[data-theme")) {
+          for (const name of Array.from(styleRule.style)) {
+            if (name.startsWith("--")) names.add(name);
+          }
         }
       }
+    };
+    for (const sheet of Array.from(document.styleSheets)) {
+      try {
+        collect(sheet.cssRules);
+      } catch {
+        // a stylesheet from another origin
+      }
     }
-    this.themeColorTokens = Array.from(names);
-    return this.themeColorTokens;
+    const tokens = Array.from(names);
+    // not kept while the theme stylesheet is still loading
+    if (tokens.length) this.themeColorTokens = tokens;
+    return tokens;
   }
 
   private clearSurfaceValues() {

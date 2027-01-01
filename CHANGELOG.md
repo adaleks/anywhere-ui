@@ -13,6 +13,7 @@
  **Fixed Bugs:**
 
 - Mobile: the keyboard flashes after choosing an option in the Dropdown and MultiSelect sheets [#460](https://github.com/adaleks/anywhere-ui/issues/460)
+- Showcase: the Surface picker in the theme settings changes nothing [#463](https://github.com/adaleks/anywhere-ui/issues/463)
 
 ---
 
