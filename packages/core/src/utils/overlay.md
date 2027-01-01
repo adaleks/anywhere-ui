@@ -129,7 +129,17 @@ Components that open a sheet in mobile mode:
   no handle and covers its backdrop, so a full-screen-only owner forwards just
   `sheet`, `sheetHeader` and `sheetContent`, plus `sheetFooter` when it fills the
   `footer` slot (the multiple selection of `any-autocomplete` puts its Done button
-  there: a pick keeps the search open, Done closes it).
+  there: a pick keeps the search open, Done closes it);
+- return the focus to their control when the sheet closes without raising the
+  on-screen keyboard (#460): the element they focus is not an editable text field
+  (`any-dropdown` focuses its combobox, the one the sheet restores the focus to, so
+  the focus moves once), has `inputmode="none"` (the hidden combobox input of
+  `any-multiselect` and `any-dropdown`) or is read-only (`any-date-picker`'s field,
+  `any-autocomplete`'s in mobile mode). A phone opens its keyboard for a focused
+  text field, and closes it again when the focus leaves, so a field focused for a
+  moment makes the keyboard flash. `trackFocus()` / `focusTrail()` in
+  `utils/test/mobile.ts` record every focus move, and the mobile e2e tests check
+  that none raises the keyboard.
 
 An owner that keeps its own panel in mobile mode closes it with its own gesture:
 a `left`, `right` or `top` `any-drawer` stays on its `OverlayController`, fits the

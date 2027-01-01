@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
-import { deviceModeOf, setMobileContent } from "../../../utils/test/mobile";
+import { deviceModeOf, focusTrail, setMobileContent, trackFocus } from "../../../utils/test/mobile";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).
 
@@ -49,6 +49,10 @@ const open = async (page: Page) => {
   // Let the slide-in animation finish.
   await page.waitForTimeout(400);
 };
+
+/** Two frames after the sheet closed: the focus moves that finish the close are recorded. */
+const settled = (page: Page) =>
+  page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
 const expectClosed = async (page: Page) => {
   await expect(sheetRoot(page)).toHaveCount(0);
@@ -131,6 +135,20 @@ test.describe("any-dropdown mobile", () => {
     const row = await selected.boundingBox();
     expect(row!.y).toBeGreaterThanOrEqual(content!.y - 1);
     expect(row!.y + row!.height).toBeLessThanOrEqual(content!.y + content!.height + 1);
+  });
+
+  test("a chosen option returns the focus to the combobox once, without the keyboard (#460)", async ({ page }) => {
+    await setup(page);
+    await open(page);
+    await trackFocus(page);
+    await option(page, "Nis").tap();
+    await expectClosed(page);
+    await settled(page);
+    const trail = await focusTrail(page);
+    // the on-screen keyboard neither flashes nor stays
+    expect(trail.filter((step) => step.raisesKeyboard)).toEqual([]);
+    // one move out of the sheet, to the combobox the sheet opened from
+    expect(trail.filter((step) => !step.inSheet).map((step) => step.element)).toEqual(["ANY-DROPDOWN>DIV"]);
   });
 
   test("the filter stays at the top and filters the options", async ({ page }) => {

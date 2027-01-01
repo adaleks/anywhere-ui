@@ -381,7 +381,10 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   and forward them to the overlay's `pt` (a full-screen-only owner such as AutoComplete forwards just
   `sheet`, `sheetHeader`, `sheetContent`, plus `sheetFooter` when it fills the `footer` slot, as its
   multiple selection does with Done); a slotted `autofocus` element takes the sheet's initial focus
-  (see `utils/overlay.md`).
+  (see `utils/overlay.md`). When the sheet closes, the owner returns the focus to its control without
+  raising the on-screen keyboard (#460): a focused text field must be read-only or have
+  `inputmode="none"`, otherwise the keyboard flashes; `trackFocus()` / `focusTrail()` from
+  `utils/test/mobile.ts` check it in a `*.mobile.e2e.ts` test.
 - **Touch long press**: a component that acts on a resting finger uses `LongPressController` from
   `utils/long-press.ts` (Tooltip shows its text, ContextMenu opens its action sheet) instead of its own
   pointer timers: it cancels a press that moves (a scroll), swallows the click and the tap's focus
