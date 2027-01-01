@@ -20,6 +20,7 @@ import { AnyBadge as AnyBadgeElement } from '@anywhere-ui/core/dist/components/a
 import { AnyBadgeOverlay as AnyBadgeOverlayElement } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { AnyBreadcrumb as AnyBreadcrumbElement } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
 import { AnyButton as AnyButtonElement } from '@anywhere-ui/core/dist/components/any-button.js';
+import { AnyCard as AnyCardElement } from '@anywhere-ui/core/dist/components/any-card.js';
 import { AnyCheckbox as AnyCheckboxElement } from '@anywhere-ui/core/dist/components/any-checkbox.js';
 import { AnyChip as AnyChipElement } from '@anywhere-ui/core/dist/components/any-chip.js';
 import { AnyConfirmDialog as AnyConfirmDialogElement } from '@anywhere-ui/core/dist/components/any-confirm-dialog.js';
@@ -279,6 +280,23 @@ export const AnyButton: StencilReactComponent<AnyButtonElement, AnyButtonEvents,
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyButton as StencilReactComponent<AnyButtonElement, AnyButtonEvents, Components.AnyButton>,
+    serializeShadowRoot,
+});
+
+export type AnyCardEvents = NonNullable<unknown>;
+
+export const AnyCard: StencilReactComponent<AnyCardElement, AnyCardEvents, Components.AnyCard> = /*@__PURE__*/ createComponent<AnyCardElement, AnyCardEvents, Components.AnyCard>({
+    tagName: 'any-card',
+    properties: {
+      header: 'header',
+      subtitle: 'subtitle',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnyCard as StencilReactComponent<AnyCardElement, AnyCardEvents, Components.AnyCard>,
     serializeShadowRoot,
 });
 

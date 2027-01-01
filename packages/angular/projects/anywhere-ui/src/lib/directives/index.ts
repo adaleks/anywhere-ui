@@ -11,6 +11,7 @@ export const DIRECTIVES = [
   d.AnyBadgeOverlay,
   d.AnyBreadcrumb,
   d.AnyButton,
+  d.AnyCard,
   d.AnyCheckbox,
   d.AnyChip,
   d.AnyConfirmDialog,

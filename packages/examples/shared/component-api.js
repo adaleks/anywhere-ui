@@ -1254,6 +1254,93 @@ export const COMPONENT_API = {
       "aOnFocus"
     ]
   },
+  "any-card": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "header",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyCardPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyCardPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": []
+  },
   "any-checkbox": {
     "props": [
       {
@@ -10597,6 +10684,16 @@ export const COMPONENT_META = {
     "mobile": {
       "status": "supported",
       "milestone": "1.1.0"
+    }
+  },
+  "card": {
+    "name": "Card",
+    "category": "Panel",
+    "icon": "fa-solid:id-card",
+    "description": "A content container with optional media, a title and a subtitle, the content and a footer for actions.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.2.0"
     }
   },
   "tree": {

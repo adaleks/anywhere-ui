@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T19:45:11",
+  "timestamp": "2027-01-01T00:13:16",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -5036,6 +5036,444 @@
           "any-button"
         ]
       }
+    },
+    {
+      "filePath": "src/components/card/card.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-card",
+      "readme": "# any-card\n\n\n",
+      "docs": "Card is a content container: an optional media area on top (the `header`\nslot, such as an image), then a body with a title and a subtitle, the\ncontent and a footer for actions.\n\nThe title and the subtitle come from the `header` and `subtitle` props as\nplain text, or from the `title` and `subtitle` slots, which win over the\nprops. A section without content is not shown, so a card with only content\nis a padded panel. Card adds no roles: slot a heading (`<h3 slot=\"title\">`)\nto put the title in the page's outline, and the content keeps its own\nfocus order and keyboard behavior.\n\nThe look follows the tokens: `--cardBg`, `--cardColor`, `--cardTitleColor`,\n`--cardSubtitleColor`, `--cardBorder`, `--cardRadius`, `--cardShadow` and\n`--cardPadding`. In mobile mode (`deviceMode`) the card\nkeeps more of a narrow screen for its content (`--cardPadding` is 1rem) and\nits text follows the larger mobile font size.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "header - Media shown above the body, edge to edge, such as an image."
+        },
+        {
+          "name": "slot",
+          "text": "title - The title; replaces the `header` prop."
+        },
+        {
+          "name": "slot",
+          "text": "subtitle - The subtitle; replaces the `subtitle` prop."
+        },
+        {
+          "name": "slot",
+          "text": "- The content of the card."
+        },
+        {
+          "name": "slot",
+          "text": "footer - The footer, such as buttons."
+        },
+        {
+          "name": "part",
+          "text": "root - The card element."
+        },
+        {
+          "name": "part",
+          "text": "header - The media area above the body (the `header` slot)."
+        },
+        {
+          "name": "part",
+          "text": "body - The padded area that holds the caption, the content and the footer."
+        },
+        {
+          "name": "part",
+          "text": "caption - The title and the subtitle."
+        },
+        {
+          "name": "part",
+          "text": "title - The title."
+        },
+        {
+          "name": "part",
+          "text": "subtitle - The subtitle."
+        },
+        {
+          "name": "part",
+          "text": "content - The main content (the default slot)."
+        },
+        {
+          "name": "part",
+          "text": "footer - The footer (the `footer` slot)."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the card.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` gives the content more of a narrow screen (less\npadding) and uses the mobile text size, `desktop` the regular card and\n`auto` follows the viewport and touch input. Inherits the closest\nancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "header",
+          "reflectToAttr": false,
+          "docs": "Title of the card as plain text. The `title` slot replaces it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyCardPassThroughOptions",
+          "complexType": {
+            "original": "AnyCardPassThroughOptions",
+            "resolved": "AnyCardPassThroughOptions",
+            "references": {
+              "AnyCardPassThroughOptions": {
+                "location": "import",
+                "path": "./card-pt",
+                "id": "src/components/card/card-pt.ts::AnyCardPassThroughOptions",
+                "referenceLocation": "AnyCardPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the card sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyCardPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the card.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "subtitle",
+          "reflectToAttr": false,
+          "docs": "Subtitle of the card as plain text, shown under the title. The `subtitle` slot replaces it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--cardBg",
+          "annotation": "prop",
+          "docs": "Background of the card."
+        },
+        {
+          "name": "--cardBorder",
+          "annotation": "prop",
+          "docs": "Border of the card."
+        },
+        {
+          "name": "--cardColor",
+          "annotation": "prop",
+          "docs": "Color of the content text."
+        },
+        {
+          "name": "--cardGap",
+          "annotation": "prop",
+          "docs": "Room between the caption, the content and the footer."
+        },
+        {
+          "name": "--cardPadding",
+          "annotation": "prop",
+          "docs": "Padding of the body around the caption, the content and the footer."
+        },
+        {
+          "name": "--cardRadius",
+          "annotation": "prop",
+          "docs": "Corner radius of the card (the media in the header follows it)."
+        },
+        {
+          "name": "--cardShadow",
+          "annotation": "prop",
+          "docs": "Shadow under the card."
+        },
+        {
+          "name": "--cardSubtitleColor",
+          "annotation": "prop",
+          "docs": "Color of the subtitle."
+        },
+        {
+          "name": "--cardSubtitleFontSize",
+          "annotation": "prop",
+          "docs": "Font size of the subtitle."
+        },
+        {
+          "name": "--cardTitleColor",
+          "annotation": "prop",
+          "docs": "Color of the title."
+        },
+        {
+          "name": "--cardTitleFontSize",
+          "annotation": "prop",
+          "docs": "Font size of the title."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The content of the card."
+        },
+        {
+          "name": "footer",
+          "docs": "The footer, such as buttons."
+        },
+        {
+          "name": "header",
+          "docs": "Media shown above the body, edge to edge, such as an image."
+        },
+        {
+          "name": "subtitle",
+          "docs": "The subtitle; replaces the `subtitle` prop."
+        },
+        {
+          "name": "title",
+          "docs": "The title; replaces the `header` prop."
+        }
+      ],
+      "parts": [
+        {
+          "name": "body",
+          "docs": "The padded area that holds the caption, the content and the footer."
+        },
+        {
+          "name": "caption",
+          "docs": "The title and the subtitle."
+        },
+        {
+          "name": "content",
+          "docs": "The main content (the default slot)."
+        },
+        {
+          "name": "footer",
+          "docs": "The footer (the `footer` slot)."
+        },
+        {
+          "name": "header",
+          "docs": "The media area above the body (the `header` slot)."
+        },
+        {
+          "name": "root",
+          "docs": "The card element."
+        },
+        {
+          "name": "subtitle",
+          "docs": "The subtitle."
+        },
+        {
+          "name": "title",
+          "docs": "The title."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
     },
     {
       "filePath": "src/components/checkbox/checkbox.tsx",
@@ -42636,6 +43074,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/card/card-demo/card-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "card-demo",
+      "readme": "# card-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/card/card-mobile/card-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "card-mobile",
+      "readme": "# card-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/checkbox/checkbox-basic/checkbox-basic.tsx",
       "encapsulation": "scoped",
       "tag": "checkbox-basic",
@@ -55373,6 +55945,11 @@
       "declaration": "export interface AnyButtonPassThroughOptions extends PTOptions {\n  /** The native button element. */\n  root?: PTSection;\n  /** The button content when the content slot is used. */\n  content?: PTSection;\n  /** The label span. */\n  label?: PTSection;\n  /** The icon span. */\n  icon?: PTSection;\n  /** The icon span while loading. */\n  loadingIcon?: PTSection;\n  /** The badge element. */\n  badge?: PTSection;\n}",
       "docstring": "Pass Through options for the button.",
       "path": "src/components/button/button-pt.ts"
+    },
+    "src/components/card/card-pt.ts::AnyCardPassThroughOptions": {
+      "declaration": "export interface AnyCardPassThroughOptions extends PTOptions {\n  /** The card element. */\n  root?: PTSection;\n  /** The media area above the body (the `header` slot), such as an image. */\n  header?: PTSection;\n  /** The padded area that holds the caption, the content and the footer. */\n  body?: PTSection;\n  /** The title and the subtitle. */\n  caption?: PTSection;\n  /** The title (the `header` prop or the `title` slot). */\n  title?: PTSection;\n  /** The subtitle (the `subtitle` prop or slot). */\n  subtitle?: PTSection;\n  /** The main content (the default slot). */\n  content?: PTSection;\n  /** The footer (the `footer` slot), such as actions. */\n  footer?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/card/card-pt.ts"
     },
     "src/components/contextmenu/contextmenu-pt.ts::AnyContextMenuPassThroughOptions": {
       "declaration": "export interface AnyContextMenuPassThroughOptions extends PTOptions {\n  /** Host element. */\n  root?: PTSection;\n  /** Overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the action sheet. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom action sheet. */\n  sheet?: PTSection;\n  /** Mobile: drag handle of the action sheet. */\n  sheetHandle?: PTSection;\n  /** Mobile: header with the sheet title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content area with the menu. */\n  sheetContent?: PTSection;\n}",

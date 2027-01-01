@@ -823,6 +823,78 @@ input-number-vertical .full-card > any-input-number {
   text-align: center;
 }
 
+// Card demos: a centered card (product, order), a grid of plans and a row of styled cards
+.card-demo-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-demo-card {
+  width: 22rem;
+  max-width: 100%;
+
+  p {
+    margin: 0;
+  }
+}
+
+.card-demo-subtitle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-demo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--any-border);
+  }
+
+  li:last-child {
+    border-bottom: 0;
+  }
+}
+
+.card-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.card-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1rem;
+
+  .card-demo-card {
+    width: 16rem;
+  }
+}
+
+.card-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 // InputMask demos: centered 18rem fields with a label above, and a state line
 .input-mask-demo-panel {
   display: flex;

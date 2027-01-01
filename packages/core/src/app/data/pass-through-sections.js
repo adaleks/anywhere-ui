@@ -191,6 +191,16 @@ export const PASS_THROUGH_SECTIONS = {
     ...MOBILE_SHEET_SECTIONS,
     MOBILE_SHEET_FOOTER_SECTION,
   ],
+  "any-card": [
+    { name: "root", description: "Card element" },
+    { name: "header", description: "Media area above the body" },
+    { name: "body", description: "Padded area around the caption, content and footer" },
+    { name: "caption", description: "Title and subtitle" },
+    { name: "title", description: "Title" },
+    { name: "subtitle", description: "Subtitle" },
+    { name: "content", description: "Main content" },
+    { name: "footer", description: "Footer with actions" },
+  ],
   "any-divider": [
     { name: "root", description: "Separator element" },
     { name: "line", description: "Lines before and after the content" },

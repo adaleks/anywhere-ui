@@ -23,6 +23,7 @@ import {
   AnyAvatar,
   AnyAvatarGroup,
   AnyDivider,
+  AnyCard,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -80,6 +81,10 @@ export default function Page() {
         <AnyDivider align="center" type="dashed">
           <span>Or continue with</span>
         </AnyDivider>
+        <AnyCard header="Delivery" subtitle="Arrives Friday">
+          <p>Your order left the warehouse.</p>
+          <AnyButton slot="footer" label="Track parcel" />
+        </AnyCard>
         <AnySkeleton width="10rem" height="1rem" />
         <AnyRadioGroup name="size" value="m">
           <AnyRadioButton value="s" label="Small" />

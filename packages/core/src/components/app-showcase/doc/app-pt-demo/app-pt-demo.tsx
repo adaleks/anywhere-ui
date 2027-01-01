@@ -103,7 +103,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-tree-table", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-tree-table", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-card", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
       this.previewHost.innerHTML =
         this.hasMobileSections && this.device === "mobile"
           ? this.mobileMockMarkup(this.tag)
@@ -832,6 +832,25 @@ export class AppPtDemo {
             <span class="pt-mock-radio__label">Two</span>
           </span>
           <span class="pt-mock-helper" data-pt-section="helper">Pick one option</span>
+        </div>`;
+    }
+    if (tag === "any-card") {
+      return `
+        <div class="pt-mock pt-mock-card" data-pt-section="root">
+          <div class="pt-mock-card__header" data-pt-section="header">
+            <img class="pt-mock-card__img" src="assets/images/product/bamboo-watch.jpg" alt="" />
+          </div>
+          <div class="pt-mock-card__body" data-pt-section="body">
+            <div class="pt-mock-card__caption" data-pt-section="caption">
+              <div class="pt-mock-card__title" data-pt-section="title">Bamboo Watch</div>
+              <div class="pt-mock-card__subtitle" data-pt-section="subtitle">Accessories</div>
+            </div>
+            <div class="pt-mock-card__content" data-pt-section="content">A light watch with a bamboo case.</div>
+            <div class="pt-mock-card__footer" data-pt-section="footer">
+              <span class="pt-mock-card__button">Add to cart</span>
+              <span class="pt-mock-card__button pt-mock-card__button--outlined">Save</span>
+            </div>
+          </div>
         </div>`;
     }
     if (tag === "any-divider") {

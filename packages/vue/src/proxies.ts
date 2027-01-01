@@ -14,6 +14,7 @@ import { defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/co
 import { defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
 import { defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
+import { defineCustomElement as defineAnyCard } from '@anywhere-ui/core/dist/components/any-card.js';
 import { defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
 import { defineCustomElement as defineAnyChip } from '@anywhere-ui/core/dist/components/any-chip.js';
 import { defineCustomElement as defineAnyConfirmDialog } from '@anywhere-ui/core/dist/components/any-confirm-dialog.js';
@@ -239,6 +240,18 @@ export const AnyButton: StencilVueComponent<JSX.AnyButton> = /*@__PURE__*/ defin
   'aOnFocus',
   'aOnBlur'
 ], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
+
+
+export const AnyCard: StencilVueComponent<JSX.AnyCard> = /*@__PURE__*/ defineContainer<JSX.AnyCard>('any-card', defineAnyCard, [
+  'header',
+  'subtitle',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode'
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyCheckbox: StencilVueComponent<JSX.AnyCheckbox, JSX.AnyCheckbox["checked"]> = /*@__PURE__*/ defineContainer<JSX.AnyCheckbox, JSX.AnyCheckbox["checked"]>('any-checkbox', defineAnyCheckbox, [

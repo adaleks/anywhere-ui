@@ -28,6 +28,7 @@ import ProgressBar from "./views/ProgressBar/ProgressBar.js";
 import ProgressSpinner from "./views/ProgressSpinner/ProgressSpinner.js";
 import Avatar from "./views/Avatar/Avatar.js";
 import Divider from "./views/Divider/Divider.js";
+import Card from "./views/Card/Card.js";
 import InputMask from "./views/InputMask/InputMask.js";
 import InputOtp from "./views/InputOtp/InputOtp.js";
 import InputText from "./views/InputText/InputText.js";
@@ -291,6 +292,10 @@ const router = async () => {
     {
       path: "/divider",
       view: Divider,
+    },
+    {
+      path: "/card",
+      view: Card,
     },
     {
       path: "/input-mask",

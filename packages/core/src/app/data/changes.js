@@ -34,6 +34,14 @@ export const BADGE_PRIORITY = ["breaking", "new", "updated"];
 const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 
 export const PAGE_CHANGES = [
+  // 1.2.0
+  {
+    path: "/card",
+    version: "1.2.0",
+    type: "new",
+    text: "A content container: media on top, a title and a subtitle from props or slots, the content and a footer for actions, with tokens for its look and a roomier layout on phones.",
+    issue: 427,
+  },
   // 1.1.0
   {
     path: "/tree-table",

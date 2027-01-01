@@ -42,6 +42,7 @@ const audited = [
   ["ProgressBar", "any-progress-bar", "/progress-bar"],
   ["Avatar", "any-avatar", "/avatar"],
   ["Divider", "any-divider", "/divider"],
+  ["Card", "any-card", "/card"],
   ["InputMask", "any-input-mask", "/input-mask"],
   ["InputOtp", "any-input-otp", "/input-otp"],
   ["Rating", "any-rating", "/rating"],

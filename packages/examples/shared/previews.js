@@ -67,6 +67,13 @@ const TOAST_MESSAGE = {
  *   call    – call(tag, method, ...args) invokes a component method
  *   log     – log(name, detail) writes to the event log
  */
+// a decorative landscape for the card's media slot, inline so the playground needs no network
+const CARD_MEDIA =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#e0e7ff"/></linearGradient></defs><rect width="640" height="320" fill="url(#s)"/><circle cx="500" cy="90" r="42" fill="#fde68a"/><path d="M0 260 160 140l120 90 110-70 250 160H0z" fill="#6366f1"/><path d="M0 320 200 200l140 80 120-50 180 90z" fill="#4338ca"/></svg>'
+  );
+
 const PREVIEWS = {
   "radio-button": ({ props, config }) =>
     h(
@@ -92,6 +99,22 @@ const PREVIEWS = {
           h("span", {}, "GitHub")
         )
       : h("any-divider", props, config.content ? h("span", {}, config.content) : null),
+
+  // the media and the footer slots; the title and the subtitle are the section's props
+  card: ({ props, config }) =>
+    h(
+      "div",
+      { style: "width: 20rem; max-width: 100%" },
+      h(
+        "any-card",
+        props,
+        config.media
+          ? h("img", { slot: "header", src: CARD_MEDIA, alt: "" })
+          : null,
+        h("p", { style: "margin: 0" }, "A light everyday watch with a bamboo case and a leather strap."),
+        config.footer ? h("any-button", { slot: "footer", label: "Add to cart" }) : null
+      )
+    ),
 
   // the badge slot; the avatar's own props come from the section
   avatar: ({ props, config }) =>

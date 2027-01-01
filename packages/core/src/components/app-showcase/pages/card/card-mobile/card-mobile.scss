@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.card-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+}
+
+.card-mobile__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 18rem;
+  max-width: 100%;
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.card-mobile__item any-card {
+  text-align: start;
+}
+
+.card-mobile__item p {
+  margin: 0;
+}

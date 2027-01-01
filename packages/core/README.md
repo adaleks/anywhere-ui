@@ -25,7 +25,7 @@ npm install @anywhere-ui/core
 ## Features
 
 - Small, lazily loaded Web Components with no framework runtime
-- 46 production components: forms, AutoComplete, Password, InputMask, InputOtp, Rating, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, ProgressSpinner, DatePicker, DataTable, TreeTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
+- 47 production components: forms, AutoComplete, Password, InputMask, InputOtp, Rating, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, Card, ProgressSpinner, DatePicker, DataTable, TreeTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
 - Mobile mode for every component: bottom and action sheets, stacked DataTable cards, full-screen search,
   touch targets and safe areas
 - Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)

@@ -127,6 +127,17 @@ application-shell components added in 0.7.0.
 | Contrast | the line is the theme's border color, a decorative boundary; the content is the muted text color |
 | Mobile | 1.25rem around it instead of 1rem and 15px content; `--dividerSpacing` set by the app wins |
 
+## Card
+
+| Aspect | Contract |
+| --- | --- |
+| Role | none: a card is a visual container and adds no role or landmark; slot a heading (`<h3 slot="title">`) to put its title in the page's outline, or wrap the card in an `<article>` when it is a self-contained item |
+| Focus | never focusable itself; the slotted content keeps its own focus order and keyboard behavior |
+| Empty sections | a section without content (media, title, subtitle, content, footer) is not rendered, so no empty box is announced or drawn |
+| Media | the slotted image carries its own `alt`; a decorative one has `alt=""` |
+| Contrast | the background is `--any-content-bg`, the text `--any-text` and `--any-text-emphasis`, the subtitle `--any-text-muted`, in light and dark themes |
+| Mobile | 1rem of padding instead of 1.25rem and the 16px mobile text; buttons in the footer follow the card into mobile mode and reach the 44px touch target |
+
 ## Avatar / AvatarGroup
 
 | Aspect | Contract |
