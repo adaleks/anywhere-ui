@@ -223,6 +223,12 @@ export const PT_DEMOS = {
     html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
     props: { visible: true },
   },
+  "any-panel": {
+    html: `<any-panel header="Monthly report" toggleable style="max-width: 22rem"><any-button slot="icons" label="Export" style-class="any-button-text"></any-button><p>Orders grew by 12% compared with last month.</p><span slot="footer">Updated today</span></any-panel>`,
+  },
+  "any-fieldset": {
+    html: `<any-fieldset legend="Shipping address" toggleable style="max-width: 22rem"><any-input-text label="City" placeholder="Belgrade"></any-input-text></any-fieldset>`,
+  },
   "any-card": {
     html: `<any-card header="Bamboo Watch" subtitle="Accessories" style="max-width: 18rem"><img slot="header" src="assets/images/product/bamboo-watch.jpg" alt="Bamboo watch" /><p>A light watch with a bamboo case.</p><any-button slot="footer" label="Add to cart"></any-button></any-card>`,
   },

@@ -55,6 +55,7 @@ export const DEFAULT_TRANSLATIONS = {
   moreItems: "{0} more",
   otpCharacter: "Character {0} of {1}",
   ratingStar: "{0} of {1} stars",
+  toggle: "Toggle content",
 };
 
 /**

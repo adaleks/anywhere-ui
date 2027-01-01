@@ -1,0 +1,210 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --fieldsetBg: Background of the fieldset.
+    * @prop --fieldsetColor: Color of the content text.
+    * @prop --fieldsetBorder: Border of the fieldset.
+    * @prop --fieldsetRadius: Corner radius of the fieldset.
+    * @prop --fieldsetPadding: Padding of the content.
+    * @prop --fieldsetLegendColor: Color of the legend.
+    * @prop --fieldsetLegendBg: Background of the legend.
+    * @prop --fieldsetDuration: Duration of the collapse animation.
+    */
+  --fieldsetBg: var(--any-content-bg, #ffffff);
+  --fieldsetColor: var(--any-text, #495057);
+  --fieldsetBorder: 1px solid var(--any-border, #dee2e6);
+  --fieldsetRadius: calc(var(--any-radius, 3px) * 2);
+  --fieldsetPadding: 0.25rem 1.25rem 1.25rem;
+  --fieldsetLegendColor: var(--any-text-emphasis, #343a40);
+  --fieldsetLegendBg: var(--fieldsetBg);
+  --fieldsetDuration: 200ms;
+
+  display: block;
+}
+
+:host([hidden]) {
+  display: none !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.any-fieldset {
+  // a fieldset is at least as wide as its content by default: let it shrink with its container
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: var(--fieldsetBorder);
+  border-radius: var(--fieldsetRadius);
+  background: var(--fieldsetBg);
+  color: var(--fieldsetColor);
+}
+
+.any-fieldset-legend {
+  max-width: calc(100% - 1.5rem);
+  margin-inline-start: 0.75rem;
+  padding: 0 0.5rem;
+  border-radius: var(--fieldsetRadius);
+  background: var(--fieldsetLegendBg);
+}
+
+// `min-width: 0` lets the label shrink below a long word in the toggle button's flex row, where
+// `break-word` then breaks it, so a long legend never widens the fieldset or the page
+.any-fieldset .any-fieldset-legend-label {
+  min-width: 0;
+  color: var(--fieldsetLegendColor);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.any-fieldset-legend-label ::slotted(*) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.any-fieldset-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  // the negative margins reach into the legend's padding, so the button may be that much wider
+  // than the legend's content (with 100% the text wrapped a word too early)
+  max-width: calc(100% + 1rem);
+  min-height: 2rem;
+  margin: 0 -0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: var(--fieldsetRadius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--fieldsetDuration) ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--any-focus-color, var(--any-primary-500, #3b82f6));
+    outline-offset: 0;
+  }
+}
+
+@media (hover: hover) {
+  .any-fieldset-toggle:hover {
+    background: color-mix(in srgb, var(--any-text, #495057) 8%, transparent);
+  }
+}
+
+.any-fieldset .any-fieldset-toggle-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--any-text-muted, #6c757d);
+  font-size: 1rem;
+  transition: transform var(--fieldsetDuration) ease;
+}
+
+.any-fieldset-collapsed .any-fieldset-toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.any-fieldset-content-wrapper {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--fieldsetDuration) ease,
+    visibility 0s;
+}
+
+.any-fieldset-collapsed .any-fieldset-content-wrapper {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--fieldsetDuration) ease,
+    visibility 0s linear var(--fieldsetDuration);
+}
+
+.any-fieldset-content-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.any-fieldset-settled .any-fieldset-content-clip {
+  overflow: visible;
+}
+
+.any-fieldset-content {
+  min-width: 0;
+  padding: var(--fieldsetPadding);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+// a fieldset without a legend keeps the same room on top
+.any-fieldset-legend[hidden] + .any-fieldset-content-wrapper .any-fieldset-content {
+  padding-top: 1.25rem;
+}
+
+// collapsed, the border closes under the legend
+.any-fieldset-collapsed .any-fieldset-content {
+  padding-block: 0;
+}
+
+.any-fieldset-collapsed {
+  padding-bottom: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-fieldset-toggle,
+  .any-fieldset .any-fieldset-toggle-icon,
+  .any-fieldset-content-wrapper,
+  .any-fieldset-collapsed .any-fieldset-content-wrapper {
+    transition: none;
+  }
+}
+
+// Mobile: a touch-sized legend button with pressed feedback, less side room for the content.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --fieldsetPadding: 0.25rem 1rem 1rem;
+
+  .any-fieldset-toggle {
+    min-height: var(--anyTouchTarget, 2.75rem);
+    -webkit-tap-highlight-color: transparent;
+
+    &:active {
+      background: color-mix(in srgb, var(--any-text, #495057) 12%, transparent);
+    }
+  }
+
+  .any-fieldset .any-fieldset-toggle-icon {
+    font-size: 1.25rem;
+  }
+}
+
+// Unstyled: the shared reset removes the border and the background; no padding or room.
+:host(.any-unstyled) {
+  --fieldsetPadding: 0;
+
+  .any-fieldset-legend {
+    margin: 0;
+    padding: 0;
+  }
+
+  .any-fieldset-toggle {
+    max-width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .any-fieldset-collapsed {
+    padding-bottom: 0;
+  }
+
+  .any-fieldset .any-fieldset-legend-label {
+    color: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+}

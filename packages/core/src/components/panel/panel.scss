@@ -1,0 +1,236 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --panelBg: Background of the content.
+    * @prop --panelColor: Color of the content text.
+    * @prop --panelBorder: Border of the panel and the line under its header.
+    * @prop --panelRadius: Corner radius of the panel.
+    * @prop --panelHeaderBg: Background of the header.
+    * @prop --panelHeaderColor: Color of the title.
+    * @prop --panelHeaderPadding: Padding of the header.
+    * @prop --panelContentPadding: Padding of the content and the footer.
+    * @prop --panelDuration: Duration of the collapse animation.
+    */
+  --panelBg: var(--any-content-bg, #ffffff);
+  --panelColor: var(--any-text, #495057);
+  --panelBorder: 1px solid var(--any-border, #dee2e6);
+  --panelRadius: calc(var(--any-radius, 3px) * 2);
+  --panelHeaderBg: color-mix(in srgb, var(--any-text, #495057) 4%, var(--any-content-bg, #ffffff));
+  --panelHeaderColor: var(--any-text-emphasis, #343a40);
+  --panelHeaderPadding: 0.75rem 1rem;
+  --panelContentPadding: 1rem;
+  --panelDuration: 200ms;
+
+  display: block;
+}
+
+:host([hidden]) {
+  display: none !important;
+}
+
+// an empty section (no slotted content and no prop text) is left out
+[hidden] {
+  display: none !important;
+}
+
+.any-panel {
+  overflow: hidden;
+  border: var(--panelBorder);
+  border-radius: var(--panelRadius);
+  background: var(--panelBg);
+  color: var(--panelColor);
+}
+
+// once expanded content has settled, popups and focus rings inside may overflow the panel
+.any-panel-settled {
+  overflow: visible;
+}
+
+.any-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: var(--panelHeaderPadding);
+  border-bottom: var(--panelBorder);
+  border-radius: var(--panelRadius) var(--panelRadius) 0 0;
+  background: var(--panelHeaderBg);
+  transition: border-color var(--panelDuration) ease;
+}
+
+// a collapsed panel is only its header: no line under it, all corners round
+.any-panel-collapsed .any-panel-header {
+  border-bottom-color: transparent;
+  border-radius: var(--panelRadius);
+}
+
+.any-panel .any-panel-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--panelHeaderColor);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+// a heading slotted as the title keeps the title look (the title has the text size of the theme)
+.any-panel-title ::slotted(*) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.any-panel-icons {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.any-panel-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--any-text-muted, #6c757d);
+  cursor: pointer;
+  transition:
+    background-color var(--panelDuration) ease,
+    color var(--panelDuration) ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--any-focus-color, var(--any-primary-500, #3b82f6));
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+// hover only where a pointer can hover: a tap must not leave a hover state behind
+@media (hover: hover) {
+  .any-panel-toggle:not(:disabled):hover {
+    background: color-mix(in srgb, var(--any-text, #495057) 10%, transparent);
+    color: var(--any-text-emphasis, #343a40);
+  }
+}
+
+.any-panel .any-panel-toggle-icon {
+  display: inline-flex;
+  font-size: 1rem;
+  transition: transform var(--panelDuration) ease;
+}
+
+.any-panel-collapsed .any-panel-toggle-icon {
+  transform: rotate(-90deg);
+}
+
+// the content grows from 0 to its height and clips while it moves
+.any-panel-content-wrapper {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--panelDuration) ease,
+    visibility 0s;
+}
+
+.any-panel-collapsed .any-panel-content-wrapper {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--panelDuration) ease,
+    visibility 0s linear var(--panelDuration);
+}
+
+.any-panel-content-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.any-panel-settled .any-panel-content-clip {
+  overflow: visible;
+}
+
+.any-panel-content {
+  min-width: 0;
+  padding: var(--panelContentPadding);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.any-panel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--panelContentPadding);
+  padding-top: 0;
+}
+
+// a footer without content above it keeps its padding on top too
+.any-panel-content[hidden] + .any-panel-footer {
+  padding-top: var(--panelContentPadding);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-panel-header,
+  .any-panel-toggle,
+  .any-panel .any-panel-toggle-icon,
+  .any-panel-content-wrapper,
+  .any-panel-collapsed .any-panel-content-wrapper {
+    transition: none;
+  }
+}
+
+// Mobile: a roomier header, a touch-sized toggle button with pressed feedback instead of a hover.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --panelHeaderPadding: 0.5rem 0.5rem 0.5rem 1rem;
+
+  .any-panel-header {
+    min-height: calc(var(--anyTouchTarget, 2.75rem) + 1rem);
+  }
+
+  .any-panel-toggle {
+    width: var(--anyTouchTarget, 2.75rem);
+    height: var(--anyTouchTarget, 2.75rem);
+    -webkit-tap-highlight-color: transparent;
+
+    &:not(:disabled):active {
+      background: color-mix(in srgb, var(--any-text, #495057) 12%, transparent);
+    }
+  }
+
+  .any-panel .any-panel-toggle-icon {
+    font-size: 1.25rem;
+  }
+}
+
+// Unstyled: the shared reset removes borders, backgrounds and radii; no padding, no header height.
+:host(.any-unstyled) {
+  --panelHeaderPadding: 0;
+  --panelContentPadding: 0;
+
+  .any-panel-header {
+    min-height: 0;
+  }
+
+  .any-panel-toggle {
+    width: auto;
+    height: auto;
+  }
+
+  .any-panel .any-panel-title {
+    color: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+}

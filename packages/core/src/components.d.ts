@@ -34,6 +34,7 @@ import { AnyDividerPassThroughOptions } from "./components/divider/divider-pt";
 import { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 import { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 import { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
+import { AnyFieldsetPassThroughOptions } from "./components/fieldset/fieldset-pt";
 import { AnyInputMaskPassThroughOptions } from "./components/input-mask/input-mask-pt";
 import { InputMaskCompleteEvent } from "./components/input-mask/input-mask";
 import { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
@@ -58,6 +59,7 @@ import { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation
 import { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 import { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 import { PaginatorPageChangeEvent } from "./components/paginator/paginator";
+import { AnyPanelPassThroughOptions } from "./components/panel/panel-pt";
 import { AnyPasswordPassThroughOptions } from "./components/password/password-pt";
 import { OverlayPlacement } from "./utils/overlay";
 import { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
@@ -116,6 +118,7 @@ export { AnyDividerPassThroughOptions } from "./components/divider/divider-pt";
 export { AnyDrawerPassThroughOptions } from "./components/drawer/drawer-pt";
 export { AnyDropdownPassThroughOptions } from "./components/dropdown/dropdown-pt";
 export { DropdownChangeEvent, DropdownPanelEvent } from "./components/dropdown/dropdown";
+export { AnyFieldsetPassThroughOptions } from "./components/fieldset/fieldset-pt";
 export { AnyInputMaskPassThroughOptions } from "./components/input-mask/input-mask-pt";
 export { InputMaskCompleteEvent } from "./components/input-mask/input-mask";
 export { AnyInputNumberPassThroughOptions } from "./components/input-number/input-number-pt";
@@ -140,6 +143,7 @@ export { OverlayAnimationDetail, OverlayDismissReason, OverlayMobilePresentation
 export { AnyOverlayPassThroughOptions } from "./components/overlay/overlay-pt";
 export { AnyPaginatorPassThroughOptions } from "./components/paginator/paginator-pt";
 export { PaginatorPageChangeEvent } from "./components/paginator/paginator";
+export { AnyPanelPassThroughOptions } from "./components/panel/panel-pt";
 export { AnyPasswordPassThroughOptions } from "./components/password/password-pt";
 export { OverlayPlacement } from "./utils/overlay";
 export { AnyPopoverPassThroughOptions } from "./components/popover/popover-pt";
@@ -2326,6 +2330,71 @@ export namespace Components {
         "visible": boolean;
     }
     /**
+     * Fieldset groups related content, usually form controls, under a legend: a
+     * native `<fieldset>` (a `group` named by its `<legend>`) with the `legend`
+     * prop or slot.
+     * With `toggleable` the legend is a button that collapses and expands the
+     * content: `collapsed` is the state, `collapsedChange` reports a change the
+     * user made (the legend or `toggle()`). The button has `aria-expanded` and
+     * `aria-controls` like Accordion's headers and is named by the legend text;
+     * collapsed content is `inert`. The collapse animates its height, and skips it
+     * with reduced motion.
+     * The `<fieldset>` is in the shadow root, so it does not disable or validate
+     * the controls slotted into it: set `disabled` on the controls themselves.
+     * In mobile mode (`deviceMode`) the legend button reaches the touch target
+     * and the content has more room.
+     */
+    interface AnyFieldset {
+        /**
+          * Inline style of the fieldset.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Whether the content is collapsed (only with `toggleable`).
+          * @default false
+         */
+        "collapsed": boolean;
+        /**
+          * Presentation: `mobile` uses a touch-sized legend button and more room, `desktop` the compact fieldset and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Legend of the fieldset as plain text. The `legend` slot replaces it.
+          * @default null
+         */
+        "legend": string;
+        /**
+          * Pass Through options for the fieldset sections.
+          * @default null
+         */
+        "pt"?: AnyFieldsetPassThroughOptions;
+        /**
+          * Style class of the fieldset.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Collapses an expanded fieldset or expands a collapsed one and emits `collapsedChange`. Does nothing unless the fieldset is `toggleable`.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Turns the legend into a button that collapses and expands the content.
+          * @default false
+         */
+        "toggleable": boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
      * or an ID. The `mask` has tokens: `9` a digit, `a` a letter and `*` a letter or a digit; every other
      * character is a literal that the field types itself (`\` before a token makes it a literal), and the
@@ -3953,6 +4022,80 @@ export namespace Components {
           * @default 0
          */
         "totalRecords": number;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Panel is a container with a header: a title (the `header` prop or slot),
+     * actions in the `icons` slot, the content and an optional footer.
+     * With `toggleable` a button at the end of the header collapses and expands
+     * the content and the footer: `collapsed` is the state, `collapsedChange`
+     * reports a change the user made (the button or `toggle()`). The button has
+     * `aria-expanded` and `aria-controls` like Accordion's headers, is named by the
+     * title, and the content is a `region` named by the title; collapsed content is
+     * `inert`. The collapse animates its height, and skips it with reduced motion.
+     * `disabled` locks the toggle: the button cannot be focused or activated and
+     * `toggle()` does nothing, while the content stays usable.
+     * In mobile mode (`deviceMode`) the header is roomier and the toggle button
+     * reaches the touch target.
+     */
+    interface AnyPanel {
+        /**
+          * Inline style of the panel.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Whether the content is collapsed (only with `toggleable`).
+          * @default false
+         */
+        "collapsed": boolean;
+        /**
+          * Presentation: `mobile` uses a roomier header and a touch-sized toggle button, `desktop` the compact panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Locks the toggle: the button cannot be focused or activated and `toggle()` does nothing. The content stays usable.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Title of the panel as plain text. The `header` slot replaces it.
+          * @default null
+         */
+        "header": string;
+        /**
+          * Pass Through options for the panel sections.
+          * @default null
+         */
+        "pt"?: AnyPanelPassThroughOptions;
+        /**
+          * Style class of the panel.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Collapses an expanded panel or expands a collapsed one and emits `collapsedChange`. Does nothing unless the panel is `toggleable`, or while it is `disabled`.
+         */
+        "toggle": () => Promise<void>;
+        /**
+          * Accessible name of the toggle button when the panel has no title. Defaults to the `toggle` translation.
+          * @default null
+         */
+        "toggleAriaLabel": string;
+        /**
+          * Shows a button in the header that collapses and expands the content.
+          * @default false
+         */
+        "toggleable": boolean;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -6223,6 +6366,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface FieldsetDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface FieldsetMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface FormValidationDemo {
         "textId": string;
         "textTitle": string;
@@ -6448,6 +6599,14 @@ export namespace Components {
         "textTitle": string;
     }
     interface PaginatorRows {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PanelDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PanelMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -6734,6 +6893,10 @@ export interface AnyDropdownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyDropdownElement;
 }
+export interface AnyFieldsetCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyFieldsetElement;
+}
 export interface AnyInputMaskCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyInputMaskElement;
@@ -6785,6 +6948,10 @@ export interface AnyOverlayCustomEvent<T> extends CustomEvent<T> {
 export interface AnyPaginatorCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLAnyPaginatorElement;
+}
+export interface AnyPanelCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAnyPanelElement;
 }
 export interface AnyPasswordCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -7363,6 +7530,38 @@ declare global {
         prototype: HTMLAnyDropdownElement;
         new (): HTMLAnyDropdownElement;
     };
+    interface HTMLAnyFieldsetElementEventMap {
+        "collapsedChange": boolean;
+    }
+    /**
+     * Fieldset groups related content, usually form controls, under a legend: a
+     * native `<fieldset>` (a `group` named by its `<legend>`) with the `legend`
+     * prop or slot.
+     * With `toggleable` the legend is a button that collapses and expands the
+     * content: `collapsed` is the state, `collapsedChange` reports a change the
+     * user made (the legend or `toggle()`). The button has `aria-expanded` and
+     * `aria-controls` like Accordion's headers and is named by the legend text;
+     * collapsed content is `inert`. The collapse animates its height, and skips it
+     * with reduced motion.
+     * The `<fieldset>` is in the shadow root, so it does not disable or validate
+     * the controls slotted into it: set `disabled` on the controls themselves.
+     * In mobile mode (`deviceMode`) the legend button reaches the touch target
+     * and the content has more room.
+     */
+    interface HTMLAnyFieldsetElement extends Components.AnyFieldset, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyFieldsetElementEventMap>(type: K, listener: (this: HTMLAnyFieldsetElement, ev: AnyFieldsetCustomEvent<HTMLAnyFieldsetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyFieldsetElementEventMap>(type: K, listener: (this: HTMLAnyFieldsetElement, ev: AnyFieldsetCustomEvent<HTMLAnyFieldsetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyFieldsetElement: {
+        prototype: HTMLAnyFieldsetElement;
+        new (): HTMLAnyFieldsetElement;
+    };
     interface HTMLAnyInputMaskElementEventMap {
         "valueChange": string | null;
         "aOnComplete": InputMaskCompleteEvent;
@@ -7711,6 +7910,37 @@ declare global {
     var HTMLAnyPaginatorElement: {
         prototype: HTMLAnyPaginatorElement;
         new (): HTMLAnyPaginatorElement;
+    };
+    interface HTMLAnyPanelElementEventMap {
+        "collapsedChange": boolean;
+    }
+    /**
+     * Panel is a container with a header: a title (the `header` prop or slot),
+     * actions in the `icons` slot, the content and an optional footer.
+     * With `toggleable` a button at the end of the header collapses and expands
+     * the content and the footer: `collapsed` is the state, `collapsedChange`
+     * reports a change the user made (the button or `toggle()`). The button has
+     * `aria-expanded` and `aria-controls` like Accordion's headers, is named by the
+     * title, and the content is a `region` named by the title; collapsed content is
+     * `inert`. The collapse animates its height, and skips it with reduced motion.
+     * `disabled` locks the toggle: the button cannot be focused or activated and
+     * `toggle()` does nothing, while the content stays usable.
+     * In mobile mode (`deviceMode`) the header is roomier and the toggle button
+     * reaches the touch target.
+     */
+    interface HTMLAnyPanelElement extends Components.AnyPanel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAnyPanelElementEventMap>(type: K, listener: (this: HTMLAnyPanelElement, ev: AnyPanelCustomEvent<HTMLAnyPanelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAnyPanelElementEventMap>(type: K, listener: (this: HTMLAnyPanelElement, ev: AnyPanelCustomEvent<HTMLAnyPanelElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAnyPanelElement: {
+        prototype: HTMLAnyPanelElement;
+        new (): HTMLAnyPanelElement;
     };
     interface HTMLAnyPasswordElementEventMap {
         "valueChange": string;
@@ -8912,6 +9142,18 @@ declare global {
         prototype: HTMLDropdownVirtualScrollElement;
         new (): HTMLDropdownVirtualScrollElement;
     };
+    interface HTMLFieldsetDemoElement extends Components.FieldsetDemo, HTMLStencilElement {
+    }
+    var HTMLFieldsetDemoElement: {
+        prototype: HTMLFieldsetDemoElement;
+        new (): HTMLFieldsetDemoElement;
+    };
+    interface HTMLFieldsetMobileElement extends Components.FieldsetMobile, HTMLStencilElement {
+    }
+    var HTMLFieldsetMobileElement: {
+        prototype: HTMLFieldsetMobileElement;
+        new (): HTMLFieldsetMobileElement;
+    };
     interface HTMLFormValidationDemoElement extends Components.FormValidationDemo, HTMLStencilElement {
     }
     var HTMLFormValidationDemoElement: {
@@ -9259,6 +9501,18 @@ declare global {
     var HTMLPaginatorRowsElement: {
         prototype: HTMLPaginatorRowsElement;
         new (): HTMLPaginatorRowsElement;
+    };
+    interface HTMLPanelDemoElement extends Components.PanelDemo, HTMLStencilElement {
+    }
+    var HTMLPanelDemoElement: {
+        prototype: HTMLPanelDemoElement;
+        new (): HTMLPanelDemoElement;
+    };
+    interface HTMLPanelMobileElement extends Components.PanelMobile, HTMLStencilElement {
+    }
+    var HTMLPanelMobileElement: {
+        prototype: HTMLPanelMobileElement;
+        new (): HTMLPanelMobileElement;
     };
     interface HTMLPasswordDemoElement extends Components.PasswordDemo, HTMLStencilElement {
     }
@@ -9634,6 +9888,7 @@ declare global {
         "any-divider": HTMLAnyDividerElement;
         "any-drawer": HTMLAnyDrawerElement;
         "any-dropdown": HTMLAnyDropdownElement;
+        "any-fieldset": HTMLAnyFieldsetElement;
         "any-input-mask": HTMLAnyInputMaskElement;
         "any-input-number": HTMLAnyInputNumberElement;
         "any-input-otp": HTMLAnyInputOtpElement;
@@ -9647,6 +9902,7 @@ declare global {
         "any-multiselect": HTMLAnyMultiselectElement;
         "any-overlay": HTMLAnyOverlayElement;
         "any-paginator": HTMLAnyPaginatorElement;
+        "any-panel": HTMLAnyPanelElement;
         "any-password": HTMLAnyPasswordElement;
         "any-popover": HTMLAnyPopoverElement;
         "any-progress-bar": HTMLAnyProgressBarElement;
@@ -9781,6 +10037,8 @@ declare global {
         "dropdown-mobile": HTMLDropdownMobileElement;
         "dropdown-template": HTMLDropdownTemplateElement;
         "dropdown-virtual-scroll": HTMLDropdownVirtualScrollElement;
+        "fieldset-demo": HTMLFieldsetDemoElement;
+        "fieldset-mobile": HTMLFieldsetMobileElement;
         "form-validation-demo": HTMLFormValidationDemoElement;
         "input-mask-demo": HTMLInputMaskDemoElement;
         "input-mask-mobile": HTMLInputMaskMobileElement;
@@ -9839,6 +10097,8 @@ declare global {
         "paginator-mobile": HTMLPaginatorMobileElement;
         "paginator-report": HTMLPaginatorReportElement;
         "paginator-rows": HTMLPaginatorRowsElement;
+        "panel-demo": HTMLPanelDemoElement;
+        "panel-mobile": HTMLPanelMobileElement;
         "password-demo": HTMLPasswordDemoElement;
         "password-mobile": HTMLPasswordMobileElement;
         "popover-basic": HTMLPopoverBasicElement;
@@ -12195,6 +12455,71 @@ declare namespace LocalJSX {
         "visible"?: boolean;
     }
     /**
+     * Fieldset groups related content, usually form controls, under a legend: a
+     * native `<fieldset>` (a `group` named by its `<legend>`) with the `legend`
+     * prop or slot.
+     * With `toggleable` the legend is a button that collapses and expands the
+     * content: `collapsed` is the state, `collapsedChange` reports a change the
+     * user made (the legend or `toggle()`). The button has `aria-expanded` and
+     * `aria-controls` like Accordion's headers and is named by the legend text;
+     * collapsed content is `inert`. The collapse animates its height, and skips it
+     * with reduced motion.
+     * The `<fieldset>` is in the shadow root, so it does not disable or validate
+     * the controls slotted into it: set `disabled` on the controls themselves.
+     * In mobile mode (`deviceMode`) the legend button reaches the touch target
+     * and the content has more room.
+     */
+    interface AnyFieldset {
+        /**
+          * Inline style of the fieldset.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Whether the content is collapsed (only with `toggleable`).
+          * @default false
+         */
+        "collapsed"?: boolean;
+        /**
+          * Presentation: `mobile` uses a touch-sized legend button and more room, `desktop` the compact fieldset and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Legend of the fieldset as plain text. The `legend` slot replaces it.
+          * @default null
+         */
+        "legend"?: string;
+        /**
+          * Emitted with the new `collapsed` state when the user collapses or expands the fieldset.
+         */
+        "onCollapsedChange"?: (event: AnyFieldsetCustomEvent<boolean>) => void;
+        /**
+          * Pass Through options for the fieldset sections.
+          * @default null
+         */
+        "pt"?: AnyFieldsetPassThroughOptions;
+        /**
+          * Style class of the fieldset.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Turns the legend into a button that collapses and expands the content.
+          * @default false
+         */
+        "toggleable"?: boolean;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
      * or an ID. The `mask` has tokens: `9` a digit, `a` a letter and `*` a letter or a digit; every other
      * character is a literal that the field types itself (`\` before a token makes it a literal), and the
@@ -13945,6 +14270,80 @@ declare namespace LocalJSX {
           * @default 0
          */
         "totalRecords"?: number;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Panel is a container with a header: a title (the `header` prop or slot),
+     * actions in the `icons` slot, the content and an optional footer.
+     * With `toggleable` a button at the end of the header collapses and expands
+     * the content and the footer: `collapsed` is the state, `collapsedChange`
+     * reports a change the user made (the button or `toggle()`). The button has
+     * `aria-expanded` and `aria-controls` like Accordion's headers, is named by the
+     * title, and the content is a `region` named by the title; collapsed content is
+     * `inert`. The collapse animates its height, and skips it with reduced motion.
+     * `disabled` locks the toggle: the button cannot be focused or activated and
+     * `toggle()` does nothing, while the content stays usable.
+     * In mobile mode (`deviceMode`) the header is roomier and the toggle button
+     * reaches the touch target.
+     */
+    interface AnyPanel {
+        /**
+          * Inline style of the panel.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Whether the content is collapsed (only with `toggleable`).
+          * @default false
+         */
+        "collapsed"?: boolean;
+        /**
+          * Presentation: `mobile` uses a roomier header and a touch-sized toggle button, `desktop` the compact panel and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * Locks the toggle: the button cannot be focused or activated and `toggle()` does nothing. The content stays usable.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Title of the panel as plain text. The `header` slot replaces it.
+          * @default null
+         */
+        "header"?: string;
+        /**
+          * Emitted with the new `collapsed` state when the user collapses or expands the panel.
+         */
+        "onCollapsedChange"?: (event: AnyPanelCustomEvent<boolean>) => void;
+        /**
+          * Pass Through options for the panel sections.
+          * @default null
+         */
+        "pt"?: AnyPanelPassThroughOptions;
+        /**
+          * Style class of the panel.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Accessible name of the toggle button when the panel has no title. Defaults to the `toggle` translation.
+          * @default null
+         */
+        "toggleAriaLabel"?: string;
+        /**
+          * Shows a button in the header that collapses and expands the content.
+          * @default false
+         */
+        "toggleable"?: boolean;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -16334,6 +16733,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface FieldsetDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface FieldsetMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface FormValidationDemo {
         "textId"?: string;
         "textTitle"?: string;
@@ -16559,6 +16966,14 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface PaginatorRows {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface PanelDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface PanelMobile {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -17174,6 +17589,15 @@ declare namespace LocalJSX {
         "virtualScroll": boolean;
         "appendTo": "self" | "body";
     }
+    interface AnyFieldsetAttributes {
+        "legend": string;
+        "toggleable": boolean;
+        "collapsed": boolean;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
     interface AnyInputMaskAttributes {
         "value": string;
         "mask": string;
@@ -17472,6 +17896,17 @@ declare namespace LocalJSX {
         "anyStyle": string;
         "styleClass": string;
         "unstyled": boolean;
+    }
+    interface AnyPanelAttributes {
+        "header": string;
+        "toggleable": boolean;
+        "collapsed": boolean;
+        "disabled": boolean;
+        "toggleAriaLabel": string;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
     }
     interface AnyPasswordAttributes {
         "value": string;
@@ -18212,6 +18647,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface FieldsetDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface FieldsetMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface FormValidationDemoAttributes {
         "textId": string;
         "textTitle": string;
@@ -18423,6 +18866,14 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface PaginatorRowsAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PanelDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface PanelMobileAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -18658,6 +19109,7 @@ declare namespace LocalJSX {
         "any-divider": Omit<AnyDivider, keyof AnyDividerAttributes> & { [K in keyof AnyDivider & keyof AnyDividerAttributes]?: AnyDivider[K] } & { [K in keyof AnyDivider & keyof AnyDividerAttributes as `attr:${K}`]?: AnyDividerAttributes[K] } & { [K in keyof AnyDivider & keyof AnyDividerAttributes as `prop:${K}`]?: AnyDivider[K] };
         "any-drawer": Omit<AnyDrawer, keyof AnyDrawerAttributes> & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes]?: AnyDrawer[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `attr:${K}`]?: AnyDrawerAttributes[K] } & { [K in keyof AnyDrawer & keyof AnyDrawerAttributes as `prop:${K}`]?: AnyDrawer[K] };
         "any-dropdown": Omit<AnyDropdown, keyof AnyDropdownAttributes> & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes]?: AnyDropdown[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `attr:${K}`]?: AnyDropdownAttributes[K] } & { [K in keyof AnyDropdown & keyof AnyDropdownAttributes as `prop:${K}`]?: AnyDropdown[K] };
+        "any-fieldset": Omit<AnyFieldset, keyof AnyFieldsetAttributes> & { [K in keyof AnyFieldset & keyof AnyFieldsetAttributes]?: AnyFieldset[K] } & { [K in keyof AnyFieldset & keyof AnyFieldsetAttributes as `attr:${K}`]?: AnyFieldsetAttributes[K] } & { [K in keyof AnyFieldset & keyof AnyFieldsetAttributes as `prop:${K}`]?: AnyFieldset[K] };
         "any-input-mask": Omit<AnyInputMask, keyof AnyInputMaskAttributes> & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes]?: AnyInputMask[K] } & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes as `attr:${K}`]?: AnyInputMaskAttributes[K] } & { [K in keyof AnyInputMask & keyof AnyInputMaskAttributes as `prop:${K}`]?: AnyInputMask[K] };
         "any-input-number": Omit<AnyInputNumber, keyof AnyInputNumberAttributes> & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes]?: AnyInputNumber[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `attr:${K}`]?: AnyInputNumberAttributes[K] } & { [K in keyof AnyInputNumber & keyof AnyInputNumberAttributes as `prop:${K}`]?: AnyInputNumber[K] };
         "any-input-otp": Omit<AnyInputOtp, keyof AnyInputOtpAttributes> & { [K in keyof AnyInputOtp & keyof AnyInputOtpAttributes]?: AnyInputOtp[K] } & { [K in keyof AnyInputOtp & keyof AnyInputOtpAttributes as `attr:${K}`]?: AnyInputOtpAttributes[K] } & { [K in keyof AnyInputOtp & keyof AnyInputOtpAttributes as `prop:${K}`]?: AnyInputOtp[K] };
@@ -18671,6 +19123,7 @@ declare namespace LocalJSX {
         "any-multiselect": Omit<AnyMultiselect, keyof AnyMultiselectAttributes> & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes]?: AnyMultiselect[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `attr:${K}`]?: AnyMultiselectAttributes[K] } & { [K in keyof AnyMultiselect & keyof AnyMultiselectAttributes as `prop:${K}`]?: AnyMultiselect[K] };
         "any-overlay": Omit<AnyOverlay, keyof AnyOverlayAttributes> & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes]?: AnyOverlay[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `attr:${K}`]?: AnyOverlayAttributes[K] } & { [K in keyof AnyOverlay & keyof AnyOverlayAttributes as `prop:${K}`]?: AnyOverlay[K] };
         "any-paginator": Omit<AnyPaginator, keyof AnyPaginatorAttributes> & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes]?: AnyPaginator[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `attr:${K}`]?: AnyPaginatorAttributes[K] } & { [K in keyof AnyPaginator & keyof AnyPaginatorAttributes as `prop:${K}`]?: AnyPaginator[K] };
+        "any-panel": Omit<AnyPanel, keyof AnyPanelAttributes> & { [K in keyof AnyPanel & keyof AnyPanelAttributes]?: AnyPanel[K] } & { [K in keyof AnyPanel & keyof AnyPanelAttributes as `attr:${K}`]?: AnyPanelAttributes[K] } & { [K in keyof AnyPanel & keyof AnyPanelAttributes as `prop:${K}`]?: AnyPanel[K] };
         "any-password": Omit<AnyPassword, keyof AnyPasswordAttributes> & { [K in keyof AnyPassword & keyof AnyPasswordAttributes]?: AnyPassword[K] } & { [K in keyof AnyPassword & keyof AnyPasswordAttributes as `attr:${K}`]?: AnyPasswordAttributes[K] } & { [K in keyof AnyPassword & keyof AnyPasswordAttributes as `prop:${K}`]?: AnyPassword[K] };
         "any-popover": Omit<AnyPopover, keyof AnyPopoverAttributes> & { [K in keyof AnyPopover & keyof AnyPopoverAttributes]?: AnyPopover[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `attr:${K}`]?: AnyPopoverAttributes[K] } & { [K in keyof AnyPopover & keyof AnyPopoverAttributes as `prop:${K}`]?: AnyPopover[K] };
         "any-progress-bar": Omit<AnyProgressBar, keyof AnyProgressBarAttributes> & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes]?: AnyProgressBar[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `attr:${K}`]?: AnyProgressBarAttributes[K] } & { [K in keyof AnyProgressBar & keyof AnyProgressBarAttributes as `prop:${K}`]?: AnyProgressBar[K] };
@@ -18805,6 +19258,8 @@ declare namespace LocalJSX {
         "dropdown-mobile": Omit<DropdownMobile, keyof DropdownMobileAttributes> & { [K in keyof DropdownMobile & keyof DropdownMobileAttributes]?: DropdownMobile[K] } & { [K in keyof DropdownMobile & keyof DropdownMobileAttributes as `attr:${K}`]?: DropdownMobileAttributes[K] } & { [K in keyof DropdownMobile & keyof DropdownMobileAttributes as `prop:${K}`]?: DropdownMobile[K] };
         "dropdown-template": Omit<DropdownTemplate, keyof DropdownTemplateAttributes> & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes]?: DropdownTemplate[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `attr:${K}`]?: DropdownTemplateAttributes[K] } & { [K in keyof DropdownTemplate & keyof DropdownTemplateAttributes as `prop:${K}`]?: DropdownTemplate[K] };
         "dropdown-virtual-scroll": Omit<DropdownVirtualScroll, keyof DropdownVirtualScrollAttributes> & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes]?: DropdownVirtualScroll[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `attr:${K}`]?: DropdownVirtualScrollAttributes[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `prop:${K}`]?: DropdownVirtualScroll[K] };
+        "fieldset-demo": Omit<FieldsetDemo, keyof FieldsetDemoAttributes> & { [K in keyof FieldsetDemo & keyof FieldsetDemoAttributes]?: FieldsetDemo[K] } & { [K in keyof FieldsetDemo & keyof FieldsetDemoAttributes as `attr:${K}`]?: FieldsetDemoAttributes[K] } & { [K in keyof FieldsetDemo & keyof FieldsetDemoAttributes as `prop:${K}`]?: FieldsetDemo[K] };
+        "fieldset-mobile": Omit<FieldsetMobile, keyof FieldsetMobileAttributes> & { [K in keyof FieldsetMobile & keyof FieldsetMobileAttributes]?: FieldsetMobile[K] } & { [K in keyof FieldsetMobile & keyof FieldsetMobileAttributes as `attr:${K}`]?: FieldsetMobileAttributes[K] } & { [K in keyof FieldsetMobile & keyof FieldsetMobileAttributes as `prop:${K}`]?: FieldsetMobile[K] };
         "form-validation-demo": Omit<FormValidationDemo, keyof FormValidationDemoAttributes> & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes]?: FormValidationDemo[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `attr:${K}`]?: FormValidationDemoAttributes[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `prop:${K}`]?: FormValidationDemo[K] };
         "input-mask-demo": Omit<InputMaskDemo, keyof InputMaskDemoAttributes> & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes]?: InputMaskDemo[K] } & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes as `attr:${K}`]?: InputMaskDemoAttributes[K] } & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes as `prop:${K}`]?: InputMaskDemo[K] };
         "input-mask-mobile": Omit<InputMaskMobile, keyof InputMaskMobileAttributes> & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes]?: InputMaskMobile[K] } & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes as `attr:${K}`]?: InputMaskMobileAttributes[K] } & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes as `prop:${K}`]?: InputMaskMobile[K] };
@@ -18863,6 +19318,8 @@ declare namespace LocalJSX {
         "paginator-mobile": Omit<PaginatorMobile, keyof PaginatorMobileAttributes> & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes]?: PaginatorMobile[K] } & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes as `attr:${K}`]?: PaginatorMobileAttributes[K] } & { [K in keyof PaginatorMobile & keyof PaginatorMobileAttributes as `prop:${K}`]?: PaginatorMobile[K] };
         "paginator-report": Omit<PaginatorReport, keyof PaginatorReportAttributes> & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes]?: PaginatorReport[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `attr:${K}`]?: PaginatorReportAttributes[K] } & { [K in keyof PaginatorReport & keyof PaginatorReportAttributes as `prop:${K}`]?: PaginatorReport[K] };
         "paginator-rows": Omit<PaginatorRows, keyof PaginatorRowsAttributes> & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes]?: PaginatorRows[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `attr:${K}`]?: PaginatorRowsAttributes[K] } & { [K in keyof PaginatorRows & keyof PaginatorRowsAttributes as `prop:${K}`]?: PaginatorRows[K] };
+        "panel-demo": Omit<PanelDemo, keyof PanelDemoAttributes> & { [K in keyof PanelDemo & keyof PanelDemoAttributes]?: PanelDemo[K] } & { [K in keyof PanelDemo & keyof PanelDemoAttributes as `attr:${K}`]?: PanelDemoAttributes[K] } & { [K in keyof PanelDemo & keyof PanelDemoAttributes as `prop:${K}`]?: PanelDemo[K] };
+        "panel-mobile": Omit<PanelMobile, keyof PanelMobileAttributes> & { [K in keyof PanelMobile & keyof PanelMobileAttributes]?: PanelMobile[K] } & { [K in keyof PanelMobile & keyof PanelMobileAttributes as `attr:${K}`]?: PanelMobileAttributes[K] } & { [K in keyof PanelMobile & keyof PanelMobileAttributes as `prop:${K}`]?: PanelMobile[K] };
         "password-demo": Omit<PasswordDemo, keyof PasswordDemoAttributes> & { [K in keyof PasswordDemo & keyof PasswordDemoAttributes]?: PasswordDemo[K] } & { [K in keyof PasswordDemo & keyof PasswordDemoAttributes as `attr:${K}`]?: PasswordDemoAttributes[K] } & { [K in keyof PasswordDemo & keyof PasswordDemoAttributes as `prop:${K}`]?: PasswordDemo[K] };
         "password-mobile": Omit<PasswordMobile, keyof PasswordMobileAttributes> & { [K in keyof PasswordMobile & keyof PasswordMobileAttributes]?: PasswordMobile[K] } & { [K in keyof PasswordMobile & keyof PasswordMobileAttributes as `attr:${K}`]?: PasswordMobileAttributes[K] } & { [K in keyof PasswordMobile & keyof PasswordMobileAttributes as `prop:${K}`]?: PasswordMobile[K] };
         "popover-basic": PopoverBasic;
@@ -19095,6 +19552,22 @@ declare module "@stencil/core" {
              */
             "any-dropdown": LocalJSX.IntrinsicElements["any-dropdown"] & JSXBase.HTMLAttributes<HTMLAnyDropdownElement>;
             /**
+             * Fieldset groups related content, usually form controls, under a legend: a
+             * native `<fieldset>` (a `group` named by its `<legend>`) with the `legend`
+             * prop or slot.
+             * With `toggleable` the legend is a button that collapses and expands the
+             * content: `collapsed` is the state, `collapsedChange` reports a change the
+             * user made (the legend or `toggle()`). The button has `aria-expanded` and
+             * `aria-controls` like Accordion's headers and is named by the legend text;
+             * collapsed content is `inert`. The collapse animates its height, and skips it
+             * with reduced motion.
+             * The `<fieldset>` is in the shadow root, so it does not disable or validate
+             * the controls slotted into it: set `disabled` on the controls themselves.
+             * In mobile mode (`deviceMode`) the legend button reaches the touch target
+             * and the content has more room.
+             */
+            "any-fieldset": LocalJSX.IntrinsicElements["any-fieldset"] & JSXBase.HTMLAttributes<HTMLAnyFieldsetElement>;
+            /**
              * InputMask is a text field that takes its input in a fixed format, such as a phone number, a date
              * or an ID. The `mask` has tokens: `9` a digit, `a` a letter and `*` a letter or a digit; every other
              * character is a literal that the field types itself (`\` before a token makes it a literal), and the
@@ -19206,6 +19679,21 @@ declare module "@stencil/core" {
              * rows-per-page choice in a bottom sheet.
              */
             "any-paginator": LocalJSX.IntrinsicElements["any-paginator"] & JSXBase.HTMLAttributes<HTMLAnyPaginatorElement>;
+            /**
+             * Panel is a container with a header: a title (the `header` prop or slot),
+             * actions in the `icons` slot, the content and an optional footer.
+             * With `toggleable` a button at the end of the header collapses and expands
+             * the content and the footer: `collapsed` is the state, `collapsedChange`
+             * reports a change the user made (the button or `toggle()`). The button has
+             * `aria-expanded` and `aria-controls` like Accordion's headers, is named by the
+             * title, and the content is a `region` named by the title; collapsed content is
+             * `inert`. The collapse animates its height, and skips it with reduced motion.
+             * `disabled` locks the toggle: the button cannot be focused or activated and
+             * `toggle()` does nothing, while the content stays usable.
+             * In mobile mode (`deviceMode`) the header is roomier and the toggle button
+             * reaches the touch target.
+             */
+            "any-panel": LocalJSX.IntrinsicElements["any-panel"] & JSXBase.HTMLAttributes<HTMLAnyPanelElement>;
             /**
              * Password is a password field with an optional show/hide button (`toggleMask`) and a strength
              * meter (`feedback`). The meter shows in a panel under the field while it has the focus, with a
@@ -19491,6 +19979,8 @@ declare module "@stencil/core" {
             "dropdown-mobile": LocalJSX.IntrinsicElements["dropdown-mobile"] & JSXBase.HTMLAttributes<HTMLDropdownMobileElement>;
             "dropdown-template": LocalJSX.IntrinsicElements["dropdown-template"] & JSXBase.HTMLAttributes<HTMLDropdownTemplateElement>;
             "dropdown-virtual-scroll": LocalJSX.IntrinsicElements["dropdown-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLDropdownVirtualScrollElement>;
+            "fieldset-demo": LocalJSX.IntrinsicElements["fieldset-demo"] & JSXBase.HTMLAttributes<HTMLFieldsetDemoElement>;
+            "fieldset-mobile": LocalJSX.IntrinsicElements["fieldset-mobile"] & JSXBase.HTMLAttributes<HTMLFieldsetMobileElement>;
             "form-validation-demo": LocalJSX.IntrinsicElements["form-validation-demo"] & JSXBase.HTMLAttributes<HTMLFormValidationDemoElement>;
             "input-mask-demo": LocalJSX.IntrinsicElements["input-mask-demo"] & JSXBase.HTMLAttributes<HTMLInputMaskDemoElement>;
             "input-mask-mobile": LocalJSX.IntrinsicElements["input-mask-mobile"] & JSXBase.HTMLAttributes<HTMLInputMaskMobileElement>;
@@ -19549,6 +20039,8 @@ declare module "@stencil/core" {
             "paginator-mobile": LocalJSX.IntrinsicElements["paginator-mobile"] & JSXBase.HTMLAttributes<HTMLPaginatorMobileElement>;
             "paginator-report": LocalJSX.IntrinsicElements["paginator-report"] & JSXBase.HTMLAttributes<HTMLPaginatorReportElement>;
             "paginator-rows": LocalJSX.IntrinsicElements["paginator-rows"] & JSXBase.HTMLAttributes<HTMLPaginatorRowsElement>;
+            "panel-demo": LocalJSX.IntrinsicElements["panel-demo"] & JSXBase.HTMLAttributes<HTMLPanelDemoElement>;
+            "panel-mobile": LocalJSX.IntrinsicElements["panel-mobile"] & JSXBase.HTMLAttributes<HTMLPanelMobileElement>;
             "password-demo": LocalJSX.IntrinsicElements["password-demo"] & JSXBase.HTMLAttributes<HTMLPasswordDemoElement>;
             "password-mobile": LocalJSX.IntrinsicElements["password-mobile"] & JSXBase.HTMLAttributes<HTMLPasswordMobileElement>;
             "popover-basic": LocalJSX.IntrinsicElements["popover-basic"] & JSXBase.HTMLAttributes<HTMLPopoverBasicElement>;

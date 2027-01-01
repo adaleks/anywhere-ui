@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.panel-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+}
+
+.panel-mobile__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 18rem;
+  max-width: 100%;
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.panel-mobile__item > any-panel {
+  text-align: start;
+}
+
+.panel-mobile__item p {
+  margin: 0;
+}

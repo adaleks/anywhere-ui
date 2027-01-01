@@ -75,7 +75,7 @@ Every wrapper supports:
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
 `AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyAvatar`, `AnyAvatarGroup`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
-`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
+`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyPanel`, `AnyFieldset`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnyProgressSpinner`, `AnySkeleton` and `AnyConfirmDialog`.
 
 `AnyPassword`, `AnyInputMask` and `AnyInputOtp` support `bind:value`; its `footer` snippet fills the strength panel's `footer` slot
@@ -107,6 +107,18 @@ Svelte's own slot:
     <AnyButton label="Add to cart" />
   {/snippet}
 </AnyCard>
+```
+
+`AnyPanel` and `AnyFieldset` support `bind:collapsed` (with `toggleable`); the panel's `icons` and
+`footer` snippets fill its `icons` and `footer` slots:
+
+```svelte
+<AnyPanel header="Filters" toggleable bind:collapsed>
+  {#snippet icons()}
+    <AnyButton label="Reset" styleClass="any-button-text" />
+  {/snippet}
+  <p>The filters.</p>
+</AnyPanel>
 ```
 
 `AnyDatePicker` supports `bind:value` and `bind:visible`, and its children can fill the

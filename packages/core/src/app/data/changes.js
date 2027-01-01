@@ -36,6 +36,20 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.2.0
   {
+    path: "/panel",
+    version: "1.2.0",
+    type: "new",
+    text: "A container with a header: header actions, a footer and a toggle button that collapses and expands the content with an animated height, the ARIA of Accordion and a touch-sized toggle on phones.",
+    issue: 428,
+  },
+  {
+    path: "/fieldset",
+    version: "1.2.0",
+    type: "new",
+    text: "Groups related controls under a legend in a native fieldset; with toggleable the legend becomes a button that collapses and expands the content.",
+    issue: 428,
+  },
+  {
     path: "/card",
     version: "1.2.0",
     type: "new",

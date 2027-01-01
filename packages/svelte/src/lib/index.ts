@@ -23,6 +23,8 @@ export { default as AnyAvatarGroup } from "./components/AnyAvatarGroup.svelte";
 export { default as AnyBadge } from "./components/AnyBadge.svelte";
 export { default as AnyDivider } from "./components/AnyDivider.svelte";
 export { default as AnyCard } from "./components/AnyCard.svelte";
+export { default as AnyPanel } from "./components/AnyPanel.svelte";
+export { default as AnyFieldset } from "./components/AnyFieldset.svelte";
 export { default as AnyRippleEffect } from "./components/AnyRippleEffect.svelte";
 export { default as AnyDialog } from "./components/AnyDialog.svelte";
 export { default as AnyDrawer } from "./components/AnyDrawer.svelte";

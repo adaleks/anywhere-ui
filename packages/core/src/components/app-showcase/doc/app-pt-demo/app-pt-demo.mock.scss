@@ -2409,6 +2409,129 @@
   white-space: nowrap;
 }
 
+.pt-mock-panel {
+  display: flex;
+  flex-direction: column;
+  width: 22rem;
+  max-width: 100%;
+  min-height: 0;
+  border: 1px solid var(--any-border, #dee2e6);
+  border-radius: calc(var(--any-radius, 3px) * 2);
+  background: var(--any-content-bg, #ffffff);
+  color: var(--any-text, #495057);
+}
+
+.pt-mock-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--any-border, #dee2e6);
+  background: color-mix(in srgb, var(--any-text, #495057) 4%, var(--any-content-bg, #ffffff));
+}
+
+.pt-mock-panel__title {
+  flex: 1 1 auto;
+  color: var(--any-text-emphasis, #343a40);
+  font-weight: 600;
+}
+
+.pt-mock-panel__icons {
+  display: inline-flex;
+}
+
+.pt-mock-panel__action {
+  padding: 0.25rem 0.5rem;
+  color: var(--any-primary-500, #3b82f6);
+  font-size: 0.875rem;
+}
+
+.pt-mock-panel__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--any-text-muted, #6c757d);
+}
+
+.pt-mock-panel__chevron,
+.pt-mock-fieldset__chevron {
+  display: inline-flex;
+  font-size: 1rem;
+}
+
+.pt-mock-panel__content {
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+.pt-mock-panel__footer {
+  padding: 0 1rem 1rem;
+  color: var(--any-text-muted, #6c757d);
+  font-size: 0.875rem;
+}
+
+.pt-mock-fieldset {
+  position: relative;
+  width: 22rem;
+  max-width: 100%;
+  min-height: 0;
+  margin-top: 0.75rem;
+  overflow: visible;
+  border: 1px solid var(--any-border, #dee2e6);
+  border-radius: calc(var(--any-radius, 3px) * 2);
+  background: var(--any-content-bg, #ffffff);
+  color: var(--any-text, #495057);
+}
+
+// the legend sits on the top border, like a native legend
+.pt-mock-fieldset__legend {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  padding: 0 0.5rem;
+  transform: translateY(-50%);
+  border-radius: calc(var(--any-radius, 3px) * 2);
+  background: var(--any-content-bg, #ffffff);
+}
+
+.pt-mock-fieldset__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.pt-mock-fieldset__chevron {
+  color: var(--any-text-muted, #6c757d);
+}
+
+.pt-mock-fieldset__label {
+  color: var(--any-text-emphasis, #343a40);
+  font-weight: 600;
+}
+
+.pt-mock-fieldset__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+}
+
+.pt-mock-fieldset__field-label {
+  font-size: 0.875rem;
+}
+
+.pt-mock-fieldset__input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--any-field-border, var(--any-border, #ced4da));
+  border-radius: var(--any-radius, 3px);
+  background: var(--any-field-bg, #ffffff);
+}
+
 .pt-mock-card {
   display: flex;
   flex-direction: column;

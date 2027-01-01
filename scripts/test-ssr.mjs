@@ -53,6 +53,8 @@ const CONTENT = {
   "any-badge-overlay": '<any-button label="Inbox"></any-button>',
   "any-avatar": '<any-badge slot="badge" value="4"></any-badge>',
   "any-divider": "<span>Or continue with</span>",
+  "any-panel": '<any-button slot="icons" label="Export"></any-button><p>Orders grew by 12%.</p><span slot="footer">Updated today</span>',
+  "any-fieldset": '<any-input-text label="City"></any-input-text>',
   "any-card": '<h3 slot="title">Delivery</h3><p>Your order left the warehouse.</p><any-button slot="footer" label="Track parcel"></any-button>',
   "any-avatar-group":
     '<any-avatar label="AL" shape="circle"></any-avatar><any-avatar label="GH" shape="circle"></any-avatar><any-avatar label="AT" shape="circle"></any-avatar>',
@@ -80,6 +82,8 @@ const ATTRS = {
   "any-avatar-group": 'max="2" aria-label="Team"',
   "any-divider": 'align="center" type="dashed"',
   "any-card": 'subtitle="Arrives Friday"',
+  "any-panel": 'header="Monthly report" toggleable',
+  "any-fieldset": 'legend="Shipping address" toggleable collapsed',
   "any-dropdown": 'placeholder="Pick a city"',
   "any-multiselect": 'placeholder="Pick cities"',
   "any-autocomplete": 'placeholder="Search"',

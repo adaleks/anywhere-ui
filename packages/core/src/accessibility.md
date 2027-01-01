@@ -138,6 +138,28 @@ application-shell components added in 0.7.0.
 | Contrast | the background is `--any-content-bg`, the text `--any-text` and `--any-text-emphasis`, the subtitle `--any-text-muted`, in light and dark themes |
 | Mobile | 1rem of padding instead of 1.25rem and the 16px mobile text; buttons in the footer follow the card into mobile mode and reach the 44px touch target |
 
+## Panel
+
+| Aspect | Contract |
+| --- | --- |
+| Toggle | with `toggleable`, a native `<button>` at the end of the header with `aria-expanded` and `aria-controls` (the content), as Accordion's headers; named by the title (`aria-labelledby`), or by `toggleAriaLabel` / the `toggle` translation without a title |
+| Content | a `region` named by the title while the panel is toggleable; collapsed content is `inert` (out of the tab order and the accessibility tree) |
+| Keyboard | Tab reaches the header actions, then the toggle button; Enter and Space toggle; nothing else of the panel takes the focus |
+| Disabled | `disabled` disables the toggle button and `toggle()`; the content stays usable |
+| Motion | the height animates over 200ms (`--panelDuration`) and not at all with reduced motion |
+| Mobile | a roomier header and a 44px toggle button with pressed feedback instead of a hover state |
+
+## Fieldset
+
+| Aspect | Contract |
+| --- | --- |
+| Role | a native `<fieldset>` (`group`) named by its `<legend>` |
+| Toggle | with `toggleable`, the legend holds a native `<button>` with `aria-expanded` and `aria-controls`, named by the legend text; collapsed content is `inert` |
+| Keyboard | Tab reaches the legend button, Enter and Space toggle |
+| Disabled | the `<fieldset>` is in the shadow root, so it does not disable the slotted controls: disable them one by one |
+| Motion | the height animates over 200ms (`--fieldsetDuration`) and not at all with reduced motion |
+| Mobile | a 44px legend button with pressed feedback; the controls inside follow the fieldset into mobile mode |
+
 ## Avatar / AvatarGroup
 
 | Aspect | Contract |

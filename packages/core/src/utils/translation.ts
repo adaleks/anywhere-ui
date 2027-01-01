@@ -20,4 +20,6 @@ export interface Translation {
   otpCharacter?: string;
   /** Rating: the accessible label of a star; `{0}` is its value and `{1}` the number of stars. */
   ratingStar?: string;
+  /** Panel: the accessible label of the toggle button when the panel has no title. */
+  toggle?: string;
 }

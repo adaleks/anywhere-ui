@@ -203,6 +203,20 @@ export const COMPONENTS = [
     description: "A content container with optional media, a title and a subtitle, the content and a footer for actions.",
   },
   {
+    name: "Panel",
+    path: "/panel",
+    category: "Panel",
+    icon: "fa-solid:window-maximize",
+    description: "A container with a header, header actions and a footer that can collapse, with an animated height.",
+  },
+  {
+    name: "Fieldset",
+    path: "/fieldset",
+    category: "Panel",
+    icon: "fa-solid:object-group",
+    description: "Groups related controls under a legend in a native fieldset, with a legend that can collapse it.",
+  },
+  {
     name: "Tree",
     path: "/tree",
     category: "Data",

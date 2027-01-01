@@ -117,6 +117,33 @@ const PREVIEWS = {
       )
     ),
 
+  // header actions and a footer; the rest are the section's props
+  panel: ({ props, config }) =>
+    h(
+      "div",
+      { class: "pg-preview-panel" },
+      h(
+        "any-panel",
+        props,
+        config.icons ? h("any-button", { slot: "icons", label: "Export", styleClass: "any-button-text" }) : null,
+        h("p", {}, "Orders grew by 12% and the average basket by $4 compared with last month."),
+        config.footer ? h("span", { slot: "footer" }, "Updated today at 9:00") : null
+      )
+    ),
+
+  // form controls under the legend
+  fieldset: ({ props }) =>
+    h(
+      "div",
+      { class: "pg-preview-panel" },
+      h(
+        "any-fieldset",
+        props,
+        h("any-input-text", { label: "Street", placeholder: "Knez Mihailova 1" }),
+        h("any-input-text", { label: "City", placeholder: "Belgrade" })
+      )
+    ),
+
   // the badge slot; the avatar's own props come from the section
   avatar: ({ props, config }) =>
     h("any-avatar", props, config.badge ? h("any-badge", { slot: "badge", value: "4", severity: "danger" }) : null),

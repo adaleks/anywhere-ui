@@ -26,6 +26,7 @@ import { defineCustomElement as defineAnyDialog } from '@anywhere-ui/core/dist/c
 import { defineCustomElement as defineAnyDivider } from '@anywhere-ui/core/dist/components/any-divider.js';
 import { defineCustomElement as defineAnyDrawer } from '@anywhere-ui/core/dist/components/any-drawer.js';
 import { defineCustomElement as defineAnyDropdown } from '@anywhere-ui/core/dist/components/any-dropdown.js';
+import { defineCustomElement as defineAnyFieldset } from '@anywhere-ui/core/dist/components/any-fieldset.js';
 import { defineCustomElement as defineAnyInputMask } from '@anywhere-ui/core/dist/components/any-input-mask.js';
 import { defineCustomElement as defineAnyInputNumber } from '@anywhere-ui/core/dist/components/any-input-number.js';
 import { defineCustomElement as defineAnyInputOtp } from '@anywhere-ui/core/dist/components/any-input-otp.js';
@@ -39,6 +40,7 @@ import { defineCustomElement as defineAnyMessage } from '@anywhere-ui/core/dist/
 import { defineCustomElement as defineAnyMultiselect } from '@anywhere-ui/core/dist/components/any-multiselect.js';
 import { defineCustomElement as defineAnyOverlay } from '@anywhere-ui/core/dist/components/any-overlay.js';
 import { defineCustomElement as defineAnyPaginator } from '@anywhere-ui/core/dist/components/any-paginator.js';
+import { defineCustomElement as defineAnyPanel } from '@anywhere-ui/core/dist/components/any-panel.js';
 import { defineCustomElement as defineAnyPassword } from '@anywhere-ui/core/dist/components/any-password.js';
 import { defineCustomElement as defineAnyPopover } from '@anywhere-ui/core/dist/components/any-popover.js';
 import { defineCustomElement as defineAnyProgressBar } from '@anywhere-ui/core/dist/components/any-progress-bar.js';
@@ -913,6 +915,39 @@ export declare interface AnyDropdown extends Components.AnyDropdown {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineAnyFieldset,
+  inputs: ['anyStyle', 'collapsed', 'deviceMode', 'externalStyles', 'legend', 'pt', 'styleClass', 'toggleable', 'unstyled'],
+  methods: ['toggle']
+})
+@Component({
+  selector: 'any-fieldset',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'collapsed', 'deviceMode', 'externalStyles', 'legend', 'pt', 'styleClass', 'toggleable', 'unstyled'],
+  outputs: ['collapsedChange'],
+})
+export class AnyFieldset {
+  protected el: HTMLAnyFieldsetElement;
+  @Output() collapsedChange = new EventEmitter<AnyFieldsetCustomEvent<boolean>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyFieldsetCustomEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyFieldset extends Components.AnyFieldset {
+  /**
+   * Emitted with the new `collapsed` state when the user collapses or expands the fieldset.
+   */
+  collapsedChange: EventEmitter<AnyFieldsetCustomEvent<boolean>>;
+}
+
+
+@ProxyCmp({
   defineCustomElementFn: defineAnyInputMask,
   inputs: ['anyStyle', 'autoClear', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'mask', 'name', 'placeholder', 'pt', 'readonly', 'required', 'slotChar', 'styleClass', 'unmask', 'unstyled', 'value'],
   methods: ['getNativeElement', 'setFocus']
@@ -1497,6 +1532,39 @@ export declare interface AnyPaginator extends Components.AnyPaginator {
    * Emitted when the page or rows-per-page value changes.
    */
   pageChange: EventEmitter<AnyPaginatorCustomEvent<IAnyPaginatorPaginatorPageChangeEvent>>;
+}
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyPanel,
+  inputs: ['anyStyle', 'collapsed', 'deviceMode', 'disabled', 'externalStyles', 'header', 'pt', 'styleClass', 'toggleAriaLabel', 'toggleable', 'unstyled'],
+  methods: ['toggle']
+})
+@Component({
+  selector: 'any-panel',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'collapsed', 'deviceMode', 'disabled', 'externalStyles', 'header', 'pt', 'styleClass', 'toggleAriaLabel', 'toggleable', 'unstyled'],
+  outputs: ['collapsedChange'],
+})
+export class AnyPanel {
+  protected el: HTMLAnyPanelElement;
+  @Output() collapsedChange = new EventEmitter<AnyPanelCustomEvent<boolean>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { AnyPanelCustomEvent } from '@anywhere-ui/core/dist/components';
+
+export declare interface AnyPanel extends Components.AnyPanel {
+  /**
+   * Emitted with the new `collapsed` state when the user collapses or expands the panel.
+   */
+  collapsedChange: EventEmitter<AnyPanelCustomEvent<boolean>>;
 }
 
 

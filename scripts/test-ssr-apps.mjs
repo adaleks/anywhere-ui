@@ -36,6 +36,8 @@ const SERVER_COMPONENTS = {
     "any-avatar-group",
     "any-divider",
     "any-card",
+    "any-panel",
+    "any-fieldset",
     "any-skeleton",
     "any-radio-group",
     "any-radio-button",

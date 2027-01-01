@@ -23,6 +23,8 @@ import {
   AnyAvatarGroup,
   AnyDivider,
   AnyCard,
+  AnyPanel,
+  AnyFieldset,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -82,6 +84,8 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
     AnyAvatarGroup,
     AnyDivider,
     AnyCard,
+    AnyPanel,
+    AnyFieldset,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -123,6 +127,12 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
           <p>Your order left the warehouse.</p>
           <any-button slot="footer" label="Track parcel"></any-button>
         </any-card>
+        <any-panel header="Monthly report" toggleable>
+          <p>Orders grew by 12% compared with last month.</p>
+        </any-panel>
+        <any-fieldset legend="Shipping address" toggleable>
+          <any-input-text label="City"></any-input-text>
+        </any-fieldset>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">
           <any-radio-button value="s" label="Small"></any-radio-button>
