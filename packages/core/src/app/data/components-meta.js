@@ -196,6 +196,13 @@ export const COMPONENTS = [
     description: "A horizontal or vertical separator, solid, dashed or dotted, with optional content on the line.",
   },
   {
+    name: "Card",
+    path: "/card",
+    category: "Panel",
+    icon: "fa-solid:id-card",
+    description: "A content container with optional media, a title and a subtitle, the content and a footer for actions.",
+  },
+  {
     name: "Tree",
     path: "/tree",
     category: "Data",

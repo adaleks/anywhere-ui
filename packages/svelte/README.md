@@ -75,7 +75,7 @@ Every wrapper supports:
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
 `AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyAvatar`, `AnyAvatarGroup`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
-`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
+`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnyProgressSpinner`, `AnySkeleton` and `AnyConfirmDialog`.
 
 `AnyPassword`, `AnyInputMask` and `AnyInputOtp` support `bind:value`; its `footer` snippet fills the strength panel's `footer` slot
@@ -89,6 +89,24 @@ Every wrapper supports:
     </ul>
   {/snippet}
 </AnyPassword>
+```
+
+`AnyCard` takes the title and subtitle as the `header` and `subtitle` props; its `media` snippet
+fills the card's `header` slot (an image above the body; give it `width: 100%`) and its `footer`
+snippet the `footer` slot. For markup in the `title` or `subtitle` slot, spread the attribute
+(`<h3 {...{ slot: "title" }}>Order #1042</h3>`), since a static `slot="…"` under a component is
+Svelte's own slot:
+
+```svelte
+<AnyCard header="Bamboo Watch" subtitle="Accessories">
+  {#snippet media()}
+    <img src="/bamboo-watch.jpg" alt="Bamboo watch" style="width: 100%" />
+  {/snippet}
+  <p>A light watch with a bamboo case.</p>
+  {#snippet footer()}
+    <AnyButton label="Add to cart" />
+  {/snippet}
+</AnyCard>
 ```
 
 `AnyDatePicker` supports `bind:value` and `bind:visible`, and its children can fill the

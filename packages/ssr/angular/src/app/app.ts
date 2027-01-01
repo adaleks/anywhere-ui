@@ -22,6 +22,7 @@ import {
   AnyAvatar,
   AnyAvatarGroup,
   AnyDivider,
+  AnyCard,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -80,6 +81,7 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
     AnyAvatar,
     AnyAvatarGroup,
     AnyDivider,
+    AnyCard,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -117,6 +119,10 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
           <any-avatar label="AT" shape="circle"></any-avatar>
         </any-avatar-group>
         <any-divider align="center" type="dashed"><span>Or continue with</span></any-divider>
+        <any-card header="Delivery" subtitle="Arrives Friday">
+          <p>Your order left the warehouse.</p>
+          <any-button slot="footer" label="Track parcel"></any-button>
+        </any-card>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">
           <any-radio-button value="s" label="Small"></any-radio-button>

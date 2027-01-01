@@ -9,6 +9,7 @@
 @custom-variant part-boxChecked (&::part(boxChecked));
 @custom-variant part-button (&::part(button));
 @custom-variant part-buttonGroup (&::part(buttonGroup));
+@custom-variant part-caption (&::part(caption));
 @custom-variant part-cell (&::part(cell));
 @custom-variant part-cellLabel (&::part(cellLabel));
 @custom-variant part-chip (&::part(chip));
@@ -123,6 +124,7 @@
 @custom-variant part-star (&::part(star));
 @custom-variant part-starSelected (&::part(starSelected));
 @custom-variant part-submenu (&::part(submenu));
+@custom-variant part-subtitle (&::part(subtitle));
 @custom-variant part-summary (&::part(summary));
 @custom-variant part-svg (&::part(svg));
 @custom-variant part-tab (&::part(tab));

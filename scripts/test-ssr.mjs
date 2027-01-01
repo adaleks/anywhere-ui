@@ -53,6 +53,7 @@ const CONTENT = {
   "any-badge-overlay": '<any-button label="Inbox"></any-button>',
   "any-avatar": '<any-badge slot="badge" value="4"></any-badge>',
   "any-divider": "<span>Or continue with</span>",
+  "any-card": '<h3 slot="title">Delivery</h3><p>Your order left the warehouse.</p><any-button slot="footer" label="Track parcel"></any-button>',
   "any-avatar-group":
     '<any-avatar label="AL" shape="circle"></any-avatar><any-avatar label="GH" shape="circle"></any-avatar><any-avatar label="AT" shape="circle"></any-avatar>',
   "any-dialog": "<p>Dialog body</p>",
@@ -78,6 +79,7 @@ const ATTRS = {
   "any-avatar": 'label="AL" aria-label="Ada Lovelace" size="large" shape="circle"',
   "any-avatar-group": 'max="2" aria-label="Team"',
   "any-divider": 'align="center" type="dashed"',
+  "any-card": 'subtitle="Arrives Friday"',
   "any-dropdown": 'placeholder="Pick a city"',
   "any-multiselect": 'placeholder="Pick cities"',
   "any-autocomplete": 'placeholder="Search"',

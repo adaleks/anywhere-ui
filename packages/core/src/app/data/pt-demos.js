@@ -223,6 +223,9 @@ export const PT_DEMOS = {
     html: `<any-confirm-dialog header="Delete workspace" message="This permanently deletes the workspace." acceptLabel="Delete" rejectLabel="Keep" visible></any-confirm-dialog>`,
     props: { visible: true },
   },
+  "any-card": {
+    html: `<any-card header="Bamboo Watch" subtitle="Accessories" style="max-width: 18rem"><img slot="header" src="assets/images/product/bamboo-watch.jpg" alt="Bamboo watch" /><p>A light watch with a bamboo case.</p><any-button slot="footer" label="Add to cart"></any-button></any-card>`,
+  },
   "any-divider": {
     html: `<any-divider align="center" type="dashed"><span>Or continue with</span></any-divider>`,
   },

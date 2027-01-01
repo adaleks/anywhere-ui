@@ -19,6 +19,7 @@ import { AnyBadge as AnyBadgeElement, defineCustomElement as defineAnyBadge } fr
 import { AnyBadgeOverlay as AnyBadgeOverlayElement, defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { AnyBreadcrumb as AnyBreadcrumbElement, defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
 import { AnyButton as AnyButtonElement, defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
+import { AnyCard as AnyCardElement, defineCustomElement as defineAnyCard } from '@anywhere-ui/core/dist/components/any-card.js';
 import { AnyCheckbox as AnyCheckboxElement, defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
 import { AnyChip as AnyChipElement, defineCustomElement as defineAnyChip } from '@anywhere-ui/core/dist/components/any-chip.js';
 import { AnyConfirmDialog as AnyConfirmDialogElement, defineCustomElement as defineAnyConfirmDialog } from '@anywhere-ui/core/dist/components/any-confirm-dialog.js';
@@ -194,6 +195,17 @@ export const AnyButton: StencilReactComponent<AnyButtonElement, AnyButtonEvents,
       onAOnBlur: 'aOnBlur'
     } as AnyButtonEvents,
     defineCustomElement: defineAnyButton,
+});
+
+export type AnyCardEvents = NonNullable<unknown>;
+
+export const AnyCard: StencilReactComponent<AnyCardElement, AnyCardEvents, Components.AnyCard> = /*@__PURE__*/ createComponent<AnyCardElement, AnyCardEvents, Components.AnyCard>({
+    tagName: 'any-card',
+    elementClass: AnyCardElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyCardEvents,
+    defineCustomElement: defineAnyCard,
 });
 
 export type AnyCheckboxEvents = {

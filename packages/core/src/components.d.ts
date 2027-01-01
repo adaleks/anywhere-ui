@@ -16,6 +16,7 @@ import { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 import { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 import { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 import { AnyButtonPassThroughOptions } from "./components/button/button-pt";
+import { AnyCardPassThroughOptions } from "./components/card/card-pt";
 import { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 import { CheckboxChangeEvent } from "./components/checkbox/checkbox";
 import { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
@@ -97,6 +98,7 @@ export { AnyBadgePassThroughOptions } from "./components/badge/badge-pt";
 export { MenuItem, MenuItemCommandEvent } from "./utils/menu-model";
 export { AnyBreadcrumbPassThroughOptions } from "./components/breadcrumb/breadcrumb-pt";
 export { AnyButtonPassThroughOptions } from "./components/button/button-pt";
+export { AnyCardPassThroughOptions } from "./components/card/card-pt";
 export { AnyCheckboxPassThroughOptions } from "./components/checkbox/checkbox-pt";
 export { CheckboxChangeEvent } from "./components/checkbox/checkbox";
 export { AnyChipPassThroughOptions } from "./components/chip/chip-pt";
@@ -847,6 +849,63 @@ export namespace Components {
           * @default "button"
          */
         "type": "button" | "submit" | "reset";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Card is a content container: an optional media area on top (the `header`
+     * slot, such as an image), then a body with a title and a subtitle, the
+     * content and a footer for actions.
+     * The title and the subtitle come from the `header` and `subtitle` props as
+     * plain text, or from the `title` and `subtitle` slots, which win over the
+     * props. A section without content is not shown, so a card with only content
+     * is a padded panel. Card adds no roles: slot a heading (`<h3 slot="title">`)
+     * to put the title in the page's outline, and the content keeps its own
+     * focus order and keyboard behavior.
+     * The look follows the tokens: `--cardBg`, `--cardColor`, `--cardTitleColor`,
+     * `--cardSubtitleColor`, `--cardBorder`, `--cardRadius`, `--cardShadow` and
+     * `--cardPadding`. In mobile mode (`deviceMode`) the card
+     * keeps more of a narrow screen for its content (`--cardPadding` is 1rem) and
+     * its text follows the larger mobile font size.
+     */
+    interface AnyCard {
+        /**
+          * Inline style of the card.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Presentation: `mobile` gives the content more of a narrow screen (less padding) and uses the mobile text size, `desktop` the regular card and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Title of the card as plain text. The `title` slot replaces it.
+          * @default null
+         */
+        "header": string;
+        /**
+          * Pass Through options for the card sections.
+          * @default null
+         */
+        "pt"?: AnyCardPassThroughOptions;
+        /**
+          * Style class of the card.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Subtitle of the card as plain text, shown under the title. The `subtitle` slot replaces it.
+          * @default null
+         */
+        "subtitle": string;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -5846,6 +5905,14 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    interface CardDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface CardMobile {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxBasic {
         "textId": string;
         "textTitle": string;
@@ -7013,6 +7080,28 @@ declare global {
     var HTMLAnyButtonElement: {
         prototype: HTMLAnyButtonElement;
         new (): HTMLAnyButtonElement;
+    };
+    /**
+     * Card is a content container: an optional media area on top (the `header`
+     * slot, such as an image), then a body with a title and a subtitle, the
+     * content and a footer for actions.
+     * The title and the subtitle come from the `header` and `subtitle` props as
+     * plain text, or from the `title` and `subtitle` slots, which win over the
+     * props. A section without content is not shown, so a card with only content
+     * is a padded panel. Card adds no roles: slot a heading (`<h3 slot="title">`)
+     * to put the title in the page's outline, and the content keeps its own
+     * focus order and keyboard behavior.
+     * The look follows the tokens: `--cardBg`, `--cardColor`, `--cardTitleColor`,
+     * `--cardSubtitleColor`, `--cardBorder`, `--cardRadius`, `--cardShadow` and
+     * `--cardPadding`. In mobile mode (`deviceMode`) the card
+     * keeps more of a narrow screen for its content (`--cardPadding` is 1rem) and
+     * its text follows the larger mobile font size.
+     */
+    interface HTMLAnyCardElement extends Components.AnyCard, HTMLStencilElement {
+    }
+    var HTMLAnyCardElement: {
+        prototype: HTMLAnyCardElement;
+        new (): HTMLAnyCardElement;
     };
     interface HTMLAnyCheckboxElementEventMap {
         "valueChange": CheckboxChangeEvent;
@@ -8259,6 +8348,18 @@ declare global {
     var HTMLButtonTemplatingElement: {
         prototype: HTMLButtonTemplatingElement;
         new (): HTMLButtonTemplatingElement;
+    };
+    interface HTMLCardDemoElement extends Components.CardDemo, HTMLStencilElement {
+    }
+    var HTMLCardDemoElement: {
+        prototype: HTMLCardDemoElement;
+        new (): HTMLCardDemoElement;
+    };
+    interface HTMLCardMobileElement extends Components.CardMobile, HTMLStencilElement {
+    }
+    var HTMLCardMobileElement: {
+        prototype: HTMLCardMobileElement;
+        new (): HTMLCardMobileElement;
     };
     interface HTMLCheckboxBasicElementEventMap {
         "valueChange": boolean;
@@ -9522,6 +9623,7 @@ declare global {
         "any-badge-overlay": HTMLAnyBadgeOverlayElement;
         "any-breadcrumb": HTMLAnyBreadcrumbElement;
         "any-button": HTMLAnyButtonElement;
+        "any-card": HTMLAnyCardElement;
         "any-checkbox": HTMLAnyCheckboxElement;
         "any-chip": HTMLAnyChipElement;
         "any-confirm-dialog": HTMLAnyConfirmDialogElement;
@@ -9598,6 +9700,8 @@ declare global {
         "button-sizes": HTMLButtonSizesElement;
         "button-styles": HTMLButtonStylesElement;
         "button-templating": HTMLButtonTemplatingElement;
+        "card-demo": HTMLCardDemoElement;
+        "card-mobile": HTMLCardMobileElement;
         "checkbox-basic": HTMLCheckboxBasicElement;
         "checkbox-disabled": HTMLCheckboxDisabledElement;
         "checkbox-dynamic": HTMLCheckboxDynamicElement;
@@ -10517,6 +10621,63 @@ declare namespace LocalJSX {
           * @default "button"
          */
         "type"?: "button" | "submit" | "reset";
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
+     * Card is a content container: an optional media area on top (the `header`
+     * slot, such as an image), then a body with a title and a subtitle, the
+     * content and a footer for actions.
+     * The title and the subtitle come from the `header` and `subtitle` props as
+     * plain text, or from the `title` and `subtitle` slots, which win over the
+     * props. A section without content is not shown, so a card with only content
+     * is a padded panel. Card adds no roles: slot a heading (`<h3 slot="title">`)
+     * to put the title in the page's outline, and the content keeps its own
+     * focus order and keyboard behavior.
+     * The look follows the tokens: `--cardBg`, `--cardColor`, `--cardTitleColor`,
+     * `--cardSubtitleColor`, `--cardBorder`, `--cardRadius`, `--cardShadow` and
+     * `--cardPadding`. In mobile mode (`deviceMode`) the card
+     * keeps more of a narrow screen for its content (`--cardPadding` is 1rem) and
+     * its text follows the larger mobile font size.
+     */
+    interface AnyCard {
+        /**
+          * Inline style of the card.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Presentation: `mobile` gives the content more of a narrow screen (less padding) and uses the mobile text size, `desktop` the regular card and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * Title of the card as plain text. The `title` slot replaces it.
+          * @default null
+         */
+        "header"?: string;
+        /**
+          * Pass Through options for the card sections.
+          * @default null
+         */
+        "pt"?: AnyCardPassThroughOptions;
+        /**
+          * Style class of the card.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Subtitle of the card as plain text, shown under the title. The `subtitle` slot replaces it.
+          * @default null
+         */
+        "subtitle"?: string;
         /**
           * Removes the default styles. Falls back to the global `unstyled` config.
           * @default undefined
@@ -15848,6 +16009,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface CardDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface CardMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface CheckboxBasic {
         "onValueChange"?: (event: CheckboxBasicCustomEvent<boolean>) => void;
         "textId"?: string;
@@ -16755,6 +16924,14 @@ declare namespace LocalJSX {
         "loadingIconStyleClass": string;
         "loading": boolean;
         "anyStyle": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
+    interface AnyCardAttributes {
+        "header": string;
+        "subtitle": string;
+        "anyStyle": string;
+        "styleClass": string;
         "unstyled": boolean;
         "deviceMode": DeviceMode;
     }
@@ -17738,6 +17915,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface CardDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface CardMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface CheckboxBasicAttributes {
         "textId": string;
         "textTitle": string;
@@ -18462,6 +18647,7 @@ declare namespace LocalJSX {
         "any-badge-overlay": Omit<AnyBadgeOverlay, keyof AnyBadgeOverlayAttributes> & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes]?: AnyBadgeOverlay[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `attr:${K}`]?: AnyBadgeOverlayAttributes[K] } & { [K in keyof AnyBadgeOverlay & keyof AnyBadgeOverlayAttributes as `prop:${K}`]?: AnyBadgeOverlay[K] };
         "any-breadcrumb": Omit<AnyBreadcrumb, keyof AnyBreadcrumbAttributes> & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes]?: AnyBreadcrumb[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `attr:${K}`]?: AnyBreadcrumbAttributes[K] } & { [K in keyof AnyBreadcrumb & keyof AnyBreadcrumbAttributes as `prop:${K}`]?: AnyBreadcrumb[K] };
         "any-button": Omit<AnyButton, keyof AnyButtonAttributes> & { [K in keyof AnyButton & keyof AnyButtonAttributes]?: AnyButton[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `attr:${K}`]?: AnyButtonAttributes[K] } & { [K in keyof AnyButton & keyof AnyButtonAttributes as `prop:${K}`]?: AnyButton[K] };
+        "any-card": Omit<AnyCard, keyof AnyCardAttributes> & { [K in keyof AnyCard & keyof AnyCardAttributes]?: AnyCard[K] } & { [K in keyof AnyCard & keyof AnyCardAttributes as `attr:${K}`]?: AnyCardAttributes[K] } & { [K in keyof AnyCard & keyof AnyCardAttributes as `prop:${K}`]?: AnyCard[K] };
         "any-checkbox": Omit<AnyCheckbox, keyof AnyCheckboxAttributes> & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes]?: AnyCheckbox[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `attr:${K}`]?: AnyCheckboxAttributes[K] } & { [K in keyof AnyCheckbox & keyof AnyCheckboxAttributes as `prop:${K}`]?: AnyCheckbox[K] };
         "any-chip": Omit<AnyChip, keyof AnyChipAttributes> & { [K in keyof AnyChip & keyof AnyChipAttributes]?: AnyChip[K] } & { [K in keyof AnyChip & keyof AnyChipAttributes as `attr:${K}`]?: AnyChipAttributes[K] } & { [K in keyof AnyChip & keyof AnyChipAttributes as `prop:${K}`]?: AnyChip[K] };
         "any-confirm-dialog": Omit<AnyConfirmDialog, keyof AnyConfirmDialogAttributes> & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes]?: AnyConfirmDialog[K] } & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes as `attr:${K}`]?: AnyConfirmDialogAttributes[K] } & { [K in keyof AnyConfirmDialog & keyof AnyConfirmDialogAttributes as `prop:${K}`]?: AnyConfirmDialog[K] };
@@ -18538,6 +18724,8 @@ declare namespace LocalJSX {
         "button-sizes": Omit<ButtonSizes, keyof ButtonSizesAttributes> & { [K in keyof ButtonSizes & keyof ButtonSizesAttributes]?: ButtonSizes[K] } & { [K in keyof ButtonSizes & keyof ButtonSizesAttributes as `attr:${K}`]?: ButtonSizesAttributes[K] } & { [K in keyof ButtonSizes & keyof ButtonSizesAttributes as `prop:${K}`]?: ButtonSizes[K] };
         "button-styles": Omit<ButtonStyles, keyof ButtonStylesAttributes> & { [K in keyof ButtonStyles & keyof ButtonStylesAttributes]?: ButtonStyles[K] } & { [K in keyof ButtonStyles & keyof ButtonStylesAttributes as `attr:${K}`]?: ButtonStylesAttributes[K] } & { [K in keyof ButtonStyles & keyof ButtonStylesAttributes as `prop:${K}`]?: ButtonStyles[K] };
         "button-templating": Omit<ButtonTemplating, keyof ButtonTemplatingAttributes> & { [K in keyof ButtonTemplating & keyof ButtonTemplatingAttributes]?: ButtonTemplating[K] } & { [K in keyof ButtonTemplating & keyof ButtonTemplatingAttributes as `attr:${K}`]?: ButtonTemplatingAttributes[K] } & { [K in keyof ButtonTemplating & keyof ButtonTemplatingAttributes as `prop:${K}`]?: ButtonTemplating[K] };
+        "card-demo": Omit<CardDemo, keyof CardDemoAttributes> & { [K in keyof CardDemo & keyof CardDemoAttributes]?: CardDemo[K] } & { [K in keyof CardDemo & keyof CardDemoAttributes as `attr:${K}`]?: CardDemoAttributes[K] } & { [K in keyof CardDemo & keyof CardDemoAttributes as `prop:${K}`]?: CardDemo[K] };
+        "card-mobile": Omit<CardMobile, keyof CardMobileAttributes> & { [K in keyof CardMobile & keyof CardMobileAttributes]?: CardMobile[K] } & { [K in keyof CardMobile & keyof CardMobileAttributes as `attr:${K}`]?: CardMobileAttributes[K] } & { [K in keyof CardMobile & keyof CardMobileAttributes as `prop:${K}`]?: CardMobile[K] };
         "checkbox-basic": Omit<CheckboxBasic, keyof CheckboxBasicAttributes> & { [K in keyof CheckboxBasic & keyof CheckboxBasicAttributes]?: CheckboxBasic[K] } & { [K in keyof CheckboxBasic & keyof CheckboxBasicAttributes as `attr:${K}`]?: CheckboxBasicAttributes[K] } & { [K in keyof CheckboxBasic & keyof CheckboxBasicAttributes as `prop:${K}`]?: CheckboxBasic[K] };
         "checkbox-disabled": Omit<CheckboxDisabled, keyof CheckboxDisabledAttributes> & { [K in keyof CheckboxDisabled & keyof CheckboxDisabledAttributes]?: CheckboxDisabled[K] } & { [K in keyof CheckboxDisabled & keyof CheckboxDisabledAttributes as `attr:${K}`]?: CheckboxDisabledAttributes[K] } & { [K in keyof CheckboxDisabled & keyof CheckboxDisabledAttributes as `prop:${K}`]?: CheckboxDisabled[K] };
         "checkbox-dynamic": Omit<CheckboxDynamic, keyof CheckboxDynamicAttributes> & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes]?: CheckboxDynamic[K] } & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes as `attr:${K}`]?: CheckboxDynamicAttributes[K] } & { [K in keyof CheckboxDynamic & keyof CheckboxDynamicAttributes as `prop:${K}`]?: CheckboxDynamic[K] };
@@ -18822,6 +19010,23 @@ declare module "@stencil/core" {
              * Button is an extension to the standard button element with icons and theming.
              */
             "any-button": LocalJSX.IntrinsicElements["any-button"] & JSXBase.HTMLAttributes<HTMLAnyButtonElement>;
+            /**
+             * Card is a content container: an optional media area on top (the `header`
+             * slot, such as an image), then a body with a title and a subtitle, the
+             * content and a footer for actions.
+             * The title and the subtitle come from the `header` and `subtitle` props as
+             * plain text, or from the `title` and `subtitle` slots, which win over the
+             * props. A section without content is not shown, so a card with only content
+             * is a padded panel. Card adds no roles: slot a heading (`<h3 slot="title">`)
+             * to put the title in the page's outline, and the content keeps its own
+             * focus order and keyboard behavior.
+             * The look follows the tokens: `--cardBg`, `--cardColor`, `--cardTitleColor`,
+             * `--cardSubtitleColor`, `--cardBorder`, `--cardRadius`, `--cardShadow` and
+             * `--cardPadding`. In mobile mode (`deviceMode`) the card
+             * keeps more of a narrow screen for its content (`--cardPadding` is 1rem) and
+             * its text follows the larger mobile font size.
+             */
+            "any-card": LocalJSX.IntrinsicElements["any-card"] & JSXBase.HTMLAttributes<HTMLAnyCardElement>;
             /**
              * Checkbox is an extension to the standard checkbox element with theming.
              */
@@ -19205,6 +19410,8 @@ declare module "@stencil/core" {
             "button-sizes": LocalJSX.IntrinsicElements["button-sizes"] & JSXBase.HTMLAttributes<HTMLButtonSizesElement>;
             "button-styles": LocalJSX.IntrinsicElements["button-styles"] & JSXBase.HTMLAttributes<HTMLButtonStylesElement>;
             "button-templating": LocalJSX.IntrinsicElements["button-templating"] & JSXBase.HTMLAttributes<HTMLButtonTemplatingElement>;
+            "card-demo": LocalJSX.IntrinsicElements["card-demo"] & JSXBase.HTMLAttributes<HTMLCardDemoElement>;
+            "card-mobile": LocalJSX.IntrinsicElements["card-mobile"] & JSXBase.HTMLAttributes<HTMLCardMobileElement>;
             "checkbox-basic": LocalJSX.IntrinsicElements["checkbox-basic"] & JSXBase.HTMLAttributes<HTMLCheckboxBasicElement>;
             "checkbox-disabled": LocalJSX.IntrinsicElements["checkbox-disabled"] & JSXBase.HTMLAttributes<HTMLCheckboxDisabledElement>;
             "checkbox-dynamic": LocalJSX.IntrinsicElements["checkbox-dynamic"] & JSXBase.HTMLAttributes<HTMLCheckboxDynamicElement>;

@@ -15,6 +15,7 @@ import { defineCustomElement as defineAnyBadge } from '@anywhere-ui/core/dist/co
 import { defineCustomElement as defineAnyBadgeOverlay } from '@anywhere-ui/core/dist/components/any-badge-overlay.js';
 import { defineCustomElement as defineAnyBreadcrumb } from '@anywhere-ui/core/dist/components/any-breadcrumb.js';
 import { defineCustomElement as defineAnyButton } from '@anywhere-ui/core/dist/components/any-button.js';
+import { defineCustomElement as defineAnyCard } from '@anywhere-ui/core/dist/components/any-card.js';
 import { defineCustomElement as defineAnyCheckbox } from '@anywhere-ui/core/dist/components/any-checkbox.js';
 import { defineCustomElement as defineAnyChip } from '@anywhere-ui/core/dist/components/any-chip.js';
 import { defineCustomElement as defineAnyConfirmDialog } from '@anywhere-ui/core/dist/components/any-confirm-dialog.js';
@@ -342,6 +343,29 @@ export declare interface AnyButton extends Components.AnyButton {
    */
   aOnBlur: EventEmitter<AnyButtonCustomEvent<FocusEvent>>;
 }
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyCard,
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'header', 'pt', 'styleClass', 'subtitle', 'unstyled']
+})
+@Component({
+  selector: 'any-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'deviceMode', 'externalStyles', 'header', 'pt', 'styleClass', 'subtitle', 'unstyled'],
+})
+export class AnyCard {
+  protected el: HTMLAnyCardElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyCard extends Components.AnyCard {}
 
 
 @ProxyCmp({
