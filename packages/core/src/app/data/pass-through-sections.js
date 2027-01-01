@@ -215,6 +215,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "center", description: "Group in the middle" },
     { name: "end", description: "Group at the end" },
   ],
+  "any-splitter": [
+    { name: "root", description: "Element around the panels" },
+    { name: "panel", description: "Content area of a panel" },
+    { name: "gutter", description: "Gutter between two panels (role=separator)" },
+    { name: "gutterHandle", description: "Handle in the middle of a gutter" },
+  ],
   "any-card": [
     { name: "root", description: "Card element" },
     { name: "header", description: "Media area above the body" },

@@ -56,6 +56,7 @@ export const DEFAULT_TRANSLATIONS = {
   otpCharacter: "Character {0} of {1}",
   ratingStar: "{0} of {1} stars",
   toggle: "Toggle content",
+  resizePanel: "Resize panel {0}",
 };
 
 /**

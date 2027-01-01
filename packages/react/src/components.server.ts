@@ -57,6 +57,8 @@ import { AnyRippleEffect as AnyRippleEffectElement } from '@anywhere-ui/core/dis
 import { AnySelectButton as AnySelectButtonElement } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { AnySkeleton as AnySkeletonElement } from '@anywhere-ui/core/dist/components/any-skeleton.js';
 import { AnySlider as AnySliderElement } from '@anywhere-ui/core/dist/components/any-slider.js';
+import { AnySplitter as AnySplitterElement } from '@anywhere-ui/core/dist/components/any-splitter.js';
+import { AnySplitterPanel as AnySplitterPanelElement } from '@anywhere-ui/core/dist/components/any-splitter-panel.js';
 import { AnyTabPanel as AnyTabPanelElement } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { AnyTag as AnyTagElement } from '@anywhere-ui/core/dist/components/any-tag.js';
@@ -66,7 +68,7 @@ import { AnyToolbar as AnyToolbarElement } from '@anywhere-ui/core/dist/componen
 import { AnyTooltip as AnyTooltipElement } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyTreeTable as AnyTreeTableElement } from '@anywhere-ui/core/dist/components/any-tree-table.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, AnyFieldsetCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPanelCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, TreeTableToggleEvent, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableFilterEvent, AnyTreeTableCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, AnyFieldsetCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPanelCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, SplitterResizeEvent, AnySplitterCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, TreeTableToggleEvent, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableFilterEvent, AnyTreeTableCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export const serializeShadowRoot: SerializeShadowRootOptions = "declarative-shadow-dom";
@@ -1505,6 +1507,49 @@ export const AnySlider: StencilReactComponent<AnySliderElement, AnySliderEvents,
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnySlider as StencilReactComponent<AnySliderElement, AnySliderEvents, Components.AnySlider>,
+    serializeShadowRoot,
+});
+
+export type AnySplitterEvents = {
+  onAOnResizeStart: EventName<AnySplitterCustomEvent<SplitterResizeEvent>>,
+  onAOnResizeEnd: EventName<AnySplitterCustomEvent<SplitterResizeEvent>>
+};
+
+export const AnySplitter: StencilReactComponent<AnySplitterElement, AnySplitterEvents, Components.AnySplitter> = /*@__PURE__*/ createComponent<AnySplitterElement, AnySplitterEvents, Components.AnySplitter>({
+    tagName: 'any-splitter',
+    properties: {
+      layout: 'layout',
+      gutterSize: 'gutter-size',
+      step: 'step',
+      disabled: 'disabled',
+      stateKey: 'state-key',
+      stateStorage: 'state-storage',
+      mobileLayout: 'mobile-layout',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnySplitter as StencilReactComponent<AnySplitterElement, AnySplitterEvents, Components.AnySplitter>,
+    serializeShadowRoot,
+});
+
+export type AnySplitterPanelEvents = NonNullable<unknown>;
+
+export const AnySplitterPanel: StencilReactComponent<AnySplitterPanelElement, AnySplitterPanelEvents, Components.AnySplitterPanel> = /*@__PURE__*/ createComponent<AnySplitterPanelElement, AnySplitterPanelEvents, Components.AnySplitterPanel>({
+    tagName: 'any-splitter-panel',
+    properties: {
+      size: 'size',
+      minSize: 'min-size',
+      gutterAriaLabel: 'gutter-aria-label',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnySplitterPanel as StencilReactComponent<AnySplitterPanelElement, AnySplitterPanelEvents, Components.AnySplitterPanel>,
     serializeShadowRoot,
 });
 

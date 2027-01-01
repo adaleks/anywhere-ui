@@ -1,0 +1,86 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --splitterBg: Background of the panels.
+    * @prop --splitterColor: Color of the text in the panels.
+    * @prop --splitterBorder: Border around the splitter.
+    * @prop --splitterRadius: Corner radius of the splitter.
+    * @prop --splitterPanelPadding: Padding of the panels.
+    * @prop --splitterDivider: Line between panels stacked in mobile mode.
+    * @prop --splitterGutterBg: Background of the gutters.
+    * @prop --splitterGutterActiveBg: Background of a gutter under the pointer, with the focus or on the move.
+    * @prop --splitterHandleColor: Color of the handle in the middle of a gutter.
+    * @prop --splitterHandleActiveColor: Color of the handle of an active gutter.
+    */
+  --splitterBg: var(--any-content-bg, #ffffff);
+  --splitterColor: var(--any-text, #495057);
+  --splitterBorder: var(--any-border-width, 1px) solid var(--any-border, #dee2e6);
+  --splitterRadius: var(--any-radius-lg, 6px);
+  --splitterPanelPadding: 0;
+  --splitterDivider: var(--any-border-width, 1px) solid var(--any-border, #dee2e6);
+  // the text color without its alpha, so the gutter of a theme with a translucent text color stays opaque
+  --splitterGutterBg: color-mix(
+    in srgb,
+    rgb(from var(--any-text, #495057) r g b / 1) 8%,
+    var(--any-content-bg, #ffffff)
+  );
+  --splitterGutterActiveBg: var(--any-primary-500, #3b82f6);
+  --splitterHandleColor: var(--any-text-muted, #6c757d);
+  --splitterHandleActiveColor: color-mix(in srgb, var(--any-primary-contrast, #ffffff) 60%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+// a splitter without panels is left out
+[hidden] {
+  display: none !important;
+}
+
+// inside a panel the splitter fills it and the outer one draws the border
+:host(.any-splitter-nested) {
+  --splitterBorder: 0;
+  --splitterRadius: 0;
+
+  height: 100%;
+}
+
+// The root follows the height of the element; without one, `anyStyle` can set it.
+.any-splitter {
+  display: flex;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: var(--splitterBorder);
+  border-radius: var(--splitterRadius);
+  background: var(--splitterBg);
+  color: var(--splitterColor);
+}
+
+// panels below each other share a height, so there has to be one
+.any-splitter-vertical {
+  flex-direction: column;
+  height: 16rem;
+}
+
+// stacked panels have their own heights: an element with a fixed height scrolls
+.any-splitter-stacked {
+  flex-direction: column;
+  overflow: auto;
+}
+
+// Unstyled: the shared reset removes the border, the background and the radius; the
+// panels keep their sizes and the gutters their place.
+:host(.any-unstyled) {
+  --splitterPanelPadding: 0;
+  --splitterDivider: 0;
+}

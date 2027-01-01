@@ -56,6 +56,8 @@ import { AnyRippleEffect as AnyRippleEffectElement, defineCustomElement as defin
 import { AnySelectButton as AnySelectButtonElement, defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { AnySkeleton as AnySkeletonElement, defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
 import { AnySlider as AnySliderElement, defineCustomElement as defineAnySlider } from '@anywhere-ui/core/dist/components/any-slider.js';
+import { AnySplitter as AnySplitterElement, defineCustomElement as defineAnySplitter } from '@anywhere-ui/core/dist/components/any-splitter.js';
+import { AnySplitterPanel as AnySplitterPanelElement, defineCustomElement as defineAnySplitterPanel } from '@anywhere-ui/core/dist/components/any-splitter-panel.js';
 import { AnyTabPanel as AnyTabPanelElement, defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { AnyTag as AnyTagElement, defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
@@ -66,7 +68,7 @@ import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyToolti
 import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyTreeTable as AnyTreeTableElement, defineCustomElement as defineAnyTreeTable } from '@anywhere-ui/core/dist/components/any-tree-table.js';
 import { AnyVirtualScroller as AnyVirtualScrollerElement, defineCustomElement as defineAnyVirtualScroller } from '@anywhere-ui/core/dist/components/any-virtual-scroller.js';
-import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, AnyFieldsetCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPanelCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, TreeTableToggleEvent, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableFilterEvent, AnyTreeTableCustomEvent, VirtualScrollerScrollProgressEvent, VirtualScrollerRangeEvent, VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
+import type { AnyAccordionPanelCustomEvent, AnyAutocompleteCustomEvent, AvatarImageErrorEvent, AnyAvatarCustomEvent, MenuItemCommandEvent, AnyBreadcrumbCustomEvent, AnyButtonCustomEvent, CheckboxChangeEvent, AnyCheckboxCustomEvent, ChipRemoveEvent, AnyChipCustomEvent, AnyConfirmDialogCustomEvent, AnyContextmenuCustomEvent, DataTableSortEvent, DataTableSelectionEvent, DataTableSelectionClearEvent, DataTableFilterEvent, DataTableColumnVisibilityEvent, DataTableLazyLoadEvent, DataTableState, DataTableRowEvent, DataTableRowContextMenuEvent, DataTableCellSelectionEvent, DataTableRowToggleEvent, DataTableRowGroupToggleEvent, DataTableRowReorderEvent, DataTableColumnResizeEvent, DataTableColumnReorderEvent, DataTableEditEvent, DataTableEditCompleteEvent, DataTableVirtualRangeEvent, AnyDataTableCustomEvent, AnyDatePickerCustomEvent, AnyDialogCustomEvent, AnyDrawerCustomEvent, DropdownChangeEvent, DropdownPanelEvent, AnyDropdownCustomEvent, AnyFieldsetCustomEvent, InputMaskCompleteEvent, AnyInputMaskCustomEvent, InputNumberInputEvent, InputNumberChangeEvent, AnyInputNumberCustomEvent, InputOtpCompleteEvent, AnyInputOtpCustomEvent, InputSwitchChangeEvent, AnyInputSwitchCustomEvent, AnyInputTextCustomEvent, TextareaResizeEvent, TextareaChangeEventDetail, AnyInputTextareaCustomEvent, SelectChangeEventDetail, AnyListboxCustomEvent, AnyMenuCustomEvent, AnyMenubarCustomEvent, MessageCloseEvent, AnyMessageCustomEvent, MultiSelectChangeEvent, MultiSelectPanelEvent, AnyMultiselectCustomEvent, OverlayAnimationDetail, OverlayDismissReason, AnyOverlayCustomEvent, PaginatorPageChangeEvent, AnyPaginatorCustomEvent, AnyPanelCustomEvent, AnyPasswordCustomEvent, AnyPopoverCustomEvent, AnyRadioButtonCustomEvent, RadioGroupChangeEventDetail, AnyRadioGroupCustomEvent, AnyRatingCustomEvent, SelectButtonChangeEvent, AnySelectButtonCustomEvent, SliderChangeEvent, AnySliderCustomEvent, SplitterResizeEvent, AnySplitterCustomEvent, TabViewChangeEvent, AnyTabViewCustomEvent, ToggleButtonChangeEvent, AnyToggleButtonCustomEvent, AnyTooltipCustomEvent, TreeNode, AnyTreeCustomEvent, TreeTableToggleEvent, TreeTableSelectionEvent, TreeTableSortEvent, TreeTableFilterEvent, AnyTreeTableCustomEvent, VirtualScrollerScrollProgressEvent, VirtualScrollerRangeEvent, VirtualScrollerClusterWillChangeEvent, VirtualScrollerItemClickEvent, AnyVirtualScrollerCustomEvent } from '@anywhere-ui/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type AnyAccordionEvents = NonNullable<unknown>;
@@ -891,6 +893,34 @@ export const AnySlider: StencilReactComponent<AnySliderElement, AnySliderEvents,
       onAOnBlur: 'aOnBlur'
     } as AnySliderEvents,
     defineCustomElement: defineAnySlider,
+});
+
+export type AnySplitterEvents = {
+  onAOnResizeStart: EventName<AnySplitterCustomEvent<SplitterResizeEvent>>,
+  onAOnResizeEnd: EventName<AnySplitterCustomEvent<SplitterResizeEvent>>
+};
+
+export const AnySplitter: StencilReactComponent<AnySplitterElement, AnySplitterEvents, Components.AnySplitter> = /*@__PURE__*/ createComponent<AnySplitterElement, AnySplitterEvents, Components.AnySplitter>({
+    tagName: 'any-splitter',
+    elementClass: AnySplitterElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {
+      onAOnResizeStart: 'aOnResizeStart',
+      onAOnResizeEnd: 'aOnResizeEnd'
+    } as AnySplitterEvents,
+    defineCustomElement: defineAnySplitter,
+});
+
+export type AnySplitterPanelEvents = NonNullable<unknown>;
+
+export const AnySplitterPanel: StencilReactComponent<AnySplitterPanelElement, AnySplitterPanelEvents, Components.AnySplitterPanel> = /*@__PURE__*/ createComponent<AnySplitterPanelElement, AnySplitterPanelEvents, Components.AnySplitterPanel>({
+    tagName: 'any-splitter-panel',
+    elementClass: AnySplitterPanelElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnySplitterPanelEvents,
+    defineCustomElement: defineAnySplitterPanel,
 });
 
 export type AnyTabPanelEvents = NonNullable<unknown>;

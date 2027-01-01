@@ -26,6 +26,8 @@ import {
   AnyPanel,
   AnyFieldset,
   AnyToolbar,
+  AnySplitter,
+  AnySplitterPanel,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -88,6 +90,8 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
     AnyPanel,
     AnyFieldset,
     AnyToolbar,
+    AnySplitter,
+    AnySplitterPanel,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -139,6 +143,10 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
           <any-button slot="start" label="New"></any-button>
           <any-button slot="end" label="Share"></any-button>
         </any-toolbar>
+        <any-splitter>
+          <any-splitter-panel [size]="30" [minSize]="20">Files</any-splitter-panel>
+          <any-splitter-panel>Preview</any-splitter-panel>
+        </any-splitter>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">
           <any-radio-button value="s" label="Small"></any-radio-button>

@@ -28,6 +28,8 @@ import {
   AnyPanel,
   AnyFieldset,
   AnyToolbar,
+  AnySplitter,
+  AnySplitterPanel,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -101,6 +103,10 @@ const name = ref("Ada");
         <AnyButton slot="start" label="New" />
         <AnyButton slot="end" label="Share" />
       </AnyToolbar>
+      <AnySplitter>
+        <AnySplitterPanel :size="30" :min-size="20">Files</AnySplitterPanel>
+        <AnySplitterPanel>Preview</AnySplitterPanel>
+      </AnySplitter>
       <AnySkeleton width="10rem" height="1rem" />
       <AnyRadioGroup name="size" value="m">
         <AnyRadioButton value="s" label="Small" />

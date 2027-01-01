@@ -25,7 +25,7 @@ npm install @anywhere-ui/core
 ## Features
 
 - Small, lazily loaded Web Components with no framework runtime
-- 50 production components: forms, AutoComplete, Password, InputMask, InputOtp, Rating, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, Card, Panel, Fieldset, Toolbar, ProgressSpinner, DatePicker, DataTable, TreeTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
+- 51 production components: forms, AutoComplete, Password, InputMask, InputOtp, Rating, SelectButton, ToggleButton, Slider, Tag, Chip, Avatar, Divider, Card, Panel, Fieldset, Toolbar, Splitter, ProgressSpinner, DatePicker, DataTable, TreeTable, Tree, Accordion, TabView, overlays, navigation, Message and Toast
 - Mobile mode for every component: bottom and action sheets, stacked DataTable cards, full-screen search,
   touch targets and safe areas
 - Server-side rendering with Declarative Shadow DOM (`@anywhere-ui/core/hydrate`)
@@ -291,6 +291,7 @@ setupConfig({
     otpCharacter: "Znak {0} od {1}", // InputOtp: a cell's accessible label
     ratingStar: "{0} od {1} zvezdica", // Rating: a star's accessible label
     toggle: "Prikaži ili sakrij sadržaj", // Panel: the toggle button's label without a title
+    resizePanel: "Promeni veličinu panela {0}", // Splitter: a gutter's accessible label
   },
 });
 ```

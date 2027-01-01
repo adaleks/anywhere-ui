@@ -9304,6 +9304,246 @@ export const COMPONENT_API = {
       "valueChange"
     ]
   },
+  "any-splitter": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "gutterSize",
+        "type": "number",
+        "default": "4",
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "layout",
+        "type": "\"horizontal\" | \"vertical\"",
+        "default": "\"horizontal\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "mobileLayout",
+        "type": "\"split\" | \"stack\"",
+        "default": "\"stack\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnySplitterPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnySplitterPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "stateKey",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "stateStorage",
+        "type": "\"local\" | \"session\"",
+        "default": "\"local\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "5",
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": [
+      "aOnResizeEnd",
+      "aOnResizeStart"
+    ]
+  },
+  "any-splitter-panel": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "gutterAriaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "minSize",
+        "type": "number",
+        "default": "0",
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnySplitterPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnySplitterPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "number"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": []
+  },
   "any-tab-panel": {
     "props": [
       {
@@ -11027,6 +11267,16 @@ export const COMPONENT_META = {
     "category": "Panel",
     "icon": "fa-solid:tools",
     "description": "A bar of actions with start, center and end groups, arrow-key navigation and a layout that wraps or scrolls.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.2.0"
+    }
+  },
+  "splitter": {
+    "name": "Splitter",
+    "category": "Panel",
+    "icon": "fa-solid:columns",
+    "description": "Resizable panels with draggable, keyboard-operable gutters, minimum sizes, nesting and saved sizes.",
     "mobile": {
       "status": "supported",
       "milestone": "1.2.0"

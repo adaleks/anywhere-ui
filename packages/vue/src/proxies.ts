@@ -50,6 +50,8 @@ import { defineCustomElement as defineAnyRippleEffect } from '@anywhere-ui/core/
 import { defineCustomElement as defineAnySelectButton } from '@anywhere-ui/core/dist/components/any-select-button.js';
 import { defineCustomElement as defineAnySkeleton } from '@anywhere-ui/core/dist/components/any-skeleton.js';
 import { defineCustomElement as defineAnySlider } from '@anywhere-ui/core/dist/components/any-slider.js';
+import { defineCustomElement as defineAnySplitter } from '@anywhere-ui/core/dist/components/any-splitter.js';
+import { defineCustomElement as defineAnySplitterPanel } from '@anywhere-ui/core/dist/components/any-splitter-panel.js';
 import { defineCustomElement as defineAnyTabPanel } from '@anywhere-ui/core/dist/components/any-tab-panel.js';
 import { defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/components/any-tab-view.js';
 import { defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
@@ -1388,6 +1390,42 @@ export const AnySlider: StencilVueComponent<JSX.AnySlider, JSX.AnySlider["value"
   'aOnBlur'
 ],
 'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['valueFormat', 'anyStyle', 'pt', 'externalStyles'] });
+
+
+export const AnySplitter: StencilVueComponent<JSX.AnySplitter> = /*@__PURE__*/ defineContainer<JSX.AnySplitter>('any-splitter', defineAnySplitter, [
+  'layout',
+  'gutterSize',
+  'step',
+  'disabled',
+  'stateKey',
+  'stateStorage',
+  'mobileLayout',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'aOnResizeStart',
+  'aOnResizeEnd'
+], [
+  'aOnResizeStart',
+  'aOnResizeEnd'
+], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
+
+
+export const AnySplitterPanel: StencilVueComponent<JSX.AnySplitterPanel> = /*@__PURE__*/ defineContainer<JSX.AnySplitterPanel>('any-splitter-panel', defineAnySplitterPanel, [
+  'size',
+  'minSize',
+  'gutterAriaLabel',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode',
+  'placement'
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles', 'placement'] });
 
 
 export const AnyTabPanel: StencilVueComponent<JSX.AnyTabPanel> = /*@__PURE__*/ defineContainer<JSX.AnyTabPanel>('any-tab-panel', defineAnyTabPanel, [

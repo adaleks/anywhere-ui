@@ -48,6 +48,8 @@ export const DIRECTIVES = [
   d.AnySelectButton,
   d.AnySkeleton,
   d.AnySlider,
+  d.AnySplitter,
+  d.AnySplitterPanel,
   d.AnyTabPanel,
   d.AnyTabView,
   d.AnyTag,

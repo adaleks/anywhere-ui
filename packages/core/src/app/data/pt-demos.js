@@ -229,6 +229,9 @@ export const PT_DEMOS = {
   "any-toolbar": {
     html: `<any-toolbar aria-label="Files" style="max-width: 32rem"><any-button slot="start" label="New"></any-button><any-button slot="start" label="Open" style-class="any-button-outlined"></any-button><span slot="center">Report</span><any-button slot="end" label="Share"></any-button></any-toolbar>`,
   },
+  "any-splitter": {
+    html: `<any-splitter style="max-width: 32rem; height: 10rem; --splitterPanelPadding: 1rem"><any-splitter-panel size="35" min-size="20">Folders</any-splitter-panel><any-splitter-panel min-size="30">Messages</any-splitter-panel></any-splitter>`,
+  },
   "any-fieldset": {
     html: `<any-fieldset legend="Shipping address" toggleable style="max-width: 22rem"><any-input-text label="City" placeholder="Belgrade"></any-input-text></any-fieldset>`,
   },

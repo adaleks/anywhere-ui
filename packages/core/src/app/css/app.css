@@ -1981,6 +1981,46 @@ input-number-vertical .full-card > any-input-number {
   color: #e11d48;
 }
 
+.splitter-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.splitter-demo {
+  --splitterPanelPadding: 1rem;
+  min-height: 14rem;
+}
+
+.splitter-demo-tall {
+  height: 18rem;
+}
+
+.splitter-demo-stack > any-button {
+  align-self: center;
+}
+
+.splitter-demo-stack ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.splitter-demo-stack li {
+  padding: 0.25rem 0;
+}
+
+.splitter-demo-stack p {
+  margin: 0;
+}
+
+.splitter-demo-stack .splitter-demo-state {
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 .toolbar-demo-stack {
   display: flex;
   flex-direction: column;

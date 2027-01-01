@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T14:26:45",
+  "timestamp": "2027-01-01T21:55:16",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -36246,6 +36246,930 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/splitter/splitter.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-splitter",
+      "readme": "# any-splitter-panel\n\n\n",
+      "docs": "Splitter divides its space between `any-splitter-panel` children, side by\nside or (`layout=\"vertical\"`) one below the other, with a gutter between\nevery two that resizes them. A gutter moves only its two neighbors and\nstops at their `minSize`.\n\nEvery gutter is a focusable `role=\"separator\"` with the size of the panel\nbefore it as its value: the arrow keys move it by `step` percent, Home and\nEnd to its limits. With `stateKey` the sizes are kept in `localStorage` or\n`sessionStorage` and restored on the next visit. A vertical splitter needs\nroom to divide: it is 16rem high unless the element gets a height. A splitter\ninside a panel fills it, without a border of its own.\n\nIn mobile mode (`deviceMode`) panels that are side by side are stacked below\neach other at their own height (`mobileLayout=\"stack\"`), or stay side by\nside with `mobileLayout=\"split\"`; the gutters are thicker and reach the touch\ntarget.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- `any-splitter-panel` elements."
+        },
+        {
+          "name": "part",
+          "text": "root - The element around the panels."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the splitter.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` stacks panels that are side by side (see\n`mobileLayout`) and gives the gutters a touch target, `desktop` is the\nregular splitter and `auto` follows the viewport and touch input. Inherits\nthe closest ancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "disabled",
+          "reflectToAttr": false,
+          "docs": "Fixes the sizes: the gutters cannot be dragged or focused.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "gutterSize",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "gutter-size",
+          "reflectToAttr": false,
+          "docs": "Thickness of the gutters in pixels. In mobile mode they are at least 12 pixels thick.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "4"
+            }
+          ],
+          "default": "4",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "layout",
+          "type": "\"horizontal\" | \"vertical\"",
+          "complexType": {
+            "original": "SplitterLayout",
+            "resolved": "\"horizontal\" | \"vertical\"",
+            "references": {
+              "SplitterLayout": {
+                "location": "import",
+                "path": "./splitter-layout",
+                "id": "src/components/splitter/splitter-layout.ts::SplitterLayout",
+                "referenceLocation": "SplitterLayout"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "layout",
+          "reflectToAttr": false,
+          "docs": "Panels side by side (`horizontal`) or one below the other (`vertical`).",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"horizontal\""
+            }
+          ],
+          "default": "\"horizontal\"",
+          "values": [
+            {
+              "value": "horizontal",
+              "type": "string"
+            },
+            {
+              "value": "vertical",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "mobileLayout",
+          "type": "\"split\" | \"stack\"",
+          "complexType": {
+            "original": "SplitterMobileLayout",
+            "resolved": "\"split\" | \"stack\"",
+            "references": {
+              "SplitterMobileLayout": {
+                "location": "import",
+                "path": "./splitter-layout",
+                "id": "src/components/splitter/splitter-layout.ts::SplitterMobileLayout",
+                "referenceLocation": "SplitterMobileLayout"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "mobile-layout",
+          "reflectToAttr": false,
+          "docs": "What panels that are side by side do in mobile mode: `stack` puts them\nbelow each other at their own height, without gutters, `split` keeps them\nside by side. A vertical splitter keeps its gutters either way.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"stack\""
+            }
+          ],
+          "default": "\"stack\"",
+          "values": [
+            {
+              "value": "split",
+              "type": "string"
+            },
+            {
+              "value": "stack",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnySplitterPassThroughOptions",
+          "complexType": {
+            "original": "AnySplitterPassThroughOptions",
+            "resolved": "AnySplitterPassThroughOptions",
+            "references": {
+              "AnySplitterPassThroughOptions": {
+                "location": "import",
+                "path": "./splitter-pt",
+                "id": "src/components/splitter/splitter-pt.ts::AnySplitterPassThroughOptions",
+                "referenceLocation": "AnySplitterPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the splitter sections. The panel sections\n(`panel`, `gutter`, `gutterHandle`) apply to every panel without its own\n`pt`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnySplitterPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "stateKey",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "state-key",
+          "reflectToAttr": false,
+          "docs": "Saves the sizes under this key in `stateStorage` after every resize and\nrestores them on load. Saved sizes win over the panels' `size` until\n`resetSizes()` forgets them.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "stateStorage",
+          "type": "\"local\" | \"session\"",
+          "complexType": {
+            "original": "\"local\" | \"session\"",
+            "resolved": "\"local\" | \"session\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "state-storage",
+          "reflectToAttr": false,
+          "docs": "Where `stateKey` keeps the sizes: `localStorage` or `sessionStorage`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"local\""
+            }
+          ],
+          "default": "\"local\"",
+          "values": [
+            {
+              "value": "local",
+              "type": "string"
+            },
+            {
+              "value": "session",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "step",
+          "reflectToAttr": false,
+          "docs": "How many percent an arrow key moves a gutter.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "5"
+            }
+          ],
+          "default": "5",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the splitter.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles of the splitter and its panels. Falls back to\nthe global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [
+        {
+          "name": "resetSizes",
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "complexType": {
+            "signature": "() => Promise<void>",
+            "parameters": [],
+            "references": {
+              "Promise": {
+                "location": "global",
+                "id": "global::Promise"
+              }
+            },
+            "return": "Promise<void>"
+          },
+          "signature": "resetSizes() => Promise<void>",
+          "parameters": [],
+          "docs": "Puts the panels back to their start sizes and forgets the sizes saved under `stateKey`.",
+          "docsTags": []
+        }
+      ],
+      "events": [
+        {
+          "event": "aOnResizeEnd",
+          "detail": "SplitterResizeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "SplitterResizeEvent",
+            "resolved": "SplitterResizeEvent",
+            "references": {
+              "SplitterResizeEvent": {
+                "location": "import",
+                "path": "./splitter-layout",
+                "id": "src/components/splitter/splitter-layout.ts::SplitterResizeEvent",
+                "referenceLocation": "SplitterResizeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a gutter stops, with the new sizes.",
+          "docsTags": []
+        },
+        {
+          "event": "aOnResizeStart",
+          "detail": "SplitterResizeEvent",
+          "bubbles": true,
+          "complexType": {
+            "original": "SplitterResizeEvent",
+            "resolved": "SplitterResizeEvent",
+            "references": {
+              "SplitterResizeEvent": {
+                "location": "import",
+                "path": "./splitter-layout",
+                "id": "src/components/splitter/splitter-layout.ts::SplitterResizeEvent",
+                "referenceLocation": "SplitterResizeEvent"
+              }
+            }
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Emitted when a gutter starts to move, by a pointer or a key, with the sizes before the move.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--splitterBg",
+          "annotation": "prop",
+          "docs": "Background of the panels."
+        },
+        {
+          "name": "--splitterBorder",
+          "annotation": "prop",
+          "docs": "Border around the splitter."
+        },
+        {
+          "name": "--splitterColor",
+          "annotation": "prop",
+          "docs": "Color of the text in the panels."
+        },
+        {
+          "name": "--splitterDivider",
+          "annotation": "prop",
+          "docs": "Line between panels stacked in mobile mode."
+        },
+        {
+          "name": "--splitterGutterActiveBg",
+          "annotation": "prop",
+          "docs": "Background of a gutter under the pointer, with the focus or on the move."
+        },
+        {
+          "name": "--splitterGutterBg",
+          "annotation": "prop",
+          "docs": "Background of the gutters."
+        },
+        {
+          "name": "--splitterHandleActiveColor",
+          "annotation": "prop",
+          "docs": "Color of the handle of an active gutter."
+        },
+        {
+          "name": "--splitterHandleColor",
+          "annotation": "prop",
+          "docs": "Color of the handle in the middle of a gutter."
+        },
+        {
+          "name": "--splitterPanelPadding",
+          "annotation": "prop",
+          "docs": "Padding of the panels."
+        },
+        {
+          "name": "--splitterRadius",
+          "annotation": "prop",
+          "docs": "Corner radius of the splitter."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "`any-splitter-panel` elements."
+        }
+      ],
+      "parts": [
+        {
+          "name": "root",
+          "docs": "The element around the panels."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/splitter/splitter-panel.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-splitter-panel",
+      "readme": "# any-splitter-panel\n\n\n",
+      "docs": "A panel of `any-splitter`: its content, which scrolls when it is larger than\nthe panel, and the gutter to the next panel. Without its own `pt`,\n`unstyled` or `deviceMode` it uses the splitter's.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "- The panel content."
+        },
+        {
+          "name": "part",
+          "text": "panel - The content area."
+        },
+        {
+          "name": "part",
+          "text": "gutter - The gutter after the panel (`role=\"separator\"`); the last panel has none."
+        },
+        {
+          "name": "part",
+          "text": "gutterHandle - The handle in the middle of the gutter."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the content area.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Desktop or mobile presentation of the gutter and the components inside.\nInherits the splitter's `deviceMode`, then the global `deviceMode` config;\nthe splitter's mode decides whether the panels are stacked.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "gutterAriaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "gutter-aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the gutter after the panel, such as \"Resize the file\nlist\". Defaults to the `resizePanel` translation with the panel's position.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "min-size",
+          "reflectToAttr": false,
+          "docs": "The smallest size in percent a gutter can give the panel.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "0"
+            }
+          ],
+          "default": "0",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnySplitterPassThroughOptions",
+          "complexType": {
+            "original": "AnySplitterPassThroughOptions",
+            "resolved": "AnySplitterPassThroughOptions",
+            "references": {
+              "AnySplitterPassThroughOptions": {
+                "location": "import",
+                "path": "./splitter-pt",
+                "id": "src/components/splitter/splitter-pt.ts::AnySplitterPassThroughOptions",
+                "referenceLocation": "AnySplitterPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the panel sections. Falls back to the splitter's `pt`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnySplitterPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "complexType": {
+            "original": "number",
+            "resolved": "number",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "size",
+          "reflectToAttr": false,
+          "docs": "Start size in percent. Panels without one share the room the others\nleave. Resizing does not change it; setting a new size applies it.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "number"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the content area.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the splitter's `unstyled`, then\nthe global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The panel content."
+        }
+      ],
+      "parts": [
+        {
+          "name": "gutter",
+          "docs": "The gutter after the panel (`role=\"separator\"`); the last panel has none."
+        },
+        {
+          "name": "gutterHandle",
+          "docs": "The handle in the middle of the gutter."
+        },
+        {
+          "name": "panel",
+          "docs": "The content area."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/tab-panel/tab-panel.tsx",
       "encapsulation": "shadow",
       "tag": "any-tab-panel",
@@ -55602,6 +56526,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/splitter/splitter-demo/splitter-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "splitter-demo",
+      "readme": "# splitter-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/splitter/splitter-mobile/splitter-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "splitter-mobile",
+      "readme": "# splitter-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/tab-view/tab-view-basic/tab-view-basic.tsx",
       "encapsulation": "scoped",
       "tag": "tab-view-basic",
@@ -57861,6 +58919,31 @@
       "declaration": "export interface AnySkeletonPassThroughOptions extends PTOptions {\n  root?: PTSection;\n  shape?: PTSection;\n}",
       "docstring": "",
       "path": "src/components/skeleton/skeleton-pt.ts"
+    },
+    "src/components/splitter/splitter-pt.ts::AnySplitterPassThroughOptions": {
+      "declaration": "export interface AnySplitterPassThroughOptions extends PTOptions {\n  /** The element around the panels. */\n  root?: PTSection;\n  /** The content area of a panel. */\n  panel?: PTSection;\n  /** The gutter after a panel (`role=\"separator\"`). */\n  gutter?: PTSection;\n  /** The handle drawn in the middle of a gutter. */\n  gutterHandle?: PTSection;\n}",
+      "docstring": "Pass Through options for the splitter and its panels. The panel sections set\non the splitter apply to every panel without its own `pt`.",
+      "path": "src/components/splitter/splitter-pt.ts"
+    },
+    "src/components/splitter/splitter-layout.ts::SplitterPlacement": {
+      "declaration": "export interface SplitterPlacement {\n  /** Size of the panel in percent. */\n  size: number;\n  /** The smallest size the gutter after the panel can give it. */\n  min: number;\n  /** The largest size the gutter after the panel can give it. */\n  max: number;\n  /** The last panel has no gutter. */\n  last: boolean;\n  /** Layout of the splitter. */\n  layout: SplitterLayout;\n  /** The panels are below each other at their own height, without gutters. */\n  stacked: boolean;\n  /** Thickness of the gutters in pixels. */\n  thickness: number;\n  /** The gutters cannot be moved. */\n  disabled: boolean;\n  /** The gutter after the panel is being dragged. */\n  active: boolean;\n  /** The splitter's `pt`, for a panel without its own. */\n  pt: AnySplitterPassThroughOptions | null;\n  /** The splitter's `unstyled`, for a panel without its own. */\n  unstyled: boolean | undefined;\n  /** Tells the splitter that the panel's `size` or `minSize` changed. */\n  changed?: () => void;\n}",
+      "docstring": "Where a panel stands in its splitter. The splitter hands it to every panel.",
+      "path": "src/components/splitter/splitter-layout.ts"
+    },
+    "src/components/splitter/splitter-layout.ts::SplitterLayout": {
+      "declaration": "export type SplitterLayout = \"horizontal\" | \"vertical\";",
+      "docstring": "",
+      "path": "src/components/splitter/splitter-layout.ts"
+    },
+    "src/components/splitter/splitter-layout.ts::SplitterMobileLayout": {
+      "declaration": "export type SplitterMobileLayout = \"stack\" | \"split\";",
+      "docstring": "",
+      "path": "src/components/splitter/splitter-layout.ts"
+    },
+    "src/components/splitter/splitter-layout.ts::SplitterResizeEvent": {
+      "declaration": "export interface SplitterResizeEvent {\n  /** Index of the gutter: gutter 0 is between the first and the second panel. */\n  index: number;\n  /** The size of every panel in percent; together they are 100. */\n  sizes: number[];\n  /** The pointer or keyboard event behind the resize, `null` when the splitter ended it itself. */\n  originalEvent: Event | null;\n}",
+      "docstring": "Detail of `aOnResizeStart` and `aOnResizeEnd`.",
+      "path": "src/components/splitter/splitter-layout.ts"
     },
     "src/components/tag/tag-pt.ts::AnyTagPassThroughOptions": {
       "declaration": "export interface AnyTagPassThroughOptions extends PTOptions {\n  /** The tag element. */\n  root?: PTSection;\n  /** The icon. */\n  icon?: PTSection;\n  /** The value or the slotted content. */\n  label?: PTSection;\n}",

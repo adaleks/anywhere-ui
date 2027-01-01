@@ -38,6 +38,8 @@ export const COMPONENT_EVENTS: readonly string[] = [
   "aOnReject",
   "aOnRemove",
   "aOnResize",
+  "aOnResizeEnd",
+  "aOnResizeStart",
   "aOnRowClick",
   "aOnRowContextMenu",
   "aOnRowDblClick",

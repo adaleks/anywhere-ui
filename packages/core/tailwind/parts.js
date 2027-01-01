@@ -42,6 +42,8 @@ module.exports = [
   "footerContent",
   "group",
   "groups",
+  "gutter",
+  "gutterHandle",
   "handle",
   "header",
   "headerCell",
