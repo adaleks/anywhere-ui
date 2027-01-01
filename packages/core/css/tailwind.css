@@ -13,7 +13,10 @@
  * - surfaces, text and borders: --color-surface-0 ... 950 (white and slate
  *   unless the app sets them);
  * - errors: --color-red-600 (400 in dark);
- * - --radius-md and --font-sans;
+ * - --radius-md (containers --radius-xl), --font-sans, --text-base and
+ *   --font-weight-semibold (titles);
+ * - elevation: --shadow-sm (cards), --shadow-lg (dropdown panels, menus) and
+ *   --shadow-xl (dialogs);
  * - dark: the app's `dark` variant (prefers-color-scheme unless the app
  *   redefines it, for example `@custom-variant dark (&:where(.dark, .dark *));`).
  *
@@ -89,6 +92,18 @@
   --any-error: var(--color-red-600);
   --any-radius: var(--radius-md);
   --any-font-family: var(--font-sans);
+  /* shape, density and elevation (#459) */
+  --any-radius-lg: var(--radius-xl);
+  --any-field-radius: var(--radius-md);
+  --any-density: 1;
+  --any-border-width: 1px;
+  --any-field-border-width: 1px;
+  --any-font-size: var(--text-base);
+  --any-font-family-heading: var(--font-sans);
+  --any-font-weight-heading: var(--font-weight-semibold);
+  --any-shadow-1: var(--shadow-sm);
+  --any-shadow-2: var(--shadow-lg);
+  --any-shadow-3: var(--shadow-xl);
   color-scheme: light;
 
   /* dark: the scales turn around, so 500 stays the brand color and hover (600)

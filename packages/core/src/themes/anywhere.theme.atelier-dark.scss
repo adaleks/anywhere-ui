@@ -1,0 +1,60 @@
+// Atelier dark (#459): elegant minimal: airy spacing, underlined fields, a serif for titles and barely there elevation.
+// Only seeds and structural choices; the component tokens follow them through
+// any-theme-components() (anywhere.theme-kit.scss).
+:root[theme="anywhere-atelier-dark"],
+:root[data-theme="anywhere-atelier-dark"] {
+  color-scheme: dark;
+
+  // color
+  --any-primary-500: #d9a86c;
+  --any-primary-600: #e5bf8f;
+  --any-primary-700: #f0d6b3;
+  --any-primary-contrast: #1b1408;
+  --any-surface-0: #12100d;
+  --any-surface-50: #1a1713;
+  --any-surface-100: #231f1a;
+  --any-surface-200: #2f2a23;
+  --any-surface-300: #3d372e;
+  --any-surface-400: #5a5246;
+  --any-surface-500: #8c7f6e;
+  --any-surface-600: #a89c8b;
+  --any-surface-700: #d8cfc2;
+  --any-surface-800: #ece5da;
+  --any-surface-900: #f6f1e9;
+  --any-surface-950: #fffdfa;
+  --any-content-bg: #1a1713;
+  --any-text: #d8cfc2;
+  --any-text-emphasis: #f6f1e9;
+  --any-text-muted: #a89c8b;
+  --any-border: #2f2a23;
+  --any-field-bg: #1a1713;
+  --any-field-border: #8c7f6e;
+  // selection and focus follow the primary seed, so a custom primary reaches them
+  --any-highlight-bg: color-mix(in srgb, var(--any-primary-500) 20%, var(--any-content-bg));
+  --any-highlight-text: color-mix(in srgb, var(--any-primary-500) 45%, var(--any-text-emphasis));
+  --any-focus-color: var(--any-primary-500);
+  --any-error: #f28b82;
+  // the page behind the content
+  --surface-ground: #12100d;
+  --surface-b: #12100d;
+
+  // shape, density and type
+  --any-radius: 2px;
+  --any-radius-lg: 4px;
+  --any-density: 1.15;
+  --any-border-width: 1px;
+  --any-field-border-width: 0 0 1px;
+  --any-field-radius: 0;
+  --any-font-size: 1rem;
+  --any-font-weight-heading: 500;
+  --any-font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --any-font-family-heading: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  // elevation: raised, anchored overlays, modal surfaces
+  --any-shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+  --any-shadow-2: 0 14px 36px -10px rgb(0 0 0 / 60%);
+  --any-shadow-3: 0 32px 64px -16px rgb(0 0 0 / 70%);
+  --focusShadow: 0 0 0 2px var(--any-focus-color);
+
+  @include any-theme-components(dark);
+}

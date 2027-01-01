@@ -33,6 +33,28 @@
   --any-highlight-text: var(--any-primary-contrast);
   --any-focus-color: hsl(from var(--any-primary-500) h s calc(l + 30));
 
+  // Shape, density and type (#459). The defaults keep the look of a theme that does
+  // not set them; a theme or an app sets them on :root like the other seeds.
+  // A spacing multiplier: 0.8 compact, 1 normal, 1.2 comfortable. It scales the padding
+  // of fields, buttons, list items, menus, tables, trees and containers.
+  --any-density: 1;
+  // Border width of containers, dividers and fields.
+  --any-border-width: 1px;
+  // Border width of fields: "0 0 1px" draws underlined fields.
+  --any-field-border-width: var(--any-border-width);
+  // Corner radius of fields (inputs, selects, pickers); 0 with underlined fields.
+  --any-field-radius: var(--any-radius);
+  // Corner radius of containers: cards, panels, dialogs, overlays and toolbars.
+  --any-radius-lg: calc(var(--any-radius) * 2);
+  // Base font size and the font of titles, legends and headers.
+  --any-font-size: 1rem;
+  --any-font-family-heading: var(--any-font-family);
+  // Optional, so they are not declared here: without them every component keeps its own.
+  //   --any-font-weight-heading  weight of titles, legends and headers (600 or 700 now);
+  //   --any-shadow-1             raised surfaces: cards, raised buttons;
+  //   --any-shadow-2             anchored overlays: dropdown panels, menus, popovers, tooltips;
+  //   --any-shadow-3             modal surfaces: dialogs, drawers, toasts.
+
   // ---------------------------------------------------------------- older names
   // Kept working: they read the seeds, so components and apps that use them follow.
   --primaryColor: var(--any-primary-500);
@@ -48,6 +70,7 @@
   --borderRadius: var(--any-radius);
   --border-radius: var(--any-radius);
   --fontFamily: var(--any-font-family);
+  --fontSize: var(--any-font-size);
   --font-family: var(--any-font-family);
   --errorColor: var(--any-error);
   --surface-border: var(--any-border);
@@ -56,7 +79,7 @@
   --inputListBg: var(--any-content-bg);
   --panelContentBg: var(--any-content-bg);
   --inputBgColor: var(--any-field-bg);
-  --inputBorder: 1px solid var(--any-field-border);
+  --inputBorder: var(--any-border-width) solid var(--any-field-border);
   --highlightBgColor: var(--any-highlight-bg);
   --highlightColorText: var(--any-highlight-text);
   --focusOutlineColor: var(--any-focus-color);

@@ -1,0 +1,60 @@
+// Poster dark (#459): bold editorial: square corners, heavy rules, a display face for titles and hard offset shadows.
+// Only seeds and structural choices; the component tokens follow them through
+// any-theme-components() (anywhere.theme-kit.scss).
+:root[theme="anywhere-poster-dark"],
+:root[data-theme="anywhere-poster-dark"] {
+  color-scheme: dark;
+
+  // color
+  --any-primary-500: #8f9bff;
+  --any-primary-600: #aab3ff;
+  --any-primary-700: #c5cbff;
+  --any-primary-contrast: #0a0907;
+  --any-surface-0: #0a0907;
+  --any-surface-50: #14120f;
+  --any-surface-100: #1d1a16;
+  --any-surface-200: #25211b;
+  --any-surface-300: #3b352c;
+  --any-surface-400: #575044;
+  --any-surface-500: #7a7263;
+  --any-surface-600: #a89f8b;
+  --any-surface-700: #d6ccb6;
+  --any-surface-800: #e9e1cf;
+  --any-surface-900: #f5efe2;
+  --any-surface-950: #fffdf8;
+  --any-content-bg: #14120f;
+  --any-text: #f5efe2;
+  --any-text-emphasis: #fffdf8;
+  --any-text-muted: #c9bfa9;
+  --any-border: #f5efe2;
+  --any-field-bg: #1d1a16;
+  --any-field-border: #f5efe2;
+  // selection and focus follow the primary seed, so a custom primary reaches them
+  --any-highlight-bg: var(--any-primary-500);
+  --any-highlight-text: var(--any-primary-contrast);
+  --any-focus-color: var(--any-primary-500);
+  --any-error: #ff8a80;
+  // the page behind the content
+  --surface-ground: #0a0907;
+  --surface-b: #0a0907;
+
+  // shape, density and type
+  --any-radius: 0;
+  --any-radius-lg: 0;
+  --any-density: 1;
+  --any-border-width: 2px;
+  --any-field-border-width: 2px;
+  --any-field-radius: 0;
+  --any-font-size: 1rem;
+  --any-font-weight-heading: 400;
+  --any-font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --any-font-family-heading: "Archivo Black", "Archivo", "Arial Black", ui-sans-serif, system-ui, sans-serif;
+
+  // elevation: raised, anchored overlays, modal surfaces
+  --any-shadow-1: 3px 3px 0 var(--any-primary-500);
+  --any-shadow-2: 5px 5px 0 var(--any-primary-500);
+  --any-shadow-3: 8px 8px 0 var(--any-primary-500);
+  --focusShadow: 0 0 0 3px var(--any-focus-color);
+
+  @include any-theme-components(dark);
+}

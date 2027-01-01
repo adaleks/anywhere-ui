@@ -11,7 +11,7 @@
     * @prop --toggleButtonCheckedHoverBg: Background of the on state on hover.
     */
   --toggleButtonBg: var(--inputBgColor, var(--surface-card));
-  --toggleButtonBorder: var(--inputBorder, 1px solid var(--surface-border));
+  --toggleButtonBorder: var(--inputBorder, var(--any-border-width, 1px) solid var(--surface-border));
   --toggleButtonColor: var(--text-color);
   --toggleButtonHoverBg: var(--surface-hover);
   --toggleButtonCheckedBg: var(--primaryColor, var(--primary-color));

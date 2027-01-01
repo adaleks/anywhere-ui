@@ -34,7 +34,9 @@ any-menu {
     }
 
     &:focus-visible {
-      box-shadow: var(--focus-ring, 0 0 0 2px var(--primary-color));
+      // the theme's focus ring, which follows the primary color (the older --focus-ring is a
+      // literal in most themes, so it kept the theme's color when an app changed the primary)
+      box-shadow: var(--focusShadow);
     }
   }
 

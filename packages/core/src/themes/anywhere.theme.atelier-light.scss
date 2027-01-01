@@ -1,0 +1,60 @@
+// Atelier light (#459): elegant minimal: airy spacing, underlined fields, a serif for titles and barely there elevation.
+// Only seeds and structural choices; the component tokens follow them through
+// any-theme-components() (anywhere.theme-kit.scss).
+:root[theme="anywhere-atelier-light"],
+:root[data-theme="anywhere-atelier-light"] {
+  color-scheme: light;
+
+  // color
+  --any-primary-500: #7a4f2a;
+  --any-primary-600: #633f20;
+  --any-primary-700: #4d3118;
+  --any-primary-contrast: #ffffff;
+  --any-surface-0: #fffdfa;
+  --any-surface-50: #fbf8f3;
+  --any-surface-100: #f6f1e9;
+  --any-surface-200: #ece5da;
+  --any-surface-300: #ddd3c4;
+  --any-surface-400: #b8ab99;
+  --any-surface-500: #8c7f6e;
+  --any-surface-600: #6b5f50;
+  --any-surface-700: #4f463b;
+  --any-surface-800: #332d26;
+  --any-surface-900: #1f1b16;
+  --any-surface-950: #0f0d0a;
+  --any-content-bg: #fffdfa;
+  --any-text: #4f463b;
+  --any-text-emphasis: #1f1b16;
+  --any-text-muted: #6f6354;
+  --any-border: #e7dfd2;
+  --any-field-bg: #fffdfa;
+  --any-field-border: #8c7f6e;
+  // selection and focus follow the primary seed, so a custom primary reaches them
+  --any-highlight-bg: color-mix(in srgb, var(--any-primary-500) 14%, var(--any-content-bg));
+  --any-highlight-text: color-mix(in srgb, var(--any-primary-500) 45%, var(--any-text-emphasis));
+  --any-focus-color: var(--any-primary-500);
+  --any-error: #b3261e;
+  // the page behind the content
+  --surface-ground: #fbf8f3;
+  --surface-b: #fbf8f3;
+
+  // shape, density and type
+  --any-radius: 2px;
+  --any-radius-lg: 4px;
+  --any-density: 1.15;
+  --any-border-width: 1px;
+  --any-field-border-width: 0 0 1px;
+  --any-field-radius: 0;
+  --any-font-size: 1rem;
+  --any-font-weight-heading: 500;
+  --any-font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --any-font-family-heading: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  // elevation: raised, anchored overlays, modal surfaces
+  --any-shadow-1: 0 1px 2px rgb(31 27 22 / 5%);
+  --any-shadow-2: 0 14px 36px -10px rgb(31 27 22 / 18%);
+  --any-shadow-3: 0 32px 64px -16px rgb(31 27 22 / 26%);
+  --focusShadow: 0 0 0 2px var(--any-focus-color);
+
+  @include any-theme-components(light);
+}

@@ -157,7 +157,7 @@
     text-transform: uppercase;
     color: var(--text-color-secondary, inherit);
     background-color: var(--surface-100, var(--inputListHeaderBg, transparent));
-    border-bottom: 1px solid var(--surface-border, transparent);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border, transparent);
   }
 
 // checkmark: a check at the end of the selected rows, drawn with a mask so it

@@ -153,7 +153,6 @@
   //Global
   --any-font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji,
     Segoe UI Emoji, Segoe UI Symbol;
-  --fontSize: 1rem;
   --fontWeight: normal;
   --any-text: #495057;
   --any-text-muted: #6c757d;
@@ -179,7 +178,7 @@
   --focusShadow: 0 0 0 0.2rem var(--focusOutlineColor);
 
   //input field (e.g. inputtext, spinner, inputmask)
-  --inputPadding: 0.5rem 0.5rem;
+  --inputPadding: calc(0.5rem * var(--any-density)) calc(0.5rem * var(--any-density));
   --any-field-bg: #ffffff;
   --any-field-border: #ced4da;
   --inputTextColor: var(--textColor);
@@ -196,8 +195,8 @@
 
   //input lists (e.g. dropdown, autocomplete, multiselect, orderlist)
   --inputListMinWidth: 12.5em;
-  --inputListPadding: 0.5rem 0;
-  --inputListItemPadding: 0.5rem 1rem;
+  --inputListPadding: calc(0.5rem * var(--any-density)) 0;
+  --inputListItemPadding: calc(0.5rem * var(--any-density)) calc(1rem * var(--any-density));
 
   --inputListItemBgColor: transparent;
   --inputListItemTextColor: #333333;
@@ -210,7 +209,7 @@
   --inputListItemFocusShadow: inset var(--focusShadow);
   --inputListItemTransition: background-color var(--transitionDuration), box-shadow var(--transitionDuration);
   --inputListItemDividerColor: #d8dae2;
-  --inputListHeaderPadding: 0.5rem 1rem;
+  --inputListHeaderPadding: calc(0.5rem * var(--any-density)) calc(1rem * var(--any-density));
   --inputListHeaderMargin: 0;
   --inputListHeaderBg: #f8f9fa;
   --inputListHeaderTextColor: var(--textColor);
@@ -224,7 +223,7 @@
   --inputListBorder: var(--inputBorder);
 
   //inputs with panels (e.g. password)
-  --inputContentPanelPadding: 12px;
+  --inputContentPanelPadding: calc(12px * var(--any-density));
   --inputContentPanelBgColor: #ffffff;
   --inputContentPanelTextColor: var(--textColor);
 
@@ -269,19 +268,19 @@
   --panelHeaderBg: #f8f9fa;
   --panelHeaderTextColor: var(--textColor);
   --panelHeaderFontWeight: 600;
-  --panelHeaderPadding: 1rem;
-  --panelToggleableHeaderPadding: 0.5rem 1rem;
+  --panelHeaderPadding: calc(1rem * var(--any-density));
+  --panelToggleableHeaderPadding: calc(0.5rem * var(--any-density)) calc(1rem * var(--any-density));
   --panelHeaderHoverBg: #e9ecef;
   --panelHeaderHoverBorderColor: #dee2e6;
   --panelHeaderTextHoverColor: #495057;
   --panelContentBorderColor: #dee2;
   --panelContentBorder: 1px solid #dee2e6;
   --panelContentTextColor: var(--textColor);
-  --panelContentPadding: 1rem;
+  --panelContentPadding: calc(1rem * var(--any-density));
   --panelFooterBorder: 1px solid #dee2e6;
   --panelFooterBg: #ffffff;
   --panelFooterTextColor: var(--textColor);
-  --panelFooterPadding: 0.5rem 1rem;
+  --panelFooterPadding: calc(0.5rem * var(--any-density)) calc(1rem * var(--any-density));
 
   --tabviewNavBorder: 1px solid #dee2e6;
   --tabviewNavBorderWidth: 0 0 2px 0;
@@ -309,14 +308,18 @@
   // buttons
   --outlinedButtonBorder: 1px solid;
   --roundedButtonBorderRadius: 2rem;
-  --raisedButtonShadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14),
-    0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+  --raisedButtonShadow: var(
+    --any-shadow-1,
+    0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 5px 0px rgba(0, 0, 0, 0.12)
+  );
   --textButtonHoverBgOpacity: 0.04;
   --textButtonActiveBgOpacity: 0.16;
   --plainButtonTextColor: #6c757d;
   --plainButtonHoverBgColor: #e9ecef;
   --plainButtonActiveBgColor: #dee2e6;
-  --buttonPadding: 0.5rem 1rem;
+  --buttonPadding: calc(0.5rem * var(--any-density)) calc(1rem * var(--any-density));
   --buttonTextColor: var(--primaryTextColor);
   --buttonBg: var(--primaryColor);
   --buttonBorder: 1px solid var(--primaryColor);
@@ -326,8 +329,8 @@
   --buttonActiveBg: var(--primaryDarkerColor);
   --buttonTextActiveColor: var(--primaryTextColor);
   --buttonActiveBorderColor: var(--primaryDarkerColor);
-  --buttonIconOnlyWidth: 2.357rem;
-  --buttonIconOnlyPadding: 0.5rem 0;
+  --buttonIconOnlyWidth: calc(1.357rem + 1rem * var(--any-density));
+  --buttonIconOnlyPadding: calc(0.5rem * var(--any-density)) 0;
   --linkButtonColor: var(--primaryColor);
   --linkButtonHoverColor: var(--primaryColor);
   --linkButtonFocusShadow: 0 0 0 0.2rem var(--focusOutlineColor);

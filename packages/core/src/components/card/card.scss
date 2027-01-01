@@ -16,11 +16,11 @@
     */
   --cardBg: var(--any-content-bg, #ffffff);
   --cardColor: var(--any-text, #495057);
-  --cardBorder: 1px solid var(--any-border, #dee2e6);
-  --cardRadius: calc(var(--any-radius, 3px) * 2);
-  --cardShadow: 0 1px 3px rgb(0 0 0 / 8%), 0 1px 2px rgb(0 0 0 / 4%);
-  --cardPadding: 1.25rem;
-  --cardGap: 1rem;
+  --cardBorder: var(--any-border-width, 1px) solid var(--any-border, #dee2e6);
+  --cardRadius: var(--any-radius-lg, 6px);
+  --cardShadow: var(--any-shadow-1, 0 1px 3px rgb(0 0 0 / 8%), 0 1px 2px rgb(0 0 0 / 4%));
+  --cardPadding: calc(1.25rem * var(--any-density, 1));
+  --cardGap: calc(1rem * var(--any-density, 1));
   --cardTitleColor: var(--any-text-emphasis, #343a40);
   --cardTitleFontSize: 1.25rem;
   --cardSubtitleFontSize: 0.875rem;
@@ -88,7 +88,11 @@
   margin: 0;
   color: var(--cardTitleColor);
   font-size: var(--cardTitleFontSize);
-  font-weight: 600;
+  // the heading font (#459) reaches the text inside a <slot> too, which the global
+  // `.any-element *` would otherwise give the body font
+  --fontFamily: var(--any-font-family-heading, var(--any-font-family));
+  font-family: var(--fontFamily);
+  font-weight: var(--any-font-weight-heading, 600);
   line-height: 1.3;
   overflow-wrap: break-word;
 }

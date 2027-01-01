@@ -28,6 +28,8 @@
     background: var(--inputBgColor);
     padding: var(--inputPadding);
     border: var(--inputBorder);
+    // the field style of the theme (#459): "0 0 1px" draws an underlined field
+    border-width: var(--any-field-border-width, 1px);
     -moz-transition: var(--inputTransition);
     -o-transition: var(--inputTransition);
     -webkit-transition: var(--inputTransition);
@@ -41,6 +43,10 @@
 
     &::placeholder {
       color: var(--inputPlaceholderTextColor);
+    }
+
+    &.any-corner-all {
+      border-radius: var(--any-field-radius, 3px);
     }
 
     &:not([disabled]) {

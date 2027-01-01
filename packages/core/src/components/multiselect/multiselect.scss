@@ -120,11 +120,12 @@
   .any-multiselect {
     background: var(--inputBgColor);
     border: var(--inputBorder);
+    border-width: var(--any-field-border-width, 1px);
     -moz-transition: var(--inputTransition);
     -o-transition: var(--inputTransition);
     -webkit-transition: var(--inputTransition);
     transition: var(--inputTransition);
-    border-radius: var(--borderRadius);
+    border-radius: var(--any-field-radius, 3px);
     &:not(.any-disabled) {
       &:hover {
         border-color: var(--inputHoverBorderColor);
@@ -195,10 +196,10 @@
     color: var(--text-color);
     border: 1px solid rgba(0, 0, 0, 0.15);
     border-radius: var(--borderRadius);
-    box-shadow: none;
+    box-shadow: var(--any-shadow-2, none);
     .any-multiselect-header {
       padding: 0.75rem 1.5rem;
-      border-bottom: 1px solid var(--surface-border);
+      border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
       color: var(--text-color);
       background: var(--surface-section);
       margin: 0;

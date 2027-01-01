@@ -1,16 +1,8 @@
 import { expect } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
+import { SHOWCASE_THEMES, themeLoopTimeout } from "../../../utils/test/themes";
 
-const THEMES = [
-  "",
-  "anywhere-default-dark-violet",
-  "anywhere-default-light-purple",
-  "anywhere-default-dark-purple",
-  "bootstrap4-light-blue",
-  "bootstrap4-dark-blue",
-  "bootstrap4-light-purple",
-  "bootstrap4-dark-purple",
-];
+const THEMES = SHOWCASE_THEMES;
 
 test.describe("any-tag", () => {
   test("renders every severity", async ({ page }) => {
@@ -25,6 +17,7 @@ test.describe("any-tag", () => {
   });
 
   test("keeps every severity readable (4.5:1) in all showcase themes", async ({ page }) => {
+    test.setTimeout(themeLoopTimeout(test.info().timeout));
     await page.goto("/tag", { waitUntil: "networkidle" });
     await expect(page.locator("tag-demo any-tag").first()).toHaveClass(/hydrated/);
     for (const theme of THEMES) {

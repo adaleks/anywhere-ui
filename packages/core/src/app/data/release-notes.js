@@ -20,6 +20,39 @@ export const compareVersions = (a, b) => {
 
 export const RELEASE_HIGHLIGHTS = [
   {
+    version: "1.2.0",
+    title: "Themes with character, and the layout containers",
+    summary:
+      "Four new themes change shape, density, type and elevation along with color, new seed tokens let any theme do the same, and Card, Panel, Fieldset and Toolbar give pages their structure.",
+    highlights: [
+      {
+        icon: "fa-solid:palette",
+        title: "Haven, Ledger, Poster and Atelier",
+        text: "Soft modern, compact corporate, bold editorial and elegant minimal, each in light and dark: new seed tokens for density, border widths, the field style, container corners, a heading font and three levels of elevation restyle every component, and the default themes keep their look.",
+        link: { label: "Theming", href: "theming#theme-gallery" },
+        media: { type: "image", image: "themes", alt: "The same card, form and buttons in the Haven, Ledger, Poster and Atelier themes" },
+      },
+      {
+        icon: "fa-solid:id-card",
+        title: "Card",
+        text: "A content container with media, a title and a subtitle from props or slots, the content and a footer for actions.",
+        link: { label: "Card", href: "card" },
+      },
+      {
+        icon: "fa-solid:window-maximize",
+        title: "Panel and Fieldset",
+        text: "Containers with a header or a legend that collapse and expand their content with an animated height and the keyboard and ARIA of Accordion.",
+        link: { label: "Panel", href: "panel" },
+      },
+      {
+        icon: "fa-solid:tools",
+        title: "Toolbar",
+        text: "Actions in start, center and end groups with role=\"toolbar\": the arrow keys move between its controls, and a narrow screen wraps or scrolls it instead of widening the page.",
+        link: { label: "Toolbar", href: "toolbar" },
+      },
+    ],
+  },
+  {
     version: "1.1.0",
     title: "TreeTable, new form controls and server-rendered data",
     summary:

@@ -8,6 +8,7 @@
 - Card component [#427](https://github.com/adaleks/anywhere-ui/issues/427)
 - Panel and Fieldset components [#428](https://github.com/adaleks/anywhere-ui/issues/428)
 - Toolbar component [#429](https://github.com/adaleks/anywhere-ui/issues/429)
+- Four new themes with structural seed tokens (shape, density, borders, shadows, type) [#459](https://github.com/adaleks/anywhere-ui/issues/459)
 
 ---
 

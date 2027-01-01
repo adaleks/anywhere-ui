@@ -36,6 +36,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.2.0
   {
+    path: "/theming",
+    version: "1.2.0",
+    type: "updated",
+    text: "Four new themes, Haven, Ledger, Poster and Atelier, in light and dark, and seed tokens for their structure: density, border widths, field style, container radius, heading font and three levels of elevation.",
+    issue: 459,
+  },
+  {
     path: "/toolbar",
     version: "1.2.0",
     type: "new",

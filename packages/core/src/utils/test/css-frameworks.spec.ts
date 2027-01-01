@@ -22,7 +22,7 @@ describe("CSS framework bridges", () => {
   const BRIDGES = [
     { file: "bootstrap.css", prefix: "--bs-" },
     { file: "bulma.css", prefix: "--bulma-" },
-    { file: "tailwind.css", prefix: "--color-|--radius-|--font-" },
+    { file: "tailwind.css", prefix: "--color-|--radius-|--font-|--text-|--shadow-" },
   ];
 
   for (const { file, prefix } of BRIDGES) {

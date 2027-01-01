@@ -16,7 +16,7 @@
   --messageBg: color-mix(in srgb, var(--messageColor) 12%, var(--surface-card, #ffffff));
   --messageTextColor: color-mix(in srgb, var(--messageColor) 45%, var(--text-color, #212529));
   --messageBorderColor: color-mix(in srgb, var(--messageColor) 35%, var(--surface-card, #ffffff));
-  --messagePadding: 0.625rem 0.75rem;
+  --messagePadding: calc(0.625rem * var(--any-density, 1)) calc(0.75rem * var(--any-density, 1));
   --messageFontSize: 0.875rem;
   --messageBorderRadius: var(--borderRadius, 6px);
 
@@ -67,7 +67,7 @@
 }
 
 .any-message-closable {
-  padding-right: 0.25rem;
+  padding-right: calc(0.25rem * var(--any-density, 1));
 }
 
 .any-message-icon {

@@ -1,7 +1,7 @@
 import AbstractView from "../AbstractView.js";
 
 import { SEED_GROUPS } from "../../data/seed-tokens.js";
-import { THEMES } from "../../data/themes.js";
+import { THEMES, THEME_FAMILIES } from "../../data/themes.js";
 
 // Size tokens that switch to touch values in mobile mode (themes/anywhere.mobile.scss).
 const MOBILE_TOKENS = [
@@ -43,6 +43,52 @@ const card = (theme) => `
         </span>
       </button>`;
 
+// The structural seeds the gallery lists next to each kit theme (#459).
+const STRUCTURE_SEEDS = [
+  ["--any-density", "density"],
+  ["--any-radius-lg", "containers"],
+  ["--any-field-border-width", "field border"],
+  ["--any-font-family-heading", "titles"],
+];
+
+const family = (entry) => `
+    <article class="theme-family" data-theme-family="${entry.id}">
+      <h3 class="theme-family__title">${entry.label}</h3>
+      <p class="theme-family__text">${entry.description}</p>
+      <div class="theme-family__actions">
+        <button type="button" class="theme-family__apply" data-theme-value="${entry.light}">Light</button>
+        <button type="button" class="theme-family__apply" data-theme-value="${entry.dark}">Dark</button>
+      </div>
+    </article>`;
+
+// Real components in the selected theme: every structural seed shows in them.
+const PREVIEW = `
+  <div class="theme-preview" id="theme-preview">
+    <any-card header="Quarterly report" subtitle="Shared with the finance team">
+      <div class="theme-preview__form">
+        <any-input-text label="Project" value="Northwind rollout"></any-input-text>
+        <any-dropdown id="theme-preview-owner" placeholder="Owner"></any-dropdown>
+        <any-checkbox label="Notify the team" checked></any-checkbox>
+      </div>
+      <div slot="footer" class="theme-preview__actions">
+        <any-button label="Publish"></any-button>
+        <any-button label="Save draft" style-class="any-button-outlined"></any-button>
+        <any-tag value="Draft" severity="warning"></any-tag>
+      </div>
+    </any-card>
+    <div class="theme-preview__side">
+      <any-panel header="Activity" toggleable>
+        <p class="theme-preview__line">Budget approved by the board.</p>
+        <p class="theme-preview__line">Two reviewers left comments.</p>
+      </any-panel>
+      <any-message severity="success" text="Changes saved"></any-message>
+      <any-toolbar aria-label="Report actions">
+        <any-button slot="start" label="Export" style-class="any-button-outlined any-button-sm"></any-button>
+        <any-button slot="end" label="Delete" style-class="any-button-danger any-button-sm"></any-button>
+      </any-toolbar>
+    </div>
+  </div>`;
+
 export default class extends AbstractView {
   constructor(params) {
     super(params);
@@ -64,6 +110,26 @@ export default class extends AbstractView {
   </div>
   <div class="theme-grid" id="theme-grid">${THEMES.map(card).join("")}
   </div>
+
+  <h2 class="theming-subtitle" id="theme-gallery">Themes with character</h2>
+  <p class="overview-count">
+    Haven, Ledger, Poster and Atelier change more than color: each sets the structural seeds too
+    (density, border widths, the field style, container corners, a heading font and three levels of
+    elevation), so the same components look soft, compact, bold or quiet. The preview below uses the
+    real components in the selected theme.
+  </p>
+  <div class="theme-families" id="theme-families">${THEME_FAMILIES.filter((entry) => entry.description).map(family).join("")}
+  </div>
+  <div class="token-list theme-structure" id="theme-structure">
+${STRUCTURE_SEEDS.map(
+  ([name, label]) => `    <div class="token-row" data-seed="${name}">
+      <code>${name}</code>
+      <span class="token-row__values" data-value></span>
+      <span>${label}</span>
+    </div>`
+).join("\n")}
+  </div>
+${PREVIEW}
 
   <h2 class="theming-subtitle" id="seed-tokens">Seed tokens</h2>
   <p class="overview-count">
@@ -170,14 +236,30 @@ ${MOBILE_TOKENS.map(
     };
     fillSeedTokens();
 
+    const owner = document.querySelector("#theme-preview-owner");
+    if (owner) {
+      owner.options = [
+        { label: "Ana Petrović", value: "ana" },
+        { label: "Marko Ilić", value: "marko" },
+        { label: "Jelena Kovač", value: "jelena" },
+      ];
+      owner.value = "ana";
+    }
+
     const grid = document.querySelector("#theme-grid");
     if (!grid) return;
     const cards = Array.from(grid.querySelectorAll(".theme-card"));
+    const familyButtons = Array.from(document.querySelectorAll(".theme-family__apply"));
 
     const current = document.documentElement.getAttribute("data-theme") || "";
     const markActive = (value) => {
       cards.forEach((card) => {
         card.classList.toggle("active", card.dataset.themeValue === value);
+      });
+      familyButtons.forEach((button) => {
+        const active = button.dataset.themeValue === value;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
       });
     };
     markActive(current);
@@ -200,7 +282,7 @@ ${MOBILE_TOKENS.map(
       fillSeedTokens();
     };
 
-    cards.forEach((card) => {
+    [...cards, ...familyButtons].forEach((card) => {
       card.addEventListener("click", () => apply(card.dataset.themeValue));
     });
   }

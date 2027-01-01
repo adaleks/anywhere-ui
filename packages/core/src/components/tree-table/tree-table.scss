@@ -16,7 +16,7 @@
     position: relative;
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--surface-border);
+    border: var(--any-border-width, 1px) solid var(--surface-border);
     border-radius: var(--border-radius);
     background: var(--surface-card);
     box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
@@ -36,7 +36,7 @@
 
   .any-tree-table-header-cell {
     padding: 0.75rem var(--any-tree-table-cell-padding-x);
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     color: var(--text-color);
     font-weight: 600;
     text-align: left;
@@ -89,7 +89,7 @@
 
   .any-tree-table-filter-row th {
     padding: 0.45rem var(--any-tree-table-cell-padding-x) 0.7rem;
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     background: var(--surface-card);
   }
 
@@ -101,7 +101,7 @@
 
   .any-tree-table-cell {
     padding: var(--any-tree-table-cell-padding-y) var(--any-tree-table-cell-padding-x);
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     text-align: left;
     vertical-align: middle;
   }

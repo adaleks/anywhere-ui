@@ -335,7 +335,19 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   `--any-primary-contrast`, `--any-surface-0…950`, `--any-text`, `--any-text-emphasis`,
   `--any-text-muted`, `--any-border`, `--any-content-bg`, `--any-field-bg`, `--any-field-border`,
   `--any-highlight-bg`/`-text`, `--any-focus-color`, `--any-error`, `--any-radius`,
-  `--any-font-family`. Every theme sets them; `themes/anywhere.tokens.scss` (imported before the
+  `--any-font-family`, plus the structural seeds (#459): `--any-density` (a padding multiplier:
+  theme tokens and component paddings use `calc(<value> * var(--any-density, 1))`, never inside a
+  mobile or `unstyled` block), `--any-border-width`, `--any-field-border-width` and
+  `--any-field-radius` (the field style: outlined, filled `0 0 2px`, underlined `0 0 1px`),
+  `--any-radius-lg` (containers), `--any-font-size` (`--fontSize` is its alias),
+  `--any-font-family-heading`, and the optional `--any-font-weight-heading` and
+  `--any-shadow-1/2/3` (raised, anchored overlay, modal), which components read with their own
+  value as the fallback, so a theme without them keeps today's look. The kit themes (Haven, Ledger,
+  Poster, Atelier, light and dark) set only seeds and `@include any-theme-components(<mode>)` from
+  `themes/anywhere.theme-kit.scss`, which derives the component tokens the default theme still
+  writes as light literals; contrast e2e tests loop over `SHOWCASE_THEMES`
+  (`utils/test/themes.ts`, read from `app/data/themes.js`), so a new theme is covered once it is
+  listed there. Every theme sets the color seeds; `themes/anywhere.tokens.scss` (imported before the
   themes) derives the missing primary steps with `color-mix()` / relative `hsl(from …)` and keeps the
   older names (`--primaryColor`, `--surface-border`, `--text-color`, `--inputBorder`, …) as aliases
   of the seeds, so a theme sets the seed and never the alias. Custom properties resolve where they

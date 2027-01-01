@@ -10,6 +10,16 @@
 @import "./anywhere.theme.bootstrap4-light-purple.scss";
 @import "./anywhere.theme.bootstrap4-dark-blue.scss";
 @import "./anywhere.theme.bootstrap4-dark-purple.scss";
+// The kit themes (#459): seeds and structure only, the component tokens follow them.
+@import "./anywhere.theme-kit.scss";
+@import "./anywhere.theme.haven-light.scss";
+@import "./anywhere.theme.haven-dark.scss";
+@import "./anywhere.theme.ledger-light.scss";
+@import "./anywhere.theme.ledger-dark.scss";
+@import "./anywhere.theme.poster-light.scss";
+@import "./anywhere.theme.poster-dark.scss";
+@import "./anywhere.theme.atelier-light.scss";
+@import "./anywhere.theme.atelier-dark.scss";
 // Mobile token layer: after the themes, so it can capture their desktop values.
 @import "./anywhere.mobile.scss";
 

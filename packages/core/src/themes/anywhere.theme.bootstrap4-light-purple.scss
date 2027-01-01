@@ -37,7 +37,7 @@
   --surface-hover: #e9ecef;
   --maskbg: rgba(0, 0, 0, 0.4);
   --highlight-bg: var(--primaryColor);
-  --highlight-text-color: #ffffff;
+  --highlight-text-color: var(--any-primary-contrast);
   --focus-ring: 0 0 0 0.2rem rgba(38, 143, 255, 0.5);
 }
 
@@ -155,18 +155,18 @@
 
   --any-radius: 4px;
 
-  --buttonPadding: 0.5rem 0.75rem;
+  --buttonPadding: calc(0.5rem * var(--any-density)) calc(0.75rem * var(--any-density));
 
   --inputHoverBorderColor: #ced4da;
-  --inputPadding: 0.5rem 0.75rem;
+  --inputPadding: calc(0.5rem * var(--any-density)) calc(0.75rem * var(--any-density));
 
-  --inputListItemPadding: 0.5rem 1.5rem;
-  --inputListHeaderPadding: 0.5rem 1.5rem;
+  --inputListItemPadding: calc(0.5rem * var(--any-density)) calc(1.5rem * var(--any-density));
+  --inputListHeaderPadding: calc(0.5rem * var(--any-density)) calc(1.5rem * var(--any-density));
 
   --inputSwitchBorderRadius: 4px;
   --inputSwitchHandleBorderRadius: 4px;
 
-  --panelHeaderPadding: 0.75rem 1rem;
+  --panelHeaderPadding: calc(0.75rem * var(--any-density)) calc(1rem * var(--any-density));
 
   --tabviewHeaderBorder: solid;
   --tabviewHeaderBorderWidth: 1px 1px 2px 1px;
