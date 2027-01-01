@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
-import { deviceModeOf, hasHorizontalScroll, setMobileContent } from "../../../utils/test/mobile";
+import { deviceModeOf, focusTrail, hasHorizontalScroll, setMobileContent, trackFocus } from "../../../utils/test/mobile";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).
 
@@ -54,6 +54,10 @@ const open = async (page: Page) => {
   // Let the slide-in animation finish.
   await page.waitForTimeout(400);
 };
+
+/** Two frames after the sheet closed: the focus moves that finish the close are recorded. */
+const settled = (page: Page) =>
+  page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
 const expectClosed = async (page: Page) => {
   await expect(sheetRoot(page)).toHaveCount(0);
@@ -114,6 +118,26 @@ test.describe("any-multiselect mobile", () => {
     const tops = await chips.evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)));
     expect(new Set(tops).size).toBeGreaterThan(1);
     expect(await hasHorizontalScroll(page)).toBe(false);
+  });
+
+  test("closing the sheet returns the focus to the combobox without the keyboard (#460)", async ({ page }) => {
+    await setup(page);
+    const close = {
+      Done: () => done(page).tap(),
+      backdrop: () => page.locator("#langs .any-overlay-backdrop").tap({ position: { x: 20, y: 20 } }),
+      "close button": () => page.locator("#langs .any-overlay-sheet-close").tap(),
+    };
+    for (const [name, action] of Object.entries(close)) {
+      await open(page);
+      await option(page, "Go").tap();
+      await trackFocus(page);
+      await action();
+      await expectClosed(page);
+      await settled(page);
+      const trail = await focusTrail(page);
+      expect(trail.filter((step) => step.raisesKeyboard), name).toEqual([]);
+      expect(trail.filter((step) => !step.inSheet).map((step) => step.element), name).toEqual(["ANY-MULTISELECT>INPUT"]);
+    }
   });
 
   test("select all and the filter stay at the top of the sheet", async ({ page }) => {

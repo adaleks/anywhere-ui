@@ -104,3 +104,69 @@ export const settledBox = async (locator: Locator) => {
     .toBe(true);
   return locator.boundingBox();
 };
+
+/** One element the focus moved to, as `focusTrail()` reports it. */
+export interface FocusStep {
+  /** `ANY-DROPDOWN>DIV`: the tag of the shadow host around the element, then its own tag. */
+  element: string;
+  /** Whether it is inside an `any-overlay` (the sheet), across slots and shadow roots. */
+  inSheet: boolean;
+  /** Whether a phone raises its on-screen keyboard for it (an editable text field). */
+  raisesKeyboard: boolean;
+}
+
+/**
+ * Starts recording every element the focus moves to (the deepest one, inside shadow roots),
+ * checked on every frame, so a move the component makes and undoes within a few frames is
+ * recorded too. Read the moves with `focusTrail()`; calling it again starts a new recording.
+ */
+export const trackFocus = (page: Page) =>
+  page.evaluate(() => {
+    const win = window as any;
+    win.__anyFocusTrail = [];
+    // a later call restarts the recording: the earlier loop stops
+    const run = (win.__anyFocusRun = (win.__anyFocusRun ?? 0) + 1);
+    const deepActive = () => {
+      let active = document.activeElement as HTMLElement | null;
+      while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement as HTMLElement;
+      return active;
+    };
+    const inOverlay = (element: Node) => {
+      let node: Node | null = element;
+      while (node) {
+        if ((node as Element).tagName === "ANY-OVERLAY") return true;
+        node = (node as Element).assignedSlot ?? node.parentNode ?? (node as ShadowRoot).host ?? null;
+      }
+      return false;
+    };
+    const raisesKeyboard = (element: HTMLElement) => {
+      if (element.isContentEditable) return true;
+      if (element.tagName === "TEXTAREA") return !(element as HTMLTextAreaElement).readOnly && element.inputMode !== "none";
+      if (element.tagName !== "INPUT") return false;
+      const input = element as HTMLInputElement;
+      const text = !["button", "checkbox", "color", "file", "hidden", "image", "radio", "range", "reset", "submit"].includes(input.type);
+      return text && !input.readOnly && input.inputMode !== "none";
+    };
+    let last: HTMLElement | null = deepActive();
+    const tick = () => {
+      if (win.__anyFocusRun !== run) return;
+      const active = deepActive();
+      if (active !== last) {
+        last = active;
+        if (active && active !== document.body) {
+          const host = (active.getRootNode() as ShadowRoot).host;
+          win.__anyFocusTrail.push({
+            element: `${host ? `${host.tagName}>` : ""}${active.tagName}`,
+            inSheet: inOverlay(active),
+            raisesKeyboard: raisesKeyboard(active),
+          });
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+/** The elements the focus moved to since `trackFocus()` or the last call (which clears them). */
+export const focusTrail = (page: Page): Promise<FocusStep[]> =>
+  page.evaluate(() => (window as any).__anyFocusTrail.splice(0));

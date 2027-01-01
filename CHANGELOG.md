@@ -10,6 +10,10 @@
 - Toolbar component [#429](https://github.com/adaleks/anywhere-ui/issues/429)
 - Four new themes with structural seed tokens (shape, density, borders, shadows, type) [#459](https://github.com/adaleks/anywhere-ui/issues/459)
 
+ **Fixed Bugs:**
+
+- Mobile: the keyboard flashes after choosing an option in the Dropdown and MultiSelect sheets [#460](https://github.com/adaleks/anywhere-ui/issues/460)
+
 ---
 
 ## [v1.1.0](https://github.com/adaleks/anywhere-ui/tree/v1.1.0) (31/12/2026)

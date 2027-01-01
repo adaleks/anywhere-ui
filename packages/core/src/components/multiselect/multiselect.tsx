@@ -947,6 +947,9 @@ export class AnyMultiselect {
             <input
               type="text"
               ref={(el) => (this.textInput = el as HTMLInputElement)}
+              // the combobox the focus returns to after the sheet or the panel closes;
+              // nothing is typed here, so a phone must not raise its keyboard (#460)
+              inputMode="none"
               tabindex={this.anyTabIndex}
               id={this.inputId}
               name={name}

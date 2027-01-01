@@ -1,7 +1,7 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
-import { deviceModeOf, setMobileContent, touchDrag } from "../../../utils/test/mobile";
+import { deviceModeOf, focusTrail, setMobileContent, touchDrag, trackFocus } from "../../../utils/test/mobile";
 
 // Runs in the "mobile" Playwright project (emulated phone, touch input).
 
@@ -96,8 +96,14 @@ test.describe("any-date-picker mobile", () => {
     await setup(page);
     await open(page);
     await expect.poll(async () => (await focused(page)).label).toMatch(/Jun 10, 2024/);
+    await trackFocus(page);
     await day(page, 15).tap();
     await expectClosed(page);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    // the focus returns to the read-only field once: no on-screen keyboard (#460)
+    const trail = await focusTrail(page);
+    expect(trail.filter((step) => step.raisesKeyboard)).toEqual([]);
+    expect(trail.filter((step) => !step.inSheet).map((step) => step.element)).toEqual(["ANY-DATE-PICKER>INPUT"]);
     expect(await values(page)).toEqual([new Date(2024, 5, 15).toDateString()]);
     await expect(input(page)).toHaveValue(/Jun 15, 2024/);
     await expect.poll(async () => (await focused(page)).className).toContain("any-date-picker-input");

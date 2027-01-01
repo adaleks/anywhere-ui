@@ -521,7 +521,9 @@ export class AnyDropdown {
       // Escape and the close button arrive as aOnDismiss.
       if (path.some((node) => node.classList?.contains("any-listbox-item"))) {
         this.visible = false;
-        this.textInput?.focus();
+        // The combobox the tap focused before the sheet opened, which the sheet also
+        // returns the focus to when it closes: the focus moves once (#460).
+        (this.element.shadowRoot.querySelector(".any-dropdown") as HTMLElement)?.focus();
       }
       return;
     }
@@ -912,6 +914,9 @@ export class AnyDropdown {
             <input
               type="text"
               ref={(el) => (this.textInput = el as HTMLInputElement)}
+              // nothing is typed here: a phone must not raise its keyboard when the
+              // focus returns to it (#460)
+              inputMode="none"
               tabindex={this.anyTabIndex}
               id={this.inputId}
               name={name}
