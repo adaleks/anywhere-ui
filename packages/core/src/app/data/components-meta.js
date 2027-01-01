@@ -217,6 +217,13 @@ export const COMPONENTS = [
     description: "Groups related controls under a legend in a native fieldset, with a legend that can collapse it.",
   },
   {
+    name: "Toolbar",
+    path: "/toolbar",
+    category: "Panel",
+    icon: "fa-solid:tools",
+    description: "A bar of actions with start, center and end groups, arrow-key navigation and a layout that wraps or scrolls.",
+  },
+  {
     name: "Tree",
     path: "/tree",
     category: "Data",

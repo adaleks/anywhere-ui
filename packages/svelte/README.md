@@ -75,7 +75,7 @@ Every wrapper supports:
 `AnyRadioGroup`, `AnyRadioButton`, `AnyDropdown`, `AnyListbox`, `AnyMultiselect`, `AnyDatePicker`,
 `AnyTabView`, `AnyTabPanel`, `AnyVirtualScroller`, `AnyAvatar`, `AnyAvatarGroup`, `AnyBadge`, `AnyTag`, `AnyChip`, `AnyRippleEffect`, `AnyDialog`,
 `AnyDrawer`, `AnyTooltip`, `AnyPopover`, `AnyMenu`, `AnyMenubar`, `AnyBreadcrumb`, `AnyContextmenu`,
-`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyPanel`, `AnyFieldset`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
+`AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyPanel`, `AnyFieldset`, `AnyToolbar`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnyProgressSpinner`, `AnySkeleton` and `AnyConfirmDialog`.
 
 `AnyPassword`, `AnyInputMask` and `AnyInputOtp` support `bind:value`; its `footer` snippet fills the strength panel's `footer` slot
@@ -119,6 +119,21 @@ Svelte's own slot:
   {/snippet}
   <p>The filters.</p>
 </AnyPanel>
+```
+
+`AnyToolbar`'s `start`, `center` and `end` snippets fill its groups (children without a snippet
+join the start group); each control in a snippet is its own item of the group:
+
+```svelte
+<AnyToolbar ariaLabel="Files">
+  {#snippet start()}
+    <AnyButton label="New" />
+    <AnyButton label="Open" styleClass="any-button-outlined" />
+  {/snippet}
+  {#snippet end()}
+    <AnyButton label="Share" />
+  {/snippet}
+</AnyToolbar>
 ```
 
 `AnyDatePicker` supports `bind:value` and `bind:visible`, and its children can fill the

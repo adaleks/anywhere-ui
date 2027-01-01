@@ -82,6 +82,8 @@ import { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 import { ToastMessage } from "./utils/toast";
 import { AnyToggleButtonPassThroughOptions } from "./components/toggle-button/toggle-button-pt";
 import { ToggleButtonChangeEvent } from "./components/toggle-button/toggle-button";
+import { ToolbarOverflow } from "./components/toolbar/toolbar";
+import { AnyToolbarPassThroughOptions } from "./components/toolbar/toolbar-pt";
 import { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 import { TreeNode } from "./components/tree/tree";
 import { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
@@ -166,6 +168,8 @@ export { AnyToastPassThroughOptions } from "./components/toast/toast-pt";
 export { ToastMessage } from "./utils/toast";
 export { AnyToggleButtonPassThroughOptions } from "./components/toggle-button/toggle-button-pt";
 export { ToggleButtonChangeEvent } from "./components/toggle-button/toggle-button";
+export { ToolbarOverflow } from "./components/toolbar/toolbar";
+export { AnyToolbarPassThroughOptions } from "./components/toolbar/toolbar-pt";
 export { AnyTooltipPassThroughOptions } from "./components/tooltip/tooltip-pt";
 export { TreeNode } from "./components/tree/tree";
 export { AnyTreePassThroughOptions } from "./components/tree/tree-pt";
@@ -5453,6 +5457,65 @@ export namespace Components {
         "unstyled"?: boolean;
     }
     /**
+     * Toolbar is a horizontal bar of actions: buttons, fields and other controls
+     * in three groups, `start`, `center` and `end`. Content without a slot joins
+     * the start group. A group without content is left out, and a toolbar with
+     * nothing in it is not shown.
+     * The bar is a `role="toolbar"` named by `ariaLabel`. Every control keeps its
+     * own Tab stop, and Left and Right (and Home and End) also move the focus
+     * between the toolbar's controls in their Tab order, wrapping at the ends and
+     * skipping disabled and hidden ones. A control that uses those keys itself,
+     * such as a text field, a dropdown or a slider, keeps them.
+     * A toolbar wider than its container never overflows the page: by default
+     * (`overflow="wrap"`) the groups and their controls wrap onto more rows,
+     * and `overflow="scroll"` keeps one row that scrolls sideways inside the
+     * toolbar. The look follows the tokens `--toolbarBg`, `--toolbarColor`,
+     * `--toolbarBorder`, `--toolbarRadius`, `--toolbarPadding` and
+     * `--toolbarGap`. In mobile mode (`deviceMode`) the controls inside follow
+     * it (touch-sized buttons) and the gaps grow.
+     */
+    interface AnyToolbar {
+        /**
+          * Inline style of the toolbar.
+          * @default null
+         */
+        "anyStyle": any;
+        /**
+          * Accessible name of the toolbar, such as "Text formatting". Name every toolbar when a page has more than one.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
+          * Presentation: `mobile` gives the controls inside touch sizes (they follow the toolbar) and more room between them, `desktop` the regular toolbar and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * How the toolbar fits when its controls are wider than its container: `wrap` moves groups and controls onto more rows, `scroll` keeps one row that scrolls sideways inside the toolbar.
+          * @default "wrap"
+         */
+        "overflow": ToolbarOverflow;
+        /**
+          * Pass Through options for the toolbar sections.
+          * @default null
+         */
+        "pt"?: AnyToolbarPassThroughOptions;
+        /**
+          * Style class of the toolbar.
+          * @default null
+         */
+        "styleClass": string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * Tooltip displays a short description while a trigger is hovered or focused.
      * In mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows
      * it, or a long press when the trigger is itself interactive (a button or a
@@ -6779,6 +6842,14 @@ export namespace Components {
         "textTitle": string;
     }
     interface ToggleButtonMobile {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ToolbarDemo {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ToolbarMobile {
         "textId": string;
         "textTitle": string;
     }
@@ -8253,6 +8324,30 @@ declare global {
     var HTMLAnyToggleButtonElement: {
         prototype: HTMLAnyToggleButtonElement;
         new (): HTMLAnyToggleButtonElement;
+    };
+    /**
+     * Toolbar is a horizontal bar of actions: buttons, fields and other controls
+     * in three groups, `start`, `center` and `end`. Content without a slot joins
+     * the start group. A group without content is left out, and a toolbar with
+     * nothing in it is not shown.
+     * The bar is a `role="toolbar"` named by `ariaLabel`. Every control keeps its
+     * own Tab stop, and Left and Right (and Home and End) also move the focus
+     * between the toolbar's controls in their Tab order, wrapping at the ends and
+     * skipping disabled and hidden ones. A control that uses those keys itself,
+     * such as a text field, a dropdown or a slider, keeps them.
+     * A toolbar wider than its container never overflows the page: by default
+     * (`overflow="wrap"`) the groups and their controls wrap onto more rows,
+     * and `overflow="scroll"` keeps one row that scrolls sideways inside the
+     * toolbar. The look follows the tokens `--toolbarBg`, `--toolbarColor`,
+     * `--toolbarBorder`, `--toolbarRadius`, `--toolbarPadding` and
+     * `--toolbarGap`. In mobile mode (`deviceMode`) the controls inside follow
+     * it (touch-sized buttons) and the gaps grow.
+     */
+    interface HTMLAnyToolbarElement extends Components.AnyToolbar, HTMLStencilElement {
+    }
+    var HTMLAnyToolbarElement: {
+        prototype: HTMLAnyToolbarElement;
+        new (): HTMLAnyToolbarElement;
     };
     interface HTMLAnyTooltipElementEventMap {
         "aOnShow": void;
@@ -9778,6 +9873,18 @@ declare global {
         prototype: HTMLToggleButtonMobileElement;
         new (): HTMLToggleButtonMobileElement;
     };
+    interface HTMLToolbarDemoElement extends Components.ToolbarDemo, HTMLStencilElement {
+    }
+    var HTMLToolbarDemoElement: {
+        prototype: HTMLToolbarDemoElement;
+        new (): HTMLToolbarDemoElement;
+    };
+    interface HTMLToolbarMobileElement extends Components.ToolbarMobile, HTMLStencilElement {
+    }
+    var HTMLToolbarMobileElement: {
+        prototype: HTMLToolbarMobileElement;
+        new (): HTMLToolbarMobileElement;
+    };
     interface HTMLTooltipBasicElement extends Components.TooltipBasic, HTMLStencilElement {
     }
     var HTMLTooltipBasicElement: {
@@ -9919,6 +10026,7 @@ declare global {
         "any-tag": HTMLAnyTagElement;
         "any-toast": HTMLAnyToastElement;
         "any-toggle-button": HTMLAnyToggleButtonElement;
+        "any-toolbar": HTMLAnyToolbarElement;
         "any-tooltip": HTMLAnyTooltipElement;
         "any-tree": HTMLAnyTreeElement;
         "any-tree-table": HTMLAnyTreeTableElement;
@@ -10143,6 +10251,8 @@ declare global {
         "toast-positions": HTMLToastPositionsElement;
         "toggle-button-demo": HTMLToggleButtonDemoElement;
         "toggle-button-mobile": HTMLToggleButtonMobileElement;
+        "toolbar-demo": HTMLToolbarDemoElement;
+        "toolbar-mobile": HTMLToolbarMobileElement;
         "tooltip-basic": HTMLTooltipBasicElement;
         "tooltip-examples": HTMLTooltipExamplesElement;
         "tooltip-mobile": HTMLTooltipMobileElement;
@@ -15773,6 +15883,65 @@ declare namespace LocalJSX {
         "unstyled"?: boolean;
     }
     /**
+     * Toolbar is a horizontal bar of actions: buttons, fields and other controls
+     * in three groups, `start`, `center` and `end`. Content without a slot joins
+     * the start group. A group without content is left out, and a toolbar with
+     * nothing in it is not shown.
+     * The bar is a `role="toolbar"` named by `ariaLabel`. Every control keeps its
+     * own Tab stop, and Left and Right (and Home and End) also move the focus
+     * between the toolbar's controls in their Tab order, wrapping at the ends and
+     * skipping disabled and hidden ones. A control that uses those keys itself,
+     * such as a text field, a dropdown or a slider, keeps them.
+     * A toolbar wider than its container never overflows the page: by default
+     * (`overflow="wrap"`) the groups and their controls wrap onto more rows,
+     * and `overflow="scroll"` keeps one row that scrolls sideways inside the
+     * toolbar. The look follows the tokens `--toolbarBg`, `--toolbarColor`,
+     * `--toolbarBorder`, `--toolbarRadius`, `--toolbarPadding` and
+     * `--toolbarGap`. In mobile mode (`deviceMode`) the controls inside follow
+     * it (touch-sized buttons) and the gaps grow.
+     */
+    interface AnyToolbar {
+        /**
+          * Inline style of the toolbar.
+          * @default null
+         */
+        "anyStyle"?: any;
+        /**
+          * Accessible name of the toolbar, such as "Text formatting". Name every toolbar when a page has more than one.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
+          * Presentation: `mobile` gives the controls inside touch sizes (they follow the toolbar) and more room between them, `desktop` the regular toolbar and `auto` follows the viewport and touch input. Inherits the closest ancestor's `deviceMode`, then the global `deviceMode` config.
+         */
+        "deviceMode"?: DeviceMode;
+        /**
+          * External styles adopted into this component's shadow root. The global `externalStyles` config is applied as well.
+          * @default null
+         */
+        "externalStyles"?: AnywhereStyle[];
+        /**
+          * How the toolbar fits when its controls are wider than its container: `wrap` moves groups and controls onto more rows, `scroll` keeps one row that scrolls sideways inside the toolbar.
+          * @default "wrap"
+         */
+        "overflow"?: ToolbarOverflow;
+        /**
+          * Pass Through options for the toolbar sections.
+          * @default null
+         */
+        "pt"?: AnyToolbarPassThroughOptions;
+        /**
+          * Style class of the toolbar.
+          * @default null
+         */
+        "styleClass"?: string;
+        /**
+          * Removes the default styles. Falls back to the global `unstyled` config.
+          * @default undefined
+         */
+        "unstyled"?: boolean;
+    }
+    /**
      * Tooltip displays a short description while a trigger is hovered or focused.
      * In mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows
      * it, or a long press when the trigger is itself interactive (a button or a
@@ -17149,6 +17318,14 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    interface ToolbarDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
+    interface ToolbarMobile {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface TooltipBasic {
     }
     interface TooltipExamples {
@@ -18157,6 +18334,14 @@ declare namespace LocalJSX {
         "unstyled": boolean;
         "deviceMode": DeviceMode;
     }
+    interface AnyToolbarAttributes {
+        "ariaLabel": string;
+        "overflow": ToolbarOverflow;
+        "anyStyle": string;
+        "styleClass": string;
+        "unstyled": boolean;
+        "deviceMode": DeviceMode;
+    }
     interface AnyTooltipAttributes {
         "content": string;
         "position": "top" | "bottom" | "left" | "right";
@@ -19035,6 +19220,14 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface ToolbarDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
+    interface ToolbarMobileAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface TooltipExamplesAttributes {
         "textId": string;
     }
@@ -19140,6 +19333,7 @@ declare namespace LocalJSX {
         "any-tag": Omit<AnyTag, keyof AnyTagAttributes> & { [K in keyof AnyTag & keyof AnyTagAttributes]?: AnyTag[K] } & { [K in keyof AnyTag & keyof AnyTagAttributes as `attr:${K}`]?: AnyTagAttributes[K] } & { [K in keyof AnyTag & keyof AnyTagAttributes as `prop:${K}`]?: AnyTag[K] };
         "any-toast": Omit<AnyToast, keyof AnyToastAttributes> & { [K in keyof AnyToast & keyof AnyToastAttributes]?: AnyToast[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `attr:${K}`]?: AnyToastAttributes[K] } & { [K in keyof AnyToast & keyof AnyToastAttributes as `prop:${K}`]?: AnyToast[K] };
         "any-toggle-button": Omit<AnyToggleButton, keyof AnyToggleButtonAttributes> & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes]?: AnyToggleButton[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `attr:${K}`]?: AnyToggleButtonAttributes[K] } & { [K in keyof AnyToggleButton & keyof AnyToggleButtonAttributes as `prop:${K}`]?: AnyToggleButton[K] };
+        "any-toolbar": Omit<AnyToolbar, keyof AnyToolbarAttributes> & { [K in keyof AnyToolbar & keyof AnyToolbarAttributes]?: AnyToolbar[K] } & { [K in keyof AnyToolbar & keyof AnyToolbarAttributes as `attr:${K}`]?: AnyToolbarAttributes[K] } & { [K in keyof AnyToolbar & keyof AnyToolbarAttributes as `prop:${K}`]?: AnyToolbar[K] };
         "any-tooltip": Omit<AnyTooltip, keyof AnyTooltipAttributes> & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes]?: AnyTooltip[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `attr:${K}`]?: AnyTooltipAttributes[K] } & { [K in keyof AnyTooltip & keyof AnyTooltipAttributes as `prop:${K}`]?: AnyTooltip[K] };
         "any-tree": Omit<AnyTree, keyof AnyTreeAttributes> & { [K in keyof AnyTree & keyof AnyTreeAttributes]?: AnyTree[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `attr:${K}`]?: AnyTreeAttributes[K] } & { [K in keyof AnyTree & keyof AnyTreeAttributes as `prop:${K}`]?: AnyTree[K] };
         "any-tree-table": Omit<AnyTreeTable, keyof AnyTreeTableAttributes> & { [K in keyof AnyTreeTable & keyof AnyTreeTableAttributes]?: AnyTreeTable[K] } & { [K in keyof AnyTreeTable & keyof AnyTreeTableAttributes as `attr:${K}`]?: AnyTreeTableAttributes[K] } & { [K in keyof AnyTreeTable & keyof AnyTreeTableAttributes as `prop:${K}`]?: AnyTreeTable[K] };
@@ -19364,6 +19558,8 @@ declare namespace LocalJSX {
         "toast-positions": ToastPositions;
         "toggle-button-demo": Omit<ToggleButtonDemo, keyof ToggleButtonDemoAttributes> & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes]?: ToggleButtonDemo[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `attr:${K}`]?: ToggleButtonDemoAttributes[K] } & { [K in keyof ToggleButtonDemo & keyof ToggleButtonDemoAttributes as `prop:${K}`]?: ToggleButtonDemo[K] };
         "toggle-button-mobile": Omit<ToggleButtonMobile, keyof ToggleButtonMobileAttributes> & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes]?: ToggleButtonMobile[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `attr:${K}`]?: ToggleButtonMobileAttributes[K] } & { [K in keyof ToggleButtonMobile & keyof ToggleButtonMobileAttributes as `prop:${K}`]?: ToggleButtonMobile[K] };
+        "toolbar-demo": Omit<ToolbarDemo, keyof ToolbarDemoAttributes> & { [K in keyof ToolbarDemo & keyof ToolbarDemoAttributes]?: ToolbarDemo[K] } & { [K in keyof ToolbarDemo & keyof ToolbarDemoAttributes as `attr:${K}`]?: ToolbarDemoAttributes[K] } & { [K in keyof ToolbarDemo & keyof ToolbarDemoAttributes as `prop:${K}`]?: ToolbarDemo[K] };
+        "toolbar-mobile": Omit<ToolbarMobile, keyof ToolbarMobileAttributes> & { [K in keyof ToolbarMobile & keyof ToolbarMobileAttributes]?: ToolbarMobile[K] } & { [K in keyof ToolbarMobile & keyof ToolbarMobileAttributes as `attr:${K}`]?: ToolbarMobileAttributes[K] } & { [K in keyof ToolbarMobile & keyof ToolbarMobileAttributes as `prop:${K}`]?: ToolbarMobile[K] };
         "tooltip-basic": TooltipBasic;
         "tooltip-examples": Omit<TooltipExamples, keyof TooltipExamplesAttributes> & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes]?: TooltipExamples[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `attr:${K}`]?: TooltipExamplesAttributes[K] } & { [K in keyof TooltipExamples & keyof TooltipExamplesAttributes as `prop:${K}`]?: TooltipExamples[K] };
         "tooltip-mobile": Omit<TooltipMobile, keyof TooltipMobileAttributes> & { [K in keyof TooltipMobile & keyof TooltipMobileAttributes]?: TooltipMobile[K] } & { [K in keyof TooltipMobile & keyof TooltipMobileAttributes as `attr:${K}`]?: TooltipMobileAttributes[K] } & { [K in keyof TooltipMobile & keyof TooltipMobileAttributes as `prop:${K}`]?: TooltipMobile[K] };
@@ -19813,6 +20009,25 @@ declare module "@stencil/core" {
              */
             "any-toggle-button": LocalJSX.IntrinsicElements["any-toggle-button"] & JSXBase.HTMLAttributes<HTMLAnyToggleButtonElement>;
             /**
+             * Toolbar is a horizontal bar of actions: buttons, fields and other controls
+             * in three groups, `start`, `center` and `end`. Content without a slot joins
+             * the start group. A group without content is left out, and a toolbar with
+             * nothing in it is not shown.
+             * The bar is a `role="toolbar"` named by `ariaLabel`. Every control keeps its
+             * own Tab stop, and Left and Right (and Home and End) also move the focus
+             * between the toolbar's controls in their Tab order, wrapping at the ends and
+             * skipping disabled and hidden ones. A control that uses those keys itself,
+             * such as a text field, a dropdown or a slider, keeps them.
+             * A toolbar wider than its container never overflows the page: by default
+             * (`overflow="wrap"`) the groups and their controls wrap onto more rows,
+             * and `overflow="scroll"` keeps one row that scrolls sideways inside the
+             * toolbar. The look follows the tokens `--toolbarBg`, `--toolbarColor`,
+             * `--toolbarBorder`, `--toolbarRadius`, `--toolbarPadding` and
+             * `--toolbarGap`. In mobile mode (`deviceMode`) the controls inside follow
+             * it (touch-sized buttons) and the gaps grow.
+             */
+            "any-toolbar": LocalJSX.IntrinsicElements["any-toolbar"] & JSXBase.HTMLAttributes<HTMLAnyToolbarElement>;
+            /**
              * Tooltip displays a short description while a trigger is hovered or focused.
              * In mobile mode (`deviceMode`) there is no hover: a tap on the trigger shows
              * it, or a long press when the trigger is itself interactive (a button or a
@@ -20085,6 +20300,8 @@ declare module "@stencil/core" {
             "toast-positions": LocalJSX.IntrinsicElements["toast-positions"] & JSXBase.HTMLAttributes<HTMLToastPositionsElement>;
             "toggle-button-demo": LocalJSX.IntrinsicElements["toggle-button-demo"] & JSXBase.HTMLAttributes<HTMLToggleButtonDemoElement>;
             "toggle-button-mobile": LocalJSX.IntrinsicElements["toggle-button-mobile"] & JSXBase.HTMLAttributes<HTMLToggleButtonMobileElement>;
+            "toolbar-demo": LocalJSX.IntrinsicElements["toolbar-demo"] & JSXBase.HTMLAttributes<HTMLToolbarDemoElement>;
+            "toolbar-mobile": LocalJSX.IntrinsicElements["toolbar-mobile"] & JSXBase.HTMLAttributes<HTMLToolbarMobileElement>;
             "tooltip-basic": LocalJSX.IntrinsicElements["tooltip-basic"] & JSXBase.HTMLAttributes<HTMLTooltipBasicElement>;
             "tooltip-examples": LocalJSX.IntrinsicElements["tooltip-examples"] & JSXBase.HTMLAttributes<HTMLTooltipExamplesElement>;
             "tooltip-mobile": LocalJSX.IntrinsicElements["tooltip-mobile"] & JSXBase.HTMLAttributes<HTMLTooltipMobileElement>;

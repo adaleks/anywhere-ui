@@ -57,6 +57,7 @@ import { defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/
 import { defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
 import { defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
 import { defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
+import { defineCustomElement as defineAnyToolbar } from '@anywhere-ui/core/dist/components/any-toolbar.js';
 import { defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { defineCustomElement as defineAnyTreeTable } from '@anywhere-ui/core/dist/components/any-tree-table.js';
@@ -2104,6 +2105,29 @@ export declare interface AnyToggleButton extends Components.AnyToggleButton {
    */
   aOnBlur: EventEmitter<AnyToggleButtonCustomEvent<FocusEvent>>;
 }
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineAnyToolbar,
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'overflow', 'pt', 'styleClass', 'unstyled']
+})
+@Component({
+  selector: 'any-toolbar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['anyStyle', 'ariaLabel', 'deviceMode', 'externalStyles', 'overflow', 'pt', 'styleClass', 'unstyled'],
+})
+export class AnyToolbar {
+  protected el: HTMLAnyToolbarElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface AnyToolbar extends Components.AnyToolbar {}
 
 
 @ProxyCmp({

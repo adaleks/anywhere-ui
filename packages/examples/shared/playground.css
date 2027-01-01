@@ -348,6 +348,15 @@ app-root {
   margin: 0;
 }
 
+.pg-preview-toolbar {
+  width: 36rem;
+  max-width: 100%;
+}
+
+.pg-preview-toolbar-title {
+  font-weight: 600;
+}
+
 .pg-preview-panel {
   width: 24rem;
   max-width: 100%;

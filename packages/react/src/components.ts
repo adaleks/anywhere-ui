@@ -61,6 +61,7 @@ import { AnyTabView as AnyTabViewElement, defineCustomElement as defineAnyTabVie
 import { AnyTag as AnyTagElement, defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
 import { AnyToast as AnyToastElement, defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
 import { AnyToggleButton as AnyToggleButtonElement, defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
+import { AnyToolbar as AnyToolbarElement, defineCustomElement as defineAnyToolbar } from '@anywhere-ui/core/dist/components/any-toolbar.js';
 import { AnyTooltip as AnyTooltipElement, defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement, defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyTreeTable as AnyTreeTableElement, defineCustomElement as defineAnyTreeTable } from '@anywhere-ui/core/dist/components/any-tree-table.js';
@@ -957,6 +958,17 @@ export const AnyToggleButton: StencilReactComponent<AnyToggleButtonElement, AnyT
       onAOnBlur: 'aOnBlur'
     } as AnyToggleButtonEvents,
     defineCustomElement: defineAnyToggleButton,
+});
+
+export type AnyToolbarEvents = NonNullable<unknown>;
+
+export const AnyToolbar: StencilReactComponent<AnyToolbarElement, AnyToolbarEvents, Components.AnyToolbar> = /*@__PURE__*/ createComponent<AnyToolbarElement, AnyToolbarEvents, Components.AnyToolbar>({
+    tagName: 'any-toolbar',
+    elementClass: AnyToolbarElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as AnyToolbarEvents,
+    defineCustomElement: defineAnyToolbar,
 });
 
 export type AnyTooltipEvents = {

@@ -53,6 +53,7 @@ export const DIRECTIVES = [
   d.AnyTag,
   d.AnyToast,
   d.AnyToggleButton,
+  d.AnyToolbar,
   d.AnyTooltip,
   d.AnyTree,
   d.AnyTreeTable,

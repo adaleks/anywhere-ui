@@ -55,6 +55,7 @@ const CONTENT = {
   "any-divider": "<span>Or continue with</span>",
   "any-panel": '<any-button slot="icons" label="Export"></any-button><p>Orders grew by 12%.</p><span slot="footer">Updated today</span>',
   "any-fieldset": '<any-input-text label="City"></any-input-text>',
+  "any-toolbar": '<any-button slot="start" label="New"></any-button><span slot="center">Report</span><any-button slot="end" label="Share"></any-button>',
   "any-card": '<h3 slot="title">Delivery</h3><p>Your order left the warehouse.</p><any-button slot="footer" label="Track parcel"></any-button>',
   "any-avatar-group":
     '<any-avatar label="AL" shape="circle"></any-avatar><any-avatar label="GH" shape="circle"></any-avatar><any-avatar label="AT" shape="circle"></any-avatar>',
@@ -84,6 +85,7 @@ const ATTRS = {
   "any-card": 'subtitle="Arrives Friday"',
   "any-panel": 'header="Monthly report" toggleable',
   "any-fieldset": 'legend="Shipping address" toggleable collapsed',
+  "any-toolbar": 'aria-label="Files" overflow="scroll"',
   "any-dropdown": 'placeholder="Pick a city"',
   "any-multiselect": 'placeholder="Pick cities"',
   "any-autocomplete": 'placeholder="Search"',

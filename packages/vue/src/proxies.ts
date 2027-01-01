@@ -55,6 +55,7 @@ import { defineCustomElement as defineAnyTabView } from '@anywhere-ui/core/dist/
 import { defineCustomElement as defineAnyTag } from '@anywhere-ui/core/dist/components/any-tag.js';
 import { defineCustomElement as defineAnyToast } from '@anywhere-ui/core/dist/components/any-toast.js';
 import { defineCustomElement as defineAnyToggleButton } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
+import { defineCustomElement as defineAnyToolbar } from '@anywhere-ui/core/dist/components/any-toolbar.js';
 import { defineCustomElement as defineAnyTooltip } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { defineCustomElement as defineAnyTree } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { defineCustomElement as defineAnyTreeTable } from '@anywhere-ui/core/dist/components/any-tree-table.js';
@@ -1474,6 +1475,18 @@ export const AnyToggleButton: StencilVueComponent<JSX.AnyToggleButton, JSX.AnyTo
   'aOnBlur'
 ],
 'checked', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
+
+
+export const AnyToolbar: StencilVueComponent<JSX.AnyToolbar> = /*@__PURE__*/ defineContainer<JSX.AnyToolbar>('any-toolbar', defineAnyToolbar, [
+  'ariaLabel',
+  'overflow',
+  'anyStyle',
+  'styleClass',
+  'pt',
+  'unstyled',
+  'externalStyles',
+  'deviceMode'
+], [], undefined, undefined, undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyTooltip: StencilVueComponent<JSX.AnyTooltip> = /*@__PURE__*/ defineContainer<JSX.AnyTooltip>('any-tooltip', defineAnyTooltip, [

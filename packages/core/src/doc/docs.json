@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T01:50:45",
+  "timestamp": "2027-01-01T14:26:45",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -38572,6 +38572,390 @@
       }
     },
     {
+      "filePath": "src/components/toolbar/toolbar.tsx",
+      "encapsulation": "shadow",
+      "tag": "any-toolbar",
+      "readme": "# any-toolbar\n\n\n",
+      "docs": "Toolbar is a horizontal bar of actions: buttons, fields and other controls\nin three groups, `start`, `center` and `end`. Content without a slot joins\nthe start group. A group without content is left out, and a toolbar with\nnothing in it is not shown.\n\nThe bar is a `role=\"toolbar\"` named by `ariaLabel`. Every control keeps its\nown Tab stop, and Left and Right (and Home and End) also move the focus\nbetween the toolbar's controls in their Tab order, wrapping at the ends and\nskipping disabled and hidden ones. A control that uses those keys itself,\nsuch as a text field, a dropdown or a slider, keeps them.\n\nA toolbar wider than its container never overflows the page: by default\n(`overflow=\"wrap\"`) the groups and their controls wrap onto more rows,\nand `overflow=\"scroll\"` keeps one row that scrolls sideways inside the\ntoolbar. The look follows the tokens `--toolbarBg`, `--toolbarColor`,\n`--toolbarBorder`, `--toolbarRadius`, `--toolbarPadding` and\n`--toolbarGap`. In mobile mode (`deviceMode`) the controls inside follow\nit (touch-sized buttons) and the gaps grow.",
+      "docsTags": [
+        {
+          "name": "slot",
+          "text": "start - Controls at the start of the toolbar."
+        },
+        {
+          "name": "slot",
+          "text": "- Content without a slot, shown in the start group after the `start` slot."
+        },
+        {
+          "name": "slot",
+          "text": "center - Controls in the middle of the toolbar."
+        },
+        {
+          "name": "slot",
+          "text": "end - Controls at the end of the toolbar."
+        },
+        {
+          "name": "part",
+          "text": "root - The toolbar element (`role=\"toolbar\"`)."
+        },
+        {
+          "name": "part",
+          "text": "start - The group at the start."
+        },
+        {
+          "name": "part",
+          "text": "center - The group in the middle."
+        },
+        {
+          "name": "part",
+          "text": "end - The group at the end."
+        }
+      ],
+      "usage": {},
+      "props": [
+        {
+          "name": "anyStyle",
+          "type": "any",
+          "complexType": {
+            "original": "any",
+            "resolved": "any",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "any-style",
+          "reflectToAttr": false,
+          "docs": "Inline style of the toolbar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "any"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of the toolbar, such as \"Text formatting\". Name every\ntoolbar when a page has more than one.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "deviceMode",
+          "type": "\"auto\" | \"desktop\" | \"mobile\"",
+          "complexType": {
+            "original": "DeviceMode",
+            "resolved": "\"auto\" | \"desktop\" | \"mobile\"",
+            "references": {
+              "DeviceMode": {
+                "location": "import",
+                "path": "../../utils/device-mode",
+                "id": "src/utils/device-mode.ts::DeviceMode",
+                "referenceLocation": "DeviceMode"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "device-mode",
+          "reflectToAttr": false,
+          "docs": "Presentation: `mobile` gives the controls inside touch sizes (they follow\nthe toolbar) and more room between them, `desktop` the regular toolbar\nand `auto` follows the viewport and touch input. Inherits the closest\nancestor's `deviceMode`, then the global `deviceMode` config.",
+          "docsTags": [],
+          "values": [
+            {
+              "value": "auto",
+              "type": "string"
+            },
+            {
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "value": "mobile",
+              "type": "string"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "externalStyles",
+          "type": "AnywhereStyle[]",
+          "complexType": {
+            "original": "AnywhereStyle[]",
+            "resolved": "AnywhereStyle[]",
+            "references": {
+              "AnywhereStyle": {
+                "location": "import",
+                "path": "../../utils/styles",
+                "id": "src/utils/styles.ts::AnywhereStyle",
+                "referenceLocation": "AnywhereStyle"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "External styles adopted into this component's shadow root. The global\n`externalStyles` config is applied as well.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnywhereStyle[]"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "overflow",
+          "type": "\"scroll\" | \"wrap\"",
+          "complexType": {
+            "original": "ToolbarOverflow",
+            "resolved": "\"scroll\" | \"wrap\"",
+            "references": {
+              "ToolbarOverflow": {
+                "location": "local",
+                "path": "C:/work/anywhere-ui/packages/core/src/components/toolbar/toolbar.tsx",
+                "id": "src/components/toolbar/toolbar.tsx::ToolbarOverflow"
+              }
+            }
+          },
+          "mutable": false,
+          "attr": "overflow",
+          "reflectToAttr": false,
+          "docs": "How the toolbar fits when its controls are wider than its container:\n`wrap` moves groups and controls onto more rows, `scroll` keeps one row\nthat scrolls sideways inside the toolbar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"wrap\""
+            }
+          ],
+          "default": "\"wrap\"",
+          "values": [
+            {
+              "value": "scroll",
+              "type": "string"
+            },
+            {
+              "value": "wrap",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "pt",
+          "type": "AnyToolbarPassThroughOptions",
+          "complexType": {
+            "original": "AnyToolbarPassThroughOptions",
+            "resolved": "AnyToolbarPassThroughOptions",
+            "references": {
+              "AnyToolbarPassThroughOptions": {
+                "location": "import",
+                "path": "./toolbar-pt",
+                "id": "src/components/toolbar/toolbar-pt.ts::AnyToolbarPassThroughOptions",
+                "referenceLocation": "AnyToolbarPassThroughOptions"
+              }
+            }
+          },
+          "mutable": false,
+          "reflectToAttr": false,
+          "docs": "Pass Through options for the toolbar sections.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "AnyToolbarPassThroughOptions"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "styleClass",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "style-class",
+          "reflectToAttr": false,
+          "docs": "Style class of the toolbar.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "unstyled",
+          "type": "boolean",
+          "complexType": {
+            "original": "boolean",
+            "resolved": "boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "unstyled",
+          "reflectToAttr": false,
+          "docs": "Removes the default styles. Falls back to the global `unstyled` config.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "undefined"
+            }
+          ],
+          "default": "undefined",
+          "values": [
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [
+        {
+          "name": "--toolbarBg",
+          "annotation": "prop",
+          "docs": "Background of the toolbar."
+        },
+        {
+          "name": "--toolbarBorder",
+          "annotation": "prop",
+          "docs": "Border of the toolbar."
+        },
+        {
+          "name": "--toolbarColor",
+          "annotation": "prop",
+          "docs": "Color of the text in the toolbar."
+        },
+        {
+          "name": "--toolbarGap",
+          "annotation": "prop",
+          "docs": "Room between the groups and between the controls in a group."
+        },
+        {
+          "name": "--toolbarPadding",
+          "annotation": "prop",
+          "docs": "Padding around the groups."
+        },
+        {
+          "name": "--toolbarRadius",
+          "annotation": "prop",
+          "docs": "Corner radius of the toolbar."
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "Content without a slot, shown in the start group after the `start` slot."
+        },
+        {
+          "name": "center",
+          "docs": "Controls in the middle of the toolbar."
+        },
+        {
+          "name": "end",
+          "docs": "Controls at the end of the toolbar."
+        },
+        {
+          "name": "start",
+          "docs": "Controls at the start of the toolbar."
+        }
+      ],
+      "parts": [
+        {
+          "name": "center",
+          "docs": "The group in the middle."
+        },
+        {
+          "name": "end",
+          "docs": "The group at the end."
+        },
+        {
+          "name": "root",
+          "docs": "The toolbar element (`role=\"toolbar\"`)."
+        },
+        {
+          "name": "start",
+          "docs": "The group at the start."
+        }
+      ],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/tooltip/tooltip.tsx",
       "encapsulation": "shadow",
       "tag": "any-tooltip",
@@ -55906,6 +56290,140 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/toolbar/toolbar-demo/toolbar-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "toolbar-demo",
+      "readme": "# toolbar-demo\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
+      "filePath": "src/components/app-showcase/pages/toolbar/toolbar-mobile/toolbar-mobile.tsx",
+      "encapsulation": "scoped",
+      "tag": "toolbar-mobile",
+      "readme": "# toolbar-mobile\n\n\n",
+      "docs": "",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/tooltip/tooltip-basic/tooltip-basic.tsx",
       "encapsulation": "scoped",
       "tag": "tooltip-basic",
@@ -57093,6 +57611,16 @@
       "declaration": "export interface TabViewChangeEvent {\n  /** Index of the tab that became active. */\n  index: number;\n  /** The click, key or touch event that activated it. */\n  originalEvent?: Event;\n}",
       "docstring": "Detail of `aOnTabChange`.",
       "path": "src/components/tab-view/tab-view.tsx"
+    },
+    "src/components/toolbar/toolbar.tsx::ToolbarOverflow": {
+      "declaration": "export type ToolbarOverflow = \"wrap\" | \"scroll\";",
+      "docstring": "",
+      "path": "src/components/toolbar/toolbar.tsx"
+    },
+    "src/components/toolbar/toolbar-pt.ts::AnyToolbarPassThroughOptions": {
+      "declaration": "export interface AnyToolbarPassThroughOptions extends PTOptions {\n  /** The toolbar element (`role=\"toolbar\"`). */\n  root?: PTSection;\n  /** The group at the start (the `start` slot and the content without a slot). */\n  start?: PTSection;\n  /** The group in the middle (the `center` slot). */\n  center?: PTSection;\n  /** The group at the end (the `end` slot). */\n  end?: PTSection;\n}",
+      "docstring": "",
+      "path": "src/components/toolbar/toolbar-pt.ts"
     },
     "src/components/tree/tree.tsx::TreeNode": {
       "declaration": "export interface TreeNode {\n  key?: string | number;\n  label: string;\n  icon?: string;\n  children?: TreeNode[];\n  disabled?: boolean;\n  leaf?: boolean;\n}",

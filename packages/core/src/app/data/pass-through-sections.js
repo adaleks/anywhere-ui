@@ -209,6 +209,12 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "legendLabel", description: "Legend text" },
     { name: "content", description: "Content" },
   ],
+  "any-toolbar": [
+    { name: "root", description: "Toolbar element (role=toolbar)" },
+    { name: "start", description: "Group at the start" },
+    { name: "center", description: "Group in the middle" },
+    { name: "end", description: "Group at the end" },
+  ],
   "any-card": [
     { name: "root", description: "Card element" },
     { name: "header", description: "Media area above the body" },

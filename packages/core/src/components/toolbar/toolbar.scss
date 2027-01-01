@@ -1,0 +1,142 @@
+@import "../../themes/anywhere.globals.scss";
+
+:host {
+  /**
+    * @prop --toolbarBg: Background of the toolbar.
+    * @prop --toolbarColor: Color of the text in the toolbar.
+    * @prop --toolbarBorder: Border of the toolbar.
+    * @prop --toolbarRadius: Corner radius of the toolbar.
+    * @prop --toolbarPadding: Padding around the groups.
+    * @prop --toolbarGap: Room between the groups and between the controls in a group.
+    */
+  // the text color without its alpha, so the tint of a theme with a translucent text color stays opaque
+  --toolbarBg: color-mix(in srgb, rgb(from var(--any-text, #495057) r g b / 1) 4%, var(--any-content-bg, #ffffff));
+  --toolbarColor: var(--any-text, #495057);
+  --toolbarBorder: 1px solid var(--any-border, #dee2e6);
+  --toolbarRadius: calc(var(--any-radius, 3px) * 2);
+  --toolbarPadding: 0.75rem;
+  --toolbarGap: 0.5rem;
+
+  display: block;
+  min-width: 0;
+}
+
+// `hidden` on the element hides it, as on a native element (a later layer cannot show it).
+:host([hidden]) {
+  display: none !important;
+}
+
+// an empty group, or a toolbar with nothing in it, is left out
+[hidden] {
+  display: none !important;
+}
+
+.any-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--toolbarGap);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--toolbarPadding);
+  border: var(--toolbarBorder);
+  border-radius: var(--toolbarRadius);
+  background: var(--toolbarBg);
+  color: var(--toolbarColor);
+}
+
+// A group is at least as wide as its widest control, so groups move onto a row of their own
+// before they squeeze their controls, and never wider than the toolbar (the controls wrap).
+.any-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--toolbarGap);
+  max-width: 100%;
+}
+
+// Without a center group the start group takes the start and the end group is pushed to
+// the end, also when it wraps onto a row of its own.
+.any-toolbar-start {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  margin-inline-end: auto;
+}
+
+.any-toolbar-end {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.any-toolbar-center {
+  flex: 0 1 auto;
+  justify-content: center;
+}
+
+// With a center group the start and end groups share the room equally, so the center
+// group sits in the middle of the toolbar.
+.any-toolbar-has-center {
+  .any-toolbar-start,
+  .any-toolbar-end {
+    flex: 1 1 0;
+    margin-inline: 0;
+  }
+}
+
+// One row that scrolls sideways inside the toolbar instead of wrapping.
+.any-toolbar-scroll {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+
+  .any-toolbar-group {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    max-width: none;
+  }
+
+  &.any-toolbar-has-center .any-toolbar-start,
+  &.any-toolbar-has-center .any-toolbar-end {
+    flex: 1 0 auto;
+  }
+}
+
+.any-toolbar-group ::slotted(*) {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+// the scrolling row keeps every control at its own width
+.any-toolbar-scroll .any-toolbar-group ::slotted(*) {
+  max-width: none;
+}
+
+// Mobile: the controls inside follow the toolbar into mobile mode (touch-sized); a little
+// more room between them, and less padding, so more of a narrow screen is left for them.
+:host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
+  --toolbarPadding: 0.5rem;
+  --toolbarGap: 0.625rem;
+
+  .any-toolbar-scroll {
+    scroll-padding-inline: var(--toolbarPadding);
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .any-toolbar-scroll {
+    scroll-behavior: auto;
+  }
+}
+
+// Unstyled: the shared reset removes the border, the background and the radius; no padding,
+// and the groups keep their layout with no gaps.
+:host(.any-unstyled) {
+  --toolbarPadding: 0;
+  --toolbarGap: 0;
+}

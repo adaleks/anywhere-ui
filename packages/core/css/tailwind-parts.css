@@ -12,6 +12,7 @@
 @custom-variant part-caption (&::part(caption));
 @custom-variant part-cell (&::part(cell));
 @custom-variant part-cellLabel (&::part(cellLabel));
+@custom-variant part-center (&::part(center));
 @custom-variant part-chip (&::part(chip));
 @custom-variant part-circle (&::part(circle));
 @custom-variant part-clearButton (&::part(clearButton));
@@ -28,6 +29,7 @@
 @custom-variant part-dropdownButton (&::part(dropdownButton));
 @custom-variant part-editor (&::part(editor));
 @custom-variant part-empty (&::part(empty));
+@custom-variant part-end (&::part(end));
 @custom-variant part-filter (&::part(filter));
 @custom-variant part-filterButton (&::part(filterButton));
 @custom-variant part-filterChip (&::part(filterChip));
@@ -126,6 +128,7 @@
 @custom-variant part-stackHeader (&::part(stackHeader));
 @custom-variant part-star (&::part(star));
 @custom-variant part-starSelected (&::part(starSelected));
+@custom-variant part-start (&::part(start));
 @custom-variant part-submenu (&::part(submenu));
 @custom-variant part-subtitle (&::part(subtitle));
 @custom-variant part-summary (&::part(summary));

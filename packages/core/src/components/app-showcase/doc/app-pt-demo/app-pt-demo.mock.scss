@@ -2607,6 +2607,41 @@
   color: var(--any-primary-500, #3b82f6);
 }
 
+.pt-mock-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: 32rem;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--any-border, #dee2e6);
+  border-radius: calc(var(--any-radius, 3px) * 2);
+  background: color-mix(in srgb, rgb(from var(--any-text, #495057) r g b / 1) 4%, var(--any-content-bg, #ffffff));
+  color: var(--any-text, #495057);
+}
+
+.pt-mock-toolbar__group {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.pt-mock-toolbar__center {
+  flex: 0 1 auto;
+  justify-content: center;
+  color: var(--any-text-emphasis, #343a40);
+  font-weight: 600;
+}
+
+.pt-mock-toolbar__end {
+  justify-content: flex-end;
+}
+
 .pt-mock-otp {
   display: inline-flex;
   flex-direction: column;

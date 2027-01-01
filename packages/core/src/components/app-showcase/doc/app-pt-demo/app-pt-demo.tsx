@@ -103,7 +103,7 @@ export class AppPtDemo {
     this.clearHighlight();
     this.renderedTag = this.tag;
 
-    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-tree-table", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-card", "any-panel", "any-fieldset", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
+    if (["any-dialog", "any-drawer", "any-toast", "any-confirm-dialog", "any-popover", "any-tooltip", "any-dropdown", "any-multiselect", "any-listbox", "any-accordion", "any-tab-view", "any-autocomplete", "any-date-picker", "any-contextmenu", "any-button", "any-input-text", "any-password", "any-input-textarea", "any-input-number", "any-checkbox", "any-radio-button", "any-input-switch", "any-skeleton", "any-ripple-effect", "any-virtual-scroller", "any-progress-bar", "any-tree", "any-tree-table", "any-data-table", "any-menu", "any-menubar", "any-breadcrumb", "any-radio-group", "any-badge", "any-paginator", "any-select-button", "any-toggle-button", "any-slider", "any-tag", "any-chip", "any-message", "any-progress-spinner", "any-avatar", "any-avatar-group", "any-divider", "any-card", "any-panel", "any-fieldset", "any-toolbar", "any-input-mask", "any-input-otp", "any-rating", "any-overlay"].includes(this.tag)) {
       this.previewHost.innerHTML =
         this.hasMobileSections && this.device === "mobile"
           ? this.mobileMockMarkup(this.tag)
@@ -844,6 +844,19 @@ export class AppPtDemo {
           </div>
           <div class="pt-mock-panel__content" data-pt-section="content">Orders grew by 12% compared with last month.</div>
           <div class="pt-mock-panel__footer" data-pt-section="footer">Updated today</div>
+        </div>`;
+    }
+    if (tag === "any-toolbar") {
+      return `
+        <div class="pt-mock pt-mock-toolbar" data-pt-section="root">
+          <div class="pt-mock-toolbar__group" data-pt-section="start">
+            <span class="pt-mock-card__button">New</span>
+            <span class="pt-mock-card__button pt-mock-card__button--outlined">Open</span>
+          </div>
+          <div class="pt-mock-toolbar__group pt-mock-toolbar__center" data-pt-section="center">Report</div>
+          <div class="pt-mock-toolbar__group pt-mock-toolbar__end" data-pt-section="end">
+            <span class="pt-mock-card__button">Share</span>
+          </div>
         </div>`;
     }
     if (tag === "any-fieldset") {

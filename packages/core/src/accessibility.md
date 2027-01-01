@@ -160,6 +160,17 @@ application-shell components added in 0.7.0.
 | Motion | the height animates over 200ms (`--fieldsetDuration`) and not at all with reduced motion |
 | Mobile | a 44px legend button with pressed feedback; the controls inside follow the fieldset into mobile mode |
 
+## Toolbar
+
+| Aspect | Contract |
+| --- | --- |
+| Role | `role="toolbar"` named by `ariaLabel`; name every toolbar when a page has more than one. An empty toolbar is not rendered |
+| Keyboard | every control keeps its own Tab stop; Left and Right (reversed in a right-to-left page), Home and End also move the focus between the toolbar's controls in their Tab order, wrapping at the ends. A control that uses those keys itself (a text field, a select, a slider, a radio group, a control that handles the key) keeps them |
+| Disabled | disabled and hidden controls are skipped by the arrow keys, as by Tab |
+| Overflow | never wider than its container: the groups and controls wrap onto more rows, or with `overflow="scroll"` one row scrolls inside the toolbar and the focused control scrolls into view |
+| Contrast | the background is `--any-content-bg` with 4% of `--any-text`, the text `--any-text`, in light and dark themes |
+| Mobile | the controls inside follow the toolbar into mobile mode and reach the 44px touch target, with more room between them |
+
 ## Avatar / AvatarGroup
 
 | Aspect | Contract |

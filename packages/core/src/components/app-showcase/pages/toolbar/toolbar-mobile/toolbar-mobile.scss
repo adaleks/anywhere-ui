@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.toolbar-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+}
+
+.toolbar-mobile__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 22rem;
+  max-width: 100%;
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.toolbar-mobile__item any-toolbar {
+  text-align: start;
+}
