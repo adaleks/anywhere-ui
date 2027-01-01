@@ -28,6 +28,7 @@
     AnyCard,
     AnyPanel,
     AnyFieldset,
+    AnyToolbar,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -103,6 +104,14 @@
     <AnyFieldset legend="Shipping address" toggleable>
       <AnyInputText label="City" />
     </AnyFieldset>
+    <AnyToolbar ariaLabel="Files">
+      {#snippet start()}
+        <AnyButton label="New" />
+      {/snippet}
+      {#snippet end()}
+        <AnyButton label="Share" />
+      {/snippet}
+    </AnyToolbar>
     <AnySkeleton width="10rem" height="1rem" />
     <AnyRadioGroup name="size" value="m">
       <AnyRadioButton value="s" label="Small" />

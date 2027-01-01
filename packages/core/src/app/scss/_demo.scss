@@ -1097,3 +1097,60 @@ input-number-vertical .full-card > any-input-number {
 .rating-demo-hearts::part(starSelected) {
   color: #e11d48;
 }
+
+// Toolbar demos: toolbars at the card's width, a narrow box for the overflow demo and a state line
+.toolbar-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.toolbar-demo-stack > any-select-button {
+  align-self: center;
+}
+
+.toolbar-demo-stack any-input-text {
+  width: 12rem;
+  max-width: 100%;
+}
+
+.toolbar-demo-stack any-input-text::part(input) {
+  width: 100%;
+}
+
+.toolbar-demo-narrow {
+  width: 22rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.toolbar-demo-title {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.toolbar-demo-sample {
+  margin: 0;
+  text-align: center;
+  font-weight: 400;
+}
+
+.toolbar-demo-sample.toolbar-demo-bold {
+  font-weight: 700;
+}
+
+.toolbar-demo-sample.toolbar-demo-italic {
+  font-style: italic;
+}
+
+.toolbar-demo-sample.toolbar-demo-underline {
+  text-decoration: underline;
+}
+
+.toolbar-demo-state {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}

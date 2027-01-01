@@ -379,8 +379,12 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   follows the animation with `CollapseController` from `utils/collapse.ts` (it marks the expanded
   content settled, so popups inside may overflow, also without a transition under reduced motion).
   A component that hides an empty section reads which named slots have content with
-  `filledSlots()` / `observeSlots()` from `utils/slots.ts` (Card, Panel) instead of its own
-  `MutationObserver`.
+  `filledSlots()` / `observeSlots()` from `utils/slots.ts` (Card, Panel, Toolbar) instead of its own
+  `MutationObserver`. A container whose arrow keys move between slotted controls (Toolbar) walks
+  them with `getFocusableElements()` from `utils/overlay.ts` (across slots and open shadow roots, in
+  Tab order, without disabled or hidden ones), keeps every Tab stop and leaves a key alone when the
+  control uses it itself (a text field, a select, a slider, or a handler that called
+  `preventDefault()`).
 - **Tailwind CSS page** (`/tailwind`, `src/app/views/Tailwind/`): a guide plus a live sample in an
   iframe, `src/app/tailwind/sample.html` (Tailwind v4 with the bridge and a headless Dialog styled
   through PT classes), whose CSS is compiled from `sample.input.css`. With `?showcase=1` it follows

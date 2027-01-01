@@ -226,6 +226,9 @@ export const PT_DEMOS = {
   "any-panel": {
     html: `<any-panel header="Monthly report" toggleable style="max-width: 22rem"><any-button slot="icons" label="Export" style-class="any-button-text"></any-button><p>Orders grew by 12% compared with last month.</p><span slot="footer">Updated today</span></any-panel>`,
   },
+  "any-toolbar": {
+    html: `<any-toolbar aria-label="Files" style="max-width: 32rem"><any-button slot="start" label="New"></any-button><any-button slot="start" label="Open" style-class="any-button-outlined"></any-button><span slot="center">Report</span><any-button slot="end" label="Share"></any-button></any-toolbar>`,
+  },
   "any-fieldset": {
     html: `<any-fieldset legend="Shipping address" toggleable style="max-width: 22rem"><any-input-text label="City" placeholder="Belgrade"></any-input-text></any-fieldset>`,
   },

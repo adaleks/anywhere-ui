@@ -25,6 +25,7 @@ import {
   AnyCard,
   AnyPanel,
   AnyFieldset,
+  AnyToolbar,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -86,6 +87,7 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
     AnyCard,
     AnyPanel,
     AnyFieldset,
+    AnyToolbar,
     AnyRadioButton,
     AnyRadioGroup,
     AnySkeleton,
@@ -133,6 +135,10 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
         <any-fieldset legend="Shipping address" toggleable>
           <any-input-text label="City"></any-input-text>
         </any-fieldset>
+        <any-toolbar ariaLabel="Files">
+          <any-button slot="start" label="New"></any-button>
+          <any-button slot="end" label="Share"></any-button>
+        </any-toolbar>
         <any-skeleton width="10rem" height="1rem"></any-skeleton>
         <any-radio-group name="size" value="m">
           <any-radio-button value="s" label="Small"></any-radio-button>

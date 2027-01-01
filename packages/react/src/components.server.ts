@@ -62,6 +62,7 @@ import { AnyTabView as AnyTabViewElement } from '@anywhere-ui/core/dist/componen
 import { AnyTag as AnyTagElement } from '@anywhere-ui/core/dist/components/any-tag.js';
 import { AnyToast as AnyToastElement } from '@anywhere-ui/core/dist/components/any-toast.js';
 import { AnyToggleButton as AnyToggleButtonElement } from '@anywhere-ui/core/dist/components/any-toggle-button.js';
+import { AnyToolbar as AnyToolbarElement } from '@anywhere-ui/core/dist/components/any-toolbar.js';
 import { AnyTooltip as AnyTooltipElement } from '@anywhere-ui/core/dist/components/any-tooltip.js';
 import { AnyTree as AnyTreeElement } from '@anywhere-ui/core/dist/components/any-tree.js';
 import { AnyTreeTable as AnyTreeTableElement } from '@anywhere-ui/core/dist/components/any-tree-table.js';
@@ -1613,6 +1614,23 @@ export const AnyToggleButton: StencilReactComponent<AnyToggleButtonElement, AnyT
     },
     hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.AnyToggleButton as StencilReactComponent<AnyToggleButtonElement, AnyToggleButtonEvents, Components.AnyToggleButton>,
+    serializeShadowRoot,
+});
+
+export type AnyToolbarEvents = NonNullable<unknown>;
+
+export const AnyToolbar: StencilReactComponent<AnyToolbarElement, AnyToolbarEvents, Components.AnyToolbar> = /*@__PURE__*/ createComponent<AnyToolbarElement, AnyToolbarEvents, Components.AnyToolbar>({
+    tagName: 'any-toolbar',
+    properties: {
+      ariaLabel: 'aria-label',
+      overflow: 'overflow',
+      anyStyle: 'any-style',
+      styleClass: 'style-class',
+      unstyled: 'unstyled',
+      deviceMode: 'device-mode'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@anywhere-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.AnyToolbar as StencilReactComponent<AnyToolbarElement, AnyToolbarEvents, Components.AnyToolbar>,
     serializeShadowRoot,
 });
 

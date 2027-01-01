@@ -9917,6 +9917,94 @@ export const COMPONENT_API = {
       "valueChange"
     ]
   },
+  "any-toolbar": {
+    "props": [
+      {
+        "name": "anyStyle",
+        "type": "any",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "any"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "deviceMode",
+        "type": "\"auto\" | \"desktop\" | \"mobile\"",
+        "default": null,
+        "optional": true,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "externalStyles",
+        "type": "AnywhereStyle[]",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnywhereStyle[]"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "overflow",
+        "type": "\"scroll\" | \"wrap\"",
+        "default": "\"wrap\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "pt",
+        "type": "AnyToolbarPassThroughOptions",
+        "default": "null",
+        "optional": true,
+        "values": [
+          "AnyToolbarPassThroughOptions"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "styleClass",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "unstyled",
+        "type": "boolean",
+        "default": "undefined",
+        "optional": true,
+        "values": [
+          "boolean"
+        ],
+        "mutable": false
+      }
+    ],
+    "events": []
+  },
   "any-tooltip": {
     "props": [
       {
@@ -10929,6 +11017,16 @@ export const COMPONENT_META = {
     "category": "Panel",
     "icon": "fa-solid:object-group",
     "description": "Groups related controls under a legend in a native fieldset, with a legend that can collapse it.",
+    "mobile": {
+      "status": "supported",
+      "milestone": "1.2.0"
+    }
+  },
+  "toolbar": {
+    "name": "Toolbar",
+    "category": "Panel",
+    "icon": "fa-solid:tools",
+    "description": "A bar of actions with start, center and end groups, arrow-key navigation and a layout that wraps or scrolls.",
     "mobile": {
       "status": "supported",
       "milestone": "1.2.0"

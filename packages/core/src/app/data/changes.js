@@ -36,6 +36,13 @@ const LIST_ORDER = ["breaking", "new", "updated", "deprecated"];
 export const PAGE_CHANGES = [
   // 1.2.0
   {
+    path: "/toolbar",
+    version: "1.2.0",
+    type: "new",
+    text: "A bar of actions in start, center and end groups with role=\"toolbar\": the arrow keys move between its controls, and on a narrow screen it wraps or scrolls instead of widening the page.",
+    issue: 429,
+  },
+  {
     path: "/panel",
     version: "1.2.0",
     type: "new",

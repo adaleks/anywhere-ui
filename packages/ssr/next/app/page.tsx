@@ -26,6 +26,7 @@ import {
   AnyCard,
   AnyPanel,
   AnyFieldset,
+  AnyToolbar,
   AnyRadioButton,
   AnyRadioGroup,
   AnySkeleton,
@@ -93,6 +94,10 @@ export default function Page() {
         <AnyFieldset legend="Shipping address" toggleable>
           <AnyInputText label="City" />
         </AnyFieldset>
+        <AnyToolbar ariaLabel="Files">
+          <AnyButton slot="start" label="New" />
+          <AnyButton slot="end" label="Share" />
+        </AnyToolbar>
         <AnySkeleton width="10rem" height="1rem" />
         <AnyRadioGroup name="size" value="m">
           <AnyRadioButton value="s" label="Small" />

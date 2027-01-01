@@ -38,6 +38,7 @@ const SERVER_COMPONENTS = {
     "any-card",
     "any-panel",
     "any-fieldset",
+    "any-toolbar",
     "any-skeleton",
     "any-radio-group",
     "any-radio-button",

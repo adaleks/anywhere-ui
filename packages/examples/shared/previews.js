@@ -144,6 +144,22 @@ const PREVIEWS = {
       )
     ),
 
+  // buttons in the start group, a title in the center and an action at the end
+  toolbar: ({ props, config }) =>
+    h(
+      "div",
+      { class: "pg-preview-toolbar" },
+      h(
+        "any-toolbar",
+        props,
+        h("any-button", { slot: "start", label: "New" }),
+        h("any-button", { slot: "start", label: "Open", styleClass: "any-button-outlined" }),
+        h("any-button", { slot: "start", label: "Save", styleClass: "any-button-outlined" }),
+        config.center ? h("span", { slot: "center", class: "pg-preview-toolbar-title" }, "Report") : null,
+        config.end ? h("any-button", { slot: "end", label: "Share" }) : null
+      )
+    ),
+
   // the badge slot; the avatar's own props come from the section
   avatar: ({ props, config }) =>
     h("any-avatar", props, config.badge ? h("any-badge", { slot: "badge", value: "4", severity: "danger" }) : null),
