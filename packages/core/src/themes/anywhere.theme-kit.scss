@@ -1,0 +1,135 @@
+// Theme kit (#459): the component tokens a theme derives from its seeds.
+//
+// The default theme (`anywhere.theme.default.scss`) still writes many component
+// tokens as light literals (list hover, switch track, tab headers, plain and
+// severity buttons). A theme built with this kit sets only seeds and its structural
+// choices, then includes `any-theme-components()` in the same block, so every one of
+// those tokens follows the seeds in light and dark alike.
+//
+//   :root[theme="haven-light"],
+//   :root[data-theme="haven-light"] {
+//     color-scheme: light;
+//     --any-primary-500: #0f766e;
+//     // ...every seed...
+//     @include any-theme-components(light);
+//   }
+//
+// It only declares component tokens (never the older names `anywhere.tokens.scss`
+// derives), so `npm run audit:tokens` reads this file with the themes.
+
+// Severity buttons: a background and a text color, at least 4.5:1. Hover and
+// active mix the background with black (light) or white (dark), which only raises
+// the contrast with the text.
+@mixin any-theme-severity($name, $bg, $text, $shade) {
+  --#{$name}ButtonBg: #{$bg};
+  --#{$name}ButtonTextColor: #{$text};
+  --#{$name}ButtonBorder: var(--any-border-width) solid #{$bg};
+  --#{$name}ButtonHoverBg: color-mix(in srgb, #{$bg} 88%, #{$shade});
+  --#{$name}ButtonTextHoverColor: #{$text};
+  --#{$name}ButtonHoverBorderColor: color-mix(in srgb, #{$bg} 88%, #{$shade});
+  --#{$name}ButtonActiveBg: color-mix(in srgb, #{$bg} 76%, #{$shade});
+  --#{$name}ButtonTextActiveColor: #{$text};
+  --#{$name}ButtonActiveBorderColor: color-mix(in srgb, #{$bg} 76%, #{$shade});
+  --#{$name}ButtonFocusShadow: var(--focusShadow);
+}
+
+@mixin any-theme-components($mode) {
+  // the color a hover mixes in, and how much of the text color tints a surface
+  $shade: #000000;
+  $hover: 4%;
+  $mask: rgba(0, 0, 0, 0.4);
+  @if $mode == dark {
+    $shade: #ffffff;
+    $hover: 6%;
+    $mask: rgba(0, 0, 0, 0.6);
+  }
+  // surfaces of the older palette (a theme sets --surface-ground and --surface-b,
+  // the page background)
+  --surface-a: var(--any-content-bg);
+  --surface-c: color-mix(in srgb, var(--any-text-emphasis) #{$hover}, var(--any-content-bg));
+  --surface-d: var(--any-border);
+  --surface-e: var(--any-content-bg);
+  --surface-f: var(--any-content-bg);
+  --surface-section: var(--any-content-bg);
+  --surface-hover: color-mix(in srgb, var(--any-text-emphasis) #{$hover}, var(--any-content-bg));
+  --maskbg: #{$mask};
+  --highlight-bg: var(--any-highlight-bg);
+  --highlight-text-color: var(--any-highlight-text);
+  --focus-ring: var(--focusShadow);
+
+  // fields
+  --inputPlaceholderTextColor: var(--any-text-muted);
+  --inputErrorBorder: var(--any-border-width) solid var(--any-error);
+  --inputErrorBorderColor: var(--any-error);
+  --inputFilledBg: color-mix(in srgb, var(--any-text-emphasis) #{$hover}, var(--any-field-bg));
+  --inputFilledFocusBg: var(--any-field-bg);
+  --inputFilledHoverBg: color-mix(in srgb, var(--any-text-emphasis) #{$hover}, var(--any-field-bg));
+
+  // lists and overlays
+  --inputListItemTextColor: var(--any-text);
+  --inputListItemHoverBgColor: var(--surface-hover);
+  --inputListItemHoverTextColor: var(--any-text-emphasis);
+  --inputListItemDividerColor: var(--any-border);
+  --inputListHeaderBg: color-mix(in srgb, var(--any-text-emphasis) #{$hover}, var(--any-content-bg));
+  --inputListHeaderBorder: var(--any-border-width) solid var(--any-border);
+  --inputContentPanelBgColor: var(--any-content-bg);
+  --inputOverlayBorder: var(--any-border-width) solid var(--any-border);
+  --inputOverlayDownShadow: var(--any-shadow-2);
+  --inputOverlayUpShadow: var(--any-shadow-2);
+
+  // switch, checkbox, radio button: their boundary reads the field border (3:1)
+  --inputSwitchBorderRadius: 999px;
+  --inputSwitchSliderOffBg: var(--any-field-border);
+  --inputSwitchSliderOffHoverBg: color-mix(in srgb, var(--any-field-border) 85%, #{$shade});
+  --inputSwitchHandleOffBg: var(--any-content-bg);
+  --inputSwitchHandleOnBg: var(--any-primary-contrast);
+  --checkboxBorder: calc(var(--any-border-width) * 2) solid var(--any-field-border);
+  --radiobuttonBorder: calc(var(--any-border-width) * 2) solid var(--any-field-border);
+
+  // panels and tabs
+  --panelHeaderBorderColor: var(--any-border);
+  --panelHeaderBorder: var(--any-border-width) solid var(--any-border);
+  --panelHeaderBg: color-mix(in srgb, var(--any-text-emphasis) #{$hover}, var(--any-content-bg));
+  --panelHeaderHoverBg: color-mix(in srgb, var(--any-text-emphasis) #{$hover * 2}, var(--any-content-bg));
+  --panelHeaderHoverBorderColor: var(--any-border);
+  --panelHeaderTextHoverColor: var(--any-text-emphasis);
+  --panelHeaderFontWeight: var(--any-font-weight-heading);
+  --panelContentBorderColor: var(--any-border);
+  --panelContentBorder: var(--any-border-width) solid var(--any-border);
+  --panelFooterBorder: var(--any-border-width) solid var(--any-border);
+  --panelFooterBg: var(--any-content-bg);
+  --tabviewNavBg: transparent;
+  --tabviewNavBorder: var(--any-border-width) solid var(--any-border);
+  --tabviewHeaderBorder: solid var(--any-border);
+  --tabviewHeaderBorderColor: transparent transparent var(--any-border) transparent;
+  --tabviewHeaderBg: transparent;
+  --tabviewHeaderHoverBg: transparent;
+  --tabviewHeaderHoverBorderColor: var(--any-field-border);
+  --tabviewHeaderTextHoverColor: var(--any-text-emphasis);
+  --tabviewHeaderActiveBg: transparent;
+
+  // buttons
+  --raisedButtonShadow: var(--any-shadow-1);
+  --outlinedButtonBorder: var(--any-border-width) solid;
+  --buttonBorder: var(--any-border-width) solid var(--any-primary-500);
+  --plainButtonTextColor: var(--any-text-muted);
+  --plainButtonHoverBgColor: var(--surface-hover);
+  --plainButtonActiveBgColor: color-mix(in srgb, var(--any-text-emphasis) #{$hover * 3}, var(--any-content-bg));
+  --linkButtonFocusShadow: var(--focusShadow);
+
+  @if $mode == dark {
+    @include any-theme-severity(secondary, #94a3b8, #0b1120, $shade);
+    @include any-theme-severity(success, #4ade80, #052e16, $shade);
+    @include any-theme-severity(info, #38bdf8, #082f49, $shade);
+    @include any-theme-severity(warning, #fbbf24, #1c1403, $shade);
+    @include any-theme-severity(help, #c084fc, #2e1065, $shade);
+    @include any-theme-severity(danger, #f87171, #2a0a0a, $shade);
+  } @else {
+    @include any-theme-severity(secondary, #475569, #ffffff, $shade);
+    @include any-theme-severity(success, #15803d, #ffffff, $shade);
+    @include any-theme-severity(info, #0369a1, #ffffff, $shade);
+    @include any-theme-severity(warning, #b45309, #ffffff, $shade);
+    @include any-theme-severity(help, #7e22ce, #ffffff, $shade);
+    @include any-theme-severity(danger, #c81e1e, #ffffff, $shade);
+  }
+}

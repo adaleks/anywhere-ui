@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: 1rem;
+  padding: calc(1rem * var(--any-density, 1));
   pointer-events: none;
 
   &.any-toast-container-top-right {
@@ -67,14 +67,14 @@
   align-items: flex-start;
   gap: 0.65rem;
   width: min(24rem, calc(100vw - 2rem));
-  padding: 0.72rem 0.8rem;
+  padding: calc(0.72rem * var(--any-density, 1)) calc(0.8rem * var(--any-density, 1));
   pointer-events: auto;
   color: var(--text-color);
   background: var(--surface-overlay, var(--surface-f));
-  border: 1px solid var(--surface-border);
+  border: var(--any-border-width, 1px) solid var(--surface-border);
   border-left: 3px solid var(--primary-color);
   border-radius: var(--border-radius);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--any-shadow-3, 0 12px 32px rgba(0, 0, 0, 0.3));
   animation: any-toast-in 0.18s ease-out;
   // a swiped message slides back or out (mobile)
   transition:
@@ -140,7 +140,11 @@
 
 .any-toast-summary {
   font-size: 0.83rem;
-  font-weight: 650;
+  // the heading font (#459) reaches the text inside a <slot> too, which the global
+  // `.any-element *` would otherwise give the body font
+  --fontFamily: var(--any-font-family-heading, var(--any-font-family));
+  font-family: var(--fontFamily);
+  font-weight: var(--any-font-weight-heading, 650);
   line-height: 1.35;
 }
 

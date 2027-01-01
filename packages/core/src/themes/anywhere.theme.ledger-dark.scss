@@ -1,0 +1,60 @@
+// Ledger dark (#459): compact corporate: dense rows, small type, tight corners and quiet elevation.
+// Only seeds and structural choices; the component tokens follow them through
+// any-theme-components() (anywhere.theme-kit.scss).
+:root[theme="anywhere-ledger-dark"],
+:root[data-theme="anywhere-ledger-dark"] {
+  color-scheme: dark;
+
+  // color
+  --any-primary-500: #60a5fa;
+  --any-primary-600: #93c5fd;
+  --any-primary-700: #bfdbfe;
+  --any-primary-contrast: #0b1220;
+  --any-surface-0: #0b1120;
+  --any-surface-50: #111827;
+  --any-surface-100: #172033;
+  --any-surface-200: #1f2a3e;
+  --any-surface-300: #2b3850;
+  --any-surface-400: #46546c;
+  --any-surface-500: #6b7a92;
+  --any-surface-600: #94a3b8;
+  --any-surface-700: #cbd5e1;
+  --any-surface-800: #e2e8f0;
+  --any-surface-900: #f1f5f9;
+  --any-surface-950: #ffffff;
+  --any-content-bg: #111827;
+  --any-text: #cbd5e1;
+  --any-text-emphasis: #f1f5f9;
+  --any-text-muted: #94a3b8;
+  --any-border: #243047;
+  --any-field-bg: #0b1120;
+  --any-field-border: #6b7a92;
+  // selection and focus follow the primary seed, so a custom primary reaches them
+  --any-highlight-bg: color-mix(in srgb, var(--any-primary-500) 20%, var(--any-content-bg));
+  --any-highlight-text: color-mix(in srgb, var(--any-primary-500) 45%, var(--any-text-emphasis));
+  --any-focus-color: var(--any-primary-500);
+  --any-error: #f87171;
+  // the page behind the content
+  --surface-ground: #0b1120;
+  --surface-b: #0b1120;
+
+  // shape, density and type
+  --any-radius: 2px;
+  --any-radius-lg: 4px;
+  --any-density: 0.8;
+  --any-border-width: 1px;
+  --any-field-border-width: 1px;
+  --any-field-radius: 2px;
+  --any-font-size: 0.875rem;
+  --any-font-weight-heading: 600;
+  --any-font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --any-font-family-heading: var(--any-font-family);
+
+  // elevation: raised, anchored overlays, modal surfaces
+  --any-shadow-1: 0 1px 2px rgb(0 0 0 / 50%);
+  --any-shadow-2: 0 4px 12px rgb(0 0 0 / 50%), 0 1px 2px rgb(0 0 0 / 40%);
+  --any-shadow-3: 0 12px 32px rgb(0 0 0 / 64%);
+  --focusShadow: 0 0 0 1px var(--any-content-bg), 0 0 0 3px var(--any-focus-color);
+
+  @include any-theme-components(dark);
+}

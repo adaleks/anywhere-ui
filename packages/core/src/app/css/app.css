@@ -4232,6 +4232,110 @@ body.landing-page .landing-topbar-actions {
   border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
+/* Theming: the kit themes (#459) and a preview in the selected theme */
+.theme-families {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.theme-family {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+}
+.theme-family__title {
+  margin: 0;
+  font-size: 1rem;
+}
+.theme-family__text {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.theme-family__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.theme-family__apply {
+  flex: 1 1 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-family__apply:hover, .theme-family__apply.active {
+  border-color: var(--primaryColor);
+  color: var(--primaryColor);
+}
+.theme-family__apply.active {
+  background: color-mix(in srgb, var(--any-primary-500) 10%, transparent);
+}
+.theme-family__apply:focus-visible {
+  outline: 2px solid var(--primaryColor);
+  outline-offset: 2px;
+}
+
+.theme-structure {
+  margin-top: 1.25rem;
+}
+
+.theme-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background: var(--surface-ground);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+}
+@media (max-width: 768px) {
+  .theme-preview {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+  }
+}
+.theme-preview__form {
+  display: grid;
+  gap: 1rem;
+}
+.theme-preview__form any-input-text,
+.theme-preview__form any-dropdown {
+  width: 100%;
+}
+.theme-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.theme-preview__side {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.theme-preview__line {
+  margin: 0 0 0.5rem;
+}
+.theme-preview__line:last-child {
+  margin-bottom: 0;
+}
+
 .token-list {
   display: grid;
   gap: 0.5rem;

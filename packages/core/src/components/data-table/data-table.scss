@@ -12,7 +12,7 @@
     container-type: inline-size;
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--surface-border);
+    border: var(--any-border-width, 1px) solid var(--surface-border);
     border-radius: var(--border-radius);
     background: var(--surface-card);
     box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
@@ -57,7 +57,7 @@
 
   .any-data-table-header-cell {
     padding: var(--any-data-table-header-padding-y) var(--any-data-table-cell-padding-x);
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     color: var(--text-color);
     font-weight: 600;
     text-align: left;
@@ -68,7 +68,7 @@
   .any-data-table-filter-row th {
     padding: calc(var(--any-data-table-cell-padding-y) * 0.65) var(--any-data-table-cell-padding-x)
       var(--any-data-table-cell-padding-y);
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     background: var(--surface-card);
   }
 
@@ -241,12 +241,12 @@
     box-sizing: border-box;
     width: 16rem;
     max-width: calc(100vw - 1rem);
-    padding: 0.9rem;
-    border: 1px solid var(--surface-border);
+    padding: calc(0.9rem * var(--any-density, 1));
+    border: var(--any-border-width, 1px) solid var(--surface-border);
     border-radius: var(--border-radius);
     background: var(--surface-overlay, var(--surface-card));
     color: var(--text-color);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    box-shadow: var(--any-shadow-2, 0 8px 24px rgb(0 0 0 / 16%));
     font-size: 0.875rem;
   }
 
@@ -285,7 +285,7 @@
     justify-content: center;
     min-width: 1.1rem;
     height: 1.1rem;
-    padding: 0 0.25rem;
+    padding: 0 calc(0.25rem * var(--any-density, 1));
     border-radius: 999px;
     background: color-mix(in srgb, var(--primary-color) 16%, transparent);
     color: var(--primary-color);
@@ -345,13 +345,13 @@
     min-width: 12rem;
     max-width: calc(100vw - 1rem);
     max-height: min(24rem, calc(100vh - 2rem));
-    padding: 0.9rem;
+    padding: calc(0.9rem * var(--any-density, 1));
     overflow-y: auto;
-    border: 1px solid var(--surface-border);
+    border: var(--any-border-width, 1px) solid var(--surface-border);
     border-radius: var(--border-radius);
     background: var(--surface-overlay, var(--surface-card));
     color: var(--text-color);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    box-shadow: var(--any-shadow-2, 0 8px 24px rgb(0 0 0 / 16%));
     font-size: 0.875rem;
   }
 
@@ -386,13 +386,13 @@
   .any-data-table-cell,
   .any-data-table-selection-cell {
     padding: var(--any-data-table-cell-padding-y) var(--any-data-table-cell-padding-x);
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     text-align: left;
   }
 
   .any-data-table-selection-cell {
     width: 2.5rem;
-    padding-right: 0.25rem;
+    padding-right: calc(0.25rem * var(--any-density, 1));
     text-align: center;
   }
 
@@ -453,8 +453,8 @@
   }
 
   .any-data-table-cell-editing {
-    padding-top: 0.3rem;
-    padding-bottom: 0.3rem;
+    padding-top: calc(0.3rem * var(--any-density, 1));
+    padding-bottom: calc(0.3rem * var(--any-density, 1));
     vertical-align: top;
   }
 
@@ -546,7 +546,7 @@
   }
 
   .any-data-table-header-row th {
-    border-right: 1px solid var(--surface-border);
+    border-right: var(--any-border-width, 1px) solid var(--surface-border);
   }
 
   .any-data-table-header-row th:last-child {
@@ -673,7 +673,7 @@
 
   .any-data-table-control-cell {
     width: 2.75rem;
-    padding-right: 0.25rem;
+    padding-right: calc(0.25rem * var(--any-density, 1));
     text-align: center;
   }
 
@@ -750,13 +750,13 @@
 
   .any-data-table-row-expansion > td {
     padding: 0.85rem var(--any-data-table-cell-padding-x) 1rem;
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     background: var(--surface-ground, var(--surface-hover));
   }
 
   .any-data-table-row-group-header > td {
     padding: 0.55rem var(--any-data-table-cell-padding-x);
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     background: var(--surface-section, var(--surface-hover));
     color: var(--text-color);
     font-weight: 600;
@@ -776,7 +776,7 @@
   }
 
   .any-data-table-row-group-count {
-    padding: 0 0.45rem;
+    padding: 0 calc(0.45rem * var(--any-density, 1));
     border-radius: 999px;
     background: color-mix(in srgb, var(--primary-color) 14%, transparent);
     color: var(--text-color-secondary);
@@ -787,7 +787,7 @@
 
   .any-data-table-row-group-footer > td {
     padding: 0.5rem var(--any-data-table-cell-padding-x);
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
     color: var(--text-color-secondary);
     font-size: 0.875em;
   }
@@ -798,7 +798,7 @@
   }
 
   .any-data-table-state {
-    padding: 2rem 1rem;
+    padding: calc(2rem * var(--any-density, 1)) calc(1rem * var(--any-density, 1));
     color: var(--text-color-secondary);
     text-align: center;
   }
@@ -1209,7 +1209,7 @@
   .any-data-table-foot > tr {
     display: block;
     overflow: hidden;
-    border: 1px solid var(--surface-border);
+    border: var(--any-border-width, 1px) solid var(--surface-border);
     border-radius: var(--border-radius);
     background: var(--surface-card);
     color: var(--text-color);
@@ -1281,7 +1281,7 @@
   }
 
   .any-data-table-row > td:not(.any-data-table-selection-cell, .any-data-table-control-cell) {
-    border-top: 1px solid var(--surface-border);
+    border-top: var(--any-border-width, 1px) solid var(--surface-border);
   }
 
   .any-data-table-row:not(:has(> .any-data-table-selection-cell, > .any-data-table-control-cell)) > td:first-child {
@@ -1304,7 +1304,7 @@
   }
 
   .any-data-table-foot > tr > td + td {
-    border-top: 1px solid var(--surface-border);
+    border-top: var(--any-border-width, 1px) solid var(--surface-border);
   }
 
   .any-data-table-cell-label {
@@ -1375,7 +1375,7 @@
   .any-data-table-loading-row > td {
     display: block;
     padding: 0.75rem 0.875rem;
-    border-bottom: 1px solid var(--surface-border);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border);
   }
 
   .any-data-table-loading-row > td:last-child {
@@ -1431,7 +1431,7 @@
     box-sizing: border-box;
     margin-bottom: 0.75rem;
     padding: 0.25rem 0.875rem;
-    border: 1px solid var(--surface-border);
+    border: var(--any-border-width, 1px) solid var(--surface-border);
     border-radius: var(--border-radius);
     background: var(--surface-section, var(--surface-card));
   }
@@ -1461,7 +1461,7 @@
 // a form in the sheet keeps the sheet's side padding (lists run edge to edge)
 .any-data-table-filter-menu-sheet,
 .any-data-table-column-chooser-sheet {
-  padding: 0.5rem 1rem 0.75rem;
+  padding: calc(0.5rem * var(--any-density, 1)) calc(1rem * var(--any-density, 1)) calc(0.75rem * var(--any-density, 1));
 }
 
 .any-data-table-filter-menu-sheet any-dropdown,

@@ -13,9 +13,9 @@
     */
   --fieldsetBg: var(--any-content-bg, #ffffff);
   --fieldsetColor: var(--any-text, #495057);
-  --fieldsetBorder: 1px solid var(--any-border, #dee2e6);
-  --fieldsetRadius: calc(var(--any-radius, 3px) * 2);
-  --fieldsetPadding: 0.25rem 1.25rem 1.25rem;
+  --fieldsetBorder: var(--any-border-width, 1px) solid var(--any-border, #dee2e6);
+  --fieldsetRadius: var(--any-radius-lg, 6px);
+  --fieldsetPadding: calc(0.25rem * var(--any-density, 1)) calc(1.25rem * var(--any-density, 1)) calc(1.25rem * var(--any-density, 1));
   --fieldsetLegendColor: var(--any-text-emphasis, #343a40);
   --fieldsetLegendBg: var(--fieldsetBg);
   --fieldsetDuration: 200ms;
@@ -45,7 +45,7 @@
 .any-fieldset-legend {
   max-width: calc(100% - 1.5rem);
   margin-inline-start: 0.75rem;
-  padding: 0 0.5rem;
+  padding: 0 calc(0.5rem * var(--any-density, 1));
   border-radius: var(--fieldsetRadius);
   background: var(--fieldsetLegendBg);
 }
@@ -55,7 +55,11 @@
 .any-fieldset .any-fieldset-legend-label {
   min-width: 0;
   color: var(--fieldsetLegendColor);
-  font-weight: 600;
+  // the heading font (#459) reaches the text inside a <slot> too, which the global
+  // `.any-element *` would otherwise give the body font
+  --fontFamily: var(--any-font-family-heading, var(--any-font-family));
+  font-family: var(--fontFamily);
+  font-weight: var(--any-font-weight-heading, 600);
   line-height: 1.4;
   overflow-wrap: break-word;
 }
@@ -75,7 +79,7 @@
   max-width: calc(100% + 1rem);
   min-height: 2rem;
   margin: 0 -0.5rem;
-  padding: 0.25rem 0.5rem;
+  padding: calc(0.25rem * var(--any-density, 1)) calc(0.5rem * var(--any-density, 1));
   border: 0;
   border-radius: var(--fieldsetRadius);
   background: transparent;
@@ -143,7 +147,7 @@
 
 // a fieldset without a legend keeps the same room on top
 .any-fieldset-legend[hidden] + .any-fieldset-content-wrapper .any-fieldset-content {
-  padding-top: 1.25rem;
+  padding-top: calc(1.25rem * var(--any-density, 1));
 }
 
 // collapsed, the border closes under the legend
@@ -152,7 +156,7 @@
 }
 
 .any-fieldset-collapsed {
-  padding-bottom: 0.5rem;
+  padding-bottom: calc(0.5rem * var(--any-density, 1));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,10 +12,10 @@
   // the text color without its alpha, so the tint of a theme with a translucent text color stays opaque
   --toolbarBg: color-mix(in srgb, rgb(from var(--any-text, #495057) r g b / 1) 4%, var(--any-content-bg, #ffffff));
   --toolbarColor: var(--any-text, #495057);
-  --toolbarBorder: 1px solid var(--any-border, #dee2e6);
-  --toolbarRadius: calc(var(--any-radius, 3px) * 2);
-  --toolbarPadding: 0.75rem;
-  --toolbarGap: 0.5rem;
+  --toolbarBorder: var(--any-border-width, 1px) solid var(--any-border, #dee2e6);
+  --toolbarRadius: var(--any-radius-lg, 6px);
+  --toolbarPadding: calc(0.75rem * var(--any-density, 1));
+  --toolbarGap: calc(0.5rem * var(--any-density, 1));
 
   display: block;
   min-width: 0;

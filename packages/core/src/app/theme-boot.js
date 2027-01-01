@@ -21,7 +21,6 @@
     "--any-primary-600",
     "--any-primary-700",
     "--any-primary-contrast",
-    "--highlight-text-color",
   ];
 
   var clamp = function (value, min, max) {
@@ -135,7 +134,6 @@
     set("--any-primary-600", dark);
     set("--any-primary-700", darker);
     set("--any-primary-contrast", textColor);
-    set("--highlight-text-color", textColor);
   };
 
   var root = document.documentElement;

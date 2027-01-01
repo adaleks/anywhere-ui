@@ -18,7 +18,10 @@
 //                a theme, the tokens or a component declares: otherwise the fallback
 //                always wins and the theme cannot reach it (validation errors read an
 //                undeclared `--error-color` until #395). Public hooks a page may set
-//                are listed in HOOKS.
+//                are listed in HOOKS;
+//   kit          a theme built with the kit (`@include any-theme-components`, #459) sets
+//                every documented seed except the primary steps the tokens derive
+//                from 500, so it never inherits a value of the default theme.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -26,6 +29,8 @@ const CORE = "packages/core/src";
 const THEMES = `${CORE}/themes`;
 const TOKENS_FILE = `${THEMES}/anywhere.tokens.scss`;
 const THEME_FILES = readdirSync(THEMES).filter((name) => /^anywhere\.theme\..+\.scss$/.test(name));
+// the component tokens the kit themes derive from their seeds (#459): declared like a theme's
+const KIT_FILE = "anywhere.theme-kit.scss";
 
 /** Radii that are a shape of the part, not the theme's corner. Key: `<component>: <value>`. */
 const SHAPES = {
@@ -84,9 +89,23 @@ const aliases = new Set(
     .filter(({ name, value }) => !name.startsWith("--any-") && /var\(--any-/.test(value))
     .map(({ name }) => name)
 );
-for (const file of THEME_FILES) {
+for (const file of [...THEME_FILES, KIT_FILE]) {
   for (const { name } of declarations(readFileSync(`${THEMES}/${file}`, "utf8"))) {
     if (aliases.has(name)) fail("aliases", `${file} sets ${name}; set the seed it is derived from instead`);
+  }
+}
+
+// ------------------------------------------------------------------------ kit
+// the primary steps anywhere.tokens.scss mixes from 500 (a theme sets 500, 600 and 700)
+const DERIVED = /^--any-primary-(?:50|[1-4]00|[89]00|950)$/;
+let kitThemes = 0;
+for (const file of THEME_FILES) {
+  const text = stripComments(readFileSync(`${THEMES}/${file}`, "utf8"));
+  if (!/@include\s+any-theme-components\(/.test(text)) continue;
+  kitThemes++;
+  const own = new Set(declarations(text).map(({ name }) => name));
+  for (const name of documented) {
+    if (!DERIVED.test(name) && !own.has(name)) fail("kit", `${file} does not set ${name}`);
   }
 }
 
@@ -191,5 +210,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `[tokens] OK: ${documented.size} seed tokens, ${aliases.size} legacy aliases, ${THEME_FILES.length} themes, ${checked} declarations in ${files.length} component stylesheets`
+  `[tokens] OK: ${documented.size} seed tokens, ${aliases.size} legacy aliases, ${THEME_FILES.length} themes (${kitThemes} kit), ${checked} declarations in ${files.length} component stylesheets`
 );

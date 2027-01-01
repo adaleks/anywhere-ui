@@ -1,17 +1,9 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
+import { SHOWCASE_THEMES, themeLoopTimeout } from "../../../utils/test/themes";
 
-const THEMES = [
-  "",
-  "anywhere-default-dark-violet",
-  "anywhere-default-light-purple",
-  "anywhere-default-dark-purple",
-  "bootstrap4-light-blue",
-  "bootstrap4-dark-blue",
-  "bootstrap4-light-purple",
-  "bootstrap4-dark-purple",
-];
+const THEMES = SHOWCASE_THEMES;
 
 const setup = async (page: Page, html: string) => {
   await page.setContent(`<link rel="stylesheet" href="/build/anywhere-ui.css">${html}`);
@@ -168,6 +160,7 @@ test.describe("any-divider", () => {
   });
 
   test("the content stands out (4.5:1) from the card in all showcase themes", async ({ page }) => {
+    test.setTimeout(themeLoopTimeout(test.info().timeout));
     await page.goto("/divider", { waitUntil: "networkidle" });
     for (const theme of THEMES) {
       await page.evaluate((name) => {

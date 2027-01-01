@@ -193,7 +193,7 @@
 
   .any-overlay-sheet-fullscreen > & {
     padding: 0.5rem 0.5rem 0.5rem 1rem;
-    border-bottom: 1px solid var(--surface-border, #dee2e6);
+    border-bottom: var(--any-border-width, 1px) solid var(--surface-border, #dee2e6);
     touch-action: auto;
   }
 }
@@ -249,7 +249,7 @@
   justify-content: flex-end;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  border-top: 1px solid var(--surface-border, #dee2e6);
+  border-top: var(--any-border-width, 1px) solid var(--surface-border, #dee2e6);
 
   &[hidden] {
     display: none;

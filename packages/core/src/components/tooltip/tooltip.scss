@@ -11,9 +11,9 @@
   padding: 0.42rem 0.62rem;
   color: var(--text-color);
   background: var(--surface-overlay, var(--surface-f));
-  border: 1px solid var(--surface-border);
+  border: var(--any-border-width, 1px) solid var(--surface-border);
   border-radius: var(--border-radius);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--any-shadow-2, 0 8px 24px rgba(0, 0, 0, 0.28));
   font-size: 0.78rem;
   line-height: 1.45;
   pointer-events: none;

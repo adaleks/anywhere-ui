@@ -64,6 +64,15 @@ export const THEMES = [
   ["bootstrap4-light-purple", "Bootstrap light purple"],
   ["bootstrap4-dark-blue", "Bootstrap dark blue"],
   ["bootstrap4-dark-purple", "Bootstrap dark purple"],
+  // the kit themes (#459): shape, density, type and elevation change with the colors
+  ["anywhere-haven-light", "Haven light"],
+  ["anywhere-haven-dark", "Haven dark"],
+  ["anywhere-ledger-light", "Ledger light"],
+  ["anywhere-ledger-dark", "Ledger dark"],
+  ["anywhere-poster-light", "Poster light"],
+  ["anywhere-poster-dark", "Poster dark"],
+  ["anywhere-atelier-light", "Atelier light"],
+  ["anywhere-atelier-dark", "Atelier dark"],
 ];
 
 const WIDTHS = [

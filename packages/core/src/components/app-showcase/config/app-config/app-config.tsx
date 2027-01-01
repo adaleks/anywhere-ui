@@ -117,6 +117,14 @@ export class AppConfig {
     "bootstrap4-light-purple": "bootstrap4-light-purple.svg",
     "bootstrap4-dark-blue": "bootstrap4-dark-blue.svg",
     "bootstrap4-dark-purple": "bootstrap4-dark-purple.svg",
+    "anywhere-haven-light": "haven-light.svg",
+    "anywhere-haven-dark": "haven-dark.svg",
+    "anywhere-ledger-light": "ledger-light.svg",
+    "anywhere-ledger-dark": "ledger-dark.svg",
+    "anywhere-poster-light": "poster-light.svg",
+    "anywhere-poster-dark": "poster-dark.svg",
+    "anywhere-atelier-light": "atelier-light.svg",
+    "anywhere-atelier-dark": "atelier-dark.svg",
   };
 
   componentDidLoad() {

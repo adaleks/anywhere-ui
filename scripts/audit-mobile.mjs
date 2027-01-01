@@ -33,6 +33,8 @@ if (mobileIndex === -1) problems.push("anywhere.global.scss does not import anyw
 else if (mobileIndex < lastTheme) problems.push("anywhere.global.scss must import anywhere.mobile.scss after the themes");
 
 const defaultTheme = readFileSync(`${core}/themes/anywhere.theme.default.scss`, "utf8");
+// a size token may also be an older name derived from a seed (--fontSize reads --any-font-size, #459)
+const seedTokens = readFileSync(`${core}/themes/anywhere.tokens.scss`, "utf8");
 const componentDirs = readdirSync(`${core}/components`, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
@@ -42,8 +44,8 @@ const styles = componentDirs
   .map(([name, file]) => [name, readFileSync(file, "utf8")]);
 
 for (const token of tokens) {
-  if (!new RegExp(`--${token}\\s*:`).test(defaultTheme)) {
-    problems.push(`--${token} is overridden for mobile but not defined by the default theme`);
+  if (![defaultTheme, seedTokens].some((css) => new RegExp(`--${token}\\s*:`).test(css))) {
+    problems.push(`--${token} is overridden for mobile but not defined by the default theme or the seed tokens`);
   }
   if (!styles.some(([, css]) => css.includes(`var(--${token}`))) {
     problems.push(`--${token} is overridden for mobile but no component reads it`);

@@ -1,0 +1,60 @@
+// Haven light (#459): soft modern: generous spacing, round corners, filled fields and soft, diffuse elevation.
+// Only seeds and structural choices; the component tokens follow them through
+// any-theme-components() (anywhere.theme-kit.scss).
+:root[theme="anywhere-haven-light"],
+:root[data-theme="anywhere-haven-light"] {
+  color-scheme: light;
+
+  // color
+  --any-primary-500: #0f766e;
+  --any-primary-600: #115e59;
+  --any-primary-700: #134e4a;
+  --any-primary-contrast: #ffffff;
+  --any-surface-0: #ffffff;
+  --any-surface-50: #fafaf9;
+  --any-surface-100: #f5f5f4;
+  --any-surface-200: #e7e5e4;
+  --any-surface-300: #d6d3d1;
+  --any-surface-400: #a8a29e;
+  --any-surface-500: #78716c;
+  --any-surface-600: #57534e;
+  --any-surface-700: #44403c;
+  --any-surface-800: #292524;
+  --any-surface-900: #1c1917;
+  --any-surface-950: #0c0a09;
+  --any-content-bg: #ffffff;
+  --any-text: #44403c;
+  --any-text-emphasis: #1c1917;
+  --any-text-muted: #6b6560;
+  --any-border: #e7e5e4;
+  --any-field-bg: #f5f5f4;
+  --any-field-border: #807a74;
+  // selection and focus follow the primary seed, so a custom primary reaches them
+  --any-highlight-bg: color-mix(in srgb, var(--any-primary-500) 14%, var(--any-content-bg));
+  --any-highlight-text: color-mix(in srgb, var(--any-primary-500) 45%, var(--any-text-emphasis));
+  --any-focus-color: var(--any-primary-500);
+  --any-error: #b42318;
+  // the page behind the content
+  --surface-ground: #f5f5f4;
+  --surface-b: #f5f5f4;
+
+  // shape, density and type
+  --any-radius: 10px;
+  --any-radius-lg: 16px;
+  --any-density: 1.1;
+  --any-border-width: 1px;
+  --any-field-border-width: 0 0 2px;
+  --any-field-radius: 10px 10px 0 0;
+  --any-font-size: 1rem;
+  --any-font-weight-heading: 600;
+  --any-font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --any-font-family-heading: var(--any-font-family);
+
+  // elevation: raised, anchored overlays, modal surfaces
+  --any-shadow-1: 0 1px 2px rgb(28 25 23 / 6%), 0 2px 8px rgb(28 25 23 / 6%);
+  --any-shadow-2: 0 12px 28px -6px rgb(28 25 23 / 18%), 0 2px 6px rgb(28 25 23 / 6%);
+  --any-shadow-3: 0 28px 56px -12px rgb(28 25 23 / 32%);
+  --focusShadow: 0 0 0 2px var(--any-content-bg), 0 0 0 4px var(--any-focus-color);
+
+  @include any-theme-components(light);
+}

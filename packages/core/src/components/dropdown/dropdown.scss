@@ -16,6 +16,8 @@
     min-width: var(--inputListMinWidth);
     background: var(--inputBgColor);
     border: var(--inputBorder);
+    border-width: var(--any-field-border-width, 1px);
+    border-radius: var(--any-field-radius, 3px);
     -moz-transition: var(--inputTransition);
     -o-transition: var(--inputTransition);
     -webkit-transition: var(--inputTransition);

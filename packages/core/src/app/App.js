@@ -679,6 +679,14 @@ document.addEventListener("DOMContentLoaded", () => {
     "bootstrap4-dark-blue": "bootstrap4-light-blue",
     "bootstrap4-light-purple": "bootstrap4-dark-purple",
     "bootstrap4-dark-purple": "bootstrap4-light-purple",
+    "anywhere-haven-light": "anywhere-haven-dark",
+    "anywhere-haven-dark": "anywhere-haven-light",
+    "anywhere-ledger-light": "anywhere-ledger-dark",
+    "anywhere-ledger-dark": "anywhere-ledger-light",
+    "anywhere-poster-light": "anywhere-poster-dark",
+    "anywhere-poster-dark": "anywhere-poster-light",
+    "anywhere-atelier-light": "anywhere-atelier-dark",
+    "anywhere-atelier-dark": "anywhere-atelier-light",
   };
 
   const themeToggle = document.querySelector("#landing-theme-toggle");

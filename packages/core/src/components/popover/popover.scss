@@ -19,9 +19,9 @@
   animation: any-popover-in 0.14s ease-out;
   color: var(--text-color);
   background: var(--surface-overlay, var(--surface-f));
-  border: 1px solid var(--surface-border);
+  border: var(--any-border-width, 1px) solid var(--surface-border);
   border-radius: var(--border-radius);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--any-shadow-2, 0 12px 36px rgba(0, 0, 0, 0.3));
 
   &[hidden],
   &.any-overlay-hidden {
@@ -70,7 +70,7 @@
 }
 
 .any-popover-content {
-  padding: 0.9rem 1rem;
+  padding: calc(0.9rem * var(--any-density, 1)) calc(1rem * var(--any-density, 1));
 }
 
 @keyframes any-popover-in {

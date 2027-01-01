@@ -16,8 +16,10 @@
  * - fields and borders: --bs-body-bg, --bs-border-color;
  * - selection: --bs-primary-bg-subtle, --bs-primary-text-emphasis;
  * - focus ring: --bs-primary at 25% (Bootstrap's .form-control:focus);
- * - errors: --bs-form-invalid-color; radius: --bs-border-radius;
- *   font: --bs-body-font-family.
+ * - errors: --bs-form-invalid-color; radius: --bs-border-radius (containers
+ *   --bs-border-radius-lg); font: --bs-body-font-family and --bs-body-font-size;
+ * - borders: --bs-border-width; elevation: --bs-box-shadow-sm (cards),
+ *   --bs-box-shadow (dropdown panels, menus) and --bs-box-shadow-lg (dialogs).
  *
  * Dark mode follows `data-bs-theme="dark"` on <html>: Bootstrap switches its
  * variables there, and the seeds read them. A `data-bs-theme` on an inner
@@ -74,4 +76,17 @@
   --any-error: var(--bs-form-invalid-color, var(--bs-danger));
   --any-radius: var(--bs-border-radius);
   --any-font-family: var(--bs-body-font-family);
+  /* shape, density and elevation (#459) */
+  --any-radius-lg: var(--bs-border-radius-lg);
+  --any-field-radius: var(--bs-border-radius);
+  --any-density: 1;
+  --any-border-width: var(--bs-border-width);
+  --any-field-border-width: var(--bs-border-width);
+  --any-font-size: var(--bs-body-font-size);
+  --any-font-family-heading: var(--bs-body-font-family);
+  /* Bootstrap's headings */
+  --any-font-weight-heading: 500;
+  --any-shadow-1: var(--bs-box-shadow-sm);
+  --any-shadow-2: var(--bs-box-shadow);
+  --any-shadow-3: var(--bs-box-shadow-lg);
 }

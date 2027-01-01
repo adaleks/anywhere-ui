@@ -90,6 +90,18 @@ const bridge = (theme, darkMode, options) => {
     "--any-error": colorValue(red[600]) || "#dc2626",
     "--any-radius": theme("borderRadius.md") || "0.375rem",
     "--any-font-family": Array.isArray(fontFamily) ? fontFamily.join(", ") : fontFamily,
+    // shape, density and elevation (#459)
+    "--any-radius-lg": theme("borderRadius.xl") || "0.75rem",
+    "--any-field-radius": theme("borderRadius.md") || "0.375rem",
+    "--any-density": "1",
+    "--any-border-width": theme("borderWidth.DEFAULT") || "1px",
+    "--any-field-border-width": theme("borderWidth.DEFAULT") || "1px",
+    "--any-font-size": [].concat(theme("fontSize.base") || "1rem")[0],
+    "--any-font-family-heading": Array.isArray(fontFamily) ? fontFamily.join(", ") : fontFamily,
+    "--any-font-weight-heading": theme("fontWeight.semibold") || "600",
+    "--any-shadow-1": theme("boxShadow.sm"),
+    "--any-shadow-2": theme("boxShadow.lg"),
+    "--any-shadow-3": theme("boxShadow.xl"),
     "color-scheme": "light",
   };
   const dark = {

@@ -89,6 +89,19 @@
   --any-error: var(--bulma-danger);
   --any-radius: var(--bulma-radius);
   --any-font-family: var(--bulma-family-primary);
+  /* shape, density and elevation (#459) */
+  --any-radius-lg: var(--bulma-radius-large);
+  --any-field-radius: var(--bulma-radius);
+  --any-density: 1;
+  --any-border-width: var(--bulma-control-border-width);
+  --any-field-border-width: var(--bulma-control-border-width);
+  /* Bulma's --bulma-body-size is 1em, which would compound in nested components */
+  --any-font-size: 1rem;
+  --any-font-family-heading: var(--bulma-family-primary);
+  --any-font-weight-heading: var(--bulma-weight-semibold);
+  --any-shadow-1: var(--bulma-card-shadow);
+  --any-shadow-2: var(--bulma-dropdown-content-shadow);
+  --any-shadow-3: var(--bulma-shadow);
   /* Bulma does not set it: the native parts (scrollbars, the caret) follow */
   color-scheme: light;
 }

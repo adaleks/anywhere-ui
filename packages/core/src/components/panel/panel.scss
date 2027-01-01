@@ -14,12 +14,12 @@
     */
   --panelBg: var(--any-content-bg, #ffffff);
   --panelColor: var(--any-text, #495057);
-  --panelBorder: 1px solid var(--any-border, #dee2e6);
-  --panelRadius: calc(var(--any-radius, 3px) * 2);
+  --panelBorder: var(--any-border-width, 1px) solid var(--any-border, #dee2e6);
+  --panelRadius: var(--any-radius-lg, 6px);
   --panelHeaderBg: color-mix(in srgb, var(--any-text, #495057) 4%, var(--any-content-bg, #ffffff));
   --panelHeaderColor: var(--any-text-emphasis, #343a40);
-  --panelHeaderPadding: 0.75rem 1rem;
-  --panelContentPadding: 1rem;
+  --panelHeaderPadding: calc(0.75rem * var(--any-density, 1)) calc(1rem * var(--any-density, 1));
+  --panelContentPadding: calc(1rem * var(--any-density, 1));
   --panelDuration: 200ms;
 
   display: block;
@@ -69,7 +69,11 @@
   flex: 1 1 auto;
   min-width: 0;
   color: var(--panelHeaderColor);
-  font-weight: 600;
+  // the heading font (#459) reaches the text inside a <slot> too, which the global
+  // `.any-element *` would otherwise give the body font
+  --fontFamily: var(--any-font-family-heading, var(--any-font-family));
+  font-family: var(--fontFamily);
+  font-weight: var(--any-font-weight-heading, 600);
   line-height: 1.4;
   overflow-wrap: break-word;
 }

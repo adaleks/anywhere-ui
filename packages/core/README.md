@@ -345,6 +345,11 @@ stylesheet restyles every component:
 | `--any-highlight-bg`, `--any-highlight-text` | Selected options, rows, days and nodes |
 | `--any-focus-color`, `--any-error` | Focus ring; invalid fields and error text |
 | `--any-radius`, `--any-font-family` | Corner radius and font of every component |
+| `--any-radius-lg`, `--any-field-radius` | Corners of containers (cards, panels, dialogs; twice `--any-radius`) and of fields (`--any-radius`) |
+| `--any-density` | Spacing multiplier of fields, buttons, lists, menus, tables, trees and containers (`0.8` compact, `1`, `1.2` comfortable) |
+| `--any-border-width`, `--any-field-border-width` | Borders of containers and fields; `0 0 1px` draws underlined fields |
+| `--any-font-size`, `--any-font-family-heading`, `--any-font-weight-heading` | Base size of the components, and the font and weight of titles, legends and headers |
+| `--any-shadow-1`, `--any-shadow-2`, `--any-shadow-3` | Elevation of raised surfaces, anchored overlays and modal surfaces (optional: without them each component keeps its own) |
 
 ```css
 /* after the AnywhereUI stylesheet */
@@ -366,6 +371,26 @@ loaded. The older names (`--primaryColor`,
 the seed). See the
 [Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the values of
 every theme.
+
+### Named themes
+
+Load the AnywhereUI stylesheet and set `data-theme` on `<html>`:
+
+| Theme | `data-theme` | Character |
+| ----- | ------------ | --------- |
+| Default violet | (none), `anywhere-default-dark-violet` | The default look |
+| Purple | `anywhere-default-light-purple`, `anywhere-default-dark-purple` | |
+| Bootstrap 4 | `bootstrap4-light-blue`, `bootstrap4-dark-blue`, `bootstrap4-light-purple`, `bootstrap4-dark-purple` | |
+| Haven | `anywhere-haven-light`, `anywhere-haven-dark` | Soft modern: generous spacing, round corners, filled fields, soft elevation |
+| Ledger | `anywhere-ledger-light`, `anywhere-ledger-dark` | Compact corporate: dense rows, 14px type, tight corners, quiet elevation |
+| Poster | `anywhere-poster-light`, `anywhere-poster-dark` | Bold editorial: square corners, 2px rules, a display face for titles, hard offset shadows |
+| Atelier | `anywhere-atelier-light`, `anywhere-atelier-dark` | Elegant minimal: airy spacing, underlined fields, serif titles, faint elevation |
+
+Haven, Ledger, Poster and Atelier name their fonts (Inter, IBM Plex Sans, Archivo and Archivo
+Black, Manrope and Fraunces) first in a stack that falls back to system fonts; load the web fonts
+in your page to get them. Every theme meets 4.5:1 for text and 3:1 for field borders and the focus
+ring. Their focus ring and selection derive from `--any-primary-500`, so a primary color you set on
+`:root` reaches them too.
 
 ## Pass Through and unstyled
 

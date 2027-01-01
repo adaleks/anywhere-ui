@@ -1,17 +1,9 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { test } from "../../../utils/test/playwright";
+import { SHOWCASE_THEMES, themeLoopTimeout } from "../../../utils/test/themes";
 
-const THEMES = [
-  "",
-  "anywhere-default-dark-violet",
-  "anywhere-default-light-purple",
-  "anywhere-default-dark-purple",
-  "bootstrap4-light-blue",
-  "bootstrap4-dark-blue",
-  "bootstrap4-light-purple",
-  "bootstrap4-dark-purple",
-];
+const THEMES = SHOWCASE_THEMES;
 
 const SEVERITIES = ["success", "info", "warning", "error", "secondary", "contrast"];
 
@@ -37,6 +29,7 @@ test.describe("any-message", () => {
   });
 
   test("keeps every severity readable (4.5:1) in all showcase themes", async ({ page }) => {
+    test.setTimeout(themeLoopTimeout(test.info().timeout));
     await page.goto("/message", { waitUntil: "networkidle" });
     for (const theme of THEMES) {
       // load the page in the theme, as the showcase does after a theme change: setting

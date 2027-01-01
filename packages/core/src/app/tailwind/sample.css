@@ -110,6 +110,9 @@
     --radius-md: .5rem;
     --radius-xl: .75rem;
     --radius-2xl: 1rem;
+    --shadow-sm: 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a;
+    --shadow-lg: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    --shadow-xl: 0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a;
     --blur-sm: 8px;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
@@ -768,6 +771,17 @@
   --any-error: var(--color-red-600);
   --any-radius: var(--radius-md);
   --any-font-family: var(--font-sans);
+  --any-radius-lg: var(--radius-xl);
+  --any-field-radius: var(--radius-md);
+  --any-density: 1;
+  --any-border-width: 1px;
+  --any-field-border-width: 1px;
+  --any-font-size: var(--text-base);
+  --any-font-family-heading: var(--font-sans);
+  --any-font-weight-heading: var(--font-weight-semibold);
+  --any-shadow-1: var(--shadow-sm);
+  --any-shadow-2: var(--shadow-lg);
+  --any-shadow-3: var(--shadow-xl);
   color-scheme: light;
 }
 

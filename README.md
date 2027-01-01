@@ -173,8 +173,13 @@ Components consume the theme through a few seed tokens, so you can override just
 }
 ```
 
-The showcase ships with 8 color themes (violet, purple and Bootstrap palettes, light and dark),
-surface presets, design themes (Material / Sharp / Soft) and typography styles. See the
+AnywhereUI ships 16 named themes (`data-theme` on `<html>`): the violet, purple and Bootstrap
+palettes, and four that change shape, density, type and elevation as well as color: Haven (soft
+modern), Ledger (compact corporate), Poster (bold editorial) and Atelier (elegant minimal), each in
+light and dark. Structural seeds (`--any-density`, `--any-border-width`, `--any-field-border-width`,
+`--any-radius-lg`, `--any-font-family-heading`, `--any-shadow-1` … `3`) let your own theme do the
+same. The showcase adds surface presets, design themes (Material / Sharp / Soft) and typography
+styles. See the
 [Theming page](https://adaleks.github.io/anywhere-ui-showcase-production/theming) for the full token list,
 or the theme sources in [`packages/core/src/themes`](packages/core/src/themes).
 

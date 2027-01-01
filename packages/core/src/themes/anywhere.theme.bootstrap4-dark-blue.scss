@@ -164,20 +164,20 @@
   --any-focus-color: hsl(from var(--any-primary-500) h s calc(l + 10));
   --focusShadow: 0 0 0 1px var(--focusOutlineColor);
 
-  --buttonPadding: 0.5rem 0.75rem;
+  --buttonPadding: calc(0.5rem * var(--any-density)) calc(0.75rem * var(--any-density));
 
   --any-field-bg: #20262e;
   --any-field-border: #3f4b5b;
   --inputHoverBorderColor: #3f4b5b;
-  --inputPadding: 0.5rem 0.75rem;
+  --inputPadding: calc(0.5rem * var(--any-density)) calc(0.75rem * var(--any-density));
   --inputPlaceholderTextColor: rgba(255, 255, 255, 0.6);
 
-  --inputListItemPadding: 0.5rem 1.5rem;
+  --inputListItemPadding: calc(0.5rem * var(--any-density)) calc(1.5rem * var(--any-density));
   --inputListItemHoverBgColor: rgba(255, 255, 255, 0.04);
   --inputListItemHoverTextColor: rgba(255, 255, 255, 0.87);
   --inputListHeaderBg: #2a323d;
   --inputListHeaderBorder: var(--inputBorder);
-  --inputListHeaderPadding: 0.5rem 1.5rem;
+  --inputListHeaderPadding: calc(0.5rem * var(--any-density)) calc(1.5rem * var(--any-density));
 
   // --inputOverlayBg: #2a323d;
 
@@ -189,7 +189,7 @@
   --inputSwitchHandleOffHoverBg: rgba(255, 255, 255, 0.6);
   --inputSwitchHandleOnBg: var(--primaryTextColor);
 
-  --panelHeaderPadding: 0.75rem 1rem;
+  --panelHeaderPadding: calc(0.75rem * var(--any-density)) calc(1rem * var(--any-density));
 
   --checkboxBorder: 1px solid #3f4b5b;
 

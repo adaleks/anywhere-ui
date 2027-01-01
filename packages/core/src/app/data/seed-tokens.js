@@ -65,10 +65,30 @@ export const SEED_GROUPS = [
   {
     id: "shape",
     title: "Shape and type",
-    description: "Corners and the font every component uses.",
+    description:
+      "Corners, fonts and sizes. A theme changes its character here, not only its colors: the named themes Haven, Ledger, Poster and Atelier differ mostly in these.",
     tokens: [
-      { name: "--any-radius", description: "Corner radius of fields, buttons, panels and overlays." },
+      { name: "--any-radius", description: "Corner radius of buttons, list items and small surfaces." },
+      { name: "--any-radius-lg", description: "Corner radius of containers: cards, panels, fieldsets, dialogs, drawers, toolbars. Twice --any-radius unless a theme sets it." },
+      { name: "--any-field-radius", description: "Corner radius of inputs, selects and pickers; follows --any-radius unless a theme sets it (0 for underlined fields, \"10px 10px 0 0\" for filled ones)." },
       { name: "--any-font-family", description: "Font family of every component." },
+      { name: "--any-font-family-heading", description: "Font of titles, legends and headers (Card, Panel, Fieldset, Dialog, Drawer, Accordion, Toast); the body font unless a theme sets it." },
+      { name: "--any-font-weight-heading", description: "Weight of those titles; without it each component keeps its own (600 or 700)." },
+      { name: "--any-font-size", description: "Base font size of the components (1rem). Mobile mode raises it to 16px at least." },
+    ],
+  },
+  {
+    id: "structure",
+    title: "Density, borders and elevation",
+    description:
+      "How much room and depth the components have. Without a shadow seed each component keeps its own elevation.",
+    tokens: [
+      { name: "--any-density", description: "Spacing multiplier of fields, buttons, list items, menus, tables, trees and containers: 0.8 compact, 1 normal, 1.2 comfortable." },
+      { name: "--any-border-width", description: "Border width of containers, dividers, buttons and fields." },
+      { name: "--any-field-border-width", description: "Border width of inputs, selects and pickers: \"0 0 1px\" draws underlined fields, \"0 0 2px\" with a tinted --any-field-bg filled ones." },
+      { name: "--any-shadow-1", description: "Raised surfaces: cards and raised buttons." },
+      { name: "--any-shadow-2", description: "Anchored overlays: dropdown panels, menus, popovers and tooltips." },
+      { name: "--any-shadow-3", description: "Modal surfaces: dialogs, drawers and toasts." },
     ],
   },
 ];
