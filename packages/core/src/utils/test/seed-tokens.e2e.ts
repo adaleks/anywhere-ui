@@ -47,7 +47,8 @@ test.describe("seed tokens", () => {
   test("overriding the primary seed on :root restyles the components", async ({ page }) => {
     await page.setContent(markup);
     for (const tag of ["any-button", "any-checkbox", "any-dropdown", "any-date-picker", "any-data-table"]) {
-      await expect(page.locator(tag)).toHaveClass(/hydrated/);
+      // the page's own element: a DatePicker has buttons and lists of the kit inside
+      await expect(page.locator(tag).first()).toHaveClass(/hydrated/);
     }
     await page.evaluate(() => {
       const set = (tag: string, props: Record<string, unknown>) => Object.assign(document.querySelector(tag)!, props);
@@ -66,7 +67,7 @@ test.describe("seed tokens", () => {
     expect(before.button).toBe("rgb(143, 0, 255)"); // the default theme's #8f00ff
 
     // hover the dropdown: its border is the primary color there
-    await page.locator("any-dropdown").hover();
+    await page.locator("any-dropdown").first().hover();
     await override(page, ":root { --any-primary-500: #0f766e; }");
 
     await expect.poll(async () => (await colors(page)).button).toBe(SEED);

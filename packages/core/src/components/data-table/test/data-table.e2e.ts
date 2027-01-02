@@ -813,6 +813,31 @@ test.describe("any-data-table", () => {
     expect(await page.evaluate(() => (window as any).log)).toEqual(requests);
   });
 
+  test("printing while the paginator loads still prints every row", async ({ page }) => {
+    await page.setContent("<any-data-table></any-data-table>");
+    await expect(page.locator("any-data-table")).toHaveClass(/hydrated/);
+    await page.evaluate((rows: string) => {
+      const table = document.querySelector("any-data-table") as any;
+      window.print = () => {
+        (window as any).printed = table.shadowRoot.querySelectorAll(".any-data-table-row").length;
+      };
+      // the render that adds the paginator ends once it has loaded: print() right before that end
+      const observer = new MutationObserver(() => {
+        if (!table.shadowRoot.querySelector("any-paginator.hydrated")) return;
+        observer.disconnect();
+        table.print();
+      });
+      observer.observe(table.shadowRoot, { attributes: true, subtree: true, attributeFilter: ["class"] });
+      Object.assign(table, {
+        columns: [{ field: "id", header: "ID" }],
+        paginator: true,
+        rows: 2,
+        value: new Function(`return ${rows}`)(),
+      });
+    }, people(5));
+    await expect.poll(() => page.evaluate(() => (window as any).printed)).toBe(5);
+  });
+
   test("exports CSV and prints the table on its own", async ({ page }) => {
     const table = await mountMany(
       page,
