@@ -336,7 +336,7 @@ export const PASS_THROUGH_SECTIONS = {
     { name: "presets", description: "Quick preset container" },
     { name: "presetButton", description: "Quick preset button" },
     { name: "time", description: "Time controls container" },
-    { name: "timeSelect", description: "Hour or minute select" },
+    { name: "timeSelect", description: "Hour, minute or AM/PM list (the box of its any-dropdown)" },
     { name: "monthButton", description: "Month picker option" },
     { name: "yearButton", description: "Year picker option" },
     { name: "label", description: "Label of the field" },

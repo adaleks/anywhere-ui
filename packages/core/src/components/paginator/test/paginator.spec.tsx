@@ -41,13 +41,8 @@ describe("any-paginator", () => {
     await setProps({ totalRecords: 100, rows: 10, page: 5 });
     await waitForChanges();
 
-    const select = root.shadowRoot.querySelector<HTMLSelectElement>(
-      ".any-paginator-rows-select"
-    );
-    select.value = "20";
-    const change = select.ownerDocument.createEvent("Event");
-    change.initEvent("change", true, true);
-    select.dispatchEvent(change);
+    const select = root.shadowRoot.querySelector(".any-paginator-rows-select");
+    select.dispatchEvent(new CustomEvent("valueChange", { detail: { value: 20 } }));
     await waitForChanges();
 
     expect(

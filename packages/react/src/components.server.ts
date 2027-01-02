@@ -668,6 +668,7 @@ export const AnyDropdown: StencilReactComponent<AnyDropdownElement, AnyDropdownE
       filter: 'filter',
       optionValue: 'option-value',
       label: 'label',
+      ariaLabel: 'aria-label',
       floatLabel: 'float-label',
       floatLabelAnimation: 'float-label-animation',
       placeholder: 'placeholder',

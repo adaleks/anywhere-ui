@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02T00:51:22",
+  "timestamp": "2027-01-02T09:38:30",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -11231,8 +11231,13 @@
           "any-ripple-effect"
         ],
         "any-date-picker": [
+          "any-dropdown",
           "any-button",
           "any-overlay"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
         ],
         "any-listbox": [
           "any-checkbox",
@@ -11240,13 +11245,10 @@
           "any-input-text",
           "any-virtual-scroller"
         ],
-        "any-dropdown": [
-          "any-overlay",
-          "any-listbox"
-        ],
         "any-paginator": [
           "any-overlay",
-          "any-listbox"
+          "any-listbox",
+          "any-dropdown"
         ]
       }
     },
@@ -12929,13 +12931,25 @@
         "any-data-table"
       ],
       "dependencies": [
+        "any-dropdown",
         "any-button",
         "any-overlay"
       ],
       "dependencyGraph": {
         "any-date-picker": [
+          "any-dropdown",
           "any-button",
           "any-overlay"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
+        ],
+        "any-listbox": [
+          "any-checkbox",
+          "any-ripple-effect",
+          "any-input-text",
+          "any-virtual-scroller"
         ],
         "any-button": [
           "any-badge",
@@ -15354,6 +15368,35 @@
           "setter": false
         },
         {
+          "name": "ariaLabel",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "aria-label",
+          "reflectToAttr": false,
+          "docs": "Accessible name of a dropdown without a visible `label`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "autoZIndex",
           "type": "boolean",
           "complexType": {
@@ -16704,7 +16747,9 @@
       ],
       "states": [],
       "dependents": [
-        "any-data-table"
+        "any-data-table",
+        "any-date-picker",
+        "any-paginator"
       ],
       "dependencies": [
         "any-overlay",
@@ -16722,6 +16767,12 @@
           "any-virtual-scroller"
         ],
         "any-data-table": [
+          "any-dropdown"
+        ],
+        "any-date-picker": [
+          "any-dropdown"
+        ],
+        "any-paginator": [
           "any-dropdown"
         ]
       }
@@ -29588,18 +29639,24 @@
       ],
       "dependencies": [
         "any-overlay",
-        "any-listbox"
+        "any-listbox",
+        "any-dropdown"
       ],
       "dependencyGraph": {
         "any-paginator": [
           "any-overlay",
-          "any-listbox"
+          "any-listbox",
+          "any-dropdown"
         ],
         "any-listbox": [
           "any-checkbox",
           "any-ripple-effect",
           "any-input-text",
           "any-virtual-scroller"
+        ],
+        "any-dropdown": [
+          "any-overlay",
+          "any-listbox"
         ],
         "any-data-table": [
           "any-paginator"

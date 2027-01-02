@@ -188,6 +188,10 @@ try {
       if (!/any-field-float-on[^"]*any-field-has-start[^"]*any-field-filled/.test(shadowOf("any-dropdown"))) {
         fail("server HTML has no Dropdown with a floated label and the icon of its fieldStart slot");
       }
+      // a boolean prop that is false stays off on the server (show-time="false" would be true)
+      if (/class="any-date-picker-time[ "]/.test(shadowOf("any-date-picker"))) {
+        fail("server HTML has the DatePicker's time lists although showTime is off");
+      }
       const table = shadowOf("any-data-table");
       if (!table.includes("City") || !table.includes("Arlington")) {
         fail("server HTML has no DataTable columns and rows (an array prop did not reach the server render)");

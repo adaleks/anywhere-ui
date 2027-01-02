@@ -183,7 +183,10 @@ test.describe("any-paginator mobile", () => {
     await expect(sheet(page)).toBeVisible();
     await page.evaluate(() => ((document.querySelector("#pages") as any).deviceMode = "desktop"));
     await expect.poll(() => deviceModeOf(page, "#pages")).toBe("desktop");
-    await expect(page.locator("#pages any-overlay")).toHaveCount(0);
+    // the mobile sheet is gone; the rows list brings its own overlay, inside any-dropdown
+    await expect
+      .poll(() => page.locator("#pages").evaluate((element) => element.shadowRoot!.querySelectorAll("any-overlay").length))
+      .toBe(0);
     await expect(page.locator("#pages .any-paginator-page")).toHaveCount(5);
     await expect(page.locator("#pages .any-paginator-rows-select")).toBeVisible();
     await page.evaluate(() => ((document.querySelector("#pages") as any).deviceMode = "mobile"));

@@ -99,6 +99,27 @@ export const PAGE_CHANGES = [
     issue: 431,
   },
   {
+    path: "/date-picker",
+    version: "1.2.0",
+    type: "updated",
+    text: "The hour, minute and AM/PM lists are the kit's own Dropdown and follow the theme; on phones each opens in its own sheet.",
+    issue: 472,
+  },
+  {
+    path: "/paginator",
+    version: "1.2.0",
+    type: "updated",
+    text: "The rows-per-page list is the kit's own Dropdown and follows the theme, in DataTable and TreeTable too.",
+    issue: 472,
+  },
+  {
+    path: "/dropdown",
+    version: "1.2.0",
+    type: "updated",
+    text: "An option can have the value 0, Home, End and typed text pick an option, the open list starts at the chosen one, ariaLabel names a dropdown without a label, and the field is one Tab stop.",
+    issue: 472,
+  },
+  {
     path: "/splitter",
     version: "1.2.0",
     type: "new",

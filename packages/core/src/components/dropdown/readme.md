@@ -17,6 +17,7 @@ In mobile mode (`deviceMode`) the options open in a bottom sheet.
 | `anyStyle`            | `any-style`             | Inline style of the element.                                                                                                                                                                                                                                            | `any`                               | `null`                          |
 | `anyTabIndex`         | `any-tab-index`         | Index of the element in tabbing order.                                                                                                                                                                                                                                  | `number`                            | `0`                             |
 | `appendTo`            | `append-to`             | Where the options panel is shown: `self` next to the dropdown, `body` in the browser's top layer, so a scroll container (a table cell, a dialog body) does not clip it.                                                                                                 | `"body" \| "self"`                  | `"self"`                        |
+| `ariaLabel`           | `aria-label`            | Accessible name of a dropdown without a visible `label`.                                                                                                                                                                                                                | `string`                            | `null`                          |
 | `autoZIndex`          | `auto-z-index`          | Whether to automatically manage layering.                                                                                                                                                                                                                               | `boolean`                           | `true`                          |
 | `baseZIndex`          | `base-z-index`          | Base zIndex value to use in layering.                                                                                                                                                                                                                                   | `string`                            | `"0"`                           |
 | `clearIcon`           | `clear-icon`            | Icon class of the dropdown clear icon.                                                                                                                                                                                                                                  | `string`                            | `"fa-solid:times"`              |
@@ -141,6 +142,8 @@ Type: `Promise<void>`
 ### Used by
 
  - [any-data-table](../data-table)
+ - [any-date-picker](../date-picker)
+ - [any-paginator](../paginator)
 
 ### Depends on
 
@@ -157,6 +160,8 @@ graph TD;
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
   any-data-table --> any-dropdown
+  any-date-picker --> any-dropdown
+  any-paginator --> any-dropdown
   style any-dropdown fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
