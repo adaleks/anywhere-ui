@@ -55,7 +55,7 @@ test.describe("CSS parts (#382, #386)", () => {
     await expect(input).not.toHaveAttribute("part", /any-inputtext/);
     await expect(page.locator("any-input-number any-input-text")).toHaveAttribute(
       "exportparts",
-      "wrapper, label, inputHolder, input"
+      "wrapper, label, inputHolder, input, fieldStart, fieldEnd"
     );
     // it reaches the page through both shadow roots
     const styled = await page.evaluate(() => {
