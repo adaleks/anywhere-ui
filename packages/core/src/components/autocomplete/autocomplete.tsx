@@ -28,6 +28,15 @@ import {
 import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 import { parseJsonAttribute } from "../../utils/json-attribute";
+import {
+  emptyFieldSlots,
+  fieldClasses,
+  FieldSlots,
+  FieldSlotsController,
+  renderFieldSlot,
+  renderFloatLabel,
+  renderStaticLabel,
+} from "../../utils/form-field";
 
 /** Pass Through sections forwarded to the full-screen search of `any-overlay`. */
 const SHEET_SECTIONS = ["sheet", "sheetHeader", "sheetContent", "sheetFooter"] as const;
@@ -61,6 +70,11 @@ function syncInputElement(input: HTMLInputElement | undefined, value: string) {
  * @part empty - The empty results state.
  * @part helper - Helper or error text.
  * @part search - Mobile: the search input at the top of the full-screen search.
+ * @part label - The label of the field (`label`).
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  */
 @Component({
   tag: "any-autocomplete",
@@ -124,6 +138,26 @@ export class AnyAutocomplete {
 
   /** Mobile, multiple selection: the label of the button that closes the search. */
   @Prop() doneLabel: string = "Done";
+
+  /**
+   * Label of the field: it names the field for screen readers and stands above it, or in it with
+   * `floatLabel`.
+   */
+  @Prop() label: string = null;
+
+  /**
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
+   */
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /** Placeholder text for the input. */
   @Prop() placeholder: string = "";
@@ -233,6 +267,14 @@ export class AnyAutocomplete {
   @State() isOpened: boolean = false;
   @State() activeIndex: number = -1;
   @State() hasItemSlot: boolean = false;
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
+
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
   /** Multiple selection: the chip the arrow keys made active (-1: the input). */
   @State() activeChip: number = -1;
@@ -277,11 +319,13 @@ export class AnyAutocomplete {
   connectedCallback() {
     this.falseAttributes.connect();
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
     this.chipResizeObserver?.disconnect();
     this.chipResizeObserver = undefined;
   }
@@ -1036,7 +1080,7 @@ export class AnyAutocomplete {
     const showSuggestions = !mobile || this.showsSuggestions;
     const options = this.filteredOptions;
     const panelId = `${this.inputId}-panel`;
-    const header = this.header ?? (this.placeholder || "Search");
+    const header = this.header ?? (this.label || this.placeholder || "Search");
     const multiple = this.multiple;
     const values = this.selectedValues;
     const locked = this.disabled || this.readonly;
@@ -1061,6 +1105,15 @@ export class AnyAutocomplete {
       this.disabled
     );
 
+    const fieldPT = (name: string) => splitPT(getPT("autocomplete", name, this.pt, ptContext, globalPT));
+    const label = {
+      label: this.label,
+      floatLabel: this.floatLabel,
+      htmlFor: this.inputId,
+      pt: fieldPT("label"),
+      focus: () => this.input?.focus(),
+    };
+
     const fieldInput = (
       <input
         {...inputPT.attrs}
@@ -1070,7 +1123,7 @@ export class AnyAutocomplete {
         name={this.name}
         class={classNames(
           "any-autocomplete-input",
-          multiple ? "any-autocomplete-multiple-input" : "any-inputtext any-corner-all",
+          multiple ? "any-autocomplete-multiple-input any-field-query" : "any-inputtext any-corner-all any-field-control",
           !multiple && this.invalid && "any-invalid",
           inputPT.class
         )}
@@ -1084,7 +1137,7 @@ export class AnyAutocomplete {
         aria-activedescendant={activeChipId("field")}
         aria-invalid={this.invalid ? "true" : undefined}
         aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
-        aria-label={this.placeholder || "Search"}
+        aria-label={this.label ? undefined : this.placeholder || "Search"}
         // multiple: the placeholder only while no option is chosen
         placeholder={multiple && values.length ? undefined : this.placeholder}
         value={this.renderedFieldValue}
@@ -1122,13 +1175,28 @@ export class AnyAutocomplete {
           )}
           style={mergeStyles(this.anyStyle, rootPT.style)}
         >
-          <div class="any-autocomplete-input-wrap">
+          {renderStaticLabel(label)}
+          <div
+            class={classNames(
+              "any-autocomplete-input-wrap",
+              fieldClasses({
+                label: this.label,
+                floatLabel: this.floatLabel,
+                animation: this.floatLabelAnimation,
+                slots: this.fieldSlots,
+                filled: !!this.inputValue || values.length > 0,
+                opened: this.isOpened,
+              })
+            )}
+          >
+            {renderFloatLabel(label)}
+            {renderFieldSlot("fieldStart", this.fieldSlots, fieldPT("fieldStart"))}
             {multiple ? (
               <div
                 {...containerPT.attrs}
                 part={classNames("container", containerPT.part)}
                 class={classNames(
-                  "any-autocomplete-container any-inputtext any-corner-all",
+                  "any-autocomplete-container any-inputtext any-corner-all any-field-control",
                   this.invalid && "any-invalid",
                   this.disabled && "any-disabled",
                   containerPT.class
@@ -1153,6 +1221,7 @@ export class AnyAutocomplete {
             ) : (
               fieldInput
             )}
+            {renderFieldSlot("fieldEnd", this.fieldSlots, fieldPT("fieldEnd"))}
             {hasClear && (
               <span
                 class="any-autocomplete-clear"

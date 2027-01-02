@@ -111,7 +111,9 @@ describe("deprecation sets", () => {
   });
 
   it("shows up on the component page and in the release notes, without a badge", () => {
-    const list = [...changes.ALL_CHANGES, ...deprecationChanges([TEST_SET]), ...removalChanges([TEST_SET])];
+    // without the release's real changes, whose badges are not this set's
+    const released = changes.ALL_CHANGES.filter((change: any) => change.version !== "1.2.0");
+    const list = [...released, ...deprecationChanges([TEST_SET]), ...removalChanges([TEST_SET])];
     // nothing breaks before the major
     expect(removalChanges([TEST_SET])).toEqual([]);
     expect(deprecationChanges([TEST_SET])).toEqual([

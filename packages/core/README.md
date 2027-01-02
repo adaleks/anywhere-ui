@@ -181,6 +181,35 @@ add nothing to their light DOM.
   helper text is linked with `aria-describedby` (RadioGroup, whose `role="radiogroup"` is its host,
   gives it as `aria-description`) and turns the `--any-error` color while `invalid`.
 
+### Labels and icons in the field
+
+InputText, InputNumber, InputTextarea, Password, InputMask, AutoComplete, DatePicker, Dropdown and
+MultiSelect share these:
+
+- `label` names the field. It stands above the box (before it in InputText and InputNumber), or floats with `floatLabel`: it rests in the
+  empty field and moves `over` the box (also `true`), `on` its border or `in` a taller box on focus,
+  with a value and for the browser's autofill. Leave about 1.25rem above a field whose label goes
+  over the box. A placeholder shows only while the label is out of its way.
+- `floatLabelAnimation` sets how the label moves: `slide` (the default), `fade` or `none`. Tune it
+  with `--anyFieldLabelDuration` (default `0.2s`) and `--anyFieldLabelEasing`, on one field or on
+  `:root`. With `prefers-reduced-motion` the label fades instead of sliding.
+- The `fieldStart` and `fieldEnd` slots put an icon, a short text or a button inside the box
+  (InputTextarea has none). Each takes 2.5rem (a touch target in mobile mode); set
+  `--anyFieldStartWidth` or `--anyFieldEndWidth` for wider content. InputText's `iconLeft`,
+  `iconRight`, `start` and `end` stay beside the box.
+
+```html
+<any-input-text label="City" float-label="on">
+  <i slot="fieldStart" class="iconify" data-icon="fa-solid:map-marker-alt" aria-hidden="true"></i>
+</any-input-text>
+<any-dropdown label="Country" float-label="in"></any-dropdown>
+```
+
+Style them through the parts `label` (`fieldLabel` in Dropdown and MultiSelect), `fieldStart` and
+`fieldEnd`, or the Pass Through sections with the same names.
+
+### Form data
+
 ```html
 <form id="profile">
   <any-checkbox name="newsletter" value="yes" label="Newsletter"></any-checkbox>

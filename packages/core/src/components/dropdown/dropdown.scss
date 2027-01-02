@@ -50,7 +50,7 @@
       border: none;
       overflow: hidden;
       width: 100%;
-      padding-right: 2.5em;
+      padding-inline-end: 2.5em;
       font-weight: 400;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -71,7 +71,7 @@
         color: var(--inputDropdownIconColor);
       }
 
-      right: 2.357rem;
+      inset-inline-end: 2.357rem;
     }
 
     .any-dropdown-clearable {
@@ -131,6 +131,21 @@
   }
 }
 
+// The trigger ends the box: the fieldEnd slot and the floating label stop before it. Only the
+// clear icon lies over the shown value.
+.any-field-row {
+  --any-field-end-inset: 2.357rem;
+  --any-field-end-padding: 0px;
+}
+
+.any-field-clearable {
+  --any-field-end-padding: 2rem;
+}
+
+.any-field-has-end .any-dropdown .any-dropdown-clear-icon {
+  inset-inline-end: calc(2.357rem + var(--any-field-end-width));
+}
+
 .any-dropdown.any-invalid,
 .any-dropdown.any-invalid.any-state-focus {
   border-color: var(--any-error, #e4677e);
@@ -156,7 +171,15 @@
   }
 
   .any-dropdown .any-dropdown-clear-icon {
-    right: var(--anyTouchTarget, 2.75rem);
+    inset-inline-end: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-field-row {
+    --any-field-end-inset: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-field-has-end .any-dropdown .any-dropdown-clear-icon {
+    inset-inline-end: calc(var(--anyTouchTarget, 2.75rem) + var(--any-field-end-width));
   }
 
   any-listbox {

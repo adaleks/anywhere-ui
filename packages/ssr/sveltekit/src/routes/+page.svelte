@@ -131,7 +131,10 @@
       <AnyTabPanel header="Two">Second tab</AnyTabPanel>
     </AnyTabView>
     <AnyDatePicker inline={true} placeholder="Date" />
-    <AnyDropdown options={CITIES} value="RM" placeholder="City" />
+    <AnyDropdown options={CITIES} value="RM" label="City" floatLabel="on">
+      <!-- a spread: a static slot="…" under a component is Svelte's own slot -->
+      <span {...{ slot: "fieldStart" }}>*</span>
+    </AnyDropdown>
     <AnyDataTable columns={COLUMNS} value={PEOPLE} />
     <AnyTreeTable columns={FILE_COLUMNS} value={FILES} expandedKeys={["src"]} />
   </section>

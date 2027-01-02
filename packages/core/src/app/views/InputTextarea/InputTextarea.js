@@ -22,8 +22,8 @@ export default class extends AbstractView {
       },
       {
         id: "float-label",
-        label: "Float Label",
-        component: "input-textarea-float-label",
+        label: "Float label",
+        component: "form-field-demo",
       },
       {
         id: "disabled",

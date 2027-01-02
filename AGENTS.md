@@ -482,6 +482,21 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   input method composed would end the composition, and share `nativeValidationMessage()` from
   `utils/helpers`. Rating (#426) is a radio group of stars (`role="radio"`, a roving tab stop) that
   reports `required` itself.
+- **Label and icons of the form fields** (#431): InputText, InputNumber (through its inner InputText),
+  InputTextarea (label only), Password, InputMask, AutoComplete, DatePicker, Dropdown and MultiSelect
+  share `utils/form-field.tsx` (`FieldSlotsController`, `fieldClasses()`, `renderStaticLabel()`,
+  `renderFloatLabel()`, `renderFieldSlot()`) and `components/input-text/form-field.scss`
+  (`input-text.scss` imports it with the skin, `input-skin.scss`; a control without a label and slots
+  in its box, such as Rating, imports the skin alone). A new field
+  puts `fieldClasses()` on the row around its box (`any-field-row` when the row exists only for
+  this, then it is `display: contents` while unused), `any-field-control` on the padded element
+  with the text and sets `--any-field-end-inset` to the room its own buttons take at the end. The
+  floating label is CSS only (focus, `any-field-filled`, `any-field-open`, `:has(:autofill)`), so the
+  server HTML already has it in place; `floatLabelAnimation` (`slide`, `fade`, `none`) only adds a
+  class, and reduced motion turns the slide into a fade. `floatLabel` is `boolean | "over" | "in" | "on"`; an attribute
+  arrives as its text, so read it through `floatLabelVariant()`. The label's part is `label`, except
+  in Dropdown and MultiSelect (`fieldLabel`: their `label` is the shown value). The showcase
+  sections "Float label" and "Icons in the field" of all nine pages are `form-field-demo`.
 - **Boolean attributes of form controls** (#446): Stencil reads a boolean attribute of a
   form-associated element as HTML does for a native field, so any string, `"false"` too, is `true`.
   A boolean prop that defaults to `true` on such a component is therefore `mutable` and listed in

@@ -422,6 +422,47 @@
   color: var(--inputIconColor, var(--text-color-secondary));
 }
 
+// The label, and the icons inside the box, of every form field (#431).
+.pt-mock-field-label {
+  display: block;
+  flex: 0 0 100%;
+  margin-bottom: 0.4rem;
+  color: var(--textColor);
+  font-weight: 600;
+}
+
+.pt-mock-field-slot {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  color: var(--inputIconColor, var(--text-color-secondary));
+}
+
+.pt-mock-field-text {
+  flex: 1;
+}
+
+.pt-mock-select__control > .pt-mock-field-slot:first-child + *,
+.pt-mock-number__field--slots > .pt-mock-field-slot:first-child + * {
+  flex: 1;
+}
+
+.pt-mock-input__box {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.pt-mock-number__field--slots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .pt-mock-password {
   display: flex;
   flex-direction: column;
@@ -936,6 +977,7 @@
 }
 .pt-mock-number {
   display: flex;
+  flex-wrap: wrap;
   width: min(100%, 16rem);
   max-width: none;
   min-height: 0;

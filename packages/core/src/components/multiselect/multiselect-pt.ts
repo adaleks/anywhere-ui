@@ -24,4 +24,10 @@ export interface AnyMultiselectPassThroughOptions extends PTOptions {
   sheetContent?: PTSection;
   /** Mobile: footer with the Done button. */
   sheetFooter?: PTSection;
+  /** The label of the field (`label` is the shown value). */
+  fieldLabel?: PTSection;
+  /** The holder of the `fieldStart` slot inside the box. */
+  fieldStart?: PTSection;
+  /** The holder of the `fieldEnd` slot inside the box. */
+  fieldEnd?: PTSection;
 }

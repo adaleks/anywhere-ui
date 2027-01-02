@@ -16,4 +16,8 @@ export interface AnyInputTextPassThroughOptions extends PTOptions {
   iconLeft?: PTSection;
   /** The right icon wrapper. */
   iconRight?: PTSection;
+  /** The holder of the `fieldStart` slot inside the box. */
+  fieldStart?: PTSection;
+  /** The holder of the `fieldEnd` slot inside the box. */
+  fieldEnd?: PTSection;
 }

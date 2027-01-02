@@ -669,10 +669,13 @@ export class AppPtDemo {
     if (tag === "any-autocomplete") {
       return `
         <div class="pt-mock pt-mock-autocomplete" data-pt-section="root">
+          <span class="pt-mock-field-label" data-pt-section="label">Frameworks</span>
           <div class="pt-mock-autocomplete__input pt-mock-autocomplete__container" data-pt-section="container">
+            <span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span>
             <span class="pt-mock-autocomplete__chip" data-pt-section="chip">React <span aria-hidden="true">×</span></span>
             <span class="pt-mock-autocomplete__chip">Svelte <span aria-hidden="true">×</span></span>
             <span class="pt-mock-autocomplete__query" data-pt-section="input">Vu</span>
+            <span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span>
             <span class="pt-mock-autocomplete__dropdown" data-pt-section="dropdownButton" aria-hidden="true">▾</span>
           </div>
           <div class="pt-mock-autocomplete__panel" data-pt-section="panel">
@@ -688,7 +691,8 @@ export class AppPtDemo {
     if (tag === "any-date-picker") {
       return `
         <div class="pt-mock pt-mock-datepicker" data-pt-section="root">
-          <div class="pt-mock-datepicker__input" data-pt-section="input">Jun 10, 2024 <span>▾</span></div>
+          <span class="pt-mock-field-label" data-pt-section="label">Departure</span>
+          <div class="pt-mock-datepicker__input" data-pt-section="input"><span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span><span class="pt-mock-field-text">Jun 10, 2024</span><span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span><span>▾</span></div>
           <div class="pt-mock-datepicker__panel" data-pt-section="panel">
             <div class="pt-mock-datepicker__presets" data-pt-section="presets">
               <button type="button" data-pt-section="presetButton">Last 7 days</button>
@@ -994,7 +998,8 @@ export class AppPtDemo {
     if (tag === "any-input-number") {
       return `
         <div class="pt-mock pt-mock-number" data-pt-section="root">
-          <div class="pt-mock-number__field">42</div>
+          <span class="pt-mock-field-label" data-pt-section="label">Weight</span>
+          <div class="pt-mock-number__field pt-mock-number__field--slots"><span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span><span>42</span><span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span></div>
           <div class="pt-mock-number__buttons" data-pt-section="buttonGroup">
             <button type="button" class="pt-mock-number__button" data-pt-section="upButton">▲</button>
             <button type="button" class="pt-mock-number__button" data-pt-section="downButton">▼</button>
@@ -1061,8 +1066,11 @@ export class AppPtDemo {
     if (tag === "any-input-mask") {
       return `
         <div class="pt-mock pt-mock-input" data-pt-section="root">
+          <span class="pt-mock-field-label" data-pt-section="label">Phone</span>
           <div class="pt-mock-input__control">
+            <span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span>
             <input class="pt-mock-input__field" data-pt-section="input" value="(555) 123-4567" readonly />
+            <span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span>
           </div>
           <span class="pt-mock-helper" data-pt-section="helper">Helper or error message</span>
         </div>`;
@@ -1070,8 +1078,11 @@ export class AppPtDemo {
     if (tag === "any-password") {
       return `
         <div class="pt-mock pt-mock-input pt-mock-password" data-pt-section="root">
+          <span class="pt-mock-field-label" data-pt-section="label">Password</span>
           <div class="pt-mock-input__control">
+            <span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span>
             <input class="pt-mock-input__field" data-pt-section="input" type="password" value="Abc123" readonly />
+            <span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span>
             <span class="pt-mock-password__toggle" data-pt-section="toggle" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
           </div>
           <div class="pt-mock-password__panel" data-pt-section="panel">
@@ -1090,7 +1101,11 @@ export class AppPtDemo {
             <span class="pt-mock-input__label" data-pt-section="label">Email address</span>
             <div class="pt-mock-input__control">
               <span class="pt-mock-input__icon" data-pt-section="iconLeft">@</span>
+              <span class="pt-mock-input__box">
+              <span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span>
               <input class="pt-mock-input__field" data-pt-section="input" value="hello@example.com" readonly />
+              <span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span>
+              </span>
               <span class="pt-mock-input__icon" data-pt-section="iconRight">✓</span>
             </div>
           </div>
@@ -1332,8 +1347,11 @@ export class AppPtDemo {
     if (tag === "any-dropdown") {
       return `
         <div class="pt-mock pt-mock-select" data-pt-section="root">
+          <span class="pt-mock-field-label" data-pt-section="fieldLabel">Framework</span>
           <div class="pt-mock-select__control">
+            <span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span>
             <span class="pt-mock-select__label" data-pt-section="label">React</span>
+            <span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span>
             <span class="pt-mock-select__trigger" data-pt-section="trigger">▾</span>
           </div>
           <div class="pt-mock-select__panel" data-pt-section="panel">
@@ -1349,11 +1367,14 @@ export class AppPtDemo {
     if (tag === "any-multiselect") {
       return `
         <div class="pt-mock pt-mock-select" data-pt-section="root">
+          <span class="pt-mock-field-label" data-pt-section="fieldLabel">Framework</span>
           <div class="pt-mock-select__control">
+            <span class="pt-mock-field-slot" data-pt-section="fieldStart" aria-hidden="true">⌕</span>
             <span class="pt-mock-select__label" data-pt-section="label">
               <span class="pt-mock-select__chip">React</span>
               <span class="pt-mock-select__chip">Vue</span>
             </span>
+            <span class="pt-mock-field-slot" data-pt-section="fieldEnd" aria-hidden="true">ⓘ</span>
             <span class="pt-mock-select__trigger" data-pt-section="trigger">▾</span>
           </div>
           <div class="pt-mock-select__panel" data-pt-section="panel">

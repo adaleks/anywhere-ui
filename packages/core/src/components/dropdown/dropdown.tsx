@@ -38,6 +38,15 @@ import {
 import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 import type { OverlayAnimationDetail } from "../overlay/overlay";
+import {
+  emptyFieldSlots,
+  fieldClasses,
+  FieldSlots,
+  FieldSlotsController,
+  renderFieldSlot,
+  renderFloatLabel,
+  renderStaticLabel,
+} from "../../utils/form-field";
 
 /**
  * Detail of the Dropdown panel events (`aOnPanelShow`, `aOnPanelHide`, ...): the event of
@@ -82,6 +91,11 @@ const parseValue = (value: any) => {
  * @part panel - Overlay panel.
  * @part rootFocused - The root while the dropdown has the focus (together with `root`).
  * @part ink - The ripple ink of an option (from the inner `any-listbox`).
+ * @part fieldLabel - The label of the field (`label` is the part of the shown value).
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  * @slot item - Represents individual items in the dropdown list.
  *   Use this slot to customize the appearance of each item in the list.
  * @slot selectedItem - Represents the currently selected item in the dropdown.
@@ -149,6 +163,26 @@ export class AnyDropdown {
    * Name of the value field of an option.
    */
   @Prop() optionValue: string = "value";
+
+  /**
+   * Label of the field: it names the field for screen readers and stands above it, or in it with
+   * `floatLabel`.
+   */
+  @Prop() label: string = null;
+
+  /**
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
+   */
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /**
    * Default text to display when no option is selected.
@@ -226,6 +260,14 @@ export class AnyDropdown {
 
   /** Accessible label of the close button in the mobile sheet header. */
   @Prop() closeLabel: string = "Close";
+
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
@@ -407,11 +449,13 @@ export class AnyDropdown {
   connectedCallback() {
     this.falseAttributes.connect();
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
   }
 
   private get isMobile() {
@@ -834,6 +878,16 @@ export class AnyDropdown {
     const panelPT = splitPT(
       getPT("dropdown", "panel", this.pt, ptContext, globalPT)
     );
+    const fieldPT = (section: string) => splitPT(getPT("dropdown", section, this.pt, ptContext, globalPT));
+    const fieldLabel = {
+      label: this.label,
+      floatLabel: this.floatLabel,
+      id: `${this.inputId}-label`,
+      htmlFor: this.inputId,
+      part: "fieldLabel",
+      pt: fieldPT("fieldLabel"),
+      focus: () => this.textInput?.focus(),
+    };
     const mobile = this.isMobile;
     const sheetPT = mobile
       ? Object.fromEntries(
@@ -849,170 +903,192 @@ export class AnyDropdown {
         class={this.isUnstyled ? "any-unstyled" : undefined}
         {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
       >
+        {renderStaticLabel(fieldLabel)}
         <div
-          {...rootPT.attrs}
-          part={classNames(
-            "root",
-            this.hasFocus && "rootFocused",
-            rootPT.part
-          )}
-          style={mergeStyles(this.anyStyle, rootPT.style)}
           class={classNames(
-            "any-component any-dropdown any-corner-all",
-            this.invalid && "any-invalid",
-            disabled && "any-disabled",
-            this.styleClass,
-            rootPT.class
+            "any-field-row",
+            this.showClear && "any-field-clearable",
+            fieldClasses({
+              label: this.label,
+              floatLabel: this.floatLabel,
+              animation: this.floatLabelAnimation,
+              slots: this.fieldSlots,
+              filled: !!this.selectedItem,
+              opened: this.visible,
+            })
           )}
-          tabindex={this.anyTabIndex}
-          role="combobox"
-          aria-haspopup="listbox"
-          aria-expanded={String(!!this.visible)}
-          aria-disabled={disabled ? "true" : undefined}
-          aria-invalid={this.invalid ? "true" : undefined}
-          onFocus={(e) => {
-            this.onFocusCallback(e);
-          }}
-          onBlur={(e) => {
-            this.onFocusOutCallback(e);
-          }}
-          onKeyDown={this.onKeyDown}
-          onClick={(e) => this.handleElementClick(e)}
         >
-          {this.hasSelectedItemSlot && this.selectedItem ? (
-            <span
-              {...labelPT.attrs}
-              part={classNames("label", labelPT.part)}
-              class={classNames(
-                "any-dropdown-label any-inputtext any-corner-all any-placeholder",
-                labelPT.class
-              )}
-              style={labelPT.style}
-            >
-              <div
-                slot="selectedItem"
-                innerHTML={this.getContent("selectedItem", this.selectedItem)}
-              ></div>
-            </span>
-          ) : (
-            <span
-              {...labelPT.attrs}
-              part={classNames("label", labelPT.part)}
-              innerHTML={
-                this.selectedOptionLabel
-                  ? this.selectedOptionLabel
-                  : this.placeholder
-              }
-              class={classNames(
-                "any-dropdown-label any-inputtext any-corner-all any-placeholder",
-                labelPT.class
-              )}
-              style={labelPT.style}
-            ></span>
-          )}
-          <div class="any-hidden-accessible">
-            <input
-              type="text"
-              ref={(el) => (this.textInput = el as HTMLInputElement)}
-              // nothing is typed here: a phone must not raise its keyboard when the
-              // focus returns to it (#460)
-              inputMode="none"
-              tabindex={this.anyTabIndex}
-              id={this.inputId}
-              name={name}
-              required={this.required}
-              aria-invalid={this.invalid ? "true" : undefined}
-              aria-describedby={this.helperText ? `-helper` : undefined}
-              onFocus={(e) => {
-                this.onFocusCallback(e);
-              }}
-              onBlur={(e) => {
-                this.onFocusOutCallback(e);
-              }}
-            />
-          </div>
-          {this.showClear && (
-            <i
-              class="any-dropdown-clear-icon iconify"
-              style={{ display: this.selectedItem ? "block" : "none" }}
-              onClick={(e) => this.onClearClick(e)}
-            ></i>
-          )}
+          {renderFloatLabel(fieldLabel)}
+          {renderFieldSlot("fieldStart", this.fieldSlots, fieldPT("fieldStart"))}
           <div
-            {...triggerPT.attrs}
-            part={classNames("trigger", triggerPT.part)}
+            {...rootPT.attrs}
+            part={classNames(
+              "root",
+              this.hasFocus && "rootFocused",
+              rootPT.part
+            )}
+            style={mergeStyles(this.anyStyle, rootPT.style)}
             class={classNames(
-              "any-dropdown-trigger any-state-default any-corner-right",
-              triggerPT.class
+              "any-component any-dropdown any-corner-all",
+              this.invalid && "any-invalid",
+              disabled && "any-disabled",
+              this.styleClass,
+              rootPT.class
             )}
-            style={triggerPT.style}
-            aria-expanded={this.visible}
+            tabindex={this.anyTabIndex}
+            role="combobox"
+            aria-haspopup="listbox"
+            aria-labelledby={this.label ? fieldLabel.id : undefined}
+            aria-expanded={String(!!this.visible)}
+            aria-disabled={disabled ? "true" : undefined}
+            aria-invalid={this.invalid ? "true" : undefined}
+            onFocus={(e) => {
+              this.onFocusCallback(e);
+            }}
+            onBlur={(e) => {
+              this.onFocusOutCallback(e);
+            }}
+            onKeyDown={this.onKeyDown}
+            onClick={(e) => this.handleElementClick(e)}
           >
-            <span class="any-dropdown-trigger-icon iconify"></span>
-          </div>
-          <any-overlay
-            {...panelPT.attrs}
-            part={classNames("panel", panelPT.part)}
-            class={classNames(
-              panelPT.class,
-              mobile && this.virtualScroll && "any-dropdown-sheet-fill"
+            {this.hasSelectedItemSlot && this.selectedItem ? (
+              <span
+                {...labelPT.attrs}
+                part={classNames("label", labelPT.part)}
+                class={classNames(
+                  "any-dropdown-label any-inputtext any-corner-all any-placeholder any-field-control",
+                  labelPT.class
+                )}
+                style={labelPT.style}
+              >
+                <div
+                  slot="selectedItem"
+                  innerHTML={this.getContent("selectedItem", this.selectedItem)}
+                ></div>
+              </span>
+            ) : (
+              <span
+                {...labelPT.attrs}
+                part={classNames("label", labelPT.part)}
+                innerHTML={
+                  this.selectedOptionLabel
+                    ? this.selectedOptionLabel
+                    : // a labeled field without a placeholder keeps its height
+                      this.placeholder || (this.label ? "&nbsp;" : this.placeholder)
+                }
+                class={classNames(
+                  "any-dropdown-label any-inputtext any-corner-all any-placeholder any-field-control",
+                  !this.selectedOptionLabel && "any-field-placeholder",
+                  labelPT.class
+                )}
+                style={labelPT.style}
+              ></span>
             )}
-            style={mergeStyles(
-              !this.virtualScroll && !mobile
-                ? { "max-height": this.panelScrollHeight }
-                : undefined,
-              panelPT.style
+            <div class="any-hidden-accessible">
+              <input
+                type="text"
+                ref={(el) => (this.textInput = el as HTMLInputElement)}
+                // nothing is typed here: a phone must not raise its keyboard when the
+                // focus returns to it (#460)
+                inputMode="none"
+                tabindex={this.anyTabIndex}
+                id={this.inputId}
+                name={name}
+                required={this.required}
+                aria-invalid={this.invalid ? "true" : undefined}
+                aria-describedby={this.helperText ? `-helper` : undefined}
+                onFocus={(e) => {
+                  this.onFocusCallback(e);
+                }}
+                onBlur={(e) => {
+                  this.onFocusOutCallback(e);
+                }}
+              />
+            </div>
+            {this.showClear && (
+              <i
+                class="any-dropdown-clear-icon iconify"
+                style={{ display: this.selectedItem ? "block" : "none" }}
+                onClick={(e) => this.onClearClick(e)}
+              ></i>
             )}
-            target={this.element}
-            visible={this.visible}
-            appendTo={this.appendTo}
-            deviceMode={this.resolvedDeviceMode}
-            header={mobile ? this.header ?? this.placeholder ?? undefined : undefined}
-            showClose={mobile}
-            closeLabel={this.closeLabel}
-            pt={sheetPT}
-            unstyled={mobile ? this.isUnstyled : undefined}
-            onAOnDismiss={() => this.onOverlayDismiss()}
-            hideAnimation={this.hideAnimation}
-            showAnimation={this.showAnimation}
-            onAOnShowStart={(e) => this.onOverlayShowStart(e)}
-            onAOnHideStart={(e) => this.onOverlayHideStart(e)}
-            onAOnHide={(e) => this.onOverlayHide(e)}
-            onAOnShow={(e) => this.onOverlayShow(e)}
-          >
-            <any-listbox
-              exportparts="ink"
-              name={name}
-              disabled={this.disabled}
-              readonly={this.readonly}
-              options={this.options}
-              optionLabel={this.optionLabel}
-              optionValue={this.optionValue}
-              value={value}
-              filter={this.filter}
-              checkmark={mobile}
-              class={mobile && this.virtualScroll ? "any-listbox-fill" : undefined}
-              scrollerHeight={
-                // In the sheet the list has no height of its own: the sheet
-                // content scrolls it ("none", not null: a null prop gives way to
-                // the listbox default before it hydrates), or, with virtual
-                // scroll, it fills the full-height sheet below the filter.
-                mobile
-                  ? this.virtualScroll
-                    ? "100%"
-                    : "none"
-                  : this.virtualScroll
-                  ? this.panelScrollHeight
-                  : undefined
-              }
-              virtualScroll={this.virtualScroll}
-              onValueChange={(ev: any) => this.onValueChangeCallback(ev)}
-            >
-              {this.hasItemSlot && (
-                <div slot="item" innerHTML={this.getContent("item")}></div>
+            <div
+              {...triggerPT.attrs}
+              part={classNames("trigger", triggerPT.part)}
+              class={classNames(
+                "any-dropdown-trigger any-state-default any-corner-right",
+                triggerPT.class
               )}
-            </any-listbox>
-          </any-overlay>
+              style={triggerPT.style}
+              aria-expanded={this.visible}
+            >
+              <span class="any-dropdown-trigger-icon iconify"></span>
+            </div>
+            <any-overlay
+              {...panelPT.attrs}
+              part={classNames("panel", panelPT.part)}
+              class={classNames(
+                panelPT.class,
+                mobile && this.virtualScroll && "any-dropdown-sheet-fill"
+              )}
+              style={mergeStyles(
+                !this.virtualScroll && !mobile
+                  ? { "max-height": this.panelScrollHeight }
+                  : undefined,
+                panelPT.style
+              )}
+              target={this.element}
+              visible={this.visible}
+              appendTo={this.appendTo}
+              deviceMode={this.resolvedDeviceMode}
+              header={mobile ? this.header ?? this.label ?? this.placeholder ?? undefined : undefined}
+              showClose={mobile}
+              closeLabel={this.closeLabel}
+              pt={sheetPT}
+              unstyled={mobile ? this.isUnstyled : undefined}
+              onAOnDismiss={() => this.onOverlayDismiss()}
+              hideAnimation={this.hideAnimation}
+              showAnimation={this.showAnimation}
+              onAOnShowStart={(e) => this.onOverlayShowStart(e)}
+              onAOnHideStart={(e) => this.onOverlayHideStart(e)}
+              onAOnHide={(e) => this.onOverlayHide(e)}
+              onAOnShow={(e) => this.onOverlayShow(e)}
+            >
+              <any-listbox
+                exportparts="ink"
+                name={name}
+                disabled={this.disabled}
+                readonly={this.readonly}
+                options={this.options}
+                optionLabel={this.optionLabel}
+                optionValue={this.optionValue}
+                value={value}
+                filter={this.filter}
+                checkmark={mobile}
+                class={mobile && this.virtualScroll ? "any-listbox-fill" : undefined}
+                scrollerHeight={
+                  // In the sheet the list has no height of its own: the sheet
+                  // content scrolls it ("none", not null: a null prop gives way to
+                  // the listbox default before it hydrates), or, with virtual
+                  // scroll, it fills the full-height sheet below the filter.
+                  mobile
+                    ? this.virtualScroll
+                      ? "100%"
+                      : "none"
+                    : this.virtualScroll
+                    ? this.panelScrollHeight
+                    : undefined
+                }
+                virtualScroll={this.virtualScroll}
+                onValueChange={(ev: any) => this.onValueChangeCallback(ev)}
+              >
+                {this.hasItemSlot && (
+                  <div slot="item" innerHTML={this.getContent("item")}></div>
+                )}
+              </any-listbox>
+            </any-overlay>
+          </div>
+          {renderFieldSlot("fieldEnd", this.fieldSlots, fieldPT("fieldEnd"))}
         </div>
         {this.helperText && (
           <small

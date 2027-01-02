@@ -10,6 +10,11 @@
   }
 }
 
+// The floating label rests on the first line, not in the middle of the textarea.
+:host(:not(.any-unstyled)) .any-field-float .any-field-label-holder {
+  inset: 0 0 auto;
+}
+
 .any-inputtextarea.any-invalid {
   border-color: var(--any-error, #e4677e);
 }

@@ -184,6 +184,10 @@ try {
         return start < 0 ? "" : html.slice(start, html.indexOf(`</${tag}>`, start));
       };
       if (!shadowOf("any-dropdown").includes("Rome")) fail("server HTML has no Dropdown label from its options (an array prop did not reach the server render)");
+      // its floating label is out of the way of that value, next to the icon in its box (#431)
+      if (!/any-field-float-on[^"]*any-field-has-start[^"]*any-field-filled/.test(shadowOf("any-dropdown"))) {
+        fail("server HTML has no Dropdown with a floated label and the icon of its fieldStart slot");
+      }
       const table = shadowOf("any-data-table");
       if (!table.includes("City") || !table.includes("Arlington")) {
         fail("server HTML has no DataTable columns and rows (an array prop did not reach the server render)");

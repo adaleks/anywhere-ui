@@ -111,7 +111,7 @@
       color: var(--inputDropdownIconColor);
     }
 
-    right: 2.357rem;
+    inset-inline-end: 2.357rem;
   }
   .any-multiselect-clearable {
     position: relative;
@@ -142,7 +142,7 @@
     .any-multiselect-label {
       padding: var(--inputPadding);
       transition: var(--inputTransition);
-      padding-right: 2.5em;
+      padding-inline-end: 2.5em;
     }
     .any-multiselect-label.any-multiselect-label-chips:not(.any-placeholder) {
       padding-top: 0.375rem;
@@ -309,7 +309,7 @@
     }
     .any-multiselect-clear-icon {
       color: var(--text-color-secondary);
-      right: 2.357rem;
+      inset-inline-end: 2.357rem;
     }
   }
 
@@ -339,6 +339,26 @@
 // chips, and the options in the any-overlay bottom sheet with the filter and
 // "select all" kept at the top and a full-width Done button in the footer.
 // Unstyled multiselects keep no touch sizing.
+// The trigger ends the box: the fieldEnd slot and the floating label stop before it. Only the
+// clear icon lies over the shown value.
+.any-field-row {
+  --any-field-end-inset: 2.357rem;
+  --any-field-end-padding: 0px;
+}
+
+.any-field-clearable {
+  --any-field-end-padding: 2rem;
+}
+
+// next to an icon the chosen values shorten instead of widening the field past its element
+.any-field-active > .any-multiselect {
+  min-width: 0;
+}
+
+.any-field-has-end .any-multiselect .any-multiselect-clear-icon {
+  inset-inline-end: calc(2.357rem + var(--any-field-end-width));
+}
+
 :host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
   .any-multiselect {
     min-height: var(--anyTouchTarget, 2.75rem);
@@ -350,7 +370,15 @@
   }
 
   .any-multiselect .any-multiselect-clear-icon {
-    right: var(--anyTouchTarget, 2.75rem);
+    inset-inline-end: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-field-row {
+    --any-field-end-inset: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-field-has-end .any-multiselect .any-multiselect-clear-icon {
+    inset-inline-end: calc(var(--anyTouchTarget, 2.75rem) + var(--any-field-end-width));
   }
 
   .any-multiselect .any-multiselect-label {

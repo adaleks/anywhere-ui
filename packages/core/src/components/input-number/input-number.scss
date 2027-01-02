@@ -170,6 +170,11 @@
     min-width: 0;
   }
 
+  .any-inputnumber-wrapper .any-field-row {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   // InputNumber fills no icon slot: the empty icon wrappers would set the baseline
   .any-inputnumber-wrapper > [part~="iconLeft"],
   .any-inputnumber-wrapper > [part~="iconRight"] {
@@ -181,6 +186,21 @@
     min-width: 0;
     box-sizing: border-box;
   }
+}
+
+// An icon or a button for the inside of the box, handed on to the inner field: the icon lets a
+// click through to the input, a button takes it.
+.any-inputnumber-field-slot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.any-inputnumber-field-slot ::slotted(button),
+.any-inputnumber-field-slot ::slotted(a),
+.any-inputnumber-field-slot ::slotted(any-button),
+.any-inputnumber-field-slot ::slotted([role="button"]),
+.any-inputnumber-field-slot ::slotted([tabindex]) {
+  pointer-events: auto;
 }
 
 :host(.any-unstyled) {

@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.form-field-demo-field {
+  width: 18rem;
+  max-width: 100%;
+
+  // every field fills the 18rem of its siblings
+  > :first-child {
+    display: block;
+    width: 100%;
+  }
+
+  > any-dropdown::part(root),
+  > any-multiselect::part(root) {
+    width: 100%;
+  }
+
+  > any-input-textarea::part(textarea) {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  > small {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--text-color-secondary);
+    text-align: center;
+  }
+}
+
+// room for a label over the box
+.form-field-demo-variants {
+  padding-top: 2.5rem;
+}
+
+.form-field-demo-duration {
+  width: 10rem;
+}
+
+.form-field-demo-clear {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--any-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--any-focus-color);
+  }
+}

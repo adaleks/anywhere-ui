@@ -122,14 +122,14 @@ panel.
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyAutocomplete,
-  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'doneLabel', 'dropdown', 'dropdownLabel', 'dropdownMode', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'multiple', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
+  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'doneLabel', 'dropdown', 'dropdownLabel', 'dropdownMode', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'loading', 'minLength', 'multiple', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value']
 })
 @Component({
   selector: 'any-autocomplete',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'doneLabel', 'dropdown', 'dropdownLabel', 'dropdownMode', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'loading', 'minLength', 'multiple', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
+  inputs: ['allowCustom', 'anyStyle', 'closeLabel', 'delay', 'deviceMode', 'disabled', 'doneLabel', 'dropdown', 'dropdownLabel', 'dropdownMode', 'emptyMessage', 'externalStyles', 'filter', 'filterMatchMode', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'loading', 'minLength', 'multiple', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnQuery', 'aOnFocus', 'aOnBlur', 'aOnClear'],
 })
 export class AnyAutocomplete {
@@ -697,7 +697,7 @@ sync its own controls (for example a global search input).
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyDatePicker,
-  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'name', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
+  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'label', 'locale', 'maxDate', 'minDate', 'name', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   methods: ['open', 'close', 'toggle', 'clear']
 })
 @Component({
@@ -705,7 +705,7 @@ sync its own controls (for example a global search input).
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'locale', 'maxDate', 'minDate', 'name', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
+  inputs: ['anyStyle', 'appendTo', 'ariaLabel', 'closeLabel', 'dateTemplate', 'deviceMode', 'disabled', 'disabledDates', 'doneLabel', 'externalStyles', 'firstDayOfWeek', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hourFormat', 'inline', 'inputId', 'invalid', 'label', 'locale', 'maxDate', 'minDate', 'name', 'numberOfMonths', 'placeholder', 'presets', 'pt', 'readonly', 'required', 'selectionMode', 'showButtonBar', 'showTime', 'showWeek', 'styleClass', 'timeOnly', 'unstyled', 'value', 'view', 'visible', 'weekHeader'],
   outputs: ['valueChange', 'visibleChange'],
 })
 export class AnyDatePicker {
@@ -844,7 +844,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyDropdown,
-  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   methods: ['open', 'close']
 })
 @Component({
@@ -852,7 +852,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   outputs: ['valueChange', 'visibleChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
 })
 export class AnyDropdown {
@@ -952,7 +952,7 @@ export declare interface AnyFieldset extends Components.AnyFieldset {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputMask,
-  inputs: ['anyStyle', 'autoClear', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'mask', 'name', 'placeholder', 'pt', 'readonly', 'required', 'slotChar', 'styleClass', 'unmask', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'autoClear', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'helperText', 'inputId', 'invalid', 'label', 'mask', 'name', 'placeholder', 'pt', 'readonly', 'required', 'slotChar', 'styleClass', 'unmask', 'unstyled', 'value'],
   methods: ['getNativeElement', 'setFocus']
 })
 @Component({
@@ -960,7 +960,7 @@ export declare interface AnyFieldset extends Components.AnyFieldset {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'autoClear', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'helperText', 'inputId', 'invalid', 'mask', 'name', 'placeholder', 'pt', 'readonly', 'required', 'slotChar', 'styleClass', 'unmask', 'unstyled', 'value'],
+  inputs: ['anyStyle', 'autoClear', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'helperText', 'inputId', 'invalid', 'label', 'mask', 'name', 'placeholder', 'pt', 'readonly', 'required', 'slotChar', 'styleClass', 'unmask', 'unstyled', 'value'],
   outputs: ['valueChange', 'aOnComplete', 'aOnFocus', 'aOnBlur'],
 })
 export class AnyInputMask {
@@ -1001,7 +1001,7 @@ export declare interface AnyInputMask extends Components.AnyInputMask {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputNumber,
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
   methods: ['getNativeElement', 'setFocus']
 })
 @Component({
@@ -1009,7 +1009,7 @@ export declare interface AnyInputMask extends Components.AnyInputMask {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
+  inputs: ['aPrefix', 'aSuffix', 'aTitle', 'allowEmpty', 'anyStyle', 'anyTabIndex', 'autocomplete', 'buttonLayout', 'currency', 'currencyDisplay', 'decrementButtonClass', 'decrementButtonIcon', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'format', 'helperText', 'incrementButtonClass', 'incrementButtonIcon', 'inputId', 'inputStyle', 'inputStyleClass', 'inputWrapperClass', 'invalid', 'label', 'locale', 'localeMatcher', 'max', 'maxFractionDigits', 'maxlength', 'min', 'minFractionDigits', 'mode', 'name', 'placeholder', 'pt', 'readonly', 'required', 'showButtons', 'size', 'step', 'styleClass', 'unstyled', 'useGrouping', 'value'],
   outputs: ['aOnInput', 'aOnFocus', 'aOnBlur', 'aOnKeyDown', 'valueChange'],
 })
 export class AnyInputNumber {
@@ -1148,7 +1148,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputText,
-  inputs: ['aTitle', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
   methods: ['getNativeElement', 'setFocus']
 })
 @Component({
@@ -1156,7 +1156,7 @@ export declare interface AnyInputSwitch extends Components.AnyInputSwitch {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aTitle', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
+  inputs: ['aTitle', 'anyStyle', 'anyTabIndex', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'helperText', 'inputClass', 'inputHolderClass', 'inputId', 'inputStyle', 'inputWrapperClass', 'invalid', 'label', 'leftIconClass', 'maxlength', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rightIconClass', 'size', 'styleClass', 'unstyled', 'value'],
   outputs: ['valueChange'],
 })
 export class AnyInputText {
@@ -1181,7 +1181,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyInputTextarea,
-  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
+  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
   methods: ['setFocus', 'getNativeElement']
 })
 @Component({
@@ -1189,7 +1189,7 @@ export declare interface AnyInputText extends Components.AnyInputText {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
+  inputs: ['anyStyle', 'autoResize', 'autocapitalize', 'cols', 'deviceMode', 'disabled', 'externalStyles', 'floatLabel', 'floatLabelAnimation', 'helperText', 'inputId', 'inputWrapperClass', 'invalid', 'label', 'name', 'placeholder', 'pt', 'readonly', 'required', 'rows', 'spellcheck', 'styleClass', 'unstyled', 'value', 'wrap'],
   outputs: ['aOnBlur', 'aOnFocus', 'aOnResize', 'aOnInput', 'valueChange'],
 })
 export class AnyInputTextarea {
@@ -1376,7 +1376,7 @@ export declare interface AnyMessage extends Components.AnyMessage {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyMultiselect,
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   methods: ['open', 'close']
 })
 @Component({
@@ -1384,7 +1384,7 @@ export declare interface AnyMessage extends Components.AnyMessage {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'checkbox', 'clearIcon', 'closeLabel', 'dataKey', 'defaultLabel', 'deviceMode', 'disabled', 'display', 'doneLabel', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'group', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionGroupChildren', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'showToggleAll', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   outputs: ['valueChange', 'visibleChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
 })
 export class AnyMultiselect {
@@ -1573,7 +1573,7 @@ export declare interface AnyPanel extends Components.AnyPanel {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyPassword,
-  inputs: ['anyStyle', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'feedback', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'maxlength', 'mediumLabel', 'mediumRegex', 'name', 'placeholder', 'promptLabel', 'pt', 'readonly', 'required', 'showAnimation', 'strongLabel', 'strongRegex', 'styleClass', 'toggleLabel', 'toggleMask', 'unstyled', 'value', 'weakLabel'],
+  inputs: ['anyStyle', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'feedback', 'floatLabel', 'floatLabelAnimation', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'maxlength', 'mediumLabel', 'mediumRegex', 'name', 'placeholder', 'promptLabel', 'pt', 'readonly', 'required', 'showAnimation', 'strongLabel', 'strongRegex', 'styleClass', 'toggleLabel', 'toggleMask', 'unstyled', 'value', 'weakLabel'],
   methods: ['getNativeElement', 'setFocus']
 })
 @Component({
@@ -1581,7 +1581,7 @@ export declare interface AnyPanel extends Components.AnyPanel {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'feedback', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'maxlength', 'mediumLabel', 'mediumRegex', 'name', 'placeholder', 'promptLabel', 'pt', 'readonly', 'required', 'showAnimation', 'strongLabel', 'strongRegex', 'styleClass', 'toggleLabel', 'toggleMask', 'unstyled', 'value', 'weakLabel'],
+  inputs: ['anyStyle', 'autocomplete', 'deviceMode', 'disabled', 'externalStyles', 'feedback', 'floatLabel', 'floatLabelAnimation', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'maxlength', 'mediumLabel', 'mediumRegex', 'name', 'placeholder', 'promptLabel', 'pt', 'readonly', 'required', 'showAnimation', 'strongLabel', 'strongRegex', 'styleClass', 'toggleLabel', 'toggleMask', 'unstyled', 'value', 'weakLabel'],
   outputs: ['valueChange', 'aOnFocus', 'aOnBlur'],
 })
 export class AnyPassword {

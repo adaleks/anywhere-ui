@@ -27,6 +27,16 @@ export default class extends AbstractView {
       { id: "presets", label: "Presets", component: "date-picker-p0-demo" },
       { id: "keyboard", label: "Keyboard", component: "date-picker-p0-demo" },
       {
+        id: "float-label",
+        label: "Float label",
+        component: "form-field-demo",
+      },
+      {
+        id: "field-icons",
+        label: "Icons in the field",
+        component: "form-field-demo",
+      },
+      {
         id: "validation",
         label: "Validation",
         component: "form-validation-demo",

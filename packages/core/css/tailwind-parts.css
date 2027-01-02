@@ -30,6 +30,9 @@
 @custom-variant part-editor (&::part(editor));
 @custom-variant part-empty (&::part(empty));
 @custom-variant part-end (&::part(end));
+@custom-variant part-fieldEnd (&::part(fieldEnd));
+@custom-variant part-fieldLabel (&::part(fieldLabel));
+@custom-variant part-fieldStart (&::part(fieldStart));
 @custom-variant part-filter (&::part(filter));
 @custom-variant part-filterButton (&::part(filterButton));
 @custom-variant part-filterChip (&::part(filterChip));

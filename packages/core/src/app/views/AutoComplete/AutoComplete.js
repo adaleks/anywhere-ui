@@ -26,6 +26,16 @@ export default class extends AbstractView {
         component: "autocomplete-demo",
       },
       {
+        id: "float-label",
+        label: "Float label",
+        component: "form-field-demo",
+      },
+      {
+        id: "field-icons",
+        label: "Icons in the field",
+        component: "form-field-demo",
+      },
+      {
         id: "disabled",
         label: "Disabled",
         component: "autocomplete-demo",

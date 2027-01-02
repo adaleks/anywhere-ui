@@ -23,7 +23,7 @@ export const RELEASE_HIGHLIGHTS = [
     version: "1.2.0",
     title: "Themes with character, and the layout containers",
     summary:
-      "Four new themes change shape, density, type and elevation along with color, new seed tokens let any theme do the same, and Card, Panel, Fieldset, Toolbar and Splitter give pages their structure.",
+      "Four new themes change shape, density, type and elevation along with color, new seed tokens let any theme do the same, Card, Panel, Fieldset, Toolbar and Splitter give pages their structure, and form fields get floating labels and icons inside the box.",
     highlights: [
       {
         icon: "fa-solid:palette",
@@ -55,6 +55,12 @@ export const RELEASE_HIGHLIGHTS = [
         title: "Splitter",
         text: "Resizable panels, side by side or one below the other: gutters for the pointer, touch and the arrow keys, minimum sizes, nesting and sizes that survive a reload.",
         link: { label: "Splitter", href: "splitter" },
+      },
+      {
+        icon: "fa-solid:i-cursor",
+        title: "Labels and icons in every field",
+        text: "The label floats over, on or in the box of all nine form fields, and two slots put an icon, a unit or a button inside it, with the same markup on the server, for autofill and in every theme.",
+        link: { label: "InputText", href: "input-text#float-label" },
       },
     ],
   },

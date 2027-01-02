@@ -31,6 +31,16 @@ export default class extends AbstractView {
         component: "password-demo",
       },
       {
+        id: "float-label",
+        label: "Float label",
+        component: "form-field-demo",
+      },
+      {
+        id: "field-icons",
+        label: "Icons in the field",
+        component: "form-field-demo",
+      },
+      {
         id: "disabled",
         label: "Disabled",
         component: "password-demo",

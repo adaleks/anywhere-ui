@@ -107,6 +107,9 @@ export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete, JSX.AnyAu
   'dropdownMode',
   'dropdownLabel',
   'doneLabel',
+  'label',
+  'floatLabel',
+  'floatLabelAnimation',
   'placeholder',
   'inputId',
   'name',
@@ -146,7 +149,7 @@ export const AnyAutocomplete: StencilVueComponent<JSX.AnyAutocomplete, JSX.AnyAu
   'aOnBlur',
   'aOnClear'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'value', 'anyStyle', 'pt', 'externalStyles'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'value', 'floatLabel', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyAvatar: StencilVueComponent<JSX.AnyAvatar> = /*@__PURE__*/ defineContainer<JSX.AnyAvatar>('any-avatar', defineAnyAvatar, [
@@ -473,6 +476,9 @@ export const AnyDataTable: StencilVueComponent<JSX.AnyDataTable> = /*@__PURE__*/
 export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker, JSX.AnyDatePicker["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyDatePicker, JSX.AnyDatePicker["value"]>('any-date-picker', defineAnyDatePicker, [
   'value',
   'selectionMode',
+  'label',
+  'floatLabel',
+  'floatLabelAnimation',
   'placeholder',
   'disabled',
   'name',
@@ -515,7 +521,7 @@ export const AnyDatePicker: StencilVueComponent<JSX.AnyDatePicker, JSX.AnyDatePi
   'valueChange',
   'visibleChange'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['disabledDates', 'presets', 'dateTemplate', 'anyStyle', 'pt', 'externalStyles'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['floatLabel', 'disabledDates', 'presets', 'dateTemplate', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyDialog: StencilVueComponent<JSX.AnyDialog> = /*@__PURE__*/ defineContainer<JSX.AnyDialog>('any-dialog', defineAnyDialog, [
@@ -606,6 +612,9 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'name',
   'filter',
   'optionValue',
+  'label',
+  'floatLabel',
+  'floatLabelAnimation',
   'placeholder',
   'dropdownIcon',
   'clearIcon',
@@ -652,7 +661,7 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'aOnBlur',
   'aOnClick'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'anyStyle', 'pt', 'styleClass', 'externalStyles', 'value'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['options', 'floatLabel', 'anyStyle', 'pt', 'styleClass', 'externalStyles', 'value'] });
 
 
 export const AnyFieldset: StencilVueComponent<JSX.AnyFieldset> = /*@__PURE__*/ defineContainer<JSX.AnyFieldset>('any-fieldset', defineAnyFieldset, [
@@ -679,6 +688,9 @@ export const AnyInputMask: StencilVueComponent<JSX.AnyInputMask, JSX.AnyInputMas
   'unmask',
   'inputId',
   'name',
+  'label',
+  'floatLabel',
+  'floatLabelAnimation',
   'placeholder',
   'autocomplete',
   'disabled',
@@ -702,7 +714,7 @@ export const AnyInputMask: StencilVueComponent<JSX.AnyInputMask, JSX.AnyInputMas
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['floatLabel', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInputNumber["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputNumber, JSX.AnyInputNumber["value"]>('any-input-number', defineAnyInputNumber, [
@@ -712,6 +724,7 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
   'buttonLayout',
   'inputId',
   'floatLabel',
+  'floatLabelAnimation',
   'styleClass',
   'anyStyle',
   'externalStyles',
@@ -764,7 +777,7 @@ export const AnyInputNumber: StencilVueComponent<JSX.AnyInputNumber, JSX.AnyInpu
   'aOnKeyDown',
   'valueChange'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'externalStyles', 'inputStyle', 'pt'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['floatLabel', 'anyStyle', 'externalStyles', 'inputStyle', 'pt'] });
 
 
 export const AnyInputOtp: StencilVueComponent<JSX.AnyInputOtp, JSX.AnyInputOtp["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputOtp, JSX.AnyInputOtp["value"]>('any-input-otp', defineAnyInputOtp, [
@@ -835,6 +848,7 @@ export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputTex
   'name',
   'label',
   'floatLabel',
+  'floatLabelAnimation',
   'inputWrapperClass',
   'inputHolderClass',
   'disabled',
@@ -862,7 +876,7 @@ export const AnyInputText: StencilVueComponent<JSX.AnyInputText, JSX.AnyInputTex
 ], [
   'valueChange'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['inputStyle', 'pt', 'anyStyle', 'styleClass', 'externalStyles'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['floatLabel', 'inputStyle', 'pt', 'anyStyle', 'styleClass', 'externalStyles'] });
 
 
 export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.AnyInputTextarea["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyInputTextarea, JSX.AnyInputTextarea["value"]>('any-input-textarea', defineAnyInputTextarea, [
@@ -878,6 +892,7 @@ export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.Any
   'placeholder',
   'spellcheck',
   'floatLabel',
+  'floatLabelAnimation',
   'cols',
   'rows',
   'wrap',
@@ -902,7 +917,7 @@ export const AnyInputTextarea: StencilVueComponent<JSX.AnyInputTextarea, JSX.Any
   'aOnInput',
   'valueChange'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['pt', 'anyStyle', 'styleClass', 'externalStyles'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['floatLabel', 'pt', 'anyStyle', 'styleClass', 'externalStyles'] });
 
 
 export const AnyListbox: StencilVueComponent<JSX.AnyListbox, JSX.AnyListbox["value"]> = /*@__PURE__*/ defineContainer<JSX.AnyListbox, JSX.AnyListbox["value"]>('any-listbox', defineAnyListbox, [
@@ -1029,6 +1044,9 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
   'inputId',
   'name',
   'dataKey',
+  'label',
+  'floatLabel',
+  'floatLabelAnimation',
   'placeholder',
   'defaultLabel',
   'optionGroupChildren',
@@ -1067,7 +1085,7 @@ export const AnyMultiselect: StencilVueComponent<JSX.AnyMultiselect, JSX.AnyMult
   'aOnBlur',
   'aOnClick'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'styleClass', 'externalStyles', 'options', 'value'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'styleClass', 'externalStyles', 'floatLabel', 'options', 'value'] });
 
 
 export const AnyPaginator: StencilVueComponent<JSX.AnyPaginator> = /*@__PURE__*/ defineContainer<JSX.AnyPaginator>('any-paginator', defineAnyPaginator, [
@@ -1117,6 +1135,9 @@ export const AnyPassword: StencilVueComponent<JSX.AnyPassword, JSX.AnyPassword["
   'value',
   'inputId',
   'name',
+  'label',
+  'floatLabel',
+  'floatLabelAnimation',
   'placeholder',
   'disabled',
   'readonly',
@@ -1150,7 +1171,7 @@ export const AnyPassword: StencilVueComponent<JSX.AnyPassword, JSX.AnyPassword["
   'aOnFocus',
   'aOnBlur'
 ],
-'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['anyStyle', 'pt', 'externalStyles'] });
+'value', 'valueChange', undefined, undefined, { ssrProp, refs: ['floatLabel', 'anyStyle', 'pt', 'externalStyles'] });
 
 
 export const AnyPopover: StencilVueComponent<JSX.AnyPopover> = /*@__PURE__*/ defineContainer<JSX.AnyPopover>('any-popover', defineAnyPopover, [

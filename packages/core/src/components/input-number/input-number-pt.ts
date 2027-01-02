@@ -12,4 +12,10 @@ export interface AnyInputNumberPassThroughOptions extends PTOptions {
   upButton?: PTSection;
   /** The decrement button wrapper. */
   downButton?: PTSection;
+  /** The label (of the inner `any-input-text`). */
+  label?: PTSection;
+  /** The holder of the `fieldStart` slot inside the box. */
+  fieldStart?: PTSection;
+  /** The holder of the `fieldEnd` slot inside the box. */
+  fieldEnd?: PTSection;
 }

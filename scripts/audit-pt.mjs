@@ -88,6 +88,10 @@ for (const name of readdirSync(COMPONENTS)) {
     ...[...source.matchAll(/exportparts="([^"]*)"/g)].flatMap((match) =>
       match[1].split(",").map((entry) => `"${entry.split(":").pop().trim()}"`)
     ),
+    // the label and the slots inside the box come from utils/form-field.tsx (#431)
+    ...[...source.matchAll(/renderFieldSlot\(("\w+")/g)].map((match) => match[1]),
+    ...[...source.matchAll(/\bpart: ("\w+")/g)].map((match) => match[1]),
+    /render(Static|Float)Label\(/.test(source) ? '"label"' : "",
   ].join("\n");
   const rendered = new Set([...rendering.matchAll(/"([\w-]+)"/g)].map((match) => match[1]));
   for (const part of documented) {

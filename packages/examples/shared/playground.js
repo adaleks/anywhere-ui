@@ -448,7 +448,8 @@ export function createPlayground({ root, framework, adapter, version, variant })
       if (!set && !option.curated) continue;
       if (!set && (value === null || value === undefined)) continue;
       if (option.inherit && value === "") continue;
-      props[option.key] = value;
+      // a choice for "not set" that is no value of the prop itself (floatLabel: "off" is false)
+      props[option.key] = "unsetValue" in option && value === option.unset ? option.unsetValue : value;
     }
     if (model) props[model] = config[model];
     return props;

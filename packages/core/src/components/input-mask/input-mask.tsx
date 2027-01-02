@@ -19,6 +19,15 @@ import { externalLabelText, nativeValidationMessage, setFormValue } from "../../
 import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 import { DeviceMode, DeviceModeController, ResolvedDeviceMode } from "../../utils/device-mode";
 import { FalseAttributes } from "../../utils/false-attributes";
+import {
+  emptyFieldSlots,
+  fieldClasses,
+  FieldSlots,
+  FieldSlotsController,
+  renderFieldSlot,
+  renderFloatLabel,
+  renderStaticLabel,
+} from "../../utils/form-field";
 import { EditKind, MaskToken, ParsedMask, applyEdit, diffText, fit, format, isComplete, parseMask, tokenPosition } from "./mask";
 
 /** Detail of `aOnComplete`: the value once every required character is typed. */
@@ -48,6 +57,11 @@ let inputMaskIds = 0;
  * @part root - The component root.
  * @part input - The masked input.
  * @part helper - Helper or error text.
+ * @part label - The label of the field (`label`).
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  */
 @Component({
   tag: "any-input-mask",
@@ -96,6 +110,26 @@ export class AnyInputMask {
 
   /** Name of the form field the value is submitted under. */
   @Prop() name: string = this.inputId;
+
+  /**
+   * Label of the field: it names the field for screen readers and stands above it, or in it with
+   * `floatLabel`.
+   */
+  @Prop() label: string = null;
+
+  /**
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
+   */
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /** Text shown in the empty field without the focus. */
   @Prop() placeholder: string = null;
@@ -159,6 +193,14 @@ export class AnyInputMask {
 
   /** The text of the `<label>` elements outside the component that point to the host. */
   @State() externalLabel?: string;
+
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
 
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
@@ -229,11 +271,13 @@ export class AnyInputMask {
   connectedCallback() {
     this.falseAttributes.connect();
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
   }
 
   componentWillLoad() {
@@ -455,6 +499,13 @@ export class AnyInputMask {
     const rootPT = section("root");
     const inputPT = section("input");
     const helperPT = section("helper");
+    const label = {
+      label: this.label,
+      floatLabel: this.floatLabel,
+      htmlFor: this.inputId,
+      pt: section("label"),
+      focus: () => this.nativeInput?.focus(),
+    };
     const helperId = `${this.inputId}-helper`;
 
     setFormValue(this.internals, this.name, this.value, this.disabled);
@@ -475,44 +526,55 @@ export class AnyInputMask {
           )}
           style={mergeStyles(this.anyStyle, rootPT.style)}
         >
-          <input
-            {...inputPT.attrs}
-            part={classNames("input", inputPT.part)}
-            ref={(el) => (this.nativeInput = el as HTMLInputElement)}
-            id={this.inputId}
-            name={this.name}
-            type="text"
+          {renderStaticLabel(label)}
+          <div
             class={classNames(
-              "any-inputtext any-corner-all any-input-mask-input",
-              this.raw && "any-filled",
-              this.invalid && "any-invalid",
-              inputPT.class,
+              "any-field-row",
+              fieldClasses({ label: this.label, floatLabel: this.floatLabel, animation: this.floatLabelAnimation, slots: this.fieldSlots, filled: !!this.raw }),
             )}
-            style={inputPT.style}
-            // the server renders the text; in the browser only showText() writes it, because a
-            // render that set it while an input method composes would end the composition
-            value={Build.isBrowser ? undefined : this.text}
-            placeholder={this.placeholder}
-            disabled={this.disabled}
-            readOnly={this.readonly}
-            required={this.required}
-            autocomplete={this.autocomplete}
-            inputMode={this.keyboard}
-            // the mask decides what fits: no spelling or capital fix-ups
-            autocapitalize="off"
-            autoCorrect="off"
-            spellcheck={false}
-            aria-invalid={this.invalid ? "true" : undefined}
-            aria-describedby={this.helperText ? helperId : undefined}
-            aria-label={inputPT.attrs?.["aria-label"] ?? this.externalLabel}
-            onBeforeInput={this.onBeforeInput}
-            onInput={this.onInput}
-            onCompositionstart={this.onCompositionStart}
-            onCompositionend={this.onCompositionEnd}
-            onFocus={this.onFocus}
-            onBlur={this.onBlur}
-            onClick={this.onClick}
-          />
+          >
+            {renderFloatLabel(label)}
+            {renderFieldSlot("fieldStart", this.fieldSlots, section("fieldStart"))}
+            <input
+              {...inputPT.attrs}
+              part={classNames("input", inputPT.part)}
+              ref={(el) => (this.nativeInput = el as HTMLInputElement)}
+              id={this.inputId}
+              name={this.name}
+              type="text"
+              class={classNames(
+                "any-inputtext any-corner-all any-input-mask-input any-field-control",
+                this.raw && "any-filled",
+                this.invalid && "any-invalid",
+                inputPT.class,
+              )}
+              style={inputPT.style}
+              // the server renders the text; in the browser only showText() writes it, because a
+              // render that set it while an input method composes would end the composition
+              value={Build.isBrowser ? undefined : this.text}
+              placeholder={this.placeholder}
+              disabled={this.disabled}
+              readOnly={this.readonly}
+              required={this.required}
+              autocomplete={this.autocomplete}
+              inputMode={this.keyboard}
+              // the mask decides what fits: no spelling or capital fix-ups
+              autocapitalize="off"
+              autoCorrect="off"
+              spellcheck={false}
+              aria-invalid={this.invalid ? "true" : undefined}
+              aria-describedby={this.helperText ? helperId : undefined}
+              aria-label={inputPT.attrs?.["aria-label"] ?? (this.label ? undefined : this.externalLabel)}
+              onBeforeInput={this.onBeforeInput}
+              onInput={this.onInput}
+              onCompositionstart={this.onCompositionStart}
+              onCompositionend={this.onCompositionEnd}
+              onFocus={this.onFocus}
+              onBlur={this.onBlur}
+              onClick={this.onClick}
+            />
+            {renderFieldSlot("fieldEnd", this.fieldSlots, section("fieldEnd"))}
+          </div>
           {this.helperText && (
             <small
               {...helperPT.attrs}

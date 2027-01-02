@@ -22,4 +22,10 @@ export interface AnyDropdownPassThroughOptions extends PTOptions {
   sheetHeader?: PTSection;
   /** Mobile: scrollable content of the sheet (filter and options). */
   sheetContent?: PTSection;
+  /** The label of the field (`label` is the shown value). */
+  fieldLabel?: PTSection;
+  /** The holder of the `fieldStart` slot inside the box. */
+  fieldStart?: PTSection;
+  /** The holder of the `fieldEnd` slot inside the box. */
+  fieldEnd?: PTSection;
 }

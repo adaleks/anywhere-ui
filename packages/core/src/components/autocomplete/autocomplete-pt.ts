@@ -34,4 +34,10 @@ export interface AnyAutocompletePassThroughOptions extends PTOptions {
   sheetContent?: PTSection;
   /** Mobile, multiple selection: the footer with the Done button. */
   sheetFooter?: PTSection;
+  /** The label of the field. */
+  label?: PTSection;
+  /** The holder of the `fieldStart` slot inside the box. */
+  fieldStart?: PTSection;
+  /** The holder of the `fieldEnd` slot inside the box. */
+  fieldEnd?: PTSection;
 }

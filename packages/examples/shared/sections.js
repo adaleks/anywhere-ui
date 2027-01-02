@@ -40,7 +40,8 @@ export const SECTIONS = [
     options: [
       { key: "label", type: "text", value: "Name" },
       { key: "placeholder", type: "text", value: "" },
-      { key: "floatLabel", type: "toggle", value: true },
+      { key: "floatLabel", type: "select", value: "over", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "disabled", type: "toggle", value: false },
       { key: "readonly", type: "toggle", value: false },
       { key: "deviceMode", type: "select", value: "auto", choices: ["auto", "mobile", "desktop"] },
@@ -55,6 +56,9 @@ export const SECTIONS = [
     initial: "",
     events: ["valueChange"],
     options: [
+      { key: "label", type: "text", value: "Message" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "rows", type: "number", value: 3, min: 2, max: 8 },
       { key: "placeholder", type: "text", value: "Message" },
       { key: "autoResize", type: "toggle", value: true },
@@ -71,6 +75,9 @@ export const SECTIONS = [
     initial: "",
     events: ["valueChange"],
     options: [
+      { key: "label", type: "text", value: "Password" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "placeholder", type: "text", value: "Choose a password" },
       { key: "toggleMask", type: "toggle", value: true },
       { key: "feedback", type: "toggle", value: true },
@@ -92,6 +99,9 @@ export const SECTIONS = [
     initial: "",
     events: ["valueChange", "aOnComplete"],
     options: [
+      { key: "label", type: "text", value: "Phone" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "mask", type: "select", value: "(999) 999-9999", choices: ["(999) 999-9999", "99/99/9999", "a*-999-a999", "(999) 999-9999? x99999"] },
       { key: "slotChar", type: "select", value: "_", choices: ["_", "#", " "] },
       { key: "placeholder", type: "text", value: "(555) 123-4567" },
@@ -156,6 +166,9 @@ export const SECTIONS = [
     initial: 5,
     events: ["valueChange"],
     options: [
+      { key: "label", type: "text", value: "Weight" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "showButtons", type: "toggle", value: true },
       { key: "min", type: "number", value: 0, min: 0, max: 50 },
       { key: "max", type: "number", value: 100, min: 20, max: 500 },
@@ -174,6 +187,9 @@ export const SECTIONS = [
     initial: "",
     events: ["valueChange", "aOnQuery"],
     options: [
+      { key: "label", type: "text", value: "Framework" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "options", type: "json", value: [{ label: "React", value: "react" }, { label: "Vue", value: "vue" }, { label: "Angular", value: "angular" }, { label: "Svelte", value: "svelte" }] },
       { key: "optionLabel", type: "text", value: "label" },
       { key: "optionValue", type: "text", value: "value" },
@@ -210,6 +226,9 @@ export const SECTIONS = [
     model: "none",
     events: ["valueChange", "visibleChange"],
     options: [
+      { key: "label", type: "text", value: "Departure" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "value", type: "json", value: null },
       { key: "selectionMode", type: "select", value: "single", choices: ["single", "range"] },
       { key: "view", type: "select", value: "date", choices: ["date", "month", "year"] },
@@ -394,6 +413,9 @@ export const SECTIONS = [
     initial: null,
     events: ["valueChange"],
     options: [
+      { key: "label", type: "text", value: "Framework" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "placeholder", type: "text", value: "Select a framework" },
       { key: "filter", type: "toggle", value: true },
       { key: "showClear", type: "toggle", value: true },
@@ -432,6 +454,9 @@ export const SECTIONS = [
     initial: [],
     events: ["valueChange"],
     options: [
+      { key: "label", type: "text", value: "Languages" },
+      { key: "floatLabel", type: "select", value: "off", choices: ["off", "over", "on", "in"], unset: "off", unsetValue: false },
+      { key: "floatLabelAnimation", type: "select", value: "slide", choices: ["slide", "fade", "none"] },
       { key: "placeholder", type: "text", value: "Select languages" },
       { key: "filter", type: "toggle", value: true },
       { key: "showClear", type: "toggle", value: true },

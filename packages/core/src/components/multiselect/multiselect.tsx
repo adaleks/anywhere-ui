@@ -38,6 +38,15 @@ import {
 import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
 import type { OverlayAnimationDetail } from "../overlay/overlay";
+import {
+  emptyFieldSlots,
+  fieldClasses,
+  FieldSlots,
+  FieldSlotsController,
+  renderFieldSlot,
+  renderFloatLabel,
+  renderStaticLabel,
+} from "../../utils/form-field";
 import { parseJsonAttribute } from "../../utils/json-attribute";
 
 /**
@@ -91,6 +100,11 @@ const parseValue = (value: any) => {
  * @part label - Selected values label.
  * @part trigger - Trigger container.
  * @part panel - Overlay panel.
+ * @part fieldLabel - The label of the field (`label` is the part of the shown value).
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  */
 @Component({
   tag: "any-multiselect",
@@ -171,6 +185,14 @@ export class AnyMultiselect {
   /** Label of the button that closes the mobile sheet after choosing. */
   @Prop() doneLabel: string = "Done";
 
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
+
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
   /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
@@ -240,6 +262,26 @@ export class AnyMultiselect {
    * A property to uniquely identify a value in options
    */
   @Prop() dataKey: string = null;
+
+  /**
+   * Label of the field: it names the field for screen readers and stands above it, or in it with
+   * `floatLabel`.
+   */
+  @Prop() label: string = null;
+
+  /**
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
+   */
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /**
    * Default text to display when no option is selected
@@ -407,11 +449,13 @@ export class AnyMultiselect {
   connectedCallback() {
     this.falseAttributes.connect();
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
     this.chipResizeObserver?.disconnect();
     this.chipResizeObserver = undefined;
   }
@@ -912,6 +956,16 @@ export class AnyMultiselect {
     const panelPT = splitPT(
       getPT("multiselect", "panel", this.pt, ptContext, globalPT)
     );
+    const fieldPT = (section: string) => splitPT(getPT("multiselect", section, this.pt, ptContext, globalPT));
+    const fieldLabel = {
+      label: this.label,
+      floatLabel: this.floatLabel,
+      id: `${this.inputId}-label`,
+      htmlFor: this.inputId,
+      part: "fieldLabel",
+      pt: fieldPT("fieldLabel"),
+      focus: () => this.textInput?.focus(),
+    };
     const mobile = this.isMobile;
     const sheetPT = mobile
       ? Object.fromEntries(
@@ -928,163 +982,187 @@ export class AnyMultiselect {
         class={this.isUnstyled ? "any-unstyled" : undefined}
         {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
       >
+        {renderStaticLabel(fieldLabel)}
         <div
-          {...rootPT.attrs}
-          part={classNames("root", rootPT.part)}
           class={classNames(
-            "any-component any-multiselect any-corner-all",
-            this.invalid && "any-invalid",
-            disabled && "any-disabled",
-            focus && "any-focus",
-            this.styleClass,
-            rootPT.class
+            "any-field-row",
+            this.showClear && "any-field-clearable",
+            fieldClasses({
+              label: this.label,
+              floatLabel: this.floatLabel,
+              animation: this.floatLabelAnimation,
+              slots: this.fieldSlots,
+              filled: Array.isArray(value) && value.length > 0,
+              opened: this.visible,
+            })
           )}
-          style={mergeStyles(anyStyle, rootPT.style)}
-          onClick={(e) => this.handleElementClick(e)}
-          onKeyDown={this.onRootKeyDown}
         >
-          <div class="any-hidden-accessible">
-            <input
-              type="text"
-              ref={(el) => (this.textInput = el as HTMLInputElement)}
-              // the combobox the focus returns to after the sheet or the panel closes;
-              // nothing is typed here, so a phone must not raise its keyboard (#460)
-              inputMode="none"
-              tabindex={this.anyTabIndex}
-              id={this.inputId}
-              name={name}
-              required={this.required}
-              role="combobox"
-              aria-haspopup="listbox"
-              aria-expanded={this.visible ? "true" : "false"}
-              aria-label={this.placeholder ?? this.defaultLabel ?? undefined}
-              aria-invalid={this.invalid ? "true" : undefined}
-              aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
-              onKeyDown={(e) => this.onInputKeyDown(e)}
-              onFocus={(e) => {
-                this.onFocusCallback(e);
-              }}
-              onBlur={(e) => {
-                this.onFocusOutCallback(e);
-              }}
-            />
-          </div>
-          <div class={"any-multiselect-label-container"}>
-            <div
-              {...labelPT.attrs}
-              part={classNames("label", labelPT.part)}
-              class={classNames(
-                "any-multiselect-label",
-                chips && "any-multiselect-label-chips",
-                (valuesAsString === defaultLabel ||
-                  valuesAsString === placeholder) &&
-                  "any-placeholder",
-                labelPT.class
-              )}
-              style={labelPT.style}
-            >
-              {chips && Array.isArray(value) && value.length && options
-                ? <span class="any-multiselect-chip-list">{this.renderChips()}</span>
-                : <span class="any-multiselect-label-text">{this.valuesAsString}</span>}
-            </div>
-          </div>
-          {this.showClear && (
-            <i
-              class="any-multiselect-clear-icon iconify"
-              style={{ display: this.selectedItem ? "block" : "none" }}
-              onClick={(e) => this.onClearClick(e)}
-            ></i>
-          )}
+          {renderFloatLabel(fieldLabel)}
+          {renderFieldSlot("fieldStart", this.fieldSlots, fieldPT("fieldStart"))}
           <div
-            {...triggerPT.attrs}
-            part={classNames("trigger", triggerPT.part)}
+            {...rootPT.attrs}
+            part={classNames("root", rootPT.part)}
             class={classNames(
-              "any-multiselect-trigger any-state-default any-corner-right",
-              triggerPT.class
+              "any-component any-multiselect any-corner-all",
+              this.invalid && "any-invalid",
+              disabled && "any-disabled",
+              focus && "any-focus",
+              this.styleClass,
+              rootPT.class
             )}
-            style={triggerPT.style}
-            aria-expanded={this.visible}
+            style={mergeStyles(anyStyle, rootPT.style)}
+            onClick={(e) => this.handleElementClick(e)}
+            onKeyDown={this.onRootKeyDown}
           >
-            <span class="any-dropdown-trigger-icon iconify"></span>
-          </div>
-          <any-overlay
-            {...panelPT.attrs}
-            part={classNames("panel", panelPT.part)}
-            class={classNames(
-              panelPT.class,
-              mobile && this.virtualScroll && "any-multiselect-sheet-fill"
+            <div class="any-hidden-accessible">
+              <input
+                type="text"
+                ref={(el) => (this.textInput = el as HTMLInputElement)}
+                // the combobox the focus returns to after the sheet or the panel closes;
+                // nothing is typed here, so a phone must not raise its keyboard (#460)
+                inputMode="none"
+                tabindex={this.anyTabIndex}
+                id={this.inputId}
+                name={name}
+                required={this.required}
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded={this.visible ? "true" : "false"}
+                aria-label={this.label ? undefined : this.placeholder ?? this.defaultLabel ?? undefined}
+                aria-invalid={this.invalid ? "true" : undefined}
+                aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+                onKeyDown={(e) => this.onInputKeyDown(e)}
+                onFocus={(e) => {
+                  this.onFocusCallback(e);
+                }}
+                onBlur={(e) => {
+                  this.onFocusOutCallback(e);
+                }}
+              />
+            </div>
+            <div class={"any-multiselect-label-container"}>
+              <div
+                {...labelPT.attrs}
+                part={classNames("label", labelPT.part)}
+                class={classNames(
+                  "any-multiselect-label any-field-control",
+                  chips && "any-multiselect-label-chips",
+                  !(Array.isArray(value) && value.length) && "any-field-placeholder",
+                  (valuesAsString === defaultLabel ||
+                    valuesAsString === placeholder) &&
+                    "any-placeholder",
+                  labelPT.class
+                )}
+                style={labelPT.style}
+              >
+                {chips && Array.isArray(value) && value.length && options
+                  ? <span class="any-multiselect-chip-list">{this.renderChips()}</span>
+                  : (
+                    <span class="any-multiselect-label-text">
+                      {this.valuesAsString || (this.label ? "\u00a0" : undefined)}
+                    </span>
+                  )}
+              </div>
+            </div>
+            {this.showClear && (
+              <i
+                class="any-multiselect-clear-icon iconify"
+                style={{ display: this.selectedItem ? "block" : "none" }}
+                onClick={(e) => this.onClearClick(e)}
+              ></i>
             )}
-            style={mergeStyles(
-              !this.virtualScroll && !mobile
-                ? { "max-height": this.panelScrollHeight }
-                : undefined,
-              panelPT.style
-            )}
-            target={this.element}
-            visible={this.visible}
-            deviceMode={this.resolvedDeviceMode}
-            header={
-              mobile
-                ? this.header ?? this.placeholder ?? this.defaultLabel ?? undefined
-                : undefined
-            }
-            showClose={mobile}
-            closeLabel={this.closeLabel}
-            pt={sheetPT}
-            unstyled={mobile ? this.isUnstyled : undefined}
-            onAOnDismiss={() => this.onOverlayDismiss()}
-            hideAnimation={this.hideAnimation}
-            showAnimation={this.showAnimation}
-            onAOnShowStart={(e) => this.onOverlayShowStart(e)}
-            onAOnHideStart={(e) => this.onOverlayHideStart(e)}
-            onAOnHide={(e) => this.onOverlayHide(e)}
-            onAOnShow={(e) => this.onOverlayShow(e)}
-          >
-            <any-listbox
-              exportparts="ink"
-              name={name}
-              disabled={disabled}
-              readonly={readonly}
-              options={options}
-              optionLabel={this.optionLabel}
-              optionValue={this.optionValue}
-              value={value}
-              multiple={true}
-              checkbox={checkbox}
-              filter={filter}
-              dataKey={dataKey}
-              showToggleAll={this.showToggleAll}
-              class={mobile && this.virtualScroll ? "any-listbox-fill" : undefined}
-              scrollerHeight={
-                // In the sheet the list has no height of its own: the sheet
-                // content scrolls it ("none", not null: a null prop gives way to
-                // the listbox default before it hydrates), or, with virtual
-                // scroll, it fills the full-height sheet below the filter.
+            <div
+              {...triggerPT.attrs}
+              part={classNames("trigger", triggerPT.part)}
+              class={classNames(
+                "any-multiselect-trigger any-state-default any-corner-right",
+                triggerPT.class
+              )}
+              style={triggerPT.style}
+              aria-expanded={this.visible}
+            >
+              <span class="any-dropdown-trigger-icon iconify"></span>
+            </div>
+            <any-overlay
+              {...panelPT.attrs}
+              part={classNames("panel", panelPT.part)}
+              class={classNames(
+                panelPT.class,
+                mobile && this.virtualScroll && "any-multiselect-sheet-fill"
+              )}
+              style={mergeStyles(
+                !this.virtualScroll && !mobile
+                  ? { "max-height": this.panelScrollHeight }
+                  : undefined,
+                panelPT.style
+              )}
+              target={this.element}
+              visible={this.visible}
+              deviceMode={this.resolvedDeviceMode}
+              header={
                 mobile
-                  ? this.virtualScroll
-                    ? "100%"
-                    : "none"
-                  : this.virtualScroll
-                  ? this.panelScrollHeight
+                  ? this.header ?? this.label ?? this.placeholder ?? this.defaultLabel ?? undefined
                   : undefined
               }
-              virtualScroll={this.virtualScroll}
-              onValueChange={(ev: any) => this.onValueChangeCallback(ev)}
+              showClose={mobile}
+              closeLabel={this.closeLabel}
+              pt={sheetPT}
+              unstyled={mobile ? this.isUnstyled : undefined}
+              onAOnDismiss={() => this.onOverlayDismiss()}
+              hideAnimation={this.hideAnimation}
+              showAnimation={this.showAnimation}
+              onAOnShowStart={(e) => this.onOverlayShowStart(e)}
+              onAOnHideStart={(e) => this.onOverlayHideStart(e)}
+              onAOnHide={(e) => this.onOverlayHide(e)}
+              onAOnShow={(e) => this.onOverlayShow(e)}
             >
-              {this.hasItemSlot && (
-                <div slot="item" innerHTML={this.getContent("item")}></div>
+              <any-listbox
+                exportparts="ink"
+                name={name}
+                disabled={disabled}
+                readonly={readonly}
+                options={options}
+                optionLabel={this.optionLabel}
+                optionValue={this.optionValue}
+                value={value}
+                multiple={true}
+                checkbox={checkbox}
+                filter={filter}
+                dataKey={dataKey}
+                showToggleAll={this.showToggleAll}
+                class={mobile && this.virtualScroll ? "any-listbox-fill" : undefined}
+                scrollerHeight={
+                  // In the sheet the list has no height of its own: the sheet
+                  // content scrolls it ("none", not null: a null prop gives way to
+                  // the listbox default before it hydrates), or, with virtual
+                  // scroll, it fills the full-height sheet below the filter.
+                  mobile
+                    ? this.virtualScroll
+                      ? "100%"
+                      : "none"
+                    : this.virtualScroll
+                    ? this.panelScrollHeight
+                    : undefined
+                }
+                virtualScroll={this.virtualScroll}
+                onValueChange={(ev: any) => this.onValueChangeCallback(ev)}
+              >
+                {this.hasItemSlot && (
+                  <div slot="item" innerHTML={this.getContent("item")}></div>
+                )}
+              </any-listbox>
+              {mobile && (
+                <div slot="footer" class="any-multiselect-sheet-footer">
+                  <any-button
+                    class="any-multiselect-done"
+                    label={this.doneLabel}
+                    onClick={() => this.onDoneClick()}
+                  ></any-button>
+                </div>
               )}
-            </any-listbox>
-            {mobile && (
-              <div slot="footer" class="any-multiselect-sheet-footer">
-                <any-button
-                  class="any-multiselect-done"
-                  label={this.doneLabel}
-                  onClick={() => this.onDoneClick()}
-                ></any-button>
-              </div>
-            )}
-          </any-overlay>
+            </any-overlay>
+          </div>
+          {renderFieldSlot("fieldEnd", this.fieldSlots, fieldPT("fieldEnd"))}
         </div>
         {this.helperText && (
           <small

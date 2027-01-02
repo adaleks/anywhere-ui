@@ -394,6 +394,16 @@ export namespace Components {
          */
         "filterMatchMode": "contains" | "startsWith" | "endsWith" | "equals";
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
+        /**
           * Title of the mobile full-screen search, also its accessible name. Falls back to the placeholder.
          */
         "header"?: string;
@@ -416,6 +426,11 @@ export namespace Components {
           * @default false
          */
         "invalid": boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label": string;
         /**
           * Whether suggestions are loading.
           * @default false
@@ -1696,6 +1711,16 @@ export namespace Components {
          */
         "firstDayOfWeek": number;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
+        /**
           * Title of the mobile bottom sheet, also its accessible name. Falls back to "Choose a date" ("Choose a date range", "Choose a time").
          */
         "header"?: string;
@@ -1723,6 +1748,11 @@ export namespace Components {
           * @default false
          */
         "invalid": boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label": string;
         /**
           * BCP 47 locale used for month, weekday and date labels.
           * @default undefined
@@ -2230,6 +2260,16 @@ export namespace Components {
          */
         "filter": boolean;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
+        /**
           * Title of the mobile bottom sheet, also its accessible name. Falls back to the placeholder.
          */
         "header"?: string;
@@ -2252,6 +2292,11 @@ export namespace Components {
           * @default false
          */
         "invalid": boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label": string;
         /**
           * Name of the dropdown input.
           * @default this.inputId
@@ -2446,6 +2491,16 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
+        /**
           * Returns the native `<input>` element inside the shadow root.
          */
         "getNativeElement": () => Promise<HTMLInputElement | null>;
@@ -2463,6 +2518,11 @@ export namespace Components {
           * @default false
          */
         "invalid": boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label": string;
         /**
           * The mask: `9` a digit, `a` a letter, `*` a letter or a digit, every other character a literal (`\9` is a literal 9), and the tokens after `?` optional. For example `(999) 999-9999`, `99/99/9999` or `aa-9999? x999`.
           * @default null
@@ -2595,10 +2655,15 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * When enabled, the label will have floating effect on input text focus
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
           * @default false
          */
-        "floatLabel": boolean;
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
         /**
           * Whether to format the value.
           * @default true
@@ -2986,10 +3051,15 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * When enabled, the label will have floating effect on input text focus
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box. A variant by name and the `fieldStart` and `fieldEnd` slots make the field fill the width of the element; `true` keeps the width of the native input.
           * @default false
          */
-        "floatLabel": boolean;
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
         /**
           * Returns the native `<input>` element inside the shadow root.
          */
@@ -3135,10 +3205,15 @@ export namespace Components {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * When enabled, the label will have floating effect on input text focus
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
           * @default false
          */
-        "floatLabel": boolean;
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
         /**
           * Returns the native `<textarea>` element used under the hood.
          */
@@ -3724,6 +3799,16 @@ export namespace Components {
          */
         "filter": boolean;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
+        /**
           * Whether to display options as grouped when nested options are provided
           * @default false
          */
@@ -3751,6 +3836,11 @@ export namespace Components {
           * @default false
          */
         "invalid": boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label": string;
         /**
           * Name of the dropdown input.
           * @default this.inputId
@@ -4147,6 +4237,16 @@ export namespace Components {
          */
         "feedback": boolean;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel": boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation": "slide" | "fade" | "none";
+        /**
           * Returns the native `<input>` element inside the shadow root.
          */
         "getNativeElement": () => Promise<HTMLInputElement | null>;
@@ -4169,6 +4269,11 @@ export namespace Components {
           * @default false
          */
         "invalid": boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label": string;
         /**
           * Maximum number of characters.
          */
@@ -6582,6 +6687,13 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
+    /**
+     * The floating label and the icons inside the box, on the page of every form field (#431).
+     */
+    interface FormFieldDemo {
+        "textId": string;
+        "textTitle": string;
+    }
     interface FormValidationDemo {
         "textId": string;
         "textTitle": string;
@@ -6603,10 +6715,6 @@ export namespace Components {
         "textTitle": string;
     }
     interface InputNumberDisabled {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface InputNumberFloatLabel {
         "textId": string;
         "textTitle": string;
     }
@@ -6662,10 +6770,6 @@ export namespace Components {
         "textId": string;
         "textTitle": string;
     }
-    interface InputTextFloatLabel {
-        "textId": string;
-        "textTitle": string;
-    }
     interface InputTextIcons {
         "textId": string;
         "textTitle": string;
@@ -6683,10 +6787,6 @@ export namespace Components {
         "textTitle": string;
     }
     interface InputTextareaDisabled {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface InputTextareaFloatLabel {
         "textId": string;
         "textTitle": string;
     }
@@ -9451,6 +9551,15 @@ declare global {
         prototype: HTMLFieldsetMobileElement;
         new (): HTMLFieldsetMobileElement;
     };
+    /**
+     * The floating label and the icons inside the box, on the page of every form field (#431).
+     */
+    interface HTMLFormFieldDemoElement extends Components.FormFieldDemo, HTMLStencilElement {
+    }
+    var HTMLFormFieldDemoElement: {
+        prototype: HTMLFormFieldDemoElement;
+        new (): HTMLFormFieldDemoElement;
+    };
     interface HTMLFormValidationDemoElement extends Components.FormValidationDemo, HTMLStencilElement {
     }
     var HTMLFormValidationDemoElement: {
@@ -9486,12 +9595,6 @@ declare global {
     var HTMLInputNumberDisabledElement: {
         prototype: HTMLInputNumberDisabledElement;
         new (): HTMLInputNumberDisabledElement;
-    };
-    interface HTMLInputNumberFloatLabelElement extends Components.InputNumberFloatLabel, HTMLStencilElement {
-    }
-    var HTMLInputNumberFloatLabelElement: {
-        prototype: HTMLInputNumberFloatLabelElement;
-        new (): HTMLInputNumberFloatLabelElement;
     };
     interface HTMLInputNumberLocaleElement extends Components.InputNumberLocale, HTMLStencilElement {
     }
@@ -9571,12 +9674,6 @@ declare global {
         prototype: HTMLInputTextDisabledElement;
         new (): HTMLInputTextDisabledElement;
     };
-    interface HTMLInputTextFloatLabelElement extends Components.InputTextFloatLabel, HTMLStencilElement {
-    }
-    var HTMLInputTextFloatLabelElement: {
-        prototype: HTMLInputTextFloatLabelElement;
-        new (): HTMLInputTextFloatLabelElement;
-    };
     interface HTMLInputTextIconsElement extends Components.InputTextIcons, HTMLStencilElement {
     }
     var HTMLInputTextIconsElement: {
@@ -9606,12 +9703,6 @@ declare global {
     var HTMLInputTextareaDisabledElement: {
         prototype: HTMLInputTextareaDisabledElement;
         new (): HTMLInputTextareaDisabledElement;
-    };
-    interface HTMLInputTextareaFloatLabelElement extends Components.InputTextareaFloatLabel, HTMLStencilElement {
-    }
-    var HTMLInputTextareaFloatLabelElement: {
-        prototype: HTMLInputTextareaFloatLabelElement;
-        new (): HTMLInputTextareaFloatLabelElement;
     };
     interface HTMLInputTextareaMobileElement extends Components.InputTextareaMobile, HTMLStencilElement {
     }
@@ -10363,13 +10454,13 @@ declare global {
         "dropdown-virtual-scroll": HTMLDropdownVirtualScrollElement;
         "fieldset-demo": HTMLFieldsetDemoElement;
         "fieldset-mobile": HTMLFieldsetMobileElement;
+        "form-field-demo": HTMLFormFieldDemoElement;
         "form-validation-demo": HTMLFormValidationDemoElement;
         "input-mask-demo": HTMLInputMaskDemoElement;
         "input-mask-mobile": HTMLInputMaskMobileElement;
         "input-number-buttons": HTMLInputNumberButtonsElement;
         "input-number-currency": HTMLInputNumberCurrencyElement;
         "input-number-disabled": HTMLInputNumberDisabledElement;
-        "input-number-float-label": HTMLInputNumberFloatLabelElement;
         "input-number-locale": HTMLInputNumberLocaleElement;
         "input-number-mobile": HTMLInputNumberMobileElement;
         "input-number-numeral": HTMLInputNumberNumeralElement;
@@ -10383,13 +10474,11 @@ declare global {
         "input-switch-preselection": HTMLInputSwitchPreselectionElement;
         "input-text-basic": HTMLInputTextBasicElement;
         "input-text-disabled": HTMLInputTextDisabledElement;
-        "input-text-float-label": HTMLInputTextFloatLabelElement;
         "input-text-icons": HTMLInputTextIconsElement;
         "input-text-mobile": HTMLInputTextMobileElement;
         "input-textarea-auto-resize": HTMLInputTextareaAutoResizeElement;
         "input-textarea-basic": HTMLInputTextareaBasicElement;
         "input-textarea-disabled": HTMLInputTextareaDisabledElement;
-        "input-textarea-float-label": HTMLInputTextareaFloatLabelElement;
         "input-textarea-mobile": HTMLInputTextareaMobileElement;
         "listbox-basic": HTMLListboxBasicElement;
         "listbox-disabled": HTMLListboxDisabledElement;
@@ -10706,6 +10795,16 @@ declare namespace LocalJSX {
          */
         "filterMatchMode"?: "contains" | "startsWith" | "endsWith" | "equals";
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -10732,6 +10831,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "invalid"?: boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label"?: string;
         /**
           * Whether suggestions are loading.
           * @default false
@@ -12105,6 +12209,16 @@ declare namespace LocalJSX {
          */
         "firstDayOfWeek"?: number;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -12136,6 +12250,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "invalid"?: boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label"?: string;
         /**
           * BCP 47 locale used for month, weekday and date labels.
           * @default undefined
@@ -12639,6 +12758,16 @@ declare namespace LocalJSX {
          */
         "filter"?: boolean;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -12665,6 +12794,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "invalid"?: boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label"?: string;
         /**
           * Name of the dropdown input.
           * @default this.inputId
@@ -12891,6 +13025,16 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -12908,6 +13052,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "invalid"?: boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label"?: string;
         /**
           * The mask: `9` a digit, `a` a letter, `*` a letter or a digit, every other character a literal (`\9` is a literal 9), and the tokens after `?` optional. For example `(999) 999-9999`, `99/99/9999` or `aa-9999? x999`.
           * @default null
@@ -13052,10 +13201,15 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * When enabled, the label will have floating effect on input text focus
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
           * @default false
          */
-        "floatLabel"?: boolean;
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -13487,10 +13641,15 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * When enabled, the label will have floating effect on input text focus
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box. A variant by name and the `fieldStart` and `fieldEnd` slots make the field fill the width of the element; `true` keeps the width of the native input.
           * @default false
          */
-        "floatLabel"?: boolean;
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -13636,10 +13795,15 @@ declare namespace LocalJSX {
          */
         "externalStyles"?: AnywhereStyle[];
         /**
-          * When enabled, the label will have floating effect on input text focus
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
           * @default false
          */
-        "floatLabel"?: boolean;
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -14232,6 +14396,16 @@ declare namespace LocalJSX {
          */
         "filter"?: boolean;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -14263,6 +14437,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "invalid"?: boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label"?: string;
         /**
           * Name of the dropdown input.
           * @default this.inputId
@@ -14715,6 +14894,16 @@ declare namespace LocalJSX {
          */
         "feedback"?: boolean;
         /**
+          * Floats the label: it lies in the empty field like a placeholder and moves out of the way on focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave about 1.25rem there, `on` on its top border and `in` inside a taller box.
+          * @default false
+         */
+        "floatLabel"?: boolean | "over" | "in" | "on";
+        /**
+          * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`. With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing` set the duration and the easing.
+          * @default "slide"
+         */
+        "floatLabelAnimation"?: "slide" | "fade" | "none";
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -14737,6 +14926,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "invalid"?: boolean;
+        /**
+          * Label of the field: it names the field for screen readers and stands above it, or in it with `floatLabel`.
+          * @default null
+         */
+        "label"?: string;
         /**
           * Maximum number of characters.
          */
@@ -17273,6 +17467,13 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
+    /**
+     * The floating label and the icons inside the box, on the page of every form field (#431).
+     */
+    interface FormFieldDemo {
+        "textId"?: string;
+        "textTitle"?: string;
+    }
     interface FormValidationDemo {
         "textId"?: string;
         "textTitle"?: string;
@@ -17294,10 +17495,6 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface InputNumberDisabled {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface InputNumberFloatLabel {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -17353,10 +17550,6 @@ declare namespace LocalJSX {
         "textId"?: string;
         "textTitle"?: string;
     }
-    interface InputTextFloatLabel {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
     interface InputTextIcons {
         "textId"?: string;
         "textTitle"?: string;
@@ -17374,10 +17567,6 @@ declare namespace LocalJSX {
         "textTitle"?: string;
     }
     interface InputTextareaDisabled {
-        "textId"?: string;
-        "textTitle"?: string;
-    }
-    interface InputTextareaFloatLabel {
         "textId"?: string;
         "textTitle"?: string;
     }
@@ -17801,6 +17990,9 @@ declare namespace LocalJSX {
         "dropdownMode": "blank" | "current";
         "dropdownLabel": string;
         "doneLabel": string;
+        "label": string;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "placeholder": string;
         "inputId": string;
         "name": string;
@@ -18018,6 +18210,9 @@ declare namespace LocalJSX {
     interface AnyDatePickerAttributes {
         "value": Date | Date[] | string | null;
         "selectionMode": "single" | "range";
+        "label": string;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "placeholder": string;
         "disabled": boolean;
         "name": string;
@@ -18112,6 +18307,9 @@ declare namespace LocalJSX {
         "name": string;
         "filter": boolean;
         "optionValue": string;
+        "label": string;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "placeholder": string;
         "dropdownIcon": string;
         "clearIcon": string;
@@ -18154,6 +18352,9 @@ declare namespace LocalJSX {
         "unmask": boolean;
         "inputId": string;
         "name": string;
+        "label": string;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "placeholder": string;
         "autocomplete": string;
         "disabled": boolean;
@@ -18172,7 +18373,8 @@ declare namespace LocalJSX {
         "showButtons": boolean;
         "buttonLayout": string;
         "inputId": string;
-        "floatLabel": boolean;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "styleClass": string;
         "anyStyle": string;
         "placeholder": string;
@@ -18253,7 +18455,8 @@ declare namespace LocalJSX {
         "inputId": string;
         "name": string;
         "label": string;
-        "floatLabel": boolean;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "inputWrapperClass": string;
         "inputHolderClass": string;
         "disabled": boolean;
@@ -18288,7 +18491,8 @@ declare namespace LocalJSX {
         "helperText": string;
         "placeholder": string;
         "spellcheck": boolean;
-        "floatLabel": boolean;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "cols": number;
         "rows": number;
         "wrap": "hard" | "soft" | "off";
@@ -18391,6 +18595,9 @@ declare namespace LocalJSX {
         "inputId": string;
         "name": string;
         "dataKey": string;
+        "label": string;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "placeholder": string;
         "defaultLabel": string;
         "optionGroupChildren": string;
@@ -18460,6 +18667,9 @@ declare namespace LocalJSX {
         "value": string;
         "inputId": string;
         "name": string;
+        "label": string;
+        "floatLabel": string;
+        "floatLabelAnimation": "slide" | "fade" | "none";
         "placeholder": string;
         "disabled": boolean;
         "readonly": boolean;
@@ -19233,6 +19443,10 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
+    interface FormFieldDemoAttributes {
+        "textId": string;
+        "textTitle": string;
+    }
     interface FormValidationDemoAttributes {
         "textId": string;
         "textTitle": string;
@@ -19254,10 +19468,6 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface InputNumberDisabledAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface InputNumberFloatLabelAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -19313,10 +19523,6 @@ declare namespace LocalJSX {
         "textId": string;
         "textTitle": string;
     }
-    interface InputTextFloatLabelAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
     interface InputTextIconsAttributes {
         "textId": string;
         "textTitle": string;
@@ -19334,10 +19540,6 @@ declare namespace LocalJSX {
         "textTitle": string;
     }
     interface InputTextareaDisabledAttributes {
-        "textId": string;
-        "textTitle": string;
-    }
-    interface InputTextareaFloatLabelAttributes {
         "textId": string;
         "textTitle": string;
     }
@@ -19857,13 +20059,13 @@ declare namespace LocalJSX {
         "dropdown-virtual-scroll": Omit<DropdownVirtualScroll, keyof DropdownVirtualScrollAttributes> & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes]?: DropdownVirtualScroll[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `attr:${K}`]?: DropdownVirtualScrollAttributes[K] } & { [K in keyof DropdownVirtualScroll & keyof DropdownVirtualScrollAttributes as `prop:${K}`]?: DropdownVirtualScroll[K] };
         "fieldset-demo": Omit<FieldsetDemo, keyof FieldsetDemoAttributes> & { [K in keyof FieldsetDemo & keyof FieldsetDemoAttributes]?: FieldsetDemo[K] } & { [K in keyof FieldsetDemo & keyof FieldsetDemoAttributes as `attr:${K}`]?: FieldsetDemoAttributes[K] } & { [K in keyof FieldsetDemo & keyof FieldsetDemoAttributes as `prop:${K}`]?: FieldsetDemo[K] };
         "fieldset-mobile": Omit<FieldsetMobile, keyof FieldsetMobileAttributes> & { [K in keyof FieldsetMobile & keyof FieldsetMobileAttributes]?: FieldsetMobile[K] } & { [K in keyof FieldsetMobile & keyof FieldsetMobileAttributes as `attr:${K}`]?: FieldsetMobileAttributes[K] } & { [K in keyof FieldsetMobile & keyof FieldsetMobileAttributes as `prop:${K}`]?: FieldsetMobile[K] };
+        "form-field-demo": Omit<FormFieldDemo, keyof FormFieldDemoAttributes> & { [K in keyof FormFieldDemo & keyof FormFieldDemoAttributes]?: FormFieldDemo[K] } & { [K in keyof FormFieldDemo & keyof FormFieldDemoAttributes as `attr:${K}`]?: FormFieldDemoAttributes[K] } & { [K in keyof FormFieldDemo & keyof FormFieldDemoAttributes as `prop:${K}`]?: FormFieldDemo[K] };
         "form-validation-demo": Omit<FormValidationDemo, keyof FormValidationDemoAttributes> & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes]?: FormValidationDemo[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `attr:${K}`]?: FormValidationDemoAttributes[K] } & { [K in keyof FormValidationDemo & keyof FormValidationDemoAttributes as `prop:${K}`]?: FormValidationDemo[K] };
         "input-mask-demo": Omit<InputMaskDemo, keyof InputMaskDemoAttributes> & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes]?: InputMaskDemo[K] } & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes as `attr:${K}`]?: InputMaskDemoAttributes[K] } & { [K in keyof InputMaskDemo & keyof InputMaskDemoAttributes as `prop:${K}`]?: InputMaskDemo[K] };
         "input-mask-mobile": Omit<InputMaskMobile, keyof InputMaskMobileAttributes> & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes]?: InputMaskMobile[K] } & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes as `attr:${K}`]?: InputMaskMobileAttributes[K] } & { [K in keyof InputMaskMobile & keyof InputMaskMobileAttributes as `prop:${K}`]?: InputMaskMobile[K] };
         "input-number-buttons": Omit<InputNumberButtons, keyof InputNumberButtonsAttributes> & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes]?: InputNumberButtons[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `attr:${K}`]?: InputNumberButtonsAttributes[K] } & { [K in keyof InputNumberButtons & keyof InputNumberButtonsAttributes as `prop:${K}`]?: InputNumberButtons[K] };
         "input-number-currency": Omit<InputNumberCurrency, keyof InputNumberCurrencyAttributes> & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes]?: InputNumberCurrency[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `attr:${K}`]?: InputNumberCurrencyAttributes[K] } & { [K in keyof InputNumberCurrency & keyof InputNumberCurrencyAttributes as `prop:${K}`]?: InputNumberCurrency[K] };
         "input-number-disabled": Omit<InputNumberDisabled, keyof InputNumberDisabledAttributes> & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes]?: InputNumberDisabled[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `attr:${K}`]?: InputNumberDisabledAttributes[K] } & { [K in keyof InputNumberDisabled & keyof InputNumberDisabledAttributes as `prop:${K}`]?: InputNumberDisabled[K] };
-        "input-number-float-label": Omit<InputNumberFloatLabel, keyof InputNumberFloatLabelAttributes> & { [K in keyof InputNumberFloatLabel & keyof InputNumberFloatLabelAttributes]?: InputNumberFloatLabel[K] } & { [K in keyof InputNumberFloatLabel & keyof InputNumberFloatLabelAttributes as `attr:${K}`]?: InputNumberFloatLabelAttributes[K] } & { [K in keyof InputNumberFloatLabel & keyof InputNumberFloatLabelAttributes as `prop:${K}`]?: InputNumberFloatLabel[K] };
         "input-number-locale": Omit<InputNumberLocale, keyof InputNumberLocaleAttributes> & { [K in keyof InputNumberLocale & keyof InputNumberLocaleAttributes]?: InputNumberLocale[K] } & { [K in keyof InputNumberLocale & keyof InputNumberLocaleAttributes as `attr:${K}`]?: InputNumberLocaleAttributes[K] } & { [K in keyof InputNumberLocale & keyof InputNumberLocaleAttributes as `prop:${K}`]?: InputNumberLocale[K] };
         "input-number-mobile": Omit<InputNumberMobile, keyof InputNumberMobileAttributes> & { [K in keyof InputNumberMobile & keyof InputNumberMobileAttributes]?: InputNumberMobile[K] } & { [K in keyof InputNumberMobile & keyof InputNumberMobileAttributes as `attr:${K}`]?: InputNumberMobileAttributes[K] } & { [K in keyof InputNumberMobile & keyof InputNumberMobileAttributes as `prop:${K}`]?: InputNumberMobile[K] };
         "input-number-numeral": Omit<InputNumberNumeral, keyof InputNumberNumeralAttributes> & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes]?: InputNumberNumeral[K] } & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes as `attr:${K}`]?: InputNumberNumeralAttributes[K] } & { [K in keyof InputNumberNumeral & keyof InputNumberNumeralAttributes as `prop:${K}`]?: InputNumberNumeral[K] };
@@ -19877,13 +20079,11 @@ declare namespace LocalJSX {
         "input-switch-preselection": Omit<InputSwitchPreselection, keyof InputSwitchPreselectionAttributes> & { [K in keyof InputSwitchPreselection & keyof InputSwitchPreselectionAttributes]?: InputSwitchPreselection[K] } & { [K in keyof InputSwitchPreselection & keyof InputSwitchPreselectionAttributes as `attr:${K}`]?: InputSwitchPreselectionAttributes[K] } & { [K in keyof InputSwitchPreselection & keyof InputSwitchPreselectionAttributes as `prop:${K}`]?: InputSwitchPreselection[K] };
         "input-text-basic": Omit<InputTextBasic, keyof InputTextBasicAttributes> & { [K in keyof InputTextBasic & keyof InputTextBasicAttributes]?: InputTextBasic[K] } & { [K in keyof InputTextBasic & keyof InputTextBasicAttributes as `attr:${K}`]?: InputTextBasicAttributes[K] } & { [K in keyof InputTextBasic & keyof InputTextBasicAttributes as `prop:${K}`]?: InputTextBasic[K] };
         "input-text-disabled": Omit<InputTextDisabled, keyof InputTextDisabledAttributes> & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes]?: InputTextDisabled[K] } & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes as `attr:${K}`]?: InputTextDisabledAttributes[K] } & { [K in keyof InputTextDisabled & keyof InputTextDisabledAttributes as `prop:${K}`]?: InputTextDisabled[K] };
-        "input-text-float-label": Omit<InputTextFloatLabel, keyof InputTextFloatLabelAttributes> & { [K in keyof InputTextFloatLabel & keyof InputTextFloatLabelAttributes]?: InputTextFloatLabel[K] } & { [K in keyof InputTextFloatLabel & keyof InputTextFloatLabelAttributes as `attr:${K}`]?: InputTextFloatLabelAttributes[K] } & { [K in keyof InputTextFloatLabel & keyof InputTextFloatLabelAttributes as `prop:${K}`]?: InputTextFloatLabel[K] };
         "input-text-icons": Omit<InputTextIcons, keyof InputTextIconsAttributes> & { [K in keyof InputTextIcons & keyof InputTextIconsAttributes]?: InputTextIcons[K] } & { [K in keyof InputTextIcons & keyof InputTextIconsAttributes as `attr:${K}`]?: InputTextIconsAttributes[K] } & { [K in keyof InputTextIcons & keyof InputTextIconsAttributes as `prop:${K}`]?: InputTextIcons[K] };
         "input-text-mobile": Omit<InputTextMobile, keyof InputTextMobileAttributes> & { [K in keyof InputTextMobile & keyof InputTextMobileAttributes]?: InputTextMobile[K] } & { [K in keyof InputTextMobile & keyof InputTextMobileAttributes as `attr:${K}`]?: InputTextMobileAttributes[K] } & { [K in keyof InputTextMobile & keyof InputTextMobileAttributes as `prop:${K}`]?: InputTextMobile[K] };
         "input-textarea-auto-resize": Omit<InputTextareaAutoResize, keyof InputTextareaAutoResizeAttributes> & { [K in keyof InputTextareaAutoResize & keyof InputTextareaAutoResizeAttributes]?: InputTextareaAutoResize[K] } & { [K in keyof InputTextareaAutoResize & keyof InputTextareaAutoResizeAttributes as `attr:${K}`]?: InputTextareaAutoResizeAttributes[K] } & { [K in keyof InputTextareaAutoResize & keyof InputTextareaAutoResizeAttributes as `prop:${K}`]?: InputTextareaAutoResize[K] };
         "input-textarea-basic": Omit<InputTextareaBasic, keyof InputTextareaBasicAttributes> & { [K in keyof InputTextareaBasic & keyof InputTextareaBasicAttributes]?: InputTextareaBasic[K] } & { [K in keyof InputTextareaBasic & keyof InputTextareaBasicAttributes as `attr:${K}`]?: InputTextareaBasicAttributes[K] } & { [K in keyof InputTextareaBasic & keyof InputTextareaBasicAttributes as `prop:${K}`]?: InputTextareaBasic[K] };
         "input-textarea-disabled": Omit<InputTextareaDisabled, keyof InputTextareaDisabledAttributes> & { [K in keyof InputTextareaDisabled & keyof InputTextareaDisabledAttributes]?: InputTextareaDisabled[K] } & { [K in keyof InputTextareaDisabled & keyof InputTextareaDisabledAttributes as `attr:${K}`]?: InputTextareaDisabledAttributes[K] } & { [K in keyof InputTextareaDisabled & keyof InputTextareaDisabledAttributes as `prop:${K}`]?: InputTextareaDisabled[K] };
-        "input-textarea-float-label": Omit<InputTextareaFloatLabel, keyof InputTextareaFloatLabelAttributes> & { [K in keyof InputTextareaFloatLabel & keyof InputTextareaFloatLabelAttributes]?: InputTextareaFloatLabel[K] } & { [K in keyof InputTextareaFloatLabel & keyof InputTextareaFloatLabelAttributes as `attr:${K}`]?: InputTextareaFloatLabelAttributes[K] } & { [K in keyof InputTextareaFloatLabel & keyof InputTextareaFloatLabelAttributes as `prop:${K}`]?: InputTextareaFloatLabel[K] };
         "input-textarea-mobile": Omit<InputTextareaMobile, keyof InputTextareaMobileAttributes> & { [K in keyof InputTextareaMobile & keyof InputTextareaMobileAttributes]?: InputTextareaMobile[K] } & { [K in keyof InputTextareaMobile & keyof InputTextareaMobileAttributes as `attr:${K}`]?: InputTextareaMobileAttributes[K] } & { [K in keyof InputTextareaMobile & keyof InputTextareaMobileAttributes as `prop:${K}`]?: InputTextareaMobile[K] };
         "listbox-basic": Omit<ListboxBasic, keyof ListboxBasicAttributes> & { [K in keyof ListboxBasic & keyof ListboxBasicAttributes]?: ListboxBasic[K] } & { [K in keyof ListboxBasic & keyof ListboxBasicAttributes as `attr:${K}`]?: ListboxBasicAttributes[K] } & { [K in keyof ListboxBasic & keyof ListboxBasicAttributes as `prop:${K}`]?: ListboxBasic[K] };
         "listbox-disabled": Omit<ListboxDisabled, keyof ListboxDisabledAttributes> & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes]?: ListboxDisabled[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `attr:${K}`]?: ListboxDisabledAttributes[K] } & { [K in keyof ListboxDisabled & keyof ListboxDisabledAttributes as `prop:${K}`]?: ListboxDisabled[K] };
@@ -20624,13 +20824,16 @@ declare module "@stencil/core" {
             "dropdown-virtual-scroll": LocalJSX.IntrinsicElements["dropdown-virtual-scroll"] & JSXBase.HTMLAttributes<HTMLDropdownVirtualScrollElement>;
             "fieldset-demo": LocalJSX.IntrinsicElements["fieldset-demo"] & JSXBase.HTMLAttributes<HTMLFieldsetDemoElement>;
             "fieldset-mobile": LocalJSX.IntrinsicElements["fieldset-mobile"] & JSXBase.HTMLAttributes<HTMLFieldsetMobileElement>;
+            /**
+             * The floating label and the icons inside the box, on the page of every form field (#431).
+             */
+            "form-field-demo": LocalJSX.IntrinsicElements["form-field-demo"] & JSXBase.HTMLAttributes<HTMLFormFieldDemoElement>;
             "form-validation-demo": LocalJSX.IntrinsicElements["form-validation-demo"] & JSXBase.HTMLAttributes<HTMLFormValidationDemoElement>;
             "input-mask-demo": LocalJSX.IntrinsicElements["input-mask-demo"] & JSXBase.HTMLAttributes<HTMLInputMaskDemoElement>;
             "input-mask-mobile": LocalJSX.IntrinsicElements["input-mask-mobile"] & JSXBase.HTMLAttributes<HTMLInputMaskMobileElement>;
             "input-number-buttons": LocalJSX.IntrinsicElements["input-number-buttons"] & JSXBase.HTMLAttributes<HTMLInputNumberButtonsElement>;
             "input-number-currency": LocalJSX.IntrinsicElements["input-number-currency"] & JSXBase.HTMLAttributes<HTMLInputNumberCurrencyElement>;
             "input-number-disabled": LocalJSX.IntrinsicElements["input-number-disabled"] & JSXBase.HTMLAttributes<HTMLInputNumberDisabledElement>;
-            "input-number-float-label": LocalJSX.IntrinsicElements["input-number-float-label"] & JSXBase.HTMLAttributes<HTMLInputNumberFloatLabelElement>;
             "input-number-locale": LocalJSX.IntrinsicElements["input-number-locale"] & JSXBase.HTMLAttributes<HTMLInputNumberLocaleElement>;
             "input-number-mobile": LocalJSX.IntrinsicElements["input-number-mobile"] & JSXBase.HTMLAttributes<HTMLInputNumberMobileElement>;
             "input-number-numeral": LocalJSX.IntrinsicElements["input-number-numeral"] & JSXBase.HTMLAttributes<HTMLInputNumberNumeralElement>;
@@ -20644,13 +20847,11 @@ declare module "@stencil/core" {
             "input-switch-preselection": LocalJSX.IntrinsicElements["input-switch-preselection"] & JSXBase.HTMLAttributes<HTMLInputSwitchPreselectionElement>;
             "input-text-basic": LocalJSX.IntrinsicElements["input-text-basic"] & JSXBase.HTMLAttributes<HTMLInputTextBasicElement>;
             "input-text-disabled": LocalJSX.IntrinsicElements["input-text-disabled"] & JSXBase.HTMLAttributes<HTMLInputTextDisabledElement>;
-            "input-text-float-label": LocalJSX.IntrinsicElements["input-text-float-label"] & JSXBase.HTMLAttributes<HTMLInputTextFloatLabelElement>;
             "input-text-icons": LocalJSX.IntrinsicElements["input-text-icons"] & JSXBase.HTMLAttributes<HTMLInputTextIconsElement>;
             "input-text-mobile": LocalJSX.IntrinsicElements["input-text-mobile"] & JSXBase.HTMLAttributes<HTMLInputTextMobileElement>;
             "input-textarea-auto-resize": LocalJSX.IntrinsicElements["input-textarea-auto-resize"] & JSXBase.HTMLAttributes<HTMLInputTextareaAutoResizeElement>;
             "input-textarea-basic": LocalJSX.IntrinsicElements["input-textarea-basic"] & JSXBase.HTMLAttributes<HTMLInputTextareaBasicElement>;
             "input-textarea-disabled": LocalJSX.IntrinsicElements["input-textarea-disabled"] & JSXBase.HTMLAttributes<HTMLInputTextareaDisabledElement>;
-            "input-textarea-float-label": LocalJSX.IntrinsicElements["input-textarea-float-label"] & JSXBase.HTMLAttributes<HTMLInputTextareaFloatLabelElement>;
             "input-textarea-mobile": LocalJSX.IntrinsicElements["input-textarea-mobile"] & JSXBase.HTMLAttributes<HTMLInputTextareaMobileElement>;
             "listbox-basic": LocalJSX.IntrinsicElements["listbox-basic"] & JSXBase.HTMLAttributes<HTMLListboxBasicElement>;
             "listbox-disabled": LocalJSX.IntrinsicElements["listbox-disabled"] & JSXBase.HTMLAttributes<HTMLListboxDisabledElement>;
