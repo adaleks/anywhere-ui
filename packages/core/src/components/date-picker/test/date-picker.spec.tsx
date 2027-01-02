@@ -189,21 +189,25 @@ describe("any-date-picker", () => {
     const { root, setProps, waitForChanges } = await render(
       "<any-date-picker></any-date-picker>"
     );
+    const periodList = () =>
+      Array.from(root.shadowRoot.querySelectorAll<any>(".any-date-picker-time-select")).find(
+        (list) => list.ariaLabel === "AM/PM"
+      ) ?? null;
     await setProps({
       timeOnly: true,
       locale: "en-US",
       value: new Date(2024, 5, 10, 14, 30),
     });
     await waitForChanges();
-    expect(root.shadowRoot.querySelector('select[aria-label="AM/PM"]')).not.toBeNull();
+    expect(periodList()).not.toBeNull();
 
     await setProps({ locale: "de-DE" });
     await waitForChanges();
-    expect(root.shadowRoot.querySelector('select[aria-label="AM/PM"]')).toBeNull();
+    expect(periodList()).toBeNull();
 
     await setProps({ locale: "en-US", hourFormat: "24" });
     await waitForChanges();
-    expect(root.shadowRoot.querySelector('select[aria-label="AM/PM"]')).toBeNull();
+    expect(periodList()).toBeNull();
   });
 
   it("shows several months with one title each and blank adjacent days", async () => {

@@ -369,16 +369,18 @@ graph TD;
   any-input-number --> any-button
   any-button --> any-badge
   any-button --> any-ripple-effect
+  any-date-picker --> any-dropdown
   any-date-picker --> any-button
   any-date-picker --> any-overlay
+  any-dropdown --> any-overlay
+  any-dropdown --> any-listbox
   any-listbox --> any-checkbox
   any-listbox --> any-ripple-effect
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
-  any-dropdown --> any-overlay
-  any-dropdown --> any-listbox
   any-paginator --> any-overlay
   any-paginator --> any-listbox
+  any-paginator --> any-dropdown
   style any-data-table fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

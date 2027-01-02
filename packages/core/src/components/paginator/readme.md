@@ -73,16 +73,20 @@ rows-per-page choice in a bottom sheet.
 
 - [any-overlay](../overlay)
 - [any-listbox](../listbox)
+- [any-dropdown](../dropdown)
 
 ### Graph
 ```mermaid
 graph TD;
   any-paginator --> any-overlay
   any-paginator --> any-listbox
+  any-paginator --> any-dropdown
   any-listbox --> any-checkbox
   any-listbox --> any-ripple-effect
   any-listbox --> any-input-text
   any-listbox --> any-virtual-scroller
+  any-dropdown --> any-overlay
+  any-dropdown --> any-listbox
   any-data-table --> any-paginator
   style any-paginator fill:#f9f,stroke:#333,stroke-width:4px
 ```

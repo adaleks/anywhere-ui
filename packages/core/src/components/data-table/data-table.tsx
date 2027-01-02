@@ -1043,7 +1043,9 @@ export class DataTable {
   /** Header rows above the body, for `aria-rowindex`. */
   private headRowCount = 1;
   private printMarks: Element[] = [];
-  private renderWaiters: (() => void)[] = [];
+  private printWaiters: (() => void)[] = [];
+  /** Whether the last render showed every row for `print()`. */
+  private printRendered = false;
 
   componentWillLoad() {
     this.isUnstyled = this.unstyled ?? config.getBoolean("unstyled", false);
@@ -1264,9 +1266,11 @@ export class DataTable {
       this.updateVirtualRange();
       this.focusPendingVirtualRow();
     }
-    if (this.renderWaiters.length) {
-      const waiters = this.renderWaiters;
-      this.renderWaiters = [];
+    // A render that started before `print()` can finish after it (its children load first) and
+    // shows only the current page: wait for the one with every row.
+    if (this.printRendered && this.printWaiters.length) {
+      const waiters = this.printWaiters;
+      this.printWaiters = [];
       waiters.forEach((resolve) => resolve());
     }
     // Keep the request until the editor is in the DOM: a render that started before
@@ -2729,7 +2733,7 @@ export class DataTable {
   async print(): Promise<void> {
     if (typeof window === "undefined" || typeof window.print !== "function" || this.printing) return;
     this.printing = true;
-    await new Promise<void>((resolve) => this.renderWaiters.push(resolve));
+    await new Promise<void>((resolve) => this.printWaiters.push(resolve));
     this.printMarks = markPrint(this.element);
     const done = () => {
       window.removeEventListener("afterprint", done);
@@ -5550,6 +5554,7 @@ export class DataTable {
   }
 
   render() {
+    this.printRendered = this.printing;
     const rootPT = this.section("root");
     const containerPT = this.section("container");
     const tablePT = this.section("table");

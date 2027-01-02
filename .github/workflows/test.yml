@@ -153,6 +153,9 @@ jobs:
       - name: Audit seed tokens
         run: npm run audit:tokens
 
+      - name: Audit input tokens and native controls
+        run: npm run audit:inputs
+
       - name: Audit mobile tokens
         run: npm run audit:mobile
 

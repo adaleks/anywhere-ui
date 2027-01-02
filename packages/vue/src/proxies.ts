@@ -613,6 +613,7 @@ export const AnyDropdown: StencilVueComponent<JSX.AnyDropdown, JSX.AnyDropdown["
   'filter',
   'optionValue',
   'label',
+  'ariaLabel',
   'floatLabel',
   'floatLabelAnimation',
   'placeholder',

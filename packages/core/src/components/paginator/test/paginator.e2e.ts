@@ -18,11 +18,43 @@ test.describe("any-paginator", () => {
       paginator.locator(".any-paginator-page-active")
     ).toHaveText("2");
 
-    await paginator.locator(".any-paginator-rows-select").selectOption("20");
+    const rows = paginator.getByRole("combobox", { name: "Rows per page" });
+    await rows.click();
+    await paginator.locator(".any-listbox-item").filter({ hasText: "20" }).click();
+    await expect(rows.locator(".any-dropdown-label")).toHaveText("20");
     await expect(
       paginator.locator(".any-paginator-page-active")
     ).toHaveText("1");
     await expect(paginator.locator(".any-paginator-page")).toHaveCount(2);
+  });
+
+  test("the rows list is the kit's own, with its part, keys and disabled state (#472)", async ({ page }) => {
+    await page.setContent('<any-paginator total-records="100" rows="10" show-rows-per-page></any-paginator>');
+    const paginator = page.locator("any-paginator");
+    const rows = paginator.getByRole("combobox", { name: "Rows per page" });
+    await expect(rows.locator(".any-dropdown-label")).toHaveText("10");
+    await page.addStyleTag({ content: "any-paginator::part(rowsPerPageDropdown) { border-color: rgb(1, 2, 3); }" });
+    await expect(rows).toHaveCSS("border-top-color", "rgb(1, 2, 3)");
+
+    const changes = await page.evaluateHandle(() => {
+      const details: any[] = [];
+      for (const name of ["pageChange", "valueChange", "visibleChange"]) {
+        document.querySelector("any-paginator")!.addEventListener(name, (event: any) => details.push([name, event.detail.rows]));
+      }
+      return details;
+    });
+    await rows.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(rows.locator(".any-dropdown-label")).toHaveText("20");
+    // the events of the list stay inside
+    expect(await changes.jsonValue()).toEqual([["pageChange", 20]]);
+
+    await paginator.evaluate((element: any) => (element.disabled = true));
+    await expect(rows).toHaveAttribute("aria-disabled", "true");
+    await rows.click({ force: true });
+    await rows.press("ArrowDown");
+    await expect(rows).toHaveAttribute("aria-expanded", "false");
+    await expect(rows.locator(".any-dropdown-label")).toHaveText("20");
   });
 
   test("shows the current page report", async ({ page }) => {

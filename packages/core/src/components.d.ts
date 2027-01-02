@@ -2212,6 +2212,11 @@ export namespace Components {
          */
         "appendTo": "self" | "body";
         /**
+          * Accessible name of a dropdown without a visible `label`.
+          * @default null
+         */
+        "ariaLabel": string;
+        /**
           * Whether to automatically manage layering.
           * @default true
          */
@@ -12714,6 +12719,11 @@ declare namespace LocalJSX {
          */
         "appendTo"?: "self" | "body";
         /**
+          * Accessible name of a dropdown without a visible `label`.
+          * @default null
+         */
+        "ariaLabel"?: string;
+        /**
           * Whether to automatically manage layering.
           * @default true
          */
@@ -18308,6 +18318,7 @@ declare namespace LocalJSX {
         "filter": boolean;
         "optionValue": string;
         "label": string;
+        "ariaLabel": string;
         "floatLabel": string;
         "floatLabelAnimation": "slide" | "fade" | "none";
         "placeholder": string;

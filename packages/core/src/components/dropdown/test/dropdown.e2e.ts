@@ -121,4 +121,57 @@ test.describe("any-dropdown", () => {
     await expect(box).toHaveAttribute("aria-expanded", "false");
     expect(await picker.evaluate((dropdown: any) => dropdown.value)).toBe("nc");
   });
+
+  test("a value of 0 is chosen, shown and submitted (#472)", async ({ page }) => {
+    await page.setContent('<form><any-dropdown name="count"></any-dropdown></form>');
+    const picker = page.locator("any-dropdown");
+    await expect(picker).toHaveClass(/hydrated/);
+    await picker.evaluate((dropdown: any) => {
+      dropdown.options = [{ label: "None", value: 0 }, { label: "One", value: 1 }];
+      dropdown.value = 1;
+    });
+    const box = picker.locator('[role="combobox"]');
+    await expect(box.locator(".any-dropdown-label")).toHaveText("One");
+    await box.click();
+    await picker.locator(".any-listbox-item").first().click();
+    await expect(box.locator(".any-dropdown-label")).toHaveText("None");
+    expect(await picker.evaluate((dropdown: any) => dropdown.value)).toBe(0);
+    await expect.poll(() => page.evaluate(() => new FormData(document.querySelector("form")!).get("count"))).toBe("0");
+  });
+
+  test("is one named Tab stop; Home, End and typed text pick an option (#472)", async ({ page }) => {
+    await page.setContent('<button id="before">a</button><any-dropdown aria-label="City"></any-dropdown><button id="after">b</button>');
+    const picker = page.locator("any-dropdown");
+    await expect(picker).toHaveClass(/hydrated/);
+    await picker.evaluate((dropdown: any) => {
+      dropdown.options = ["Belgrade", "Berlin", "New Delhi", "New York", "Nis"].map((label) => ({ label, value: label, disabled: label === "Berlin" }));
+    });
+    const box = picker.getByRole("combobox", { name: "City" });
+    await page.locator("#before").focus();
+    await page.keyboard.press("Tab");
+    await expect(box).toBeFocused();
+
+    await page.keyboard.press("End");
+    await expect(box.locator(".any-dropdown-label")).toHaveText("Nis");
+    await page.keyboard.press("Home");
+    await expect(box.locator(".any-dropdown-label")).toHaveText("Belgrade");
+    await page.keyboard.type("new y");
+    await expect(box.locator(".any-dropdown-label")).toHaveText("New York");
+    await expect(box).toHaveAttribute("aria-expanded", "false");
+
+    await page.keyboard.press("Tab");
+    await expect(page.locator("#after")).toBeFocused();
+  });
+
+  test("the open list starts at the chosen option (#472)", async ({ page }) => {
+    await page.setContent("<any-dropdown></any-dropdown>");
+    const picker = page.locator("any-dropdown");
+    await expect(picker).toHaveClass(/hydrated/);
+    await picker.evaluate((dropdown: any) => {
+      dropdown.options = Array.from({ length: 60 }, (_, value) => ({ label: `Minute ${value}`, value }));
+      dropdown.value = 45;
+    });
+    await picker.locator('[role="combobox"]').click();
+    await expect(picker.locator(".any-listbox-item").nth(45)).toBeInViewport();
+  });
 });

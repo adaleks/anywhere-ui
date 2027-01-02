@@ -689,13 +689,8 @@ export class AnyListbox {
   }
 
   private onOptionClickSingle(event: Event, selected: any) {
-    let value = null;
-
-    if (selected[this.optionValue]) {
-      value = selected[this.optionValue];
-    } else {
-      value = selected;
-    }
+    // 0 and "" are values too; only an option without the field stands for itself
+    const value = selected[this.optionValue] ?? selected;
 
     if (this.virtualScroll) {
       this.setSelectedVirtualOptionSingle(value);
@@ -1230,7 +1225,7 @@ export class AnyListbox {
     } = this;
 
     if (!hasSomeParentTheClass(this.element, "any-dropdown-items-wrapper")) {
-      setFormValue(this.internals, name, value ? parseValue(value) : "", disabled);
+      setFormValue(this.internals, name, parseValue(value) ?? "", disabled);
     }
 
     // Running index of the options in display order (group children flattened).

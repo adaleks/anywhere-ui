@@ -293,15 +293,8 @@
   }
 
   .any-date-picker-action {
-    padding: 0.3rem 0.55rem;
-    border: 0;
-    border-radius: var(--border-radius);
-    background: transparent;
-    color: var(--primary-color);
-    font: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
+    --buttonPadding: 0.3rem 0.55rem;
+    --fontSize: 0.8rem;
   }
 
 
@@ -390,24 +383,22 @@
     font-size: 0.7rem;
   }
 
+  // An any-dropdown in a narrow column: no minimum width and less room around the value.
   .any-date-picker-time-select {
+    --inputListMinWidth: 0;
+    display: block;
     width: 100%;
-    min-height: 2.35rem;
-    padding: 0.3rem 0.45rem;
-    border: var(--inputBorder);
-    border-width: var(--any-field-border-width, 1px);
-    border-radius: var(--any-field-radius, 3px);
-    background: var(--inputBgColor);
-    color: var(--textColor);
-    font: inherit;
     font-size: 0.85rem;
   }
 
-  .any-date-picker-time-select:focus {
-    outline: none;
-    border-color: var(--inputFocusBorderColor);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 20%, transparent);
+  .any-date-picker-time-select::part(label) {
+    padding-inline: 0.6rem 0;
   }
+
+  .any-date-picker-time-select::part(trigger) {
+    width: 1.75rem;
+  }
+
   @media (max-width: 420px) {
     .any-date-picker-panel,
     .any-date-picker-panel-week {
@@ -536,16 +527,10 @@
     font-size: 0.8125rem;
   }
 
-  .any-date-picker-time-select {
-    min-height: var(--anyTouchTarget, 2.75rem);
-    font-size: 1rem;
-  }
-
   // An inline calendar keeps its own button bar.
   .any-date-picker-action {
-    min-height: var(--anyTouchTarget, 2.75rem);
-    padding: 0.5rem 0.85rem;
-    font-size: 0.9375rem;
+    --buttonPadding: 0.5rem 0.85rem;
+    --fontSize: 0.9375rem;
   }
 
   .any-date-picker-sheet-footer {
@@ -645,8 +630,7 @@
     font-weight: 700;
     text-decoration: underline;
   }
-  .any-date-picker-preset,
-  .any-date-picker-time-select {
+  .any-date-picker-preset {
     border: 0;
     background: transparent;
     color: inherit;

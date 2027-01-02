@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { BROWSER } from "esm-env";
-  import { JSON_PROPS, SSR_PROPS } from "./ssr-metadata";
+  import { ABSENT_FALSE, JSON_PROPS, SSR_PROPS } from "./ssr-metadata";
 
   let {
     tag,
@@ -95,8 +95,10 @@
       if (!name || !["string", "number", "boolean"].includes(typeof val)) continue;
       // Svelte writes HTML boolean attributes (`disabled`, `readonly`, …) as present or
       // absent, so `disabled="false"` would arrive as `disabled=""` (true): leave a
-      // false one out, which is the component's default
-      attributes[name] = val === false && BOOLEAN_ATTRIBUTES.has(name) ? undefined : String(val);
+      // false one out, which is the component's default. A form control reads any text of a
+      // boolean attribute as true, so its false ones stay out too
+      const absent = BOOLEAN_ATTRIBUTES.has(name) || ABSENT_FALSE[tag]?.includes(key);
+      attributes[name] = val === false && absent ? undefined : String(val);
     }
     return attributes;
   });

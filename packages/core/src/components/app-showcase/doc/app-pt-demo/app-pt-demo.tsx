@@ -739,9 +739,9 @@ export class AppPtDemo {
             </div>
             <div class="pt-mock-datepicker__time" data-pt-section="time">
               <span>Time</span>
-              <select aria-label="Hour" data-pt-section="timeSelect"><option>09</option></select>
+              <span class="pt-mock-datepicker__time-select" data-pt-section="timeSelect">09 <i aria-hidden="true"></i></span>
               <span>:</span>
-              <select aria-label="Minute" data-pt-section="timeSelect"><option>30</option></select>
+              <span class="pt-mock-datepicker__time-select" data-pt-section="timeSelect">30 <i aria-hidden="true"></i></span>
             </div>
             <div class="pt-mock-datepicker__footer" data-pt-section="footer">
               <button type="button" data-pt-section="todayButton">Today</button>

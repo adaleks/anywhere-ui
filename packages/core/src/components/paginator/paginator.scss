@@ -81,12 +81,14 @@
   }
 
   .any-paginator-rows-select {
+    --inputListMinWidth: 4.5rem;
+  }
+
+  // as high as the page buttons
+  .any-paginator-rows-select::part(root) {
+    box-sizing: border-box;
+    align-items: center;
     height: 2.25rem;
-    padding: 0 calc(0.5rem * var(--any-density, 1));
-    border: var(--any-border-width, 1px) solid var(--surface-border);
-    border-radius: var(--border-radius);
-    background: var(--surface-card);
-    color: var(--text-color);
   }
 
   .any-paginator-report {
@@ -125,8 +127,7 @@
   .any-paginator-prev,
   .any-paginator-next,
   .any-paginator-last,
-  .any-paginator-page,
-  .any-paginator-rows-select {
+  .any-paginator-page {
     border: 0;
     border-radius: 0;
     background: transparent;

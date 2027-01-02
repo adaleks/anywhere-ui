@@ -646,34 +646,28 @@ export class Paginator {
               </button>
 
               {this.showRowsPerPage && (
-                <label
+                <div
                   {...rowsPT.attrs}
                   part={classNames("rowsPerPage", rowsPT.part)}
                   class={classNames("any-paginator-rows", rowsPT.class)}
                 >
-                  <span class="any-paginator-rows-label">Rows per page</span>
-                  <select
-                    {...rowsDropdownPT.attrs}
-                    part={classNames("rowsPerPageDropdown", rowsDropdownPT.part)}
-                    class={classNames(
-                      "any-paginator-rows-select",
-                      rowsDropdownPT.class
-                    )}
-                    aria-label="Rows per page"
+                  <span class="any-paginator-rows-label" aria-hidden="true">Rows per page</span>
+                  <any-dropdown
+                    class="any-paginator-rows-select"
+                    exportparts="root: rowsPerPageDropdown"
+                    ariaLabel={this.rowsPerPageLabel}
+                    options={this.rowsOptions().map((value) => ({ label: String(value), value }))}
+                    value={this.rows}
+                    appendTo="body"
                     disabled={this.disabled}
-                    onChange={(event) =>
-                      this.changeRows(
-                        Number((event.currentTarget as HTMLSelectElement).value)
-                      )
-                    }
-                  >
-                    {this.rowsOptions().map((value) => (
-                      <option key={value} value={value} selected={value === this.rows}>
-                        {value}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    pt={{
+                      root: getPT("paginator", "rowsPerPageDropdown", this.pt, this.ptContext(), config.get("pt", {})),
+                    }}
+                    unstyled={this.isUnstyled}
+                    externalStyles={this.externalStyles}
+                    onValueChange={(event: CustomEvent) => this.changeRows(event.detail.value)}
+                  ></any-dropdown>
+                </div>
               )}
 
               {this.showCurrentPageReport && (

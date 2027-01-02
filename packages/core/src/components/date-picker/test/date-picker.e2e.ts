@@ -11,6 +11,14 @@ const setup = async (page: any, props: Record<string, unknown> = {}) => {
   await expect(page.locator("any-date-picker")).toHaveClass(/hydrated/);
 };
 
+/** Chooses an option of one of the time lists. */
+const chooseTime = async (picker: any, label: string, option: string) => {
+  const list = picker.locator(".any-date-picker-time-field", { hasText: label }).locator("any-dropdown");
+  await list.locator('[role="combobox"]').click();
+  await list.locator(".any-listbox-item").filter({ hasText: new RegExp(`^\\s*${option}\\s*$`) }).click();
+  await expect(list.locator('[role="combobox"]')).toHaveAttribute("aria-expanded", "false");
+};
+
 test.describe("any-date-picker", () => {
   test("opens the calendar and selects a day", async ({ page }) => {
     await setup(page);
@@ -102,9 +110,10 @@ test.describe("any-date-picker", () => {
 
     await picker.locator(".any-date-picker-input").click();
     await expect(picker.locator(".any-date-picker-time")).toBeVisible();
-    const selects = picker.locator(".any-date-picker-time-select");
-    await selects.nth(0).selectOption("14");
-    await selects.nth(1).selectOption("45");
+    await chooseTime(picker, "Hour", "14");
+    // a choice in a list leaves the calendar open
+    await expect(picker.locator(".any-date-picker-time")).toBeVisible();
+    await chooseTime(picker, "Minute", "45");
     await expect(picker.locator(".any-date-picker-input")).toHaveValue(/14:45/);
 
     await picker.locator(".any-date-picker-day").filter({ hasText: /^15$/ }).first().click();
@@ -124,10 +133,84 @@ test.describe("any-date-picker", () => {
     await picker.locator(".any-date-picker-input").click();
     await expect(picker.locator(".any-date-picker-time")).toBeVisible();
     await expect(picker.locator(".any-date-picker-table")).toHaveCount(0);
-    const selects = picker.locator(".any-date-picker-time-select");
-    await selects.nth(0).selectOption("07");
-    await selects.nth(1).selectOption("05");
+    await chooseTime(picker, "Hour", "07");
+    await chooseTime(picker, "Minute", "05");
     await expect(picker.locator(".any-date-picker-input")).toHaveValue(/07:05/);
+    // midnight and the full hour are values too
+    await chooseTime(picker, "Hour", "00");
+    await chooseTime(picker, "Minute", "00");
+    await expect(picker.locator(".any-date-picker-input")).toHaveValue(/00:00/);
+  });
+
+  test("the time lists are the kit's own and work with the keyboard (#472)", async ({ page }) => {
+    await setup(page, { showTime: true, hourFormat: "24", value: new Date(2024, 5, 10, 9, 30) });
+    const picker = page.locator("any-date-picker");
+    await picker.locator(".any-date-picker-input").click();
+    await expect(picker.locator("select")).toHaveCount(0);
+
+    const minute = picker.getByRole("combobox", { name: "Minute" });
+    await minute.focus();
+    await page.keyboard.type("45");
+    await expect(minute.locator(".any-dropdown-label")).toHaveText("45");
+    await page.keyboard.press("ArrowDown");
+    await expect(picker.locator(".any-date-picker-input")).toHaveValue(/09:46/);
+
+    // Escape closes the list and leaves the calendar open
+    await page.keyboard.press("Space");
+    await expect(minute).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(minute).toHaveAttribute("aria-expanded", "false");
+    await expect(picker.locator(".any-date-picker-panel")).toBeVisible();
+
+    // one Tab stop per list
+    await picker.getByRole("combobox", { name: "Hour" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(minute).toBeFocused();
+  });
+
+  test("the open focus does not take a time list the user already reached (#472)", async ({ page }) => {
+    await setup(page, { showTime: true, hourFormat: "24", value: new Date(2024, 5, 10, 9, 30) });
+    const picker = page.locator("any-date-picker");
+    await picker.locator(".any-date-picker-input").click();
+    const minute = picker.getByRole("combobox", { name: "Minute" });
+    await expect(picker.locator('[data-date="2024-5-10"]')).toBeFocused();
+    await minute.focus();
+    // the overlay reports that it is shown only now, as on a slow device
+    await picker.locator("any-overlay").first().evaluate((overlay) => overlay.dispatchEvent(new CustomEvent("aOnShow")));
+    await expect(minute).toBeFocused();
+  });
+
+  test("the timeSelect part and Pass Through reach the box of a time list", async ({ page }) => {
+    await setup(page, {
+      inline: true,
+      showTime: true,
+      showButtonBar: true,
+      pt: { timeSelect: { "data-pt": "time" }, clearButton: { "data-pt": "clear" } },
+    });
+    const picker = page.locator("any-date-picker");
+    await page.addStyleTag({
+      content: `any-date-picker::part(timeSelect) { border-color: rgb(1, 2, 3); }
+        any-date-picker::part(clearButton) { color: rgb(4, 5, 6); }`,
+    });
+    const hour = picker.getByRole("combobox", { name: "Hour" });
+    await expect(hour).toHaveCSS("border-top-color", "rgb(1, 2, 3)");
+    await expect(hour).toHaveAttribute("data-pt", "time");
+    const clear = picker.getByRole("button", { name: "Clear" });
+    await expect(clear).toHaveCSS("color", "rgb(4, 5, 6)");
+    await expect(clear).toHaveAttribute("data-pt", "clear");
+  });
+
+  test("the time lists of a disabled or readonly calendar do not open", async ({ page }) => {
+    for (const state of ["disabled", "readonly"]) {
+      await setup(page, { inline: true, showTime: true, hourFormat: "24", value: new Date(2024, 5, 10, 9, 30), [state]: true });
+      const hour = page.locator("any-date-picker").getByRole("combobox", { name: "Hour" });
+      await hour.scrollIntoViewIfNeeded();
+      await hour.click({ force: true });
+      await hour.press("ArrowDown");
+      await hour.press("Space");
+      await expect(hour).toHaveAttribute("aria-expanded", "false");
+      await expect(hour.locator(".any-dropdown-label")).toHaveText("09");
+    }
   });
 
   test("selects a month in month view", async ({ page }) => {
@@ -206,11 +289,9 @@ test.describe("any-date-picker", () => {
     const picker = page.locator("any-date-picker");
 
     await picker.locator(".any-date-picker-input").click();
-    const period = picker.locator('select[aria-label="AM/PM"]');
-    await expect(period).toBeVisible();
-    await expect(picker.locator('select[aria-label="Hour"]')).toHaveValue("2");
-    await period.selectOption("PM");
-    await picker.locator('select[aria-label="Hour"]').selectOption("3");
+    await expect(picker.getByRole("combobox", { name: "AM/PM" }).locator(".any-dropdown-label")).toHaveText("PM");
+    await expect(picker.getByRole("combobox", { name: "Hour" }).locator(".any-dropdown-label")).toHaveText("02");
+    await chooseTime(picker, "Hour", "03");
     await expect(picker.locator(".any-date-picker-input")).toHaveValue(/03:30 PM/);
     expect(await picker.evaluate((el: any) => el.value.getHours())).toBe(15);
   });

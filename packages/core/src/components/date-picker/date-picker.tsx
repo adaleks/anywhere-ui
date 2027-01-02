@@ -965,24 +965,23 @@ export class DatePicker {
     return Array.from({ length: 60 }, (_, index) => index);
   }
 
-  private hourChange(event: Event) {
+  private hourChange(displayed: number) {
     const [hour, minute] = this.timeParts();
-    let nextHour = Number((event.target as HTMLSelectElement).value);
+    let nextHour = displayed;
     if (this.uses12Hour()) {
       nextHour = (nextHour % 12) + (hour >= 12 ? 12 : 0);
     }
     this.applyTime(nextHour, minute);
   }
 
-  private periodChange(event: Event) {
+  private periodChange(period: "AM" | "PM") {
     const [hour, minute] = this.timeParts();
-    const period = (event.target as HTMLSelectElement).value;
     this.applyTime((hour % 12) + (period === "PM" ? 12 : 0), minute);
   }
 
-  private minuteChange(event: Event) {
+  private minuteChange(minute: number) {
     const [hour] = this.timeParts();
-    this.applyTime(hour, Number((event.target as HTMLSelectElement).value));
+    this.applyTime(hour, minute);
   }
 
   private focusFocusedDay() {
@@ -1005,13 +1004,13 @@ export class DatePicker {
    * The popup panel can only take the focus once the overlay shows it, which
    * takes as many frames as the device needs (a fixed delay lost the focus on a
    * slow one), so the open focus waits for the overlay's show events. Events
-   * from overlays nested in the panel are ignored; a day the user already
-   * reached with the arrow keys keeps the focus.
+   * from overlays nested in the panel are ignored; a day or a time list
+   * the user already reached keeps the focus.
    */
   private onOverlayShow = (event: CustomEvent) => {
     if (event.target !== event.currentTarget || !this.visible) return;
     const active = this.element.shadowRoot?.activeElement as HTMLElement;
-    if (active?.matches?.(".any-date-picker-grid-item, [data-date]")) return;
+    if (active?.closest?.(".any-date-picker-panel")) return;
     this.focusFocusedDay();
   };
 
@@ -1128,16 +1127,18 @@ export class DatePicker {
         break;
     }
   }
-  private section(name: string, state: Record<string, unknown> = {}) {
-    return splitPT(
-      getPT(
-        "date-picker",
-        name,
-        this.pt,
-        { props: this, state: { deviceMode: this.resolvedDeviceMode, ...state }, instance: this },
-        config.get("pt", {})
-      )
+  private sectionOptions(name: string, state: Record<string, unknown> = {}) {
+    return getPT(
+      "date-picker",
+      name,
+      this.pt,
+      { props: this, state: { deviceMode: this.resolvedDeviceMode, ...state }, instance: this },
+      config.get("pt", {})
     );
+  }
+
+  private section(name: string, state: Record<string, unknown> = {}) {
+    return splitPT(this.sectionOptions(name, state));
   }
 
   private dateMeta(date: Date, month: Date): DatePickerDateMeta {
@@ -1444,11 +1445,8 @@ export class DatePicker {
     const presetPT = this.section("presetButton");
     const groupsPT = this.section("groups");
     const footerPT = this.section("footer");
-    const todayPT = this.section("todayButton");
-    const clearPT = this.section("clearButton");
     const footerContentPT = this.section("footerContent");
     const timePT = this.section("time");
-    const timeSelectPT = this.section("timeSelect");
     const [, timeMinute] = this.timeParts();
     const months = this.viewMode === "days" ? this.visibleMonths() : [this.viewDate];
 
@@ -1519,60 +1517,25 @@ export class DatePicker {
               >
                 <span class="any-date-picker-time-label">Time</span>
                 <div class={classNames("any-date-picker-time-fields", this.uses12Hour() && "any-date-picker-time-fields-12")}>
-                  <label class="any-date-picker-time-field">
-                    <span>Hour</span>
-                    <select
-                      {...timeSelectPT.attrs}
-                      class={classNames("any-date-picker-time-select", timeSelectPT.class)}
-                      part={classNames("timeSelect", timeSelectPT.part)}
-                      aria-label="Hour"
-                      disabled={this.disabled || this.readonly}
-                      onChange={(event) => this.hourChange(event)}
-                    >
-                      {this.hourOptions().map((hour) => (
-                        <option value={hour} selected={hour === this.displayHour()}>
-                          {String(hour).padStart(2, "0")}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label class="any-date-picker-time-field">
-                    <span>Minute</span>
-                    <select
-                      {...timeSelectPT.attrs}
-                      class={classNames("any-date-picker-time-select", timeSelectPT.class)}
-                      part={classNames("timeSelect", timeSelectPT.part)}
-                      aria-label="Minute"
-                      disabled={this.disabled || this.readonly}
-                      onChange={(event) => this.minuteChange(event)}
-                    >
-                      {this.minuteOptions().map((minute) => (
-                        <option value={minute} selected={minute === timeMinute}>
-                          {String(minute).padStart(2, "0")}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  {this.uses12Hour() && (
-                    <label class="any-date-picker-time-field">
-                      <span>AM/PM</span>
-                      <select
-                        {...timeSelectPT.attrs}
-                        class={classNames("any-date-picker-time-select", timeSelectPT.class)}
-                        part={classNames("timeSelect", timeSelectPT.part)}
-                        aria-label="AM/PM"
-                        disabled={this.disabled || this.readonly}
-                        onChange={(event) => this.periodChange(event)}
-                      >
-                        <option value="AM" selected={this.currentPeriod() === "AM"}>
-                          {this.periodLabel("AM")}
-                        </option>
-                        <option value="PM" selected={this.currentPeriod() === "PM"}>
-                          {this.periodLabel("PM")}
-                        </option>
-                      </select>
-                    </label>
+                  {this.renderTimeSelect(
+                    "Hour",
+                    this.hourOptions().map((hour) => ({ label: String(hour).padStart(2, "0"), value: hour })),
+                    this.displayHour(),
+                    (hour) => this.hourChange(hour)
                   )}
+                  {this.renderTimeSelect(
+                    "Minute",
+                    this.minuteOptions().map((minute) => ({ label: String(minute).padStart(2, "0"), value: minute })),
+                    timeMinute,
+                    (minute) => this.minuteChange(minute)
+                  )}
+                  {this.uses12Hour() &&
+                    this.renderTimeSelect(
+                      "AM/PM",
+                      (["AM", "PM"] as const).map((period) => ({ label: this.periodLabel(period), value: period })),
+                      this.currentPeriod(),
+                      (period) => this.periodChange(period)
+                    )}
                 </div>
               </div>
             )}
@@ -1583,26 +1546,8 @@ export class DatePicker {
                 part={classNames("footer", footerPT.part)}
                 class={classNames("any-date-picker-footer", footerPT.class)}
               >
-                {!this.timeOnly && (
-                <button
-                  {...todayPT.attrs}
-                  type="button"
-                  part={classNames("todayButton", todayPT.part)}
-                  class={classNames("any-date-picker-action", todayPT.class)}
-                  onClick={() => this.selectToday()}
-                >
-                  Today
-                </button>
-                )}
-                <button
-                  {...clearPT.attrs}
-                  type="button"
-                  part={classNames("clearButton", clearPT.part)}
-                  class={classNames("any-date-picker-action", clearPT.class)}
-                  onClick={() => this.clear()}
-                >
-                  Clear
-                </button>
+                {!this.timeOnly && this.renderAction("todayButton", "Today", () => this.selectToday())}
+                {this.renderAction("clearButton", "Clear", () => this.clear())}
               </div>
             )}
 
@@ -1615,6 +1560,52 @@ export class DatePicker {
               <slot name="footer" onSlotchange={this.onFooterSlotChange} />
             </div>
           </div>
+    );
+  }
+
+  /** A time list. Its `timeSelect` part and Pass Through reach the visible box inside the dropdown. */
+  private renderTimeSelect(
+    label: string,
+    options: { label: string; value: any }[],
+    value: any,
+    change: (value: any) => void
+  ) {
+    return (
+      <div class="any-date-picker-time-field">
+        <span aria-hidden="true">{label}</span>
+        <any-dropdown
+          class="any-date-picker-time-select"
+          exportparts="root: timeSelect"
+          ariaLabel={label}
+          header={label}
+          options={options}
+          value={value}
+          appendTo="body"
+          disabled={this.disabled || this.readonly}
+          anyStyle={{ width: "100%" }}
+          pt={{ root: this.sectionOptions("timeSelect") }}
+          unstyled={this.isUnstyled}
+          externalStyles={this.externalStyles}
+          onValueChange={(event: CustomEvent) => change(event.detail.value)}
+        ></any-dropdown>
+      </div>
+    );
+  }
+
+  /** Today and Clear below the calendar. */
+  private renderAction(section: "todayButton" | "clearButton", label: string, action: () => void) {
+    const buttonPart = section === "todayButton" ? "root: todayButton" : "root: clearButton";
+    return (
+      <any-button
+        class="any-date-picker-action"
+        exportparts={buttonPart}
+        styleClass="any-button-text"
+        label={label}
+        pt={{ root: this.sectionOptions(section) }}
+        unstyled={this.isUnstyled}
+        externalStyles={this.externalStyles}
+        onClick={action}
+      ></any-button>
     );
   }
 

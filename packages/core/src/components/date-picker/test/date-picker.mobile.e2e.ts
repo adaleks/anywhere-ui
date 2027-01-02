@@ -177,7 +177,27 @@ test.describe("any-date-picker mobile", () => {
     for (const index of [0, 1, 2]) {
       expect((await selects.nth(index).boundingBox())!.height).toBeGreaterThanOrEqual(TOUCH_TARGET);
     }
-    await expect(page.locator('#date select[aria-label="AM/PM"]')).toBeVisible();
+    await expect(page.locator("#date").getByRole("combobox", { name: "AM/PM" })).toBeVisible();
+  });
+
+  test("a time list opens as its own titled sheet and returns to the calendar (#472)", async ({ page }) => {
+    await setup(page, "", { showTime: true, hourFormat: "24" });
+    await open(page);
+    const hour = page.locator("#date .any-date-picker-time-select").first();
+    const box = hour.locator('[role="combobox"]');
+    const calendar = page.locator("#date .any-date-picker-panel");
+
+    await box.tap();
+    await expect(page.getByRole("dialog", { name: "Hour" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Hour" })).toBeHidden();
+    await expect(calendar).toBeVisible();
+
+    await box.tap();
+    await hour.locator(".any-listbox-item").filter({ hasText: "00" }).tap();
+    await expect(page.getByRole("dialog", { name: "Hour" })).toBeHidden();
+    await expect(calendar).toBeVisible();
+    await expect(box.locator(".any-dropdown-label")).toHaveText("00");
   });
 
   test("backdrop, Escape and the close button close it without a change", async ({ page }) => {

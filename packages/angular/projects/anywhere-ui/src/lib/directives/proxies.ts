@@ -844,7 +844,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
 
 @ProxyCmp({
   defineCustomElementFn: defineAnyDropdown,
-  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'ariaLabel', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   methods: ['open', 'close']
 })
 @Component({
@@ -852,7 +852,7 @@ export declare interface AnyDrawer extends Components.AnyDrawer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
+  inputs: ['anyStyle', 'anyTabIndex', 'appendTo', 'ariaLabel', 'autoZIndex', 'baseZIndex', 'clearIcon', 'closeLabel', 'deviceMode', 'disabled', 'dropdownIcon', 'externalStyles', 'filter', 'floatLabel', 'floatLabelAnimation', 'header', 'helperText', 'hideAnimation', 'inputId', 'invalid', 'label', 'name', 'optionLabel', 'optionValue', 'options', 'panelScrollHeight', 'placeholder', 'pt', 'readonly', 'required', 'showAnimation', 'showClear', 'styleClass', 'unstyled', 'value', 'virtualScroll', 'visible'],
   outputs: ['valueChange', 'visibleChange', 'aOnPanelShow', 'aOnPanelShowStart', 'aOnPanelHide', 'aOnPanelHideStart', 'aOnFocus', 'aOnBlur', 'aOnClick'],
 })
 export class AnyDropdown {

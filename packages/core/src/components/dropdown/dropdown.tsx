@@ -81,6 +81,9 @@ const parseValue = (value: any) => {
   return value.toString();
 };
 
+/** No value: unlike 0 or false, which an option can have. */
+const isBlank = (value: any) => value === null || value === undefined || value === "";
+
 /**
  * Dropdown, also known as Select, is used to choose an item from a collection of options.
  * In mobile mode (`deviceMode`) the options open in a bottom sheet.
@@ -115,6 +118,8 @@ export class AnyDropdown {
   private hasSelectedItemSlot: boolean;
   private selectedItem: any = null;
   private textInput?: HTMLInputElement;
+  private typeahead = "";
+  private typeaheadTimer: ReturnType<typeof setTimeout>;
 
   @Element() private element: HTMLElement;
 
@@ -169,6 +174,9 @@ export class AnyDropdown {
    * `floatLabel`.
    */
   @Prop() label: string = null;
+
+  /** Accessible name of a dropdown without a visible `label`. */
+  @Prop() ariaLabel: string = null;
 
   /**
    * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
@@ -410,7 +418,7 @@ export class AnyDropdown {
         labelEl.classList.remove("any-placeholder");
       }
 
-      if (!this.value && !this.selectedItem) {
+      if (isBlank(this.value) && !this.selectedItem) {
         labelEl.classList.add("any-placeholder");
         this.selectedOptionLabel = null;
         if (!this.hasSelectedItemSlot && this.placeholder) {
@@ -453,6 +461,7 @@ export class AnyDropdown {
   }
 
   disconnectedCallback() {
+    clearTimeout(this.typeaheadTimer);
     this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
     this.fieldSlotsController.disconnect();
@@ -496,7 +505,7 @@ export class AnyDropdown {
     // const dropdownPanelClone = this.element.shadowRoot.querySelector(
     //   ".any-dropdown-panel-clone"
     // ) as HTMLElement;
-    if (this.value) {
+    if (!isBlank(this.value)) {
       const labelEl = this.element.shadowRoot.querySelector(
         ".any-dropdown-label"
       ) as HTMLElement;
@@ -534,7 +543,7 @@ export class AnyDropdown {
     );
 
     this.loadIcons();
-    if (this.value && Array.isArray(this.options)) {
+    if (!isBlank(this.value) && Array.isArray(this.options)) {
       this.selectedItem = this.options.find((x) =>
         isEqual(x.value, this.value)
       );
@@ -582,7 +591,7 @@ export class AnyDropdown {
       if (!e.composedPath().includes(overlayElement)) {
         this.visible = !this.visible;
       }
-      if (!this.visible) this.textInput.focus();
+      if (!this.visible) this.dropdownWrapper?.focus();
     } else {
       this.visible = false;
     }
@@ -629,7 +638,7 @@ export class AnyDropdown {
     // The inner listbox's event is composed: keep it inside, the dropdown
     // emits its own valueChange below.
     event.stopPropagation();
-    if (!event.detail.value || isEmpty(event.detail.originalEvent)) return;
+    if (event.detail.value == null || isEmpty(event.detail.originalEvent)) return;
     // The label of the chosen option (a click or a key in the list).
     const option = (Array.isArray(this.options) ? this.options : []).find((item) =>
       isEqual(this.optionValueOf(item), event.detail.value)
@@ -679,7 +688,8 @@ export class AnyDropdown {
   }
 
   /**
-   * Keyboard: Arrow Up/Down pick the previous/next option (open or closed),
+   * Keyboard: Arrow Up/Down pick the previous/next option (open or closed), Home
+   * and End the first and last one, typed text the option that starts with it;
    * Space or Alt+Arrow Down opens, Enter, Escape and Alt+Arrow Up close the
    * open panel. Enter and Escape on a closed dropdown are left to the page
    * (a form or a table editor), so they are only handled while it is open.
@@ -691,7 +701,14 @@ export class AnyDropdown {
       this.onPanelKeyDown(event);
       return;
     }
-    if (this.isMobile) return;
+    if (this.isMobile) {
+      // the sheet has its own keys; on the closed field Space opens it
+      if (event.key === " " && !this.visible) {
+        event.preventDefault();
+        this.visible = true;
+      }
+      return;
+    }
     const open = this.visible;
     switch (event.key) {
       case "ArrowDown":
@@ -703,9 +720,17 @@ export class AnyDropdown {
         }
         this.selectByOffset(event.key === "ArrowDown" ? 1 : -1, event);
         return;
+      case "Home":
+      case "End":
+        event.preventDefault();
+        this.pick(event.key === "Home" ? this.enabledOptions()[0] : this.enabledOptions().pop(), event);
+        return;
       case " ":
         event.preventDefault();
-        this.visible = !open;
+        // a space inside typed text ("New York") belongs to it
+        if (this.typeahead && this.enabledOptions().some((option) => this.startsWith(option, `${this.typeahead} `)))
+          this.selectByText(" ", event);
+        else this.visible = !open;
         return;
       case "Enter":
       case "Escape":
@@ -717,7 +742,38 @@ export class AnyDropdown {
         if (open) this.visible = false;
         return;
     }
+    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      this.selectByText(event.key, event);
+    }
   };
+
+  /** Picks the next option whose label starts with the text typed without a pause. */
+  private selectByText(key: string, originalEvent: Event) {
+    clearTimeout(this.typeaheadTimer);
+    this.typeaheadTimer = setTimeout(() => (this.typeahead = ""), 500);
+    this.typeahead += key.toLowerCase();
+    const options = this.enabledOptions();
+    const current = options.findIndex((option) => isEqual(this.optionValueOf(option), this.value));
+    // the first letter moves on from the current option, more letters may keep it
+    const start = this.typeahead.length === 1 ? current + 1 : Math.max(current, 0);
+    for (let step = 0; step < options.length; step++) {
+      const option = options[(start + step) % options.length];
+      if (!this.startsWith(option, this.typeahead)) continue;
+      this.pick(option, originalEvent);
+      return;
+    }
+  }
+
+  private startsWith(option: any, text: string): boolean {
+    return String(this.optionLabelOf(option) ?? "").toLowerCase().startsWith(text);
+  }
+
+  private enabledOptions(): any[] {
+    return (Array.isArray(this.options) ? this.options : []).filter(
+      (option) => !(option && typeof option === "object" && option.disabled)
+    );
+  }
 
   /**
    * Keys inside the panel (its filter or list): the listbox moves the active
@@ -727,7 +783,7 @@ export class AnyDropdown {
   private onPanelKeyDown(event: KeyboardEvent) {
     const close = () => {
       this.visible = false;
-      this.textInput?.focus();
+      this.dropdownWrapper?.focus();
     };
     switch (event.key) {
       case "Escape":
@@ -755,9 +811,7 @@ export class AnyDropdown {
 
   /** Selects the option `delta` steps from the current one and emits `valueChange`. */
   private selectByOffset(delta: number, originalEvent: Event) {
-    const options = (Array.isArray(this.options) ? this.options : []).filter(
-      (option) => !(option && typeof option === "object" && option.disabled)
-    );
+    const options = this.enabledOptions();
     if (!options.length) return;
     const index = options.findIndex((option) =>
       isEqual(this.optionValueOf(option), this.value)
@@ -768,24 +822,48 @@ export class AnyDropdown {
           ? 0
           : options.length - 1
         : Math.max(0, Math.min(options.length - 1, index + delta));
-    if (nextIndex === index) return;
-    const option = options[nextIndex];
+    this.pick(options[nextIndex], originalEvent);
+  }
+
+  /** Selects an option from the keyboard, emits `valueChange` and keeps it in view. */
+  private pick(option: any, originalEvent: Event) {
+    if (option === undefined || isEqual(this.optionValueOf(option), this.value)) return;
     this.selectedOptionLabel = this.optionLabelOf(option) ?? null;
     this.value = this.optionValueOf(option);
     this.valueChange.emit({ originalEvent, value: this.value });
-    if (this.visible) {
-      requestAnimationFrame(() => {
-        const listbox = this.element.shadowRoot?.querySelector("any-listbox");
-        listbox?.shadowRoot
-          ?.querySelector(".any-listbox-item.any-highlight, .any-listbox-item[aria-selected='true']")
-          ?.scrollIntoView?.({ block: "nearest" });
-      });
-    }
+    if (this.visible) this.scrollListToSelected();
   }
 
   /** The sheet asks to close (backdrop, swipe, Escape or the close button). */
   private onOverlayDismiss() {
     this.visible = false;
+  }
+
+  /**
+   * Keeps the selected option in view in the anchored list, without scrolling the page. An
+   * opening panel has no size in its first frames, so it waits until the list is laid out.
+   */
+  private scrollListToSelected() {
+    const scroll = () => {
+      if (!this.visible || !this.element.isConnected) return;
+      const list = this.element.shadowRoot
+        ?.querySelector("any-listbox")
+        ?.shadowRoot?.querySelector(".any-listbox-list-wrapper") as HTMLElement;
+      if (!list) return;
+      if (!list.clientHeight) {
+        requestAnimationFrame(scroll);
+        return;
+      }
+      const option = list.querySelector(
+        ".any-listbox-item.any-highlight, .any-listbox-item[aria-selected='true']"
+      );
+      if (!option) return;
+      const box = list.getBoundingClientRect();
+      const row = option.getBoundingClientRect();
+      if (row.top < box.top) list.scrollTop -= box.top - row.top;
+      else if (row.bottom > box.bottom) list.scrollTop += row.bottom - box.bottom;
+    };
+    requestAnimationFrame(scroll);
   }
 
   /** Scrolls the sheet so the selected option is in view. */
@@ -806,6 +884,8 @@ export class AnyDropdown {
   onOverlayShowStart(e: CustomEvent) {
     if (this.isMobile) {
       requestAnimationFrame(() => this.scrollSheetToSelected());
+    } else {
+      this.scrollListToSelected();
     }
     if (this.filter) {
       const listbox = this.element.shadowRoot.querySelector(
@@ -854,7 +934,7 @@ export class AnyDropdown {
   render() {
     const { disabled, element, name, value } = this;
 
-    setFormValue(this.internals, name, value ? parseValue(value) : "", disabled);
+    setFormValue(this.internals, name, parseValue(value) ?? "", disabled);
 
     const ptContext = {
       props: this,
@@ -886,7 +966,7 @@ export class AnyDropdown {
       htmlFor: this.inputId,
       part: "fieldLabel",
       pt: fieldPT("fieldLabel"),
-      focus: () => this.textInput?.focus(),
+      focus: () => this.dropdownWrapper?.focus(),
     };
     const mobile = this.isMobile;
     const sheetPT = mobile
@@ -939,6 +1019,9 @@ export class AnyDropdown {
             role="combobox"
             aria-haspopup="listbox"
             aria-labelledby={this.label ? fieldLabel.id : undefined}
+            aria-label={(!this.label && this.ariaLabel) || undefined}
+            aria-required={this.required ? "true" : undefined}
+            aria-describedby={this.helperText ? `-helper` : undefined}
             aria-expanded={String(!!this.visible)}
             aria-disabled={disabled ? "true" : undefined}
             aria-invalid={this.invalid ? "true" : undefined}
@@ -991,18 +1074,16 @@ export class AnyDropdown {
                 // nothing is typed here: a phone must not raise its keyboard when the
                 // focus returns to it (#460)
                 inputMode="none"
-                tabindex={this.anyTabIndex}
+                // the combobox around it is the one Tab stop; a click on the label lands
+                // here and moves on to it
+                tabindex={-1}
+                aria-hidden="true"
                 id={this.inputId}
                 name={name}
                 required={this.required}
                 aria-invalid={this.invalid ? "true" : undefined}
                 aria-describedby={this.helperText ? `-helper` : undefined}
-                onFocus={(e) => {
-                  this.onFocusCallback(e);
-                }}
-                onBlur={(e) => {
-                  this.onFocusOutCallback(e);
-                }}
+                onFocus={() => this.dropdownWrapper?.focus()}
               />
             </div>
             {this.showClear && (

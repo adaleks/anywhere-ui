@@ -1328,13 +1328,29 @@
 
 .pt-mock-datepicker__presets button,
 .pt-mock-datepicker__grid button,
-.pt-mock-datepicker__time select {
+.pt-mock-datepicker__time-select {
   padding: 0.25rem 0.45rem;
   border: 1px solid var(--surface-border);
   border-radius: var(--borderRadius);
   background: var(--surface-a);
   color: var(--text-color);
   font-size: 0.78rem;
+}
+
+// the box of an any-dropdown
+.pt-mock-datepicker__time-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  i {
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-top: -0.15rem;
+    border-right: 2px solid var(--text-color-secondary);
+    border-bottom: 2px solid var(--text-color-secondary);
+    transform: rotate(45deg);
+  }
 }
 
 .pt-mock-datepicker__inline {

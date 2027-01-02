@@ -133,6 +133,8 @@ DatePicker uses `visible` and emits `visibleChange`:
 
 DatePicker supports single and range selection, min/max dates, disabled dates, locale and
 first-day-of-week settings.
+The time lists of DatePicker and the rows-per-page list of Paginator are `any-dropdown`s, so they
+follow the theme; `::part(timeSelect)` and `::part(rowsPerPageDropdown)` style their boxes.
 
 ### Listbox keyboard and ARIA
 
@@ -149,7 +151,7 @@ option through `aria-activedescendant`.
 | Arrow Down / Up in the filter | Move into the list                                             |
 
 Dropdown and MultiSelect render their options with it. A closed Dropdown still picks options with
-the arrows; MultiSelect opens with Arrow Down, Space or Enter and moves the focus into its filter or
+the arrows, Home, End and typed text; MultiSelect opens with Arrow Down, Space or Enter and moves the focus into its filter or
 list. Escape or Alt+Arrow Up closes either panel and returns the focus to the field; Enter or Space
 in a Dropdown list selects and closes. The active option carries the `any-listbox-item-focus` class
 and the `focused` state in the item's Pass Through context, so `unstyled` themes can draw it.
