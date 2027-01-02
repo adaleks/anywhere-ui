@@ -1,0 +1,262 @@
+// The row around the box of a form field (#431): an icon or a button inside the box and the
+// floating label, shared by every field (utils/form-field.tsx renders the markup).
+//
+// - .any-field-active: the row, a flex box around the control
+// - .any-field-control: the padded element with the text (an input, the value of a Dropdown)
+// - --any-field-end-inset: the room the field's own buttons take at the end of the box
+// - --any-field-end-padding: how much of it lies over the control, when that is not all of it
+//
+// Hooks for the page, never declared here so InputNumber hands them down to its InputText:
+// --anyFieldStartWidth and --anyFieldEndWidth, the room for the content of the two slots, and
+// --anyFieldLabelDuration and --anyFieldLabelEasing, the movement of the floating label.
+
+:host {
+  --any-field-slot-width: 2.5rem;
+  --any-field-start-width: var(--anyFieldStartWidth, var(--any-field-slot-width));
+  --any-field-end-width: var(--anyFieldEndWidth, var(--any-field-slot-width));
+}
+
+:host([data-any-device-mode="mobile"]) {
+  --any-field-slot-width: var(--anyTouchTarget, 2.75rem);
+}
+
+// without an icon and a floating label the row does not exist for the layout
+.any-field-row:not(.any-field-active) {
+  display: contents;
+}
+
+// A floated label only sets properties on the row; the label and the placeholder read them. Every
+// field carries this stylesheet, so each state is one short rule instead of one per element.
+@mixin any-field-floated {
+  --any-field-label-to: translate(var(--any-field-label-slide), var(--any-field-label-shift));
+  --any-field-label-size: scale(0.85);
+  --any-field-label-gap: 100%;
+  --any-field-label-in: var(--any-field-label-appear, none);
+  --any-field-placeholder-color: var(--inputPlaceholderTextColor);
+  --any-field-placeholder-visibility: visible;
+}
+
+:host(:not(.any-unstyled)) {
+  .any-field-static-label {
+    display: block;
+    margin-bottom: 0.375rem;
+  }
+
+  .any-field-active {
+    // the resting label (declared on every row: a filter field in the panel of a Dropdown must not
+    // inherit the state of the Dropdown)
+    --any-field-label-to: none;
+    --any-field-label-size: none;
+    --any-field-label-gap: 0;
+    --any-field-label-in: none;
+    --any-field-placeholder-color: transparent;
+    --any-field-placeholder-visibility: hidden;
+    --any-field-label-slide: 0px;
+    // a quick start and a soft stop
+    --any-field-label-motion: var(--anyFieldLabelDuration, var(--transitionDuration, 0.2s)) var(--anyFieldLabelEasing, cubic-bezier(0, 0, 0.2, 1));
+
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+  }
+
+  // The slots lie on the box: a negative margin takes back the room they have in the row.
+  .any-field-slot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    align-self: stretch;
+    justify-content: center;
+    box-sizing: border-box;
+    color: var(--inputIconColor, var(--text-color-secondary));
+    // an icon lets the click through to the field; a button takes it
+    pointer-events: none;
+  }
+
+  .any-field-slot-start {
+    width: var(--any-field-start-width);
+    margin-inline-end: calc(-1 * var(--any-field-start-width));
+  }
+
+  .any-field-slot-end {
+    width: var(--any-field-end-width);
+    margin-inline-start: calc(-1 * (var(--any-field-end-width) + var(--any-field-end-inset, 0px)));
+    margin-inline-end: var(--any-field-end-inset, 0px);
+  }
+
+  // (a repeated class wins over the padding the fields set for their own buttons)
+  .any-field-has-start .any-field-control.any-field-control.any-field-control.any-field-control {
+    padding-inline-start: var(--any-field-start-width);
+  }
+
+  .any-field-has-end .any-field-control.any-field-control.any-field-control.any-field-control {
+    padding-inline-end: calc(var(--any-field-end-width) + var(--any-field-end-padding, var(--any-field-end-inset, 0px)));
+  }
+
+  // The label's holder covers the box with the padding of the control, so the resting label is
+  // exactly where the text will be, whatever the theme's padding, and its height gives the
+  // distance to the top edge.
+  .any-field-label-holder {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--inputPadding);
+    border: 0 solid transparent;
+    border-width: var(--any-field-border-width, 1px);
+    // a resting label must not run under the field's own buttons
+    border-inline-end-width: max(var(--any-field-end-inset, 0px), 1px);
+    pointer-events: none;
+    transform: var(--any-field-label-to);
+    transition: transform var(--any-field-label-motion);
+  }
+
+  .any-field-has-start .any-field-label-holder {
+    padding-inline-start: var(--any-field-start-width);
+  }
+
+  .any-field-has-end .any-field-label-holder {
+    padding-inline-end: var(--any-field-end-width);
+  }
+
+  .any-field-label {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--inputPlaceholderTextColor);
+    font-size: var(--fontSize);
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    // scaled, not resized: the letters shrink in the same smooth movement as the holder
+    transform: var(--any-field-label-size);
+    transform-origin: left center;
+    animation: var(--any-field-label-in);
+    transition:
+      transform var(--any-field-label-motion),
+      color var(--anyFieldLabelDuration, var(--transitionDuration, 0.2s)) ease,
+      background-size var(--any-field-label-motion);
+
+    &:dir(rtl) {
+      transform-origin: right center;
+    }
+  }
+
+  // the placeholder would lie under the resting label
+  .any-field-float .any-field-control::placeholder,
+  .any-field-float .any-field-query::placeholder {
+    color: var(--any-field-placeholder-color);
+  }
+
+  .any-field-float .any-field-placeholder {
+    visibility: var(--any-field-placeholder-visibility);
+  }
+
+  .any-field-float-over {
+    --any-field-label-shift: calc(-50% - 0.85rem);
+  }
+
+  .any-field-float-on {
+    --any-field-label-shift: -50%;
+  }
+
+  .any-field-float-in {
+    --any-field-label-shift: calc(-50% + 0.85rem);
+  }
+
+  // Over and on the box, the label slides from behind the icon to the start of the box.
+  .any-field-has-start.any-field-float:not(.any-field-float-in) {
+    --any-field-label-slide: calc(0.75rem - var(--any-field-start-width));
+
+    &:dir(rtl) {
+      --any-field-label-slide: calc(var(--any-field-start-width) - 0.75rem);
+    }
+  }
+
+  // The focused field and the invalid one tint their label; some of the text color in the mix
+  // keeps it readable in every theme.
+  .any-field-float:focus-within .any-field-label {
+    color: color-mix(in srgb, var(--primaryColor) 70%, var(--any-text));
+  }
+
+  .any-field-float:is(.any-field-filled, .any-field-open, :focus-within):has(.any-invalid) .any-field-label {
+    color: color-mix(in srgb, var(--any-error, #e4677e) 60%, var(--any-text));
+  }
+
+  .any-field-float-in .any-field-control.any-field-control.any-field-control.any-field-control {
+    padding-top: 1.35rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .any-field-float-on .any-field-label {
+    margin-inline-start: -0.25rem;
+    padding-inline: 0.25rem;
+    // the gap in the border, which opens from its middle while the label arrives
+    background: linear-gradient(var(--inputBgColor), var(--inputBgColor)) center / var(--any-field-label-gap) 100% no-repeat;
+  }
+
+  .any-field-float:is(.any-field-filled, .any-field-open, :focus-within) {
+    @include any-field-floated;
+  }
+
+  // Rules of their own: a browser that does not know a selector drops the whole rule.
+  .any-field-float:has(:autofill) {
+    @include any-field-floated;
+  }
+
+  // Out of the box the label no longer has to stop before the buttons.
+  .any-field-float:not(.any-field-float-in):is(.any-field-filled, .any-field-open, :focus-within) .any-field-label-holder {
+    padding-inline-end: 0.75rem;
+    border-inline-end-width: 1px;
+  }
+}
+
+// A button in the field works as a button.
+::slotted(button),
+::slotted(a),
+::slotted(any-button),
+::slotted([role="button"]),
+::slotted([tabindex]) {
+  pointer-events: auto;
+}
+
+// Without the slide the label changes its place at once and fades in there.
+@mixin any-field-label-fades($duration) {
+  --any-field-label-appear: any-field-label-fade #{$duration} linear;
+
+  .any-field-label-holder {
+    transition: none;
+  }
+
+  .any-field-label {
+    transition: color #{$duration} linear;
+  }
+}
+
+:host(:not(.any-unstyled)) .any-field-animation-fade {
+  @include any-field-label-fades(var(--anyFieldLabelDuration, var(--transitionDuration, 0.2s)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(:not(.any-unstyled)) .any-field-float {
+    @include any-field-label-fades(0.12s);
+  }
+}
+
+:host(:not(.any-unstyled)) .any-field-float.any-field-animation-none {
+  --any-field-label-appear: none;
+
+  .any-field-label-holder,
+  .any-field-label {
+    transition: none;
+  }
+}
+
+@keyframes any-field-label-fade {
+  from {
+    opacity: 0;
+  }
+}

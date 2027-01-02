@@ -120,7 +120,9 @@ const name = ref("Ada");
         <AnyTabPanel header="Two">Second tab</AnyTabPanel>
       </AnyTabView>
       <AnyDatePicker :inline="true" placeholder="Date" />
-      <AnyDropdown :options="CITIES" value="RM" placeholder="City" />
+      <AnyDropdown :options="CITIES" value="RM" label="City" float-label="on">
+        <span slot="fieldStart">*</span>
+      </AnyDropdown>
       <AnyDataTable :columns="COLUMNS" :value="PEOPLE" />
       <AnyTreeTable :columns="FILE_COLUMNS" :value="FILES" :expanded-keys="['src']" />
     </section>

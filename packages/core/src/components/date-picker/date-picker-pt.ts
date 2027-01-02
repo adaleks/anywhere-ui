@@ -72,4 +72,10 @@ export interface AnyDatePickerPassThroughOptions extends PTOptions {
   sheetContent?: PTSection;
   /** Mobile: the sheet footer with the Today, Clear and Done actions. */
   sheetFooter?: PTSection;
+  /** The label of the field. */
+  label?: PTSection;
+  /** The holder of the `fieldStart` slot inside the box. */
+  fieldStart?: PTSection;
+  /** The holder of the `fieldEnd` slot inside the box. */
+  fieldEnd?: PTSection;
 }

@@ -111,12 +111,14 @@ describe("page changes", () => {
     // once 1.0.0 is released the 0.13.0 badges are gone and the removals are current
     document.querySelectorAll(".change-badge").forEach((badge) => badge.remove());
     decorateSidebar(document, "1.0.0");
-    expect(password.querySelector(".change-badge")).toBeNull();
+    // (a page may have a badge of a newer release by now)
+    const badgeVersions = () => Array.from(document.querySelectorAll<HTMLElement>(".change-badge")).map((badge) => badge.title);
+    expect(badgeVersions().filter((title) => title.includes("0.13.0"))).toEqual([]);
     expect(table.querySelector(".change-badge--breaking")?.textContent).toBe("Breaking (breaking in 1.0.0)");
     // one release later they are gone too
     document.querySelectorAll(".change-badge").forEach((badge) => badge.remove());
     decorateSidebar(document, "1.1.0");
-    expect(document.querySelectorAll(".change-badge")).toHaveLength(0);
+    expect(badgeVersions().filter((title) => /0\.13\.0|1\.0\.0/.test(title))).toEqual([]);
   });
 
   it("lists the changes of a page under its header", () => {
@@ -136,7 +138,7 @@ describe("page changes", () => {
     expect(removed).toContain("The old name of a CSS part was removed");
     // the removal links to the migration guide like the deprecation did
     expect(removed).toContain('href="/migration#parts"');
-    expect(pageChangesHtml("/input-text", "1.1.0")).toBe("");
+    expect(pageChangesHtml("/input-text", "1.1.0")).not.toMatch(/in (0\.13\.0|1\.0\.0)/);
     expect(pageChangesHtml("/tag", "0.12.0")).toBe("");
   });
 

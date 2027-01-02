@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T21:55:16",
+  "timestamp": "2027-01-02T00:51:22",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.7",
@@ -1137,6 +1137,26 @@
         {
           "name": "part",
           "text": "search - Mobile: the search input at the top of the full-screen search."
+        },
+        {
+          "name": "part",
+          "text": "label - The label of the field (`label`)."
+        },
+        {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
         }
       ],
       "usage": {},
@@ -1582,6 +1602,85 @@
           "setter": false
         },
         {
+          "name": "floatLabel",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
+          "complexType": {
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label",
+          "reflectToAttr": false,
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "header",
           "type": "string",
           "complexType": {
@@ -1707,6 +1806,35 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Label of the field: it names the field for screen readers and stands above it, or in it with\n`floatLabel`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -2383,7 +2511,16 @@
           "docs": "The transition effect for the input field, involving border color and box shadow, using the --transitionDuration variable."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        }
+      ],
       "parts": [
         {
           "name": "chip",
@@ -2402,12 +2539,24 @@
           "docs": "The empty results state."
         },
         {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
+        },
+        {
           "name": "helper",
           "docs": "Helper or error text."
         },
         {
           "name": "input",
           "docs": "The text input."
+        },
+        {
+          "name": "label",
+          "docs": "The label of the field (`label`)."
         },
         {
           "name": "loading",
@@ -11209,6 +11358,26 @@
           "text": "inline - Inline calendar wrapper."
         },
         {
+          "name": "part",
+          "text": "label - The label of the field (`label`)."
+        },
+        {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
+        },
+        {
           "name": "slot",
           "text": "footer - Custom content rendered at the bottom of the calendar panel, below the Today and\nClear actions."
         }
@@ -11569,6 +11738,85 @@
           "setter": false
         },
         {
+          "name": "floatLabel",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
+          "complexType": {
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label",
+          "reflectToAttr": false,
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "header",
           "type": "string",
           "complexType": {
@@ -11728,6 +11976,35 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Label of the field: it names the field for screen readers and stands above it, or in it with\n`floatLabel`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -12521,6 +12798,14 @@
       "styles": [],
       "slots": [
         {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        },
+        {
           "name": "footer",
           "docs": "Custom content rendered at the bottom of the calendar panel, below the Today and\nClear actions."
         }
@@ -12533,6 +12818,14 @@
         {
           "name": "day",
           "docs": "Day button."
+        },
+        {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
         },
         {
           "name": "footer",
@@ -12565,6 +12858,10 @@
         {
           "name": "input",
           "docs": "Text input."
+        },
+        {
+          "name": "label",
+          "docs": "The label of the field (`label`)."
         },
         {
           "name": "monthButton",
@@ -14934,6 +15231,26 @@
           "text": "ink - The ripple ink of an option (from the inner `any-listbox`)."
         },
         {
+          "name": "part",
+          "text": "fieldLabel - The label of the field (`label` is the part of the shown value)."
+        },
+        {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
+        },
+        {
           "name": "slot",
           "text": "item - Represents individual items in the dropdown list.\r\nUse this slot to customize the appearance of each item in the list."
         },
@@ -15314,6 +15631,85 @@
           "setter": false
         },
         {
+          "name": "floatLabel",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
+          "complexType": {
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label",
+          "reflectToAttr": false,
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\r\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\r\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\r\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\r\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "header",
           "type": "string",
           "complexType": {
@@ -15439,6 +15835,35 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Label of the field: it names the field for screen readers and stands above it, or in it with\r\n`floatLabel`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -16223,6 +16648,14 @@
       ],
       "slots": [
         {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        },
+        {
           "name": "item",
           "docs": "Represents individual items in the dropdown list.\r\nUse this slot to customize the appearance of each item in the list."
         },
@@ -16232,6 +16665,18 @@
         }
       ],
       "parts": [
+        {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldLabel",
+          "docs": "The label of the field (`label` is the part of the shown value)."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
+        },
         {
           "name": "ink",
           "docs": "The ripple ink of an option (from the inner `any-listbox`)."
@@ -16749,6 +17194,26 @@
         {
           "name": "part",
           "text": "helper - Helper or error text."
+        },
+        {
+          "name": "part",
+          "text": "label - The label of the field (`label`)."
+        },
+        {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
         }
       ],
       "usage": {},
@@ -16938,6 +17403,85 @@
           "setter": false
         },
         {
+          "name": "floatLabel",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
+          "complexType": {
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label",
+          "reflectToAttr": false,
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "helperText",
           "type": "string",
           "complexType": {
@@ -17011,6 +17555,35 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Label of the field: it names the field for screen readers and stands above it, or in it with\n`floatLabel`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -17541,8 +18114,25 @@
           "docs": "The transition effect for the input field, involving border color and box shadow, using the --transitionDuration variable."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        }
+      ],
       "parts": [
+        {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
+        },
         {
           "name": "helper",
           "docs": "Helper or error text."
@@ -17550,6 +18140,10 @@
         {
           "name": "input",
           "docs": "The masked input."
+        },
+        {
+          "name": "label",
+          "docs": "The label of the field (`label`)."
         },
         {
           "name": "root",
@@ -17599,6 +18193,22 @@
         {
           "name": "part",
           "text": "input - The input element of the inner `any-input-text` (forwarded)."
+        },
+        {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
         },
         {
           "name": "slot",
@@ -18019,16 +18629,16 @@
         },
         {
           "name": "floatLabel",
-          "type": "boolean",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
           "complexType": {
-            "original": "boolean",
-            "resolved": "boolean",
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
             "references": {}
           },
           "mutable": false,
           "attr": "float-label",
           "reflectToAttr": false,
-          "docs": "When enabled, the label will have floating effect on input text focus",
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\r\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\r\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
           "docsTags": [
             {
               "name": "default",
@@ -18038,7 +18648,57 @@
           "default": "false",
           "values": [
             {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\r\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\r\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
             }
           ],
           "optional": false,
@@ -19071,6 +19731,14 @@
           "docs": "Represents the content or elements to be placed after the numeric input.\r\nUse this slot to add any content or components after the input field."
         },
         {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        },
+        {
           "name": "start",
           "docs": "Represents the content or elements to be placed before the numeric input.\r\nUse this slot to add any content or components before the input field."
         }
@@ -19083,6 +19751,14 @@
         {
           "name": "downButton",
           "docs": "The decrement button wrapper."
+        },
+        {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
         },
         {
           "name": "input",
@@ -20653,6 +21329,22 @@
           "text": "inputHolder - The wrapper of the input and its start and end slots."
         },
         {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
+        },
+        {
           "name": "slot",
           "text": "iconLeft - Slot for an icon to be placed on the left side of the input."
         },
@@ -20874,16 +21566,16 @@
         },
         {
           "name": "floatLabel",
-          "type": "boolean",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
           "complexType": {
-            "original": "boolean",
-            "resolved": "boolean",
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
             "references": {}
           },
           "mutable": false,
           "attr": "float-label",
           "reflectToAttr": false,
-          "docs": "When enabled, the label will have floating effect on input text focus",
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\r\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\r\nabout 1.25rem there, `on` on its top border and `in` inside a taller box. A variant by name and\r\nthe `fieldStart` and `fieldEnd` slots make the field fill the width of the element; `true` keeps\r\nthe width of the native input.",
           "docsTags": [
             {
               "name": "default",
@@ -20893,7 +21585,57 @@
           "default": "false",
           "values": [
             {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\r\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\r\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
             }
           ],
           "optional": false,
@@ -21609,6 +22351,14 @@
           "docs": "Slot for content to be placed at the end of the input."
         },
         {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        },
+        {
           "name": "iconLeft",
           "docs": "Slot for an icon to be placed on the left side of the input."
         },
@@ -21622,6 +22372,14 @@
         }
       ],
       "parts": [
+        {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
+        },
         {
           "name": "iconLeft",
           "docs": "The left icon wrapper."
@@ -21915,16 +22673,16 @@
         },
         {
           "name": "floatLabel",
-          "type": "boolean",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
           "complexType": {
-            "original": "boolean",
-            "resolved": "boolean",
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
             "references": {}
           },
           "mutable": false,
           "attr": "float-label",
           "reflectToAttr": false,
-          "docs": "When enabled, the label will have floating effect on input text focus",
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\r\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\r\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
           "docsTags": [
             {
               "name": "default",
@@ -21934,7 +22692,57 @@
           "default": "false",
           "values": [
             {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\r\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\r\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
             }
           ],
           "optional": false,
@@ -25684,6 +26492,26 @@
         {
           "name": "part",
           "text": "panel - Overlay panel."
+        },
+        {
+          "name": "part",
+          "text": "fieldLabel - The label of the field (`label` is the part of the shown value)."
+        },
+        {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
         }
       ],
       "usage": {},
@@ -26116,6 +26944,85 @@
           "setter": false
         },
         {
+          "name": "floatLabel",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
+          "complexType": {
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label",
+          "reflectToAttr": false,
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\r\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\r\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\r\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\r\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "group",
           "type": "boolean",
           "complexType": {
@@ -26270,6 +27177,35 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Label of the field: it names the field for screen readers and stands above it, or in it with\r\n`floatLabel`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -27107,6 +28043,14 @@
       ],
       "slots": [
         {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        },
+        {
           "name": "item",
           "docs": "Custom content for an option row in the list."
         },
@@ -27119,6 +28063,18 @@
         {
           "name": "chip",
           "docs": "The root of each selected value's chip (`any-chip`) in the chip display."
+        },
+        {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldLabel",
+          "docs": "The label of the field (`label` is the part of the shown value)."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
         },
         {
           "name": "ink",
@@ -29235,6 +30191,26 @@
           "text": "helper - Helper or error text."
         },
         {
+          "name": "part",
+          "text": "label - The label of the field (`label`)."
+        },
+        {
+          "name": "part",
+          "text": "fieldStart - The holder of the `fieldStart` slot inside the box."
+        },
+        {
+          "name": "part",
+          "text": "fieldEnd - The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "slot",
+          "text": "fieldStart - An icon or a button inside the box, before the text."
+        },
+        {
+          "name": "slot",
+          "text": "fieldEnd - An icon or a button inside the box, after the text."
+        },
+        {
           "name": "slot",
           "text": "footer - Content under the strength meter, such as a list of requirements."
         }
@@ -29426,6 +30402,85 @@
           "setter": false
         },
         {
+          "name": "floatLabel",
+          "type": "\"in\" | \"on\" | \"over\" | boolean",
+          "complexType": {
+            "original": "boolean | \"over\" | \"in\" | \"on\"",
+            "resolved": "\"in\" | \"on\" | \"over\" | boolean",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label",
+          "reflectToAttr": false,
+          "docs": "Floats the label: it lies in the empty field like a placeholder and moves out of the way on\nfocus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave\nabout 1.25rem there, `on` on its top border and `in` inside a taller box.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "false"
+            }
+          ],
+          "default": "false",
+          "values": [
+            {
+              "value": "in",
+              "type": "string"
+            },
+            {
+              "value": "on",
+              "type": "string"
+            },
+            {
+              "value": "over",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "floatLabelAnimation",
+          "type": "\"fade\" | \"none\" | \"slide\"",
+          "complexType": {
+            "original": "\"slide\" | \"fade\" | \"none\"",
+            "resolved": "\"fade\" | \"none\" | \"slide\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "float-label-animation",
+          "reflectToAttr": false,
+          "docs": "How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.\nWith reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`\nset the duration and the easing.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "\"slide\""
+            }
+          ],
+          "default": "\"slide\"",
+          "values": [
+            {
+              "value": "fade",
+              "type": "string"
+            },
+            {
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "value": "slide",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "helperText",
           "type": "string",
           "complexType": {
@@ -29528,6 +30583,35 @@
           "values": [
             {
               "type": "boolean"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "label",
+          "reflectToAttr": false,
+          "docs": "Label of the field: it names the field for screen readers and stands above it, or in it with\n`floatLabel`.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "null"
+            }
+          ],
+          "default": "null",
+          "values": [
+            {
+              "type": "string"
             }
           ],
           "optional": false,
@@ -30222,11 +31306,27 @@
       ],
       "slots": [
         {
+          "name": "fieldEnd",
+          "docs": "An icon or a button inside the box, after the text."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "An icon or a button inside the box, before the text."
+        },
+        {
           "name": "footer",
           "docs": "Content under the strength meter, such as a list of requirements."
         }
       ],
       "parts": [
+        {
+          "name": "fieldEnd",
+          "docs": "The holder of the `fieldEnd` slot inside the box."
+        },
+        {
+          "name": "fieldStart",
+          "docs": "The holder of the `fieldStart` slot inside the box."
+        },
         {
           "name": "helper",
           "docs": "Helper or error text."
@@ -30238,6 +31338,10 @@
         {
           "name": "input",
           "docs": "The password input."
+        },
+        {
+          "name": "label",
+          "docs": "The label of the field (`label`)."
         },
         {
           "name": "meter",
@@ -50700,6 +51804,73 @@
       "dependencyGraph": {}
     },
     {
+      "filePath": "src/components/app-showcase/pages/form-field-demo/form-field-demo.tsx",
+      "encapsulation": "scoped",
+      "tag": "form-field-demo",
+      "readme": "# form-field-demo\n\n\n",
+      "docs": "The floating label and the icons inside the box, on the page of every form field (#431).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "textId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-id",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "textTitle",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "text-title",
+          "reflectToAttr": false,
+          "docs": "",
+          "docsTags": [],
+          "values": [
+            {
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [],
+      "dependencies": [],
+      "dependencyGraph": {}
+    },
+    {
       "filePath": "src/components/app-showcase/pages/form-validation-demo/form-validation-demo.tsx",
       "encapsulation": "scoped",
       "tag": "form-validation-demo",
@@ -51039,73 +52210,6 @@
       "encapsulation": "scoped",
       "tag": "input-number-disabled",
       "readme": "# input-number-disabled\n\n\n",
-      "docs": "",
-      "docsTags": [],
-      "usage": {},
-      "props": [
-        {
-          "name": "textId",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "text-id",
-          "reflectToAttr": false,
-          "docs": "",
-          "docsTags": [],
-          "values": [
-            {
-              "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "textTitle",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "text-title",
-          "reflectToAttr": false,
-          "docs": "",
-          "docsTags": [],
-          "values": [
-            {
-              "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        }
-      ],
-      "methods": [],
-      "events": [],
-      "listeners": [],
-      "styles": [],
-      "slots": [],
-      "parts": [],
-      "states": [],
-      "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
-    },
-    {
-      "filePath": "src/components/app-showcase/pages/input-number/input-number-float-label/input-number-float-label.tsx",
-      "encapsulation": "scoped",
-      "tag": "input-number-float-label",
-      "readme": "# input-number-float-label\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -52040,73 +53144,6 @@
       "dependencyGraph": {}
     },
     {
-      "filePath": "src/components/app-showcase/pages/input-text/input-text-float-label/input-text-float-label.tsx",
-      "encapsulation": "scoped",
-      "tag": "input-text-float-label",
-      "readme": "# input-text-float-label\n\n\n",
-      "docs": "",
-      "docsTags": [],
-      "usage": {},
-      "props": [
-        {
-          "name": "textId",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "text-id",
-          "reflectToAttr": false,
-          "docs": "",
-          "docsTags": [],
-          "values": [
-            {
-              "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "textTitle",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "text-title",
-          "reflectToAttr": false,
-          "docs": "",
-          "docsTags": [],
-          "values": [
-            {
-              "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        }
-      ],
-      "methods": [],
-      "events": [],
-      "listeners": [],
-      "styles": [],
-      "slots": [],
-      "parts": [],
-      "states": [],
-      "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
-    },
-    {
       "filePath": "src/components/app-showcase/pages/input-text/input-text-icons/input-text-icons.tsx",
       "encapsulation": "scoped",
       "tag": "input-text-icons",
@@ -52379,73 +53416,6 @@
       "encapsulation": "scoped",
       "tag": "input-textarea-disabled",
       "readme": "# input-textarea-disabled\n\n\n",
-      "docs": "",
-      "docsTags": [],
-      "usage": {},
-      "props": [
-        {
-          "name": "textId",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "text-id",
-          "reflectToAttr": false,
-          "docs": "",
-          "docsTags": [],
-          "values": [
-            {
-              "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "textTitle",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "text-title",
-          "reflectToAttr": false,
-          "docs": "",
-          "docsTags": [],
-          "values": [
-            {
-              "type": "string"
-            }
-          ],
-          "optional": false,
-          "required": false,
-          "getter": false,
-          "setter": false
-        }
-      ],
-      "methods": [],
-      "events": [],
-      "listeners": [],
-      "styles": [],
-      "slots": [],
-      "parts": [],
-      "states": [],
-      "dependents": [],
-      "dependencies": [],
-      "dependencyGraph": {}
-    },
-    {
-      "filePath": "src/components/app-showcase/pages/input-textarea/input-textarea-float-label/input-textarea-float-label.tsx",
-      "encapsulation": "scoped",
-      "tag": "input-textarea-float-label",
-      "readme": "# input-textarea-float-label\n\n\n",
       "docs": "",
       "docsTags": [],
       "usage": {},
@@ -58516,7 +59486,7 @@
       "path": "src/components/divider/divider-pt.ts"
     },
     "src/components/dropdown/dropdown-pt.ts::AnyDropdownPassThroughOptions": {
-      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n}",
+      "declaration": "export interface AnyDropdownPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected value label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the dropdown. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter and options). */\n  sheetContent?: PTSection;\n  /** The label of the field (`label` is the shown value). */\n  fieldLabel?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the dropdown.",
       "path": "src/components/dropdown/dropdown-pt.ts"
     },
@@ -58531,7 +59501,7 @@
       "path": "src/components/dropdown/dropdown.tsx"
     },
     "src/components/input-mask/input-mask-pt.ts::AnyInputMaskPassThroughOptions": {
-      "declaration": "export interface AnyInputMaskPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The masked input. */\n  input?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "declaration": "export interface AnyInputMaskPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The masked input. */\n  input?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** The label of the field. */\n  label?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the masked input.",
       "path": "src/components/input-mask/input-mask-pt.ts"
     },
@@ -58541,7 +59511,7 @@
       "path": "src/components/input-mask/input-mask.tsx"
     },
     "src/components/input-number/input-number-pt.ts::AnyInputNumberPassThroughOptions": {
-      "declaration": "export interface AnyInputNumberPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The stacked button group. */\n  buttonGroup?: PTSection;\n  /** The increment button wrapper. */\n  upButton?: PTSection;\n  /** The decrement button wrapper. */\n  downButton?: PTSection;\n}",
+      "declaration": "export interface AnyInputNumberPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The stacked button group. */\n  buttonGroup?: PTSection;\n  /** The increment button wrapper. */\n  upButton?: PTSection;\n  /** The decrement button wrapper. */\n  downButton?: PTSection;\n  /** The label (of the inner `any-input-text`). */\n  label?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the input number.",
       "path": "src/components/input-number/input-number-pt.ts"
     },
@@ -58606,7 +59576,7 @@
       "path": "src/components/message/message.tsx"
     },
     "src/components/multiselect/multiselect-pt.ts::AnyMultiselectPassThroughOptions": {
-      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
+      "declaration": "export interface AnyMultiselectPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The selected values label. */\n  label?: PTSection;\n  /** The trigger container. */\n  trigger?: PTSection;\n  /** The overlay panel. */\n  panel?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the multiselect. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the options. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (filter, select all and options). */\n  sheetContent?: PTSection;\n  /** Mobile: footer with the Done button. */\n  sheetFooter?: PTSection;\n  /** The label of the field (`label` is the shown value). */\n  fieldLabel?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the multiselect.",
       "path": "src/components/multiselect/multiselect-pt.ts"
     },
@@ -58761,7 +59731,7 @@
       "path": "src/components/accordion/accordion-pt.ts"
     },
     "src/components/autocomplete/autocomplete-pt.ts::AnyAutocompletePassThroughOptions": {
-      "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** Multiple selection: the field box with the chips and the input. */\n  container?: PTSection;\n  /** Multiple selection: the chip of a chosen option (in the field and the mobile search). */\n  chip?: PTSection;\n  /** The button that shows the suggestions without typing (`dropdown`). */\n  dropdownButton?: PTSection;\n  /** Mobile: the search input at the top of the full-screen search. */\n  search?: PTSection;\n  /** Mobile, multiple selection: the chosen chips above the suggestions. */\n  searchChips?: PTSection;\n  /** Mobile: the full-screen search surface (forwarded to `any-overlay`). */\n  sheet?: PTSection;\n  /** Mobile: the header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable content with the search input and the suggestions. */\n  sheetContent?: PTSection;\n  /** Mobile, multiple selection: the footer with the Done button. */\n  sheetFooter?: PTSection;\n}",
+      "declaration": "export interface AnyAutocompletePassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The suggestions overlay panel. */\n  panel?: PTSection;\n  /** The loading state. */\n  loading?: PTSection;\n  /** The empty results state. */\n  empty?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** Multiple selection: the field box with the chips and the input. */\n  container?: PTSection;\n  /** Multiple selection: the chip of a chosen option (in the field and the mobile search). */\n  chip?: PTSection;\n  /** The button that shows the suggestions without typing (`dropdown`). */\n  dropdownButton?: PTSection;\n  /** Mobile: the search input at the top of the full-screen search. */\n  search?: PTSection;\n  /** Mobile, multiple selection: the chosen chips above the suggestions. */\n  searchChips?: PTSection;\n  /** Mobile: the full-screen search surface (forwarded to `any-overlay`). */\n  sheet?: PTSection;\n  /** Mobile: the header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: the scrollable content with the search input and the suggestions. */\n  sheetContent?: PTSection;\n  /** Mobile, multiple selection: the footer with the Done button. */\n  sheetFooter?: PTSection;\n  /** The label of the field. */\n  label?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the autocomplete.",
       "path": "src/components/autocomplete/autocomplete-pt.ts"
     },
@@ -58816,7 +59786,7 @@
       "path": "src/components/date-picker/date-picker-types.ts"
     },
     "src/components/date-picker/date-picker-pt.ts::AnyDatePickerPassThroughOptions": {
-      "declaration": "export interface AnyDatePickerPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** The inline calendar wrapper. */\n  inline?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The calendar panel. */\n  panel?: PTSection;\n  /** The container of the month calendars. */\n  groups?: PTSection;\n  /** One month: its header and day grid. */\n  group?: PTSection;\n  /** The panel header. */\n  header?: PTSection;\n  /** The month/year title. */\n  title?: PTSection;\n  /** Previous/next navigation buttons. */\n  navButton?: PTSection;\n  /** The calendar table. */\n  table?: PTSection;\n  /** A weekday label. */\n  weekday?: PTSection;\n  /** The week number column header. */\n  weekHeader?: PTSection;\n  /** A week number cell. */\n  weekNumber?: PTSection;\n  /** A day cell. */\n  day?: PTSection;\n  /** A selected day. */\n  daySelected?: PTSection;\n  /** A day inside the selected range. */\n  dayRange?: PTSection;\n  /** The footer with today/clear actions (in mobile mode, the actions pinned below the sheet). */\n  footer?: PTSection;\n  /** The today button. */\n  todayButton?: PTSection;\n  /** The clear button. */\n  clearButton?: PTSection;\n  /** The container of the custom footer slot. */\n  footerContent?: PTSection;\n  /** Quick preset container. */\n  presets?: PTSection;\n  /** A quick preset button. */\n  presetButton?: PTSection;\n  /** The time controls container. */\n  time?: PTSection;\n  /** An hour or minute select. */\n  timeSelect?: PTSection;\n  /** A month picker option. */\n  monthButton?: PTSection;\n  /** A year picker option. */\n  yearButton?: PTSection;\n  /** The helper or error message. */\n  helper?: PTSection;\n  /** Mobile: the Done button pinned below the sheet; it closes the calendar. */\n  doneButton?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the calendar. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the calendar. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (presets, calendar and time). */\n  sheetContent?: PTSection;\n  /** Mobile: the sheet footer with the Today, Clear and Done actions. */\n  sheetFooter?: PTSection;\n}",
+      "declaration": "export interface AnyDatePickerPassThroughOptions extends PTOptions {\n  /** The component host. */\n  root?: PTSection;\n  /** The inline calendar wrapper. */\n  inline?: PTSection;\n  /** The text input. */\n  input?: PTSection;\n  /** The calendar panel. */\n  panel?: PTSection;\n  /** The container of the month calendars. */\n  groups?: PTSection;\n  /** One month: its header and day grid. */\n  group?: PTSection;\n  /** The panel header. */\n  header?: PTSection;\n  /** The month/year title. */\n  title?: PTSection;\n  /** Previous/next navigation buttons. */\n  navButton?: PTSection;\n  /** The calendar table. */\n  table?: PTSection;\n  /** A weekday label. */\n  weekday?: PTSection;\n  /** The week number column header. */\n  weekHeader?: PTSection;\n  /** A week number cell. */\n  weekNumber?: PTSection;\n  /** A day cell. */\n  day?: PTSection;\n  /** A selected day. */\n  daySelected?: PTSection;\n  /** A day inside the selected range. */\n  dayRange?: PTSection;\n  /** The footer with today/clear actions (in mobile mode, the actions pinned below the sheet). */\n  footer?: PTSection;\n  /** The today button. */\n  todayButton?: PTSection;\n  /** The clear button. */\n  clearButton?: PTSection;\n  /** The container of the custom footer slot. */\n  footerContent?: PTSection;\n  /** Quick preset container. */\n  presets?: PTSection;\n  /** A quick preset button. */\n  presetButton?: PTSection;\n  /** The time controls container. */\n  time?: PTSection;\n  /** An hour or minute select. */\n  timeSelect?: PTSection;\n  /** A month picker option. */\n  monthButton?: PTSection;\n  /** A year picker option. */\n  yearButton?: PTSection;\n  /** The helper or error message. */\n  helper?: PTSection;\n  /** Mobile: the Done button pinned below the sheet; it closes the calendar. */\n  doneButton?: PTSection;\n  /** Mobile: dimmed layer behind the sheet; tapping it closes the calendar. */\n  backdrop?: PTSection;\n  /** Mobile: the bottom sheet that holds the calendar. */\n  sheet?: PTSection;\n  /** Mobile: drag handle; drag it up to expand the sheet, down to shrink or close it. */\n  sheetHandle?: PTSection;\n  /** Mobile: sheet header with the title and the close button. */\n  sheetHeader?: PTSection;\n  /** Mobile: scrollable content of the sheet (presets, calendar and time). */\n  sheetContent?: PTSection;\n  /** Mobile: the sheet footer with the Today, Clear and Done actions. */\n  sheetFooter?: PTSection;\n  /** The label of the field. */\n  label?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the date picker.",
       "path": "src/components/date-picker/date-picker-pt.ts"
     },
@@ -58836,7 +59806,7 @@
       "path": "src/components/fieldset/fieldset-pt.ts"
     },
     "src/components/input-text/input-text-pt.ts::AnyInputTextPassThroughOptions": {
-      "declaration": "export interface AnyInputTextPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The wrapper around the input and label. */\n  wrapper?: PTSection;\n  /** The label. */\n  label?: PTSection;\n  /** The native input. */\n  input?: PTSection;\n  /** The left icon wrapper. */\n  iconLeft?: PTSection;\n  /** The right icon wrapper. */\n  iconRight?: PTSection;\n}",
+      "declaration": "export interface AnyInputTextPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The wrapper around the input and label. */\n  wrapper?: PTSection;\n  /** The label. */\n  label?: PTSection;\n  /** The native input. */\n  input?: PTSection;\n  /** The left icon wrapper. */\n  iconLeft?: PTSection;\n  /** The right icon wrapper. */\n  iconRight?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the input text.",
       "path": "src/components/input-text/input-text-pt.ts"
     },
@@ -58866,7 +59836,7 @@
       "path": "src/components/panel/panel-pt.ts"
     },
     "src/components/password/password-pt.ts::AnyPasswordPassThroughOptions": {
-      "declaration": "export interface AnyPasswordPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The password input. */\n  input?: PTSection;\n  /** The show/hide button in the field (`toggleMask`). */\n  toggle?: PTSection;\n  /** The strength feedback: a floating panel, inline under the field in mobile mode (`feedback`). */\n  panel?: PTSection;\n  /** The track of the strength meter. */\n  meter?: PTSection;\n  /** The filled part of the meter, sized and colored by the strength. */\n  meterLabel?: PTSection;\n  /** The strength text (the prompt before anything is typed), announced politely. */\n  info?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n}",
+      "declaration": "export interface AnyPasswordPassThroughOptions extends PTOptions {\n  /** The component root. */\n  root?: PTSection;\n  /** The password input. */\n  input?: PTSection;\n  /** The show/hide button in the field (`toggleMask`). */\n  toggle?: PTSection;\n  /** The strength feedback: a floating panel, inline under the field in mobile mode (`feedback`). */\n  panel?: PTSection;\n  /** The track of the strength meter. */\n  meter?: PTSection;\n  /** The filled part of the meter, sized and colored by the strength. */\n  meterLabel?: PTSection;\n  /** The strength text (the prompt before anything is typed), announced politely. */\n  info?: PTSection;\n  /** Helper or error text. */\n  helper?: PTSection;\n  /** The label of the field. */\n  label?: PTSection;\n  /** The holder of the `fieldStart` slot inside the box. */\n  fieldStart?: PTSection;\n  /** The holder of the `fieldEnd` slot inside the box. */\n  fieldEnd?: PTSection;\n}",
       "docstring": "Pass Through options for the password.",
       "path": "src/components/password/password-pt.ts"
     },

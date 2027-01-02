@@ -160,7 +160,7 @@ const FILES = [{ key: "src", data: { name: "src" }, children: [{ key: "app", dat
           <any-tab-panel header="Two">Second tab</any-tab-panel>
         </any-tab-view>
         <any-date-picker [inline]="true" placeholder="Date"></any-date-picker>
-        <any-dropdown [options]="cities" value="RM" placeholder="City"></any-dropdown>
+        <any-dropdown [options]="cities" value="RM" label="City" floatLabel="on"><span slot="fieldStart">*</span></any-dropdown>
         <any-data-table [columns]="columns" [value]="people"></any-data-table>
         <any-tree-table [columns]="fileColumns" [value]="files" [expandedKeys]="['src']"></any-tree-table>
       </section>

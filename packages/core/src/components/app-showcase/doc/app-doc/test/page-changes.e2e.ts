@@ -79,15 +79,17 @@ test.describe("page changes", () => {
     await page.goto("/input-text");
     const changes = page.locator(".doc-intro .page-changes");
     // newest version first: the removals of 1.0.0 (#386), then what 0.13.0 changed
-    await expect(changes.locator(".page-changes__title")).toHaveText([
+    // (the page may have changes of later releases above them)
+    await expect(changes.locator(".page-changes__title").filter({ hasText: /in (1\.0|0\.13)\.0/ })).toHaveText([
       /Coming in 1\.0\.0\s*Upcoming/,
       /Coming in 0\.13\.0\s*Upcoming/,
     ]);
-    const removals = changes.locator(".page-changes__version").first().locator(".page-changes__item");
+    const versionOf = (name: string) => changes.locator(".page-changes__version", { has: page.locator(".page-changes__title", { hasText: name }) });
+    const removals = versionOf("in 1.0.0").locator(".page-changes__item");
     await expect(removals.first().locator(".change-badge--breaking")).toBeVisible();
     await expect(removals.first().locator('a[href$="/issues/386"]')).toBeVisible();
     await expect(removals.first().locator(".page-changes__guide")).toHaveAttribute("href", /\/migration#/);
-    const items = changes.locator(".page-changes__version").nth(1).locator(".page-changes__item");
+    const items = versionOf("in 0.13.0").locator(".page-changes__item");
     // the update first, then the deprecations with their renames
     await expect(items.first().locator(".change-badge--updated")).toBeVisible();
     await expect(items.first()).toContainText("shadow DOM");
@@ -107,7 +109,8 @@ test.describe("page changes", () => {
   test("once released, the list says what changed and is no longer upcoming", async ({ page }) => {
     await pinReleasedVersion(page, "0.13.1");
     await page.goto("/password");
-    const title = page.locator(".page-changes__title");
+    // (a later release may have changes of its own on the page)
+    const title = page.locator(".page-changes__title", { hasText: "in 0.13.0" });
     await expect(title).toHaveText(/What's changed in 0\.13\.0/);
     await expect(title.locator(".page-changes__upcoming")).toHaveCount(0);
     await expect(sidebarLink(page, "password")).toHaveAccessibleName("Password (new in 0.13.0)");

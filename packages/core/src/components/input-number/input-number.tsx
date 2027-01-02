@@ -26,6 +26,7 @@ import {
 } from "../../utils/device-mode";
 import { FalseAttributes } from "../../utils/false-attributes";
 import { containComponentEvents } from "../../utils/events";
+import { emptyFieldSlots, FIELD_SLOTS, FieldSlots, FieldSlotsController } from "../../utils/form-field";
 import { externalLabelText, setFormValidity, setFormValue } from "../../utils/helpers";
 import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 
@@ -58,6 +59,10 @@ export interface InputNumberChangeEvent {
  * @part label - The label (of the inner `any-input-text`, forwarded).
  * @part inputHolder - The wrapper of the input and the spinner buttons (forwarded).
  * @part input - The input element of the inner `any-input-text` (forwarded).
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  * @slot start - Represents the content or elements to be placed before the numeric input.
  *   Use this slot to add any content or components before the input field.
  * @slot end - Represents the content or elements to be placed after the numeric input.
@@ -101,9 +106,18 @@ export class InputNumber {
   @Prop() inputId: string = `any-input-number-${inputIds++}`;
 
   /**
-   * When enabled, the label will have floating effect on input text focus
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
    */
-  @Prop() floatLabel: boolean = false;
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /**
    * Style class of the component.
@@ -321,6 +335,14 @@ export class InputNumber {
    */
   @Prop() deviceMode?: DeviceMode;
 
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
+
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
   /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
@@ -524,11 +546,13 @@ export class InputNumber {
   connectedCallback() {
     this.falseAttributes.connect();
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.falseAttributes.disconnect();
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
     this.input?.removeEventListener("input", this.onUserInput, false);
     this.input?.removeEventListener("keydown", this.onInputKeyDown, false);
     this.input?.removeEventListener("keypress", this.onInputKeyPress, false);
@@ -1668,6 +1692,8 @@ export class InputNumber {
     const downButtonPT = splitPT(
       getPT("input-number", "downButton", this.pt, ptContext, globalPT)
     );
+    // sections of the inner any-input-text
+    const section = (name: string) => getPT("input-number", name, this.pt, ptContext, globalPT);
     const startButtonPT =
       this.buttonLayout === "vertical" ? upButtonPT : downButtonPT;
     const endButtonPT =
@@ -1706,12 +1732,18 @@ export class InputNumber {
             )}
           >
             <any-input-text
-              exportparts="wrapper, label, inputHolder, input"
+              exportparts="wrapper, label, inputHolder, input, fieldStart, fieldEnd"
               // The inner field's valueChange carries the raw text; only the
               // number's own valueChange may reach listeners of this element.
               onValueChange={(event: Event) => event.stopPropagation()}
               unstyled={this.unstyled}
               floatLabel={this.floatLabel}
+              floatLabelAnimation={this.floatLabelAnimation}
+              pt={{
+                label: section("label"),
+                fieldStart: section("fieldStart"),
+                fieldEnd: section("fieldEnd"),
+              }}
               inputStyle={this.inputStyle}
               label={this.label}
               inputId={this.inputId}
@@ -1745,6 +1777,15 @@ export class InputNumber {
                   : "")
               }
             >
+              {/* the page's icons go into the box of the inner field */}
+              {FIELD_SLOTS.map(
+                (name) =>
+                  this.fieldSlots[name] && (
+                    <span key={name} slot={name} class="any-inputnumber-field-slot">
+                      <slot name={name} />
+                    </span>
+                  )
+              )}
               {this.showButtons && this.buttonLayout === "stacked" && (
                 <span
                   {...buttonGroupPT.attrs}

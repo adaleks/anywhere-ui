@@ -251,6 +251,17 @@ application-shell components added in 0.7.0.
 | Mobile | the field (`aria-haspopup="dialog"`) opens a full-screen search (`dialog`, named by `header`) whose input takes the focus; with `multiple` the chips stay above the suggestions, a pick does not close the search, Done (`doneLabel`) does, and the focus returns to the field |
 | Disabled | `disabled` and `readonly` block opening, choosing, the clear button, the dropdown button and removing chips |
 
+## Labels and icons of form fields
+
+InputText, InputNumber, InputTextarea, Password, InputMask, AutoComplete, DatePicker, Dropdown and
+MultiSelect share one label and one pair of slots inside the box.
+
+| Aspect | Contract |
+| --- | --- |
+| Label | `label` renders a native `<label>` in the field's own shadow root that names its control, floating or not (the Dropdown's `combobox` by `aria-labelledby`); it replaces the placeholder as the accessible name, and a DatePicker's `ariaLabel` still wins when the page sets it. A click on a label above the field focuses the field and opens nothing |
+| Floating label | `floatLabel` only moves the label: it stays the same element with the same text. It rests in the empty field and hides the placeholder, and leaves on focus, with a value, with an open panel and for the browser's autofill; under `prefers-reduced-motion` it fades in at its new place instead of sliding, and `floatLabelAnimation="none"` moves it at once |
+| Icons | content of `fieldStart` and `fieldEnd` lets a click through to the field, so mark a decorative icon `aria-hidden="true"`; a `button`, `a`, `any-button`, `role="button"` or element with `tabindex` keeps its click and its Tab stop and needs a name of its own |
+
 ## Password
 
 | Aspect | Contract |

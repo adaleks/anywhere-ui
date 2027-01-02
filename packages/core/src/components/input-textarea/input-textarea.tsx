@@ -19,6 +19,7 @@ import {
   setFormValidity,
   setFormValue,
 } from "../../utils/helpers";
+import { fieldClasses, floatLabelVariant, renderFloatLabel } from "../../utils/form-field";
 import { AnywhereStyle, applyShadowStyles } from "../../utils/styles";
 import { TextareaChangeEventDetail } from "./input-textarea-interface";
 import { config } from "../../global/config";
@@ -123,9 +124,18 @@ export class InputTextarea {
   @Prop() spellcheck = false;
 
   /**
-   * When enabled, the label will have floating effect on input text focus
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
    */
-  @Prop() floatLabel: boolean = false;
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /**
    * The visible width of the text control, in average character widths. If it is specified, it must be a positive integer.
@@ -407,13 +417,13 @@ export class InputTextarea {
             {...wrapperPT.attrs}
             part={classNames("wrapper", wrapperPT.part)}
             class={classNames(
-              this.floatLabel && "any-float-label",
+              fieldClasses({ label: this.label, floatLabel: this.floatLabel, animation: this.floatLabelAnimation, filled: !!this.value }),
               this.inputWrapperClass,
               wrapperPT.class
             )}
             style={wrapperPT.style}
           >
-            {this.label && !this.floatLabel && (
+            {this.label && !floatLabelVariant(this.floatLabel) && (
               <label
                 {...labelPT.attrs}
                 part={classNames("label", labelPT.part)}
@@ -424,11 +434,12 @@ export class InputTextarea {
                 {this.label}
               </label>
             )}
+            {renderFloatLabel({ label: this.label, floatLabel: this.floatLabel, id: labelId, htmlFor: this.inputId, pt: labelPT })}
             <textarea
               {...textareaPT.attrs}
               part={classNames("textarea", textareaPT.part)}
               class={classNames(
-                "any-inputtextarea any-inputtext any-component any-corner-all",
+                "any-inputtextarea any-inputtext any-component any-corner-all any-field-control",
                 this.autoResize && "any-inputtextarea-resizable",
                 this.value && "any-filled",
                 this.invalid && "any-invalid",
@@ -465,17 +476,6 @@ export class InputTextarea {
             >
               {this.value}
             </textarea>
-            {this.label && this.floatLabel && (
-              <label
-                {...labelPT.attrs}
-                part={classNames("label", labelPT.part)}
-                class={labelPT.class}
-                style={labelPT.style}
-                htmlFor={this.inputId}
-              >
-                {this.label}
-              </label>
-            )}
           </div>
           {this.helperText && (
             <small

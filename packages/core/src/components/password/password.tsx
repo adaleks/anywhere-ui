@@ -23,6 +23,15 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import {
+  emptyFieldSlots,
+  fieldClasses,
+  FieldSlots,
+  FieldSlotsController,
+  renderFieldSlot,
+  renderFloatLabel,
+  renderStaticLabel,
+} from "../../utils/form-field";
 
 /** How strong the typed password is (`none` while the field is empty). */
 export type PasswordStrength = "none" | "weak" | "medium" | "strong";
@@ -59,6 +68,11 @@ let passwordIds = 0;
  * @part meterLabel - The filled part of the meter, sized and colored by the strength.
  * @part info - The strength text (the prompt before anything is typed).
  * @part helper - Helper or error text.
+ * @part label - The label of the field (`label`).
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  * @slot footer - Content under the strength meter, such as a list of requirements.
  */
 @Component({
@@ -83,6 +97,26 @@ export class AnyPassword {
 
   /** Name of the form field the password is submitted under. */
   @Prop() name: string = this.inputId;
+
+  /**
+   * Label of the field: it names the field for screen readers and stands above it, or in it with
+   * `floatLabel`.
+   */
+  @Prop() label: string = null;
+
+  /**
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
+   */
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /** Text shown in the empty field. */
   @Prop() placeholder: string = null;
@@ -201,6 +235,14 @@ export class AnyPassword {
   /** The text of the `<label>` elements outside the component that point to the host. */
   @State() externalLabel?: string;
 
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
+
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
   private readonly deviceModeController = new DeviceModeController(
@@ -255,10 +297,12 @@ export class AnyPassword {
 
   connectedCallback() {
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
   }
 
   componentWillLoad() {
@@ -406,6 +450,13 @@ export class AnyPassword {
     const meterLabelPT = section("meterLabel");
     const infoPT = section("info");
     const helperPT = section("helper");
+    const label = {
+      label: this.label,
+      floatLabel: this.floatLabel,
+      htmlFor: this.inputId,
+      pt: section("label"),
+      focus: () => this.nativeInput?.focus(),
+    };
 
     const helperId = `${this.inputId}-helper`;
     const infoId = `${this.inputId}-info`;
@@ -477,7 +528,15 @@ export class AnyPassword {
           )}
           style={mergeStyles(this.anyStyle, rootPT.style)}
         >
-          <div class="any-password-field">
+          {renderStaticLabel(label)}
+          <div
+            class={classNames(
+              "any-password-field",
+              fieldClasses({ label: this.label, floatLabel: this.floatLabel, animation: this.floatLabelAnimation, slots: this.fieldSlots, filled: !!this.value })
+            )}
+          >
+            {renderFloatLabel(label)}
+            {renderFieldSlot("fieldStart", this.fieldSlots, section("fieldStart"))}
             <input
               {...inputPT.attrs}
               part={classNames("input", inputPT.part)}
@@ -486,7 +545,7 @@ export class AnyPassword {
               name={this.name}
               type={this.unmasked ? "text" : "password"}
               class={classNames(
-                "any-inputtext any-corner-all any-password-input",
+                "any-inputtext any-corner-all any-password-input any-field-control",
                 this.value && "any-filled",
                 this.invalid && "any-invalid",
                 inputPT.class
@@ -504,12 +563,13 @@ export class AnyPassword {
               spellcheck={false}
               aria-invalid={this.invalid ? "true" : undefined}
               aria-describedby={describedBy || undefined}
-              aria-label={inputPT.attrs?.["aria-label"] ?? this.externalLabel}
+              aria-label={inputPT.attrs?.["aria-label"] ?? (this.label ? undefined : this.externalLabel)}
               onInput={(event) => this.onInput(event)}
               onFocus={(event) => this.onInputFocus(event)}
               onBlur={(event) => this.onInputBlur(event)}
               onKeyDown={(event) => this.onKeyDown(event)}
             />
+            {renderFieldSlot("fieldEnd", this.fieldSlots, section("fieldEnd"))}
             {this.toggleMask && (
               <any-button
                 {...togglePT.attrs}

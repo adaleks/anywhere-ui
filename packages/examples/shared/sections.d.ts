@@ -8,6 +8,9 @@ export interface SectionOption {
   step?: number;
   curated?: boolean;
   inherit?: boolean;
+  /** The choice that stands for "not set", and the value the prop gets for it. */
+  unset?: string;
+  unsetValue?: any;
 }
 
 export interface Section {

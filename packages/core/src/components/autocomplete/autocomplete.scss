@@ -37,7 +37,7 @@
 
 .any-autocomplete-clear {
   position: absolute;
-  right: 0.65rem;
+  inset-inline-end: 0.65rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -51,7 +51,7 @@
 // The dropdown button sits in the field, like the Dropdown and DatePicker triggers.
 .any-autocomplete-dropdown {
   position: absolute;
-  right: 0.35rem;
+  inset-inline-end: 0.35rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -80,25 +80,38 @@
   }
 }
 
+// (the slot inside the box and the floating label end before these buttons, form-field.scss)
+.any-autocomplete-has-clear .any-autocomplete-input-wrap {
+  --any-field-end-inset: 2rem;
+}
+
+.any-autocomplete-has-dropdown .any-autocomplete-input-wrap {
+  --any-field-end-inset: 2.35rem;
+}
+
+.any-autocomplete-has-dropdown.any-autocomplete-has-clear .any-autocomplete-input-wrap {
+  --any-field-end-inset: 4rem;
+}
+
 // Room for the clear and dropdown buttons, so the text never runs under them.
 .any-autocomplete-has-clear .any-autocomplete-input-wrap > .any-autocomplete-input,
 .any-autocomplete-has-clear .any-autocomplete-container {
-  padding-right: 2rem;
+  padding-inline-end: 2rem;
 }
 
 .any-autocomplete-has-dropdown .any-autocomplete-input-wrap > .any-autocomplete-input,
 .any-autocomplete-has-dropdown .any-autocomplete-container {
-  padding-right: 2.75rem;
+  padding-inline-end: 2.75rem;
 }
 
 .any-autocomplete-has-dropdown.any-autocomplete-has-clear {
   .any-autocomplete-input-wrap > .any-autocomplete-input,
   .any-autocomplete-container {
-    padding-right: 4.25rem;
+    padding-inline-end: 4.25rem;
   }
 
   .any-autocomplete-clear {
-    right: 2.6rem;
+    inset-inline-end: 2.6rem;
   }
 }
 
@@ -227,12 +240,12 @@
 :host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
   .any-autocomplete-clear {
     @include any-touch-target;
-    right: 0;
+    inset-inline-end: 0;
   }
 
   .any-autocomplete-dropdown {
     @include any-touch-target;
-    right: 0;
+    inset-inline-end: 0;
 
     svg {
       width: 1.25rem;
@@ -244,17 +257,26 @@
   .any-autocomplete-has-clear .any-autocomplete-container,
   .any-autocomplete-has-dropdown .any-autocomplete-input-wrap > .any-autocomplete-input,
   .any-autocomplete-has-dropdown .any-autocomplete-container {
-    padding-right: var(--anyTouchTarget, 2.75rem);
+    padding-inline-end: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-autocomplete-has-clear .any-autocomplete-input-wrap,
+  .any-autocomplete-has-dropdown .any-autocomplete-input-wrap {
+    --any-field-end-inset: var(--anyTouchTarget, 2.75rem);
+  }
+
+  .any-autocomplete-has-dropdown.any-autocomplete-has-clear .any-autocomplete-input-wrap {
+    --any-field-end-inset: calc(2 * var(--anyTouchTarget, 2.75rem));
   }
 
   .any-autocomplete-has-dropdown.any-autocomplete-has-clear {
     .any-autocomplete-input-wrap > .any-autocomplete-input,
     .any-autocomplete-container {
-      padding-right: calc(2 * var(--anyTouchTarget, 2.75rem));
+      padding-inline-end: calc(2 * var(--anyTouchTarget, 2.75rem));
     }
 
     .any-autocomplete-clear {
-      right: var(--anyTouchTarget, 2.75rem);
+      inset-inline-end: var(--anyTouchTarget, 2.75rem);
     }
   }
 
@@ -328,7 +350,7 @@
   .any-autocomplete-search-input {
     width: 100%;
     box-sizing: border-box;
-    padding-right: var(--anyTouchTarget, 2.75rem);
+    padding-inline-end: var(--anyTouchTarget, 2.75rem);
   }
 
   // The search has its own clear button, styled like the field's.
@@ -337,7 +359,7 @@
   }
 
   .any-autocomplete-search-clear {
-    right: 0;
+    inset-inline-end: 0;
   }
 
   .any-autocomplete-search-input:focus {

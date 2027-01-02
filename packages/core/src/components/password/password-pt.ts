@@ -20,4 +20,10 @@ export interface AnyPasswordPassThroughOptions extends PTOptions {
   info?: PTSection;
   /** Helper or error text. */
   helper?: PTSection;
+  /** The label of the field. */
+  label?: PTSection;
+  /** The holder of the `fieldStart` slot inside the box. */
+  fieldStart?: PTSection;
+  /** The holder of the `fieldEnd` slot inside the box. */
+  fieldEnd?: PTSection;
 }

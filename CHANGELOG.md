@@ -9,6 +9,7 @@
 - Panel and Fieldset components [#428](https://github.com/adaleks/anywhere-ui/issues/428)
 - Toolbar component [#429](https://github.com/adaleks/anywhere-ui/issues/429)
 - Splitter component [#430](https://github.com/adaleks/anywhere-ui/issues/430)
+- Form fields: icons inside the field and a floating label [#431](https://github.com/adaleks/anywhere-ui/issues/431)
 - Four new themes with structural seed tokens (shape, density, borders, shadows, type) [#459](https://github.com/adaleks/anywhere-ui/issues/459)
 
  **Fixed Bugs:**

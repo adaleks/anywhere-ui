@@ -1,4 +1,5 @@
 @import "../../themes/anywhere.mixins";
+@import "../input-text/form-field.scss";
 
 :host {
   position: relative;
@@ -11,12 +12,13 @@
     display: flex;
     align-items: center;
     width: 100%;
+    --any-field-end-inset: 2.35rem;
   }
 
   .any-date-picker-input {
     width: 100%;
     padding: var(--inputPadding);
-    padding-right: 2.5rem;
+    padding-inline-end: 2.5rem;
     border: var(--inputBorder);
     border-width: var(--any-field-border-width, 1px);
     border-radius: var(--any-field-radius, 3px);
@@ -39,7 +41,7 @@
 
   .any-date-picker-trigger {
     position: absolute;
-    right: 0.35rem;
+    inset-inline-end: 0.35rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -428,12 +430,16 @@
 :host([data-any-device-mode="mobile"]:not(.any-unstyled)) {
   .any-date-picker-input {
     min-height: var(--anyTouchTarget, 2.75rem);
-    padding-right: calc(var(--anyTouchTarget, 2.75rem) + 0.25rem);
+    padding-inline-end: calc(var(--anyTouchTarget, 2.75rem) + 0.25rem);
+  }
+
+  .any-date-picker-input-wrap {
+    --any-field-end-inset: var(--anyTouchTarget, 2.75rem);
   }
 
   .any-date-picker-trigger {
     @include any-touch-target;
-    right: 0;
+    inset-inline-end: 0;
   }
 
   .any-date-picker-trigger svg {

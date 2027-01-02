@@ -23,6 +23,15 @@ import {
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
 import { FalseAttributes } from "../../utils/false-attributes";
+import {
+  emptyFieldSlots,
+  fieldClasses,
+  FieldSlots,
+  FieldSlotsController,
+  renderFieldSlot,
+  renderFloatLabel,
+  renderStaticLabel,
+} from "../../utils/form-field";
 import type {
   DatePickerDateMeta,
   DatePickerDateTemplate,
@@ -121,6 +130,11 @@ const resolvePresetDate = (value: DatePickerPresetDate | undefined): Date | null
  * @part input - Text input.
  * @part helper - Helper or error message.
  * @part inline - Inline calendar wrapper.
+ * @part label - The label of the field (`label`).
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  * @slot footer - Custom content rendered at the bottom of the calendar panel, below the Today and
  * Clear actions.
  */
@@ -141,6 +155,26 @@ export class DatePicker {
 
   /** Single date or date range selection. */
   @Prop() selectionMode: "single" | "range" = "single";
+
+  /**
+   * Label of the field: it names the field for screen readers and stands above it, or in it with
+   * `floatLabel`.
+   */
+  @Prop() label: string = null;
+
+  /**
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box.
+   */
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /** Input placeholder. */
   @Prop() placeholder: string = "Select a date";
@@ -284,6 +318,14 @@ export class DatePicker {
   @State() private viewMode: PanelView = "days";
   @State() private focusedDate: Date | null = null;
   @State() private hasFooterContent = false;
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
+
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
   /** `<attribute>="false"` turns these default-true props off in HTML too (#446). */
@@ -350,12 +392,14 @@ export class DatePicker {
   connectedCallback() {
     this.falseAttributes.connect();
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.falseAttributes.disconnect();
     this.removeDocumentListener();
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
   }
 
   @Watch("deviceMode")
@@ -1632,6 +1676,14 @@ export class DatePicker {
     const inputPT = this.section("input");
     const inlinePT = this.section("inline");
     const helperPT = this.section("helper");
+    const label = {
+      label: this.label,
+      // an inline calendar has no box to float in
+      floatLabel: this.inline ? false : this.floatLabel,
+      htmlFor: this.inline ? undefined : this.inputId,
+      pt: this.section("label"),
+      focus: () => this.element.shadowRoot.querySelector<HTMLInputElement>(".any-date-picker-input")?.focus(),
+    };
 
     return (
       <Host
@@ -1647,19 +1699,35 @@ export class DatePicker {
         style={rootPT.style || this.anyStyle}
         {...this.deviceModeController.hostAttributes(this.resolvedDeviceMode)}
       >
+        {renderStaticLabel(label)}
         {!this.inline && (
-        <div class="any-date-picker-input-wrap">
+        <div
+          class={classNames(
+            "any-date-picker-input-wrap",
+            fieldClasses({
+              label: this.label,
+              floatLabel: this.floatLabel,
+              animation: this.floatLabelAnimation,
+              slots: this.fieldSlots,
+              filled: !!this.formatValue(),
+              opened: this.visible,
+            })
+          )}
+        >
+          {renderFloatLabel(label)}
+          {renderFieldSlot("fieldStart", this.fieldSlots, this.section("fieldStart"))}
           <input
             {...inputPT.attrs}
             id={this.inputId}
             part={classNames("input", inputPT.part)}
-            class={classNames("any-date-picker-input any-inputtext any-corner-all", this.invalid && "any-invalid", inputPT.class)}
+            class={classNames("any-date-picker-input any-inputtext any-corner-all any-field-control", this.invalid && "any-invalid", inputPT.class)}
             type="text"
             readonly
             value={this.formatValue()}
             placeholder={this.timeOnly && this.placeholder === "Select a date" ? "Select a time" : this.placeholder}
             disabled={this.disabled}
-            aria-label={this.ariaLabel}
+            // the label names the field, unless the page set its own text
+            aria-label={this.label && this.ariaLabel === "Choose a date" ? undefined : this.ariaLabel}
             aria-haspopup="dialog"
             aria-expanded={`${this.visible}`}
             aria-invalid={this.invalid ? "true" : undefined}
@@ -1678,6 +1746,7 @@ export class DatePicker {
               }
             }}
           />
+          {renderFieldSlot("fieldEnd", this.fieldSlots, this.section("fieldEnd"))}
           <button
             type="button"
             class="any-date-picker-trigger"
@@ -1720,7 +1789,7 @@ export class DatePicker {
             showAnimation="fadeScaleIn"
             hideAnimation="fadeScaleOut"
             deviceMode={this.resolvedDeviceMode}
-            header={this.isMobile ? this.header ?? this.panelLabel() : undefined}
+            header={this.isMobile ? this.header ?? (this.label || this.panelLabel()) : undefined}
             showClose={this.isMobile}
             closeLabel={this.closeLabel}
             pt={this.isMobile ? this.sheetPT() : undefined}

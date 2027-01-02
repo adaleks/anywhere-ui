@@ -78,6 +78,16 @@ Every wrapper supports:
 `AnyMessage`, `AnyToast`, `AnyAccordion`, `AnyAccordionPanel`, `AnyDivider`, `AnyCard`, `AnyPanel`, `AnyFieldset`, `AnyToolbar`, `AnySplitter`, `AnySplitterPanel`, `AnyTree`, `AnyTreeTable`, `AnyDataTable`, `AnyPaginator`,
 `AnyProgressBar`, `AnyProgressSpinner`, `AnySkeleton` and `AnyConfirmDialog`.
 
+The form fields take `label`, `floatLabel` (`"over"`, `"on"`, `"in"`) and children for their
+`fieldStart` and `fieldEnd` slots; spread the slot attribute, since a static `slot="…"` under a
+component is Svelte's own slot:
+
+```svelte
+<AnyInputText bind:value={city} label="City" floatLabel="on">
+  <i {...{ slot: "fieldStart" }} class="iconify" data-icon="fa-solid:map-marker-alt"></i>
+</AnyInputText>
+```
+
 `AnyPassword`, `AnyInputMask` and `AnyInputOtp` support `bind:value`; its `footer` snippet fills the strength panel's `footer` slot
 (a requirements list, for example):
 

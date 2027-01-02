@@ -355,6 +355,31 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "floatLabel",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "header",
         "type": "string",
         "default": null,
@@ -401,6 +426,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -2774,6 +2809,31 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "floatLabel",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "header",
         "type": "string",
         "default": null,
@@ -2831,6 +2891,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -3765,6 +3835,31 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "floatLabel",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "header",
         "type": "string",
         "default": null,
@@ -3811,6 +3906,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -4151,6 +4256,31 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "floatLabel",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "helperText",
         "type": "string",
         "default": null,
@@ -4177,6 +4307,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -4456,11 +4596,26 @@ export const COMPONENT_API = {
       },
       {
         "name": "floatLabel",
-        "type": "boolean",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
         "default": "false",
         "optional": false,
         "values": [
+          "string",
+          "string",
+          "string",
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -5234,11 +5389,26 @@ export const COMPONENT_API = {
       },
       {
         "name": "floatLabel",
-        "type": "boolean",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
         "default": "false",
         "optional": false,
         "values": [
+          "string",
+          "string",
+          "string",
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -5523,11 +5693,26 @@ export const COMPONENT_API = {
       },
       {
         "name": "floatLabel",
-        "type": "boolean",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
         "default": "false",
         "optional": false,
         "values": [
+          "string",
+          "string",
+          "string",
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
         ],
         "mutable": false
       },
@@ -6611,6 +6796,31 @@ export const COMPONENT_API = {
         "mutable": true
       },
       {
+        "name": "floatLabel",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "group",
         "type": "boolean",
         "default": "false",
@@ -6667,6 +6877,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },
@@ -7421,6 +7641,31 @@ export const COMPONENT_API = {
         "mutable": false
       },
       {
+        "name": "floatLabel",
+        "type": "\"in\" | \"on\" | \"over\" | boolean",
+        "default": "false",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string",
+          "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "floatLabelAnimation",
+        "type": "\"fade\" | \"none\" | \"slide\"",
+        "default": "\"slide\"",
+        "optional": false,
+        "values": [
+          "string",
+          "string",
+          "string"
+        ],
+        "mutable": false
+      },
+      {
         "name": "helperText",
         "type": "string",
         "default": null,
@@ -7457,6 +7702,16 @@ export const COMPONENT_API = {
         "optional": false,
         "values": [
           "boolean"
+        ],
+        "mutable": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "null",
+        "optional": false,
+        "values": [
+          "string"
         ],
         "mutable": false
       },

@@ -51,6 +51,10 @@ const SHAPES = {
 
 /** Properties a component reads with a fallback that nothing declares on purpose. */
 const HOOKS = {
+  "--anyFieldEndWidth": "a page may set the room for the fieldEnd slot inside a field (#431)",
+  "--anyFieldLabelDuration": "a page may set how long a floating label moves (#431)",
+  "--anyFieldLabelEasing": "a page may set the easing of a floating label (#431)",
+  "--anyFieldStartWidth": "a page may set the room for the fieldStart slot inside a field (#431)",
   "--anySheetMaxWidth": "a page may cap the width of the mobile sheet",
   "--inputBorderWidth": "a theme may set the border width the SelectButton overlaps",
   "--red-500": "the Toast/ConfirmDialog error color, to move to a seed token",
@@ -170,7 +174,8 @@ const collect = (dir) => {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) collect(path);
-    else if (/\.(scss|tsx?)$/.test(name)) sources.push(path);
+    // a test or a showcase demo that sets a hook does not declare it
+    else if (/\.(scss|tsx?)$/.test(name) && !/\.(spec|e2e)\.tsx?$/.test(name) && !/[\\/]app-showcase[\\/].*\.tsx$/.test(path)) sources.push(path);
   }
 };
 for (const dir of ["components", "themes", "global", "utils"]) collect(`${CORE}/${dir}`);

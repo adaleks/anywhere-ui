@@ -26,6 +26,15 @@ import {
   DeviceModeController,
   ResolvedDeviceMode,
 } from "../../utils/device-mode";
+import {
+  emptyFieldSlots,
+  fieldClasses,
+  FieldSlots,
+  FieldSlotsController,
+  floatLabelVariant,
+  renderFieldSlot,
+  renderFloatLabel,
+} from "../../utils/form-field";
 
 /**
  * The InputText component is a wrapper to the HTML input element with custom styling and additional
@@ -40,6 +49,10 @@ import {
  * @part iconLeft - The left icon wrapper.
  * @part iconRight - The right icon wrapper.
  * @part inputHolder - The wrapper of the input and its start and end slots.
+ * @part fieldStart - The holder of the `fieldStart` slot inside the box.
+ * @part fieldEnd - The holder of the `fieldEnd` slot inside the box.
+ * @slot fieldStart - An icon or a button inside the box, before the text.
+ * @slot fieldEnd - An icon or a button inside the box, after the text.
  * @slot iconLeft - Slot for an icon to be placed on the left side of the input.
  * @slot start - Slot for content to be placed at the start of the input.
  * @slot end - Slot for content to be placed at the end of the input.
@@ -84,9 +97,20 @@ export class AnyInputText {
   @Prop() label: string = null;
 
   /**
-   * When enabled, the label will have floating effect on input text focus
+   * Floats the label: it lies in the empty field like a placeholder and moves out of the way on
+   * focus or when the field has a value. `over` (the same as `true`) puts it above the box, so leave
+   * about 1.25rem there, `on` on its top border and `in` inside a taller box. A variant by name and
+   * the `fieldStart` and `fieldEnd` slots make the field fill the width of the element; `true` keeps
+   * the width of the native input.
    */
-  @Prop() floatLabel: boolean = false;
+  @Prop() floatLabel: boolean | "over" | "in" | "on" = false;
+
+  /**
+   * How the floating label moves: `slide` in one movement, `fade` in at its new place, or `none`.
+   * With reduced motion `slide` fades too. `--anyFieldLabelDuration` and `--anyFieldLabelEasing`
+   * set the duration and the easing.
+   */
+  @Prop() floatLabelAnimation: "slide" | "fade" | "none" = "slide";
 
   /**
    * The class of input wrapper element
@@ -201,6 +225,14 @@ export class AnyInputText {
    */
   @Prop() deviceMode?: DeviceMode;
 
+  /** Which of the slots inside the box have content. */
+  @State() fieldSlots: FieldSlots = emptyFieldSlots();
+
+  private readonly fieldSlotsController = new FieldSlotsController(
+    () => this.element,
+    (slots) => (this.fieldSlots = slots)
+  );
+
   @State() resolvedDeviceMode: ResolvedDeviceMode = "desktop";
 
   private readonly deviceModeController = new DeviceModeController(
@@ -266,10 +298,12 @@ export class AnyInputText {
 
   connectedCallback() {
     this.deviceModeController.connect();
+    this.fieldSlotsController.connect();
   }
 
   disconnectedCallback() {
     this.deviceModeController.disconnect();
+    this.fieldSlotsController.disconnect();
   }
 
   componentWillLoad() {
@@ -316,6 +350,25 @@ export class AnyInputText {
     const iconRightPT = splitPT(
       getPT("input-text", "iconRight", this.pt, ptContext, globalPT)
     );
+    const fieldStartPT = splitPT(
+      getPT("input-text", "fieldStart", this.pt, ptContext, globalPT)
+    );
+    const fieldEndPT = splitPT(
+      getPT("input-text", "fieldEnd", this.pt, ptContext, globalPT)
+    );
+    const floats = !!this.label && !!floatLabelVariant(this.floatLabel);
+    const row = fieldClasses({
+      label: this.label,
+      floatLabel: this.floatLabel,
+      animation: this.floatLabelAnimation,
+      slots: this.fieldSlots,
+      filled: !!this.value,
+    });
+    // `true` (and its attribute forms) keeps the intrinsic width fields had before 1.2.0
+    const fills =
+      this.fieldSlots.fieldStart ||
+      this.fieldSlots.fieldEnd ||
+      (floats && ["over", "in", "on"].includes(this.floatLabel as string));
     setFormValue(this.internals, this.name, this.value, this.disabled);
 
     return (
@@ -333,7 +386,8 @@ export class AnyInputText {
             {...wrapperPT.attrs}
             part={classNames("wrapper", wrapperPT.part)}
             class={classNames(
-              this.floatLabel && "any-float-label",
+              floats && "any-field-float-wrapper",
+              fills && "any-field-fill",
               this.inputWrapperClass,
               wrapperPT.class
             )}
@@ -351,7 +405,7 @@ export class AnyInputText {
             >
               <slot name="iconLeft" />
             </i>
-            {this.label && !this.floatLabel && (
+            {this.label && !floats && (
               <label
                 {...labelPT.attrs}
                 part={classNames("label", labelPT.part)}
@@ -365,54 +419,48 @@ export class AnyInputText {
             <span
               part={classNames("inputHolder")}
               class={classNames(
-                this.floatLabel && "any-float-label",
+                row && "any-field-holder",
                 this.inputHolderClass
               )}
             >
               <slot name="start" />
-              <input
-                {...inputPT.attrs}
-                part={classNames("input", inputPT.part)}
-                id={this.inputId}
-                name={this.name}
-                disabled={this.disabled}
-                readonly={this.readonly}
-                placeholder={this.placeholder}
-                type="text"
-                style={mergeStyles(this.inputStyle, inputPT.style)}
-                size={this.size}
-                maxlength={this.maxlength}
-                tabindex={this.anyTabIndex}
-                title={this.aTitle}
-                aria-required={this.required ? "true" : undefined}
-                aria-invalid={this.invalid ? "true" : undefined}
-                aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
-                aria-label={inputPT.attrs?.["aria-label"] ?? (this.label ? undefined : this.externalLabel)}
-                required={this.required}
-                autocomplete={this.autocomplete}
-                class={classNames(
-                  "any-component any-inputtext any-corner-all",
-                  this.value && "any-filled",
-                  this.invalid && "any-invalid",
-                  this.inputClass,
-                  inputPT.class
-                )}
-                value={this.value}
-                ref={(el) => (this.nativeInput = el)}
-                onInput={this.inputChanged.bind(this)}
-              />
+              <span class={classNames("any-field-row", row)}>
+                {renderFloatLabel({ label: this.label, floatLabel: this.floatLabel, htmlFor: this.inputId, pt: labelPT })}
+                {renderFieldSlot("fieldStart", this.fieldSlots, fieldStartPT)}
+                <input
+                  {...inputPT.attrs}
+                  part={classNames("input", inputPT.part)}
+                  id={this.inputId}
+                  name={this.name}
+                  disabled={this.disabled}
+                  readonly={this.readonly}
+                  placeholder={this.placeholder}
+                  type="text"
+                  style={mergeStyles(this.inputStyle, inputPT.style)}
+                  size={this.size}
+                  maxlength={this.maxlength}
+                  tabindex={this.anyTabIndex}
+                  title={this.aTitle}
+                  aria-required={this.required ? "true" : undefined}
+                  aria-invalid={this.invalid ? "true" : undefined}
+                  aria-describedby={this.helperText ? `${this.inputId}-helper` : undefined}
+                  aria-label={inputPT.attrs?.["aria-label"] ?? (this.label ? undefined : this.externalLabel)}
+                  required={this.required}
+                  autocomplete={this.autocomplete}
+                  class={classNames(
+                    "any-component any-inputtext any-corner-all any-field-control",
+                    this.value && "any-filled",
+                    this.invalid && "any-invalid",
+                    this.inputClass,
+                    inputPT.class
+                  )}
+                  value={this.value}
+                  ref={(el) => (this.nativeInput = el)}
+                  onInput={this.inputChanged.bind(this)}
+                />
+                {renderFieldSlot("fieldEnd", this.fieldSlots, fieldEndPT)}
+              </span>
               <slot name="end" />
-              {this.label && this.floatLabel && (
-                <label
-                  {...labelPT.attrs}
-                  part={classNames("label", labelPT.part)}
-                  class={labelPT.class}
-                  style={labelPT.style}
-                  htmlFor={this.inputId}
-                >
-                  {this.label}
-                </label>
-              )}
             </span>
             <i
               {...iconRightPT.attrs}
