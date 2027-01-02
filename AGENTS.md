@@ -385,6 +385,11 @@ file); the bindings list only `any-*` components, which `npm run audit:packages`
   raising the on-screen keyboard (#460): a focused text field must be read-only or have
   `inputmode="none"`, otherwise the keyboard flashes; `trackFocus()` / `focusTrail()` from
   `utils/test/mobile.ts` check it in a `*.mobile.e2e.ts` test.
+- **Disabled buttons and the host's click** (#458): the browser retargets a click on a disabled
+  `<button>` in a shadow root to the host, so page listeners on the element would still run. A
+  component that is a button stops it with `DisabledClickGuard` from `utils/disabled-click.ts`
+  (Button, also while `loading`). It does not help a form-associated element: Chromium skips the
+  listeners of a disabled one and still tells its ancestors.
 - **Touch long press**: a component that acts on a resting finger uses `LongPressController` from
   `utils/long-press.ts` (Tooltip shows its text, ContextMenu opens its action sheet) instead of its own
   pointer timers: it cancels a press that moves (a scroll), swallows the click and the tap's focus

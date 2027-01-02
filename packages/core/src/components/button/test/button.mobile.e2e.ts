@@ -121,4 +121,28 @@ test.describe("any-button mobile", () => {
     await expect.poll(async () => (await metrics(page, "#plain")).background).toBe("rgba(0, 0, 0, 0)");
     expect((await metrics(page, "#plain")).minHeight).not.toBe(`${TOUCH_TARGET}px`);
   });
+
+  for (const html of ['<any-button id="off" label="Archive" disabled></any-button>', '<any-button id="off" label="Archive" loading></any-button>']) {
+    test(`no click reaches the page (#458): ${html.includes("loading") ? "loading" : "disabled"}`, async ({ page }) => {
+      await page.setContent(`<div id="around">${html}</div>`);
+      const button = page.locator("#off");
+      await expect(button).toHaveClass(/hydrated/);
+      await page.evaluate(() => {
+        (window as any).clicks = [];
+        for (const id of ["off", "around"]) document.getElementById(id)!.addEventListener("click", () => (window as any).clicks.push(id));
+      });
+      const clicks = () => page.evaluate(() => (window as any).clicks);
+      const box = (await button.boundingBox())!;
+      const press = () => page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      await press();
+      await button.evaluate((element: HTMLElement) => element.click());
+      expect(await clicks()).toEqual([]);
+
+      // enabled again, the same click arrives, once at each listener
+      await button.evaluate((element: any) => Object.assign(element, { disabled: false, loading: false }));
+      await expect(button.locator("button")).toBeEnabled();
+      await press();
+      await expect.poll(clicks).toEqual(["off", "around"]);
+    });
+  }
 });

@@ -15,6 +15,7 @@ import { loadIcons } from "../../utils/load-icons";
 import { hasShadowDom } from "../../utils/helpers";
 import { waitForElm } from "../../utils/utils";
 import { config } from "../../global/config";
+import { DisabledClickGuard } from "../../utils/disabled-click";
 import {
   classNames,
   getPT,
@@ -224,12 +225,19 @@ export class AnyButton {
     this.loadIcons();
   }
 
+  private readonly disabledClickGuard = new DisabledClickGuard(
+    () => this.element,
+    () => this.disabled || this.loading
+  );
+
   connectedCallback() {
     this.deviceModeController.connect();
+    this.disabledClickGuard.connect();
   }
 
   disconnectedCallback() {
     this.deviceModeController.disconnect();
+    this.disabledClickGuard.disconnect();
   }
 
   componentDidLoad() {
